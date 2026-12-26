@@ -1,0 +1,171 @@
+package nexus.scan;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.FieldVisitor;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+import nexus.core.ModArtifact;
+
+/**
+ * ASM 静态内省器（承袭 ModLauncher ClassTransformer 的 ClassReader/ClassNode 处理模式，
+ * 见 nexus-design-reference.md §3）。
+ *
+ * 对 jar 内每个 class 以 SKIP_CODE|SKIP_DEBUG 遍历：
+ *  - 统计类总数
+ *  - 收集引用的 net/minecraft.* 与 com/mojang.* 类（父子名/接口/字段描述符/方法描述符/注解描述符）
+ *  - 收集 @cpw.mods.fml.common.Mod / @net.neoforged.fml.common.Mod 标注类（Forge 入口探测依据）
+ */
+public final class JarIntrospector {
+
+    /** Forge 两代 + 现代包名的 @Mod / @Mod.EventBusSubscriber 注解 JVM 描述符（v3 生态补全：1.12- 为 cpw.mods，1.13+ 为 net.minecraftforge）。 */
+    private static final String FORGE_MOD_DESC = "Lcpw/mods/fml/common/Mod;";
+    private static final String MODERN_FORGE_MOD_DESC = "Lnet/minecraftforge/fml/common/Mod;";
+    private static final String NEOFORGE_MOD_DESC = "Lnet/neoforged/fml/common/Mod;";
+    private static final String FORGE_EBUS_DESC = "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;";
+    private static final String NEOFORGE_EBUS_DESC = "Lnet/neoforged/fml/common/Mod$EventBusSubscriber;";
+
+    public static final class Stats {
+        public int classCount;
+        public final Set<String> minecraftRefs = new LinkedHashSet<>();
+        public final List<String> modAnnotatedClasses = new ArrayList<>();
+        public final List<String> eventBusSubscriberClasses = new ArrayList<>();
+
+        void addRef(String internalName) {
+            if (internalName != null
+                    && (internalName.startsWith("net/minecraft") || internalName.startsWith("com/mojang"))) {
+                minecraftRefs.add(internalName.replace('/', '.'));
+            }
+        }
+
+        void scanDescriptor(String desc) {
+            if (desc == null) {
+                return;
+            }
+            int i = 0;
+            while (i < desc.length()) {
+                char c = desc.charAt(i);
+                if (c == 'L') {
+                    int end = desc.indexOf(';', i);
+                    if (end < 0) {
+                        return;
+                    }
+                    addRef(desc.substring(i + 1, end));
+                    i = end + 1;
+                } else {
+                    i++;
+                }
+            }
+        }
+    }
+
+    private JarIntrospector() {
+    }
+
+    /** 内省一个 jar；非致命：任何解析异常只影响统计，不抛出（统计缺失不影响分流决策）。 */
+    public static Stats introspect(Path jar) {
+        Stats stats = new Stats();
+        try (JarFile jf = new JarFile(jar.toFile())) {
+            Enumeration<JarEntry> entries = jf.entries();
+            while (entries.hasMoreElements()) {
+                JarEntry entry = entries.nextElement();
+                if (entry.isDirectory() || !entry.getName().endsWith(".class")) {
+                    continue;
+                }
+                byte[] bytes = readAll(jf.getInputStream(entry));
+                if (bytes == null) {
+                    continue;
+                }
+                try {
+                    ClassReader reader = new ClassReader(bytes);
+                    final String className = reader.getClassName();
+                    stats.classCount++;
+                    reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                        @Override
+                        public void visit(int version, int access, String name, String signature,
+                                String superName, String[] interfaces) {
+                            stats.addRef(superName);
+                            if (interfaces != null) {
+                                for (String i : interfaces) {
+                                    stats.addRef(i);
+                                }
+                            }
+                        }
+
+                        @Override
+                        public org.objectweb.asm.AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
+                            if (FORGE_MOD_DESC.equals(descriptor) || MODERN_FORGE_MOD_DESC.equals(descriptor)
+                                    || NEOFORGE_MOD_DESC.equals(descriptor)) {
+                                stats.modAnnotatedClasses.add(className.replace('/', '.'));
+                            }
+                            if (FORGE_EBUS_DESC.equals(descriptor) || NEOFORGE_EBUS_DESC.equals(descriptor)) {
+                                stats.eventBusSubscriberClasses.add(className.replace('/', '.'));
+                            }
+                            stats.scanDescriptor(descriptor);
+                            return null;
+                        }
+
+                        @Override
+                        public FieldVisitor visitField(int access, String name, String descriptor,
+                                String signature, Object value) {
+                            stats.scanDescriptor(descriptor);
+                            stats.scanDescriptor(signature);
+                            return null;
+                        }
+
+                        @Override
+                        public MethodVisitor visitMethod(int access, String name, String descriptor,
+                                String signature, String[] exceptions) {
+                            stats.scanDescriptor(descriptor);
+                            stats.scanDescriptor(signature);
+                            if (exceptions != null) {
+                                for (String ex : exceptions) {
+                                    stats.addRef(ex);
+                                }
+                            }
+                            return null;
+                        }
+                    }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+                } catch (RuntimeException ignored) {
+                    // 个别畸形类（或过新 class 版本）跳过，不影响整体统计
+                }
+            }
+        } catch (IOException ignored) {
+            // 打不开的 jar：返回空统计，ModScanner 侧会标 UNREADABLE
+        }
+        return stats;
+    }
+
+    private static byte[] readAll(InputStream in) throws IOException {
+        try (java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                out.write(buf, 0, n);
+            }
+            return out.toByteArray();
+        }
+    }
+
+    /** 将内省结果合并进 artifact 构建器。 */
+    static void mergeInto(ModArtifact.Builder builder, Stats stats) {
+        builder.classCount = stats.classCount;
+        builder.minecraftRefs = new ArrayList<>(stats.minecraftRefs);
+        builder.modAnnotatedClasses = new ArrayList<>(stats.modAnnotatedClasses);
+        builder.eventBusSubscriberClasses = new ArrayList<>(stats.eventBusSubscriberClasses);
+    }
+}

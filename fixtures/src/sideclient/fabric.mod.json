@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-sideclient",
+  "version": "1.0.0",
+  "name": "Nexus Dual-Side Loading Probe",
+  "entrypoints": {
+    "main": ["net.example.sideclient.SideClientProbe"],
+    "client": ["net.example.sideclient.SideClientProbe"]
+  }
+}

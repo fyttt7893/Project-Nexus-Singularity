@@ -1,0 +1,8 @@
+{
+  "MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|fixture-mixinb,fixture-mixina": {
+    "action": "DISABLE_MIXIN",
+    "winner": "fixture-mixinb",
+    "decidedBy": "auto-mode-default",
+    "decidedAt": 1798294658963
+  }
+}

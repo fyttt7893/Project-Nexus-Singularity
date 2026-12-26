@@ -1,0 +1,5 @@
+# NeoForge 面的 import 需用 neoforge 的 EventBus 基类（若 neoforge 侧无独立 eventbus，则与 Forge 同源）
+sed -i 's|import net.minecraftforge.eventbus.api.Event;|import net.minecraftforge.eventbus.api.Event;|' net/neoforged/neoforge/event/server/*.java
+ls net/minecraftforge/event/server/ net/neoforged/neoforge/event/server/
+__workspace_agent_exit_code=$?
+printf "\n<<workspace_agent_exit_code:1798213077593:%s>><<workspace_agent_shell_pid:%s>>\n" "$__workspace_agent_exit_code" "$$"

@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "nexus.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SentinelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

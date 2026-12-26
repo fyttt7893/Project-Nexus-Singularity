@@ -1,0 +1,2419 @@
+{
+  "generatedAt": "2026-12-26T14:43:27.146Z",
+  "nexusLoaderVersion": "2.0.0",
+  "baseGameVersion": "24w06a",
+  "hostMode": "vanilla",
+  "mixinPipeline": "ONLINE",
+  "javaVersion": "21.0.13.1",
+  "sideDetection": "server-dedicated (DedicatedServer instance captured at runtime); probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
+  "channels": {
+    "listenerOnline": true,
+    "boundPort": 25999,
+    "dispatchCount": 0,
+    "channels": [
+      {
+        "id": "nexus:main",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:mod-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:registry-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      }
+    ],
+    "handshakesServed": []
+  },
+  "registrySync": {
+    "hostBlockKeyCount": 1059,
+    "fingerprint": "5166d793f60f0db0b3b816d69f907f62e97271e3784bd48364dd2ec32149d3fc",
+    "sample": [
+      "Block{minecraft:acacia_button}",
+      "Block{minecraft:acacia_door}",
+      "Block{minecraft:acacia_fence_gate}",
+      "Block{minecraft:acacia_fence}",
+      "Block{minecraft:acacia_hanging_sign}",
+      "Block{minecraft:acacia_leaves}",
+      "Block{minecraft:acacia_log}",
+      "Block{minecraft:acacia_planks}",
+      "Block{minecraft:acacia_pressure_plate}",
+      "Block{minecraft:acacia_sapling}"
+    ]
+  },
+  "conflicts": {
+    "autoMode": true,
+    "interactive": false,
+    "persistedDecisions": 1,
+    "pending": 1,
+    "resolved": 1,
+    "pendingConflicts": [
+      {
+        "type": "MIXIN_TARGET",
+        "key": "mixin:net.minecraft.server.MinecraftServer",
+        "parties": [
+          "fixture-mixinb",
+          "fixture-mixina"
+        ],
+        "detail": "target=net.minecraft.server.MinecraftServer priorities=fixture-mixinb(1200) fixture-mixina(1100) "
+      }
+    ]
+  },
+  "mixinMatrix": {
+    "targetsTracked": 1745,
+    "configs": 39,
+    "conflictsFound": 1,
+    "transformFailures": [],
+    "conflictMatrix": [
+      {
+        "target": "alternate/current/mixin/CommandsMixin",
+        "tenants": [
+          "alternate-current:alternate-current.mixins.json(1000)",
+          "alternate-current:alternate-current.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "alternate/current/mixin/MinecraftServerMixin",
+        "tenants": [
+          "alternate-current:alternate-current.mixins.json(1000)",
+          "alternate-current:alternate-current.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "alternate/current/mixin/RedStoneWireBlockMixin",
+        "tenants": [
+          "alternate-current:alternate-current.mixins.json(1000)",
+          "alternate-current:alternate-current.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "alternate/current/mixin/ServerLevelMixin",
+        "tenants": [
+          "alternate-current:alternate-current.mixins.json(1000)",
+          "alternate-current:alternate-current.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/biomeTemperatureLeak/Biome_threadLocalMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/drownedNavigationLeak/Drowned_navigationMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/drownedNavigationLeak/ServerLevel_navigationMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/Brain_clearMemoriesMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/Entity_clearMemoriesMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/LivingEntity_clearMemoriesMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/hugeScreenshotLeak/Minecraft_screenshotMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/readResourcesLeak/TextureUtil_freeBufferMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/tagKeyLeak/TagKey_internerMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "ca/fxco/memoryleakfix/mixin/targetEntityLeak/Minecraft_targetClearMixin",
+        "tenants": [
+          "memoryleakfix:memoryleakfix.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/BarrierBlock_updateSuppressionBlockMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/BlockItem_creativeNoClipMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/BlockItem_scarpetEventMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/ChunkHolder_scarpetChunkCreationMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/DebugRenderer_scarpetRenderMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      },
+      {
+        "target": "carpet/mixins/DirectionMixin",
+        "tenants": [
+          "carpet:carpet.mixins.json(1000)",
+          "carpet:carpet.mixins.json(1000)"
+        ]
+      }
+    ]
+  },
+  "autoContent": {
+    "injectedKeys": [],
+    "assetsPorted": [
+      "assets/minecraft/lang/en_us.json (416410B)"
+    ]
+  },
+  "dropInSandboxed": [
+    "fixture-dropin.jar"
+  ],
+  "summary": {
+    "total": 70,
+    "hostDelegated": 0,
+    "nexusLoaded": 36,
+    "isolatedProbed": 22,
+    "recognizedIsolated": 12,
+    "timeout": 0,
+    "unreadable": 0
+  },
+  "artifacts": [
+    {
+      "file": "alternate-current-mc1.20-1.9.0.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "alternate-current",
+      "name": "Alternate Current",
+      "version": "1.9.0",
+      "declaredMcVersions": [
+        "1.20.x"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "alternate.current.AlternateCurrentMod"
+      ],
+      "mixinConfigs": [
+        "alternate-current.mixins.json"
+      ],
+      "classCount": 30,
+      "minecraftRefCount": 27,
+      "minecraftRefSample": [
+        "com.mojang.brigadier.exceptions.DynamicCommandExceptionType",
+        "com.mojang.brigadier.CommandDispatcher",
+        "com.mojang.brigadier.CommandDispatcher<Lnet.minecraft.class_2168",
+        "com.mojang.brigadier.context.CommandContext",
+        "com.mojang.brigadier.context.CommandContext<Lnet.minecraft.class_2168",
+        "com.mojang.brigadier.exceptions.CommandSyntaxException"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "alternate.current.AlternateCurrentMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "alternate-current-mc1.21-1.9.0.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "alternate-current",
+      "name": "Alternate Current",
+      "version": "1.9.0",
+      "declaredMcVersions": [
+        "1.21.x"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "alternate.current.AlternateCurrentMod"
+      ],
+      "mixinConfigs": [
+        "alternate-current.mixins.json"
+      ],
+      "classCount": 30,
+      "minecraftRefCount": 27,
+      "minecraftRefSample": [
+        "com.mojang.brigadier.exceptions.DynamicCommandExceptionType",
+        "com.mojang.brigadier.CommandDispatcher",
+        "com.mojang.brigadier.CommandDispatcher<Lnet.minecraft.class_2168",
+        "com.mojang.brigadier.context.CommandContext",
+        "com.mojang.brigadier.context.CommandContext<Lnet.minecraft.class_2168",
+        "com.mojang.brigadier.exceptions.CommandSyntaxException"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "alternate.current.AlternateCurrentMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "c2me",
+      "name": "Concurrent Chunk Management Engine",
+      "version": "0.2.0+alpha.11.18",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.20-rc.1"
+      ],
+      "entrypoints": [
+        "com.ishland.c2me.C2MEMod"
+      ],
+      "mixinConfigs": [],
+      "classCount": 2,
+      "minecraftRefCount": 1,
+      "minecraftRefSample": [
+        "net.minecraft.class_4486"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "com.ishland.c2me.C2MEMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "dynamic_fps",
+      "name": "Dynamic FPS",
+      "version": "3.11.4",
+      "declaredMcVersions": [
+        "1.20.2",
+        "1.20.3",
+        "1.20.4"
+      ],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "dynamic_fps.mixins.json",
+        "dynamic_fps-common.mixins.json",
+        "dynamic_fps-textile.mixins.json"
+      ],
+      "classCount": 75,
+      "minecraftRefCount": 23,
+      "minecraftRefSample": [
+        "net.minecraft.class_437",
+        "net.minecraft.class_3419",
+        "net.minecraft.class_2561",
+        "net.minecraft.class_1041",
+        "net.minecraft.class_368",
+        "net.minecraft.class_2960"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "entityculling-fabric-1.12.3-mc1.20.1.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "entityculling",
+      "name": "EntityCulling",
+      "version": "1.12.3",
+      "declaredMcVersions": [
+        "1.20.1"
+      ],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "entityculling.mixins.json"
+      ],
+      "classCount": 49,
+      "minecraftRefCount": 26,
+      "minecraftRefSample": [
+        "net.minecraft.class_2586",
+        "net.minecraft.class_238",
+        "net.minecraft.class_827",
+        "net.minecraft.class_243",
+        "net.minecraft.class_2338",
+        "net.minecraft.class_2374"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "fabric-carpet-1.16.5-1.4.44+v210714.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "carpet",
+      "name": "Carpet Mod",
+      "version": "1.4.44",
+      "declaredMcVersions": [
+        "1.16.x"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "carpet.CarpetServer::SERVER_INITIALIZER"
+      ],
+      "mixinConfigs": [
+        "carpet.mixins.json"
+      ],
+      "classCount": 672,
+      "minecraftRefCount": 303,
+      "minecraftRefSample": [
+        "net.minecraft.class_827",
+        "net.minecraft.class_824",
+        "net.minecraft.class_2669",
+        "net.minecraft.class_4587",
+        "net.minecraft.class_4597",
+        "com.mojang.brigadier.CommandDispatcher"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup; carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup",
+      "quarantined": true
+    },
+    {
+      "file": "fabric-carpet-1.20-1.4.112+v230608.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "carpet",
+      "name": "Carpet Mod",
+      "version": "1.4.112+v230608",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">1.19.4"
+      ],
+      "entrypoints": [
+        "carpet.CarpetServer::onGameStarted",
+        "carpet.utils.CarpetRulePrinter"
+      ],
+      "mixinConfigs": [
+        "carpet.mixins.json"
+      ],
+      "classCount": 729,
+      "minecraftRefCount": 369,
+      "minecraftRefSample": [
+        "net.minecraft.class_8235",
+        "net.minecraft.class_2338",
+        "net.minecraft.class_2350",
+        "net.minecraft.class_1937",
+        "net.minecraft.class_1703",
+        "net.minecraft.class_3917"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "ISOLATED_PROBED",
+      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) <- java.lang.NoSuchFieldError: Class dac does not have member field 'daa field_10369' | nexus-probe-carpet//carpet.CarpetSettings.<clinit>(CarpetSettings.java:58) | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) <- java.lang.NoClassDefFoundError: Could not initialize class carpet.CarpetSettings | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78) | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) <- java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchFieldError: Class dac does not have member field 'daa field_10369' [in thread \"nexus-probe-carpet\"] | nexus-probe-carpet//carpet.CarpetSettings.<clinit>(CarpetSettings.java:58) | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)",
+      "quarantined": true
+    },
+    {
+      "file": "ferritecore-6.0.1-fabric.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "ferritecore",
+      "name": "FerriteCore",
+      "version": "6.0.1",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.20 <1.21"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "ferritecore.blockstatecache.mixin.json",
+        "ferritecore.dedupmultipart.mixin.json",
+        "ferritecore.fastmap.mixin.json",
+        "ferritecore.mrl.mixin.json",
+        "ferritecore.predicates.mixin.json",
+        "ferritecore.dedupbakedquad.mixin.json",
+        "ferritecore.threaddetec.mixin.json",
+        "ferritecore.modelsides.mixin.json",
+        "ferritecore.fabric.mixin.json"
+      ],
+      "classCount": 80,
+      "minecraftRefCount": 27,
+      "minecraftRefSample": [
+        "net.minecraft.class_251",
+        "net.minecraft.class_265",
+        "net.minecraft.class_2350",
+        "net.minecraft.class_2769",
+        "net.minecraft.class_2769<Lnet.minecraft.class_2350",
+        "net.minecraft.class_2769<*>"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "ferritecore-6.0.3-fabric.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "ferritecore",
+      "name": "FerriteCore",
+      "version": "6.0.3",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.20.4 <1.21"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "ferritecore.blockstatecache.mixin.json",
+        "ferritecore.dedupmultipart.mixin.json",
+        "ferritecore.fastmap.mixin.json",
+        "ferritecore.mrl.mixin.json",
+        "ferritecore.predicates.mixin.json",
+        "ferritecore.dedupbakedquad.mixin.json",
+        "ferritecore.threaddetec.mixin.json",
+        "ferritecore.modelsides.mixin.json",
+        "ferritecore.fabric.mixin.json"
+      ],
+      "classCount": 80,
+      "minecraftRefCount": 27,
+      "minecraftRefSample": [
+        "net.minecraft.class_2689",
+        "net.minecraft.class_2689<Lnet.minecraft.class_2248",
+        "net.minecraft.class_2680",
+        "net.minecraft.class_251",
+        "net.minecraft.class_2769",
+        "net.minecraft.class_2769<TT"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-autocontent.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "fixture-autocontent",
+      "name": "Nexus Auto-Content Injection Probe",
+      "version": "1.0.0",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.example.autocontent.ContentProbe"
+      ],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "ISOLATED_PROBED",
+      "diagnostic": "[AUTO-CONTENT-INJECT-FAILED for cherry_log] java.lang.IllegalStateException: missing content: minecraft:cherry_log not in host registry (autocontent trigger) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.verify(ContentProbe.java:36) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.onNexusLoad(ContentProbe.java:20)",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-dropin.jar",
+      "ecosystem": "unknown",
+      "source": "ASM heuristic (no ecosystem metadata)",
+      "modId": "",
+      "name": "",
+      "version": "",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 2,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-mixina.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "fixture-mixina",
+      "name": "Nexus Mixin Conflict Fixture A",
+      "version": "1.0.0",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.example.mca.McaProbe"
+      ],
+      "mixinConfigs": [
+        "mixina.mixins.json"
+      ],
+      "classCount": 2,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "net.example.mca.McaProbe -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-mixinb.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "fixture-mixinb",
+      "name": "Nexus Mixin Conflict Fixture B",
+      "version": "1.0.0",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.example.mcb.McbProbe"
+      ],
+      "mixinConfigs": [
+        "mixinb.mixins.json"
+      ],
+      "classCount": 2,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "net.example.mcb.McbProbe -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-sharedlib-v1.jar",
+      "ecosystem": "unknown",
+      "source": "ASM heuristic (no ecosystem metadata)",
+      "modId": "",
+      "name": "",
+      "version": "",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-sharedlib-v2.jar",
+      "ecosystem": "unknown",
+      "source": "ASM heuristic (no ecosystem metadata)",
+      "modId": "",
+      "name": "",
+      "version": "",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "fixture-sideclient.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "fixture-sideclient",
+      "name": "Nexus Dual-Side Loading Probe",
+      "version": "1.0.0",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.example.sideclient.SideClientProbe"
+      ],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=UNRESOLVABLE(ClassNotFoundException)",
+      "quarantined": true
+    },
+    {
+      "file": "krypton-0.2.3.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "krypton",
+      "name": "Krypton",
+      "version": "0.2.3",
+      "declaredMcVersions": [
+        "1.20.x"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "me.steinborn.krypton.mod.shared.KryptonSharedInitializer",
+        "me.steinborn.krypton.mod.server.KryptonServerInitializer"
+      ],
+      "mixinConfigs": [
+        "krypton.mixins.json"
+      ],
+      "classCount": 37,
+      "minecraftRefCount": 21,
+      "minecraftRefSample": [
+        "net.minecraft.class_3210",
+        "net.minecraft.class_3218",
+        "net.minecraft.class_3898$class_3216",
+        "net.minecraft.class_3222",
+        "net.minecraft.class_1923",
+        "net.minecraft.class_4076"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method)",
+      "quarantined": true
+    },
+    {
+      "file": "krypton-0.2.8.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "krypton",
+      "name": "Krypton",
+      "version": "0.2.8",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.21"
+      ],
+      "entrypoints": [
+        "me.steinborn.krypton.mod.shared.KryptonSharedInitializer",
+        "me.steinborn.krypton.mod.server.KryptonServerInitializer"
+      ],
+      "mixinConfigs": [
+        "krypton.mixins.json"
+      ],
+      "classCount": 25,
+      "minecraftRefCount": 1,
+      "minecraftRefSample": [
+        "net.minecraft.class_2535"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method)",
+      "quarantined": true
+    },
+    {
+      "file": "lazydfu-0.1.3.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "lazydfu",
+      "name": "LazyDFU",
+      "version": "0.1.3",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.19"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "lazydfu.mixins.json"
+      ],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "lithium-fabric-0.15.4+mc1.21.1.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "lithium",
+      "name": "Lithium",
+      "version": "0.15.4+mc1.21.1",
+      "declaredMcVersions": [
+        "1.21",
+        "1.21.1"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod"
+      ],
+      "mixinConfigs": [
+        "lithium.mixins.json",
+        "lithium-fabric.mixins.json"
+      ],
+      "classCount": 615,
+      "minecraftRefCount": 248,
+      "minecraftRefSample": [
+        "net.minecraft.class_1263",
+        "net.minecraft.class_2371",
+        "net.minecraft.class_2371<Lnet.minecraft.class_1799",
+        "net.minecraft.class_6032",
+        "net.minecraft.class_6032<TT",
+        "net.minecraft.class_1309"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "net.caffeinemc.mods.lithium.fabric.LithiumFabricMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "lithium-fabric-mc1.16.5-0.6.6.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "lithium",
+      "name": "Lithium",
+      "version": "0.6.6",
+      "declaredMcVersions": [
+        "1.16.2",
+        "1.16.3",
+        "1.16.4",
+        "1.16.5"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "me.jellysquid.mods.lithium.common.LithiumMod"
+      ],
+      "mixinConfigs": [
+        "lithium.mixins.json"
+      ],
+      "classCount": 219,
+      "minecraftRefCount": 172,
+      "minecraftRefSample": [
+        "net.minecraft.class_1530",
+        "net.minecraft.class_1299",
+        "net.minecraft.class_1937",
+        "net.minecraft.class_1299<+Lnet.minecraft.class_1530",
+        "net.minecraft.class_1297",
+        "net.minecraft.class_238"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "lithium-fabric-mc1.20.1-0.11.4.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "lithium",
+      "name": "Lithium",
+      "version": "0.11.4",
+      "declaredMcVersions": [
+        "1.20.1"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "me.jellysquid.mods.lithium.common.LithiumMod"
+      ],
+      "mixinConfigs": [
+        "lithium.mixins.json"
+      ],
+      "classCount": 529,
+      "minecraftRefCount": 228,
+      "minecraftRefSample": [
+        "net.minecraft.class_1263",
+        "net.minecraft.class_2371",
+        "net.minecraft.class_2371<Lnet.minecraft.class_1799",
+        "net.minecraft.class_6032",
+        "net.minecraft.class_6032<TT",
+        "net.minecraft.class_1309"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "lithium-fabric-mc1.20.4-0.12.1.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "lithium",
+      "name": "Lithium",
+      "version": "0.12.1",
+      "declaredMcVersions": [
+        "1.20.4"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "me.jellysquid.mods.lithium.common.LithiumMod"
+      ],
+      "mixinConfigs": [
+        "lithium.mixins.json"
+      ],
+      "classCount": 530,
+      "minecraftRefCount": 221,
+      "minecraftRefSample": [
+        "net.minecraft.class_1263",
+        "net.minecraft.class_2371",
+        "net.minecraft.class_2371<Lnet.minecraft.class_1799",
+        "net.minecraft.class_6032",
+        "net.minecraft.class_6032<TT",
+        "net.minecraft.class_7"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "memoryleakfix-fabric-1.17+-1.1.5.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "memoryleakfix",
+      "name": "Memory Leak Fix",
+      "version": "1.1.5",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric"
+      ],
+      "mixinConfigs": [
+        "memoryleakfix.mixins.json",
+        "memoryleakfix-fabric.mixins.json"
+      ],
+      "classCount": 28,
+      "minecraftRefCount": 11,
+      "minecraftRefSample": [
+        "net.minecraft.class_4095",
+        "net.minecraft.class_4095<*>",
+        "net.minecraft.class_1297",
+        "net.minecraft.class_239",
+        "net.minecraft.class_1642",
+        "net.minecraft.class_1412"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "memoryleakfix-fabric-pre1.17-1.1.5.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "memoryleakfix",
+      "name": "Memory Leak Fix",
+      "version": "1.1.5",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [
+        "ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric"
+      ],
+      "mixinConfigs": [
+        "memoryleakfix-16.mixins.json",
+        "memoryleakfix-fabric.mixins.json"
+      ],
+      "classCount": 26,
+      "minecraftRefCount": 11,
+      "minecraftRefSample": [
+        "net.minecraft.class_1297",
+        "net.minecraft.class_239",
+        "net.minecraft.class_4095",
+        "net.minecraft.class_4095<*>",
+        "net.minecraft.class_1642",
+        "net.minecraft.class_1412"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "nexus-verifier.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "nexus-verifier",
+      "name": "Nexus Cross-Version Verifier",
+      "version": "1.0.0",
+      "declaredMcVersions": [
+        "1.16.5"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "nexus.verifier.NexusVerifierMod"
+      ],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 2,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.block.Block",
+        "net.minecraft.world.level.material.Material"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "cross-version getMaterial() translation verified: nexus.verifier.NexusVerifierMod -> NexusMod.onNexusLoad OK: host=java=21.0.13.1 (NexusTranslationEngine active)\nstone: getMaterial() -> STONE expected STONE [ OK]\ndirt: getMaterial() -> DIRT expected DIRT [ OK]\nsand: getMaterial() -> SAND expected SAND [ OK]\nglass: getMaterial() -> GLASS expected GLASS [ OK]\nwhite_wool: getMaterial() -> WOOL expected WOOL [ OK]\noak_leaves: getMaterial() -> LEAVES expected LEAVES [ OK]\noak_log: getMaterial() -> WOOD expected WOOD [ OK]\noak_planks: getMaterial() -> WOOD expected WOOD [ OK]\nwater: getMaterial() -> WATER expected WATER [ OK]\nlava: getMaterial() -> LAVA expected LAVA [ OK]\nice: getMaterial() -> ICE expected ICE [ OK]\n",
+      "quarantined": true
+    },
+    {
+      "file": "noisium-fabric-2.3.0+mc1.20-1.20.1.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "noisium",
+      "name": "Noisium",
+      "version": "2.3.0+mc1.20-1.20.1",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.20 <=1.20.1"
+      ],
+      "entrypoints": [
+        "io.github.steveplays28.noisium.fabric.NoisiumFabric"
+      ],
+      "mixinConfigs": [
+        "noisium-common.mixins.json"
+      ],
+      "classCount": 12,
+      "minecraftRefCount": 10,
+      "minecraftRefSample": [
+        "net.minecraft.class_6910$class_6912",
+        "net.minecraft.class_2680",
+        "net.minecraft.class_7522",
+        "net.minecraft.class_7522<Lnet.minecraft.class_6880<Lnet.minecraft.class_1959",
+        "net.minecraft.class_6780",
+        "net.minecraft.class_6544$class_6552"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "io.github.steveplays28.noisium.fabric.NoisiumFabric -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "noisium",
+      "name": "Noisium",
+      "version": "2.3.0+mc1.20.2-1.20.4",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        ">=1.20.2 <=1.20.4"
+      ],
+      "entrypoints": [
+        "io.github.steveplays28.noisium.fabric.NoisiumFabric"
+      ],
+      "mixinConfigs": [
+        "noisium-common.mixins.json"
+      ],
+      "classCount": 12,
+      "minecraftRefCount": 10,
+      "minecraftRefSample": [
+        "net.minecraft.class_6910$class_6912",
+        "net.minecraft.class_2680",
+        "net.minecraft.class_7522",
+        "net.minecraft.class_7522<Lnet.minecraft.class_6880<Lnet.minecraft.class_1959",
+        "net.minecraft.class_6780",
+        "net.minecraft.class_6544$class_6552"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "io.github.steveplays28.noisium.fabric.NoisiumFabric -> onInitialize OK",
+      "quarantined": true
+    },
+    {
+      "file": "qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar",
+      "ecosystem": "quilt",
+      "source": "quilt.mod.json",
+      "modId": "quilted_fabric_api",
+      "name": "quilted_fabric_api",
+      "version": "7.7.0+0.92.2-1.20.1",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 0,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "sodium-fabric-0.5.13+mc1.20.1.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "sodium",
+      "name": "Sodium",
+      "version": "0.5.13+mc1.20.1",
+      "declaredMcVersions": [
+        "1.20.1"
+      ],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "sodium.mixins.json"
+      ],
+      "classCount": 511,
+      "minecraftRefCount": 144,
+      "minecraftRefSample": [
+        "net.minecraft.class_3262",
+        "net.minecraft.class_3300",
+        "net.minecraft.class_5250",
+        "net.minecraft.class_2960",
+        "net.minecraft.class_7367",
+        "com.mojang.serialization.Codec"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "sodium-fabric-0.5.8+mc1.20.4.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "sodium",
+      "name": "Sodium",
+      "version": "0.5.8+mc1.20.4",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "sodium.mixins.json"
+      ],
+      "classCount": 478,
+      "minecraftRefCount": 147,
+      "minecraftRefSample": [
+        "net.minecraft.class_3262",
+        "net.minecraft.class_3300",
+        "net.minecraft.class_5250",
+        "net.minecraft.class_2960",
+        "net.minecraft.class_7367",
+        "com.mojang.serialization.Codec"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "starlight-1.1.2+fabric.dbc156f.jar",
+      "ecosystem": "fabric",
+      "source": "fabric.mod.json",
+      "modId": "starlight",
+      "name": "Starlight",
+      "version": "1.1.2+fabric.dbc156f",
+      "declaredMcVersions": [
+        "1.20.*"
+      ],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [
+        "starlight.mixins.json"
+      ],
+      "classCount": 33,
+      "minecraftRefCount": 56,
+      "minecraftRefSample": [
+        "net.minecraft.class_2338$class_2339",
+        "net.minecraft.class_1937",
+        "net.minecraft.class_2791",
+        "net.minecraft.class_2823",
+        "net.minecraft.class_1922",
+        "net.minecraft.class_5269"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "quarantined": true
+    },
+    {
+      "file": "Chunky-1.3.146.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "Chunky",
+      "name": "Chunky",
+      "version": "1.3.146",
+      "declaredMcVersions": [
+        "1.13"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "org.popcraft.chunky.ChunkyBukkit"
+      ],
+      "mixinConfigs": [],
+      "classCount": 137,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/chunky] registered into host Brigadier (round harness dispatches them via console)",
+      "quarantined": true
+    },
+    {
+      "file": "Chunky-Bukkit-1.4.40.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "Chunky",
+      "name": "Chunky",
+      "version": "1.4.40",
+      "declaredMcVersions": [
+        "1.13"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "org.popcraft.chunky.ChunkyBukkit"
+      ],
+      "mixinConfigs": [],
+      "classCount": 137,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/chunky] registered into host Brigadier (round harness dispatches them via console)",
+      "quarantined": true
+    },
+    {
+      "file": "CoreProtect-CE-25.0.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "CoreProtect",
+      "name": "CoreProtect",
+      "version": "25.0",
+      "declaredMcVersions": [
+        "1.16"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.coreprotect.CoreProtect"
+      ],
+      "mixinConfigs": [],
+      "classCount": 6952,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: VerifyError: Bad type on operand stack | nexus-probe-CoreProtect//net.coreprotect.services.VersionCheckService.performVersionChecks(VersionCheckService.java:76) | nexus-probe-CoreProtect//net.coreprotect.services.PluginInitializationService.initializePlugin(PluginInitializationService.java:53) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onEnable(CoreProtect.java:47) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:36)",
+      "quarantined": true
+    },
+    {
+      "file": "Literally-Nothing.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "LiterallyNothing",
+      "name": "LiterallyNothing",
+      "version": "1.0.6",
+      "declaredMcVersions": [
+        "1.2"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "online.zx_spectrum.LiterallyNothing"
+      ],
+      "mixinConfigs": [],
+      "classCount": 1,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "onEnable executed; no commands declared in plugin.yml",
+      "quarantined": true
+    },
+    {
+      "file": "LuckPerms-Bukkit-5.5.95.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "LuckPerms",
+      "name": "LuckPerms",
+      "version": "5.5.95",
+      "declaredMcVersions": [
+        "1.13"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "me.lucko.luckperms.bukkit.loader.BukkitLoaderPlugin"
+      ],
+      "mixinConfigs": [],
+      "classCount": 245,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: NoSuchMethodError: 'void org.bukkit.plugin.PluginManager.registerEvent(java.lang.Class, org.bukkit.event.Listener, org.bukkit.event.EventPriority, org.bukkit.plugin.EventExecutor, | me.lucko.luckperms.lib.adventure.platform.bukkit.BukkitAudiencesImpl.registerEvent(BukkitAudiencesImpl.java:218) | me.lucko.luckperms.lib.adventure.platform.bukkit.BukkitAudiencesImpl.<init>(BukkitAudiencesImpl.java:97) | me.lucko.luckperms.lib.adventure.platform.bukkit.BukkitAudiencesImpl$Builder.lambda$build$1(BukkitAudiencesImpl.java:163) | java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228)",
+      "quarantined": true
+    },
+    {
+      "file": "ServerRedirect-Plugin-1.4.3.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "ServerRedirect",
+      "name": "ServerRedirect",
+      "version": "Plugin-1.4.3",
+      "declaredMcVersions": [
+        "1.13"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "net.kaikk.mc.serverredirect.bukkit.ServerRedirect"
+      ],
+      "mixinConfigs": [],
+      "classCount": 47,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/serverredirect,fallbackserver,ifplayercanredirect,ifplayercannotredirect] registered into host Brigadier (round harness dispatches them via console)",
+      "quarantined": true
+    },
+    {
+      "file": "worldedit-bukkit-7.2.20.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "WorldEdit",
+      "name": "WorldEdit",
+      "version": "7.2.20+6667-f0f1e66",
+      "declaredMcVersions": [
+        "1.13"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "com.sk89q.worldedit.bukkit.WorldEditPlugin"
+      ],
+      "mixinConfigs": [],
+      "classCount": 3298,
+      "minecraftRefCount": 185,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.block.state.properties.IBlockState",
+        "net.minecraft.server.dedicated.DedicatedServer",
+        "net.minecraft.server.level.progress.WorldLoadListener",
+        "net.minecraft.world.level.ChunkCoordIntPair",
+        "net.minecraft.world.level.chunk.ChunkStatus",
+        "net.minecraft.world.level.biome.BiomeBase"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:96) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:112) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)",
+      "quarantined": true
+    },
+    {
+      "file": "worldedit-bukkit-7.3.10-beta-01.jar",
+      "ecosystem": "bukkit",
+      "source": "plugin.yml",
+      "modId": "WorldEdit",
+      "name": "WorldEdit",
+      "version": "7.3.10-beta-01+cb9fd58",
+      "declaredMcVersions": [
+        "1.2"
+      ],
+      "versionRanges": [],
+      "entrypoints": [
+        "com.sk89q.worldedit.bukkit.WorldEditPlugin"
+      ],
+      "mixinConfigs": [],
+      "classCount": 3170,
+      "minecraftRefCount": 60,
+      "minecraftRefSample": [
+        "net.minecraft.nbt.NBTTagCompound",
+        "net.minecraft.util.RandomSource",
+        "net.minecraft.core.Holder<Lnet.minecraft.world.level.biome.BiomeBase",
+        "net.minecraft.world.level.block.entity.TileEntity",
+        "net.minecraft.world.entity.Entity",
+        "net.minecraft.world.level.World"
+      ],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:96) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:111) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-6.0.0.28.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.16.4,)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 6,
+      "minecraftRefCount": 33,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraftforge.registries.DeferredRegister",
+        "net.minecraftforge.registries.DeferredRegister<Lnet.minecraft.entity.EntityType<*>",
+        "net.minecraftforge.fml.RegistryObject",
+        "net.minecraftforge.fml.RegistryObject<Lnet.minecraft.entity.EntityType<Lcom.blamejared.clumps.entities.EntityXPOrbBig",
+        "net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-forge-1.19.2-9.0.0+14.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.19,)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 13,
+      "minecraftRefCount": 14,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "net.minecraftforge.eventbus.api.Event",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IValueEvent"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 15,
+      "minecraftRefCount": 15,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "net.minecraftforge.eventbus.api.Event",
+        "net.minecraft.world.entity.Entity",
+        "net.minecraft.world.item.ItemStack"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-forge-1.20.4-15.0.0.2.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "15.0.0.2",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.4]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 15,
+      "minecraftRefCount": 15,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "net.minecraftforge.eventbus.api.Event",
+        "net.minecraft.world.entity.Entity",
+        "net.minecraft.world.item.ItemStack"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-neoforge-1.20.2-13.0.0.6.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "13.0.0.6",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.2]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 15,
+      "minecraftRefCount": 13,
+      "minecraftRefSample": [
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IValueEvent",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IRepairEvent",
+        "net.minecraft.world.item.ItemStack"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-neoforge-1.20.4-15.0.0.2.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "15.0.0.2",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.4]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 15,
+      "minecraftRefCount": 13,
+      "minecraftRefSample": [
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IValueEvent",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IRepairEvent",
+        "net.minecraft.world.item.ItemStack"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "19.0.0.1",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.21.1]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 15,
+      "minecraftRefCount": 15,
+      "minecraftRefSample": [
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.world.entity.ExperienceOrb",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IValueEvent",
+        "com.mojang.datafixers.util.Either<Lcom.blamejared.clumps.api.events.IRepairEvent",
+        "net.minecraft.world.item.ItemStack"
+      ],
+      "modAnnotatedClasses": [
+        "com.blamejared.clumps.Clumps"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "Jade-1.20.1-Forge-11.13.4.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "jade",
+      "name": "Jade",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 242,
+      "minecraftRefCount": 141,
+      "minecraftRefSample": [
+        "net.minecraft.client.KeyMapping",
+        "net.minecraft.client.gui.screens.Screen",
+        "net.minecraft.world.item.ItemStack",
+        "net.minecraft.world.item.TooltipFlag",
+        "net.minecraft.world.phys.HitResult",
+        "net.minecraft.client.renderer.Rect2i"
+      ],
+      "modAnnotatedClasses": [
+        "snownee.jade.util.CommonProxy"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | ",
+      "quarantined": true
+    },
+    {
+      "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "jade",
+      "name": "Jade",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 308,
+      "minecraftRefCount": 176,
+      "minecraftRefSample": [
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.core.Direction",
+        "net.minecraft.network.chat.MutableComponent",
+        "net.minecraft.core.Vec3i",
+        "net.minecraft.network.chat.Component",
+        "net.minecraft.core.BlockPos"
+      ],
+      "modAnnotatedClasses": [
+        "snownee.jade.util.CommonProxy"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | ",
+      "quarantined": true
+    },
+    {
+      "file": "Mekanism-1.20.1-10.4.16.80.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "mekanism",
+      "name": "Mekanism",
+      "version": "10.4.16",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.1]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 3141,
+      "minecraftRefCount": 828,
+      "minecraftRefSample": [
+        "net.minecraftforge.fluids.capability.IFluidHandler$FluidAction",
+        "net.minecraft.world.level.ChunkPos",
+        "net.minecraft.resources.ResourceKey",
+        "net.minecraft.resources.ResourceKey<Lnet.minecraft.world.level.Level",
+        "net.minecraft.world.entity.Entity",
+        "net.minecraft.core.Vec3i"
+      ],
+      "modAnnotatedClasses": [
+        "mekanism.common.Mekanism"
+      ],
+      "eventBusSubscriberClasses": [
+        "mekanism.client.ClientRegistration",
+        "mekanism.client.render.MekanismRenderer",
+        "mekanism.client.render.MekanismShaders",
+        "mekanism.client.sound.SoundHandler",
+        "mekanism.common.recipe.MekanismRecipeType"
+      ],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: class mekanism.common.item.predicate.CustomItemPredicate cannot inherit from final class cc | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | ",
+      "quarantined": true
+    },
+    {
+      "file": "Mekanism-1.21.1-10.7.20.86.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "mekanism",
+      "name": "Mekanism",
+      "version": "10.7.20",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.21.1]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 2978,
+      "minecraftRefCount": 955,
+      "minecraftRefSample": [
+        "net.minecraft.client.resources.model.BakedModel",
+        "net.minecraft.world.entity.EntityType",
+        "net.minecraft.client.renderer.entity.LivingEntityRenderer",
+        "net.minecraft.client.renderer.entity.EntityRendererProvider$Context",
+        "net.minecraft.world.entity.EntityType<*>",
+        "net.minecraft.client.renderer.entity.LivingEntityRenderer<TLIVING"
+      ],
+      "modAnnotatedClasses": [
+        "mekanism.client.MekanismClient",
+        "mekanism.common.Mekanism"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | ",
+      "quarantined": true
+    },
+    {
+      "file": "Patchouli-1.20.1-85-FORGE.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "patchouli",
+      "name": "Patchouli",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.1,1.21)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 196,
+      "minecraftRefCount": 152,
+      "minecraftRefSample": [
+        "net.minecraftforge.eventbus.api.Event",
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.client.gui.screens.Screen",
+        "net.minecraft.client.gui.GuiGraphics",
+        "net.minecraft.world.level.Level",
+        "net.minecraft.network.chat.Style"
+      ],
+      "modAnnotatedClasses": [
+        "vazkii.patchouli.forge.common.ForgeModInitializer"
+      ],
+      "eventBusSubscriberClasses": [
+        "vazkii.patchouli.forge.client.ForgeClientInitializer",
+        "vazkii.patchouli.forge.common.ForgeModInitializer"
+      ],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: vazkii.patchouli.forge.common.ForgeModInitializer (instance real); EventBusSubscriber classes=2; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "appleskin-forge-mc1.20.1-2.5.1.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "appleskin",
+      "name": "AppleSkin",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 29,
+      "minecraftRefCount": 30,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent",
+        "net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent",
+        "net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent",
+        "net.minecraftforge.common.ForgeConfigSpec$Builder",
+        "net.minecraftforge.common.ForgeConfigSpec$BooleanValue"
+      ],
+      "modAnnotatedClasses": [
+        "squeek.appleskin.AppleSkin"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoSuchMethodError: 'void net.minecraftforge.common.ForgeConfigSpec.setConfig(com.electronwill.nightconfig.core.CommentedConfig)' | nexus-probe-appleskin//squeek.appleskin.ModConfig.init(ModConfig.java:20) | nexus-probe-appleskin//squeek.appleskin.AppleSkin.<init>(AppleSkin.java:36) | ",
+      "quarantined": true
+    },
+    {
+      "file": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "appleskin",
+      "name": "AppleSkin",
+      "version": "${file.jarVersion}",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 36,
+      "minecraftRefCount": 21,
+      "minecraftRefSample": [
+        "net.minecraft.network.protocol.common.custom.CustomPacketPayload",
+        "net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type",
+        "net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<Lsqueek.appleskin.network.MessageExhaustionSync",
+        "net.minecraft.network.codec.StreamCodec",
+        "net.minecraft.network.codec.StreamCodec<Lnet.minecraft.network.RegistryFriendlyByteBuf",
+        "net.minecraft.network.protocol.common.custom.CustomPacketPayload$Type<+Lnet.minecraft.network.protocol.common.custom.CustomPacketPayload"
+      ],
+      "modAnnotatedClasses": [
+        "squeek.appleskin.AppleSkin"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoSuchMethodError: 'void net.neoforged.fml.ModContainer.registerConfig(net.neoforged.fml.config.ModConfig$Type, net.neoforged.fml.config.IConfigSpec)' | nexus-probe-appleskin//squeek.appleskin.AppleSkin.<init>(AppleSkin.java:35) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | ",
+      "quarantined": true
+    },
+    {
+      "file": "architectury-9.2.14-forge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "architectury",
+      "name": "Architectury",
+      "version": "9.2.14",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20,)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 382,
+      "minecraftRefCount": 348,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.block.LiquidBlock",
+        "net.minecraft.world.level.block.state.BlockBehaviour$Properties",
+        "net.minecraft.world.level.block.state.StateDefinition$Builder",
+        "net.minecraft.world.level.block.state.StateDefinition$Builder<Lnet.minecraft.world.level.material.Fluid",
+        "net.minecraft.world.level.material.FluidState",
+        "net.minecraftforge.fluids.ForgeFlowingFluid"
+      ],
+      "modAnnotatedClasses": [
+        "dev.architectury.forge.ArchitecturyForge"
+      ],
+      "eventBusSubscriberClasses": [
+        "dev.architectury.networking.forge.NetworkManagerImpl",
+        "dev.architectury.registry.client.keymappings.forge.KeyMappingRegistryImpl",
+        "dev.architectury.registry.client.particle.forge.ParticleProviderRegistryImpl",
+        "dev.architectury.registry.forge.CreativeTabRegistryImpl",
+        "dev.architectury.registry.forge.ReloadListenerRegistryImpl",
+        "dev.architectury.registry.level.entity.trade.forge.TradeRegistryImpl"
+      ],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: dev.architectury.forge.ArchitecturyForge (instance real); EventBusSubscriber classes=6; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "balm-forge-1.20.1-7.3.44.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "balm",
+      "name": "Balm",
+      "version": "7.3.44",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20,1.21)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 403,
+      "minecraftRefCount": 302,
+      "minecraftRefSample": [
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.server.packs.resources.PreparableReloadListener",
+        "net.minecraft.world.level.Level",
+        "net.minecraft.util.RandomSource",
+        "net.minecraft.core.BlockPos",
+        "net.minecraft.core.Holder"
+      ],
+      "modAnnotatedClasses": [
+        "net.blay09.mods.balm.forge.ForgeBalm"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.ExceptionInInitializerError: null | nexus-probe-balm//net.blay09.mods.balm.forge.ForgeBalm.<init>(ForgeBalm.java:32) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.util.NoSuchElementException: No value present | java.base/java.util.Optional.orElseThrow(Optional.java:377) | nexus-probe-balm//net.blay09.mods.balm.api.BalmRuntimeSpi.create(BalmRuntimeSpi.java:8) | ",
+      "quarantined": true
+    },
+    {
+      "file": "balm-neoforge-1.21.1-21.0.68.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "balm",
+      "name": "Balm",
+      "version": "21.0.68",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.21.1,)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 578,
+      "minecraftRefCount": 266,
+      "minecraftRefSample": [
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.server.packs.resources.PreparableReloadListener",
+        "net.minecraft.world.level.Level",
+        "net.minecraft.util.RandomSource",
+        "net.minecraft.core.BlockPos",
+        "net.minecraft.core.Holder"
+      ],
+      "modAnnotatedClasses": [
+        "net.blay09.mods.balm.neoforge.NeoForgeBalm",
+        "net.blay09.mods.balm.neoforge.client.NeoForgeBalmClient"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | ",
+      "quarantined": true
+    },
+    {
+      "file": "cloth-config-11.1.165-forge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "cloth_config",
+      "name": "Cloth Config v10 API",
+      "version": "11.1.165",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 633,
+      "minecraftRefCount": 46,
+      "minecraftRefSample": [
+        "net.minecraft.client.gui.GuiGraphics",
+        "net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority",
+        "net.minecraft.client.gui.narration.NarrationElementOutput",
+        "net.minecraft.world.item.ItemStack",
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraftforge.api.distmarker.OnlyIn"
+      ],
+      "modAnnotatedClasses": [
+        "me.shedaniel.clothconfig.ClothConfigForge"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.shedaniel.clothconfig.ClothConfigForge (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "create-1.20.1-6.0.8.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "create",
+      "name": "Create",
+      "version": "6.0.8",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.1]"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 2687,
+      "minecraftRefCount": 1006,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.material.Fluid",
+        "net.minecraft.world.level.block.WeatheringCopper$WeatherState",
+        "net.minecraft.world.level.block.Block",
+        "net.minecraft.world.level.block.state.BlockBehaviour$Properties",
+        "net.minecraft.world.item.Item$Properties",
+        "net.minecraft.world.level.block.state.BlockState"
+      ],
+      "modAnnotatedClasses": [
+        "com.simibubi.create.Create"
+      ],
+      "eventBusSubscriberClasses": [
+        "com.simibubi.create.AllCreativeModeTabs",
+        "com.simibubi.create.AllKeys",
+        "com.simibubi.create.compat.trainmap.TrainMapEvents",
+        "com.simibubi.create.content.contraptions.ContraptionHandlerClient",
+        "com.simibubi.create.content.contraptions.glue.SuperGlueHandler",
+        "com.simibubi.create.content.contraptions.glue.SuperGlueItem",
+        "com.simibubi.create.content.contraptions.minecart.CouplingHandler",
+        "com.simibubi.create.content.contraptions.minecart.MinecartCouplingItem",
+        "com.simibubi.create.content.contraptions.mounted.CartAssemblerBlockEntity",
+        "com.simibubi.create.content.contraptions.mounted.MinecartContraptionItem",
+        "com.simibubi.create.content.equipment.armor.CardboardArmorHandler",
+        "com.simibubi.create.content.equipment.armor.CardboardArmorHandlerClient",
+        "com.simibubi.create.content.equipment.armor.DivingBootsItem",
+        "com.simibubi.create.content.equipment.armor.DivingHelmetItem",
+        "com.simibubi.create.content.equipment.armor.NetheriteBacktankFirstPersonRenderer",
+        "com.simibubi.create.content.equipment.armor.NetheriteDivingHandler",
+        "com.simibubi.create.content.equipment.bell.HauntedBellPulser",
+        "com.simibubi.create.content.equipment.clipboard.ClipboardValueSettingsHandler",
+        "com.simibubi.create.content.equipment.extendoGrip.ExtendoGripItem",
+        "com.simibubi.create.content.equipment.extendoGrip.ExtendoGripRenderHandler",
+        "com.simibubi.create.content.equipment.symmetryWand.SymmetryHandler",
+        "com.simibubi.create.content.equipment.tool.CardboardSwordItem",
+        "com.simibubi.create.content.equipment.wrench.WrenchEventHandler",
+        "com.simibubi.create.content.equipment.zapper.ZapperInteractionHandler",
+        "com.simibubi.create.content.fluids.FluidBottleItemHook",
+        "com.simibubi.create.content.fluids.FluidReactions",
+        "com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorConnectionHandler",
+        "com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorInteractionHandler",
+        "com.simibubi.create.content.kinetics.crank.ValveHandleBlock",
+        "com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity",
+        "com.simibubi.create.content.kinetics.deployer.DeployerFakePlayer",
+        "com.simibubi.create.content.kinetics.deployer.ManualApplicationRecipe",
+        "com.simibubi.create.content.kinetics.mechanicalArm.ArmInteractionPointHandler",
+        "com.simibubi.create.content.kinetics.mechanicalArm.ArmItem",
+        "com.simibubi.create.content.logistics.box.PackageClientInteractionHandler",
+        "com.simibubi.create.content.logistics.depot.EjectorItem",
+        "com.simibubi.create.content.logistics.depot.EjectorTargetHandler",
+        "com.simibubi.create.content.logistics.funnel.FunnelItem",
+        "com.simibubi.create.content.logistics.itemHatch.ItemHatchHandler",
+        "com.simibubi.create.content.logistics.stockTicker.StockTickerInteractionHandler",
+        "com.simibubi.create.content.processing.burner.BlazeBurnerHandler",
+        "com.simibubi.create.content.redstone.displayLink.ClickToLinkBlockItem",
+        "com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockItem",
+        "com.simibubi.create.content.redstone.link.LinkHandler",
+        "com.simibubi.create.content.trains.schedule.ScheduleItemEntityInteraction",
+        "com.simibubi.create.content.trains.track.TrackBlockItem",
+        "com.simibubi.create.content.trains.track.TrackBlockOutline",
+        "com.simibubi.create.foundation.block.ItemUseOverrides",
+        "com.simibubi.create.foundation.blockEntity.behaviour.ValueSettingsInputHandler",
+        "com.simibubi.create.foundation.blockEntity.behaviour.edgeInteraction.EdgeInteractionHandler",
+        "com.simibubi.create.foundation.events.ClientEvents$ModBusEvents",
+        "com.simibubi.create.foundation.events.ClientEvents",
+        "com.simibubi.create.foundation.events.CommonEvents$ModBusEvents",
+        "com.simibubi.create.foundation.events.CommonEvents",
+        "com.simibubi.create.foundation.events.InputEvents",
+        "com.simibubi.create.foundation.recipe.AllIngredients",
+        "com.simibubi.create.foundation.render.RenderTypes$Shaders",
+        "com.simibubi.create.impl.registry.CreateRegistriesImpl",
+        "com.simibubi.create.infrastructure.RemapHelper",
+        "com.simibubi.create.infrastructure.config.AllConfigs",
+        "com.simibubi.create.infrastructure.gametest.CreateGameTests",
+        "com.simibubi.create.infrastructure.gui.OpenCreateMenuButton$OpenConfigButtonHandler"
+      ],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | ",
+      "quarantined": true
+    },
+    {
+      "file": "create-1.21.1-6.0.10.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "create",
+      "name": "Create",
+      "version": "6.0.10",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 2692,
+      "minecraftRefCount": 985,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.block.state.properties.WoodType",
+        "net.minecraft.tags.TagKey",
+        "net.minecraft.tags.TagKey<Lnet.minecraft.world.item.crafting.RecipeSerializer<*>",
+        "net.minecraft.world.item.crafting.RecipeSerializer",
+        "net.minecraft.world.item.crafting.RecipeSerializer<*>",
+        "net.minecraft.core.Holder"
+      ],
+      "modAnnotatedClasses": [
+        "com.simibubi.create.Create",
+        "com.simibubi.create.CreateClient"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | ",
+      "quarantined": true
+    },
+    {
+      "file": "curios-neoforge-9.6.1+1.21.1.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "curios",
+      "name": "Curios API",
+      "version": "9.6.1+1.21.1",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.21, 1.22)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 150,
+      "minecraftRefCount": 170,
+      "minecraftRefSample": [
+        "net.minecraft.client.resources.PlayerSkin$Model",
+        "net.minecraft.server.packs.resources.SimplePreparableReloadListener",
+        "net.minecraft.server.packs.resources.ResourceManager",
+        "net.minecraft.util.profiling.ProfilerFiller",
+        "com.mojang.datafixers.util.Pair<Ljava.lang.Long",
+        "net.minecraft.world.entity.LivingEntity"
+      ],
+      "modAnnotatedClasses": [
+        "top.theillusivec4.curios.Curios"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.VerifyError: Bad type on operand stack | nexus-probe-curios//top.theillusivec4.curios.Curios.<init>(Curios.java:96) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | ",
+      "quarantined": true
+    },
+    {
+      "file": "jei-1.20.1-forge-15.75.0.244.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "jei",
+      "name": "Just Enough Items",
+      "version": "15.75.0.244",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.1, 1.20.2)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 3669,
+      "minecraftRefCount": 212,
+      "minecraftRefSample": [
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.world.item.ItemStack",
+        "net.minecraft.world.item.Item",
+        "net.minecraft.MethodsReturnNonnullByDefault",
+        "net.minecraftforge.fluids.FluidStack",
+        "net.minecraft.world.level.material.Fluid"
+      ],
+      "modAnnotatedClasses": [
+        "mezz.jei.forge.JustEnoughItems"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/minecraftforge/server/permission/nodes/PermissionDynamicContextKey | nexus-probe-jei//mezz.jei.forge.platform.ServerHelper.<clinit>(ServerHelper.java:13) | nexus-probe-jei//mezz.jei.forge.JustEnoughItems.<init>(JustEnoughItems.java:26) <- java.lang.ClassNotFoundException: net.minecraftforge.server.permission.nodes.PermissionDynamicContextKey | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:285) | ",
+      "quarantined": true
+    },
+    {
+      "file": "spark-1.10.124-neoforge.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.124",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1625,
+      "minecraftRefCount": 31,
+      "minecraftRefSample": [
+        "net.minecraft.world.level.GameRules$GameRuleTypeVisitor",
+        "net.minecraft.server.level.ServerLevel",
+        "net.minecraft.world.level.GameRules$Key",
+        "net.minecraft.world.level.GameRules$Type",
+        "net.minecraft.world.level.GameRules$Value<TT",
+        "net.minecraft.world.level.GameRules$Key<TT"
+      ],
+      "modAnnotatedClasses": [
+        "me.lucko.spark.neoforge.NeoForgeSparkMod"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "spark-1.10.37-forge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.37",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1212,
+      "minecraftRefCount": 42,
+      "minecraftRefSample": [
+        "net.minecraft.client.Minecraft",
+        "net.minecraft.server.MinecraftServer",
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraftforge.fml.ModContainer",
+        "net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent",
+        "net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent"
+      ],
+      "modAnnotatedClasses": [
+        "me.lucko.spark.forge.ForgeSparkMod"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "spark-1.10.58-forge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.58",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1306,
+      "minecraftRefCount": 42,
+      "minecraftRefSample": [
+        "net.minecraft.commands.CommandSource",
+        "net.minecraft.server.packs.repository.PackRepository",
+        "net.minecraft.server.packs.repository.PackSource",
+        "net.minecraft.server.MinecraftServer",
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraftforge.fml.ModContainer"
+      ],
+      "modAnnotatedClasses": [
+        "me.lucko.spark.forge.ForgeSparkMod"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "spark-1.10.61-neoforge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.61",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1306,
+      "minecraftRefCount": 25,
+      "minecraftRefSample": [
+        "com.mojang.brigadier.Command",
+        "com.mojang.brigadier.suggestion.SuggestionProvider",
+        "net.minecraft.client.Minecraft",
+        "com.mojang.brigadier.context.CommandContext",
+        "com.mojang.brigadier.context.CommandContext<Lnet.minecraft.commands.CommandSourceStack",
+        "com.mojang.brigadier.exceptions.CommandSyntaxException"
+      ],
+      "modAnnotatedClasses": [
+        "me.lucko.spark.neoforge.NeoForgeSparkMod"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "quarantined": true
+    },
+    {
+      "file": "supplementaries-1.20-3.1.45-forge.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "supplementaries",
+      "name": "Supplementaries",
+      "version": "1.20-3.1.45",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20.1,1.20.2)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1106,
+      "minecraftRefCount": 706,
+      "minecraftRefSample": [
+        "net.minecraft.world.entity.player.Player",
+        "net.minecraft.network.chat.Component",
+        "net.minecraft.world.item.MobBucketItem",
+        "net.minecraft.world.entity.EntityType",
+        "net.minecraft.world.entity.EntityType<*>",
+        "net.minecraft.world.level.Level"
+      ],
+      "modAnnotatedClasses": [
+        "net.mehvahdjukaar.supplementaries.forge.SupplementariesForge"
+      ],
+      "eventBusSubscriberClasses": [
+        "net.mehvahdjukaar.supplementaries.client.renderers.forge.PicklePlayer",
+        "net.mehvahdjukaar.supplementaries.forge.RemapHandler",
+        "net.mehvahdjukaar.supplementaries.forge.SupplementariesForgeClient"
+      ],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.NoSuchFieldError: Class net.minecraftforge.registries.ForgeRegistries$Keys does not have member field 'ajg GLOBAL_LOOT_MODIFIER_SERIALIZERS' | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.forge.SupplementariesForge.<clinit>(SupplementariesForge.java:87) | java.base/java.lang.Class.forName0(Native Method) | ",
+      "quarantined": true
+    },
+    {
+      "file": "supplementaries-1.21.1-4.1.9-neoforge.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "supplementaries",
+      "name": "Supplementaries",
+      "version": "1.21.1-4.1.9",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "1.21.1"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 1250,
+      "minecraftRefCount": 810,
+      "minecraftRefSample": [
+        "net.minecraft.network.chat.Component",
+        "net.minecraft.world.item.BlockItem",
+        "net.minecraft.world.item.context.BlockPlaceContext",
+        "net.minecraft.world.InteractionResult",
+        "net.minecraft.world.entity.Entity",
+        "net.minecraft.world.level.block.entity.BlockEntity"
+      ],
+      "modAnnotatedClasses": [
+        "net.mehvahdjukaar.supplementaries.platform.SupplementariesForge"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.NoSuchFieldError: Class net.neoforged.neoforge.registries.NeoForgeRegistries$Keys does not have member field 'ajg GLOBAL_LOOT_MODIFIER_SERIALIZERS' | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.platform.SupplementariesForge.<clinit>(SupplementariesForge.java:28) | java.base/java.lang.Class.forName0(Native Method) | ",
+      "quarantined": true
+    },
+    {
+      "file": "waystones-forge-1.20.1-14.1.21.jar",
+      "ecosystem": "forge",
+      "source": "META-INF/mods.toml",
+      "modId": "waystones",
+      "name": "Waystones",
+      "version": "14.1.21",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.20,1.21)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 189,
+      "minecraftRefCount": 162,
+      "minecraftRefSample": [
+        "net.minecraftforge.fml.common.Mod",
+        "net.minecraft.world.entity.Entity",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lnet.blay09.mods.waystones.api.IWaystoneTeleportContext",
+        "com.mojang.datafixers.util.Either<Ljava.util.List<Lnet.minecraft.world.entity.Entity",
+        "net.minecraft.world.level.Level"
+      ],
+      "modAnnotatedClasses": [
+        "net.blay09.mods.waystones.ForgeWaystones"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/Balm | nexus-probe-waystones//net.blay09.mods.waystones.ForgeWaystones.<init>(ForgeWaystones.java:21) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.Balm | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:285) | ",
+      "quarantined": true
+    },
+    {
+      "file": "waystones-neoforge-1.21.1-21.1.48.jar",
+      "ecosystem": "neoforge",
+      "source": "META-INF/neoforge.mods.toml",
+      "modId": "waystones",
+      "name": "Waystones",
+      "version": "21.1.48",
+      "declaredMcVersions": [],
+      "versionRanges": [
+        "[1.21,)"
+      ],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 388,
+      "minecraftRefCount": 217,
+      "minecraftRefSample": [
+        "net.minecraft.world.entity.Entity",
+        "com.mojang.datafixers.util.Either",
+        "com.mojang.datafixers.util.Either<Lnet.blay09.mods.waystones.api.WaystoneTeleportContext",
+        "com.mojang.datafixers.util.Either<Ljava.util.List<Lnet.minecraft.world.entity.Entity",
+        "net.minecraft.world.level.Level",
+        "net.minecraft.core.BlockPos"
+      ],
+      "modAnnotatedClasses": [
+        "net.blay09.mods.waystones.NeoForgeWaystones",
+        "net.blay09.mods.waystones.client.NeoForgeWaystonesClient"
+      ],
+      "eventBusSubscriberClasses": [],
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/BalmRuntimeLoadContext | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.BalmRuntimeLoadContext | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:285) | ",
+      "quarantined": true
+    }
+  ]
+}

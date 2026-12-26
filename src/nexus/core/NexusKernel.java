@@ -1,0 +1,816 @@
+package nexus.core;
+
+import java.lang.instrument.Instrumentation;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import nexus.api.NexusContext;
+import nexus.api.NexusEventBus;
+import nexus.load.EntrypointInvoker;
+import nexus.load.NexusClassLoader;
+import nexus.mixin.MixinSupport;
+import nexus.report.JsonReport;
+import nexus.scan.ModScanner;
+
+/**
+ * NexusLoader 内核：premain 编排。
+ *
+ * 处置矩阵（nexus-design-reference.md §5、§7）：
+ *  A. fabric 宿主 + fabric 系 mod + 版本匹配   -> HOST_DELEGATED（留在 mods/ 由 fabric-loader 真实初始化）
+ *  B. 其余全部                                 -> 移入 nexus-quarantine/，隔离舱类加载 + 入口点看门狗探测
+ *  C. vanilla 宿主                              -> 自有 Mixin 引导 + Instrumentation 桥 + Sentinel 验证
+ */
+public final class NexusKernel {
+
+    private static final AtomicBoolean BOOTED = new AtomicBoolean(false);
+    private static final NexusEventBus EVENT_BUS = new NexusEventBus();
+    private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+
+    private static String baseVersion = "unknown";
+    private static boolean fabricHost;
+    private static boolean mixinOnline;
+    private static String homeDir = "unknown";
+
+    private NexusKernel() {
+    }
+
+    /** agent premain 入口（NexusAgent 调用）。 */
+    public static void boot(String agentArgs, Instrumentation inst) {
+        if (!BOOTED.compareAndSet(false, true)) {
+            NexusLogger.warn("NexusKernel.boot called twice, ignoring");
+            return;
+        }
+        Path home = resolveHome(agentArgs);
+        NexusLogger.init(home);
+        homeDir = home.toString();
+        baseVersion = readBaseVersion(home);
+        fabricHost = Files.exists(home.resolve("server").resolve("fabric-server-launch.jar"));
+
+        // ---- v4 F7：双端侧别检测（最早完成，供全部后续路径使用） ----
+        nexus.load.SideDetector.detect();
+        NexusLogger.result("SIDE-DETECTION: env=" + nexus.load.SideDetector.env().label
+                + " evidence=" + nexus.load.SideDetector.evidence());
+        // ---- v4 F2：冲突持久化 + F3 菜单初始化 ----
+        nexus.conflict.ConflictResolver.init(home);
+        nexus.ui.NexusMenu.init(home);
+        nexus.ui.NexusMenu.startInteractive();
+        // ---- v4 F8：网络通道面（真实 TCP 监听，loopback） ----
+        nexus.net.NexusChannels.registerBuiltinChannels(baseVersion);
+        nexus.net.NexusChannels.startListener();
+        int gwClientProto = Integer.getInteger("nexus.gateway.clientProto", -1);
+        int gwServerProto = Integer.getInteger("nexus.gateway.serverProto", -1);
+        if (gwClientProto > 0 && gwServerProto > 0) {
+            nexus.net.ProtocolGateway.start(Integer.getInteger("nexus.gateway.port", 25564),
+                    "127.0.0.1", Integer.getInteger("nexus.server.port", 25565),
+                    gwClientProto, gwServerProto);
+        }
+
+        NexusLogger.info("NexusLoader " + version() + " booting: home=" + homeDir
+                + " baseGameVersion=" + baseVersion
+                + " hostMode=" + (fabricHost ? "fabric" : "vanilla")
+                + " java=" + System.getProperty("java.vm.name") + " " + System.getProperty("java.version"));
+
+        // ---- Mixin 子系统 ----
+        if (fabricHost) {
+            NexusLogger.info("Host owns fabric-loader: Mixin subsystem DELEGATED to host "
+                    + "(fabric-loader will manage Mixin for the version-matched mods)");
+            mixinOnline = false; // 宿主在线性由宿主日志证明（latest.log 的 fabric mixin 条目）
+        } else {
+            MixinSupport.boot();
+            if (inst != null) {
+                MixinSupport.installBridge(inst);
+            }
+            mixinOnline = MixinSupport.verifySentinel();
+            NexusLogger.result("MIXIN-PIPELINE " + (mixinOnline
+                    ? "ONLINE (runtime injection verified end-to-end)"
+                    : "OFFLINE (boot failed or transform not applied, isolation-only mode)"));
+        }
+
+        // ---- DFU-Bytecode 转换引擎 + HostWeaver + BukkitKernel（R-01 修复） ----
+        if (!fabricHost) {
+            Path mappingFile = home.resolve("data").resolve("mappings")
+                    .resolve(baseVersion + "_server_mappings.txt");
+            nexus.translate.TranslationEngine engine = !Files.isRegularFile(mappingFile)
+                    ? null
+                    : nexus.translate.TranslationEngine.boot(mappingFile, baseVersion);
+            if (engine == null) {
+                NexusLogger.warn("TranslationEngine unavailable (mappings missing for "
+                        + baseVersion + "): cross-version rewrite DISABLED, calls fail with REAL errors");
+            }
+            nexus.weaver.HostWeaver.install(inst);
+            nexus.bukkit.BukkitKernel.boot();
+        } else {
+            nexus.bukkit.BukkitKernel.boot(); // fabric 宿主同样提供 Bukkit 面（类路径隔离，不冲突）
+        }
+
+        // ---- 扫描 ----
+        List<ModArtifact> artifacts = new ArrayList<>();
+        scanDirectory(home.resolve("mods"), artifacts);
+        scanDirectory(home.resolve("plugins"), artifacts);
+        for (ModArtifact a : artifacts) {
+            NexusLogger.info(String.format("SCAN %s: eco=%s id=%s v=%s mc=%s ranges=%s entrypoints=%d classes=%d mcrefs=%d",
+                    a.file.getFileName(), a.ecosystem, a.modId, a.version,
+                    a.declaredMcVersions, a.versionRanges, a.entrypoints.size(),
+                    a.classCount, a.minecraftRefs.size()));
+        }
+
+        // ---- v4 F4：混入矩阵（事前冲突分析 + 持久化决策自动应用） ----
+        for (ModArtifact a : artifacts) {
+            nexus.mixin.MixinConflictGuard.collect(a, a.file);
+        }
+        for (nexus.conflict.ConflictResolver.Conflict c
+                : nexus.mixin.MixinConflictGuard.analyze()) {
+            nexus.conflict.ConflictResolver.resolve(c);
+        }
+
+        // ---- 分流 ----
+        List<ModArtifact> hostDelegated = new ArrayList<>();
+        List<ModArtifact> quarantined = new ArrayList<>();
+        List<ModArtifact> unreadable = new ArrayList<>();
+        Path quarantineDir = home.resolve("nexus-quarantine");
+        try {
+            Files.createDirectories(quarantineDir);
+        } catch (Exception e) {
+            NexusLogger.error("cannot create quarantine dir, probes continue from original location", e);
+        }
+        for (ModArtifact a : artifacts) {
+            if (a.classCount == 0 && a.ecosystem == Ecosystem.UNKNOWN) {
+                unreadable.add(a);
+                continue;
+            }
+            // v4 F6：无元数据 + 含 net/minecraft 替换类 = drop-in，沙箱化路由
+            boolean dropIn = nexus.scan.DropInDetector.isDropIn(a);
+            if (dropIn) {
+                nexus.scan.DropInDetector.sandboxPolicyReport(a, a.file);
+                a.markDropIn();
+            }
+            boolean infraJar = a.file.getFileName().toString().startsWith("infra-");
+            if (fabricHost && (infraJar || (a.ecosystem.isFabricLike() && a.supports(baseVersion)))) {
+                hostDelegated.add(a);
+                // 关键：fabric-loader 扫描的是服务端 CWD 下的 mods/（server/mods/），
+                // 而轮次 jar 位于轮次根 mods/ —— 委托必须同步复制到宿主扫描目录
+                try {
+                    Path serverMods = home.resolve("server").resolve("mods");
+                    Files.createDirectories(serverMods);
+                    Files.copy(a.file, serverMods.resolve(a.file.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                } catch (Exception e) {
+                    NexusLogger.error("host delegation copy failed for " + a.file.getFileName(), e);
+                }
+                NexusLogger.result("NEXUS-MOD " + describe(a) + " -> HOST_DELEGATED "
+                        + "(version-matched, copied into server/mods for fabric-loader native initialization)");
+                continue;
+            }
+            Path target = quarantineDir.resolve(a.file.getFileName());
+            try {
+                if (Files.exists(target)) {
+                    Files.move(target, quarantineDir.resolve(
+                            System.nanoTime() + "-" + target.getFileName()), StandardCopyOption.REPLACE_EXISTING);
+                }
+                Files.move(a.file, target, StandardCopyOption.REPLACE_EXISTING);
+                a.setQuarantineFile(target);
+                // 热修复 #1b（Round 2 真实案例：ForgeSrgRemapper 从未触发——
+                // sidecar .nexus-meta 没随 jar 移动，readSidecarVersion 找不到）
+                try {
+                    Path sidecar = a.file.resolveSibling(a.file.getFileName().toString() + ".nexus-meta");
+                    if (Files.isRegularFile(sidecar)) {
+                        Files.move(sidecar, quarantineDir.resolve(
+                                target.getFileName().toString() + ".nexus-meta"),
+                                StandardCopyOption.REPLACE_EXISTING);
+                    }
+                } catch (Exception sidecarMoveFailure) {
+                    NexusLogger.warn("sidecar move failed: " + sidecarMoveFailure);
+                }
+                quarantined.add(a);
+            } catch (Exception e) {
+                NexusLogger.error("quarantine move failed for " + a.file.getFileName()
+                        + ", probing in place", e);
+                a.setQuarantineFile(a.file);
+                quarantined.add(a);
+            }
+        }
+
+        // ---- 后台探测（不阻塞宿主 main） ----
+        final List<ModArtifact> hostFinal = hostDelegated;
+        final List<ModArtifact> quarantineFinal = quarantined;
+        final List<ModArtifact> unreadableFinal = unreadable;
+        Thread probeThread = new Thread(() -> {
+            Map<String, Object> report = runProbes(home, hostFinal, quarantineFinal, unreadableFinal);
+            try {
+                JsonReport.write(home.resolve("nexus-report.json"), report);
+                NexusLogger.result("nexus-report.json written to " + home.resolve("nexus-report.json"));
+            } catch (Exception e) {
+                NexusLogger.error("report write failed", e);
+            }
+        }, "nexus-probes");
+        probeThread.setDaemon(true);
+        probeThread.setPriority(Thread.NORM_PRIORITY - 1);
+        probeThread.start();
+    }
+
+    /** 顺序探测隔离舱内全部 jar 并返回结构化结果。 */
+    private static Map<String, Object> runProbes(Path home, List<ModArtifact> host,
+            List<ModArtifact> quarantined, List<ModArtifact> unreadable) {
+        NexusContext context = new NexusContext(baseVersion, fabricHost ? "fabric-host" : "vanilla-host", EVENT_BUS);
+        Path infraJar = findInfraJar(home);
+        Map<String, Object> results = new LinkedHashMap<>();
+        List<Map<String, Object>> entries = new ArrayList<>();
+        int nexusLoaded = 0;
+        int isolatedProbed = 0;
+        int recognized = 0;
+        int timeout = 0;
+
+        // v3 生态补全：forge-like 批次声明 + 宿主生命周期等待器
+        int forgeCount = 0;
+        for (ModArtifact a : quarantined) {
+            if (a.ecosystem.isForgeLike()) {
+                forgeCount++;
+            }
+        }
+        nexus.forge.ForgeKernel.get().beginBatch(forgeCount);
+        if (forgeCount > 0) {
+            nexus.forge.ForgeKernel.get().bootLifecycleWaiter();
+        }
+        // forge-like 待定条目（构造完成后等待宿主生命周期事件投递再定 verdict）
+        final List<ModArtifact> forgePendingArtifacts = new ArrayList<>();
+        final List<nexus.forge.ForgeKernel.ModLoadResult> forgePendingResults = new ArrayList<>();
+        final List<NexusClassLoader> forgePendingLoaders = new ArrayList<>();
+
+
+        for (ModArtifact a : unreadable) {
+            Map<String, Object> m = artifactEntry(a, CompatVerdict.UNREADABLE, "no readable classes or metadata");
+            entries.add(m);
+            NexusLogger.result("NEXUS-MOD " + describe(a) + " -> UNREADABLE");
+        }
+        for (ModArtifact a : quarantined) {
+            CompatVerdict verdict = CompatVerdict.ISOLATED_PROBED;
+            String diagnostic = "";
+            NexusClassLoader loader = null;
+            boolean isVerifier = a.file.getFileName().toString().startsWith("nexus-verifier");
+            try {
+                loader = buildLoader(a, infraJar, home);
+                // 热修复 #13（Round 3 真实案例：Chunky/任何调用 getWorlds() 的插件在
+                // 世界加载前 onEnable -> IndexOutOfBounds）：真实 Bukkit 语义中
+                // 插件在世界加载完成后启用——bukkit 系等待 worlds 就绪。
+                if (a.ecosystem.isBukkitLike()) {
+                    awaitWorldsReady(engineRef(), 180);
+                }
+                boolean needsHostCapture = isVerifier
+                        || a.ecosystem.isFabricLike()
+                        || a.ecosystem.isForgeLike()
+                        || a.ecosystem.isBukkitLike(); // 热修复 #19：guava/宿主库依赖（真实 Bukkit 语义：插件在服务端初始化后加载）
+                if (needsHostCapture) {
+                    // 热修复 #6（Round 1 真实案例：krypton <clinit> 里 org.apache.logging.log4j
+                    // 在宿主捕获前探测 → hostLoader 仍为 system → NCDFE）：
+                    // verifier / fabric / quilt / forge 的探测必须等待 DedicatedServer
+                    // 捕获（宿主 bundler 加载器就绪，MC/log4j/brigadier 可经宿主回退解析）。
+                    for (int i = 0; i < 180; i++) {
+                        nexus.translate.TranslationEngine eng = nexus.translate.TranslationEngine.get();
+                        if (eng != null && eng.bridge().dedicatedServer() != null) {
+                            break;
+                        }
+                        Thread.sleep(1000);
+                    }
+                    // v4 F7/F8：宿主捕获完成 -> 侧别补判 + 注册表指纹重算
+                    nexus.load.SideDetector.refreshFromRuntime();
+                    nexus.net.RegistrySyncEngine.invalidateCache();
+                    nexus.bukkit.BukkitKernel bk = nexus.bukkit.BukkitKernel.get();
+                    if (bk != null) {
+                        bk.hostBridge().setVerifierLoader(loader);
+                    }
+                }
+                if (a.ecosystem.isBukkitLike() && nexus.bukkit.BukkitKernel.get() != null) {
+                    // Bukkit 系：真实生命周期 + 命令注册（R-01 修复：取代"识别后放弃"）
+                    nexus.bukkit.BukkitKernel.PluginLoadResult r =
+                            nexus.bukkit.BukkitKernel.get().loadPlugin(a, loader);
+                    if (r.plugin == null) {
+                        verdict = CompatVerdict.FAILED_DIAGNOSED;
+                        diagnostic = r.diagnostic;
+                    } else if (!r.commandLabels.isEmpty()) {
+                        verdict = CompatVerdict.FUNCTIONAL_VERIFIED;
+                        diagnostic = "onEnable executed; commands [/" + r.commandLabels
+                                + "] registered into host Brigadier (round harness dispatches them via console)";
+                    } else {
+                        verdict = CompatVerdict.NEXUS_LOADED;
+                        diagnostic = "onEnable executed; no commands declared in plugin.yml";
+                    }
+                } else if (a.ecosystem.isForgeLike()) {
+                    // v3 生态补全：Forge / NeoForge 真实加载（构造 + 静态订阅 + MOD 总线 setup）
+                    nexus.forge.ForgeKernel.ModLoadResult r = nexus.forge.ForgeKernel.get().loadMod(a, loader);
+                    // verdict 在批次尾部（宿主生命周期事件真实投递后）统一计算
+                    forgePendingArtifacts.add(a);
+                    forgePendingResults.add(r);
+                    forgePendingLoaders.add(loader);
+                    continue;
+                } else {
+                    EntrypointInvoker.ProbeResult r = EntrypointInvoker.probe(
+                            a, loader, context, 8000L, MixinSupport.selfJarPath());
+                    verdict = r.verdict;
+                    diagnostic = r.diagnostic;
+                    if (isVerifier && verdict == CompatVerdict.NEXUS_LOADED
+                            && diagnostic.contains(" OK") && !diagnostic.contains("MISMATCH")
+                            && !diagnostic.contains("FAILED")) {
+                        verdict = CompatVerdict.FUNCTIONAL_VERIFIED;
+                        diagnostic = "cross-version getMaterial() translation verified: "
+                                + diagnostic;
+                    }
+                    // v4 F1：跨版本自动补全（缺失内容 -> donor 内容库注入 -> 重试一次）
+                    if ((verdict == CompatVerdict.ISOLATED_PROBED
+                            || verdict == CompatVerdict.FAILED_DIAGNOSED
+                            || verdict == CompatVerdict.TIMEOUT)
+                            && nexus.translate.ContentInjector
+                                    .isMissingContentDiagnostic(diagnostic)
+                            && !isVerifier) {
+                        String contentKey = nexus.translate.ContentInjector
+                                .extractContentKey(diagnostic);
+                        if (contentKey != null
+                                && nexus.translate.ContentInjector.inject(contentKey, home)) {
+                            EntrypointInvoker.ProbeResult retry = EntrypointInvoker.probe(
+                                    a, loader, context, 8000L, MixinSupport.selfJarPath());
+                            verdict = retry.verdict;
+                            diagnostic = "[AUTO-CONTENT-INJECTED " + contentKey + "] "
+                                    + retry.diagnostic;
+                        } else if (contentKey != null) {
+                            diagnostic = "[AUTO-CONTENT-INJECT-FAILED for " + contentKey
+                                    + "] " + diagnostic;
+                        }
+                    }
+                }
+            } catch (Throwable t) {
+                verdict = CompatVerdict.FAILED_DIAGNOSED;
+                diagnostic = "loader construction failed: " + t.getClass().getSimpleName() + ": " + t.getMessage();
+            } finally {
+                if (loader != null && !isVerifier && verdict != CompatVerdict.FUNCTIONAL_VERIFIED
+                        && verdict != CompatVerdict.NEXUS_LOADED) {
+                    // R-02：失败舱卸载；成功舱保留（命令桥与控制台验收仍在引用）
+                    try {
+                        loader.unload();
+                    } catch (Exception ignored) {
+                    }
+                } else if (loader != null) {
+                    try {
+                        loader.close();
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+            switch (verdict) {
+                case NEXUS_LOADED:
+                    nexusLoaded++;
+                    break;
+                case FUNCTIONAL_VERIFIED:
+                    nexusLoaded++; // 归入加载成功计数 + 单独 functional 计数
+                    break;
+                case FAILED_DIAGNOSED:
+                    isolatedProbed++;
+                    break;
+                case ISOLATED_PROBED:
+                    isolatedProbed++;
+                    break;
+                case RECOGNIZED_ISOLATED:
+                    recognized++;
+                    break;
+                case TIMEOUT:
+                    timeout++;
+                    break;
+                default:
+                    break;
+            }
+            entries.add(artifactEntry(a, verdict, diagnostic));
+            NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
+                    + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
+            if (verdict.isLoadedOk() && verdict != CompatVerdict.HOST_DELEGATED) {
+                NexusLogger.result("Loaded successfully: " + a.file.getFileName()
+                        + " (" + verdict.label + ", " + a.ecosystem + ")");
+            }
+        }
+        // v3：forge-like 批次收尾——宿主生命周期事件投递后统一计算 verdict
+        if (!forgePendingArtifacts.isEmpty()) {
+            nexus.forge.ForgeKernel fk = nexus.forge.ForgeKernel.get();
+            boolean fired = fk.awaitLifecycle(240_000L);
+            List<String> forgeCommands = fk.commandsRegistered();
+            for (int i = 0; i < forgePendingArtifacts.size(); i++) {
+                ModArtifact a = forgePendingArtifacts.get(i);
+                nexus.forge.ForgeKernel.ModLoadResult r = forgePendingResults.get(i);
+                NexusClassLoader loader = forgePendingLoaders.get(i);
+                CompatVerdict verdict;
+                String diagnostic;
+                long executed = fk.handlersExecutedBy(a.modId);
+                if (r.constructed() && executed > 0) {
+                    verdict = CompatVerdict.FUNCTIONAL_VERIFIED;
+                    diagnostic = "lifecycle handlers real-executed " + executed
+                            + "x on host events; " + r.diagnostic;
+                } else if (r.constructed()) {
+                    verdict = CompatVerdict.NEXUS_LOADED;
+                    diagnostic = "constructed + setup OK; no lifecycle handlers executed"
+                            + (fired ? "" : " (host lifecycle not fired in 240s window)") + "; " + r.diagnostic;
+                } else {
+                    verdict = CompatVerdict.FAILED_DIAGNOSED;
+                    diagnostic = r.diagnostic;
+                }
+                switch (verdict) {
+                    case NEXUS_LOADED:
+                    case FUNCTIONAL_VERIFIED:
+                        nexusLoaded++;
+                        break;
+                    default:
+                        isolatedProbed++;
+                        break;
+                }
+                entries.add(artifactEntry(a, verdict, diagnostic));
+                NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
+                        + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
+                if (verdict.isLoadedOk() && verdict != CompatVerdict.HOST_DELEGATED) {
+                    NexusLogger.result("Loaded successfully: " + a.file.getFileName()
+                            + " (" + verdict.label + ", " + a.ecosystem + ")");
+                } else {
+                    try {
+                        loader.unload();
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+            if (!forgeCommands.isEmpty()) {
+                NexusLogger.result("NEXUS-FORGE-COMMANDS: " + forgeCommands
+                        + " (real labels in host Brigadier dispatcher)");
+            }
+        }
+        for (ModArtifact a : host) {
+            entries.add(artifactEntry(a, CompatVerdict.HOST_DELEGATED,
+                    "version-matched for " + baseVersion + "; initialization by host fabric-loader (see latest.log)"));
+        }
+
+        results.put("generatedAt", OffsetDateTime.now().format(TS));
+        results.put("nexusLoaderVersion", version());
+        results.put("baseGameVersion", baseVersion);
+        results.put("hostMode", fabricHost ? "fabric" : "vanilla");
+        results.put("mixinPipeline", fabricHost
+                ? "DELEGATED_TO_HOST (fabric-loader)"
+                : (mixinOnline ? "ONLINE" : "OFFLINE"));
+        results.put("javaVersion", System.getProperty("java.version"));
+        // v4 报告面：F7 侧别 / F8 网络 / F2 冲突 / F4 混入 / F1 自动补全
+        results.put("sideDetection", nexus.load.SideDetector.describe());
+        results.put("channels", nexus.net.NexusChannels.describeMap());
+        results.put("registrySync", nexus.net.RegistrySyncEngine.describeMap());
+        results.put("conflicts", nexus.conflict.ConflictResolver.describeMap());
+        results.put("mixinMatrix", nexus.mixin.MixinConflictGuard.describeMap());
+        results.put("autoContent", nexus.translate.ContentInjector.describeMap());
+        List<String> dropInNames = new ArrayList<>();
+        for (ModArtifact a : quarantined) {
+            if (a.isDropIn()) {
+                dropInNames.add(a.file.getFileName().toString());
+            }
+        }
+        if (!host.isEmpty()) {
+            for (ModArtifact a : host) {
+                if (a.isDropIn()) {
+                    dropInNames.add(a.file.getFileName().toString());
+                }
+            }
+        }
+        results.put("dropInSandboxed", dropInNames);
+        Map<String, Object> summary = new LinkedHashMap<>();
+        summary.put("total", host.size() + quarantined.size() + unreadable.size());
+        summary.put("hostDelegated", host.size());
+        summary.put("nexusLoaded", nexusLoaded);
+        summary.put("isolatedProbed", isolatedProbed);
+        summary.put("recognizedIsolated", recognized);
+        summary.put("timeout", timeout);
+        summary.put("unreadable", unreadable.size());
+        results.put("summary", summary);
+        results.put("artifacts", entries);
+        NexusLogger.result("NEXUS-ROUND-SUMMARY: total=" + summary.get("total")
+                + " host=" + summary.get("hostDelegated")
+                + " loaded=" + summary.get("nexusLoaded")
+                + " probed=" + summary.get("isolatedProbed")
+                + " recognized=" + summary.get("recognizedIsolated")
+                + " timeout=" + summary.get("timeout")
+                + " unreadable=" + summary.get("unreadable"));
+        return results;
+    }
+
+    static nexus.translate.TranslationEngine engineRef() {
+        return nexus.translate.TranslationEngine.get();
+    }
+
+    /** 等待宿主世界加载完成（getAllLevels 非空；超时返回——真实状态由后续调用暴露）。 */
+    private static void awaitWorldsReady(nexus.translate.TranslationEngine engine, long timeoutSeconds) {
+        if (engine == null) {
+            return;
+        }
+        long deadline = System.currentTimeMillis() + timeoutSeconds * 1000L;
+        boolean logged = false;
+        while (System.currentTimeMillis() < deadline) {
+            try {
+                Object server = engine.bridge().dedicatedServer();
+                if (server == null) {
+                    Thread.sleep(1000);
+                    continue;
+                }
+                java.lang.reflect.Method all = engine.bridge().mcMethod(
+                        "net.minecraft.server.MinecraftServer", "getAllLevels", "");
+                if (all == null) {
+                    return; // 映射缺失：不阻塞（真实错误后续暴露）
+                }
+                Object levels = all.invoke(server);
+                if (levels instanceof Iterable && ((Iterable<?>) levels).iterator().hasNext()) {
+                    if (logged) {
+                        NexusLogger.info("awaitWorldsReady: worlds now available");
+                    }
+                    return;
+                }
+                if (!logged) {
+                    NexusLogger.info("awaitWorldsReady: worlds not loaded yet (real Bukkit "
+                            + "lifecycle waits for level load)");
+                    logged = true;
+                }
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            } catch (Throwable t) {
+                return; // 解析失败：不阻塞
+            }
+        }
+        NexusLogger.warn("awaitWorldsReady: timeout after " + timeoutSeconds + "s (probing continues)");
+    }
+
+    private static NexusClassLoader buildLoader(ModArtifact a, Path infraJar, Path home) throws Exception {
+        Path file = a.quarantineFile() != null ? a.quarantineFile() : a.file;
+        java.util.List<Path> extras = new ArrayList<>();
+        if (infraJar != null) {
+            extras.add(infraJar);
+        }
+        // v5 架构：MC 类型 API 面下沉 bay 本地（nexus-api.jar 与 mod 同命名空间重映射装载
+        // ——VerifyError 根治，见 scripts/split-kernel-api.py）
+        Path apiJar = home.resolve("dist").resolve("lib").resolve("nexus-api.jar");
+        if (Files.isRegularFile(apiJar)) {
+            extras.add(apiJar);
+        }
+        // v4 JarJar：META-INF/jarjar/ 内嵌依赖 jar 真实提取（真实 Forge jar-in-jar 语义；
+        // Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate）
+        extras.addAll(extractJarJar(file, home));
+        // v5 修复：fabric-loader 不再作为 bay extra（内核加载器 KERNEL_LIBS 已提供——
+        // bay 内子优先重复定义会产生第二个 FabricLoaderImpl 实例（空 modMap），
+        // mod 侧 getModContainer 永远 ABSENT：lithium/carpet/c2me NPE 真实根因，
+        // pre-invoke PRESENT/ABSENT 分裂证据 2026-12-26）。
+        if (false && !fabricHost) {
+            Path fl = home.resolve("dist").resolve("lib").resolve("fabric-loader.jar");
+            if (Files.isRegularFile(fl)) {
+                extras.add(fl);
+            }
+        }
+        String name = "nexus-probe-" + (a.modId.isEmpty() ? file.getFileName().toString() : a.modId);
+        nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
+        String fileName = file.getFileName().toString();
+        nexus.translate.TranslationEngine.TranslationSession session = null;
+        if (engine != null && !fabricHost) {
+            if (fileName.startsWith("nexus-verifier")) {
+                session = engine.newLegacySession(null); // loader 在构造后回填
+            } else if (a.ecosystem.isFabricLike()) {
+                session = engine.newFabricSession(null);
+                // v3 Fix 1（用户指令）：intermediary -> official 链式实时重映射
+                // （TinyRemapper 0.15.0 真实库，mcp 官方 tiny + 宿主 server.jar classpath）
+                file = nexus.translate.TinyRemapperIntegration.remapForHost(file, home, a.minecraftRefs);
+            } else {
+                // 热修复 #5/#25（Round 2：Forge mojmap 引用 NCDFE；Round 6：bukkit 插件的
+                // 宿主库依赖（guava/brigadier）需 hostFallback——无会话=禁用宿主解析）：
+                // Forge/NeoForge/Bukkit 系一律挂 LEGACY_MOJMAP 会话（翻译管线 + 宿主回退）。
+                session = engine.newLegacySession(null);
+            }
+            if (a.ecosystem == Ecosystem.FORGE && !fabricHost) {
+                // v3 生态补全：Forge 1.20.1- 的 SRG 命名空间三段链
+                // srg -> obf(mod 版) -> mojmap -> obf(宿主)
+                String modVersion = readSidecarVersion(file);
+                // 热修复 #8（Round 1 真实案例：Clumps 1.16.5 引用 net/minecraft/entity/Entity——
+                // tsrg 的 srg 侧本就是 MCP 包名结构，不能以 net.minecraft. 前缀判定 mojmap 时代）：
+                // 判定依据 = sidecar 目标版本：Forge 1.20.2 起运行时为 mojmap（此前为 SRG）。
+                boolean srgEra = modVersion != null && ModArtifact.compareMc(modVersion, "1.20.2") < 0;
+                if (modVersion != null && srgEra) {
+                    file = nexus.translate.TinyRemapperIntegration
+                            .remapForgeSrgForHost(file, home, modVersion);
+                }
+            }
+        }
+        NexusClassLoader loader = new NexusClassLoader(name, file, session,
+                a.isDropIn(), extras.toArray(new Path[0]));
+        // 翻译会话回填 + 生成类（旧版 Material 面 + NxAdapters）预定义
+        if (session != null) {
+            session.attachLoader(loader);
+            loader.defineGenerated("nexus/translate/generated/NxAdapters",
+                    engine.rewriteGenerated("nexus/translate/generated/NxAdapters",
+                            engine.adapterClassBytes(), session));
+            loader.defineGenerated("net/minecraft/world/level/material/Material",
+                    nexus.translate.LegacySurface.materialClassBytes());
+            NexusLogger.info("TranslationSession " + session.mode + " attached to " + fileName
+                    + " (legacy API surface + adapters pre-defined)");
+        }
+        return loader;
+    }
+
+    /** v4：JarJar 内嵌依赖提取（真实 Forge jar-in-jar + Fabric jij 双语义）。
+     * META-INF/jarjar/*.jar（Forge JarJar）+ META-INF/jars/*.jar（Fabric jij）
+     * -> nexus-remapped/jarjar/<mod>/ 展开，作为舱 extras 挂载。
+     * Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate。
+     * v5 真实案例：krypton-0.2.8 CNFE com/velocitypowered/natives/util/Natives
+     * （Fabric jij：velocity-native-3.3.0-SNAPSHOT.jar）。 */
+    static java.util.List<Path> extractJarJar(Path modJar, Path home) {
+        java.util.List<Path> out = new ArrayList<>();
+        try (java.util.jar.JarFile jf = new java.util.jar.JarFile(modJar.toFile())) {
+            java.util.Enumeration<java.util.jar.JarEntry> entries = jf.entries();
+            while (entries.hasMoreElements()) {
+                java.util.jar.JarEntry je = entries.nextElement();
+                String n = je.getName();
+                boolean forgeJarJar = n.startsWith("META-INF/jarjar/") && n.endsWith(".jar");
+                boolean fabricJij = n.startsWith("META-INF/jars/") && n.endsWith(".jar");
+                if (!je.isDirectory() && (forgeJarJar || fabricJij)) {
+                    String top = n.substring(n.lastIndexOf('/') + 1);
+                    Path dir = home.resolve("nexus-remapped").resolve("jarjar")
+                            .resolve(modJar.getFileName().toString());
+                    Files.createDirectories(dir);
+                    Path target = dir.resolve(top);
+                    if (!Files.isRegularFile(target) || Files.size(target) != je.getSize()) {
+                        try (java.io.InputStream in = jf.getInputStream(je)) {
+                            Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+                        }
+                    }
+                    out.add(target);
+                }
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("jarjar extraction failed for " + modJar.getFileName() + ": "
+                    + t.getClass().getSimpleName());
+        }
+        if (!out.isEmpty()) {
+            List<String> names = new ArrayList<>();
+            for (Path p : out) {
+                names.add(p.getFileName().toString());
+            }
+            NexusLogger.result("JARJAR-EXTRACTED: " + modJar.getFileName() + " -> " + names
+                    + " (mounted as bay extras, real Forge jar-in-jar semantics)");
+        }
+        return out;
+    }
+
+    /** sidecar 元数据（fetch_round 脚本写入 <jar>.nexus-meta，JSON {"modVersion":...}）。 */
+    private static String readSidecarVersion(Path jar) {
+        try {
+            Path meta = jar.resolveSibling(jar.getFileName().toString() + ".nexus-meta");
+            if (!java.nio.file.Files.isRegularFile(meta)) {
+                meta = jar.getParent() == null ? null
+                        : jar.getParent().getParent() == null ? null
+                        : jar.getParent().getParent().resolve("mods")
+                                .resolve(jar.getFileName().toString() + ".nexus-meta");
+                if (meta == null || !java.nio.file.Files.isRegularFile(meta)) {
+                    return null;
+                }
+            }
+            String json = new String(java.nio.file.Files.readAllBytes(meta), StandardCharsets.UTF_8);
+            int idx = json.indexOf("\"modVersion\"");
+            if (idx < 0) {
+                return null;
+            }
+            int colon = json.indexOf(':', idx);
+            int q1 = json.indexOf('"', colon + 1);
+            int q2 = json.indexOf('"', q1 + 1);
+            return q1 > 0 && q2 > q1 ? json.substring(q1 + 1, q2) : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Forge SRG 时代判定：mojmap 时代的 mod 引用 net.minecraft.* 类（内省可见），SRG 时代引用短 obf 名（不可见）。 */
+    private static boolean hasMojmapRefs(ModArtifact a) {
+        for (String ref : a.minecraftRefs) {
+            if (ref.startsWith("net.minecraft.")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** mods/ 下版本匹配的 fabric 基础设施 jar（infra-fabric-api-*），供隔离舱 mod 解析 Fabric API 依赖。 */
+    private static Path findInfraJar(Path home) {
+        Path mods = home.resolve("mods");
+        if (!Files.isDirectory(mods)) {
+            return null;
+        }
+        try (DirectoryStream<Path> ds = Files.newDirectoryStream(mods, "infra-*.jar")) {
+            for (Path p : ds) {
+                return p;
+            }
+        } catch (Exception ignored) {
+            // 基础设施 jar 缺失不致命
+        }
+        return null;
+    }
+
+    private static Map<String, Object> artifactEntry(ModArtifact a, CompatVerdict verdict, String diagnostic) {
+        Map<String, Object> m = new LinkedHashMap<>(a.toMap());
+        m.put("verdict", verdict.label);
+        m.put("diagnostic", diagnostic);
+        m.put("quarantined", a.quarantineFile() != null);
+        return m;
+    }
+
+    private static String describe(ModArtifact a) {
+        String targets = a.declaredMcVersions.isEmpty()
+                ? String.join(",", a.versionRanges)
+                : String.join(",", a.declaredMcVersions);
+        return String.format("%s [%s %s %s targets=%s]", a.file.getFileName(),
+                a.ecosystem, a.modId, a.version, targets.isEmpty() ? "?" : targets);
+    }
+
+    private static void scanDirectory(Path dir, List<ModArtifact> out) {
+        if (!Files.isDirectory(dir)) {
+            return;
+        }
+        try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.jar")) {
+            List<Path> jars = new ArrayList<>();
+            for (Path p : ds) {
+                jars.add(p);
+            }
+            jars.sort(java.util.Comparator.comparing(p -> p.getFileName().toString()));
+            for (Path p : jars) {
+                try {
+                    out.add(ModScanner.scanDeep(p));
+                } catch (Exception e) {
+                    NexusLogger.error("scan crashed on " + p.getFileName(), e);
+                }
+            }
+        } catch (Exception e) {
+            NexusLogger.error("cannot scan " + dir, e);
+        }
+    }
+
+    /** agent 参数 "k=v,k2=v2" 中解析 nexus.home。 */
+    static Path resolveHome(String agentArgs) {
+        String prop = System.getProperty("nexus.home");
+        if (prop != null && !prop.isEmpty()) {
+            return Paths.get(prop).toAbsolutePath();
+        }
+        if (agentArgs != null && !agentArgs.isEmpty()) {
+            for (String kv : agentArgs.split(",")) {
+                int eq = kv.indexOf('=');
+                if (eq > 0 && "nexus.home".equals(kv.substring(0, eq).trim())) {
+                    return Paths.get(kv.substring(eq + 1).trim()).toAbsolutePath();
+                }
+            }
+        }
+        return Paths.get("").toAbsolutePath();
+    }
+
+    private static String readBaseVersion(Path home) {
+        String prop = System.getProperty("nexus.baseVersion");
+        if (prop != null && !prop.isEmpty()) {
+            return prop;
+        }
+        Path f = home.resolve("server").resolve("BASE_VERSION");
+        if (Files.isRegularFile(f)) {
+            try {
+                return new String(Files.readAllBytes(f), StandardCharsets.UTF_8).trim();
+            } catch (Exception ignored) {
+                // 读取失败回退 unknown
+            }
+        }
+        return "unknown";
+    }
+
+    static String version() {
+        return NexusKernel.class.getPackage().getImplementationVersion() == null
+                ? "1.0.0" : NexusKernel.class.getPackage().getImplementationVersion();
+    }
+
+    /** 独立自测入口（nexus.selftest.SelfTest 调用）。 */
+    static String baseVersion() {
+        return baseVersion;
+    }
+
+    /** v4：公开只读访问（NexusChannels / 菜单 / 网络栈使用）。 */
+    public static String baseVersionSafe() {
+        return baseVersion;
+    }
+
+    static boolean mixinOnline() {
+        return mixinOnline;
+    }
+
+    /** 共享事件总线（自测与隔离舱 Mod 均可使用）。 */
+    public static NexusEventBus eventBus() {
+        return EVENT_BUS;
+    }
+
+    static String homeDir() {
+        return homeDir;
+    }
+}

@@ -1,0 +1,36 @@
+# NexusLoader v4 仓库忽略（保持证据、排除巨型二进制）
+# —— 测试产物中的日志/报告/清单全部提交（证据链），仅排除可重建的大型二进制。
+
+# 构建中间产物（可重建；dist 产物 jar 作为证据提交）
+build/
+
+# 宿主与组件二进制（可由 prepare_assets / fetch_round_v4 重建 + SHA1 复核）
+versions/
+data/components/
+data/version_details/
+data/version_manifest_v2.json
+data/mappings/
+nexus-remapped/
+content-injected/
+
+# 运行时残留（根目录作用域；results/ 证据不受影响）
+/logs/
+/world*/
+/server/
+/mods/
+/plugins/
+/nexus-quarantine/
+/usercache.json
+/banned-*.json
+/ops.json
+/whitelist.json
+/eula.txt
+/server.properties
+/nexus-report.json
+/nexus-loader.log
+/master_run.log
+/nohup.out
+
+# 本地环境
+.env
+tool-results/

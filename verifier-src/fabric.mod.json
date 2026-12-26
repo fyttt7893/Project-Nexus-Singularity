@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "nexus-verifier",
+  "version": "1.0.0",
+  "name": "Nexus Cross-Version Verifier",
+  "description": "1.16.5 mojmap API surface compiled; executes BlockState.getMaterial() translation chain on modern hosts where Material was removed",
+  "authors": ["NexusLoader"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["nexus.verifier.NexusVerifierMod"]
+  },
+  "depends": {
+    "minecraft": "1.16.5"
+  }
+}

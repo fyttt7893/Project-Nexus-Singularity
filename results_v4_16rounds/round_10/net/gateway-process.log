@@ -1,0 +1,6 @@
+[2026-12-25 17:21:18.451Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 765 translation)
+GATEWAY_RUNNING port=25564 -> 127.0.0.1:25565 proto 753 -> 765
+[2026-12-25 17:21:21.349Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 765, host=127.0.0.1, port=25564, nextState=1
+[2026-12-25 17:21:21.350Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 765 (16B -> 16B)
+[2026-12-25 17:21:21.357Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 129B): {"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 10","players":{"max":5,"online":0}}
+[2026-12-25 17:21:21.363Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-mixinb",
+  "version": "1.0.0",
+  "name": "Nexus Mixin Conflict Fixture B",
+  "entrypoints": {
+    "main": ["net.example.mcb.McbProbe"]
+  },
+  "mixins": [
+    {
+      "config": "mixinb.mixins.json"
+    }
+  ]
+}

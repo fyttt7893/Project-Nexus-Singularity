@@ -1,0 +1,1 @@
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@24w06a channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1059 peerFingerprint=5166d793f60f

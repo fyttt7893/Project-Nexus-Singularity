@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-autocontent",
+  "version": "1.0.0",
+  "name": "Nexus Auto-Content Injection Probe",
+  "entrypoints": {
+    "main": ["net.example.autocontent.ContentProbe"]
+  }
+}

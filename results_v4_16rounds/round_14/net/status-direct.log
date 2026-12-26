@@ -1,0 +1,2 @@
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 14"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=395ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)

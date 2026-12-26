@@ -1,0 +1,21 @@
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+------------------------------------------------------------
+>>> diag
+Unknown or incomplete command, see below for errordiag<--[HERE]
+------------------------------------------------------------
+>>> chunky
+Error executing: chunky (java.lang.NoClassDefFoundError: org/popcraft/chunky/platform/BukkitSender)
+------------------------------------------------------------
+>>> luckperms
+Unknown or incomplete command, see below for errorluckperms<--[HERE]
+------------------------------------------------------------
+>>> serverredirect
+Usage: /serverredirect <Player> <Server Address>
+------------------------------------------------------------

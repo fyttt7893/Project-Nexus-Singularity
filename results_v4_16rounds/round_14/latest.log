@@ -1,0 +1,678 @@
+[17:24:47] [ServerMain/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[17:24:48] [ServerMain/WARN]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:24:48] [ServerMain/WARN]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:24:48] [ServerMain/WARN]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:24:48] [ServerMain/WARN]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:24:48] [nexus-probes/INFO]: [STDOUT]: [NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=356924519)
+[17:24:48] [ServerMain/WARN]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:24:50] [Worker-Main-2/INFO]: Loaded 7 recipes
+[17:24:50] [Worker-Main-2/INFO]: Loaded 1141 advancements
+[17:24:51] [ServerMain/INFO]: [STDOUT]: [2026-12-25 17:24:51.710Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
+[17:24:51] [ServerMain/INFO]: [STDOUT]: [2026-12-25 17:24:51.715Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19029B -> 19119B)
+[17:24:51] [ServerMain/INFO]: [STDOUT]: [NexusLoader] HostWeaver: DedicatedServer instance captured (class=acx)
+[17:24:51] [Server thread/INFO]: Starting minecraft server version 1.18.2
+[17:24:51] [Server thread/INFO]: Loading properties
+[17:24:51] [Server thread/INFO]: Default game type: SURVIVAL
+[17:24:51] [Server thread/INFO]: Generating keypair
+[17:24:52] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:52.011Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:52] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:52.013Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.events.EXPCloneEvent remapped to host namespace
+[17:24:52] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:52.057Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.entities.EntityXPOrbBig remapped to host namespace
+[17:24:52] [Server thread/INFO]: Starting Minecraft server on *:25565
+[17:24:52] [Server thread/INFO]: Using epoll channel type
+[17:24:52] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:24:52] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[17:24:52] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:24:52] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[17:24:52] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-25 17:24:52.511Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[17:24:52] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-25 17:24:52.514Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[17:24:52] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-25 17:24:52.515Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)
+[17:24:52] [Server thread/INFO]: Preparing level "world"
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.256Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4502 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.19.2.zip)
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.291Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.19.2->1.18.2 (4502 classes, 0 methods, 0 fields)
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.293Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.294Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-forge-1.19.2-9.0.0+14.jar (legacy API surface + adapters pre-defined)
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.296Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:53] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:53.298Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:53] [nexus-probes/INFO]: [STDERR]: ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.646Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.658Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.659Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.660Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-forge-1.20.1-12.0.0.4.jar (legacy API surface + adapters pre-defined)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.661Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.664Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.665Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.669Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-forge-1.20.4-15.0.0.2.jar (legacy API surface + adapters pre-defined)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.670Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.673Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.676Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.680Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.20.2-13.0.0.6.jar (legacy API surface + adapters pre-defined)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.681Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.686Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.688Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.688Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.20.4-15.0.0.2.jar (legacy API surface + adapters pre-defined)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.694Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.695Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.697Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.697Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.21.1-19.0.0.1.jar (legacy API surface + adapters pre-defined)
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.701Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[17:24:54] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:54.712Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.021Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.060Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.062Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.065Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Jade-1.20.1-Forge-11.13.4.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.100Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.util.CommonProxy remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.114Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaCommonRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.149Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaClientRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.150Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.platform.PlatformWailaClientRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.164Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.166Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Jade-1.21.1-NeoForge-15.11.0.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.249Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.util.CommonProxy remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.255Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaCommonRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.256Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaClientRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.257Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.platform.PlatformWailaClientRegistration remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.466Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.480Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.499Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.500Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Mekanism-1.20.1-10.4.16.80.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.515Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.Mekanism remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.550Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.StructureBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.551Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.Builders$BoilerBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.552Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.api.text.ILangEntry remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.553Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.api.text.IHasTranslationKey remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.556Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.Builders$MatrixBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.564Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.Builders$TankBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.564Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.Builders$EvaporationBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.565Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.common.command.builders.Builders$SPSBuilder remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.580Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.583Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Mekanism-1.21.1-10.7.20.86.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.587Z] [INFO] [NexusLoader] NamespaceRemapper: mekanism.client.MekanismClient remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.812Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.847Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.849Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.851Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Patchouli-1.20.1-85-FORGE.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.855Z] [INFO] [NexusLoader] NamespaceRemapper: vazkii.patchouli.forge.common.ForgeModInitializer remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.863Z] [INFO] [NexusLoader] NamespaceRemapper: vazkii.patchouli.forge.common.ForgePatchouliConfig remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.866Z] [INFO] [NexusLoader] TinyRemapperIntegration ONLINE: intermediary->official chain armed (host=1.18.2, tiny=fabric_intermediary_1.18.2.tiny, per-jar instance mode)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.868Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.869Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to alternate-current-mc1.20-1.9.0.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.894Z] [RESULT] [NexusLoader] NEXUS-MOD alternate-current-mc1.20-1.9.0.jar [fabric alternate-current 1.9.0 targets=1.20.x] -> NEXUS_LOADED :: alternate.current.AlternateCurrentMod -> onInitialize OK
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.895Z] [RESULT] [NexusLoader] Loaded successfully: alternate-current-mc1.20-1.9.0.jar (NEXUS_LOADED, fabric)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.895Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.896Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to alternate-current-mc1.21-1.9.0.jar (legacy API surface + adapters pre-defined)
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.907Z] [RESULT] [NexusLoader] NEXUS-MOD alternate-current-mc1.21-1.9.0.jar [fabric alternate-current 1.9.0 targets=1.21.x] -> NEXUS_LOADED :: alternate.current.AlternateCurrentMod -> onInitialize OK
+[17:24:55] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:55.907Z] [RESULT] [NexusLoader] Loaded successfully: alternate-current-mc1.21-1.9.0.jar (NEXUS_LOADED, fabric)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.264Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.274Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.275Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.276Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to appleskin-forge-mc1.20.1-2.5.1.jar (legacy API surface + adapters pre-defined)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.277Z] [INFO] [NexusLoader] NamespaceRemapper: squeek.appleskin.AppleSkin remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.285Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.285Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to appleskin-neoforge-mc1.21-3.0.9.jar (legacy API surface + adapters pre-defined)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.286Z] [INFO] [NexusLoader] NamespaceRemapper: squeek.appleskin.AppleSkin remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.674Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.682Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.691Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.692Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to architectury-9.2.14-forge.jar (legacy API surface + adapters pre-defined)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.693Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.forge.ArchitecturyForge remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.695Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.platform.forge.EventBuses remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.706Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.EventHandler remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.709Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.platform.Platform remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.717Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.platform.forge.PlatformImpl remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.752Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.utils.Env remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.753Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.forge.EventHandlerImpl remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.764Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.forge.EventHandlerImplCommon remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.779Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: 0 @SubscribeEvent methods registered by mod 'architectury' (from java.lang.Class)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.780Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.forge.EventHandlerImplCommon$ModBasedEventHandler remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.781Z] [INFO] [NexusLoader] ForgeEventBus[FMLModContainer.MOD_BUS]: 0 @SubscribeEvent methods registered by mod 'architectury' (from java.lang.Class)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.781Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.forge.EventHandlerImplServer remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.783Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: 0 @SubscribeEvent methods registered by mod 'architectury' (from java.lang.Class)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.788Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.event.forge.EventHandlerImplServer$ModBasedEventHandler remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.788Z] [INFO] [NexusLoader] ForgeEventBus[FMLModContainer.MOD_BUS]: 0 @SubscribeEvent methods registered by mod 'architectury' (from java.lang.Class)
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.793Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.registry.level.biome.forge.BiomeModificationsImpl remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.796Z] [INFO] [NexusLoader] NamespaceRemapper: dev.architectury.registry.level.biome.BiomeModifications$BiomeContext remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.804Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.805Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar (legacy API surface + adapters pre-defined)
+[17:24:56] [nexus-probe-c2me/INFO]: [STDERR]: SLF4J(W): No SLF4J providers were found.
+[17:24:56] [nexus-probe-c2me/INFO]: [STDERR]: SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+[17:24:56] [nexus-probe-c2me/INFO]: [STDERR]: SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.850Z] [RESULT] [NexusLoader] NEXUS-MOD c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar [fabric c2me 0.2.0+alpha.11.18 targets=>=1.20-rc.1] -> NEXUS_LOADED :: com.ishland.c2me.C2MEMod -> onInitialize OK
+[17:24:56] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:56.850Z] [RESULT] [NexusLoader] Loaded successfully: c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar (NEXUS_LOADED, fabric)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.165Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.179Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.181Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.182Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to cloth-config-11.1.165-forge.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.184Z] [INFO] [NexusLoader] NamespaceRemapper: me.shedaniel.clothconfig.ClothConfigForge remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.217Z] [RESULT] [NexusLoader] JARJAR-EXTRACTED: create-1.20.1-6.0.8.jar -> [Ponder-Forge-1.20.1-1.0.91.jar, Registrate-MC1.20-1.3.3.jar, flywheel-forge-1.20.1-1.0.5.jar, mixinextras-forge-0.4.1.jar] (mounted as bay extras, real Forge jar-in-jar semantics)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.478Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.490Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.515Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.547Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to create-1.20.1-6.0.8.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.550Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.Create remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.559Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.item.TooltipModifier remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.574Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateRegistrate remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.585Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.AbstractRegistrate remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.600Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.EntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.604Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.AbstractBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.608Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.Builder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.654Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.util.nullness.NonNullSupplier remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.659Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.663Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.BlockEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.675Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateBlockEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.689Z] [RESULT] [NexusLoader] JARJAR-EXTRACTED: create-1.21.1-6.0.10.jar -> [flywheel-neoforge-1.21.1-1.0.6.jar, ponder-neoforge-1.0.82+mc1.21.1.jar, Registrate-MC1.21-1.3.0+67.jar] (mounted as bay extras, real Forge jar-in-jar semantics)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.690Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.690Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to create-1.21.1-6.0.10.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.700Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.Create remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.702Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.item.TooltipModifier remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.745Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateRegistrate remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.766Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.AbstractRegistrate remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.778Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.EntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.781Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.AbstractBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.782Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.Builder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.786Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.789Z] [INFO] [NexusLoader] NamespaceRemapper: com.tterrag.registrate.builders.BlockEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.801Z] [INFO] [NexusLoader] NamespaceRemapper: com.simibubi.create.foundation.data.CreateBlockEntityBuilder remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.803Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.804Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to curios-neoforge-9.6.1+1.21.1.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.807Z] [INFO] [NexusLoader] NamespaceRemapper: top.theillusivec4.curios.Curios remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.808Z] [INFO] [NexusLoader] NamespaceRemapper: top.theillusivec4.curios.api.type.util.ISlotHelper remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.813Z] [INFO] [NexusLoader] NamespaceRemapper: top.theillusivec4.curios.api.type.capability.ICurio remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.815Z] [INFO] [NexusLoader] NamespaceRemapper: top.theillusivec4.curios.api.type.capability.ICuriosItemHandler remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.848Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.848Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.849Z] [INFO] [NexusLoader] EntrypointInvoker: dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar client entrypoints [net.lostluma.dynamic_fps.impl.textile.compat.FREX, net.lostluma.dynamic_fps.impl.textile.DynamicFPSTextileMod] skipped on server-dedicated env (real env gating)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.850Z] [RESULT] [NexusLoader] NEXUS-MOD dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar [fabric dynamic_fps 3.11.4 targets=1.20.2,1.20.3,1.20.4] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.852Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.855Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to entityculling-fabric-1.12.3-mc1.20.1.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.855Z] [INFO] [NexusLoader] EntrypointInvoker: entityculling-fabric-1.12.3-mc1.20.1.jar client entrypoints [dev.tr7zw.entityculling.EntityCullingMod] skipped on server-dedicated env (real env gating)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.855Z] [RESULT] [NexusLoader] NEXUS-MOD entityculling-fabric-1.12.3-mc1.20.1.jar [fabric entityculling 1.12.3 targets=1.20.1] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.862Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.863Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fabric-carpet-1.16.5-1.4.44+v210714.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.863Z] [INFO] [NexusLoader] EntrypointInvoker: fabric-carpet-1.16.5-1.4.44+v210714.jar client entrypoints [carpet.CarpetServer::CLIENT_INITIALIZER] skipped on server-dedicated env (real env gating)
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.875Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.CarpetServer remapped to host namespace
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.879Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.CarpetExtension remapped to host namespace
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.890Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.script.CarpetScriptServer remapped to host namespace
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.904Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.settings.SettingsManager remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.906Z] [RESULT] [NexusLoader] NEXUS-MOD fabric-carpet-1.16.5-1.4.44+v210714.jar [fabric carpet 1.4.44 targets=1.16.x] -> NEXUS_LOADED :: carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup; carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.906Z] [RESULT] [NexusLoader] Loaded successfully: fabric-carpet-1.16.5-1.4.44+v210714.jar (NEXUS_LOADED, fabric)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.909Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.910Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fabric-carpet-1.20-1.4.112+v230608.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.910Z] [INFO] [NexusLoader] EntrypointInvoker: fabric-carpet-1.20-1.4.112+v230608.jar client entrypoints [carpet.CarpetServer::onGameStarted] skipped on server-dedicated env (real env gating)
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.919Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.CarpetServer remapped to host namespace
+[17:24:57] [nexus-probe-carpet/INFO]: [STDOUT]: [2026-12-25 17:24:57.921Z] [INFO] [NexusLoader] NamespaceRemapper: carpet.CarpetExtension remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.949Z] [RESULT] [NexusLoader] NEXUS-MOD fabric-carpet-1.20-1.4.112+v230608.jar [fabric carpet 1.4.112+v230608 targets=>1.19.4] -> ISOLATED_PROBED :: carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/class_7157 | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) <- java.lang.ClassNotFoundException: net.minecraft.class_7157 | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/class_7157 | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) <- java.lang.ClassNotFoundException: net.minecraft.class_7157 | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.949Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.950Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to ferritecore-6.0.1-fabric.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.951Z] [RESULT] [NexusLoader] NEXUS-MOD ferritecore-6.0.1-fabric.jar [fabric ferritecore 6.0.1 targets=>=1.20 <1.21] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.951Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.952Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to ferritecore-6.0.3-fabric.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.952Z] [RESULT] [NexusLoader] NEXUS-MOD ferritecore-6.0.3-fabric.jar [fabric ferritecore 6.0.3 targets=>=1.20.4 <1.21] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.954Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.956Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fixture-autocontent.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.965Z] [RESULT] [NexusLoader] AUTO-CONTENT-INJECT: key=minecraft:cherry_log beginning (donor scan + registry injection + asset porting)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.967Z] [WARN] [NexusLoader] AUTO-CONTENT-INJECT: BlockBehaviour$Properties factory unresolvable on 1.18.2
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.968Z] [WARN] [NexusLoader] AUTO-CONTENT-INJECT: minecraft:cherry_log still absent after injection (registered=null, assetsPorted=0)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.968Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-autocontent.jar [fabric fixture-autocontent 1.0.0 targets=?] -> ISOLATED_PROBED :: [AUTO-CONTENT-INJECT-FAILED for cherry_log] java.lang.IllegalStateException: missing content: minecraft:cherry_log not in host registry (autocontent trigger) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.verify(ContentProbe.java:36) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.onNexusLoad(ContentProbe.java:20)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.968Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.969Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to fixture-dropin.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.970Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-dropin.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.970Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.971Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fixture-mixina.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probe-fixture-mixina/INFO]: [STDOUT]: [fixture-mixina] onInitialize invoked (conflict party A)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.980Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-mixina.jar [fabric fixture-mixina 1.0.0 targets=?] -> NEXUS_LOADED :: net.example.mca.McaProbe -> onInitialize OK
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.981Z] [RESULT] [NexusLoader] Loaded successfully: fixture-mixina.jar (NEXUS_LOADED, fabric)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.981Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.981Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fixture-mixinb.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probe-fixture-mixinb/INFO]: [STDOUT]: [fixture-mixinb] onInitialize invoked (conflict party B)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.985Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-mixinb.jar [fabric fixture-mixinb 1.0.0 targets=?] -> NEXUS_LOADED :: net.example.mcb.McbProbe -> onInitialize OK
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.985Z] [RESULT] [NexusLoader] Loaded successfully: fixture-mixinb.jar (NEXUS_LOADED, fabric)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.986Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.986Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to fixture-sharedlib-v1.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.986Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-sharedlib-v1.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.986Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.987Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to fixture-sharedlib-v2.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.988Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-sharedlib-v2.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.988Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.988Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to fixture-sideclient.jar (legacy API surface + adapters pre-defined)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.988Z] [INFO] [NexusLoader] EntrypointInvoker: fixture-sideclient.jar client entrypoints [net.example.sideclient.SideClientProbe] skipped on server-dedicated env (real env gating)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.995Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-sideclient.jar [fabric fixture-sideclient 1.0.0 targets=?] -> NEXUS_LOADED :: net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=UNRESOLVABLE(ClassNotFoundException)
+[17:24:57] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:57.995Z] [RESULT] [NexusLoader] Loaded successfully: fixture-sideclient.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.298Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.306Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.312Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.320Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to jei-1.20.1-forge-15.75.0.244.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.322Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.forge.JustEnoughItems remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.346Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.common.util.MinecraftLocaleSupplier remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.346Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.common.util.Translator remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.347Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.forge.events.PermanentEventSubscriptions remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.348Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.forge.platform.ServerHelper remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.349Z] [INFO] [NexusLoader] NamespaceRemapper: mezz.jei.common.platform.IPlatformServerHelper remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.353Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.354Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to krypton-0.2.3.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.356Z] [INFO] [NexusLoader] EntrypointInvoker: krypton-0.2.3.jar client entrypoints [me.steinborn.krypton.mod.client.KryptonClientInitializer] skipped on server-dedicated env (real env gating)
+[17:24:58] [nexus-probe-krypton/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: me.steinborn.krypton.mod.shared.KryptonMixinPlugin.onLoad(krypton.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.369Z] [RESULT] [NexusLoader] NEXUS-MOD krypton-0.2.3.jar [fabric krypton 0.2.3 targets=1.20.x] -> ISOLATED_PROBED :: me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) <- java.lang.NoClassDefFoundError: com/velocitypowered/natives/util/Natives | nexus-probe-krypton//me.steinborn.krypton.mod.shared.KryptonSharedInitializer.onInitialize(KryptonSharedInitializer.java:27) | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) <- java.lang.ClassNotFoundException: com.velocitypowered.natives.util.Natives | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.370Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.370Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to krypton-0.2.8.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.371Z] [INFO] [NexusLoader] EntrypointInvoker: krypton-0.2.8.jar client entrypoints [me.steinborn.krypton.mod.client.KryptonClientInitializer] skipped on server-dedicated env (real env gating)
+[17:24:58] [nexus-probe-krypton/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: me.steinborn.krypton.mod.shared.KryptonMixinPlugin.onLoad(krypton.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.381Z] [RESULT] [NexusLoader] NEXUS-MOD krypton-0.2.8.jar [fabric krypton 0.2.8 targets=>=1.21] -> ISOLATED_PROBED :: me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) <- java.lang.NoClassDefFoundError: com/velocitypowered/natives/util/Natives | nexus-probe-krypton//me.steinborn.krypton.mod.shared.KryptonSharedInitializer.onInitialize(KryptonSharedInitializer.java:27) | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) <- java.lang.ClassNotFoundException: com.velocitypowered.natives.util.Natives | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method); me.steinborn.krypton.mod.server.KryptonServerInitializer -> instantiated (no onInitialize method)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.381Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.382Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to lazydfu-0.1.3.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.382Z] [RESULT] [NexusLoader] NEXUS-MOD lazydfu-0.1.3.jar [fabric lazydfu 0.1.3 targets=>=1.19] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.383Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.384Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to lithium-fabric-0.15.4+mc1.21.1.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: net.caffeinemc.mods.lithium.mixin.LithiumMixinPlugin.onLoad(lithium.mixins.json) static=false
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: net.caffeinemc.mods.lithium.mixin.LithiumMixinPlugin.onLoad(lithium-fabric.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.460Z] [RESULT] [NexusLoader] NEXUS-MOD lithium-fabric-0.15.4+mc1.21.1.jar [fabric lithium 0.15.4+mc1.21.1 targets=1.21,1.21.1] -> ISOLATED_PROBED :: net.caffeinemc.mods.lithium.fabric.LithiumFabricMod -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:115) | java.base/java.lang.reflect.Method.invoke(Method.java:580) <- java.lang.NullPointerException: null | java.base/java.util.Optional.orElseThrow(Optional.java:403) | nexus-probe-lithium//net.caffeinemc.mods.lithium.fabric.LithiumFabricMod.onInitialize(LithiumFabricMod.java:14)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.461Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.461Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to lithium-fabric-mc1.16.5-0.6.6.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [2026-12-25 17:24:58.491Z] [INFO] [NexusLoader] NamespaceRemapper: me.jellysquid.mods.lithium.common.config.LithiumConfig remapped to host namespace
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: me.jellysquid.mods.lithium.mixin.LithiumMixinPlugin.onLoad(lithium.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.556Z] [RESULT] [NexusLoader] NEXUS-MOD lithium-fabric-mc1.16.5-0.6.6.jar [fabric lithium 0.6.6 targets=1.16.2,1.16.3,1.16.4,1.16.5] -> NEXUS_LOADED :: me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.556Z] [RESULT] [NexusLoader] Loaded successfully: lithium-fabric-mc1.16.5-0.6.6.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.558Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.558Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to lithium-fabric-mc1.20.1-0.11.4.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: me.jellysquid.mods.lithium.mixin.LithiumMixinPlugin.onLoad(lithium.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.646Z] [RESULT] [NexusLoader] NEXUS-MOD lithium-fabric-mc1.20.1-0.11.4.jar [fabric lithium 0.11.4 targets=1.20.1] -> NEXUS_LOADED :: me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.646Z] [RESULT] [NexusLoader] Loaded successfully: lithium-fabric-mc1.20.1-0.11.4.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.647Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.648Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to lithium-fabric-mc1.20.4-0.12.1.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-lithium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: me.jellysquid.mods.lithium.mixin.LithiumMixinPlugin.onLoad(lithium.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.710Z] [RESULT] [NexusLoader] NEXUS-MOD lithium-fabric-mc1.20.4-0.12.1.jar [fabric lithium 0.12.1 targets=1.20.4] -> NEXUS_LOADED :: me.jellysquid.mods.lithium.common.LithiumMod -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.710Z] [RESULT] [NexusLoader] Loaded successfully: lithium-fabric-mc1.20.4-0.12.1.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.711Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.711Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to memoryleakfix-fabric-1.17+-1.1.5.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-memoryleakfix/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: ca.fxco.memoryleakfix.config.MemoryLeakFixMixinConfigPlugin.onLoad(memoryleakfix.mixins.json) static=false
+[17:24:58] [nexus-probe-memoryleakfix/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: ca.fxco.memoryleakfix.config.MemoryLeakFixMixinConfigPlugin.onLoad(memoryleakfix-fabric.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.770Z] [RESULT] [NexusLoader] NEXUS-MOD memoryleakfix-fabric-1.17+-1.1.5.jar [fabric memoryleakfix 1.1.5 targets=?] -> NEXUS_LOADED :: ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.770Z] [RESULT] [NexusLoader] Loaded successfully: memoryleakfix-fabric-1.17+-1.1.5.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.771Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.771Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to memoryleakfix-fabric-pre1.17-1.1.5.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-memoryleakfix/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: ca.fxco.memoryleakfix.config.MemoryLeakFixMixinConfigPlugin.onLoad(memoryleakfix-16.mixins.json) static=false
+[17:24:58] [nexus-probe-memoryleakfix/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: ca.fxco.memoryleakfix.config.MemoryLeakFixMixinConfigPlugin.onLoad(memoryleakfix-fabric.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.792Z] [RESULT] [NexusLoader] NEXUS-MOD memoryleakfix-fabric-pre1.17-1.1.5.jar [fabric memoryleakfix 1.1.5 targets=?] -> NEXUS_LOADED :: ca.fxco.memoryleakfix.fabric.MemoryLeakFixFabric -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.792Z] [RESULT] [NexusLoader] Loaded successfully: memoryleakfix-fabric-pre1.17-1.1.5.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.792Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.793Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to nexus-verifier.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-nexus-verifier/INFO]: [STDOUT]: [2026-12-25 17:24:58.800Z] [INFO] [NexusLoader] CallSiteRewriter: nexus.verifier.NexusVerifierMod legacy calls intercepted -> 3136B -> 3382B
+[17:24:58] [nexus-probe-nexus-verifier/INFO]: [STDOUT]: [2026-12-25 17:24:58.804Z] [INFO] [NexusLoader] NamespaceRemapper: nexus.verifier.NexusVerifierMod remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.818Z] [RESULT] [NexusLoader] NEXUS-MOD nexus-verifier.jar [fabric nexus-verifier 1.0.0 targets=1.16.5] -> FUNCTIONAL_VERIFIED :: cross-version getMaterial() translation verified: nexus.verifier.NexusVerifierMod -> NexusMod.onNexusLoad OK: host=java=21.0.13.1 (NexusTranslationEngine active)
+stone: getMaterial() -> STONE expected STONE [ OK]
+dirt: getMaterial() -> DIRT expected DIRT [ OK]
+sand: getMaterial() -> SAND expected SAND [ OK]
+glass: getMaterial() -> GLASS expected GLASS [ OK]
+white_wool: getMaterial() -> WOOL expected WOOL [ OK]
+oak_leaves: getMaterial() -> LEAVES expected LEAVES [ OK]
+oak_log: getMaterial() -> WOOD expected WOOD [ OK]
+oak_planks: getMaterial() -> WOOD expected WOOD [ OK]
+water: getMaterial() -> WATER expected WATER [ OK]
+lava: getMaterial() -> LAVA expected LAVA [ OK]
+ice: getMaterial() -> ICE expected ICE [ OK]
+
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.818Z] [RESULT] [NexusLoader] Loaded successfully: nexus-verifier.jar (FUNCTIONAL_VERIFIED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.818Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.819Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to noisium-fabric-2.3.0+mc1.20-1.20.1.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-noisium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: io.github.steveplays28.noisium.mixin.NoisiumMixinPlugin.onLoad(noisium-common.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.859Z] [RESULT] [NexusLoader] NEXUS-MOD noisium-fabric-2.3.0+mc1.20-1.20.1.jar [fabric noisium 2.3.0+mc1.20-1.20.1 targets=>=1.20 <=1.20.1] -> NEXUS_LOADED :: io.github.steveplays28.noisium.fabric.NoisiumFabric -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.859Z] [RESULT] [NexusLoader] Loaded successfully: noisium-fabric-2.3.0+mc1.20-1.20.1.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.860Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.860Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probe-noisium/INFO]: [STDOUT]: [NexusLoader] MixinPlugin preloaded for real: io.github.steveplays28.noisium.mixin.NoisiumMixinPlugin.onLoad(noisium-common.mixins.json) static=false
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.876Z] [RESULT] [NexusLoader] NEXUS-MOD noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar [fabric noisium 2.3.0+mc1.20.2-1.20.4 targets=>=1.20.2 <=1.20.4] -> NEXUS_LOADED :: io.github.steveplays28.noisium.fabric.NoisiumFabric -> onInitialize OK
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.877Z] [RESULT] [NexusLoader] Loaded successfully: noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar (NEXUS_LOADED, fabric)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.877Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.877Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.878Z] [RESULT] [NexusLoader] NEXUS-MOD qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar [quilt quilted_fabric_api 7.7.0+0.92.2-1.20.1 targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.879Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.879Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to sodium-fabric-0.5.13+mc1.20.1.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.880Z] [INFO] [NexusLoader] EntrypointInvoker: sodium-fabric-0.5.13+mc1.20.1.jar client entrypoints [me.jellysquid.mods.sodium.client.SodiumClientMod] skipped on server-dedicated env (real env gating)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.880Z] [RESULT] [NexusLoader] NEXUS-MOD sodium-fabric-0.5.13+mc1.20.1.jar [fabric sodium 0.5.13+mc1.20.1 targets=1.20.1] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.881Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.882Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to sodium-fabric-0.5.8+mc1.20.4.jar (legacy API surface + adapters pre-defined)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.882Z] [INFO] [NexusLoader] EntrypointInvoker: sodium-fabric-0.5.8+mc1.20.4.jar client entrypoints [me.jellysquid.mods.sodium.client.SodiumClientMod] skipped on server-dedicated env (real env gating)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.882Z] [RESULT] [NexusLoader] NEXUS-MOD sodium-fabric-0.5.8+mc1.20.4.jar [fabric sodium 0.5.8+mc1.20.4 targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.883Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:58] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:58.883Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to spark-1.10.124-neoforge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.274Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4502 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.19.2.zip)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.295Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.19.2->1.18.2 (4502 classes, 0 methods, 0 fields)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.299Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.300Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to spark-1.10.37-forge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.301Z] [INFO] [NexusLoader] NamespaceRemapper: me.lucko.spark.forge.ForgeSparkMod remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.309Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: 1 @SubscribeEvent methods registered by mod 'spark' (from me.lucko.spark.forge.ForgeSparkMod)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.319Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.346Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to spark-1.10.58-forge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.347Z] [INFO] [NexusLoader] NamespaceRemapper: me.lucko.spark.forge.ForgeSparkMod remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.348Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: 1 @SubscribeEvent methods registered by mod 'spark' (from me.lucko.spark.forge.ForgeSparkMod)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.349Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.350Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to spark-1.10.61-neoforge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.363Z] [INFO] [NexusLoader] NeoForgeEventBus[neoforge.EVENT_BUS]: 1 @SubscribeEvent methods registered by mod 'spark' (from me.lucko.spark.neoforge.NeoForgeSparkMod)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.371Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.371Z] [INFO] [NexusLoader] TranslationSession FABRIC_CHAIN_TINYREMAPPER attached to starlight-1.1.2+fabric.dbc156f.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.374Z] [RESULT] [NexusLoader] NEXUS-MOD starlight-1.1.2+fabric.dbc156f.jar [fabric starlight 1.1.2+fabric.dbc156f targets=1.20.*] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.752Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.764Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.783Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.784Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to supplementaries-1.20-3.1.45-forge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.786Z] [INFO] [NexusLoader] NamespaceRemapper: net.mehvahdjukaar.supplementaries.forge.SupplementariesForge remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.799Z] [RESULT] [NexusLoader] JARJAR-EXTRACTED: supplementaries-1.21.1-4.1.8-neoforge.jar -> [mixinsquared-forge-0.3.9.jar, sable-companion-common-1.21.1-1.6.0.jar] (mounted as bay extras, real Forge jar-in-jar semantics)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.800Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.800Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to supplementaries-1.21.1-4.1.8-neoforge.jar (legacy API surface + adapters pre-defined)
+[17:24:59] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:24:59.801Z] [INFO] [NexusLoader] NamespaceRemapper: net.mehvahdjukaar.supplementaries.platform.SupplementariesForge remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.059Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=4369 methods=0 fields=0 unmapped=0 (tsrg=mcp_config_1.20.1.zip)
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.065Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.18.2 (4369 classes, 0 methods, 0 fields)
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.066Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.067Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to waystones-forge-1.20.1-14.1.21.jar (legacy API surface + adapters pre-defined)
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.068Z] [INFO] [NexusLoader] NamespaceRemapper: net.blay09.mods.waystones.ForgeWaystones remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.069Z] [INFO] [NexusLoader] NamespaceRemapper: net.blay09.mods.waystones.api.InternalMethods remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.076Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.077Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to waystones-neoforge-1.21.1-21.1.48.jar (legacy API surface + adapters pre-defined)
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.079Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.079Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Chunky-1.3.146.jar (legacy API surface + adapters pre-defined)
+[17:25:00] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:00.080Z] [INFO] [NexusLoader] awaitWorldsReady: worlds not loaded yet (real Bukkit lifecycle waits for level load)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.097Z] [INFO] [NexusLoader] ForgeKernel: host captured — firing server lifecycle (real DedicatedServer + real Brigadier dispatcher)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.098Z] [ERROR] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: handler of mod 'spark' threw REAL exception on ServerAboutToStartEvent :: java.lang.NoClassDefFoundError: me/lucko/spark/forge/plugin/ForgeServerSparkPlugin
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-probe-spark//me.lucko.spark.forge.ForgeSparkMod.serverInit(ForgeSparkMod.java:70)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeEventBus.post(ForgeEventBus.java:112)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//net.minecraftforge.eventbus.api.EventBus.post(EventBus.java:46)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.postForgeGame(ForgeKernel.java:437)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.fireLifecycle(ForgeKernel.java:411)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.awaitAndFire(ForgeKernel.java:384)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.Thread.run(Thread.java:1583)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.100Z] [ERROR] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: handler of mod 'spark' threw REAL exception on ServerAboutToStartEvent :: java.lang.NoClassDefFoundError: me/lucko/spark/forge/plugin/ForgeServerSparkPlugin
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-probe-spark//me.lucko.spark.forge.ForgeSparkMod.serverInit(ForgeSparkMod.java:68)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeEventBus.post(ForgeEventBus.java:112)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//net.minecraftforge.eventbus.api.EventBus.post(EventBus.java:46)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.postForgeGame(ForgeKernel.java:437)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.fireLifecycle(ForgeKernel.java:411)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.awaitAndFire(ForgeKernel.java:384)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.Thread.run(Thread.java:1583)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.100Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: ServerAboutToStartEvent posted -> 4 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.101Z] [ERROR] [NexusLoader] ForgeEventBus[neoforge.EVENT_BUS]: handler of mod 'spark' threw REAL exception on ServerAboutToStartEvent :: java.lang.NoClassDefFoundError: me/lucko/spark/neoforge/plugin/NeoForgeServerSparkPlugin
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-probe-spark//me.lucko.spark.neoforge.NeoForgeSparkMod.serverInit(NeoForgeSparkMod.java:71)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeEventBus.post(ForgeEventBus.java:112)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//net.neoforged.bus.api.EventBus.post(EventBus.java:39)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.postNeoGame(ForgeKernel.java:446)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.fireLifecycle(ForgeKernel.java:412)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at nexus-kernel//nexus.forge.ForgeKernel.awaitAndFire(ForgeKernel.java:384)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]:     at java.base/java.lang.Thread.run(Thread.java:1583)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.103Z] [INFO] [NexusLoader] NeoForgeEventBus[neoforge.EVENT_BUS]: ServerAboutToStartEvent posted -> 1 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.103Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: ServerStartingEvent posted -> 2 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.103Z] [INFO] [NexusLoader] NeoForgeEventBus[neoforge.EVENT_BUS]: ServerStartingEvent posted -> 0 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.104Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: RegisterCommandsEvent posted -> 2 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.104Z] [INFO] [NexusLoader] NeoForgeEventBus[neoforge.EVENT_BUS]: RegisterCommandsEvent posted -> 0 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.107Z] [RESULT] [NexusLoader] ForgeKernel: RegisterCommandsEvent fired — mods registered 0 real command(s) into host dispatcher: []
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.107Z] [INFO] [NexusLoader] ForgeEventBus[minecraftforge.EVENT_BUS]: ServerStartedEvent posted -> 2 handlers invoked (real dispatch)
+[17:25:00] [nexus-forge-lifecycle/INFO]: [STDOUT]: [2026-12-25 17:25:00.107Z] [INFO] [NexusLoader] NeoForgeEventBus[neoforge.EVENT_BUS]: ServerStartedEvent posted -> 0 handlers invoked (real dispatch)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.089Z] [INFO] [NexusLoader] awaitWorldsReady: worlds now available
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.098Z] [INFO] [NexusLoader] BukkitKernel: command '/chunky' registered by plugin Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.283Z] [INFO] [NexusLoader] BukkitKernel: service org.popcraft.chunky.Chunky registered by Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.284Z] [INFO] [NexusLoader] BukkitKernel: service org.popcraft.chunky.api.ChunkyAPI registered by Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.350Z] [INFO] [NexusLoader] BukkitKernel: 1 @EventHandler methods registered from org.popcraft.chunky.ChunkyBukkit (plugin Chunky)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.350Z] [INFO] [NexusLoader] HostCommandBridge: '/chunky' registered into host Brigadier dispatcher (plugin command)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.351Z] [RESULT] [NexusLoader] NEXUS-MOD Chunky-1.3.146.jar [bukkit Chunky 1.3.146 targets=1.13] -> FUNCTIONAL_VERIFIED :: onEnable executed; commands [/chunky] registered into host Brigadier (round harness dispatches them via console)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.351Z] [RESULT] [NexusLoader] Loaded successfully: Chunky-1.3.146.jar (FUNCTIONAL_VERIFIED, bukkit)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.354Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.356Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Chunky-Bukkit-1.4.40.jar (legacy API surface + adapters pre-defined)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.368Z] [INFO] [NexusLoader] BukkitKernel: command '/chunky' registered by plugin Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.471Z] [INFO] [NexusLoader] BukkitKernel: service org.popcraft.chunky.Chunky registered by Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.471Z] [INFO] [NexusLoader] BukkitKernel: service org.popcraft.chunky.api.ChunkyAPI registered by Chunky
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.490Z] [INFO] [NexusLoader] BukkitKernel: 1 @EventHandler methods registered from org.popcraft.chunky.ChunkyBukkit (plugin Chunky)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.493Z] [INFO] [NexusLoader] HostCommandBridge: '/chunky' registered into host Brigadier dispatcher (plugin command)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.493Z] [RESULT] [NexusLoader] NEXUS-MOD Chunky-Bukkit-1.4.40.jar [bukkit Chunky 1.4.40 targets=1.13] -> FUNCTIONAL_VERIFIED :: onEnable executed; commands [/chunky] registered into host Brigadier (round harness dispatches them via console)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.493Z] [RESULT] [NexusLoader] Loaded successfully: Chunky-Bukkit-1.4.40.jar (FUNCTIONAL_VERIFIED, bukkit)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.495Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.495Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to CoreProtect-CE-25.0.jar (legacy API surface + adapters pre-defined)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.550Z] [INFO] [NexusLoader] BukkitKernel: command '/co' registered by plugin CoreProtect
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.550Z] [INFO] [NexusLoader] BukkitKernel: command '/core' registered by plugin CoreProtect
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.551Z] [INFO] [NexusLoader] BukkitKernel: command '/coreprotect' registered by plugin CoreProtect
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.652Z] [RESULT] [NexusLoader] NEXUS-MOD CoreProtect-CE-25.0.jar [bukkit CoreProtect 25.0 targets=1.16] -> FAILED_DIAGNOSED :: load failed: NoClassDefFoundError: org/bukkit/inventory/meta/ItemMeta | nexus-probe-CoreProtect//net.coreprotect.services.VersionCheckService.performVersionChecks(VersionCheckService.java:76) | nexus-probe-CoreProtect//net.coreprotect.services.PluginInitializationService.initializePlugin(PluginInitializationService.java:53) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onEnable(CoreProtect.java:47) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:36) <- ClassNotFoundException: org.bukkit.inventory.meta.ItemMeta | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:593) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:231)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.654Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.655Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Literally-Nothing.jar (legacy API surface + adapters pre-defined)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.658Z] [RESULT] [NexusLoader] NEXUS-MOD Literally-Nothing.jar [bukkit LiterallyNothing 1.0.6 targets=1.2] -> NEXUS_LOADED :: onEnable executed; no commands declared in plugin.yml
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.659Z] [RESULT] [NexusLoader] Loaded successfully: Literally-Nothing.jar (NEXUS_LOADED, bukkit)
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.660Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:04] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:04.662Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to LuckPerms-Bukkit-5.5.95.jar (legacy API surface + adapters pre-defined)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.016Z] [INFO] [NexusLoader] BukkitKernel: command '/luckperms' registered by plugin LuckPerms
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.064Z] [RESULT] [NexusLoader] NEXUS-MOD LuckPerms-Bukkit-5.5.95.jar [bukkit LuckPerms 5.5.95 targets=1.13] -> FAILED_DIAGNOSED :: load failed: NoSuchMethodError: 'org.bukkit.command.ConsoleCommandSender org.bukkit.Server.getConsoleSender()' | me.lucko.luckperms.lib.adventure.platform.bukkit.BukkitAudiencesImpl.<init>(BukkitAudiencesImpl.java:90) | me.lucko.luckperms.lib.adventure.platform.bukkit.BukkitAudiencesImpl$Builder.lambda$build$1(BukkitAudiencesImpl.java:163) | java.base/java.util.HashMap.computeIfAbsent(HashMap.java:1228) | java.base/java.util.Collections$SynchronizedMap.computeIfAbsent(Collections.java:2981)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.065Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.065Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to ServerRedirect-Plugin-1.4.3.jar (legacy API surface + adapters pre-defined)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.068Z] [INFO] [NexusLoader] BukkitKernel: command '/serverredirect' registered by plugin ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.068Z] [INFO] [NexusLoader] BukkitKernel: command '/fallbackserver' registered by plugin ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.068Z] [INFO] [NexusLoader] BukkitKernel: command '/ifplayercanredirect' registered by plugin ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.069Z] [INFO] [NexusLoader] BukkitKernel: command '/ifplayercannotredirect' registered by plugin ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.073Z] [INFO] [NexusLoader] BukkitKernel: outgoing plugin channel 'srvredirect:red' registered by ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.073Z] [INFO] [NexusLoader] BukkitKernel: outgoing plugin channel 'srvredirect:fal' registered by ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.074Z] [INFO] [NexusLoader] BukkitKernel: incoming plugin channel 'srvredirect:ann' registered by ServerRedirect
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.078Z] [INFO] [NexusLoader] BukkitKernel: 1 @EventHandler methods registered from net.kaikk.mc.serverredirect.bukkit.ServerRedirect (plugin ServerRedirect)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.078Z] [INFO] [NexusLoader] HostCommandBridge: '/serverredirect' registered into host Brigadier dispatcher (plugin command)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.078Z] [INFO] [NexusLoader] HostCommandBridge: '/fallbackserver' registered into host Brigadier dispatcher (plugin command)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.078Z] [INFO] [NexusLoader] HostCommandBridge: '/ifplayercanredirect' registered into host Brigadier dispatcher (plugin command)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.078Z] [INFO] [NexusLoader] HostCommandBridge: '/ifplayercannotredirect' registered into host Brigadier dispatcher (plugin command)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.079Z] [RESULT] [NexusLoader] NEXUS-MOD ServerRedirect-Plugin-1.4.3.jar [bukkit ServerRedirect Plugin-1.4.3 targets=1.13] -> FUNCTIONAL_VERIFIED :: onEnable executed; commands [/serverredirect,fallbackserver,ifplayercanredirect,ifplayercannotredirect] registered into host Brigadier (round harness dispatches them via console)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.079Z] [RESULT] [NexusLoader] Loaded successfully: ServerRedirect-Plugin-1.4.3.jar (FUNCTIONAL_VERIFIED, bukkit)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.080Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.080Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to worldedit-bukkit-7.2.20.jar (legacy API surface + adapters pre-defined)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.109Z] [RESULT] [NexusLoader] NEXUS-MOD worldedit-bukkit-7.2.20.jar [bukkit WorldEdit 7.2.20+6667-f0f1e66 targets=1.13] -> FAILED_DIAGNOSED :: load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:96) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:112) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.110Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.111Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to worldedit-bukkit-7.3.10-beta-01.jar (legacy API surface + adapters pre-defined)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.165Z] [RESULT] [NexusLoader] NEXUS-MOD worldedit-bukkit-7.3.10-beta-01.jar [bukkit WorldEdit 7.3.10-beta-01+cb9fd58 targets=1.2] -> FAILED_DIAGNOSED :: load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:96) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:111) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.165Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-6.0.0.28.jar [forge clumps ${file.jarVersion} targets=[1.16.4,)] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.165Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-6.0.0.28.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-forge-1.19.2-9.0.0+14.jar [forge clumps ${file.jarVersion} targets=[1.19,)] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-forge-1.19.2-9.0.0+14.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-forge-1.20.1-12.0.0.4.jar [forge clumps ${file.jarVersion} targets=?] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-forge-1.20.1-12.0.0.4.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-forge-1.20.4-15.0.0.2.jar [forge clumps 15.0.0.2 targets=[1.20.4]] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-forge-1.20.4-15.0.0.2.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-neoforge-1.20.2-13.0.0.6.jar [forge clumps 13.0.0.6 targets=[1.20.2]] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-neoforge-1.20.2-13.0.0.6.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-neoforge-1.20.4-15.0.0.2.jar [forge clumps 15.0.0.2 targets=[1.20.4]] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-neoforge-1.20.4-15.0.0.2.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Clumps-neoforge-1.21.1-19.0.0.1.jar [neoforge clumps 19.0.0.1 targets=[1.21.1]] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: Clumps-neoforge-1.21.1-19.0.0.1.jar (NEXUS_LOADED, neoforge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Jade-1.20.1-Forge-11.13.4.jar [forge jade ${file.jarVersion} targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraftforge/entity/PartEntity | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.minecraftforge.entity.PartEntity | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Jade-1.21.1-NeoForge-15.11.0.jar [neoforge jade ${file.jarVersion} targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraft/network/protocol/common/custom/CustomPacketPayload | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.minecraft.network.protocol.common.custom.CustomPacketPayload | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Mekanism-1.20.1-10.4.16.80.jar [forge mekanism 10.4.16 targets=[1.20.1]] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraftforge/common/world/ForgeChunkManager$LoadingValidationCallback | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.minecraftforge.common.world.ForgeChunkManager$LoadingValidationCallback | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Mekanism-1.21.1-10.7.20.86.jar [neoforge mekanism 10.7.20 targets=[1.21.1]] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraft/network/protocol/common/custom/CustomPacketPayload | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.minecraft.network.protocol.common.custom.CustomPacketPayload | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD Patchouli-1.20.1-85-FORGE.jar [forge patchouli ${file.jarVersion} targets=[1.20.1,1.21)] -> FAILED_DIAGNOSED :: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/minecraftforge/common/ForgeConfigSpec$ConfigValue | nexus-probe-patchouli//vazkii.patchouli.forge.common.ForgeModInitializer.<init>(ForgeModInitializer.java:31) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.minecraftforge.common.ForgeConfigSpec$ConfigValue | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD appleskin-forge-mc1.20.1-2.5.1.jar [forge appleskin ${file.jarVersion} targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraftforge/fml/config/IConfigSpec | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.minecraftforge.fml.config.IConfigSpec | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD appleskin-neoforge-mc1.21-3.0.9.jar [neoforge appleskin ${file.jarVersion} targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/neoforged/fml/config/IConfigSpec | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.neoforged.fml.config.IConfigSpec | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD architectury-9.2.14-forge.jar [forge architectury 9.2.14 targets=[1.20,)] -> FAILED_DIAGNOSED :: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/minecraftforge/registries/RegisterEvent | nexus-probe-architectury//dev.architectury.registry.level.biome.forge.BiomeModificationsImpl.lambda$init$2(BiomeModificationsImpl.java:68) | nexus-probe-architectury//dev.architectury.platform.forge.EventBuses.onRegistered(EventBuses.java:52) <- java.lang.ClassNotFoundException: net.minecraftforge.registries.RegisterEvent | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] NEXUS-MOD cloth-config-11.1.165-forge.jar [forge cloth_config 11.1.165 targets=?] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.shedaniel.clothconfig.ClothConfigForge (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.166Z] [RESULT] [NexusLoader] Loaded successfully: cloth-config-11.1.165-forge.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.167Z] [RESULT] [NexusLoader] NEXUS-MOD create-1.20.1-6.0.8.jar [forge create 6.0.8 targets=[1.20.1]] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraftforge/client/model/generators/ModelFile | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) <- java.lang.ClassNotFoundException: net.minecraftforge.client.model.generators.ModelFile | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.167Z] [RESULT] [NexusLoader] NEXUS-MOD create-1.21.1-6.0.10.jar [neoforge create 6.0.10 targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/neoforged/neoforge/client/model/generators/ModelFile | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) <- java.lang.ClassNotFoundException: net.neoforged.neoforge.client.model.generators.ModelFile | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.167Z] [RESULT] [NexusLoader] NEXUS-MOD curios-neoforge-9.6.1+1.21.1.jar [neoforge curios 9.6.1+1.21.1 targets=[1.21, 1.22)] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/neoforged/neoforge/items/IItemHandler | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.neoforged.neoforge.items.IItemHandler | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.168Z] [RESULT] [NexusLoader] NEXUS-MOD jei-1.20.1-forge-15.75.0.244.jar [forge jei 15.75.0.244 targets=[1.20.1, 1.20.2)] -> FAILED_DIAGNOSED :: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/minecraftforge/server/permission/nodes/PermissionNode | nexus-probe-jei//mezz.jei.forge.platform.ServerHelper.<clinit>(ServerHelper.java:13) | nexus-probe-jei//mezz.jei.forge.JustEnoughItems.<init>(JustEnoughItems.java:26) <- java.lang.ClassNotFoundException: net.minecraftforge.server.permission.nodes.PermissionNode | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.168Z] [RESULT] [NexusLoader] NEXUS-MOD spark-1.10.124-neoforge.jar [neoforge spark 1.10.124 targets=?] -> FAILED_DIAGNOSED :: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/neoforged/fml/loading/FMLPaths | nexus-probe-spark//me.lucko.spark.neoforge.NeoForgeSparkMod.<init>(NeoForgeSparkMod.java:44) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.neoforged.fml.loading.FMLPaths | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.168Z] [RESULT] [NexusLoader] NEXUS-MOD spark-1.10.37-forge.jar [forge spark 1.10.37 targets=?] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.168Z] [RESULT] [NexusLoader] Loaded successfully: spark-1.10.37-forge.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.168Z] [RESULT] [NexusLoader] NEXUS-MOD spark-1.10.58-forge.jar [forge spark 1.10.58 targets=?] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] Loaded successfully: spark-1.10.58-forge.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] NEXUS-MOD spark-1.10.61-neoforge.jar [forge spark 1.10.61 targets=?] -> NEXUS_LOADED :: constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] Loaded successfully: spark-1.10.61-neoforge.jar (NEXUS_LOADED, forge)
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] NEXUS-MOD supplementaries-1.20-3.1.45-forge.jar [forge supplementaries 1.20-3.1.45 targets=[1.20.1,1.20.2)] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/minecraftforge/common/ToolAction | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.forge.SupplementariesForge.<clinit>(SupplementariesForge.java:84) | java.base/java.lang.Class.forName0(Native Method) <- java.lang.ClassNotFoundException: net.minecraftforge.common.ToolAction | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] NEXUS-MOD supplementaries-1.21.1-4.1.8-neoforge.jar [neoforge supplementaries 1.21.1-4.1.8 targets=1.21.1] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/neoforged/neoforge/common/ItemAbility | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.platform.SupplementariesForge.<clinit>(SupplementariesForge.java:27) | java.base/java.lang.Class.forName0(Native Method) <- java.lang.ClassNotFoundException: net.neoforged.neoforge.common.ItemAbility | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] NEXUS-MOD waystones-forge-1.20.1-14.1.21.jar [forge waystones 14.1.21 targets=[1.20,1.21)] -> FAILED_DIAGNOSED :: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) <- java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/Balm | nexus-probe-waystones//net.blay09.mods.waystones.ForgeWaystones.<init>(ForgeWaystones.java:21) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.Balm | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.169Z] [RESULT] [NexusLoader] NEXUS-MOD waystones-neoforge-1.21.1-21.1.48.jar [neoforge waystones 21.1.48 targets=[1.21,)] -> FAILED_DIAGNOSED :: load failed: java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/BalmRuntimeLoadContext | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.BalmRuntimeLoadContext | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | nexus-kernel//nexus.load.NexusClassLoader.findClass(NexusClassLoader.java:263) | 
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.185Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=68 host=0 loaded=30 probed=26 recognized=12 timeout=0 unreadable=0
+[17:25:05] [nexus-probes/INFO]: [STDOUT]: [2026-12-25 17:25:05.202Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus/nexus-report.json
+[17:25:09] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:12] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:12] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:13] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:13] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:14] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:14] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:15] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:15] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:16] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:16] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:17] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:17] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:18] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:18] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:19] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:19] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:20] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:20] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:21] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:21] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:22] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:22] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:23] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:23] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:24] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:24] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:25] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:25] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:26] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:26] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:27] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:27] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:28] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:28] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:29] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:29] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:30] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:30] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:31] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:31] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:32] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:32] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:33] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:33] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:34] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:34] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:35] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:35] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:36] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:36] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:37] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:37] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:38] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:38] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:39] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:39] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:40] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:40] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:41] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:41] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:42] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:42] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:43] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:43] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:44] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:44] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:45] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:45] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:46] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:46] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:47] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:47] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:48] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:48] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:49] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:49] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:50] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:50] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:51] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:51] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:52] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:52] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:53] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:53] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:54] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:54] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:55] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:55] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:56] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:56] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:57] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:57] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:58] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:58] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:59] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:25:59] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:00] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:00] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:01] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:01] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:02] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:02] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:03] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:03] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:04] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:04] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:05] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:05] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:06] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:06] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:07] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:07] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:08] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:08] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:09] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:09] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:10] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:10] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:11] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:12] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:12] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:13] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:13] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:14] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:15] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:15] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:15] [Worker-Main-2/INFO]: Preparing spawn area: 0%
+[17:26:16] [Worker-Main-2/INFO]: Preparing spawn area: 9%
+[17:26:16] [Worker-Main-2/INFO]: Preparing spawn area: 9%
+[17:26:17] [Worker-Main-2/INFO]: Preparing spawn area: 24%
+[17:26:18] [Worker-Main-2/INFO]: Preparing spawn area: 26%
+[17:26:18] [Worker-Main-2/INFO]: Preparing spawn area: 26%
+[17:26:18] [Worker-Main-2/INFO]: Preparing spawn area: 26%
+[17:26:19] [Worker-Main-2/INFO]: Preparing spawn area: 31%
+[17:26:19] [Worker-Main-2/INFO]: Preparing spawn area: 43%
+[17:26:20] [Worker-Main-2/INFO]: Preparing spawn area: 48%
+[17:26:20] [Worker-Main-2/INFO]: Preparing spawn area: 48%
+[17:26:22] [Worker-Main-2/INFO]: Preparing spawn area: 58%
+[17:26:22] [Worker-Main-2/INFO]: Preparing spawn area: 58%
+[17:26:22] [Worker-Main-2/INFO]: Preparing spawn area: 58%
+[17:26:23] [Worker-Main-2/INFO]: Preparing spawn area: 68%
+[17:26:23] [Worker-Main-2/INFO]: Preparing spawn area: 68%
+[17:26:24] [Worker-Main-2/INFO]: Preparing spawn area: 73%
+[17:26:24] [Worker-Main-2/INFO]: Preparing spawn area: 83%
+[17:26:25] [Worker-Main-2/INFO]: Preparing spawn area: 84%
+[17:26:25] [Worker-Main-2/INFO]: Preparing spawn area: 84%
+[17:26:25] [Worker-Main-2/INFO]: Preparing spawn area: 84%
+[17:26:29] [Server thread/INFO]: Time elapsed: 79973 ms
+[17:26:29] [Server thread/INFO]: Done (96.601s)! For help, type "help"
+[17:26:29] [Server thread/INFO]: Starting remote control listener
+[17:26:29] [Server thread/INFO]: Thread RCON Listener started
+[17:26:29] [Server thread/INFO]: RCON running on 0.0.0.0:25575
+[17:26:31] [nexus-channels-peer/INFO]: [STDOUT]: [2026-12-25 17:26:31.810Z] [RESULT] [NexusLoader] NEXUS-CHANNELS handshake from /127.0.0.1:45798: loader=nexus-headless mod=headless-client mc=? peerFingerprint=e3b0c44298fc
+[17:26:31] [nexus-channels-peer/INFO]: [STDOUT]: [2026-12-25 17:26:31.856Z] [RESULT] [NexusLoader] NEXUS-REGISTRY-SYNC: fingerprints DIFFER with /127.0.0.1:45798 -> sent 898 entries (FULL); peer ack kind=3 entries=2
+[17:26:38] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[17:26:38] [Server thread/INFO]: [STDOUT]: [2026-12-25 17:26:38.466Z] [INFO] [NexusLoader] HostCommandBridge: console dispatched 'nexus-verify'
+[17:26:38] [Server thread/INFO]: [STDOUT]: [NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod
+[17:26:38] [Server thread/INFO]: [STDOUT]: [NexusVerify] RESULT: 0 pass / 1 fail
+[17:26:38] [Server thread/INFO]: [STDOUT]: [2026-12-25 17:26:38.473Z] [RESULT] [NexusLoader] NEXUS-MENU-COMMAND '/nexus nexus' ->
+unknown command 'nexus'. NexusMenu commands: mods | toggle <modId> | override <jar> <eco> <mc> | diag | mixin list [modId] | mixin disable <modId> <config> | mixin enable <modId> <config> | channels | conflicts | help
+[17:26:38] [Server thread/INFO]: [STDOUT]: [2026-12-25 17:26:38.475Z] [INFO] [NexusLoader] HostCommandBridge: console dispatched 'chunky'
+[17:26:38] [Server thread/INFO]: [STDOUT]: [2026-12-25 17:26:38.475Z] [INFO] [NexusLoader] HostCommandBridge: console dispatched 'serverredirect'
+[17:26:38] [Server thread/INFO]: [STDOUT]: Usage: /serverredirect <Player> <Server Address>
+[17:26:38] [Server thread/INFO]: [STDOUT]: [2026-12-25 17:26:38.476Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'serverredirect' -> ServerRedirect.onCommand = false
+[17:26:38] [RCON Client /127.0.0.1 #2/INFO]: Thread RCON Client /127.0.0.1 shutting down

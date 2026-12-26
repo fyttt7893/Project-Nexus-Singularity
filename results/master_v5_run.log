@@ -1,0 +1,1700 @@
+===== NEXUS MASTER TEST RUNNER v4 (16x64 SINGULARITY CHAOS) =====
+engine: e70aedc Initial commit / loader=1c16fe6744e0
+start:  2026-12-26T14:41:52Z
+-- [0/8] 资产预取（映射/清单/1.16.5 服务端/1.20.4 客户端）
+== [1/4] Mojang 版本清单
+== [2/4] 版本详情 + ProGuard 官方映射（1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 24w06a）
+== [3/4] FabricMC intermediary（宿主池）
+== [4/4] Forge MCPConfig joined.tsrg（SRG 三段链数据源）
+ASSETS READY
+server 1.16.5 cached sha1-OK
+server 1.18.2 cached sha1-OK
+server 1.20.4 cached sha1-OK
+server 1.21.1 cached sha1-OK
+server 24w06a cached sha1-OK
+client 1.20.4 cached sha1-OK
+
+===== ROUND 01 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.21.1
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 767 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 767
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.21.1 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1060 peerFingerprint=d4755cb51f6c
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 01","players":{"max":5,"online":0}}
+NET_EVIDENCE=85ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 01","players":{"max":5,"online":0}}
+NET_EVIDENCE=48ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 01 FINISHED (host=1.21.1 proto=767) =====
+
+===== ROUND 02 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 24w06a
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~24s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 1073742000 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 1073742000
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@24w06a channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1059 peerFingerprint=5166d793f60f
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 02","players":{"max":5,"online":0}}
+NET_EVIDENCE=55ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 02","players":{"max":5,"online":0}}
+NET_EVIDENCE=45ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 02 FINISHED (host=24w06a proto=1073742000) =====
+
+===== ROUND 03 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.16.5
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~62s
+   probes summary: 1 (waited ~78s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 754 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 754
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.16.5 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=763 peerFingerprint=b00e07b25e85
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 03"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=67ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 03"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=45ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 03 FINISHED (host=1.16.5 proto=754) =====
+
+===== ROUND 04 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.18.2
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~128s
+   probes summary: 1 (waited ~2s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 758 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 758
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.18.2 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=898 peerFingerprint=5456a6b786b5
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 04"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=390ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 04"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=174ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 04 FINISHED (host=1.18.2 proto=758) =====
+
+===== ROUND 05 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.20.4
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~24s
+   probes summary: 1 (waited ~22s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 765 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 765
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.20.4 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1058 peerFingerprint=e678f0303096
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 05","players":{"max":5,"online":0}}
+NET_EVIDENCE=130ms; pongPayload=86141211070023; login packet id=0x0 len=260 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 05","players":{"max":5,"online":0}}
+NET_EVIDENCE=35ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 05 FINISHED (host=1.20.4 proto=765) =====
+
+===== ROUND 06 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.21.1
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 767 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 767
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.21.1 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1060 peerFingerprint=d4755cb51f6c
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 06","players":{"max":5,"online":0}}
+NET_EVIDENCE=104ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 06","players":{"max":5,"online":0}}
+NET_EVIDENCE=38ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 06 FINISHED (host=1.21.1 proto=767) =====
+
+===== ROUND 07 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 24w06a
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 1073742000 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 1073742000
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@24w06a channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1059 peerFingerprint=5166d793f60f
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 07","players":{"max":5,"online":0}}
+NET_EVIDENCE=56ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 07","players":{"max":5,"online":0}}
+NET_EVIDENCE=53ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 07 FINISHED (host=24w06a proto=1073742000) =====
+
+===== ROUND 08 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.16.5
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~64s
+   probes summary: 1 (waited ~16s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 754 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 754
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.16.5 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=763 peerFingerprint=b00e07b25e85
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 08"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=346ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 08"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=91ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 08 FINISHED (host=1.16.5 proto=754) =====
+
+===== ROUND 09 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.18.2
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~106s
+   probes summary: 1 (waited ~2s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 758 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 758
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.18.2 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=898 peerFingerprint=5456a6b786b5
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 09"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=423ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 09"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=101ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 09 FINISHED (host=1.18.2 proto=758) =====
+
+===== ROUND 10 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.20.4
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~22s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 765 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 765
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.20.4 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1058 peerFingerprint=e678f0303096
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 10","players":{"max":5,"online":0}}
+NET_EVIDENCE=145ms; pongPayload=86141211070023; login packet id=0x0 len=260 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 10","players":{"max":5,"online":0}}
+NET_EVIDENCE=40ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 10 FINISHED (host=1.20.4 proto=765) =====
+
+===== ROUND 11 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.21.1
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 767 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 767
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.21.1 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1060 peerFingerprint=d4755cb51f6c
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 11","players":{"max":5,"online":0}}
+NET_EVIDENCE=88ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 11","players":{"max":5,"online":0}}
+NET_EVIDENCE=68ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 11 FINISHED (host=1.21.1 proto=767) =====
+
+===== ROUND 12 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 24w06a
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~18s
+   probes summary: 1 (waited ~6s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 1073742000 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 1073742000
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@24w06a channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1059 peerFingerprint=5166d793f60f
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 12","players":{"max":5,"online":0}}
+NET_EVIDENCE=104ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"24w06a","protocol":1073742000},"description":"NexusLoader v4 Singularity Round 12","players":{"max":5,"online":0}}
+NET_EVIDENCE=40ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 12 FINISHED (host=24w06a proto=1073742000) =====
+
+===== ROUND 13 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.16.5
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~68s
+   probes summary: 1 (waited ~14s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 754 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 754
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.16.5 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=763 peerFingerprint=b00e07b25e85
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 13"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=131ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 13"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+NET_EVIDENCE=85ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 13 FINISHED (host=1.16.5 proto=754) =====
+
+===== ROUND 14 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.18.2
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~116s
+   probes summary: 1 (waited ~2s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 758 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 758
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.18.2 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=898 peerFingerprint=5456a6b786b5
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 14"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=446ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"description":{"text":"NexusLoader v4 Singularity Round 14"},"players":{"max":5,"online":0},"version":{"name":"1.18.2","protocol":758}}
+NET_EVIDENCE=152ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 14 FINISHED (host=1.18.2 proto=758) =====
+
+===== ROUND 15 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.20.4
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~24s
+   probes summary: 1 (waited ~4s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 765 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 765
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.20.4 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1058 peerFingerprint=e678f0303096
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 15","players":{"max":5,"online":0}}
+NET_EVIDENCE=197ms; pongPayload=86141211070023; login packet id=0x0 len=260 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 15","players":{"max":5,"online":0}}
+NET_EVIDENCE=36ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+===== ROUND 15 FINISHED (host=1.20.4 proto=765) =====
+
+===== ROUND 16 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+-- [2/8] 宿主 server.jar = 1.21.1
+-- [3/8] eula / server.properties（RCON 开启）
+-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）
+   server Done after ~16s
+   probes summary: 1 (waited ~8s)
+-- [6/8] F8 网络验证（服务端存活，真实 socket）
+   live server real protocol = 767 (from status JSON)
+   cross-version gateway evidence: proto 753 -> 767
+NEXUS_HANDSHAKE=peer=nexus-server/nexus-kernel@1.21.1 channels=[nexus:main,nexus:mod-sync,nexus:registry-sync] syncEntries=1060 peerFingerprint=d4755cb51f6c
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 16","players":{"max":5,"online":0}}
+NET_EVIDENCE=72ms; pongPayload=86141211070023; login packet id=0x0 len=71 (offline-mode login flow reached: real server bytes)
+STATUS_JSON={"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 16","players":{"max":5,"online":0}}
+NET_EVIDENCE=41ms; pongPayload=86141211070023
+-- [7/8] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+>>> nexus
+(empty response)
+-- [8/8] 优雅停止 + F7 双端 harness + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
+16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
+25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+34  starlight-1.1.2+fabric.dbc156f.jar           fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+35  ferritecore-6.0.1-fabric.jar                 fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+36  lazydfu-0.1.3.jar                            fabric    1.19.2   RECOGNIZED_ISOLATED    -          FAILED
+37  entityculling-fabric-1.12.3-mc1.20.1.jar     fabric    1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+38  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar   fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+39  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+40  sodium-fabric-0.5.8+mc1.20.4.jar             fabric    1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+41  memoryleakfix-fabric-1.17+-1.1.5.jar         fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+42  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar     fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+43  fabric-carpet-1.20-1.4.112+v230608.jar       fabric    1.20.1   ISOLATED_PROBED        -          FAILED
+44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   RECOGNIZED_ISOLATED    -          FAILED
+51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
+57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
+58  Chunky-1.3.146.jar                           paper     1.20.4   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+59  CoreProtect-CE-25.0.jar                      paper     1.21.1   FAILED_DIAGNOSED       -          FAILED
+60  LuckPerms-Bukkit-5.5.95.jar                  paper     1.21.1   FAILED_DIAGNOSED       luckperms: FAILED
+61  Chunky-Bukkit-1.4.40.jar                     paper     1.21.1   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
+62  Literally-Nothing.jar                        paper     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+63  worldedit-bukkit-7.2.20.jar                  paper     1.18.2   FAILED_DIAGNOSED       -          FAILED
+64  LuckPerms-Bukkit-5.5.95.jar                  paper     1.18.2   FAILED_DIAGNOSED       luckperms: FAILED
+65  balm-forge-1.20.1-7.3.44.jar                 forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+66  balm-neoforge-1.21.1-21.0.68.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          FAILED
+68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          FUNCTIONAL
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
+73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+
+FUNCTIONAL 36 / LOADED 0 / FAILED 37 / TOTAL 73
+===== ROUND 16 FINISHED (host=1.21.1 proto=767) =====
+
+===== MASTER SUMMARY v4 (16x64) =====
+round  1: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round 10: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round 11: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round 12: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round 13: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round 14: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round 15: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round 16: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round  2: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round  3: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round  4: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round  5: FUNCTIONAL 37 / LOADED 37 / FAILED 36 / TOTAL 73
+round  6: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round  7: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round  8: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+round  9: FUNCTIONAL 36 / LOADED 36 / FAILED 37 / TOTAL 73
+TOTAL: FUNCTIONAL 583 / LOADED 583 / FAILED 585 / ROWS 1168
+end:    2026-12-26T15:04:04Z
+===== MASTER TEST RUNNER v4 COMPLETE =====

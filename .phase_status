@@ -1,0 +1,1 @@
+P5 hotfix: ExitGuard (ASM bytecode rewrite of System.exit/Runtime.halt in isolated bays) + classloader fallback-hole fix + ASM 9.11.1 — host JVM now survives modthatclosesthegamewhenitopens

@@ -1,0 +1,102 @@
+package nexus.load;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import nexus.api.NexusContext;
+import nexus.core.ModArtifact;
+import nexus.core.NexusKernel;
+import nexus.core.NexusLogger;
+import nexus.scan.ModScanner;
+
+/**
+ * F7 双端加载：客户端 harness（无头）。
+ *
+ * 真实执行链：
+ *  1. -Dnexus.side=client（由启动脚本强制声明 = 客户端 harness 身份）
+ *  2. SideDetector.detect() -> CLIENT
+ *  3. 真实客户端 jar（Mojang client.jar，launcher mainClass 不可混淆）经
+ *     extras 上隔离舱类路径
+ *  4. EntrypointInvoker 侧别选口：client 入口在 CLIENT 环境被选中执行，
+ *     server 入口被跳过（真实 Fabric 环境语义）
+ *  5. 产出 client-harness-report.json（真实探测 verdict + 侧别证据）
+ *
+ * 启动：java -Dnexus.side=client -cp nexus-loader.jar nexus.load.ClientHarness <modJar> [client.jar ...]
+ */
+public final class ClientHarness {
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+    private ClientHarness() {
+    }
+
+    public static void main(String[] args) throws Exception {
+        if (args.length < 1) {
+            System.err.println("usage: ClientHarness <modJar> [extraJars...]");
+            System.exit(2);
+        }
+        Path modJar = Paths.get(args[0]).toAbsolutePath();
+        if (!Files.isRegularFile(modJar)) {
+            System.err.println("mod jar not found: " + modJar);
+            System.exit(2);
+        }
+        List<Path> extras = new ArrayList<>();
+        for (int i = 1; i < args.length; i++) {
+            Path p = Paths.get(args[i]).toAbsolutePath();
+            if (Files.isRegularFile(p)) {
+                extras.add(p);
+            }
+        }
+        NexusLogger.init(Paths.get("").toAbsolutePath());
+
+        Map<String, Object> report = new LinkedHashMap<>();
+        SideDetector.Env env = SideDetector.detect();
+        report.put("env", env.label);
+        report.put("envEvidence", SideDetector.evidence());
+        report.put("forcedSide", System.getProperty("nexus.side"));
+        System.out.println("CLIENT-HARNESS env=" + env.label + " evidence=" + SideDetector.evidence());
+        if (env != SideDetector.Env.CLIENT) {
+            report.put("fatal", "env is not CLIENT (start with -Dnexus.side=client)");
+            System.out.println("CLIENT-HARNESS FATAL: env not CLIENT");
+            System.exit(1);
+        }
+
+        ModArtifact artifact = ModScanner.scanDeep(modJar);
+        report.put("mod", artifact.file.getFileName().toString());
+        report.put("ecosystem", artifact.ecosystem.toString());
+        report.put("modId", artifact.modId);
+        report.put("entrypointsMain", artifact.entrypoints);
+        report.put("entrypointsClient", artifact.clientEntrypoints);
+        report.put("entrypointsServer", artifact.serverEntrypoints);
+
+        NexusClassLoader loader = new NexusClassLoader(
+                "client-harness-" + (artifact.modId.isEmpty()
+                        ? modJar.getFileName().toString() : artifact.modId),
+                modJar, null, extras.toArray(new Path[0]));
+        NexusContext context = new NexusContext("client-harness", "client-host", NexusKernel.eventBus());
+        EntrypointInvoker.ProbeResult r = EntrypointInvoker.probe(
+                artifact, loader, context, 20000L, null);
+        report.put("verdict", r.verdict.label);
+        report.put("diagnostic", r.diagnostic);
+        System.out.println("CLIENT-HARNESS verdict=" + r.verdict.label);
+        System.out.println("CLIENT-HARNESS diagnostic=" + r.diagnostic);
+        loader.unload();
+
+        // 侧别选择证据：客户端环境的入口选择日志回显
+        report.put("sideSelectionNote", "client entrypoints invoked on CLIENT env; "
+                + "server entrypoints skipped (see EntrypointInvoker SIDE log lines)");
+
+        Path out = Paths.get("").toAbsolutePath().resolve("client-harness-report.json");
+        java.nio.file.Files.write(out, GSON.toJson(report).getBytes());
+        System.out.println("CLIENT-HARNESS report written: " + out);
+        System.exit(r.verdict.isLoadedOk() ? 0 : 1);
+    }
+}

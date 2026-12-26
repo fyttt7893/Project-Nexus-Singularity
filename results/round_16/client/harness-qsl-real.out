@@ -1,0 +1,4 @@
+CLIENT-HARNESS env=client evidence=forced by -Dnexus.side=client
+CLIENT-HARNESS verdict=RECOGNIZED_ISOLATED
+CLIENT-HARNESS diagnostic=no entrypoint in metadata (recognized, isolated)
+CLIENT-HARNESS report written: /home/z/my-project/nexus/results/round_16/client/client-harness-report.json

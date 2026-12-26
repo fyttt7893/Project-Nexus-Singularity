@@ -1,0 +1,17 @@
+序号,真实文件名,目标加载器,目标MC版本,真实SHA1,预期功能点,RCON命令
+1,Clumps-6.0.0.28.jar,forge,1.16.5,4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2,@Mod 构造 + @EventBusSubscriber 静态订阅 + FMLCommonSetupEvent 真实执行（SRG->obf(mod)->mojmap->obf(host) 三段链）,
+2,spark-1.10.37-forge.jar,forge,1.19.2,74b6892e6df6f764c4b8833ad0547bfa46457be0,/spark 命令经 RegisterCommandsEvent 注册进宿主真实 Brigadier + RCON 可分发,spark
+3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c,@Mod 构造 + 订阅 + FMLCommonSetupEvent 执行（SRG 三段链，1.20.1 生产 mod 仍为 SRG 命名空间）,
+4,spark-1.10.58-forge.jar,forge,1.20.4,ffeba48e7245d8762d80a3645bf827fb9d48f153,/spark 命令注册进宿主 Brigadier（mojmap 运行时命名空间，mojmap->obf 重映射）+ RCON 可分发,spark
+5,Clumps-neoforge-1.20.2-13.0.0.6.jar,neoforge,1.20.2,b756e17104155fc1f45c61cbbb8c38831951b3c5,NeoForge @Mod 构造 + 订阅注册（net.neoforged API 面，mojmap 运行时命名空间）,
+6,spark-1.10.61-neoforge.jar,neoforge,1.20.4,7a7ba3d2412eb633acd8df6045d95482973f2bf6,/spark 命令经 NeoForge RegisterCommandsEvent 注册进宿主 Brigadier + RCON 可分发,spark
+7,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,fa2576297c7bd12b28aa7070e8141792bd66da4c,NeoForge @Mod 构造 + 订阅注册（1.21.1 API 面）,
+8,memoryleakfix-fabric-pre1.17-1.1.5.jar,fabric,1.16.5,a51e4c032aad4bccc4ed35961039d5099ba9326c,onInitialize 真实执行（intermediary->official 链式重映射，1.16.5 目标）,
+9,fabric-carpet-1.16.5-1.4.44+v210714.jar,fabric,1.16.5,7184c760c39c1622ebcf1b7d40e32eaacd09f324,onInitialize 真实执行 + Carpet 规则系统初始化（net.minecraft.class_XXXX intermediary 引用，链式重映射核心验证位）,
+10,lithium-fabric-mc1.16.5-0.6.6.jar,fabric,1.16.5,ff9416b228333b481cdc98ec50c5f9944225d16b,onInitialize 真实执行（Lithium 1.16.5，mixin 声明记录，真实诊断路径）,
+11,lithium-fabric-mc1.20.4-0.12.1.jar,fabric,1.20.4,4a0744beb2246d93cb475d21a5a53faa556956e0,onInitialize 真实执行（intermediary->official，1.20.4 目标跨版本链 + mixin 配置真实预载）,
+12,noisium-fabric-2.3.0+mc1.20-1.20.1.jar,quilt,1.20.1,be85535cf1efe82bd8c41bcf851becaad498a598,Quilt 类目 jar 加载：onInitialize 真实执行（intermediary->official 链）,
+13,memoryleakfix-fabric-1.17+-1.1.5.jar,quilt,1.20.1,784bbbe9c64ac9d3d4ad19786c02291e607fcf4e,Quilt 类目 jar 加载：onInitialize 真实执行（intermediary->official 链，1.17+ 形态）,
+14,Chunky-1.3.146.jar,paper,1.18.2,52a0b59ef563b7eaaa610be4884ff6780d7d4d04,onEnable 生命周期真实执行 + /chunky 命令注册进宿主 Brigadier + RCON 可分发,chunky
+15,Literally-Nothing.jar,paper,1.20.4,3395f45e938c61a81824a266bac736204b6a5ac6,onEnable 生命周期真实执行（1.20.4 时代 paper 标记插件）,
+16,ServerRedirect-Plugin-1.4.3.jar,spigot,1.16.5,7e67ed0ca7abc862ac71d55b9f886d841ec56612,onEnable 生命周期 + /serverredirect 等命令注册进宿主 Brigadier + RCON 可分发 + BungeeCord 通道注册,serverredirect
