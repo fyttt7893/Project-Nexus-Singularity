@@ -86,6 +86,8 @@ public final class StubGenerator {
         Path fixtures = Paths.get(args.length > 1 ? args[1] : "dist/fixtures");
         addJars(comps, jars);
         addJars(fixtures, jars);
+        // v6：Bukkit 插件池（LuckPerms/WorldEdit 等插件的引用面由此补全）
+        addJars(Paths.get("data/plugin_recon"), jars);
         System.out.println("StubGenerator: scanning " + jars.size() + " jars");
 
         for (Path jar : jars) {
@@ -106,6 +108,7 @@ public final class StubGenerator {
             todo.addAll(fieldRefs.keySet());
             todo.addAll(ctorRefs.keySet());
             todo.addAll(descTypeRefs);
+            todo.addAll(forcedInterface); // v6：实现列表命中的接口（BiomeModifier 等）
             todo.removeAll(processed);
             if (todo.isEmpty()) {
                 break;
@@ -188,9 +191,49 @@ public final class StubGenerator {
         RefVisitor() {
             super(org.objectweb.asm.Opcodes.ASM9);
         }
+
+        /**
+         * v6 接口形态推断修复：扫描类声明 implements X / extends X 时记录——
+         * implements 列表中的类型必为接口（v5 只靠 invokeinterface 推断，
+         * Patchouli BookModel implements BakedModel / architectury ExtendedSpriteSet
+         * implements SpriteSet 均未命中 invokeinterface 面 -> 生成为 class ->
+         * IncompatibleClassChangeError "can not implement ... it is not an interface"）。
+         * v6 扫描维度补全：超类也入生成集（继承链上从未被调用的类型由此补齐）。
+         */
+        @Override
+        public void visit(int version, int access, String name, String signature,
+                String superName, String[] interfaces) {
+            if (interfaces != null) {
+                for (String i : interfaces) {
+                    if (!"java/lang/Object".equals(i) && !i.startsWith("[")) {
+                        forcedInterface.add(i);
+                    }
+                }
+            }
+            if (superName != null && !"java/lang/Object".equals(superName)
+                    && !superName.startsWith("java/")) {
+                markKind(superName, 2);
+            }
+        }
+
         @Override
         public MethodVisitor visitMethod(int access, String name, String d, String sig,
                 String[] exceptions) {
+            // v6 扫描维度补全：扫描类自身方法的参数/返回类型入生成集（方法签名引用但
+            // 从未被调用的类型—— FMLLoadCompleteEvent/PlayerLoginEvent 等事件面）。
+            if (d != null) {
+                collectDescTypes(d);
+            }
+            if (sig != null) {
+                // v6 修复：泛型签名只取 L...; 形式（类型变量 TT;/通配符 * 不入引用面——
+                // 朴素 replace 产生过 "TT"/"*" 垃圾名）
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("L[\\w/$]+;").matcher(sig);
+                while (m.find()) {
+                    String t = m.group();
+                    descTypeRefs.add(t.substring(1, t.length() - 1));
+                }
+            }
             return new MethodVisitor(Opcodes.ASM9) {
                 @Override
                 public void visitMethodInsn(int opcode, String owner, String mname,
@@ -206,6 +249,20 @@ public final class StubGenerator {
                     methodRefs.computeIfAbsent(owner, k -> new TreeSet<>())
                             .add(mname + desc);
                     markKind(owner, opcode == Opcodes.INVOKEINTERFACE ? 1 : 2);
+                }
+
+                @Override
+                public void visitLdcInsn(Object value) {
+                    // v6 扫描维度补全：类字面量（X.class LDC——LuckPerms
+                    // registerEvent(PlayerLoginEvent.class, ...) 引用由此捕获）
+                    if (value instanceof org.objectweb.asm.Type) {
+                        org.objectweb.asm.Type t = (org.objectweb.asm.Type) value;
+                        if (t.getSort() == org.objectweb.asm.Type.OBJECT
+                                && t.getInternalName().indexOf('/') > 0) {
+                            descTypeRefs.add(t.getInternalName());
+                            markKind(t.getInternalName(), 2);
+                        }
+                    }
                 }
 
                 @Override
@@ -232,6 +289,10 @@ public final class StubGenerator {
     static void markKind(String owner, int code) {
         kind.merge(owner, code, (a, b) -> a.equals(b) ? a : 3);
     }
+
+    /** v6：扫描类 implements 列表命中的类型（必为接口）。 */
+    static final java.util.Set<String> forcedInterface =
+            java.util.Collections.synchronizedSortedSet(new java.util.TreeSet<>());
 
     // ==================== 判定 ====================
 
@@ -307,8 +368,10 @@ public final class StubGenerator {
         boolean isEnum = enumSigns && !enumCands.isEmpty();
 
         Integer k = kind.get(internalName);
-        boolean asInterface = !isEnum && k != null && k == 1 && ctors.isEmpty()
-                && !fields.isEmpty();
+        // v6：implements 列表命中优先于 opcode 推断（接口形态不可降级）
+        boolean forced = forcedInterface.contains(internalName);
+        boolean asInterface = !isEnum && (forced || (k != null && k == 1))
+                && ctors.isEmpty();
 
         String fqcn = internalName.replace('/', '.');
         String pkg = fqcn.contains(".") ? fqcn.substring(0, fqcn.lastIndexOf('.')) : "";

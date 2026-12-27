@@ -2,14 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.capabilities;
 
-public class BlockCapability {
+public class BlockCapability extends net.neoforged.neoforge.capabilities.BaseCapability {
 
-    public net.neoforged.neoforge.capabilities.BlockCapability create(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1, java.lang.Class p2) {
-        return null;
+    public static net.neoforged.neoforge.capabilities.BlockCapability create(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1, java.lang.Class p2) {
+        return new net.neoforged.neoforge.capabilities.BlockCapability();
     }
 
-    public net.neoforged.neoforge.capabilities.BlockCapability createSided(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1) {
-        return null;
+    public static net.neoforged.neoforge.capabilities.BlockCapability createSided(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1) {
+        return new net.neoforged.neoforge.capabilities.BlockCapability();
     }
 
     public net.neoforged.neoforge.capabilities.BlockCapability createVoid(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1) {

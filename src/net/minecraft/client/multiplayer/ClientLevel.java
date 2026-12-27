@@ -9,7 +9,7 @@ package net.minecraft.client.multiplayer;
  * 解析顺序保证：客户端 harness（真实 client.jar 类路径）时宿主类优先，
  * 本桥仅在 dedicated 宿主兜底（不透明零行为）。
  */
-public class ClientLevel {
+public class ClientLevel extends net.minecraft.world.level.Level {
 
     private Object marker;
 

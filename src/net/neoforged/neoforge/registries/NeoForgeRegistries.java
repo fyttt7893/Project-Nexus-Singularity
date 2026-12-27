@@ -25,10 +25,46 @@ public final class NeoForgeRegistries {
         public static final net.minecraft.resources.ResourceKey<?> DATA_COMPONENT_TYPES =
                 keyOf("data_component_types");
 
+                public static final net.minecraft.resources.ResourceKey<?> GLOBAL_LOOT_MODIFIER_SERIALIZERS =
+                keyOf("global_loot_modifiers");
+
+                public static final net.minecraft.resources.ResourceKey<?> ATTACHMENT_TYPES =
+                keyOf("attachment_types");
+
+                public static final net.minecraft.resources.ResourceKey<?> RECIPE_SERIALIZERS =
+                keyOf("recipe_serializers");
+
+                public static final net.minecraft.resources.ResourceKey<?> RECIPE_TYPES =
+                keyOf("recipe_types");
+
+                public static final net.minecraft.resources.ResourceKey<?> DATA_SERIALIZERS =
+                keyOf("data_serializers");
+
+                public static final net.minecraft.resources.ResourceKey<?> GAME_EVENTS =
+                keyOf("game_events");
+
+                public static final net.minecraft.resources.ResourceKey<?> ATTRIBUTES =
+                keyOf("attributes");
+
+                public static final net.minecraft.resources.ResourceKey<?> PAINTING_VARIANTS =
+                keyOf("painting_variants");
+
+                public static final net.minecraft.resources.ResourceKey<?> VILLAGER_PROFESSIONS =
+                keyOf("villager_professions");
+
+                public static final net.minecraft.resources.ResourceKey<?> DIMENSION_TYPES =
+                keyOf("dimension_types");
+
+                public static final net.minecraft.resources.ResourceKey<?> DAMAGE_TYPES =
+                keyOf("damage_types");
+
+                public static final net.minecraft.resources.ResourceKey<?> COMMAND_ARGUMENTS =
+                keyOf("command_arguments");
+
         private static net.minecraft.resources.ResourceKey<?> keyOf(String path) {
-            return net.minecraft.resources.ResourceKey.of(
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft", "root"),
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("minecraft", path));
+            // v6：注册表键值需宿主 ResourceKey.create 集成（F1 深水区）——
+            // 链接面完整（字段可解析），值为 null（如实在诊断菜单可见）。
+            return null;
         }
     }
 }

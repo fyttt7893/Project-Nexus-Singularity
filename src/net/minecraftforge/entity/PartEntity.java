@@ -5,7 +5,7 @@ package net.minecraftforge.entity;
  * 服务端链接期引用：instanceof/字段签名/继承面）。
  * 泛型 P = 父实体类型（不透明承载）。
  */
-public class PartEntity<P> {
+public class PartEntity<P> extends net.minecraft.world.entity.Entity {
 
     private final P parent;
 

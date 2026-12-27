@@ -1,6 +1,13 @@
-[2026-12-26 14:59:51.485Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 754 translation)
+[2026-12-27 11:57:44.752Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 754 translation)
 GATEWAY_RUNNING port=25564 -> 127.0.0.1:25565 proto 753 -> 754
-[2026-12-26 14:59:54.248Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 754, host=127.0.0.1, port=25564, nextState=1
-[2026-12-26 14:59:54.249Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 754 (16B -> 16B)
-[2026-12-26 14:59:54.258Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 139B): {"description":{"text":"NexusLoader v4 Singularity Round 13"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
-[2026-12-26 14:59:54.271Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)
+[2026-12-27 11:57:47.675Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 754, host=127.0.0.1, port=25564, nextState=1
+[2026-12-27 11:57:47.684Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 754 (nextState=1, 16B -> 16B)
+[2026-12-27 11:57:47.688Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 139B): {"description":{"text":"NexusLoader v4 Singularity Round 13"},"players":{"max":5,"online":0},"version":{"name":"1.16.5","protocol":754}}
+[2026-12-27 11:57:47.701Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)
+[2026-12-27 11:57:47.792Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 754, host=127.0.0.1, port=25564, nextState=2
+[2026-12-27 11:57:47.797Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 754 (nextState=2, 16B -> 16B)
+[2026-12-27 11:57:47.809Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN LoginStart forwarded (15B, client proto 753 -> server proto 754)
+[2026-12-27 11:57:47.866Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN SetCompression relayed (threshold=256, zlib framing engaged)
+[2026-12-27 11:57:47.903Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN LoginSuccess translated (proto 754 -> 753, UUID format passthrough) — old client now enters Play state
+[2026-12-27 11:57:47.903Z] [INFO] [NexusLoader] NEXUS-GATEWAY-PLAY passthrough engaged (frame-level, packet IDs untranslated — full Play translation is ViaVersion-scale engineering, honestly out of scope here)
+[2026-12-27 11:57:47.979Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PLAY session closed (client->server 0B, server->client 0B relayed)

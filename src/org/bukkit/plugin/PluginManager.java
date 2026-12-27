@@ -27,6 +27,14 @@ public interface PluginManager {
 
     void registerEvents(Listener listener, Plugin plugin);
 
+    /** v6 补全：真实 Bukkit 面（LuckPerms BukkitAudiencesImpl.registerEvent:218 真实调用）。 */
+    void registerEvent(Class<? extends Event> event, Listener listener, org.bukkit.event.EventPriority priority,
+            org.bukkit.plugin.EventExecutor executor, Plugin plugin);
+
+    /** v6 补全：真实 Bukkit 面（带 ignoreCancelled 形态）。 */
+    void registerEvent(Class<? extends Event> event, Listener listener, org.bukkit.event.EventPriority priority,
+            org.bukkit.plugin.EventExecutor executor, Plugin plugin, boolean ignoreCancelled);
+
     void callEvent(Event event);
 
     void addPermission(Permission perm);

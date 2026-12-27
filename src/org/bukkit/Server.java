@@ -34,6 +34,9 @@ public interface Server {
 
     PluginManager getPluginManager();
 
+    /** v6：真实 Bukkit 面（LuckPerms BukkitConnectionListener.<init> 真实调用，v6 冒烟 NSME）。 */
+    boolean getOnlineMode();
+
     BukkitScheduler getScheduler();
 
     Messenger getMessenger();

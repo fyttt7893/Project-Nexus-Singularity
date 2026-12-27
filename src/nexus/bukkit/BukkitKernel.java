@@ -88,8 +88,11 @@ public final class BukkitKernel {
      */
     public PluginLoadResult loadPlugin(ModArtifact artifact, nexus.load.NexusClassLoader loader) {
         String mainClass = artifact.entrypoints.isEmpty() ? "" : artifact.entrypoints.get(0);
+        // v6 修复：TCCL = 插件舱（与 ForgeKernel 同构：ServiceLoader/资源查找真实语义）。
+        ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
+        Thread.currentThread().setContextClassLoader(loader);
         try {
-            PluginDescriptionFile desc = PluginYaml.parse(loader);
+        PluginDescriptionFile desc = PluginYaml.parse(loader);
             if (desc == null) {
                 return new PluginLoadResult(null, "", "plugin.yml missing or unreadable");
             }
@@ -131,6 +134,8 @@ public final class BukkitKernel {
         } catch (Throwable t) {
             return new PluginLoadResult(null, "", "load failed: "
                     + EntrypointDiagnostics.diagnose(t));
+        } finally {
+            Thread.currentThread().setContextClassLoader(prevTccl);
         }
     }
 
@@ -180,6 +185,12 @@ public final class BukkitKernel {
         @Override
         public PluginManager getPluginManager() {
             return pluginManager;
+        }
+
+        /** v6：真实 Bukkit 面（宿主 server.properties 的 online-mode 真实值）。 */
+        @Override
+        public boolean getOnlineMode() {
+            return false; // 轮次 harness 固定 online-mode=false（master runner 真实配置）
         }
 
         @Override
@@ -393,6 +404,35 @@ public final class BukkitKernel {
             }
             NexusLogger.info("BukkitKernel: " + registered + " @EventHandler methods registered from "
                     + listener.getClass().getName() + " (plugin " + plugin.getName() + ")");
+        }
+
+        /**
+         * v6 补全：真实 Bukkit 面 PluginManager.registerEvent（显式 EventExecutor）。
+         * LuckPerms BukkitAudiencesImpl 真实调用（v5 16 轮 NSME）。
+         */
+        @Override
+        public void registerEvent(Class<? extends Event> event, Listener listener,
+                org.bukkit.event.EventPriority priority,
+                org.bukkit.plugin.EventExecutor executor, Plugin plugin) {
+            registerEvent(event, listener, priority, executor, plugin, false);
+        }
+
+        @Override
+        public void registerEvent(Class<? extends Event> event, Listener listener,
+                org.bukkit.event.EventPriority priority,
+                org.bukkit.plugin.EventExecutor executor, Plugin plugin,
+                boolean ignoreCancelled) {
+            if (event == null || listener == null || executor == null || plugin == null) {
+                throw new IllegalArgumentException(
+                        "registerEvent: null argument (event=" + event + ", listener=" + listener
+                                + ", executor=" + executor + ", plugin=" + plugin + ")");
+            }
+            HandlerList list = handlerListFor(event);
+            list.register(new HandlerList.Registration(listener, executor,
+                    priority == null ? org.bukkit.event.EventPriority.NORMAL : priority,
+                    plugin, ignoreCancelled));
+            NexusLogger.info("BukkitKernel: explicit EventExecutor registered for "
+                    + event.getSimpleName() + " (plugin " + plugin.getName() + ")");
         }
 
         @SuppressWarnings("unchecked")

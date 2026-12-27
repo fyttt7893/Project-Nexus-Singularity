@@ -2,7 +2,7 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.registries;
 
-public class DeferredRegister$DataComponents {
+public class DeferredRegister$DataComponents extends net.neoforged.neoforge.registries.DeferredRegister {
 
     public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String p0, java.util.function.Supplier p1) {
         return null;

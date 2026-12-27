@@ -340,6 +340,43 @@ public class ForgeConfigSpec implements IConfigSpec {
         return loaded;
     }
 
+    /**
+     * 真实 Forge 面（v6 补全）：setConfig(CommentedConfig)。
+     * appleskin 等在 FMLConfigLoadedEvent 后直接调用（v5 16 轮 NSME 真实根因）。
+     * 行为：将 nightconfig CommentedConfig 值树（嵌套 Config 以 "." 连接）合并入
+     * 值表并置 loaded —— 后续 ConfigValue.get() 返回合并后的真实值。
+     */
+    public synchronized void setConfig(com.electronwill.nightconfig.core.CommentedConfig config) {
+        if (config == null) {
+            loaded = false;
+            return;
+        }
+        try {
+            flattenInto("", config);
+        } catch (Throwable t) {
+            nexus.core.NexusLogger.warn("ForgeConfigSpec setConfig partial for " + fileName
+                    + ": " + t);
+        }
+        loaded = true;
+    }
+
+    /** 递归展平 nightconfig 值树（嵌套段以 "." 连接，与 Builder 路径键一致）。 */
+    private void flattenInto(String prefix,
+            com.electronwill.nightconfig.core.UnmodifiableConfig config) {
+        for (Map.Entry<String, Object> e : config.valueMap().entrySet()) {
+            String key = prefix.isEmpty() ? e.getKey() : prefix + "." + e.getKey();
+            Object value = e.getValue();
+            if (value instanceof com.electronwill.nightconfig.core.UnmodifiableConfig) {
+                flattenInto(key, (com.electronwill.nightconfig.core.UnmodifiableConfig) value);
+            } else {
+                Object typeHint = values.get(key);
+                Object converted = value == null ? null
+                        : (typeHint != null ? convert(String.valueOf(value), typeHint) : value);
+                values.put(key, converted != null ? converted : value);
+            }
+        }
+    }
+
     public int getDefinedKeys() {
         return values.size();
     }

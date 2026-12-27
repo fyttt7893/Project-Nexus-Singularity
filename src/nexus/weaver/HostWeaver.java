@@ -47,6 +47,22 @@ public final class HostWeaver {
         installed = true;
         NexusLogger.info("HostWeaver installed: will inject ctor hook into " + target
                 + " (net.minecraft.server.dedicated.DedicatedServer)");
+        // v6 F1 补充织入：宿主 ResourceLocation 构造器可见性放宽（Forge 式补丁——
+        // vanilla 的 package-private/private 构造器在 Forge 运行时是 public；
+        // Jade/architectury 等 mojmap mod 直调 (String,String) 构造器真实形态，
+        // 未放宽时跨加载器 IllegalAccessError，v6 冒烟真实堆栈）。
+        try {
+            String rl = engine.hostMappings().obfInternal(
+                    "net.minecraft.resources.ResourceLocation");
+            if (rl != null) {
+                inst.addTransformer(new HostAccessPatcher(rl), true);
+                NexusLogger.info("HostWeaver: HostAccessPatcher registered for " + rl
+                        + " (net.minecraft.resources.ResourceLocation ctors -> public)");
+            }
+        } catch (Throwable patchFailure) {
+            NexusLogger.warn("HostWeaver: HostAccessPatcher registration failed: "
+                    + patchFailure);
+        }
     }
 
     /** 宿主（bundler）加载器：DedicatedServer 由其定义，钩子类也定义于此。 */
@@ -149,6 +165,50 @@ public final class HostWeaver {
             } catch (Throwable t) {
                 NexusLogger.error("HostWeaver transform failed (host class kept original)", t);
                 return null;
+            }
+        }
+    }
+
+    /**
+     * v6 F1：宿主类访问面补丁（retransform 仅改方法访问位，结构不变——JVM 允许）。
+     * 目标：ResourceLocation 构造器全部转 public（Forge 真实补丁语义）。
+     */
+    static final class HostAccessPatcher implements ClassFileTransformer {
+        private final String targetInternal;
+
+        HostAccessPatcher(String targetInternal) {
+            this.targetInternal = targetInternal;
+        }
+
+        @Override
+        public byte[] transform(ClassLoader loader, String className,
+                Class<?> classBeingRedefined, ProtectionDomain protectionDomain,
+                byte[] classfileBuffer) {
+            if (className == null || !className.equals(targetInternal)) {
+                return null;
+            }
+            try {
+                ClassReader reader = new ClassReader(classfileBuffer);
+                org.objectweb.asm.ClassWriter writer = new org.objectweb.asm.ClassWriter(
+                        reader, org.objectweb.asm.ClassWriter.COMPUTE_MAXS);
+                reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                    @Override
+                    public MethodVisitor visitMethod(int access, String name, String descriptor,
+                            String signature, String[] exceptions) {
+                        if ("<init>".equals(name) && (access & Opcodes.ACC_PUBLIC) == 0) {
+                            access = (access & ~Opcodes.ACC_PRIVATE
+                                    & ~Opcodes.ACC_PROTECTED) | Opcodes.ACC_PUBLIC;
+                            NexusLogger.result("HOST-PATCH: " + targetInternal
+                                    + ".<init>" + descriptor + " access -> public"
+                                    + " (Forge-patch semantics, cross-loader ctor calls unblocked)");
+                        }
+                        return super.visitMethod(access, name, descriptor, signature, exceptions);
+                    }
+                }, 0);
+                return writer.toByteArray();
+            } catch (Throwable t) {
+                NexusLogger.warn("HostAccessPatcher failed on " + className + ": " + t);
+                return null; // 补丁失败：宿主原字节继续（真实 IllegalAccessError 会如实暴露）
             }
         }
     }

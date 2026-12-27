@@ -129,6 +129,11 @@ public final class ForgeKernel {
         int setupRan = 0;
         try {
             CURRENT_MOD.set(modId);
+            // v6 修复：TCCL = mod 舱（balm/waystones 的 ServiceLoader 在 kernel TCCL 下
+            // 永远空 -> NoSuchElementException，v5 16 轮 + v6 冒烟真实根因）。
+            ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
+            Thread.currentThread().setContextClassLoader(loader);
+            try {
             Class<?> clazz = Class.forName(mainClass, true, loader);
             instance = constructMod(clazz, diag);
             // @Mod.EventBusSubscriber 静态订阅自动注册（真实 Forge 语义）
@@ -153,6 +158,9 @@ public final class ForgeKernel {
             }
             diag.append("; EventBusSubscriber classes=").append(artifact.eventBusSubscriberClasses.size());
             diag.append("; setup handlers invoked=").append(setupRan);
+            } finally {
+                Thread.currentThread().setContextClassLoader(prevTccl);
+            }
         } catch (Throwable t) {
             diag.insert(0, "load failed: " + nexus.load.EntrypointInvoker.diagnosticOf(t) + " | ");
             instance = null;

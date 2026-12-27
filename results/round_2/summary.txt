@@ -8,7 +8,7 @@
 7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
 8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
 11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
@@ -20,8 +20,8 @@
 19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
-22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
-23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
 25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
@@ -73,4 +73,4 @@
 72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
 73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
 
-FUNCTIONAL 37 / LOADED 0 / FAILED 36 / TOTAL 73
+FUNCTIONAL 40 / LOADED 0 / FAILED 33 / TOTAL 73

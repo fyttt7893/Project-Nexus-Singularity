@@ -2,7 +2,7 @@
 // 判定: class (kind=2, ctors=1, methods=42, fields=0)
 package net.minecraft.client.player;
 
-public class AbstractClientPlayer {
+public class AbstractClientPlayer extends net.minecraft.world.entity.player.Player {
 
     public AbstractClientPlayer(net.minecraft.client.multiplayer.ClientLevel p0, com.mojang.authlib.GameProfile p1) {
         // generated ctor（宿主对象不透明持有）

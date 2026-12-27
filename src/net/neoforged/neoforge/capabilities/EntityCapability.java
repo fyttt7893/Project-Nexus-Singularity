@@ -2,7 +2,7 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.capabilities;
 
-public class EntityCapability {
+public class EntityCapability extends net.neoforged.neoforge.capabilities.BaseCapability {
 
     public net.neoforged.neoforge.capabilities.EntityCapability create(net.minecraft.resources.ResourceLocation p0, java.lang.Class p1, java.lang.Class p2) {
         return null;

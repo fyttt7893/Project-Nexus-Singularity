@@ -8,8 +8,8 @@ public class NetworkRegistry$ChannelBuilder {
         return null;
     }
 
-    public net.minecraftforge.network.NetworkRegistry$ChannelBuilder named(net.minecraft.resources.ResourceLocation p0) {
-        return null;
+    public static net.minecraftforge.network.NetworkRegistry$ChannelBuilder named(net.minecraft.resources.ResourceLocation p0) {
+        return new NetworkRegistry$ChannelBuilder();
     }
 
     public net.minecraftforge.network.NetworkRegistry$ChannelBuilder networkProtocolVersion(java.util.function.Supplier p0) {

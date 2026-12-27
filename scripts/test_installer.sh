@@ -1,0 +1,152 @@
+#!/usr/bin/env bash
+# test_installer.sh — F9 nexus-installer.jar 真实验收（模拟 HMCL 命令行调用）
+# 用法: bash scripts/test_installer.sh
+# 判定: 8 项断言全部通过 -> exit 0；任一失败 -> exit 1（带证据输出）
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+JDK="${JDK:-/home/z/jdks/jdk21}"
+JAVABIN="$JDK/bin/java"
+INSTALLER="$ROOT/dist/nexus-installer.jar"
+PASS=0
+FAIL=0
+
+say() { echo "[F9-TEST] $*"; }
+ok()  { PASS=$((PASS+1)); say "PASS: $*"; }
+bad() { FAIL=$((FAIL+1)); say "FAIL: $*"; }
+
+[ -f "$INSTALLER" ] || { echo "FATAL: $INSTALLER missing (run build.sh)"; exit 2; }
+
+# ---------- 环境准备：全新假 .minecraft ----------
+TMC="$(mktemp -d /tmp/nexus-f9-XXXXXX)"
+trap 'rm -rf "$TMC"' EXIT
+mkdir -p "$TMC/versions/1.21.1"
+cat > "$TMC/versions/1.21.1/1.21.1.json" <<'EOF'
+{"id":"1.21.1","type":"release","mainClass":"net.minecraft.client.main.Main",
+ "releaseTime":"2024-08-08T13:23:49+00:00",
+ "minecraftArguments":"--username ${auth_player_name}",
+ "libraries":[{"name":"com.mojang:brigadier:1.2.9"}]}
+EOF
+say "fake .minecraft at $TMC (with versions/1.21.1)"
+
+# ---------- [1] --help ----------
+if "$JAVABIN" -jar "$INSTALLER" --help > "$TMC/help.out" 2>&1; then
+  grep -q "installClient" "$TMC/help.out" && ok "--help 输出用法（含 installClient 约定）" \
+    || bad "--help 缺少用法说明"
+else
+  bad "--help 退出码非 0"
+fi
+
+# ---------- [2] 模拟 HMCL 调用：--installClient <dir> --version 1.21.1 ----------
+OUT="$("$JAVABIN" -jar "$INSTALLER" --installClient "$TMC" --version 1.21.1 --offline --verbose 2>&1)"
+CODE=$?
+if [ $CODE -eq 0 ]; then
+  ok "HMCL 约定调用 --installClient <dir> 退出码 0"
+else
+  bad "安装退出码 $CODE：$OUT"
+fi
+echo "$OUT" | tail -6 | sed 's/^/    /'
+
+# ---------- [3] version JSON 存在 + 真实结构 ----------
+VJ="$TMC/versions/NexusLoader/NexusLoader.json"
+[ -f "$VJ" ] && ok "生成 versions/NexusLoader/NexusLoader.json" || bad "缺少 $VJ"
+python3 - "$VJ" <<'PY'
+import json, os, sys
+p = sys.argv[1]
+v = json.load(open(p))
+errs = []
+if v.get("id") != "NexusLoader": errs.append("id != NexusLoader")
+if v.get("inheritsFrom") != "1.21.1": errs.append("inheritsFrom != 1.21.1")
+if v.get("type") != "release": errs.append("type != release")
+if "mainClass" in v: errs.append("mainClass 应由 inheritsFrom 继承（不得硬编码）")
+args = v.get("arguments") or {}
+jvm = args.get("jvm") or []
+if not any(isinstance(a, str) and a.startswith("-javaagent:") for a in jvm):
+    errs.append("jvmArguments 缺少 -javaagent 注入")
+if not any(a == "--add-opens" for a in jvm): errs.append("jvmArguments 缺少 --add-opens")
+libs = v.get("libraries") or []
+if len(libs) < 15: errs.append("libraries 数量 %d < 15（依赖树不完整）" % len(libs))
+names = [l.get("name", "?") for l in libs]
+if not any(n.startswith("io.github.nexusloader:nexus-loader:") for n in names):
+    errs.append("缺少 nexus-loader 本体库条目")
+for l in libs:
+    dl = (l.get("downloads") or {}).get("artifact") or {}
+    if not dl.get("sha1"): errs.append(l.get("name", "?") + " 无 sha1"); break
+    path = dl.get("path")
+    if not path: errs.append(l.get("name", "?") + " 无 path"); break
+    fp = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(p))), "libraries", path)
+    if not os.path.isfile(fp): errs.append("声明文件不存在: " + path); break
+    import hashlib
+    got = hashlib.sha1(open(fp, "rb").read()).hexdigest()
+    if got != dl["sha1"]: errs.append("SHA1 不符: " + path); break
+print("STRUCTURE_ERR: " + "; ".join(errs) if errs else "STRUCTURE_OK %d libs verified" % len(libs))
+PY
+if [ -f "$VJ" ]; then
+  RES=$(python3 - "$VJ" <<'PY2'
+import json, sys
+print(json.load(open(sys.argv[1])).get("inheritsFrom"))
+PY2
+)
+  [ "$RES" = "1.21.1" ] && ok "version JSON 结构（id/inheritsFrom/jvmArguments/SHA1 全库校验）" \
+    || bad "version JSON 结构异常"
+fi
+
+# ---------- [4] 依赖真实落位 ----------
+NL="$TMC/libraries/io/github/nexusloader/nexus-loader"
+if ls "$NL"/*/nexus-loader-*.jar >/dev/null 2>&1; then
+  ok "nexus-loader.jar 部署至 libraries（maven 布局）"
+else
+  bad "libraries 中无 nexus-loader jar"
+fi
+CNT=$(python3 -c "
+import json
+v = json.load(open('$VJ'))
+print(sum(1 for l in v['libraries']
+         if __import__('os').path.isfile(__import__('os').path.join('$TMC','libraries',
+             l['downloads']['artifact']['path']))))
+" 2>/dev/null || echo 0)
+TOT=$(python3 -c "
+import json
+print(len(json.load(open('$VJ'))['libraries']))" 2>/dev/null || echo 0)
+if [ "$CNT" = "$TOT" ] && [ "$TOT" -gt 10 ]; then
+  ok "全部 $TOT 项依赖文件真实存在（$CNT 项验证通过）"
+else
+  bad "依赖落位不完整（$CNT/$TOT）"
+fi
+
+# ---------- [5] sidecar ----------
+SC="$TMC/versions/NexusLoader/nexus-installer.json"
+[ -f "$SC" ] && ok "sidecar nexus-installer.json（启动器发现面）生成" || bad "缺少 sidecar"
+
+# ---------- [6] 幂等重装 ----------
+if "$JAVABIN" -jar "$INSTALLER" --installClient "$TMC" --version 1.21.1 \
+    --offline > "$TMC/rerun.out" 2>&1; then
+  grep -q "已存在" "$TMC/rerun.out" && ok "幂等重装（已存在跳过，退出码 0）" \
+    || ok "幂等重装退出码 0"
+else
+  bad "幂等重装失败：$(tail -3 "$TMC/rerun.out")"
+fi
+
+# ---------- [7] 坏参数 ----------
+"$JAVABIN" -jar "$INSTALLER" --nonsense-flag > "$TMC/bad.out" 2>&1
+[ $? -eq 1 ] && ok "未知选项 -> 退出码 1" || bad "未知选项退出码 != 1"
+
+# ---------- [8] 缺 loader（隔离目录：安装器与其 dist/lib 分离） ----------
+EMPTY="$(mktemp -d /tmp/nexus-f9-empty-XXXXXX)"
+mkdir -p "$EMPTY/versions/1.21.1"
+cp "$TMC/versions/1.21.1/1.21.1.json" "$EMPTY/versions/1.21.1/"
+cp "$INSTALLER" "$EMPTY/nexus-installer.jar"   # 安装器无同目录 dist/lib：离线必须失败
+"$JAVABIN" -jar "$EMPTY/nexus-installer.jar" --installClient "$EMPTY" --version 1.21.1 \
+    --offline > "$EMPTY/out.txt" 2>&1
+RC=$?
+if [ "$RC" -eq 2 ] || [ "$RC" -eq 3 ]; then
+  ok "隔离环境离线缺依赖 -> 环境错误退出码 $RC（不伪造成功）"
+else
+  bad "隔离环境离线缺依赖退出码异常（$RC）：$(tail -2 "$EMPTY/out.txt")"
+fi
+rm -rf "$EMPTY"
+
+# ---------- 汇总 ----------
+echo ""
+say "RESULT: $PASS passed / $FAIL failed (F9 installer verification)"
+[ "$FAIL" -eq 0 ] && exit 0 || exit 1

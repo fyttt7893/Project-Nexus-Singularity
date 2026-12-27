@@ -2,7 +2,7 @@
 // 判定: class (kind=2, ctors=0, methods=129, fields=0)
 package net.minecraft.client.player;
 
-public class LocalPlayer {
+public class LocalPlayer extends net.minecraft.world.entity.player.Player {
 
     public boolean addEffect(net.minecraft.world.effect.MobEffectInstance p0) {
         return false;

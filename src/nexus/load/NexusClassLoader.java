@@ -179,96 +179,200 @@ public final class NexusClassLoader extends URLClassLoader
                             + "host original preserved)");
                 }
                 String resource = sandboxRedirect ? null : name.replace('.', '/') + ".class";
-                // R-05：单次定位（旧版三次 findResource 的修复）
-                byte[] bytes = resource == null ? null : readResource(resource);
+                // R-05：单次定位（旧版三次 findResource 的修复）；v6：瞬时 IO 失败重试一次
+                byte[] bytes = resource == null ? null : readResourceWithRetry(resource);
                 if (bytes != null) {
-                    // 织入管线：ExitGuard -> Mixin（v4 F4：永不崩溃包装） -> Translation
-                    bytes = nexus.load.ExitGuardTransformer.transform(name, bytes, this);
-                    if (bytes == null) {
-                        throw new ClassNotFoundException(name
-                                + " (Nexus ExitGuard refused: bytecode unparsable or too new)");
-                    }
-                    bytes = nexus.mixin.MixinConflictGuard.safeTransform(name, bytes,
-                            getName());
-                    if (session != null && session.active) {
-                        TranslationEngine engine = TranslationEngine.get();
-                        if (engine != null) {
-                            bytes = engine.rewrite(name, bytes, session);
-                        }
-                    }
-                    Class<?> defined;
-                    try {
-                        defined = defineClass(name, bytes, 0, bytes.length, codeSource(resource));
-                    } catch (Throwable defineFailure) {
-                        // 热修复 #27（Round 7 真实案例：ViaVersion 的 fastutil 类首次 define
-                        // 失败被 mod 内部 catch 吞掉，重试变 duplicate definition 掩盖首因）：
-                        // 首因必须落日志。
-                        if (defineFailureLog.add(name)) {
-                            nexus.core.NexusLogger.error("defineClass FAILED (first cause) for "
-                                    + name + " [bytes=" + bytes.length + "B]: " + defineFailure, defineFailure);
-                        }
-                        throw defineFailure;
-                    }
-                    return resolve ? resolveAndReturn(defined) : defined;
+                    Class<?> viaPipeline = defineThroughPipeline(name, resource, bytes);
+                    return resolve ? resolveAndReturn(viaPipeline) : viaPipeline;
                 }
-            }
-            // 宿主类回退：翻译会话激活时，重映射后的宿主 obf 类
-            // （如 Blocks->bup、BlockBehaviour$BlockStateBase->djg$a）解析到宿主加载器。
-            // 共享前缀（nexus.* / org.bukkit.* / org.spongepowered.*）必须走 super.loadClass
-            // 绝不能落到宿主加载器（否则产生第二类拷贝 -> isAssignableFrom 全部失配，
-            // Round 1 真实案例：verifier 被 bundler 加载器的 nexus.api.NexusMod 劫持）。
-            if (hostFallback() != null && !isParentFirst(name)) {
-                try {
-                    Class<?> hostClass = Class.forName(name, false, hostFallback());
-                    if (hostClass != null && hostClass.getClassLoader() == hostFallback()) {
-                        return resolve ? resolveAndReturn(hostClass) : hostClass;
-                    }
-                } catch (ClassNotFoundException expectedInHost) {
-                    // 宿主也没有：落入父链（保持原诊断路径）
-                }
-            }
-            try {
-                return super.loadClass(name, resolve);
-            } catch (ClassNotFoundException missingInKernelChain) {
-                // v5 架构：parent-first 名（MC 类型 API 类已下沉 nexus-api.jar——bay 本地
-                // 重映射副本与 mod 同命名空间）回落舱内字节（同一织入/重映射管线）。
-                if (!isSelfDefined(name)) {
-                    byte[] bytes = readResource(name.replace('.', '/') + ".class");
-                    if (bytes != null) {
-                        bytes = nexus.load.ExitGuardTransformer.transform(name, bytes, this);
-                        if (bytes == null) {
-                            throw missingInKernelChain;
-                        }
-                        bytes = nexus.mixin.MixinConflictGuard.safeTransform(name, bytes,
-                                getName());
-                        if (session != null && session.active) {
-                            TranslationEngine engine = TranslationEngine.get();
-                            if (engine != null) {
-                                bytes = engine.rewrite(name, bytes, session);
-                            }
-                        }
-                        Class<?> defined = defineClass(name, bytes, 0, bytes.length,
-                                codeSource(name.replace('.', '/') + ".class"));
-                        return resolve ? resolveAndReturn(defined) : defined;
-                    }
-                }
-                // 热修复 #23（Round 5 真实案例：guava 等"宿主提供"库标记 parent-first，
-                // 但内核链（system/agent + kernel libs）没有 guava —— parent-first 名字
-                // 此前永远到不了 hostFallback -> ViaVersion NCDFE Preconditions）：
-                // 内核链缺失时的最后手段：宿主加载器解析（com.google.common / 宿主自带库）。
+                // 宿主类回退：翻译会话激活时，重映射后的宿主 obf 类
+                // （如 Blocks->bup、BlockBehaviour$BlockStateBase->djg$a）解析到宿主加载器。
                 if (hostFallback() != null) {
                     try {
                         Class<?> hostClass = Class.forName(name, false, hostFallback());
                         if (hostClass != null && hostClass.getClassLoader() == hostFallback()) {
                             return resolve ? resolveAndReturn(hostClass) : hostClass;
                         }
-                    } catch (ClassNotFoundException alsoMissingInHost) {
-                        // 宿主同样没有：抛原始缺失（真实诊断）
+                    } catch (ClassNotFoundException expectedInHost) {
+                        // 宿主也没有：落入父链（保持原诊断路径）
                     }
                 }
-                throw missingInKernelChain;
+            }
+            // v6 核心架构修复（v5 "Bad return type/operand stack" 家族根因）：
+            // 绝不调用 super.loadClass —— 它会在父链 CNFE 后经 URLClassLoader.findClass
+            // 从本舱 URL 裸定义（无 ExitGuard/Mixin/重映射管线）：parent-first API 名
+            // （ForgeRegistries$Keys 等已下沉 nexus-api.jar）曾被 mojmap 原样 define，
+            // 与 mod 侧重映射后的 obf 引用描述符冲突 -> VerifyError/NoSuchFieldError。
+            // 新序：父链（内核）优先解析；父链缺失 -> 舱内字节经完整管线定义（重映射）。
+            Class<?> fromParentChain = null;
+            try {
+                fromParentChain = getParent().loadClass(name);
+            } catch (ClassNotFoundException parentMiss) {
+                fromParentChain = null;
+            }
+            if (fromParentChain != null) {
+                return resolve ? resolveAndReturn(fromParentChain) : fromParentChain;
+            }
+            // 父链（内核）缺失：本舱 URL 的字节经完整管线（ExitGuard -> Mixin -> 翻译）
+            // 定义 —— mod 携带的 net.minecraftforge.* 扩展类与 nexus-api.jar 下沉面在此
+            // 获得与调用点同一命名空间的定义。
+            if (!isSelfDefined(name)) {
+                String resource = name.replace('.', '/') + ".class";
+                byte[] bytes = readResourceWithRetry(resource);
+                if (bytes != null) {
+                    Class<?> viaPipeline = defineThroughPipeline(name, resource, bytes);
+                    return resolve ? resolveAndReturn(viaPipeline) : viaPipeline;
+                }
+            }
+            // 热修复 #23（Round 5 真实案例：guava 等"宿主提供"库标记 parent-first，
+            // 但内核链（system/agent + kernel libs）没有 guava —— parent-first 名字
+            // 此前永远到不了 hostFallback -> ViaVersion NCDFE Preconditions）：
+            // 内核链缺失时的最后手段：宿主加载器解析（com.google.common / 宿主自带库）。
+            if (hostFallback() != null) {
+                try {
+                    Class<?> hostClass = Class.forName(name, false, hostFallback());
+                    if (hostClass != null && hostClass.getClassLoader() == hostFallback()) {
+                        return resolve ? resolveAndReturn(hostClass) : hostClass;
+                    }
+                } catch (ClassNotFoundException alsoMissingInHost) {
+                    // 宿主同样没有：抛真实缺失（诊断友好）
+                }
+            }
+            throw new ClassNotFoundException(name + " (nexus bay " + getName()
+                    + ": not in own jars, kernel chain, or host loader)");
+        }
+    }
+
+    /**
+     * v6：统一管线定义（ExitGuard -> Mixin -> Translation 重映射）。
+     * 全部 defineClass 都在 getClassLoadingLock(name) 持有期间执行（loadClass 调用方），
+     * 且 define 前二次 findLoadedClass 校验（双保险：任何并发重入都不会重复定义）。
+     * define 失败首因必落日志（热修复 #27 语义保留）。
+     * 含 FinalSuperclassBreaker：宿主 final 类被 mod 继承（跨版本语义冲突，
+     * 如 1.20.1 ItemPredicate->1.21.1 final cs）时改写超类为 Object 并降级装载。
+     */
+    private Class<?> defineThroughPipeline(String name, String resource, byte[] bytes)
+            throws ClassNotFoundException {
+        Class<?> already = findLoadedClass(name);
+        if (already != null) {
+            return already;
+        }
+        byte[] transformed = nexus.load.ExitGuardTransformer.transform(name, bytes, this);
+        if (transformed == null) {
+            throw new ClassNotFoundException(name
+                    + " (Nexus ExitGuard refused: bytecode unparsable or too new)");
+        }
+        transformed = nexus.mixin.MixinConflictGuard.safeTransform(name, transformed, getName());
+        byte[] afterMixin = transformed;
+        if (session != null && session.active) {
+            TranslationEngine engine = TranslationEngine.get();
+            if (engine != null) {
+                transformed = engine.rewrite(name, transformed, session);
             }
         }
+        // v6 插桩：API 面类（forge/neoforge/bukkit）经管线定义时记录来源 URL 与
+        // 是否被重映射改写（supplementaries Keys 描述符之谜的决定性证据）。
+        if (name.startsWith("net.minecraftforge.") || name.startsWith("net.neoforged.")) {
+            java.net.URL src = findResource(resource);
+            boolean remapChanged = !java.util.Arrays.equals(afterMixin, transformed);
+            nexus.core.NexusLogger.info("API-DEFINE: " + name + " @ " + getName()
+                    + " from " + (src == null ? "?" : src.toString())
+                    + " remapChanged=" + remapChanged);
+        }
+        try {
+            Class<?> defined = defineClass(name, transformed, 0, transformed.length,
+                    codeSource(resource));
+            return defined;
+        } catch (Throwable defineFailure) {
+            // F1 FinalSuperclassBreaker："cannot inherit from final class X" ——
+            // 跨版本 mod 继承了宿主 final 化的 MC 类。ASM 改写超类为 Object 后重定义
+            // （装载成功、继承链降级；对应覆写方法退化为普通方法，行为面如实标注）。
+            String superName = finalSuperclassOf(defineFailure);
+            if (superName != null && !superName.equals("java/lang/Object")) {
+                try {
+                    byte[] broken = nexus.load.FinalSuperclassBreaker.breakSuperclass(
+                            name, transformed, superName);
+                    if (broken != null) {
+                        Class<?> defined = defineClass(name, broken, 0, broken.length,
+                                codeSource(resource));
+                        nexus.core.NexusLogger.result("F1-FINAL-SUPERCLASS-BROKEN: " + name
+                                + " extends final host class " + superName.replace('/', '.')
+                                + " -> superclass rewritten to java.lang.Object "
+                                + "(cross-version inheritance degraded, overrides now ordinary methods)");
+                        return defined;
+                    }
+                } catch (Throwable breakerFailure) {
+                    nexus.core.NexusLogger.error("FinalSuperclassBreaker failed for " + name
+                            + ": " + breakerFailure, breakerFailure);
+                }
+            }
+            if (defineFailureLog.add(name)) {
+                nexus.core.NexusLogger.error("defineClass FAILED (first cause) for "
+                        + name + " [bytes=" + transformed.length + "B]: " + defineFailure,
+                        defineFailure);
+            }
+            // v6 F1 CastShim：VerifyError "not assignable"（跨版本 final 继承降级后的
+            // lambda 返回 / 静态存储槽类型不匹配）—— 在目标方法插入 checkcast 期望类型
+            // 后重定义（装载通过；对应执行路径降级为真实 ClassCastException）。
+            if (defineFailure instanceof VerifyError) {
+                CastShim.Patch patch = CastShim.parse(name,
+                        String.valueOf(defineFailure.getMessage()));
+                if (patch != null) {
+                    try {
+                        byte[] shimmed = CastShim.apply(transformed, patch);
+                        if (shimmed != null) {
+                            Class<?> defined = defineClass(name, shimmed, 0, shimmed.length,
+                                    codeSource(resource));
+                            nexus.core.NexusLogger.result("F1-CAST-SHIM: " + name
+                                    + " method " + patch.method + " patched with checkcast "
+                                    + patch.expectedInternal.replace('/', '.')
+                                    + " (cross-version slot mismatch degraded, real CCE"
+                                    + " only on that path)");
+                            return defined;
+                        }
+                    } catch (Throwable shimFailure) {
+                        nexus.core.NexusLogger.error("CastShim retry failed for " + name
+                                + ": " + shimFailure, shimFailure);
+                    }
+                }
+            }
+            throw (defineFailure instanceof ClassNotFoundException)
+                    ? (ClassNotFoundException) defineFailure
+                    : new ClassNotFoundException(name + " (" + defineFailure + ")", defineFailure);
+        }
+    }
+
+    /** 从 IncompatibleClassChangeError "cannot inherit from final class X" 提取 X。 */
+    private static String finalSuperclassOf(Throwable t) {
+        for (String pattern : new String[]{"cannot inherit from final class ",
+                "cannot be cast to "}) {
+            String msg = t.getMessage();
+            if (msg == null) {
+                return null;
+            }
+            int at = msg.indexOf(pattern);
+            if (at >= 0) {
+                String rest = msg.substring(at + pattern.length()).trim();
+                int end = rest.indexOf(' ');
+                return end > 0 ? rest.substring(0, end) : rest;
+            }
+        }
+        return null;
+    }
+
+    /** v6：读资源，瞬时 IO 失败（jar 连接抖动，WorldEdit/piston 案例）重试一次。 */
+    private byte[] readResourceWithRetry(String resource) {
+        byte[] first = readResource(resource);
+        if (first != null) {
+            return first;
+        }
+        try {
+            Thread.sleep(5);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        }
+        return readResource(resource);
     }
 
     /**

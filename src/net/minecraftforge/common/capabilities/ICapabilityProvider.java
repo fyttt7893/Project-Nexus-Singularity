@@ -2,13 +2,9 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraftforge.common.capabilities;
 
-public class ICapabilityProvider {
+public interface ICapabilityProvider {
 
-    public net.minecraftforge.common.util.LazyOptional getCapability(net.minecraftforge.common.capabilities.Capability p0) {
-        return null;
-    }
+    public net.minecraftforge.common.util.LazyOptional getCapability(net.minecraftforge.common.capabilities.Capability p0) ;
 
-    public net.minecraftforge.common.util.LazyOptional getCapability(net.minecraftforge.common.capabilities.Capability p0, net.minecraft.core.Direction p1) {
-        return null;
-    }
+    public net.minecraftforge.common.util.LazyOptional getCapability(net.minecraftforge.common.capabilities.Capability p0, net.minecraft.core.Direction p1) ;
 }

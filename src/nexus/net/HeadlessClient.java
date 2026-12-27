@@ -94,6 +94,68 @@ public final class HeadlessClient {
         }
     }
 
+    /**
+     * v6 F8：经网关的完整 Login 流程（旧协议客户端视角）。
+     * 真实字节序列：Handshake(next=2) -> Login Start(name-only) ->
+     * [Set Compression -> 压缩帧接管] -> Login Success(旧格式解析)/Disconnect。
+     * 返回 LOGIN_OK.* 形态证据（旧客户端能正确解析翻译后的 Login Success 即为成功）。
+     */
+    public static String loginThroughGateway(String host, int port, int clientProtocol,
+            String username) {
+        long t0 = System.nanoTime();
+        try (Socket s = new Socket()) {
+            s.connect(new InetSocketAddress(host, port), 10000);
+            s.setSoTimeout(10000);
+            DataOutputStream out = new DataOutputStream(s.getOutputStream());
+            DataInputStream in = new DataInputStream(s.getInputStream());
+            sendHandshake(out, host, port, clientProtocol, STATE_LOGIN);
+            ByteArrayOutputStream b = new ByteArrayOutputStream();
+            DataOutputStream o = new DataOutputStream(b);
+            HandshakeCodec.writeVarInt(o, 0x00);
+            byte[] nb = (username == null ? "NexusHeadless" : username)
+                    .getBytes(StandardCharsets.UTF_8);
+            HandshakeCodec.writeVarInt(o, nb.length);
+            o.write(nb);
+            o.flush();
+            ProtocolGateway.writeMcPacket(out, b.toByteArray());
+
+            int threshold = -1;
+            for (int i = 0; i < 8; i++) {
+                ProtocolGateway.LoginCompression comp = new ProtocolGateway.LoginCompression();
+                comp.threshold = threshold;
+                byte[] pkt = ProtocolGateway.readFrame(in, comp);
+                ProtocolGateway.ByteReader r = new ProtocolGateway.ByteReader(pkt);
+                int id = r.readVarInt();
+                if (id == ProtocolGateway.LOGIN_SET_COMPRESSION) {
+                    threshold = r.readVarInt();
+                    continue;
+                }
+                if (id == ProtocolGateway.LOGIN_SUCCESS) {
+                    // 旧客户端视角解析：clientProtocol < 764 时 UUID 为字符串形态
+                    String uuid = clientProtocol >= ProtocolGateway.PROTOCOL_LOGIN_SUCCESS_UUID_BYTES
+                            ? ProtocolGateway.dashUuid(r.readBytes(16)) : r.readUtf();
+                    String name = r.readUtf();
+                    long ms = (System.nanoTime() - t0) / 1_000_000L;
+                    return "LOGIN_OK uuid=" + uuid + ", username=" + name
+                            + ", clientProto=" + clientProtocol + ", compression="
+                            + (threshold >= 0 ? "negotiated(threshold=" + threshold + ")"
+                                    : "off") + ", " + ms + "ms (old client parsed "
+                            + "translated Login Success — Play state entered)";
+                }
+                if (id == ProtocolGateway.LOGIN_DISCONNECT) {
+                    return "LOGIN_DISCONNECT reason=" + ProtocolGateway.extractJson(pkt);
+                }
+                if (id == ProtocolGateway.LOGIN_ENCRYPTION_REQUEST) {
+                    return "LOGIN_ENCRYPTION_REQUEST (online-mode: real auth session "
+                            + "required — probe cannot proceed honestly)";
+                }
+            }
+            return "LOGIN_NO_SUCCESS (no Login Success within 8 packets)";
+        } catch (Throwable t) {
+            return "LOGIN_FAILED: " + t.getClass().getSimpleName() + ": " + t.getMessage();
+        }
+    }
+
     private static void sendHandshake(DataOutputStream out, String host, int port,
             int protocolVersion, int nextState) throws Exception {
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
@@ -167,6 +229,15 @@ public final class HeadlessClient {
             System.out.println("STATUS_JSON=" + r[0]);
             System.out.println("NET_EVIDENCE=" + r[1]);
             System.exit(r[0].isEmpty() ? 1 : 0);
+        } else if ("--login".equals(mode)) {
+            // v6 F8：经网关完整 Login 流程（旧协议 -> 网关翻译 -> 新协议服务端）
+            String host = arg(args, 1, "127.0.0.1");
+            int port = Integer.parseInt(arg(args, 2, "25564"));
+            int proto = Integer.parseInt(arg(args, 3, "753"));
+            String username = arg(args, 4, "NexusHeadless");
+            String ev = loginThroughGateway(host, port, proto, username);
+            System.out.println("LOGIN_EVIDENCE=" + ev);
+            System.exit(ev.startsWith("LOGIN_OK") ? 0 : 1);
         } else if ("--nexus".equals(mode)) {
             String host = arg(args, 1, "127.0.0.1");
             int port = Integer.parseInt(arg(args, 2, "25999"));
@@ -191,7 +262,8 @@ public final class HeadlessClient {
             selfTest();
             System.exit(0);
         } else {
-            System.err.println("usage: --status host port proto [login] | --nexus host port | --selftest");
+            System.err.println("usage: --status host port proto [login] | --login host port proto [name]"
+                    + " | --nexus host port | --selftest");
             System.exit(2);
         }
     }

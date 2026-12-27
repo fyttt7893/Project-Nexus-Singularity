@@ -159,3 +159,190 @@ cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB
 echo "== [6/6] 产物"
 ls -la "$DIST" "$DIST/lib"
 echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar"
+
+echo "== [7/7] F9: nexus-installer.jar（HMCL 兼容安装器）+ 内嵌依赖清单"
+INST_BUILD="$BUILD/installer"
+rm -rf "$INST_BUILD"
+mkdir -p "$INST_BUILD"
+find "$ROOT/installer/src" -name '*.java' | sort > "$INST_BUILD/sources.txt"
+"$JDK/bin/javac" -encoding UTF-8 -nowarn -proc:none -d "$INST_BUILD" @"$INST_BUILD/sources.txt"
+# 内嵌清单：dist/lib 真实 SHA1/大小 + Maven 坐标 + 仓库来源 + dist/maven 布局导出
+python3 - "$ROOT" "$INST_BUILD" <<'PY'
+import hashlib, json, os, shutil, sys
+root, inst = sys.argv[1], sys.argv[2]
+
+def sha1(p):
+    return hashlib.sha1(open(p, "rb").read()).hexdigest()
+
+CENTRAL = "https://repo.maven.apache.org/maven2"
+FABRIC = "https://maven.fabricmc.net"
+MOJANG = "https://libraries.minecraft.net"
+NEXUS = "https://raw.githubusercontent.com/fyttt7893/Project-Nexus-Singularity/main/dist/maven"
+
+# localFile -> (group, artifact, repo, version or None=从 jar manifest 读)
+TABLE = {
+    "asm.jar":            ("org.ow2.asm", "asm", CENTRAL, "9.11.1"),
+    "asm-tree.jar":       ("org.ow2.asm", "asm-tree", CENTRAL, "9.11.1"),
+    "asm-commons.jar":    ("org.ow2.asm", "asm-commons", CENTRAL, "9.11.1"),
+    "asm-util.jar":       ("org.ow2.asm", "asm-util", CENTRAL, "9.11.1"),
+    "gson.jar":           ("com.google.code.gson", "gson", CENTRAL, "2.11.0"),
+    "sponge-mixin.jar":   ("net.fabricmc", "sponge-mixin", FABRIC, None),
+    "fabric-loader.jar":  ("net.fabricmc", "fabric-loader", FABRIC, None),
+    "tiny-remapper.jar":  ("net.fabricmc", "tiny-remapper", FABRIC, None),
+    "mapping-io.jar":     ("net.fabricmc", "mapping-io", FABRIC, "0.7.1"),
+    "slf4j-api.jar":      ("org.slf4j", "slf4j-api", CENTRAL, "2.0.13"),
+    "log4j-api.jar":      ("org.apache.logging.log4j", "log4j-api", CENTRAL, "2.22.1"),
+    "joml.jar":           ("org.joml", "joml", CENTRAL, "1.10.5"),
+    "datafixerupper.jar": ("com.mojang", "datafixerupper", MOJANG, "6.0.8"),
+    "authlib.jar":        ("com.mojang", "authlib", MOJANG, "3.11.49"),
+    "guava.jar":          ("io.github.nexusloader", "guava-nexus", NEXUS, "32.1.2-nexus"),
+    "netty.jar":          ("io.github.nexusloader", "netty-merged", NEXUS, "1.0.0"),
+    "fastutil.jar":       ("it.unimi.dsi", "fastutil", CENTRAL, "8.5.12"),
+    "commons-lang3.jar":  ("org.apache.commons", "commons-lang3", CENTRAL, "3.14.0"),
+    "maven-artifact.jar": ("org.apache.maven", "maven-artifact", CENTRAL, "3.9.6"),
+    "nightconfig-core.jar": ("com.electronwill.nightconfig", "core", CENTRAL, "3.6.7"),
+    "nightconfig-toml.jar": ("com.electronwill.nightconfig", "toml", CENTRAL, "3.6.7"),
+    "adventure-api.jar":  ("net.kyori", "adventure-api", NEXUS, "4.17.0"),
+    "adventure-key.jar":   ("net.kyori", "adventure-key", NEXUS, "4.17.0"),
+    "adventure-text.jar":  ("net.kyori", "adventure-text-serializer-plain", NEXUS, "4.17.0"),
+}
+
+def jar_version(path, fallback):
+    try:
+        with __import__("zipfile").ZipFile(path) as zf:
+            mf = zf.read("META-INF/MANIFEST.MF").decode("utf-8", "replace")
+        for line in mf.splitlines():
+            if line.startswith("Implementation-Version:"):
+                return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    return fallback
+
+libs = []
+maven_layout = []
+for fname in sorted(os.listdir(os.path.join(root, "dist", "lib"))):
+    if not fname.endswith(".jar"):
+        continue
+    entry = TABLE.get(fname)
+    if entry is None:
+        continue
+    group, artifact, repo, ver = entry
+    p = os.path.join(root, "dist", "lib", fname)
+    if ver is None:
+        ver = jar_version(p, "1.0.0")
+    coord = "%s:%s:%s" % (group, artifact, ver)
+    sha = sha1(p)
+    size = os.path.getsize(p)
+    libs.append({"name": coord, "sha1": sha, "size": size, "repo": repo,
+                 "localFile": fname})
+    # dist/maven 布局（GitHub raw 托管面）
+    dest = os.path.join(root, "dist", "maven",
+                        group.replace(".", "/"), artifact, ver,
+                        "%s-%s.jar" % (artifact, ver))
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    shutil.copyfile(p, dest)
+    maven_layout.append(dest)
+
+manifest = {"installerVersion": "1.0.0", "libraries": libs}
+with open(os.path.join(inst, "nexus-installer-manifest.json"), "w") as f:
+    json.dump(manifest, f, indent=2)
+print("installer manifest: %d libraries (real sha1) + dist/maven layout exported" % len(libs))
+PY
+cat > "$BUILD/INSTALLER_MANIFEST.MF" <<EOF
+Manifest-Version: 1.0
+Main-Class: nexus.installer.InstallerMain
+Implementation-Title: NexusLoader-Installer
+Implementation-Version: 1.0.0
+EOF
+# HMCL 本地文件安装识别面：Forge 旧式 install_profile.json（ForgeOldInstallTask 真实消费字段：
+# install.path=库坐标、install.filePath=jar 内 universal 布局路径、versionInfo=完整版本 JSON）
+python3 - "$ROOT" "$INST_BUILD" <<'PROFILE'
+import json, os, sys
+root, inst = sys.argv[1], sys.argv[2]
+manifest = json.load(open(os.path.join(inst, "nexus-installer-manifest.json")))
+
+
+def sha1(path):
+    import hashlib
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()
+
+
+# nexus-loader 本体条目（dist/nexus-loader.jar 真实哈希；版本读 jar manifest）
+loader_jar = os.path.join(root, "dist", "nexus-loader.jar")
+loader_ver = "2.0.0"
+try:
+    import zipfile
+    with zipfile.ZipFile(loader_jar) as zf:
+        mf = zf.read("META-INF/MANIFEST.MF").decode("utf-8", "replace")
+    for line in mf.splitlines():
+        if line.startswith("Implementation-Version:"):
+            loader_ver = line.split(":", 1)[1].strip()
+except Exception:
+    pass
+loader_entry = {
+    "name": "io.github.nexusloader:nexus-loader:" + loader_ver,
+    "downloads": {"artifact": {
+        "path": "io/github/nexusloader/nexus-loader/%s/nexus-loader-%s.jar" % (loader_ver, loader_ver),
+        "sha1": sha1(loader_jar), "size": os.path.getsize(loader_jar),
+        "url": "https://raw.githubusercontent.com/fyttt7893/Project-Nexus-Singularity/main/dist/maven/io/github/nexusloader/nexus-loader/%s/nexus-loader-%s.jar" % (loader_ver, loader_ver)}},
+}
+libs = [loader_entry]
+for lib in manifest["libraries"]:
+    g, a, v = lib["name"].split(":")
+    entry = {
+        "name": lib["name"],
+        "downloads": {"artifact": {
+            "path": "%s/%s/%s/%s-%s.jar" % (g.replace(".", "/"), a, v, a, v),
+            "sha1": lib["sha1"], "size": lib["size"], "url": lib["repo"] + "/" +
+            "%s/%s/%s/%s-%s.jar" % (g.replace(".", "/"), a, v, a, v)}},
+    }
+    libs.append(entry)
+    if a == "nexus-loader":
+        loader_entry = entry
+if loader_entry is None:
+    raise SystemExit("FATAL: manifest missing nexus-loader")
+loader_ver = loader_entry["name"].split(":")[2]
+maven_path = loader_entry["downloads"]["artifact"]["path"]
+version_info = {
+    "id": "NexusLoader",
+    "inheritsFrom": "1.21.1",
+    "releaseTime": "2026-12-27T00:00:00+00:00",
+    "time": "2026-12-27T00:00:00+00:00",
+    "type": "release",
+    "formatVersion": 1,
+    "arguments": {
+        "game": ["--nexusInstance", "NexusLoader"],
+        "jvm": ["-javaagent:${library_directory}/" + maven_path,
+                "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+                "--add-opens", "java.base/java.net=ALL-UNNAMED",
+                "-Dnexus.home=${game_directory}", "-Xmx4G"]},
+    "minecraftArguments": "--nexusInstance NexusLoader",
+    "libraries": libs,
+    "minimumLauncherVersion": 21,
+}
+profile = {
+    "profile": "NexusLoader",
+    "version": loader_ver,
+    "minecraft": "1.21.1",
+    "install": {"path": "io.github.nexusloader:nexus-loader:" + loader_ver,
+                "filePath": "maven/" + maven_path},
+    "versionInfo": version_info,
+}
+with open(os.path.join(inst, "install_profile.json"), "w") as f:
+    json.dump(profile, f, indent=2)
+print("install_profile.json embedded (HMCL ForgeOldInstallTask-compatible)")
+PROFILE
+# universal jar 内嵌（HMCL old-install 提取目标）
+mkdir -p "$INST_BUILD/maven/$(dirname x)/" 2>/dev/null || true
+UPATH="$INST_BUILD/$(python3 -c "
+import json
+p = json.load(open('$INST_BUILD/install_profile.json'))
+g, a, v = p['install']['path'].split(':')
+print('maven/%s/%s/%s/%s-%s.jar' % (g.replace('.', '/'), a, v, a, v))")"
+mkdir -p "$(dirname "$UPATH")"
+cp "$ROOT/dist/nexus-loader.jar" "$UPATH"
+"$JDK/bin/jar" cfm "$DIST/nexus-installer.jar" "$BUILD/INSTALLER_MANIFEST.MF" \
+  -C "$INST_BUILD" .
+sha1sum "$DIST/nexus-installer.jar" | cut -c1-40
+echo "   installer: $DIST/nexus-installer.jar"
+echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar + $DIST/nexus-installer.jar"

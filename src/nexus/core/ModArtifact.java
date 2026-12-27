@@ -45,6 +45,12 @@ public final class ModArtifact {
     private volatile boolean dropIn;
     /** 分流后落位（null = 仍在原生 mods/ 目录）。 */
     private volatile Path quarantineFile;
+    /** v6 F5：声明的同生态 mod 依赖（mods.toml dependencies.<modId> 非 minecraft 项；waystones->balm 真实案例）。 */
+    public final List<String> modDependencies;
+
+    /** v6 F5：modId 索引（依赖 jar 挂载解析用；同 modId 多生态时列表保序）。 */
+    public static final java.util.Map<String, List<ModArtifact>> BY_MODID =
+            java.util.Collections.synchronizedMap(new LinkedHashMap<>());
 
     private ModArtifact(Builder b) {
         this.file = b.file;
@@ -60,9 +66,16 @@ public final class ModArtifact {
         this.classCount = b.classCount;
         this.minecraftRefs = Collections.unmodifiableList(new ArrayList<>(b.minecraftRefs));
         this.modAnnotatedClasses = Collections.unmodifiableList(new ArrayList<>(b.modAnnotatedClasses));
+        this.modDependencies = Collections.unmodifiableList(new ArrayList<>(b.modDependencies));
         this.eventBusSubscriberClasses = Collections.unmodifiableList(new ArrayList<>(b.eventBusSubscriberClasses));
         this.clientEntrypoints = Collections.unmodifiableList(new ArrayList<>(b.clientEntrypoints));
         this.serverEntrypoints = Collections.unmodifiableList(new ArrayList<>(b.serverEntrypoints));
+        // v6 F5：modId 索引登记（依赖 jar 挂载解析用）
+        if (this.modId != null && !this.modId.isEmpty()) {
+            synchronized (BY_MODID) {
+                BY_MODID.computeIfAbsent(this.modId, k -> new ArrayList<>()).add(this);
+            }
+        }
     }
 
     public Path quarantineFile() {
@@ -205,6 +218,8 @@ public final class ModArtifact {
         public List<String> mixinConfigs = new ArrayList<>();
         public int classCount;
         public List<String> minecraftRefs = new ArrayList<>();
+        /** v6 F5：同生态 mod 依赖（mods.toml 声明）。 */
+        public List<String> modDependencies = new ArrayList<>();
         public List<String> modAnnotatedClasses = new ArrayList<>();
         public List<String> eventBusSubscriberClasses = new ArrayList<>();
         public List<String> clientEntrypoints = new ArrayList<>();

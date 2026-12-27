@@ -88,6 +88,15 @@ def parse_class_refs(path):
         if raw:
             out.add(raw.decode("utf-8", "replace"))
     has_mc = any(r.startswith("net/minecraft/") for r in out)
+    # v6 修复：方法/字段描述符中的 MC 类型（Lnet/minecraft/...;）此前不计入下沉判定
+    # —— BlockCapability/ForgeConfigSpec 家族等方法签名含 MC 类型但常量池无 MC 类项，
+    # 留在 agent jar（内核共享、不重映射）-> mod 侧重映射后的调用描述符失配
+    # （balm-neoforge createSided NSME / supplementaries Keys NoSuchFieldError 真实根因）。
+    if not has_mc:
+        for v in utf8s.values():
+            if b"Lnet/minecraft/" in v:
+                has_mc = True
+                break
     return out, has_mc
 
 

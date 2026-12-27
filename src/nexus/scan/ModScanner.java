@@ -203,11 +203,17 @@ public final class ModScanner {
         b.name = mods.getOrDefault("displayName", b.modId);
         b.version = mods.getOrDefault("version", "");
         for (Map<String, String> dep : toml.tables("dependencies." + b.modId)) {
-            if ("minecraft".equals(dep.get("modId"))) {
+            String depMod = dep.get("modId");
+            if ("minecraft".equals(depMod)) {
                 String range = dep.get("versionRange");
                 if (range != null && !range.isEmpty()) {
                     b.versionRanges.add(range);
                 }
+            } else if (depMod != null && !depMod.isEmpty()
+                    && !"forge".equals(depMod) && !"neoforge".equals(depMod)
+                    && !"java".equals(depMod)) {
+                // v6 F5：同生态 mod 依赖（waystones->balm 家族 v5 16 轮真实 NCDFE 根因）
+                b.modDependencies.add(depMod);
             }
         }
         return true;

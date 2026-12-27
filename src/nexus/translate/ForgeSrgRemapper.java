@@ -142,7 +142,10 @@ public final class ForgeSrgRemapper {
                         String srgRest = rest.substring(sp2 + 1);
                         String srgName = srgRest.contains(" ")
                                 ? srgRest.substring(0, srgRest.indexOf(' ')) : srgRest;
-                        if (!srgName.startsWith("func_")) {
+                        // v6 修复：TSRG2（MCPConfig 1.19.2+）SRG 方法前缀是 m_（非 func_）——
+                        // v5 前缀守卫导致 1.19.2+ 链 methods=0（create-1.20.1 f_256750_
+                        // NoSuchFieldError 真实根因）。
+                        if (!srgName.startsWith("func_") && !srgName.startsWith("m_")) {
                             continue;
                         }
                         // 热修复 #9（Round 3 离线复算坐实）：tsrg 描述符含返回类型（"(F)V"），
@@ -166,7 +169,8 @@ public final class ForgeSrgRemapper {
                         // 字段行: v1 "obf srg"、v2 "obf srg id"（多余列忽略）
                         String srgName = rest.contains(" ")
                                 ? rest.substring(0, rest.indexOf(' ')) : rest;
-                        if (!srgName.startsWith("field_")) {
+                        // v6 修复：TSRG2 SRG 字段前缀是 f_（非 field_）。
+                        if (!srgName.startsWith("field_") && !srgName.startsWith("f_")) {
                             continue;
                         }
                         String mojmapName = modMemberReverse.get(curMojmapOwner + "/" + first);

@@ -1,0 +1,148 @@
+package nexus.installer;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 部署器：本地优先（安装器同目录 dist/lib + nexus-loader.jar），缺失回退下载。
+ * 每个库部署到 .minecraft/libraries/<maven-layout>，部署后真实 SHA1 校验。
+ */
+public final class Deployer {
+
+    public static final class Result {
+        public int copied = 0;
+        public int skipped = 0;   // 已存在且 SHA1 匹配
+        public int downloaded = 0;
+        public int missing = 0;
+        public final List<String> missingNames = new ArrayList<>();
+    }
+
+    private final Path installerDir;
+    private final Downloader downloader;
+    private final boolean offline;
+    private final boolean verbose;
+
+    public Deployer(Path installerJarPath, Downloader downloader, boolean offline,
+            boolean verbose) {
+        Path dir = installerJarPath != null ? installerJarPath.toAbsolutePath().getParent()
+                : Path.of(".");
+        this.installerDir = dir;
+        this.downloader = downloader;
+        this.offline = offline;
+        this.verbose = verbose;
+    }
+
+    /** nexus-loader.jar 本地路径（安装器同目录，或 --jar 显式）。 */
+    public Path localLoaderJar(String explicit) {
+        if (explicit != null) {
+            Path p = Path.of(explicit);
+            if (Files.isRegularFile(p)) {
+                return p;
+            }
+        }
+        Path candidate = installerDir.resolve("nexus-loader.jar");
+        if (Files.isRegularFile(candidate)) {
+            return candidate;
+        }
+        return null;
+    }
+
+    /** 本地 dist/lib 中的同名文件。 */
+    public Path localLibJar(String localFile) {
+        if (localFile == null || localFile.isEmpty()) {
+            return null;
+        }
+        for (String sub : new String[]{"lib", "dist/lib"}) {
+            Path p = installerDir.resolve(sub).resolve(localFile);
+            if (Files.isRegularFile(p)) {
+                return p;
+            }
+            // 兼容直接平铺（安装器与 lib 同目录）
+            Path flat = installerDir.resolve(localFile);
+            if (Files.isRegularFile(flat)) {
+                return flat;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * 部署单个库到 libraries 根下。
+     * 顺序：已有且校验通过 -> 本地拷贝（拷贝后校验）-> 下载（校验）。
+     *
+     * @param localFile 构建清单里的 dist/lib 文件名（本地部署源；可空）
+     */
+    public boolean deployLibrary(LibrarySpec spec, String localFile, Path librariesRoot,
+            Result result) {
+        Path dest = librariesRoot.resolve(spec.mavenPath());
+        try {
+            if (spec.verify(dest)) {
+                result.skipped++;
+                if (verbose) {
+                    System.out.println("  [已存在] " + spec.name);
+                }
+                return true;
+            }
+        } catch (IOException e) {
+            // 校验读失败：按不存在处理，走部署
+        }
+        Path local = localLibJar(localFile);
+        if (local != null) {
+            try {
+                Files.createDirectories(dest.getParent());
+                Files.copy(local, dest, StandardCopyOption.REPLACE_EXISTING);
+                String got = LibrarySpec.sha1Of(dest);
+                if (spec.sha1 != null && !spec.sha1.isEmpty()
+                        && !got.equalsIgnoreCase(spec.sha1)) {
+                    throw new IOException("本地副本 SHA1 不符: " + got + " != " + spec.sha1);
+                }
+                result.copied++;
+                if (verbose) {
+                    System.out.println("  [本地部署] " + spec.name + " <- " + local.getFileName());
+                }
+                return true;
+            } catch (IOException e) {
+                System.out.println("  [警告] 本地部署 " + spec.name + " 失败: " + e.getMessage());
+            }
+        }
+        if (offline) {
+            result.missing++;
+            result.missingNames.add(spec.name);
+            System.out.println("  [缺失] " + spec.name + "（离线模式，本地无副本）");
+            return false;
+        }
+        try {
+            downloader.download(spec.url(null), dest, spec.sha1, spec.size);
+            result.downloaded++;
+            if (verbose) {
+                System.out.println("  [下载] " + spec.name + " @" + spec.repo);
+            }
+            return true;
+        } catch (IOException e) {
+            result.missing++;
+            result.missingNames.add(spec.name);
+            System.out.println("  [失败] " + spec.name + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    /** 部署 nexus-loader.jar 本体（io.github.nexusloader:nexus-loader）。 */
+    public boolean deployLoader(Path sourceJar, String loaderVersion,
+            Path librariesRoot, Result result) {
+        try {
+            LibrarySpec spec = new LibrarySpec("io.github.nexusloader", "nexus-loader",
+                    loaderVersion, LibrarySpec.sha1Of(sourceJar),
+                    Files.size(sourceJar), DependencyGraph.NEXUS_REPO_MAVEN);
+            return deployLibrary(spec, "nexus-loader.jar", librariesRoot, result);
+        } catch (IOException e) {
+            System.out.println("  [失败] nexus-loader 部署: " + e.getMessage());
+            result.missing++;
+            result.missingNames.add("nexus-loader");
+            return false;
+        }
+    }
+}

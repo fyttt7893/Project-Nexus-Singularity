@@ -8,7 +8,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 1,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 1,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 1,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-1,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+1,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 1,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 1,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 1,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -20,8 +20,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 1,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 1,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 1,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-1,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-1,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+1,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+1,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 1,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 1,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 1,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -81,7 +81,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 2,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 2,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 2,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-2,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+2,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 2,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 2,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 2,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -93,8 +93,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 2,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 2,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 2,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-2,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-2,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+2,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+2,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 2,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 2,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 2,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -154,7 +154,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 3,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 3,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 3,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-3,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+3,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 3,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 3,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 3,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -166,8 +166,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 3,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 3,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 3,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-3,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-3,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+3,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+3,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 3,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 3,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 3,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -227,7 +227,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 4,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 4,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 4,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-4,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+4,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 4,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 4,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 4,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -239,8 +239,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 4,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 4,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 4,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-4,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-4,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+4,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+4,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 4,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 4,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 4,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -291,7 +291,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 4,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 4,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 4,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-5,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
+5,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
 5,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 5,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 5,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -300,7 +300,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 5,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 5,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 5,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-5,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+5,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 5,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 5,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 5,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -312,8 +312,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 5,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 5,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 5,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-5,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-5,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+5,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+5,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 5,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 5,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 5,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -373,7 +373,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 6,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 6,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 6,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-6,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+6,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 6,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 6,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 6,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -385,8 +385,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 6,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 6,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 6,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-6,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-6,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+6,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+6,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 6,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 6,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 6,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -437,7 +437,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 6,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 6,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 6,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-7,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
+7,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
 7,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 7,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 7,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -446,7 +446,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 7,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 7,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 7,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-7,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+7,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 7,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 7,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 7,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -458,8 +458,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 7,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 7,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 7,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-7,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-7,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+7,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+7,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 7,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 7,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 7,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -519,7 +519,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 8,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 8,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 8,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-8,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+8,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 8,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 8,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 8,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -531,8 +531,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 8,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 8,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 8,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-8,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-8,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+8,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+8,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 8,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 8,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 8,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -583,7 +583,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 8,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 8,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 8,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-9,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
+9,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
 9,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 9,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 9,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -592,7 +592,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 9,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 9,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 9,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-9,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+9,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 9,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 9,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 9,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -604,8 +604,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 9,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 9,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 9,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-9,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-9,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+9,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+9,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 9,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 9,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 9,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -665,7 +665,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 10,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 10,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 10,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-10,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+10,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 10,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 10,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 10,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -677,8 +677,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 10,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 10,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 10,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-10,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-10,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+10,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+10,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 10,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 10,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 10,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -729,7 +729,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 10,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 10,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 10,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-11,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
+11,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
 11,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 11,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 11,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -738,7 +738,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 11,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 11,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 11,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-11,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+11,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 11,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 11,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 11,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -750,8 +750,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 11,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 11,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 11,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-11,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-11,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+11,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+11,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 11,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 11,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 11,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -811,7 +811,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 12,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 12,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 12,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-12,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+12,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 12,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 12,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 12,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -823,8 +823,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 12,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 12,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 12,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-12,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-12,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+12,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+12,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 12,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 12,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 12,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -884,7 +884,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 13,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 13,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 13,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-13,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+13,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 13,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 13,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 13,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -896,8 +896,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 13,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 13,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 13,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-13,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-13,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+13,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+13,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 13,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 13,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 13,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -948,7 +948,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 13,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 13,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 13,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-14,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
+14,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
 14,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 14,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 14,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -957,7 +957,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 14,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 14,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 14,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-14,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+14,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 14,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 14,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 14,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -969,8 +969,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 14,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 14,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 14,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-14,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-14,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+14,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+14,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 14,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 14,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 14,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -1030,7 +1030,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 15,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 15,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 15,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-15,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+15,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 15,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 15,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 15,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -1042,8 +1042,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 15,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 15,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 15,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-15,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-15,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+15,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+15,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 15,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 15,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 15,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
@@ -1094,7 +1094,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 15,71,fixture-sharedlib-v2.jar,none,*,RECOGNIZED_ISOLATED,,,FAILED
 15,72,fixture-autocontent.jar,fabric,1.20.4,ISOLATED_PROBED,,,FAILED
 15,73,fixture-sideclient.jar,fabric,1.20.4,NEXUS_LOADED,,,FUNCTIONAL
-16,1,Clumps-6.0.0.28.jar,forge,1.16.5,FAILED_DIAGNOSED,,,FAILED
+16,1,Clumps-6.0.0.28.jar,forge,1.16.5,NEXUS_LOADED,,,FUNCTIONAL
 16,2,spark-1.10.37-forge.jar,forge,1.19.2,NEXUS_LOADED,spark,,FUNCTIONAL
 16,3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 16,4,spark-1.10.58-forge.jar,forge,1.20.4,NEXUS_LOADED,spark,,FUNCTIONAL
@@ -1103,7 +1103,7 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 16,7,cloth-config-11.1.165-forge.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 16,8,Mekanism-1.20.1-10.4.16.80.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 16,9,supplementaries-1.20-3.1.45-forge.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
-16,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
+16,10,appleskin-forge-mc1.20.1-2.5.1.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
 16,11,waystones-forge-1.20.1-14.1.21.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 16,12,jei-1.20.1-forge-15.75.0.244.jar,forge,1.20.1,FAILED_DIAGNOSED,,,FAILED
 16,13,Patchouli-1.20.1-85-FORGE.jar,forge,1.20.1,NEXUS_LOADED,,,FUNCTIONAL
@@ -1115,8 +1115,8 @@ round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status
 16,19,Clumps-neoforge-1.21.1-19.0.0.1.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 16,20,create-1.21.1-6.0.10.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 16,21,curios-neoforge-9.6.1+1.21.1.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-16,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
-16,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
+16,22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
+16,23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,NEXUS_LOADED,,,FUNCTIONAL
 16,24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,NEXUS_LOADED,spark,,FUNCTIONAL
 16,25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED
 16,26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,FAILED_DIAGNOSED,,,FAILED

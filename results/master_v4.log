@@ -1,3 +1,24 @@
+[F9-TEST] fake .minecraft at /tmp/nexus-f9-1giqw7 (with versions/1.21.1)
+[F9-TEST] PASS: --help 输出用法（含 installClient 约定）
+[F9-TEST] PASS: HMCL 约定调用 --installClient <dir> 退出码 0
+      [本地部署] net.fabricmc:tiny-remapper:0.15.0 <- tiny-remapper.jar
+    [部署] 拷贝=25 已存在=0 下载=0 缺失=0
+    [完成] /tmp/nexus-f9-1giqw7/versions/NexusLoader/NexusLoader.json
+    [完成] sidecar /tmp/nexus-f9-1giqw7/versions/NexusLoader/nexus-installer.json
+    [完成] 依赖 25 项已就位（SHA1 校验通过）
+    [完成] 启动: HMCL 中选择版本 "NexusLoader"（继承 1.21.1）
+[F9-TEST] PASS: 生成 versions/NexusLoader/NexusLoader.json
+STRUCTURE_OK 25 libs verified
+[F9-TEST] PASS: version JSON 结构（id/inheritsFrom/jvmArguments/SHA1 全库校验）
+[F9-TEST] PASS: nexus-loader.jar 部署至 libraries（maven 布局）
+[F9-TEST] PASS: 全部 25 项依赖文件真实存在（25 项验证通过）
+[F9-TEST] PASS: sidecar nexus-installer.json（启动器发现面）生成
+[F9-TEST] PASS: 幂等重装（已存在跳过，退出码 0）
+[F9-TEST] PASS: 未知选项 -> 退出码 1
+[F9-TEST] PASS: 隔离环境离线缺依赖 -> 环境错误退出码 2（不伪造成功）
+
+[F9-TEST] RESULT: 10 passed / 0 failed (F9 installer verification)
+F9 installer verification: PASS
 
 ===== ROUND 01 (host=1.21.1) =====
 -- [1/8] 64 严格配额槽位 + 7 场景 fixture
@@ -67,14 +88,14 @@
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_01{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -150,14 +171,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_02{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -233,14 +254,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_03{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -316,14 +337,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_04{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -399,14 +420,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_05{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -482,14 +503,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_06{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -565,14 +586,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_07{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -648,14 +669,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_08{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -731,14 +752,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_09{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -814,14 +835,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_10{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -897,14 +918,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_11{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -980,14 +1001,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_12{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -1063,14 +1084,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_13{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -1146,14 +1167,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_14{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -1229,14 +1250,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_15{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
@@ -1312,14 +1333,14 @@ QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=ca2765ddd5f0
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=326b0e8a76e1
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=f0d06b2362df
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=9617696510ce
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f14d173d92e3
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e76b733c1bcc
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=e391dc4468aa
-/home/z/my-project/nexus/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=b4a0caa66143
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=37c717597107
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=ef8d166bc979
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=0f7e7c704624
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=78c651b86654
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=d777580409bd
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=378ee684857b
+/home/z/my-project/nexus-baseline/scripts/fetch_round_v4.py:346: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots + 7 scenario fixtures -> data/round_v4_16{.json,_manifest.csv}
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12

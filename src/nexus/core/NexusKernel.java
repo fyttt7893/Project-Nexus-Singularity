@@ -545,6 +545,43 @@ public final class NexusKernel {
         NexusLogger.warn("awaitWorldsReady: timeout after " + timeoutSeconds + "s (probing continues)");
     }
 
+    /**
+     * v6 依赖池回退：data/components 按文件名前缀探测声明的依赖 jar（真实扫描
+     * 验证 modId 匹配；同生态优先）。未找到返回 null（不伪造依赖存在）。
+     */
+    private static Path findPoolDependency(Path home, String depId,
+            nexus.core.Ecosystem eco) {
+        try {
+            java.nio.file.DirectoryStream<Path> ds = java.nio.file.Files.newDirectoryStream(
+                    home.resolve("data").resolve("components"), "*.jar");
+            java.util.List<Path> candidates = new ArrayList<>();
+            for (Path p : ds) {
+                String fn = p.getFileName().toString();
+                String norm = fn.toLowerCase(java.util.Locale.ROOT);
+                String dep = depId.toLowerCase(java.util.Locale.ROOT).replace('_', '-');
+                String depUs = depId.toLowerCase(java.util.Locale.ROOT);
+                if (norm.startsWith(dep + "-") || norm.startsWith(depUs + "-")
+                        || norm.contains(dep + "-") || norm.contains(depUs + "-")) {
+                    candidates.add(p);
+                }
+            }
+            for (Path p : candidates) {
+                try {
+                    ModArtifact scanned = nexus.scan.ModScanner.scanDeep(p);
+                    if (depId.equals(scanned.modId)
+                            || depId.equalsIgnoreCase(scanned.modId)) {
+                        return p;
+                    }
+                } catch (Throwable scanFailure) {
+                    // 池内坏 jar：跳过（不阻断）
+                }
+            }
+        } catch (Throwable t) {
+            // 池不存在或读失败：无回退
+        }
+        return null;
+    }
+
     private static NexusClassLoader buildLoader(ModArtifact a, Path infraJar, Path home) throws Exception {
         Path file = a.quarantineFile() != null ? a.quarantineFile() : a.file;
         java.util.List<Path> extras = new ArrayList<>();
@@ -560,6 +597,51 @@ public final class NexusKernel {
         // v4 JarJar：META-INF/jarjar/ 内嵌依赖 jar 真实提取（真实 Forge jar-in-jar 语义；
         // Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate）
         extras.addAll(extractJarJar(file, home));
+        // v6 F5：声明的同生态 mod 依赖 jar 挂载（waystones->balm v5 16 轮真实 NCDFE 家族：
+        // balm 作为独立 DEPENDENCY 槽存在，但从未挂到依赖方舱内 -> net.blay09.mods.balm.api.* 永远不可见）。
+        // 同生态优先；未找到仅记录日志（不伪造依赖存在）。
+        for (String depId : a.modDependencies) {
+            java.util.List<ModArtifact> candidates;
+            synchronized (ModArtifact.BY_MODID) {
+                java.util.List<ModArtifact> raw = ModArtifact.BY_MODID.get(depId);
+                candidates = raw == null ? java.util.List.of() : new ArrayList<>(raw);
+            }
+            ModArtifact chosen = null;
+            for (ModArtifact cand : candidates) {
+                if (cand.file.equals(a.file)) {
+                    continue; // 自引用防护
+                }
+                if (cand.ecosystem == a.ecosystem) {
+                    chosen = cand;
+                    break;
+                }
+                // v6 修复：跨生态依赖不挂载（v6 冒烟实证：mekanism-neoforge 曾挂上
+                // jei-forge（无同生态 jei 槽）——错误生态的 API 面会污染舱内命名空间）。
+            }
+            if (chosen != null) {
+                Path depJar = chosen.quarantineFile() != null ? chosen.quarantineFile()
+                        : chosen.file;
+                if (java.nio.file.Files.isRegularFile(depJar)) {
+                    extras.add(depJar);
+                    NexusLogger.info("DependencyMount: " + a.modId + " bay += "
+                            + depJar.getFileName() + " (declared dep '" + depId + "', "
+                            + chosen.ecosystem + ")");
+                }
+            } else {
+                // v6 依赖池回退：data/components 中按文件名前缀探测（jei->mezz_config
+                // 等未入配额的库依赖；真实扫描验证 modId，不凭文件名断言）。
+                Path poolHit = findPoolDependency(home, depId, a.ecosystem);
+                if (poolHit != null) {
+                    extras.add(poolHit);
+                    NexusLogger.info("DependencyMount: " + a.modId + " bay += "
+                            + poolHit.getFileName() + " (declared dep '" + depId
+                            + "', resolved from component pool)");
+                } else {
+                    NexusLogger.info("DependencyMount: declared dep '" + depId
+                            + "' for " + a.modId + " not present in batch (no jar mounted)");
+                }
+            }
+        }
         // v5 修复：fabric-loader 不再作为 bay extra（内核加载器 KERNEL_LIBS 已提供——
         // bay 内子优先重复定义会产生第二个 FabricLoaderImpl 实例（空 modMap），
         // mod 侧 getModContainer 永远 ABSENT：lithium/carpet/c2me NPE 真实根因，

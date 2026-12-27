@@ -13,11 +13,25 @@ public class HandlerList {
         public final EventPriority priority;
         public final org.bukkit.plugin.Plugin plugin;
         public final boolean ignoreCancelled;
+        /** v6 补全：显式 EventExecutor（PluginManager.registerEvent 无注解方法路径）。 */
+        public final org.bukkit.plugin.EventExecutor executor;
 
         public Registration(Listener listener, java.lang.reflect.Method method,
                 EventPriority priority, org.bukkit.plugin.Plugin plugin, boolean ignoreCancelled) {
+            this(listener, method, null, priority, plugin, ignoreCancelled);
+        }
+
+        public Registration(Listener listener, org.bukkit.plugin.EventExecutor executor,
+                EventPriority priority, org.bukkit.plugin.Plugin plugin, boolean ignoreCancelled) {
+            this(listener, null, executor, priority, plugin, ignoreCancelled);
+        }
+
+        private Registration(Listener listener, java.lang.reflect.Method method,
+                org.bukkit.plugin.EventExecutor executor, EventPriority priority,
+                org.bukkit.plugin.Plugin plugin, boolean ignoreCancelled) {
             this.listener = listener;
             this.method = method;
+            this.executor = executor;
             this.priority = priority;
             this.plugin = plugin;
             this.ignoreCancelled = ignoreCancelled;
@@ -39,12 +53,16 @@ public class HandlerList {
         return new ArrayList<>(registrations);
     }
 
-    /** 真实派发（单订阅者异常不外抛；静态登记表按事件类管理）。 */
+    /** 真实派发（单订阅者异常不外抛；静态登记表按事件类管理；v6 支持显式 executor）。 */
     public void call(Event event) {
         for (Registration reg : getRegistrations()) {
             try {
-                reg.method.setAccessible(true);
-                reg.method.invoke(reg.listener, event);
+                if (reg.executor != null) {
+                    reg.executor.execute(reg.listener, event);
+                } else {
+                    reg.method.setAccessible(true);
+                    reg.method.invoke(reg.listener, event);
+                }
             } catch (Throwable t) {
                 java.util.logging.Logger.getLogger("Minecraft").warning("Event handler failed on "
                         + event.getEventName() + " (" + t + ")");

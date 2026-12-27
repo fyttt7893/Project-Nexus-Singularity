@@ -373,7 +373,12 @@ public final class EntrypointInvoker {
         }
     }
 
-    /** 诊断串：异常类名 + 消息首行 + 前 5 帧真实堆栈（定位必需，绝不只留一行）。 */
+    /**
+     * v6：诊断串（VerifyError 详情保真版）。
+     * VerifyError 的 Location/Reason/Expected/Found 是多行消息——v5 只取首行导致
+     * “Bad return type”定位无从下手（create/Jade/Mekanism-1.21 全家族卡在这）。
+     * 现保留完整消息（去换行压缩为 "; "，上限 700 字），前几层跟因帧数加大。
+     */
     public static String diagnosticOf(Throwable t) {
         if (t == null) {
             return "unknown";
@@ -389,21 +394,23 @@ public final class EntrypointInvoker {
                 chain.append(" <- ");
             }
             chain.append(classAndMsg(cur));
-            chain.append(frames(cur, depth >= 3 ? 4 : 2));
+            chain.append(frames(cur, depth >= 3 ? 4 : (depth == 0 ? 6 : 2)));
             cur = cur.getCause();
             depth++;
         }
         return chain.toString();
     }
 
+    /** v6：完整消息（多行压缩为 "; "，上限 700 字——VerifyError 的
+     *  Location/Reason/Expected/Found 段全部保留）。 */
     private static String classAndMsg(Throwable t) {
-        String msg = String.valueOf(t.getMessage());
+        String msg = String.valueOf(t.getMessage()).replace("\r\n", "\n");
         int nl = msg.indexOf('\n');
         if (nl >= 0) {
-            msg = msg.substring(0, nl);
+            msg = msg.replace('\n', ';');
         }
-        if (msg.length() > 200) {
-            msg = msg.substring(0, 200);
+        if (msg.length() > 700) {
+            msg = msg.substring(0, 700);
         }
         return t.getClass().getName() + ": " + msg;
     }

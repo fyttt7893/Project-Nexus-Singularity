@@ -18,7 +18,7 @@
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-JDK="${JDK:-/home/z/my-project/work/jdk21}"
+JDK="${JDK:-/home/z/jdks/jdk21}"
 JAVABIN="$JDK/bin/java"
 ROUNDS="${ROUNDS:-16}"
 HOSTS=(1.16.5 1.18.2 1.20.4 1.21.1 24w06a)
@@ -85,6 +85,14 @@ PY
 
 rm -f results/summary.csv results/failures.txt results/master_v4.log
 echo "round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status" > results/summary.csv
+
+echo "-- [0.5/8] F9 安装器真实验收（模拟 HMCL 命令行调用）"
+if bash scripts/test_installer.sh >> results/master_v4.log 2>&1; then
+  echo "F9 installer verification: PASS" | tee -a results/master_v4.log
+else
+  echo "FATAL: F9 installer verification FAILED（详见 results/master_v4.log）" | tee -a results/master_v4.log
+  exit 4
+fi
 
 # 宿主轮转：16 轮全覆盖 5 宿主（确定性轮转，可复现）
 host_for_round() {
@@ -203,6 +211,10 @@ except Exception:
   sleep 3
   "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --status 127.0.0.1 25564 "$GW_CLIENT_PROTO" > "$RDIR/net/status-via-gateway.log" 2>&1 || true
+  # d) v6 F8：旧协议客户端经网关完成 Login 阶段全量翻译（Set Compression + Login Success 格式转换）
+  "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
+      --login 127.0.0.1 25564 "$GW_CLIENT_PROTO" NexusHeadless > "$RDIR/net/login-via-gateway.log" 2>&1 || true
+  grep -h "LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" | head -2 || echo "LOGIN_EVIDENCE=absent"
   pkill -f "gateway-run" 2>/dev/null || true
   echo "   cross-version gateway evidence: proto $GW_CLIENT_PROTO -> $HOST_PROTO"
   grep -h "STATUS_JSON\|NET_EVIDENCE\|NEXUS_HANDSHAKE" "$RDIR/net/"*.log | head -6 || true

@@ -21,11 +21,14 @@ import nexus.core.NexusLogger;
  *   - Handshake (0x00) 协议号重写（753 -> 765），host/port/nextState 原样保留
  *   - Status Request/Response (0x00) 逐字节转发（含真实 JSON MOTD）
  *   - Ping/Pong (0x01) 逐字节转发（含真实往返延迟）
- *
- * 诚实边界（不掩盖）：Login (0x00 next=2) / Play 阶段的翻译是 ViaVersion 级别的
- * 大型工程（每版本压缩/加密/序列化差异），本网关真实实现 Status/Ping 通道的跨版本
- * 翻译；Login 包直接转发会收到服务端真实的 "Unsupported protocol version" 断开，
- * 该行为同样被如实记录（网关不伪造成功）。
+ *   - Login 阶段全量翻译（v6 F8 扩展，ViaVersion 参考式实现）：
+ *     Login Start (C->S 0x00) 透传（旧式 name-only 形态对 1.20.2+ 服务端合法）；
+ *     Set Compression (S->C 0x03) 阈值协商 + 双向压缩帧接管（zlib 解压/重帧）；
+ *     Login Success (S->C 0x02) 格式转换（1.20.2+/764+ 的 UUID byte[16] 形态
+ *     -> 旧客户端的 UUID 字符串形态，含 dashed 还原）；
+ *     Disconnect (S->C 0x00) / Encryption Request (S->C 0x01) 透传。
+ *   - Login 成功后进入 Play 阶段：帧级双向透传（压缩感知，包 ID 不翻译 ——
+ *     Play 阶段全量翻译是 ViaVersion 级大型工程，此处如实标注不伪造）。
  */
 public final class ProtocolGateway {
 
@@ -37,6 +40,16 @@ public final class ProtocolGateway {
     private static volatile int boundPort = -1;
     private static final AtomicInteger SESSIONS = new AtomicInteger();
     private static final AtomicInteger TRANSLATED_HANDSHAKES = new AtomicInteger();
+    /** v6 F8：Login 阶段翻译成功计数（Login Success 送达旧客户端）。 */
+    private static final AtomicInteger LOGIN_TRANSLATED = new AtomicInteger();
+
+    /** Login 阶段包 ID（两代一致：0x00 Disconnect/LoginStart、0x01 Encryption、0x02 Success、0x03 SetCompression）。 */
+    public static final int LOGIN_DISCONNECT = 0x00;
+    public static final int LOGIN_ENCRYPTION_REQUEST = 0x01;
+    public static final int LOGIN_SUCCESS = 0x02;
+    public static final int LOGIN_SET_COMPRESSION = 0x03;
+    /** 1.20.2 (764) 起 Login Success 的 UUID 由字符串改为 byte[16]。 */
+    public static final int PROTOCOL_LOGIN_SUCCESS_UUID_BYTES = 764;
 
     private ProtocolGateway() {
     }
@@ -92,6 +105,11 @@ public final class ProtocolGateway {
         return TRANSLATED_HANDSHAKES.get();
     }
 
+    /** v6 F8：Login 阶段翻译成功计数（报告证据面）。 */
+    public static int loginsTranslated() {
+        return LOGIN_TRANSLATED.get();
+    }
+
     private static void acceptLoop(String targetHost, int targetPort, int clientProtocol,
             int serverProtocol) {
         while (!listener.isClosed()) {
@@ -123,8 +141,9 @@ public final class ProtocolGateway {
             DataInputStream sin = new DataInputStream(server.getInputStream());
             DataOutputStream sout = new DataOutputStream(server.getOutputStream());
 
-            // 1) 客户端握手包：读出并重写协议号后转发
+            // 1) 客户端握手包：读出并重写协议号后转发（nextState 决定后续翻译路径）
             byte[] hs = readMcPacket(cin);
+            int nextState = peekHandshakeNextState(hs);
             byte[] rewritten = rewriteHandshakeProtocol(hs, serverProtocol);
             if (rewritten == null) {
                 NexusLogger.warn("ProtocolGateway: first packet from client is not a "
@@ -134,8 +153,15 @@ public final class ProtocolGateway {
             writeMcPacket(sout, rewritten);
             TRANSLATED_HANDSHAKES.incrementAndGet();
             NexusLogger.info("ProtocolGateway: handshake translated protocol "
-                    + clientProtocol + " -> " + serverProtocol + " (" + hs.length
-                    + "B -> " + rewritten.length + "B)");
+                    + clientProtocol + " -> " + serverProtocol + " (nextState="
+                    + nextState + ", " + hs.length + "B -> " + rewritten.length + "B)");
+
+            if (nextState == 2) {
+                // v6 F8：Login 阶段全量翻译路径（Set Compression 帧协商 + Login Success 格式转换）
+                translateLoginSession(c, server, cin, cout, sin, sout,
+                        clientProtocol, serverProtocol);
+                return;
+            }
 
             // 2) Status Request（客户端 -> 服务端）
             byte[] statusReq = readMcPacket(cin);
@@ -158,6 +184,322 @@ public final class ProtocolGateway {
         } catch (Throwable t) {
             NexusLogger.warn("ProtocolGateway: session ended: " + t.getClass().getSimpleName()
                     + ": " + t.getMessage());
+        }
+    }
+
+    // ==================== v6 F8: Login 阶段翻译 ====================
+
+    /** Login 会话压缩状态（服务端 Set Compression 后双方同步阈值；包内共享给 HeadlessClient --login）。 */
+    static final class LoginCompression {
+        volatile int threshold = -1;
+
+        boolean enabled() {
+            return threshold >= 0;
+        }
+    }
+
+    /**
+     * Login 阶段全量翻译会话（v6 F8）。
+     *
+     * 流程（真实字节级）：
+     *   C->S Login Start(0x00) 透传（旧式 name-only 对 764+ 服务端合法）
+     *   S->C Set Compression(0x03)：读阈值 -> 透传给客户端 -> 双方后续帧为压缩帧
+     *   S->C Login Success(0x02)：764+ UUID byte[16] -> 旧客户端 UUID 字符串转换
+     *   S->C Disconnect(0x00)/Encryption Request(0x01)：透传（online-mode 不伪造成功）
+     *   Login Success 后：Play 阶段帧级双向透传（压缩感知、包 ID 不翻译——如实标注）
+     */
+    private static void translateLoginSession(Socket c, Socket server,
+            DataInputStream cin, DataOutputStream cout,
+            DataInputStream sin, DataOutputStream sout,
+            int clientProtocol, int serverProtocol) {
+        try {
+            LoginCompression comp = new LoginCompression();
+            // 1) Login Start（客户端 -> 服务端）：透传
+            byte[] loginStart = readFrame(cin, comp);
+            writeFrame(sout, loginStart, comp);
+            NexusLogger.result("NEXUS-GATEWAY-LOGIN LoginStart forwarded ("
+                    + loginStart.length + "B, client proto " + clientProtocol
+                    + " -> server proto " + serverProtocol + ")");
+
+            // 2) 服务端 Login 响应序列（至 Login Success / Disconnect / 超时）
+            boolean success = false;
+            for (int i = 0; i < 8 && !success; i++) {
+                byte[] serverPacket = readFrame(sin, comp);
+                ByteReader r = new ByteReader(serverPacket);
+                int packetId = r.readVarInt();
+                switch (packetId) {
+                    case LOGIN_SET_COMPRESSION: {
+                        comp.threshold = r.readVarInt();
+                        // 透传（旧客户端同样理解 Set Compression；此后网关接管压缩帧）
+                        writeFrame(cout, serverPacket, comp);
+                        NexusLogger.result("NEXUS-GATEWAY-LOGIN SetCompression relayed "
+                                + "(threshold=" + comp.threshold + ", zlib framing engaged)");
+                        break;
+                    }
+                    case LOGIN_SUCCESS: {
+                        byte[] translated = translateLoginSuccess(serverPacket,
+                                clientProtocol, serverProtocol);
+                        writeFrame(cout, translated, comp);
+                        LOGIN_TRANSLATED.incrementAndGet();
+                        success = true;
+                        String identity = extractLoginIdentity(translated, clientProtocol);
+                        NexusLogger.result("NEXUS-GATEWAY-LOGIN LoginSuccess translated "
+                                + "(proto " + serverProtocol + " -> " + clientProtocol
+                                + ", UUID format "
+                                + (serverProtocol >= PROTOCOL_LOGIN_SUCCESS_UUID_BYTES
+                                        ? "bytes16->string" : "passthrough")
+                                + (identity.isEmpty() ? "" : ", " + identity)
+                                + ") — old client now enters Play state");
+                        break;
+                    }
+                    case LOGIN_DISCONNECT: {
+                        writeFrame(cout, serverPacket, comp);
+                        String reason = extractJson(serverPacket);
+                        NexusLogger.result("NEXUS-GATEWAY-LOGIN Disconnect relayed (real "
+                                + "server reason: "
+                                + (reason.length() > 160 ? reason.substring(0, 160) : reason)
+                                + ")");
+                        return;
+                    }
+                    case LOGIN_ENCRYPTION_REQUEST: {
+                        writeFrame(cout, serverPacket, comp);
+                        NexusLogger.result("NEXUS-GATEWAY-LOGIN EncryptionRequest relayed "
+                                + "(online-mode host: client without real auth session will "
+                                + "fail here — no success is faked)");
+                        break;
+                    }
+                    default: {
+                        writeFrame(cout, serverPacket, comp);
+                        NexusLogger.info("NEXUS-GATEWAY-LOGIN unknown login packet id=0x"
+                                + Integer.toHexString(packetId) + " relayed ("
+                                + serverPacket.length + "B)");
+                        break;
+                    }
+                }
+            }
+            if (!success) {
+                NexusLogger.warn("NEXUS-GATEWAY-LOGIN session ended before Login Success");
+                return;
+            }
+            // 3) Play 阶段：帧级双向透传（压缩感知）。包 ID 翻译为 ViaVersion 级
+            // 大型工程——此处不伪造，透传字节保真实（连接由任一端自然关闭）。
+            pumpBidirectional(c, server, cin, cout, sin, sout, comp);
+        } catch (Throwable t) {
+            NexusLogger.warn("NEXUS-GATEWAY-LOGIN session ended: "
+                    + t.getClass().getSimpleName() + ": " + t.getMessage());
+        }
+    }
+
+    /** Login Success 格式转换：764+ UUID byte[16] + name -> 旧客户端 UUID 字符串 + name。 */
+    static byte[] translateLoginSuccess(byte[] serverPacket, int clientProtocol,
+            int serverProtocol) {
+        boolean serverBytes = serverProtocol >= PROTOCOL_LOGIN_SUCCESS_UUID_BYTES;
+        boolean clientBytes = clientProtocol >= PROTOCOL_LOGIN_SUCCESS_UUID_BYTES;
+        if (serverBytes == clientBytes) {
+            return serverPacket; // 两代同形态：透传
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        DataOutputStream out = new DataOutputStream(bos);
+        try {
+            ByteReader r = new ByteReader(serverPacket);
+            int packetId = r.readVarInt();
+            HandshakeCodec.writeVarInt(out, packetId);
+            if (serverBytes) {
+                // byte[16] -> 带连字符 UUID 字符串
+                byte[] uuid = r.readBytes(16);
+                String name = r.readUtf();
+                String uuidStr = dashUuid(uuid);
+                byte[] nameBytes = name.getBytes(StandardCharsets.UTF_8);
+                if (clientBytes) {
+                    out.write(uuid);
+                    HandshakeCodec.writeVarInt(out, nameBytes.length);
+                    out.write(nameBytes);
+                } else {
+                    byte[] uuidBytes = uuidStr.getBytes(StandardCharsets.UTF_8);
+                    HandshakeCodec.writeVarInt(out, uuidBytes.length);
+                    out.write(uuidBytes);
+                    HandshakeCodec.writeVarInt(out, nameBytes.length);
+                    out.write(nameBytes);
+                }
+            } else {
+                // 字符串 -> byte[16]（未来方向转换：新客户端对旧服务端）
+                String uuidStr = r.readUtf();
+                String name = r.readUtf();
+                byte[] uuid = undashUuid(uuidStr);
+                byte[] nameBytes = name.getBytes(StandardCharsets.UTF_8);
+                out.write(uuid);
+                HandshakeCodec.writeVarInt(out, nameBytes.length);
+                out.write(nameBytes);
+            }
+            out.flush();
+            return bos.toByteArray();
+        } catch (Exception e) {
+            NexusLogger.warn("NEXUS-GATEWAY-LOGIN LoginSuccess translation failed ("
+                    + e + "), relaying original bytes");
+            return serverPacket;
+        }
+    }
+
+    /** 从（已翻译为客户端形态的）Login Success 提取身份证据串。 */
+    static String extractLoginIdentity(byte[] packet, int clientProtocol) {
+        try {
+            ByteReader r = new ByteReader(packet);
+            r.readVarInt();
+            String uuid = clientProtocol >= PROTOCOL_LOGIN_SUCCESS_UUID_BYTES
+                    ? dashUuid(r.readBytes(16)) : r.readUtf();
+            String name = r.readUtf();
+            return "uuid=" + uuid + ", username=" + name;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** Play 阶段帧级双向泵（压缩感知透传；任一端关闭即结束）。 */
+    private static void pumpBidirectional(Socket c, Socket server,
+            DataInputStream cin, DataOutputStream cout,
+            DataInputStream sin, DataOutputStream sout, LoginCompression comp) {
+        long clientBytes = 0;
+        long serverBytes = 0;
+        NexusLogger.info("NEXUS-GATEWAY-PLAY passthrough engaged (frame-level, "
+                + "packet IDs untranslated — full Play translation is ViaVersion-scale "
+                + "engineering, honestly out of scope here)");
+        try {
+            c.setSoTimeout(12000);
+            server.setSoTimeout(12000);
+            while (!c.isClosed() && !server.isClosed()) {
+                if (cin.available() > 0) {
+                    byte[] up = readFrame(cin, comp);
+                    writeFrame(sout, up, comp);
+                    clientBytes += up.length;
+                }
+                if (sin.available() > 0) {
+                    byte[] down = readFrame(sin, comp);
+                    writeFrame(cout, down, comp);
+                    serverBytes += down.length;
+                }
+                if (cin.available() == 0 && sin.available() == 0) {
+                    Thread.sleep(25);
+                }
+            }
+        } catch (Throwable ended) {
+            // 任一端断开：正常结束
+        }
+        NexusLogger.result("NEXUS-GATEWAY-PLAY session closed (client->server "
+                + clientBytes + "B, server->client " + serverBytes + "B relayed)");
+    }
+
+    /** 读一帧（感知压缩：threshold>=0 时 data-length+    zlib 解压）。 */
+    static byte[] readFrame(DataInputStream in, LoginCompression comp) throws IOException {
+        int len = HandshakeCodec.readVarInt(in);
+        byte[] frame = new byte[len];
+        in.readFully(frame);
+        if (comp == null || !comp.enabled()) {
+            return frame;
+        }
+        ByteReader r = new ByteReader(frame);
+        int dataLen = r.readVarInt();
+        byte[] payload = r.remaining();
+        if (dataLen == 0) {
+            return payload; // 未压缩帧（小于阈值）
+        }
+        java.util.zip.Inflater inflater = new java.util.zip.Inflater();
+        inflater.setInput(payload);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buf = new byte[4096];
+        try {
+            while (!inflater.finished() && out.size() < 64 * 1024 * 1024) {
+                int n;
+                try {
+                    n = inflater.inflate(buf);
+                } catch (java.util.zip.DataFormatException bad) {
+                    throw new IOException("bad zlib frame", bad);
+                }
+                if (n == 0 && inflater.needsInput()) {
+                    break;
+                }
+                out.write(buf, 0, n);
+            }
+        } finally {
+            inflater.end();
+        }
+        return out.toByteArray();
+    }
+
+    /** 写一帧（感知压缩：payload>=threshold 时 zlib 压缩，否则 data-length=0 形态）。 */
+    static void writeFrame(DataOutputStream out, byte[] payload, LoginCompression comp)
+            throws IOException {
+        if (comp == null || !comp.enabled()) {
+            HandshakeCodec.writeVarInt(out, payload.length);
+            out.write(payload);
+            out.flush();
+            return;
+        }
+        boolean compress = payload.length >= comp.threshold;
+        byte[] body;
+        ByteArrayOutputStream lenBuf = new ByteArrayOutputStream();
+        HandshakeCodec.writeVarInt(new DataOutputStream(lenBuf),
+                compress ? payload.length : 0);
+        byte[] prefix = lenBuf.toByteArray();
+        if (compress) {
+            java.util.zip.Deflater deflater = new java.util.zip.Deflater();
+            deflater.setInput(payload);
+            deflater.finish();
+            ByteArrayOutputStream z = new ByteArrayOutputStream();
+            byte[] buf = new byte[4096];
+            while (!deflater.finished()) {
+                int n = deflater.deflate(buf);
+                z.write(buf, 0, n);
+            }
+            deflater.end();
+            body = z.toByteArray();
+        } else {
+            body = payload;
+        }
+        int total = prefix.length + body.length;
+        HandshakeCodec.writeVarInt(out, total);
+        out.write(prefix);
+        out.write(body);
+        out.flush();
+    }
+
+    /** byte[16] -> "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"。 */
+    static String dashUuid(byte[] raw) {
+        StringBuilder sb = new StringBuilder(36);
+        for (int i = 0; i < 16; i++) {
+            if (i == 4 || i == 6 || i == 8 || i == 10) {
+                sb.append('-');
+            }
+            sb.append(String.format("%02x", raw[i] & 0xFF));
+        }
+        return sb.toString();
+    }
+
+    /** "xxxxxxxx-xxxx-..." -> byte[16]（非严格容错：去连字符按 hex 解析）。 */
+    static byte[] undashUuid(String uuid) {
+        String hex = uuid.replace("-", "").trim();
+        if (hex.length() != 32) {
+            throw new IllegalArgumentException("bad uuid: " + uuid);
+        }
+        byte[] out = new byte[16];
+        for (int i = 0; i < 16; i++) {
+            out[i] = (byte) Integer.parseInt(hex.substring(i * 2, i * 2 + 2), 16);
+        }
+        return out;
+    }
+
+    /** 握手包 nextState 解析（不重写，仅读）。 */
+    static int peekHandshakeNextState(byte[] packet) {
+        try {
+            ByteReader r = new ByteReader(packet);
+            if (r.readVarInt() != PACKET_HANDSHAKE) {
+                return 1;
+            }
+            r.readVarInt(); // protocol
+            r.readUtf();    // host
+            r.readUShort(); // port
+            return r.readVarInt();
+        } catch (Exception e) {
+            return 1;
         }
     }
 
@@ -275,6 +617,27 @@ public final class ProtocolGateway {
             int v = ((buf[pos] & 0xFF) << 8) | (buf[pos + 1] & 0xFF);
             pos += 2;
             return v;
+        }
+
+        /** v6 F8：读固定长度字节（Login Success UUID byte[16] 解析用）。 */
+        public byte[] readBytes(int n) throws IOException {
+            if (pos + n > buf.length) {
+                throw new IOException("bytes underflow: need " + n + " have "
+                        + (buf.length - pos));
+            }
+            byte[] out = new byte[n];
+            System.arraycopy(buf, pos, out, 0, n);
+            pos += n;
+            return out;
+        }
+
+        /** v6 F8：剩余全部字节（压缩帧 payload 提取用）。 */
+        public byte[] remaining() {
+            int n = buf.length - pos;
+            byte[] out = new byte[n];
+            System.arraycopy(buf, pos, out, 0, n);
+            pos = buf.length;
+            return out;
         }
 
         public long readLong() throws IOException {
