@@ -34,3 +34,6 @@ content-injected/
 # 本地环境
 .env
 tool-results/
+
+# v8: 提取的 jarinjar 内嵌依赖（派生缓存，可重建）
+nexus-embedded/

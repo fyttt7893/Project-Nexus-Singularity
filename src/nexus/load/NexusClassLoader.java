@@ -257,6 +257,9 @@ public final class NexusClassLoader extends URLClassLoader
         if (already != null) {
             return already;
         }
+        // v8 F11：Java 跨版本字节码转译（必须先于 ExitGuard——ExitGuard 对
+        // "过新"字节码会拒绝解析；版本头改写后 ASM 验证、JVM Verifier 全链放行）
+        bytes = nexus.compat.JavaVersionTranspiler.transpileIfNeeded(name, bytes);
         byte[] transformed = nexus.load.ExitGuardTransformer.transform(name, bytes, this);
         if (transformed == null) {
             throw new ClassNotFoundException(name
