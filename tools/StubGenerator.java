@@ -43,7 +43,12 @@ public final class StubGenerator {
             "net/minecraftforge/",
             "net/neoforged/",
             "org/quiltmc/",
-            "com/destroystokyo/paper/");
+            "com/destroystokyo/paper/",
+            // v8：iChunUtil 家族库面（PortalGun 1.10.2/1.12.2 + Morph 1.12.2 的
+            // me/ichun/mods/ichunutil/common/core/config/ConfigBase 等——旧版
+            // iChunUtil 不在 Modrinth，按既有五维扫描机制从 mod 真实字节码
+            // 引用面生成桩）
+            "me/ichun/");
 
     /** MC 桥接面（最后手段兜底；宿主优先解析——见 NexusClassLoader 解析顺序）。 */
     static final List<String> BRIDGE_PREFIXES = List.of(
@@ -602,18 +607,14 @@ public final class StubGenerator {
                 String out0 = internal.replace('/', '.');
                 int dollar = internal.indexOf('$');
                 if (dollar > 0) {
-                    String outerInternal = internal.substring(0, dollar);
-                    boolean dottedForm = PREEXISTING.contains(outerInternal)
-                            || outerInternal.startsWith("java/")
-                            || outerInternal.startsWith("javax/");
-                    for (String kp : KNOWN_LIB_PACKAGES) {
-                        if (outerInternal.startsWith(kp)) {
-                            dottedForm = true;
-                            break;
-                        }
-                    }
-                    // 手写/真实库外层：内部类点分形式（真实嵌套）；生成外层：X$Y 顶层类标识符
-                    return dottedForm ? out0.replace('$', '.') : out0;
+                    // v8 修复：外层源文件【真实声明了】该嵌套成员 -> 点分形式
+                    // （javac 按成员解析；git 原版 Event.Result / IRenderTypeBuffer.Impl
+                    //  等真实嵌套由此成立）；外层不存在该嵌套（生成外层的伴生 $ 类）
+                    // -> 保持二进制名 $ 形式（顶层 X$Y 类）。
+                    // 旧逻辑按 PREEXISTING 文件存在性判定 -> 对"文件存在但无该嵌套"
+                    // 的外层误用点分形式（MatrixStack$Entry 14 文件真实案例）。
+                    return StubGeneratorHelper.hasNestedDeclaration(internal)
+                            ? out0.replace('$', '.') : out0;
                 }
                 return out0;
             default:
@@ -650,5 +651,33 @@ public final class StubGenerator {
     }
 
     private StubGenerator() {
+    }
+}
+
+class StubGeneratorHelper {
+    /** v8：外层源文件是否真实声明了 internal 的嵌套成员（按简单名文本判定）。 */
+    static boolean hasNestedDeclaration(String internal) {
+        int dollar = internal.indexOf('$');
+        if (dollar <= 0) {
+            return false;
+        }
+        String outerInternal = internal.substring(0, dollar);
+        String rest = internal.substring(dollar + 1);
+        String firstInner = rest.contains("$") ? rest.substring(0, rest.indexOf('$')) : rest;
+        java.nio.file.Path outerSrc = java.nio.file.Paths.get("src",
+                (outerInternal + ".java").split("/"));
+        if (!java.nio.file.Files.isRegularFile(outerSrc)) {
+            return false;
+        }
+        try {
+            String body = new String(java.nio.file.Files.readAllBytes(outerSrc),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            java.util.regex.Pattern p = java.util.regex.Pattern.compile(
+                    "(class|interface|enum)\\s+" + java.util.regex.Pattern.quote(firstInner)
+                            + "\\W");
+            return p.matcher(body).find();
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
