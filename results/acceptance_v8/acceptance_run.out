@@ -1,63 +1,63 @@
-[2026-12-28 15:45:54.983Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2026-12-28 15:45:54.984Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2026-12-28 15:45:54.991Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
-[2026-12-28 15:45:55.009Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
-[2026-12-28 15:45:55.010Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
-[2026-12-28 15:45:55.077Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
-[2026-12-28 15:45:55.086Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.086Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.087Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.093Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
-[2026-12-28 15:45:55.097Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
-[2026-12-28 15:45:55.182Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[15:45:55] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-baseline/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
-[2026-12-28 15:45:55.283Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[15:45:55] [mixin/DEBUG] Initialising Mixin Platform Manager
-[15:45:55] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
-[15:45:55] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
-[15:45:55] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
-[15:45:55] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
-[15:45:55] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
-[15:45:55] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
-[15:45:55] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
-[15:45:55] [mixin/DEBUG] Compatibility level JAVA_17 specified by nexus.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
-[15:45:55] [mixin/DEBUG] Compatibility level set to JAVA_17
-[2026-12-28 15:45:55.386Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
-[2026-12-28 15:45:55.387Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2026-12-28 15:45:55.387Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
-[2026-12-28 15:45:55.394Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [nexus.core.Sentinel, net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer])
-[15:45:55] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
-[15:45:55] [mixin/DEBUG] Selecting config nexus.mixins.json
-[15:45:55] [mixin/DEBUG] Selecting config nexus-presence.mixins.json
-[2026-12-28 15:45:55.401Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
-[15:45:55] [mixin/DEBUG] Preparing nexus.mixins.json (1)
-[15:45:55] [mixin/DEBUG] Preparing nexus-presence.mixins.json (2)
-[2026-12-28 15:45:55.445Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
-[15:45:55] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
-[15:45:55] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
-[15:45:55] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
-[15:45:55] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
-[15:45:55] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
-[15:45:55] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
-[15:45:55] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[15:45:55] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[15:45:55] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2026-12-28 15:45:55.545Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
-[15:45:55] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[15:45:55] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[15:45:55] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2026-12-28 15:45:55.547Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
-[2026-12-28 15:45:55.549Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
-[2026-12-28 15:45:56.161Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
-[2026-12-28 15:45:56.162Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
-[2026-12-28 15:45:56.163Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
-[2026-12-28 15:45:56.171Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2026-12-28 15:46:23.488Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:46:23.489Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:46:23.497Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
+[2026-12-28 15:46:23.532Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
+[2026-12-28 15:46:23.532Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
+[2026-12-28 15:46:23.575Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
+[2026-12-28 15:46:23.581Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.582Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.582Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.588Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2026-12-28 15:46:23.591Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2026-12-28 15:46:23.691Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[15:46:23] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-baseline/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
+[2026-12-28 15:46:23.799Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[15:46:23] [mixin/DEBUG] Initialising Mixin Platform Manager
+[15:46:23] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:46:23] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:46:23] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:46:23] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:46:23] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:46:23] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
+[15:46:23] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
+[15:46:23] [mixin/DEBUG] Compatibility level JAVA_17 specified by nexus.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[15:46:23] [mixin/DEBUG] Compatibility level set to JAVA_17
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
+[2026-12-28 15:46:23.893Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, nexus.core.Sentinel])
+[15:46:23] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[15:46:23] [mixin/DEBUG] Selecting config nexus.mixins.json
+[15:46:23] [mixin/DEBUG] Selecting config nexus-presence.mixins.json
+[2026-12-28 15:46:23.898Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[15:46:23] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[15:46:23] [mixin/DEBUG] Preparing nexus-presence.mixins.json (2)
+[2026-12-28 15:46:23.944Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
+[15:46:23] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[15:46:23] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[15:46:23] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[15:46:23] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[15:46:23] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[15:46:23] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[15:46:23] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[15:46:23] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[15:46:23] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2026-12-28 15:46:24.003Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[15:46:24] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[15:46:24] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[15:46:24] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2026-12-28 15:46:24.030Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2026-12-28 15:46:24.032Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2026-12-28 15:46:24.594Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2026-12-28 15:46:24.595Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
+[2026-12-28 15:46:24.596Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
+[2026-12-28 15:46:24.603Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
 [NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=570838422)
-[2026-12-28 15:45:56.202Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
-[2026-12-28 15:45:56.237Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-baseline/nexus-report.json
+[2026-12-28 15:46:24.655Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2026-12-28 15:46:24.663Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-baseline/nexus-report.json
 Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
 Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
 Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
@@ -89,30 +89,30 @@ Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) 
 Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
 Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
 Starting net.minecraft.server.Main
-[2026-12-28 15:45:57.364Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
-[15:46:02] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[15:46:03] [ServerMain/INFO]: No existing world data, creating new world
-[15:46:03] [ServerMain/ERROR]: No key layers in MapLike[{}]
-[15:46:04] [ServerMain/INFO]: Loaded 1290 recipes
-[15:46:04] [ServerMain/INFO]: Loaded 1399 advancements
-[15:46:05] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:46:05.152Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
-[15:46:05] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:46:05.157Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
-[15:46:05] [ServerMain/INFO]: [STDOUT]: [NexusLoader] HostWeaver: DedicatedServer instance captured (class=apn)
-[15:46:05] [Server thread/INFO]: Starting minecraft server version 1.21.1
-[15:46:05] [Server thread/INFO]: Loading properties
-[15:46:05] [Server thread/INFO]: Default game type: SURVIVAL
-[15:46:05] [Server thread/INFO]: Generating keypair
-[15:46:05] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:05.237Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
-[15:46:05] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:05.243Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
-[15:46:05] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:05.247Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)
-[15:46:05] [Server thread/INFO]: Starting Minecraft server on *:25565
-[15:46:05] [Server thread/INFO]: Using epoll channel type
-[15:46:05] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[15:46:05] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[15:46:05] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[15:46:05] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[15:46:05] [Server thread/INFO]: Preparing level "world"
-[15:46:05] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
-[15:46:05] [Worker-Main-1/INFO]: Preparing spawn area: 2%
-[15:46:06] [Server thread/INFO]: Time elapsed: 357 ms
-[15:46:06] [Server thread/INFO]: Done (0.853s)! For help, type "help"
+[2026-12-28 15:46:25.737Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
+[15:46:30] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[15:46:32] [ServerMain/INFO]: No existing world data, creating new world
+[15:46:32] [ServerMain/ERROR]: No key layers in MapLike[{}]
+[15:46:32] [ServerMain/INFO]: Loaded 1290 recipes
+[15:46:33] [ServerMain/INFO]: Loaded 1399 advancements
+[15:46:33] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:46:33.445Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
+[15:46:33] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:46:33.450Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
+[15:46:33] [ServerMain/INFO]: [STDOUT]: [NexusLoader] HostWeaver: DedicatedServer instance captured (class=apn)
+[15:46:33] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[15:46:33] [Server thread/INFO]: Loading properties
+[15:46:33] [Server thread/INFO]: Default game type: SURVIVAL
+[15:46:33] [Server thread/INFO]: Generating keypair
+[15:46:33] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:33.634Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[15:46:33] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:33.640Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[15:46:33] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:46:33.641Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)
+[15:46:33] [Server thread/INFO]: Starting Minecraft server on *:25565
+[15:46:33] [Server thread/INFO]: Using epoll channel type
+[15:46:33] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:46:33] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[15:46:33] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:46:33] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:46:33] [Server thread/INFO]: Preparing level "world"
+[15:46:34] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[15:46:34] [Worker-Main-2/INFO]: Preparing spawn area: 2%
+[15:46:34] [Server thread/INFO]: Time elapsed: 313 ms
+[15:46:34] [Server thread/INFO]: Done (0.954s)! For help, type "help"

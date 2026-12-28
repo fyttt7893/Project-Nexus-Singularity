@@ -1,37 +1,37 @@
-[2026-12-28 15:45:54.983Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2026-12-28 15:45:54.984Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2026-12-28 15:45:54.991Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
-[2026-12-28 15:45:55.009Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
-[2026-12-28 15:45:55.010Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
-[2026-12-28 15:45:55.077Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
-[2026-12-28 15:45:55.086Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.086Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.087Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
-[2026-12-28 15:45:55.093Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
-[2026-12-28 15:45:55.097Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
-[2026-12-28 15:45:55.182Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[2026-12-28 15:45:55.283Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[2026-12-28 15:45:55.386Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
-[2026-12-28 15:45:55.387Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2026-12-28 15:45:55.387Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
-[2026-12-28 15:45:55.394Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [nexus.core.Sentinel, net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer])
-[2026-12-28 15:45:55.401Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
-[2026-12-28 15:45:55.445Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
-[2026-12-28 15:45:55.545Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
-[2026-12-28 15:45:55.547Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2026-12-28 15:45:55.548Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
-[2026-12-28 15:45:55.549Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
-[2026-12-28 15:45:56.161Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
-[2026-12-28 15:45:56.162Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
-[2026-12-28 15:45:56.163Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
-[2026-12-28 15:45:56.171Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
-[2026-12-28 15:45:56.202Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
-[2026-12-28 15:45:56.237Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-baseline/nexus-report.json
-[2026-12-28 15:45:57.364Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
-[2026-12-28 15:46:05.152Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
-[2026-12-28 15:46:05.157Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
-[2026-12-28 15:46:05.237Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
-[2026-12-28 15:46:05.243Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
-[2026-12-28 15:46:05.247Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)
+[2026-12-28 15:46:23.488Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:46:23.489Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:46:23.497Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
+[2026-12-28 15:46:23.532Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
+[2026-12-28 15:46:23.532Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
+[2026-12-28 15:46:23.575Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
+[2026-12-28 15:46:23.581Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.582Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.582Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:46:23.588Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2026-12-28 15:46:23.591Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2026-12-28 15:46:23.691Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2026-12-28 15:46:23.799Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2026-12-28 15:46:23.891Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
+[2026-12-28 15:46:23.893Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, nexus.core.Sentinel])
+[2026-12-28 15:46:23.898Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[2026-12-28 15:46:23.944Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
+[2026-12-28 15:46:24.003Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2026-12-28 15:46:24.030Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:46:24.032Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2026-12-28 15:46:24.032Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2026-12-28 15:46:24.594Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2026-12-28 15:46:24.595Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
+[2026-12-28 15:46:24.596Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
+[2026-12-28 15:46:24.603Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2026-12-28 15:46:24.655Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2026-12-28 15:46:24.663Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-baseline/nexus-report.json
+[2026-12-28 15:46:25.737Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
+[2026-12-28 15:46:33.445Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
+[2026-12-28 15:46:33.450Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
+[2026-12-28 15:46:33.634Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[2026-12-28 15:46:33.640Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[2026-12-28 15:46:33.641Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)

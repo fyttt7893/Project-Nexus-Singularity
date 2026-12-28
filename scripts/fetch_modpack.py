@@ -74,7 +74,7 @@ def latest_version(slug):
         if not files:
             continue
         f = files[0]
-        if not f["filename"].endswith((".jar", ".zip")):
+        if not f["filename"].endswith((".jar", ".zip", ".mrpack")):
             continue
         return dict(version_number=v["version_number"], filename=f["filename"],
                     url=f["url"], sha1=(f.get("hashes") or {}).get("sha1"),
@@ -103,6 +103,38 @@ def sha1_file(path):
                 break
             h.update(buf)
     return h.hexdigest()
+
+
+def assemble_mrpack(pack_jar, out_dir):
+    """mrpack 真实装配：modrinth.index.json 的 files[].path=mods/* ->
+    逐条下载（downloads[0]）+ SHA1 校验。"""
+    mods_dir = os.path.join(out_dir, "mods")
+    os.makedirs(mods_dir, exist_ok=True)
+    count = total = 0
+    with zipfile.ZipFile(pack_jar) as z:
+        idx = json.loads(z.read("modrinth.index.json").decode("utf-8"))
+        for entry in idx.get("files", []):
+            rel = entry.get("path", "")
+            if not rel.startswith("mods/") or not rel.endswith(".jar"):
+                continue
+            dest = os.path.join(out_dir, rel)
+            if os.path.isfile(dest):
+                count += 1
+                total += os.path.getsize(dest)
+                continue
+            url = (entry.get("downloads") or [None])[0]
+            sha = (entry.get("hashes") or {}).get("sha1")
+            if not url or not sha:
+                continue
+            download(url, dest + ".part")
+            os.replace(dest + ".part", dest)
+            real = sha1_file(dest)
+            if real != sha:
+                os.remove(dest)
+                raise RuntimeError("mod sha1 mismatch in %s: %s" % (os.path.basename(pack_jar), rel))
+            count += 1
+            total += os.path.getsize(dest)
+    return count, total
 
 
 def extract_mods(pack_jar, out_dir):
@@ -139,6 +171,7 @@ def main():
     os.makedirs(MODPACKS, exist_ok=True)
     manifest = []
     used_bytes = 0
+    budget_bytes = budget_mb * 1024 * 1024  # v8 修复：统一字节口径（此前 bytes 与 MB 直接比较）
 
     print("=== NEXUS MODPACK ACQUISITION (Modrinth, budget %dMB, target %d packs) ==="
           % (budget_mb, count_target))
@@ -174,9 +207,9 @@ def main():
             manifest.append(dict(slug=slug, title=title, status="no-releasable-version"))
             continue
         size_mb = v["size"] / (1024.0 * 1024.0)
-        if v["size"] > budget_mb - used_bytes:
+        if v["size"] > budget_bytes - used_bytes:
             print("OVER-BUDGET: %-28s %s %.1fMB (remaining %.1fMB)"
-                  % (slug, title, size_mb, (budget_mb - used_bytes)))
+                  % (slug, title, size_mb, (budget_bytes - used_bytes) / 1048576.0))
             manifest.append(dict(slug=slug, title=title, status="over-budget",
                                  size_mb=round(size_mb, 1)))
             continue
@@ -197,7 +230,10 @@ def main():
                 print("SHA1 MISMATCH: %s" % slug)
                 manifest.append(dict(slug=slug, title=title, status="sha1-mismatch"))
                 continue
-            mods_count, mods_bytes = extract_mods(dest, out_dir)
+            if v["filename"].endswith(".mrpack"):
+                mods_count, mods_bytes = assemble_mrpack(dest, out_dir)
+            else:
+                mods_count, mods_bytes = extract_mods(dest, out_dir)
             entry = dict(slug=slug, title=title, status="downloaded",
                          file=v["filename"], sha1=real, size_mb=round(size_mb, 1),
                          version_number=v["version_number"],

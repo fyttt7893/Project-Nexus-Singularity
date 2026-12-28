@@ -1,0 +1,123 @@
+{
+ "generatedAt": "2026-12-28T15:49:31.165266",
+ "budget_mb": 3000,
+ "used_mb": 141.6,
+ "packs": [
+  {
+   "slug": "rlcraft",
+   "title": "RLCraft",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "all-the-mods-9",
+   "title": "All the Mods 9",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "all-the-mods-10",
+   "title": "All the Mods 10",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "sevtech-ages",
+   "title": "SevTech: Ages",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "enigmatica6",
+   "title": "Enigmatica 6",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "e6",
+   "title": "Enigmatica 6 (alt slug)",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "valhelsia-volcanic",
+   "title": "Valhelsia: Volcanic",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "dawncraft",
+   "title": "DawnCraft",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "medieval-minecraft",
+   "title": "Medieval MC",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "better-mc-fabric-bmc1",
+   "title": "Better Minecraft BMC1",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "better-mc-fabric-bmc4",
+   "title": "Better Minecraft BMC4",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "crucial-2",
+   "title": "Crucial 2",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "fabulously-optimized",
+   "title": "Fabulously Optimized",
+   "status": "downloaded",
+   "file": "Fabulously.Optimized-v16.1.0-alpha.3.mrpack",
+   "sha1": "186f4c543b5451de251b8485ef86340b9b773346",
+   "size_mb": 0.2,
+   "version_number": "16.1.0-alpha.3",
+   "loaders": [
+    "fabric"
+   ],
+   "game_versions": [
+    "26.4.1"
+   ],
+   "mods_extracted": 43,
+   "mods_mb": 41.6
+  },
+  {
+   "slug": "create-arcane-engineering",
+   "title": "Create: Arcane Engineering",
+   "status": "unavailable-on-modrinth"
+  },
+  {
+   "slug": "create-aeronautics",
+   "title": "Create: Aeronautics (sky)",
+   "status": "downloaded",
+   "file": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+   "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+   "size_mb": 31.6,
+   "version_number": "1.3.3+mc1.21.1",
+   "loaders": [
+    "neoforge"
+   ],
+   "game_versions": [
+    "1.21.1"
+   ],
+   "mods_extracted": 0,
+   "mods_mb": 0.0
+  },
+  {
+   "slug": "the-pixelmon-modpack",
+   "title": "The Pixelmon Modpack",
+   "status": "downloaded",
+   "file": "The Pixelmon Modpack 9.4.5.mrpack",
+   "sha1": "6eb0d7f075f99e5bad9f5b3afc5eb5a081d31b83",
+   "size_mb": 109.8,
+   "version_number": "9.4.5",
+   "loaders": [
+    "neoforge"
+   ],
+   "game_versions": [
+    "1.21.1"
+   ],
+   "mods_extracted": 14,
+   "mods_mb": 497.7
+  }
+ ]
+}

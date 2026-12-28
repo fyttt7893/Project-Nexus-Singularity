@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:18:10.266Z",
+  "generatedAt": "2026-12-28T15:47:38.630Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
@@ -261,8 +261,8 @@
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 32,
-    "isolatedProbed": 25,
+    "nexusLoaded": 33,
+    "isolatedProbed": 24,
     "recognizedIsolated": 14,
     "timeout": 0,
     "unreadable": 0
@@ -764,7 +764,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=UNRESOLVABLE(ClassNotFoundException)",
+      "diagnostic": "net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-baseline/dist/lib/nexus-api.jar!/net/minecraft/client/main/Main.class",
       "quarantined": true
     },
     {
@@ -1428,7 +1428,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: NoClassDefFoundError: org/bukkit/plugin/java/JavaPluginLoader | java.base/java.lang.Class.getDeclaredConstructors0(Native Method) | java.base/java.lang.Class.privateGetDeclaredConstructors(Class.java:3551) | java.base/java.lang.Class.getConstructor0(Class.java:3756) | java.base/java.lang.Class.getDeclaredConstructor(Class.java:2932) <- ClassNotFoundException: org.bukkit.plugin.java.JavaPluginLoader (nexus bay nexus-probe-Slimefun: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.Class.getDeclaredConstructors0(Native Method) | java.base/java.lang.Class.privateGetDeclaredConstructors(Class.java:3551)",
+      "diagnostic": "load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:104) <- NoSuchMethodError: 'java.util.logging.Logger org.bukkit.plugin.Plugin.getLogger()' | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.libraries.dough.config.Config.<init>(Config.java:51) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.lambda$new$0(SlimefunConfigManager.java:78) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.getConfig(SlimefunConfigManager.java:86) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.<init>(SlimefunConfigManager.java:78)",
       "quarantined": true
     },
     {
@@ -1520,8 +1520,8 @@
         "com.blamejared.clumps.Clumps"
       ],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: bsr | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: bsr (nexus bay nexus-probe-clumps: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1770,7 +1770,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: me/ichun/mods/ichunutil/common/core/config/ConfigBase | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: me.ichun.mods.ichunutil.common.core.config.ConfigBase (nexus bay nexus-probe-morph: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<clinit>(Morph.java:44) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
       "quarantined": true
     },
     {
@@ -1799,7 +1799,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: net/minecraftforge/common/capabilities/Capability$IStorage | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: net.minecraftforge.common.capabilities.Capability$IStorage (nexus bay nexus-probe-morph: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.IncompatibleClassChangeError: Expected static method 'int me.ichun.mods.ichunutil.common.util.IOUtil.extractFiles(java.nio.file.Path, java.io.InputStream, boolean)' | nexus-probe-morph//me.ichun.mods.morph.common.resource.ResourceHandler.extractFiles(ResourceHandler.java:65) | nexus-probe-morph//me.ichun.mods.morph.common.resource.ResourceHandler.setupEnv(ResourceHandler.java:48) | ",
       "quarantined": true
     },
     {
@@ -1828,7 +1828,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: me/ichun/mods/ichunutil/common/core/config/ConfigBase | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: me.ichun.mods.ichunutil.common.core.config.ConfigBase (nexus bay nexus-probe-portalgun: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
       "quarantined": true
     },
     {
@@ -1857,7 +1857,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: me/ichun/mods/ichunutil/common/core/config/ConfigBase | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: me.ichun.mods.ichunutil.common.core.config.ConfigBase (nexus bay nexus-probe-portalgun: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:42) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
       "quarantined": true
     },
     {
@@ -1896,7 +1896,7 @@
         "com.dhanantry.scapeandrunparasites.util.handlers.SRPRegisterModels"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: com/dhanantry/scapeandrunparasites/util/SRPCreativeTabs | nexus-probe-srparasites//com.dhanantry.scapeandrunparasites.SRPMain.<clinit>(SRPMain.java:29) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.ClassNotFoundException: com.dhanantry.scapeandrunparasites.util.SRPCreativeTabs (java.lang.NoClassDefFoundError: net/minecraft/creativetab/CreativeTabs) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:344) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:185) <- java.lang.NoClassDefFoundError: net/minecraft/creativetab/CreativeTabs | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) <- java.lang.ClassNotFoundException: net.minecraft.creativetab.CreativeTabs (nexus bay nexus-probe-srparasites: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | ",
+      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'void net.minecraftforge.fluids.FluidRegistry.enableUniversalBucket()' | nexus-probe-srparasites//com.dhanantry.scapeandrunparasites.SRPMain.<clinit>(SRPMain.java:35) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
       "quarantined": true
     },
     {
@@ -1946,7 +1946,7 @@
         "slimeknights.tconstruct.TConstruct"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: net/minecraft/data/BlockTagsProvider | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) <- java.lang.ClassNotFoundException: net.minecraft.data.BlockTagsProvider (nexus bay nexus-probe-tconstruct: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.lambda$missingFluids$2(Ljava/lang/String;)Lepd; @146: areturn;  Reason:;    Type 'net/minecraftforge/fluids/ForgeFlowingFluid' (current frame, stack[0]) is not assignable to 'epd' (from method signature);  Current Frame:;    bci: @146;    flags: { };    locals: { 'java/lang/String', 'java/lang/String', integer };    stack: { 'net/minecraftforge/fluids/ForgeFlowingFluid' };  Bytecode:;    0000000: 2a4c 023d 2bb6 0108 ab00 0000 0000 0065;    0000010: 0000 0004 8a9e 046a 0000 002c bece 26c1;    0000020: 0000 0059 f870 f49f 0000 003b 7243 1056;    0000030: 0000 004a 2b13 022f b601 0e99 0032 033d;    0000040: a7 | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) | ",
       "quarantined": true
     },
     {

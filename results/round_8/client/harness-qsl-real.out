@@ -1,5 +1,0 @@
-[2026-12-28 15:31:12.288Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
-CLIENT-HARNESS env=client evidence=forced by -Dnexus.side=client
-CLIENT-HARNESS verdict=RECOGNIZED_ISOLATED
-CLIENT-HARNESS diagnostic=no entrypoint in metadata (recognized, isolated)
-CLIENT-HARNESS report written: /home/z/my-project/nexus-baseline/results/round_8/client/client-harness-report.json

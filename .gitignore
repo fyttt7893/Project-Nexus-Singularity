@@ -37,3 +37,7 @@ tool-results/
 
 # v8: 提取的 jarinjar 内嵌依赖（派生缓存，可重建）
 nexus-embedded/
+
+# v8: 整合包二进制（mrpack + 内层 mods 可由 manifest 经 Modrinth 重取）
+modpacks/*/
+!modpacks/manifest.json
