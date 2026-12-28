@@ -167,9 +167,13 @@ public final class ProtocolGateway {
             byte[] statusReq = readMcPacket(cin);
             writeMcPacket(sout, statusReq);
             // 3) Status Response（服务端 -> 客户端，真实 JSON MOTD）
+            //    v8 F10：启用伪装时经 ProtocolSpoofingHandler 改写 version.name/protocol
+            //    （MOTD/players/favicon 原样透传），未启用零开销直通
             byte[] statusResp = readMcPacket(sin);
-            writeMcPacket(cout, statusResp);
-            String json = extractJson(statusResp);
+            byte[] statusToClient =
+                    ProtocolSpoofingHandler.rewriteStatusForClient(statusResp, clientProtocol);
+            writeMcPacket(cout, statusToClient);
+            String json = extractJson(statusToClient);
             NexusLogger.result("NEXUS-GATEWAY-STATUS relayed (real server response, "
                     + statusResp.length + "B): " + (json.length() > 220
                             ? json.substring(0, 220) + "..." : json));

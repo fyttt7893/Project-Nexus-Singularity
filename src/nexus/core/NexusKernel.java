@@ -61,6 +61,26 @@ public final class NexusKernel {
         nexus.load.SideDetector.detect();
         NexusLogger.result("SIDE-DETECTION: env=" + nexus.load.SideDetector.env().label
                 + " evidence=" + nexus.load.SideDetector.evidence());
+        // ---- v8 F10：协议伪装配置（-Dnexus.gateway.spoof / -Dnexus.gateway.clientVersion） ----
+        if (Boolean.getBoolean("nexus.gateway.spoof")) {
+            nexus.net.ProtocolSpoofingHandler.configure(true,
+                    System.getProperty("nexus.gateway.clientVersion", "unknown-client"));
+        }
+        // ---- v8 F10：资源补全下发自启（-Dnexus.assets.serve=true / .port） ----
+        if (Boolean.getBoolean("nexus.assets.serve")) {
+            try {
+                int servePort = nexus.net.AssetAutoCompleter.serveHttp(
+                        System.getProperty("nexus.assets.bind", "127.0.0.1"),
+                        Integer.getInteger("nexus.assets.port", 8801), home);
+                NexusLogger.result("F10-ASSET-AUTOCOMPLETE serving assets on port " + servePort);
+            } catch (Throwable assetServeFailure) {
+                NexusLogger.warn("F10 asset serve failed: " + assetServeFailure);
+            }
+        }
+        // ---- v8 F11：Java 跨版本字节码转译就绪（boot 证据面） ----
+        NexusLogger.result("F11-TRANSPILER " + nexus.compat.JavaVersionTranspiler.describe());
+        // ---- v8 F12：OpenGL 渲染器转移（LWJGL2 影子垫片 + GLFW 反射桥/无头后端） ----
+        nexus.render.opengl.OpenGLRendererBridge.install(home);
         // ---- v4 F2：冲突持久化 + F3 菜单初始化 ----
         nexus.conflict.ConflictResolver.init(home);
         nexus.ui.NexusMenu.init(home);

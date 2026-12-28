@@ -31,9 +31,18 @@ public final class MixinSupport {
     private static volatile boolean active;
     private static volatile boolean booted;
 
-    /** 本加载器声明织入目标的白名单（只允许自有验证类，绝不触碰宿主/原版类）。 */
+    /**
+     * 本加载器声明织入目标的白名单：
+     *  - 自有验证类（Sentinel：端到端织入验证）
+     *  - v8 F7 宿主 presence 目标（net.minecraft.client.Minecraft /
+     *    net.minecraft.server.dedicated.DedicatedServer）：仅当宿主以
+     *    mojmap 类名定义这些类时命中（现代未混淆宿主）；混淆宿主上类名
+     *    不匹配 -> 不适用（defaultRequire=0 容忍，HostWeaver 兜底）。
+     */
     private static final Set<String> TRANSFORM_TARGETS = Set.of(
-            nexus.core.Sentinel.class.getName());
+            nexus.core.Sentinel.class.getName(),
+            "net.minecraft.client.Minecraft",
+            "net.minecraft.server.dedicated.DedicatedServer");
 
     private MixinSupport() {
     }
@@ -66,6 +75,13 @@ public final class MixinSupport {
 
             MixinBootstrap.init();
             Mixins.addConfiguration("nexus.mixins.json");
+            // v8 F7：presence 配置（双端被动确认；defaultRequire=0 ->
+            // 混淆宿主上目标类名不匹配时静默容忍，HostWeaver 兜底）
+            Mixins.addConfiguration("nexus-presence.mixins.json");
+            NexusLogger.info("presence mixins INSTALLED (nexus-presence.mixins.json: "
+                    + "client.MixinClientPresence / server.MixinDedicatedServerPresence; "
+                    + "absent targets tolerated on obfuscated hosts, "
+                    + "HostWeaver fallback active)");
 
             // 热修复(真实源码驱动)：fabric-loader 的 FabricLauncherBase.finishMixinBootstrapping
             // 在注册配置后反射调用包私有 gotoPhase(INIT) -> gotoPhase(DEFAULT)，

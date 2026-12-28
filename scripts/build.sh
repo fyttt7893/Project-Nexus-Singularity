@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-JDK="${JDK:-/home/z/jdks/jdk21}"
+JDK="${JDK:-/home/z/my-project/jdk17/jdk-17.0.21.1+2}"
 LIB="$ROOT/lib"
 DIST="$ROOT/dist"
 BUILD="$ROOT/build"
@@ -320,12 +320,23 @@ version_info = {
     "libraries": libs,
     "minimumLauncherVersion": 21,
 }
+# v8 F9 修复：install 对象补全 HMCL ForgeInstall 真实契约字段
+# （reference/HMCL ForgeInstallProfile.java：profileName/target/minecraft/version/
+#   path/filePath —— v6 只写 path/filePath 导致 HMCL 读 install.minecraft 为 null，
+#   报"需要的游戏版本为 null"；v8 补 minecraft/target/version/profileName 根治）
 profile = {
     "profile": "NexusLoader",
     "version": loader_ver,
     "minecraft": "1.21.1",
-    "install": {"path": "io.github.nexusloader:nexus-loader:" + loader_ver,
-                "filePath": "maven/" + maven_path},
+    "install": {
+        "profileName": "NexusLoader",
+        "minecraft": "1.21.1",
+        "target": loader_ver,
+        "version": loader_ver,
+        "path": "io.github.nexusloader:nexus-loader:" + loader_ver,
+        "filePath": "maven/" + maven_path,
+        "hideServer": False,
+    },
     "versionInfo": version_info,
 }
 with open(os.path.join(inst, "install_profile.json"), "w") as f:

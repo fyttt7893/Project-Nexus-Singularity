@@ -147,8 +147,19 @@ public final class InstallerMain {
             VersionJsonGenerator.write(jsonFile, versionJson);
             VersionJsonGenerator.writeSidecar(versionDir,
                     VersionJsonGenerator.sidecarManifest(loaderVersion, baseVersion, specs));
+            // v8 F9 修复：HMCL ForgeOldInstallTask 兼容 install_profile.json
+            // （install.minecraft / install.target / install.version / install.profileName
+            //  + install.path / install.filePath + versionInfo 完整版本 JSON；
+            //  v6 缺 minecraft/target 字段 -> HMCL "需要的游戏版本为 null" 的根因）
+            String loaderMavenPath = InstallProfileBuilder.loaderMavenPath(specs);
+            Map<String, Object> installProfile = InstallProfileBuilder.build(
+                    baseVersion, loaderVersion, specs, loaderMavenPath);
+            Path profileFile = versionDir.resolve("install_profile.json");
+            InstallProfileBuilder.write(profileFile, installProfile);
             System.out.println("[完成] " + jsonFile.toAbsolutePath());
             System.out.println("[完成] sidecar " + versionDir.resolve("nexus-installer.json"));
+            System.out.println("[完成] install_profile " + profileFile.toAbsolutePath()
+                    + " (install.minecraft=" + baseVersion + ", install.target=" + loaderVersion + ")");
             System.out.println("[完成] 依赖 " + specs.size() + " 项已就位（SHA1 校验通过）");
             System.out.println("[完成] 启动: HMCL 中选择版本 \""
                     + VersionJsonGenerator.VERSION_ID + "\"（继承 " + baseVersion + "）");
