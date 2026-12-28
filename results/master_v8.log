@@ -200,3 +200,23 @@ FETCH OK: 64 quota slots (8 local-heavy) + 7 scenario fixtures -> data/round_v4_
 QUOTA: forge=17 neoforge=13 fabric=20 quilt=8 plugins=12
 -- [2/8] 宿主 server.jar = 24w06a
 -- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）
+===== ROUND 02 FINISHED (host=24w06a proto=1073742000) =====
+
+===== ROUND 03 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=bb281be33df8
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=fa1ddadce19b
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420

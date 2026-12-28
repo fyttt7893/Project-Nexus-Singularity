@@ -2,7 +2,7 @@
 There are 0 of a max of 5 players online: 
 ------------------------------------------------------------
 >>> nexus-verify
-(empty response)
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod (nexus bay nexus-probe-WorldEdit: not in own jars, kernel chain, or host loader)[NexusVerify] RESULT: 0 pass / 1 fail
 ------------------------------------------------------------
 >>> nexus
 (empty response)
@@ -17,5 +17,5 @@ Error executing: chunky (java.lang.NoClassDefFoundError: org/popcraft/chunky/pla
 Unknown or incomplete command, see below for errorluckperms<--[HERE]
 ------------------------------------------------------------
 >>> serverredirect
-(empty response)
+Usage: /serverredirect <Player> <Server Address>
 ------------------------------------------------------------
