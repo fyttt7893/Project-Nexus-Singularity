@@ -83,11 +83,17 @@ public final class JavaVersionTranspiler {
         }
     }
 
-    /** ASM 只读解析（不定义类、不改字节；任何解析异常 -> false）。 */
+    /** ASM 只读解析（不定义类、不改字节；任何解析异常 -> false）。
+     *  ASM 不可见的退化环境（NoClassDefFoundError）：降级为头部级模式——
+     *  structurallyPlausible 已通过的纯字节守卫继续生效，绝不拒绝服务。 */
     private static boolean parsesWithAsm(byte[] bytes) {
         try {
             ClassReader reader = new ClassReader(bytes);
             reader.getClassName(); // 强制头部解析
+            return true;
+        } catch (NoClassDefFoundError asmUnavailable) {
+            NexusLogger.warn("F11-TRANSPILE ASM unavailable (degenerate classpath): "
+                    + "header-only mode (byte-level plausibility guard active)");
             return true;
         } catch (Throwable t) {
             return false;

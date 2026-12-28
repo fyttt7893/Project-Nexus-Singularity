@@ -549,7 +549,7 @@ public final class AssetAutoCompleter {
                 refVer.resolve(h1.substring(0, 2)).resolve(h1),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 
-        Result r = ensureAssetsFromIndex(indexJson, gameDir, refRoot.resolve("synthetic-version"),
+        Result r = ensureAssetsFromIndex(indexJson, gameDir, refVer,
                 "http://127.0.0.1:" + originPort + "/objects", 0);
         boolean downloadedOk = r.downloaded == 2 // h2/h3 经 HTTP origin 下载
                 && r.copiedFromReference == 1     // h1 经引用库

@@ -1,0 +1,30 @@
+[2026-12-28 15:11:33.665Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:11:33.666Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:11:33.674Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
+[2026-12-28 15:11:33.689Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
+[2026-12-28 15:11:33.690Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
+[2026-12-28 15:11:33.757Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
+[2026-12-28 15:11:33.763Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:11:33.763Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:11:33.764Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:11:33.776Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2026-12-28 15:11:33.780Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2026-12-28 15:11:33.883Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2026-12-28 15:11:34.031Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2026-12-28 15:11:34.129Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
+[2026-12-28 15:11:34.130Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2026-12-28 15:11:34.130Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
+[2026-12-28 15:11:34.134Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.server.dedicated.DedicatedServer, net.minecraft.client.Minecraft, nexus.core.Sentinel])
+[2026-12-28 15:11:34.141Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[2026-12-28 15:11:34.167Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
+[2026-12-28 15:11:34.263Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2026-12-28 15:11:34.266Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2026-12-28 15:11:34.266Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:11:34.267Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:11:34.267Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2026-12-28 15:11:34.267Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2026-12-28 15:11:34.267Z] [WARN] [NexusLoader] TranslationEngine unavailable (mappings missing for 1.21.1): cross-version rewrite DISABLED, calls fail with REAL errors
+[2026-12-28 15:11:34.268Z] [WARN] [NexusLoader] HostWeaver: engine unavailable, host weaving skipped
+[2026-12-28 15:11:34.272Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2026-12-28 15:11:34.304Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2026-12-28 15:11:34.329Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-baseline/nexus-report.json

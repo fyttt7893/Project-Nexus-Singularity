@@ -76,7 +76,20 @@ public final class CliArgs {
                     if (i + 1 >= args.length) {
                         positionals.add("ERR:--target 缺少取值");
                     } else {
-                        targetDir = args[++i];
+                        String value = args[++i];
+                        // 双模式（v8 F9 验收约定）：--target 既接受目录也接受
+                        // MC 版本号（"--installClient <dir> --target 1.21.1" 形态）。
+                        // 版本形态 = 语义化版本（1.21.1 / 1.7.10）或快照（24w06a）；
+                        // 目录形态优先 --dir 显式指定或任何非版本字符串。
+                        if (looksLikeMcVersion(value)) {
+                            if (version == null) {
+                                version = value;
+                            } else {
+                                targetDir = value; // 已有 --version：按目录处理
+                            }
+                        } else {
+                            targetDir = value;
+                        }
                     }
                     break;
                 case "--version":
@@ -136,6 +149,25 @@ public final class CliArgs {
                 positionals);
     }
 
+    /** MC 版本形态判定：1.x.y / 1.x / 快照（\d{2}w\d{2}a..）/ rd-/c-/b- 史前。 */
+    static boolean looksLikeMcVersion(String value) {
+        if (value == null || value.isEmpty() || value.length() > 16) {
+            return false;
+        }
+        // 快照（如 24w06a）与正式版（1.21.1）
+        if (value.matches("\\d{2}w\\d{2}[a-z].*")) {
+            return true;
+        }
+        if (value.matches("1\\.\\d+(\\.\\d+)?([-.].+)?")) {
+            return true;
+        }
+        // Pre-Classic/Classic 时代（rd-132211 等）
+        if (value.matches("(rd|c|b)-\\d+.*")) {
+            return true;
+        }
+        return false;
+    }
+
     /** 非致命/致命参数问题（ERR: 前缀条目）。 */
     public List<String> problems() {
         List<String> out = new ArrayList<>();
@@ -155,7 +187,8 @@ public final class CliArgs {
                 + "  --installClient [dir]  客户端实例安装（HMCL \"从本地文件安装\" 约定）\n"
                 + "  --installServer [dir]  服务端安装（部署 loader + 生成启动脚本）\n"
                 + "\n选项:\n"
-                + "  --target <dir>       目标 .minecraft / 服务端目录\n"
+                + "  --target <dir|ver>   目标 .minecraft / 服务端目录；取值为 MC 版本形态\n"
+                + "                       （如 1.21.1 / 24w06a）时等价 --version（双模式）\n"
                 + "  --version <ver>      基础 Minecraft 版本（缺省自动探测）\n"
                 + "  --jar <file>         nexus-loader.jar 路径（缺省安装器同目录）\n"
                 + "  --mirror <url>       依赖镜像（缺省 Maven Central + Fabric Maven）\n"

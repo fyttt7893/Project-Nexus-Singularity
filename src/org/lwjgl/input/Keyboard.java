@@ -349,33 +349,117 @@ public final class Keyboard {
         return 0L;
     }
 
-    public static String getKeyName(int key) {
-        switch (key) {
-            case KEY_ESCAPE: return "ESCAPE";
-            case KEY_SPACE: return "SPACE";
-            case KEY_RETURN: return "RETURN";
-            case KEY_TAB: return "TAB";
-            case KEY_BACK: return "BACK";
-            case KEY_UP: return "UP";
-            case KEY_DOWN: return "DOWN";
-            case KEY_LEFT: return "LEFT";
-            case KEY_RIGHT: return "RIGHT";
-            case KEY_LSHIFT: return "LSHIFT";
-            case KEY_RSHIFT: return "RSHIFT";
-            case KEY_LCONTROL: return "LCONTROL";
-            case KEY_RCONTROL: return "RCONTROL";
-            default:
-                if (key >= KEY_A && key <= KEY_Z) {
-                    return String.valueOf((char) ('A' + (key - KEY_A)));
-                }
-                if (key >= KEY_0 && key <= KEY_9) {
-                    return String.valueOf((char) ('0' + (key - KEY_0)));
-                }
-                if (key >= KEY_F1 && key <= KEY_F12) {
-                    return "F" + (key - KEY_F1 + 1);
-                }
-                return "NONE";
+    /** QWERTY 键名表（LWJGL2 真实布局：Q=0x10..P=0x19、A=0x1E..L=0x26、Z=0x2C..M=0x32）。 */
+    private static final String[] KEY_NAMES = buildKeyNames();
+
+    private static String[] buildKeyNames() {
+        String[] n = new String[KEYBOARD_SIZE];
+        java.util.Arrays.fill(n, "NONE");
+        n[KEY_NONE] = "NONE";
+        n[KEY_ESCAPE] = "ESCAPE";
+        n[KEY_1] = "1";
+        n[KEY_2] = "2";
+        n[KEY_3] = "3";
+        n[KEY_4] = "4";
+        n[KEY_5] = "5";
+        n[KEY_6] = "6";
+        n[KEY_7] = "7";
+        n[KEY_8] = "8";
+        n[KEY_9] = "9";
+        n[KEY_0] = "0";
+        n[KEY_MINUS] = "MINUS";
+        n[KEY_EQUALS] = "EQUALS";
+        n[KEY_BACK] = "BACK";
+        n[KEY_TAB] = "TAB";
+        n[KEY_Q] = "Q";
+        n[KEY_W] = "W";
+        n[KEY_E] = "E";
+        n[KEY_R] = "R";
+        n[KEY_T] = "T";
+        n[KEY_Y] = "Y";
+        n[KEY_U] = "U";
+        n[KEY_I] = "I";
+        n[KEY_O] = "O";
+        n[KEY_P] = "P";
+        n[KEY_LBRACKET] = "LBRACKET";
+        n[KEY_RBRACKET] = "RBRACKET";
+        n[KEY_RETURN] = "RETURN";
+        n[KEY_LCONTROL] = "LCONTROL";
+        n[KEY_A] = "A";
+        n[KEY_S] = "S";
+        n[KEY_D] = "D";
+        n[KEY_F] = "F";
+        n[KEY_G] = "G";
+        n[KEY_H] = "H";
+        n[KEY_J] = "J";
+        n[KEY_K] = "K";
+        n[KEY_L] = "L";
+        n[KEY_SEMICOLON] = "SEMICOLON";
+        n[KEY_APOSTROPHE] = "APOSTROPHE";
+        n[KEY_GRAVE] = "GRAVE";
+        n[KEY_LSHIFT] = "LSHIFT";
+        n[KEY_BACKSLASH] = "BACKSLASH";
+        n[KEY_Z] = "Z";
+        n[KEY_X] = "X";
+        n[KEY_C] = "C";
+        n[KEY_V] = "V";
+        n[KEY_B] = "B";
+        n[KEY_N] = "N";
+        n[KEY_M] = "M";
+        n[KEY_COMMA] = "COMMA";
+        n[KEY_PERIOD] = "PERIOD";
+        n[KEY_SLASH] = "SLASH";
+        n[KEY_RSHIFT] = "RSHIFT";
+        n[KEY_MULTIPLY] = "MULTIPLY";
+        n[KEY_LMENU] = "LMENU";
+        n[KEY_SPACE] = "SPACE";
+        n[KEY_CAPITAL] = "CAPITAL";
+        for (int f = 1; f <= 12; f++) {
+            n[KEY_F1 + f - 1] = "F" + f;
         }
+        n[KEY_NUMLOCK] = "NUMLOCK";
+        n[KEY_SCROLL] = "SCROLL";
+        n[KEY_NUMPAD7] = "NUMPAD7";
+        n[KEY_NUMPAD8] = "NUMPAD8";
+        n[KEY_NUMPAD9] = "NUMPAD9";
+        n[KEY_SUBTRACT] = "SUBTRACT";
+        n[KEY_NUMPAD4] = "NUMPAD4";
+        n[KEY_NUMPAD5] = "NUMPAD5";
+        n[KEY_NUMPAD6] = "NUMPAD6";
+        n[KEY_ADD] = "ADD";
+        n[KEY_NUMPAD1] = "NUMPAD1";
+        n[KEY_NUMPAD2] = "NUMPAD2";
+        n[KEY_NUMPAD3] = "NUMPAD3";
+        n[KEY_NUMPAD0] = "NUMPAD0";
+        n[KEY_DECIMAL] = "DECIMAL";
+        n[KEY_NUMPADENTER] = "NUMPADENTER";
+        n[KEY_RCONTROL] = "RCONTROL";
+        n[KEY_DIVIDE] = "DIVIDE";
+        n[KEY_RMENU] = "RMENU";
+        n[KEY_PAUSE] = "PAUSE";
+        n[KEY_HOME] = "HOME";
+        n[KEY_UP] = "UP";
+        n[KEY_PRIOR] = "PRIOR";
+        n[KEY_LEFT] = "LEFT";
+        n[KEY_RIGHT] = "RIGHT";
+        n[KEY_END] = "END";
+        n[KEY_DOWN] = "DOWN";
+        n[KEY_NEXT] = "NEXT";
+        n[KEY_INSERT] = "INSERT";
+        n[KEY_DELETE] = "DELETE";
+        n[KEY_LMETA] = "LMETA";
+        n[KEY_RMETA] = "RMETA";
+        n[KEY_APPS] = "APPS";
+        n[KEY_POWER] = "POWER";
+        n[KEY_SLEEP] = "SLEEP";
+        return n;
+    }
+
+    public static String getKeyName(int key) {
+        if (key < 0 || key >= KEYBOARD_SIZE) {
+            return "NONE";
+        }
+        return KEY_NAMES[key];
     }
 
     /** 键名查找（mod 设置键位持久化）。 */
