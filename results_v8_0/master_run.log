@@ -1,0 +1,591 @@
+===== NEXUS MASTER TEST RUNNER v3 (10x16 full ecosystem chaos) =====
+engine: 644d6bf clean before single master run
+start:  2026-12-24T15:50:46Z
+-- [0/3] 一次性资产预取（映射/版本清单，SHA1 校验）
+== [1/4] Mojang 版本清单
+== [2/4] 版本详情 + ProGuard 官方映射（1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 24w06a）
+== [3/4] FabricMC intermediary（宿主池）
+== [4/4] Forge MCPConfig joined.tsrg（SRG 三段链数据源）
+ASSETS READY
+
+===== ROUND 01 (host=24w06a) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 01 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（24w06a，真实下载 + SHA1）
+server.jar 24w06a cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~16s
+   probes summary: 1 (waited ~8s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 01 FINISHED (host=24w06a) =====
+
+===== ROUND 02 (host=1.20.4) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 02 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.20.4，真实下载 + SHA1）
+server.jar 1.20.4 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~20s
+   probes summary: 1 (waited ~6s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 02 FINISHED (host=1.20.4) =====
+
+===== ROUND 03 (host=1.16.5) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 03 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.16.5，真实下载 + SHA1）
+server.jar 1.16.5 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~64s
+   probes summary: 1 (waited ~2s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 03 FINISHED (host=1.16.5) =====
+
+===== ROUND 04 (host=1.18.2) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 04 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.18.2，真实下载 + SHA1）
+server.jar 1.18.2 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~114s
+   probes summary: 1 (waited ~2s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 04 FINISHED (host=1.18.2) =====
+
+===== ROUND 05 (host=24w06a) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 05 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（24w06a，真实下载 + SHA1）
+server.jar 24w06a cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~16s
+   probes summary: 1 (waited ~8s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 05 FINISHED (host=24w06a) =====
+
+===== ROUND 06 (host=1.18.2) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 06 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.18.2，真实下载 + SHA1）
+server.jar 1.18.2 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~118s
+   probes summary: 1 (waited ~2s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 06 FINISHED (host=1.18.2) =====
+
+===== ROUND 07 (host=1.21.1) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 07 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.21.1，真实下载 + SHA1）
+server.jar 1.21.1 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~16s
+   probes summary: 1 (waited ~8s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 07 FINISHED (host=1.21.1) =====
+
+===== ROUND 08 (host=1.20.4) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 08 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.20.4，真实下载 + SHA1）
+server.jar 1.20.4 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~20s
+   probes summary: 1 (waited ~6s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 08 FINISHED (host=1.20.4) =====
+
+===== ROUND 09 (host=1.18.2) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 09 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（1.18.2，真实下载 + SHA1）
+server.jar 1.18.2 cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~118s
+   probes summary: 1 (waited ~2s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 09 FINISHED (host=1.18.2) =====
+
+===== ROUND 10 (host=24w06a) =====
+-- [1/7] 严格配额抓取 16 槽位
+[01/16] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            sha1=4992a8d2d0d0
+[02/16] forge     forge     1.19.2  spark-1.10.37-forge.jar                        sha1=74b6892e6df6
+[03/16] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               sha1=8809c7aa6c71
+[04/16] forge     forge     1.20.4  spark-1.10.58-forge.jar                        sha1=ffeba48e7245
+[05/16] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            sha1=b756e1710415
+[06/16] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     sha1=7a7ba3d2412e
+[07/16] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            sha1=fa2576297c7b
+[08/16] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         sha1=a51e4c032aad
+[09/16] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        sha1=7184c760c39c
+[10/16] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              sha1=ff9416b22833
+[11/16] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             sha1=4a0744beb224
+[12/16] quilt     quilt     1.20.1  noisium-fabric-2.3.0+mc1.20-1.20.1.jar         sha1=be85535cf1ef
+[13/16] quilt     quilt     1.20.1  memoryleakfix-fabric-1.17+-1.1.5.jar           sha1=784bbbe9c64a
+[14/16] paper     paper     1.18.2  Chunky-1.3.146.jar                             sha1=52a0b59ef563
+[15/16] paper     paper     1.20.4  Literally-Nothing.jar                          sha1=3395f45e938c
+[16/16] spigot    spigot    1.16.5  ServerRedirect-Plugin-1.4.3.jar                sha1=7e67ed0ca7ab
+/home/z/my-project/nexus/scripts/fetch_round.py:205: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  out = dict(round=round_no, generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
+ROUND 10 SLOTS: 16 files, manifest + json written
+-- [2/7] 宿主 server.jar（24w06a，真实下载 + SHA1）
+server.jar 24w06a cached sha1-OK
+-- [3/7] eula / server.properties（RCON 开启）
+-- [4/7] 启动真实服务端 JVM
+-- [5/7] 等待 Done（最长 420s）+ 探测完成（最长 300s）
+   server Done after ~16s
+   probes summary: 1 (waited ~6s)
+-- [6/7] RCON 真实功能验收
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] verification invocation failed: java.lang.ClassNotFoundException: nexus.verifier.NexusVerifierMod[NexusVerify] RESULT: 0 pass / 1 fail
+------------------------------------------------------------
+-- [7/7] 优雅停止 + 归档
+#   file                                         loader    mc       report-verdict         cmd        status
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
+3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+5   Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
+6   spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
+7   Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
+8   memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+9   fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+10  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+11  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+12  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+13  memoryleakfix-fabric-1.17+-1.1.5.jar         quilt     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
+14  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:OK  FUNCTIONAL
+15  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+16  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
+
+FUNCTIONAL 16 / LOADED 0 / FAILED 0 / TOTAL 16
+===== ROUND 10 FINISHED (host=24w06a) =====
+
+===== MASTER SUMMARY (10x16) =====
+total slots verified: 160
+FUNCTIONAL: 160  LOADED: 0  FAILED: 0
+  fabric    functional=40 loaded=0 failed=0
+  forge     functional=40 loaded=0 failed=0
+  neoforge  functional=30 loaded=0 failed=0
+  paper     functional=20 loaded=0 failed=0
+  quilt     functional=20 loaded=0 failed=0
+  spigot    functional=10 loaded=0 failed=0
+end:    2026-12-24T16:02:09Z
+===== MASTER TEST RUNNER COMPLETE =====

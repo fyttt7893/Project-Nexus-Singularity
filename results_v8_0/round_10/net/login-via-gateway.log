@@ -1,0 +1,1 @@
+LOGIN_EVIDENCE=LOGIN_DISCONNECT reason={"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: java.lang.IndexOutOfBoundsException: readerIndex(15) + length(8) exceeds writerIndex(15): PooledUnsafeDirectByteBuf(ridx: 15, widx: 15, cap: 15)"]}

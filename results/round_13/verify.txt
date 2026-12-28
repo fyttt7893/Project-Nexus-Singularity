@@ -4,22 +4,22 @@
 3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
 4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
 5   create-1.20.1-6.0.8.jar                      forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-6   architectury-9.2.14-forge.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
-7   cloth-config-11.1.165-forge.jar              forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
-8   Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-9   supplementaries-1.20-3.1.45-forge.jar        forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-10  appleskin-forge-mc1.20.1-2.5.1.jar           forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
-11  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-12  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-13  Patchouli-1.20.1-85-FORGE.jar                forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
-14  Jade-1.20.1-Forge-11.13.4.jar                forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-15  Clumps-forge-1.19.2-9.0.0+14.jar             forge     1.19.2   NEXUS_LOADED           -          FUNCTIONAL
-16  Clumps-forge-1.20.4-15.0.0.2.jar             forge     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+6   MITE-1.6.4-R196-dropin.jar                   forge     1.6.4    RECOGNIZED_ISOLATED    -          FAILED
+7   BTWMod4-B0000003-dropin.jar                  forge     1.5.2    RECOGNIZED_ISOLATED    -          FAILED
+8   PortalGun-1.10.2-6.0.1-fix-1.jar             forge     1.10.2   FAILED_DIAGNOSED       -          FAILED
+9   PortalGun-1.12.2-7.1.0.jar                   forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
+10  Morph-1.12.2-7.2.1.jar                       forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
+11  Morph-1.16.5-10.2.1.jar                      forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+12  SRParasites-1.12.2v1.9.21.jar                forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
+13  TConstruct-1.16.5-3.3.4.335.jar              forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+14  Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+15  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+16  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          FUNCTIONAL
 18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
 19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 20  create-1.21.1-6.0.10.jar                     neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
-21  curios-neoforge-9.6.1+1.21.1.jar             neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+21  create-aeronautics-bundled-1.21.1-1.3.3.jar  neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
@@ -52,7 +52,7 @@
 51  lithium-fabric-0.15.4+mc1.21.1.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 52  alternate-current-mc1.21-1.9.0.jar           quilt     1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 53  Chunky-1.3.146.jar                           paper     1.18.2   FUNCTIONAL_VERIFIED    chunky:    FUNCTIONAL
-54  Literally-Nothing.jar                        paper     1.20.4   NEXUS_LOADED           -          FUNCTIONAL
+54  slimefun-united-4.10-alpha.jar               paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
 55  ServerRedirect-Plugin-1.4.3.jar              spigot    1.16.5   FUNCTIONAL_VERIFIED    serverredirect:OK FUNCTIONAL
 56  worldedit-bukkit-7.3.10-beta-01.jar          paper     1.20.4   FAILED_DIAGNOSED       -          FAILED
 57  LuckPerms-Bukkit-5.5.95.jar                  paper     1.20.4   FAILED_DIAGNOSED       luckperms: FAILED
@@ -73,4 +73,4 @@
 72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
 73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
 
-FUNCTIONAL 39 / LOADED 0 / FAILED 34 / TOTAL 73
+FUNCTIONAL 32 / LOADED 0 / FAILED 41 / TOTAL 73

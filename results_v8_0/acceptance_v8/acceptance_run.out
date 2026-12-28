@@ -1,0 +1,323 @@
+[2026-12-28 15:16:29.640Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:16:29.642Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2026-12-28 15:16:29.650Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
+[2026-12-28 15:16:29.678Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
+[2026-12-28 15:16:29.679Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
+[2026-12-28 15:16:29.757Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 1 persisted decisions loaded from /home/z/my-project/nexus-baseline/config/nexus-conflicts.json (will auto-apply)
+[2026-12-28 15:16:29.763Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:16:29.763Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:16:29.763Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2026-12-28 15:16:29.769Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2026-12-28 15:16:29.772Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-baseline baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2026-12-28 15:16:29.870Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[15:16:29] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-baseline/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
+[2026-12-28 15:16:29.970Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[15:16:29] [mixin/DEBUG] Initialising Mixin Platform Manager
+[15:16:29] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:16:29] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:16:29] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:16:29] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:16:29] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)
+[15:16:29] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
+[15:16:29] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-baseline/dist/nexus-loader.jar)]
+[15:16:30] [mixin/DEBUG] Compatibility level JAVA_17 specified by nexus.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[15:16:30] [mixin/DEBUG] Compatibility level set to JAVA_17
+[2026-12-28 15:16:30.040Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
+[2026-12-28 15:16:30.041Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2026-12-28 15:16:30.041Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
+[2026-12-28 15:16:30.043Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [nexus.core.Sentinel, net.minecraft.server.dedicated.DedicatedServer, net.minecraft.client.Minecraft])
+[15:16:30] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[15:16:30] [mixin/DEBUG] Selecting config nexus.mixins.json
+[15:16:30] [mixin/DEBUG] Selecting config nexus-presence.mixins.json
+[2026-12-28 15:16:30.048Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[15:16:30] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[15:16:30] [mixin/DEBUG] Preparing nexus-presence.mixins.json (2)
+[2026-12-28 15:16:30.070Z] [INFO] [NexusLoader] presence mixin nexus.mixin.server.MixinDedicatedServerPresence SKIPPED (target net.minecraft.server.dedicated.DedicatedServer not visible to mixin service: obfuscated host or dedicated env — HostWeaver runtime capture remains the channel)
+[15:16:30] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[15:16:30] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[15:16:30] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[15:16:30] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[15:16:30] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[15:16:30] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[15:16:30] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[15:16:30] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[15:16:30] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2026-12-28 15:16:30.157Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[15:16:30] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[15:16:30] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[15:16:30] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2026-12-28 15:16:30.160Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2026-12-28 15:16:30.161Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:16:30.161Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2026-12-28 15:16:30.161Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2026-12-28 15:16:30.161Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2026-12-28 15:16:30.758Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2026-12-28 15:16:30.759Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
+[2026-12-28 15:16:30.760Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
+[2026-12-28 15:16:30.768Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=99953856)
+[2026-12-28 15:16:33.780Z] [INFO] [NexusLoader] SCAN BTWMod4-B0000003-dropin.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=904 mcrefs=1
+[2026-12-28 15:16:33.780Z] [INFO] [NexusLoader] SCAN Clumps-6.0.0.28.jar: eco=forge id=clumps v=${file.jarVersion} mc=[] ranges=[[1.16.4,)] entrypoints=0 classes=6 mcrefs=33
+[2026-12-28 15:16:33.780Z] [INFO] [NexusLoader] SCAN Clumps-forge-1.20.1-12.0.0.4.jar: eco=forge id=clumps v=${file.jarVersion} mc=[] ranges=[] entrypoints=0 classes=15 mcrefs=15
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Clumps-neoforge-1.20.2-13.0.0.6.jar: eco=forge id=clumps v=13.0.0.6 mc=[] ranges=[[1.20.2]] entrypoints=0 classes=15 mcrefs=13
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Clumps-neoforge-1.20.4-15.0.0.2.jar: eco=forge id=clumps v=15.0.0.2 mc=[] ranges=[[1.20.4]] entrypoints=0 classes=15 mcrefs=13
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Clumps-neoforge-1.21.1-19.0.0.1.jar: eco=neoforge id=clumps v=19.0.0.1 mc=[] ranges=[[1.21.1]] entrypoints=0 classes=15 mcrefs=15
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Jade-1.21.1-NeoForge-15.11.0.jar: eco=neoforge id=jade v=${file.jarVersion} mc=[] ranges=[] entrypoints=0 classes=308 mcrefs=176
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN MITE-1.6.4-R196-dropin.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=1186 mcrefs=1
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Mekanism-1.20.1-10.4.16.80.jar: eco=forge id=mekanism v=10.4.16 mc=[] ranges=[[1.20.1]] entrypoints=0 classes=3141 mcrefs=828
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Mekanism-1.21.1-10.7.20.86.jar: eco=neoforge id=mekanism v=10.7.20 mc=[] ranges=[[1.21.1]] entrypoints=0 classes=2978 mcrefs=955
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Morph-1.12.2-7.2.1.jar: eco=forge id=morph v=1.12.2-7.2.1 mc=[] ranges=[] entrypoints=0 classes=56 mcrefs=61
+[2026-12-28 15:16:33.781Z] [INFO] [NexusLoader] SCAN Morph-1.16.5-10.2.1.jar: eco=forge id=morph v=${file.jarVersion} mc=[] ranges=[] entrypoints=0 classes=150 mcrefs=118
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN PortalGun-1.10.2-6.0.1-fix-1.jar: eco=forge id=portalgun v=1.10.2-6.0.1 mc=[] ranges=[] entrypoints=0 classes=39 mcrefs=69
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN PortalGun-1.12.2-7.1.0.jar: eco=forge id=portalgun v=1.12.2-7.1.0 mc=[] ranges=[] entrypoints=0 classes=39 mcrefs=80
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN SRParasites-1.12.2v1.9.21.jar: eco=forge id=srparasites v=1.9.21 mc=[1.12.2] ranges=[] entrypoints=0 classes=868 mcrefs=339
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN TConstruct-1.16.5-3.3.4.335.jar: eco=forge id=tconstruct v=3.3.4.335 mc=[] ranges=[[1.16.5,1.17)] entrypoints=0 classes=1572 mcrefs=844
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN alternate-current-mc1.20-1.9.0.jar: eco=fabric id=alternate-current v=1.9.0 mc=[1.20.x] ranges=[] entrypoints=1 classes=30 mcrefs=27
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN alternate-current-mc1.21-1.9.0.jar: eco=fabric id=alternate-current v=1.9.0 mc=[1.21.x] ranges=[] entrypoints=1 classes=30 mcrefs=27
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN appleskin-neoforge-mc1.21-3.0.9.jar: eco=neoforge id=appleskin v=${file.jarVersion} mc=[] ranges=[] entrypoints=0 classes=36 mcrefs=21
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN balm-forge-1.20.1-7.3.44.jar: eco=forge id=balm v=7.3.44 mc=[] ranges=[[1.20,1.21)] entrypoints=0 classes=403 mcrefs=302
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN balm-neoforge-1.21.1-21.0.68.jar: eco=neoforge id=balm v=21.0.68 mc=[] ranges=[[1.21.1,)] entrypoints=0 classes=578 mcrefs=266
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar: eco=fabric id=c2me v=0.2.0+alpha.11.18 mc=[] ranges=[>=1.20-rc.1] entrypoints=1 classes=2 mcrefs=1
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN create-1.20.1-6.0.8.jar: eco=forge id=create v=6.0.8 mc=[] ranges=[[1.20.1]] entrypoints=0 classes=2687 mcrefs=1006
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN create-1.21.1-6.0.10.jar: eco=neoforge id=create v=6.0.10 mc=[] ranges=[] entrypoints=0 classes=2692 mcrefs=985
+[2026-12-28 15:16:33.782Z] [INFO] [NexusLoader] SCAN create-aeronautics-bundled-1.21.1-1.3.3.jar: eco=neoforge id=aeronautics_bundled v=1.3.3 mc=[] ranges=[] entrypoints=0 classes=0 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar: eco=fabric id=dynamic_fps v=3.11.4 mc=[1.20.2, 1.20.3, 1.20.4] ranges=[] entrypoints=0 classes=75 mcrefs=23
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN entityculling-fabric-1.12.3-mc1.20.1.jar: eco=fabric id=entityculling v=1.12.3 mc=[1.20.1] ranges=[] entrypoints=0 classes=49 mcrefs=26
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fabric-carpet-1.16.5-1.4.44+v210714.jar: eco=fabric id=carpet v=1.4.44 mc=[1.16.x] ranges=[] entrypoints=1 classes=672 mcrefs=303
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fabric-carpet-1.20-1.4.112+v230608.jar: eco=fabric id=carpet v=1.4.112+v230608 mc=[] ranges=[>1.19.4] entrypoints=2 classes=729 mcrefs=369
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN ferritecore-6.0.1-fabric.jar: eco=fabric id=ferritecore v=6.0.1 mc=[] ranges=[>=1.20 <1.21] entrypoints=0 classes=80 mcrefs=27
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN ferritecore-6.0.3-fabric.jar: eco=fabric id=ferritecore v=6.0.3 mc=[] ranges=[>=1.20.4 <1.21] entrypoints=0 classes=80 mcrefs=27
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-autocontent.jar: eco=fabric id=fixture-autocontent v=1.0.0 mc=[] ranges=[] entrypoints=1 classes=1 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-dropin.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=2 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-mixina.jar: eco=fabric id=fixture-mixina v=1.0.0 mc=[] ranges=[] entrypoints=1 classes=2 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-mixinb.jar: eco=fabric id=fixture-mixinb v=1.0.0 mc=[] ranges=[] entrypoints=1 classes=2 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-sharedlib-v1.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=1 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-sharedlib-v2.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=1 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN fixture-sideclient.jar: eco=fabric id=fixture-sideclient v=1.0.0 mc=[] ranges=[] entrypoints=1 classes=1 mcrefs=0
+[2026-12-28 15:16:33.783Z] [INFO] [NexusLoader] SCAN jei-1.20.1-forge-15.75.0.244.jar: eco=forge id=jei v=15.75.0.244 mc=[] ranges=[[1.20.1, 1.20.2)] entrypoints=0 classes=3669 mcrefs=212
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN krypton-0.2.3.jar: eco=fabric id=krypton v=0.2.3 mc=[1.20.x] ranges=[] entrypoints=2 classes=37 mcrefs=21
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN krypton-0.2.8.jar: eco=fabric id=krypton v=0.2.8 mc=[] ranges=[>=1.21] entrypoints=2 classes=25 mcrefs=1
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN lazydfu-0.1.3.jar: eco=fabric id=lazydfu v=0.1.3 mc=[] ranges=[>=1.19] entrypoints=0 classes=1 mcrefs=0
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN lithium-fabric-0.15.4+mc1.21.1.jar: eco=fabric id=lithium v=0.15.4+mc1.21.1 mc=[1.21, 1.21.1] ranges=[] entrypoints=1 classes=615 mcrefs=248
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN lithium-fabric-mc1.16.5-0.6.6.jar: eco=fabric id=lithium v=0.6.6 mc=[1.16.2, 1.16.3, 1.16.4, 1.16.5] ranges=[] entrypoints=1 classes=219 mcrefs=172
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN lithium-fabric-mc1.20.1-0.11.4.jar: eco=fabric id=lithium v=0.11.4 mc=[1.20.1] ranges=[] entrypoints=1 classes=529 mcrefs=228
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN lithium-fabric-mc1.20.4-0.12.1.jar: eco=fabric id=lithium v=0.12.1 mc=[1.20.4] ranges=[] entrypoints=1 classes=530 mcrefs=221
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN memoryleakfix-fabric-1.17+-1.1.5.jar: eco=fabric id=memoryleakfix v=1.1.5 mc=[] ranges=[] entrypoints=1 classes=28 mcrefs=11
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN memoryleakfix-fabric-pre1.17-1.1.5.jar: eco=fabric id=memoryleakfix v=1.1.5 mc=[] ranges=[] entrypoints=1 classes=26 mcrefs=11
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN noisium-fabric-2.3.0+mc1.20-1.20.1.jar: eco=fabric id=noisium v=2.3.0+mc1.20-1.20.1 mc=[] ranges=[>=1.20 <=1.20.1] entrypoints=1 classes=12 mcrefs=10
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar: eco=fabric id=noisium v=2.3.0+mc1.20.2-1.20.4 mc=[] ranges=[>=1.20.2 <=1.20.4] entrypoints=1 classes=12 mcrefs=10
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar: eco=quilt id=quilted_fabric_api v=7.7.0+0.92.2-1.20.1 mc=[] ranges=[] entrypoints=0 classes=0 mcrefs=0
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN sodium-fabric-0.5.13+mc1.20.1.jar: eco=fabric id=sodium v=0.5.13+mc1.20.1 mc=[1.20.1] ranges=[] entrypoints=0 classes=511 mcrefs=144
+[2026-12-28 15:16:33.784Z] [INFO] [NexusLoader] SCAN sodium-fabric-0.5.8+mc1.20.4.jar: eco=fabric id=sodium v=0.5.8+mc1.20.4 mc=[] ranges=[] entrypoints=0 classes=478 mcrefs=147
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN spark-1.10.124-neoforge.jar: eco=neoforge id=spark v=1.10.124 mc=[] ranges=[] entrypoints=0 classes=1625 mcrefs=31
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN spark-1.10.37-forge.jar: eco=forge id=spark v=1.10.37 mc=[] ranges=[] entrypoints=0 classes=1212 mcrefs=42
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN spark-1.10.58-forge.jar: eco=forge id=spark v=1.10.58 mc=[] ranges=[] entrypoints=0 classes=1306 mcrefs=42
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN spark-1.10.61-neoforge.jar: eco=forge id=spark v=1.10.61 mc=[] ranges=[] entrypoints=0 classes=1306 mcrefs=25
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN starlight-1.1.2+fabric.dbc156f.jar: eco=fabric id=starlight v=1.1.2+fabric.dbc156f mc=[1.20.*] ranges=[] entrypoints=0 classes=33 mcrefs=56
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN supplementaries-1.21.1-4.1.9-neoforge.jar: eco=neoforge id=supplementaries v=1.21.1-4.1.9 mc=[] ranges=[1.21.1] entrypoints=0 classes=1250 mcrefs=810
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN waystones-forge-1.20.1-14.1.21.jar: eco=forge id=waystones v=14.1.21 mc=[] ranges=[[1.20,1.21)] entrypoints=0 classes=189 mcrefs=162
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN waystones-neoforge-1.21.1-21.1.48.jar: eco=neoforge id=waystones v=21.1.48 mc=[] ranges=[[1.21,)] entrypoints=0 classes=388 mcrefs=217
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN Chunky-1.3.146.jar: eco=bukkit id=Chunky v=1.3.146 mc=[1.13] ranges=[] entrypoints=1 classes=137 mcrefs=0
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN Chunky-Bukkit-1.4.40.jar: eco=bukkit id=Chunky v=1.4.40 mc=[1.13] ranges=[] entrypoints=1 classes=137 mcrefs=0
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN CoreProtect-CE-25.0.jar: eco=bukkit id=CoreProtect v=25.0 mc=[1.16] ranges=[] entrypoints=1 classes=6952 mcrefs=0
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN Literally-Nothing.jar: eco=bukkit id=LiterallyNothing v=1.0.6 mc=[1.2] ranges=[] entrypoints=1 classes=1 mcrefs=0
+[2026-12-28 15:16:33.785Z] [INFO] [NexusLoader] SCAN LuckPerms-Bukkit-5.5.95.jar: eco=bukkit id=LuckPerms v=5.5.95 mc=[1.13] ranges=[] entrypoints=1 classes=245 mcrefs=0
+[2026-12-28 15:16:33.786Z] [INFO] [NexusLoader] SCAN ServerRedirect-Plugin-1.4.3.jar: eco=bukkit id=ServerRedirect v=Plugin-1.4.3 mc=[1.13] ranges=[] entrypoints=1 classes=47 mcrefs=0
+[2026-12-28 15:16:33.786Z] [INFO] [NexusLoader] SCAN slimefun-united-4.10-alpha.jar: eco=bukkit id=Slimefun v=4.10-alpha+050decd mc=[1.19] ranges=[] entrypoints=1 classes=3935 mcrefs=3
+[2026-12-28 15:16:33.786Z] [INFO] [NexusLoader] SCAN worldedit-bukkit-7.2.20.jar: eco=bukkit id=WorldEdit v=7.2.20+6667-f0f1e66 mc=[1.13] ranges=[] entrypoints=1 classes=3298 mcrefs=185
+[2026-12-28 15:16:33.786Z] [INFO] [NexusLoader] SCAN worldedit-bukkit-7.3.10-beta-01.jar: eco=bukkit id=WorldEdit v=7.3.10-beta-01+cb9fd58 mc=[1.2] ranges=[] entrypoints=1 classes=3170 mcrefs=60
+[2026-12-28 15:16:33.790Z] [INFO] [NexusLoader] MixinGuard: clumps config=clumps.mixins.json priority=1000 targets=2
+[2026-12-28 15:16:33.790Z] [INFO] [NexusLoader] MixinGuard: clumps config=clumps.mixins.json priority=1000 targets=2
+[2026-12-28 15:16:33.790Z] [INFO] [NexusLoader] MixinGuard: clumps config=clumps.mixins.json priority=1000 targets=2
+[2026-12-28 15:16:33.791Z] [INFO] [NexusLoader] MixinGuard: clumps config=clumps.mixins.json priority=1000 targets=2
+[2026-12-28 15:16:33.791Z] [INFO] [NexusLoader] MixinGuard: jade config=jade.mixins.json priority=1000 targets=6
+[2026-12-28 15:16:33.795Z] [INFO] [NexusLoader] MixinGuard: morph config=morph.mixins.json priority=1000 targets=10
+[2026-12-28 15:16:33.799Z] [INFO] [NexusLoader] MixinGuard: alternate-current config=alternate-current.mixins.json priority=1000 targets=4
+[2026-12-28 15:16:33.800Z] [INFO] [NexusLoader] MixinGuard: alternate-current config=alternate-current.mixins.json priority=1000 targets=4
+[2026-12-28 15:16:33.800Z] [INFO] [NexusLoader] MixinGuard: balm config=balm.mixins.json priority=1000 targets=16
+[2026-12-28 15:16:33.829Z] [INFO] [NexusLoader] MixinGuard: balm config=balm.mixins.json priority=1000 targets=19
+[2026-12-28 15:16:33.830Z] [INFO] [NexusLoader] MixinGuard: balm config=balm.neoforge.mixins.json priority=1000 targets=19
+[2026-12-28 15:16:33.835Z] [INFO] [NexusLoader] MixinGuard: create config=create.mixins.json priority=1100 targets=58
+[2026-12-28 15:16:33.839Z] [INFO] [NexusLoader] MixinGuard: create config=create.mixins.json priority=1000 targets=65
+[2026-12-28 15:16:33.840Z] [INFO] [NexusLoader] MixinGuard: dynamic_fps config=dynamic_fps-common.mixins.json priority=1000 targets=12
+[2026-12-28 15:16:33.840Z] [INFO] [NexusLoader] MixinGuard: dynamic_fps config=dynamic_fps-textile.mixins.json priority=1000 targets=2
+[2026-12-28 15:16:33.840Z] [INFO] [NexusLoader] MixinGuard: entityculling config=entityculling.mixins.json priority=1000 targets=12
+[2026-12-28 15:16:33.842Z] [INFO] [NexusLoader] MixinGuard: carpet config=carpet.mixins.json priority=1000 targets=189
+[2026-12-28 15:16:33.844Z] [INFO] [NexusLoader] MixinGuard: carpet config=carpet.mixins.json priority=1000 targets=192
+[2026-12-28 15:16:33.847Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.blockstatecache.mixin.json priority=1000 targets=9
+[2026-12-28 15:16:33.848Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.dedupmultipart.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.848Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.fastmap.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.848Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.mrl.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.848Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.predicates.mixin.json priority=1000 targets=4
+[2026-12-28 15:16:33.848Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.dedupbakedquad.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.849Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.threaddetec.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.849Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.modelsides.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.849Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.fabric.mixin.json priority=1000 targets=1
+[2026-12-28 15:16:33.851Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.blockstatecache.mixin.json priority=1000 targets=9
+[2026-12-28 15:16:33.851Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.dedupmultipart.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.853Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.fastmap.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.853Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.mrl.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.853Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.predicates.mixin.json priority=1000 targets=4
+[2026-12-28 15:16:33.854Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.dedupbakedquad.mixin.json priority=1000 targets=3
+[2026-12-28 15:16:33.854Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.threaddetec.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.855Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.modelsides.mixin.json priority=1000 targets=2
+[2026-12-28 15:16:33.855Z] [INFO] [NexusLoader] MixinGuard: ferritecore config=ferritecore.fabric.mixin.json priority=1000 targets=1
+[2026-12-28 15:16:33.856Z] [INFO] [NexusLoader] MixinGuard: fixture-mixina config=mixina.mixins.json priority=1100 targets=2
+[2026-12-28 15:16:33.856Z] [INFO] [NexusLoader] MixinGuard: fixture-mixinb config=mixinb.mixins.json priority=1200 targets=2
+[2026-12-28 15:16:33.860Z] [INFO] [NexusLoader] MixinGuard: krypton config=krypton.mixins.json priority=1000 targets=18
+[2026-12-28 15:16:33.860Z] [INFO] [NexusLoader] MixinGuard: krypton config=krypton.mixins.json priority=1000 targets=9
+[2026-12-28 15:16:33.860Z] [INFO] [NexusLoader] MixinGuard: lazydfu config=lazydfu.mixins.json priority=1000 targets=1
+[2026-12-28 15:16:33.861Z] [INFO] [NexusLoader] MixinGuard: lithium config=lithium.mixins.json priority=1000 targets=404
+[2026-12-28 15:16:33.862Z] [INFO] [NexusLoader] MixinGuard: lithium config=lithium-fabric.mixins.json priority=1000 targets=11
+[2026-12-28 15:16:33.862Z] [INFO] [NexusLoader] MixinGuard: lithium config=lithium.mixins.json priority=1000 targets=134
+[2026-12-28 15:16:33.863Z] [INFO] [NexusLoader] MixinGuard: lithium config=lithium.mixins.json priority=1000 targets=365
+[2026-12-28 15:16:33.864Z] [INFO] [NexusLoader] MixinGuard: lithium config=lithium.mixins.json priority=1000 targets=359
+[2026-12-28 15:16:33.864Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix.mixins.json priority=1000 targets=10
+[2026-12-28 15:16:33.864Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix-fabric.mixins.json priority=1000 targets=10
+[2026-12-28 15:16:33.864Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix-16.mixins.json priority=1000 targets=10
+[2026-12-28 15:16:33.865Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix-16.mixins.json priority=1000 targets=8
+[2026-12-28 15:16:33.865Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix-fabric.mixins.json priority=1000 targets=8
+[2026-12-28 15:16:33.865Z] [INFO] [NexusLoader] MixinGuard: memoryleakfix config=memoryleakfix.mixins.json priority=1000 targets=8
+[2026-12-28 15:16:33.865Z] [INFO] [NexusLoader] MixinGuard: noisium config=noisium-common.mixins.json priority=1000 targets=6
+[2026-12-28 15:16:33.865Z] [INFO] [NexusLoader] MixinGuard: noisium config=noisium-common.mixins.json priority=1000 targets=6
+[2026-12-28 15:16:33.866Z] [INFO] [NexusLoader] MixinGuard: sodium config=sodium.mixins.json priority=1000 targets=95
+[2026-12-28 15:16:33.866Z] [INFO] [NexusLoader] MixinGuard: sodium config=sodium.mixins.json priority=1000 targets=94
+[2026-12-28 15:16:33.868Z] [INFO] [NexusLoader] MixinGuard: starlight config=starlight.mixins.json priority=1000 targets=14
+[2026-12-28 15:16:33.870Z] [INFO] [NexusLoader] MixinGuard: supplementaries config=supplementaries-common.mixins.json priority=1000 targets=123
+[2026-12-28 15:16:33.871Z] [INFO] [NexusLoader] MixinGuard: supplementaries config=supplementaries.mixins.json priority=1000 targets=23
+[2026-12-28 15:16:33.871Z] [INFO] [NexusLoader] MixinGuard: waystones config=waystones.mixins.json priority=1000 targets=3
+[2026-12-28 15:16:33.872Z] [INFO] [NexusLoader] MixinGuard: waystones config=waystones.mixins.json priority=1000 targets=9
+[2026-12-28 15:16:33.877Z] [INFO] [NexusLoader] CONFLICT-DETECTED: MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|fixture-mixinb,fixture-mixina :: target=net.minecraft.server.MinecraftServer priorities=fixture-mixinb(1200) fixture-mixina(1100) 
+[2026-12-28 15:16:33.877Z] [RESULT] [NexusLoader] MIXIN-MATRIX: 1669 targets, 1 cross-mod conflicts detected (see CONFLICT-*)
+[2026-12-28 15:16:33.878Z] [RESULT] [NexusLoader] CONFLICT-RESOLVED(auto-applied persisted): MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|fixture-mixinb,fixture-mixina -> DISABLE_MIXIN winner=fixture-mixinb
+[2026-12-28 15:16:33.881Z] [RESULT] [NexusLoader] DROPIN-DETECTED: MITE-1.6.4-R196-dropin.jar (no metadata, 2 net/minecraft replacement classes) -> SANDBOX (vanilla classes redirected to host, additive classes isolated
+[2026-12-28 15:16:33.881Z] [INFO] [NexusLoader] DROPIN-PATCH-INTENT (not applied, host integrity preserved): [net/minecraft/client/main/Main.class, net/minecraft/server/MinecraftServer.class]
+[2026-12-28 15:16:33.883Z] [RESULT] [NexusLoader] DROPIN-DETECTED: fixture-dropin.jar (no metadata, 1 net/minecraft replacement classes) -> SANDBOX (vanilla classes redirected to host, additive classes isolated
+[2026-12-28 15:16:33.883Z] [INFO] [NexusLoader] DROPIN-PATCH-INTENT (not applied, host integrity preserved): [net/minecraft/server/MinecraftServer.class]
+[2026-12-28 15:16:33.894Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[2026-12-28 15:16:33.897Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to BTWMod4-B0000003-dropin.jar (legacy API surface + adapters pre-defined)
+[2026-12-28 15:16:33.898Z] [RESULT] [NexusLoader] NEXUS-MOD BTWMod4-B0000003-dropin.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
+Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+Unpacking com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar (libraries:com.google.guava:guava:32.1.2-jre) to libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar
+Unpacking com/mojang/authlib/6.0.54/authlib-6.0.54.jar (libraries:com.mojang:authlib:6.0.54) to libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar
+Unpacking com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar (libraries:com.mojang:brigadier:1.3.10) to libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar
+Unpacking com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar (libraries:com.mojang:datafixerupper:8.0.16) to libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar
+Unpacking com/mojang/logging/1.2.7/logging-1.2.7.jar (libraries:com.mojang:logging:1.2.7) to libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar
+Unpacking commons-io/commons-io/2.15.1/commons-io-2.15.1.jar (libraries:commons-io:commons-io:2.15.1) to libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar
+Unpacking io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar (libraries:io.netty:netty-buffer:4.1.97.Final) to libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+Unpacking io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar (libraries:io.netty:netty-codec:4.1.97.Final) to libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar
+Unpacking io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar (libraries:io.netty:netty-common:4.1.97.Final) to libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar
+Unpacking io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar (libraries:io.netty:netty-handler:4.1.97.Final) to libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar
+Unpacking io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar (libraries:io.netty:netty-resolver:4.1.97.Final) to libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar
+Unpacking io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar (libraries:io.netty:netty-transport:4.1.97.Final) to libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar (libraries:io.netty:netty-transport-classes-epoll:4.1.97.Final) to libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar
+Unpacking io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar (libraries:io.netty:netty-transport-native-unix-common:4.1.97.Final) to libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar
+Unpacking it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar (libraries:it.unimi.dsi:fastutil:8.5.12) to libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar
+Unpacking net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar (libraries:net.java.dev.jna:jna:5.14.0) to libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+Unpacking net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar (libraries:net.java.dev.jna:jna-platform:5.14.0) to libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar
+Unpacking net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar (libraries:net.sf.jopt-simple:jopt-simple:5.0.4) to libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar
+Unpacking org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (libraries:org.apache.commons:commons-lang3:3.14.0) to libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+Unpacking org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-api:2.22.1) to libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-core:2.22.1) to libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1) to libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar
+Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) to libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
+Starting net.minecraft.server.Main
+[2026-12-28 15:16:34.844Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=2994 methods=16052 fields=10993 unmapped=28322 (tsrg=mcp_config_1.16.5.zip)
+[2026-12-28 15:16:34.945Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.16.5->1.21.1 (2994 classes, 16052 methods, 10993 fields)
+[2026-12-28 15:16:35.057Z] [INFO] [NexusLoader] ForgeSrgRemapper: Clumps-6.0.0.28.jar remapped srg->obf(host): 6 classes, 101 ms -> Clumps-6.0.0.28__srg__1.21.1__4992a8d2.jar
+[2026-12-28 15:16:35.058Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[2026-12-28 15:16:35.058Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-6.0.0.28.jar (legacy API surface + adapters pre-defined)
+[2026-12-28 15:16:35.469Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
+[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=99953856)
+[15:16:40] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[15:16:40] [nexus-cmd-bridge/INFO]: [STDOUT]: [NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=99953856)
+[15:16:41] [ServerMain/INFO]: No existing world data, creating new world
+[15:16:41] [ServerMain/ERROR]: No key layers in MapLike[{}]
+[15:16:42] [ServerMain/INFO]: Loaded 1290 recipes
+[15:16:42] [ServerMain/INFO]: Loaded 1399 advancements
+[15:16:43] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:16:43.404Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
+[15:16:43] [ServerMain/INFO]: [STDOUT]: [2026-12-28 15:16:43.432Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
+[15:16:43] [ServerMain/INFO]: [STDOUT]: [NexusLoader] HostWeaver: DedicatedServer instance captured (class=apn)
+[15:16:43] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[15:16:43] [Server thread/INFO]: Loading properties
+[15:16:43] [Server thread/INFO]: Default game type: SURVIVAL
+[15:16:43] [Server thread/INFO]: Generating keypair
+[15:16:43] [Server thread/INFO]: Starting Minecraft server on *:25565
+[15:16:43] [Server thread/INFO]: Using epoll channel type
+[15:16:43] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[15:16:43] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[15:16:43] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[15:16:43] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[15:16:43] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:16:43.792Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[15:16:43] [Server thread/INFO]: Preparing level "world"
+[15:16:43] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:16:43.797Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[15:16:43] [nexus-cmd-bridge/INFO]: [STDOUT]: [2026-12-28 15:16:43.800Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.062Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.068Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.069Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.events.EXPCloneEvent remapped to host namespace
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.094Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.entities.EntityXPOrbBig remapped to host namespace
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.134Z] [INFO] [NexusLoader] NamespaceRemapper: net.minecraftforge.registries.ForgeRegistries remapped to host namespace
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.141Z] [INFO] [NexusLoader] API-DEFINE: net.minecraftforge.registries.ForgeRegistries @ nexus-probe-clumps from jar:file:/home/z/my-project/nexus-baseline/dist/lib/nexus-api.jar!/net/minecraftforge/registries/ForgeRegistries.class remapChanged=true
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.145Z] [INFO] [NexusLoader] NamespaceRemapper: net.minecraftforge.registries.ForgeRegistries$NexusRegistry remapped to host namespace
+[15:16:44] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:44.150Z] [INFO] [NexusLoader] API-DEFINE: net.minecraftforge.registries.ForgeRegistries$NexusRegistry @ nexus-probe-clumps from jar:file:/home/z/my-project/nexus-baseline/dist/lib/nexus-api.jar!/net/minecraftforge/registries/ForgeRegistries$NexusRegistry.class remapChanged=true
+[15:16:44] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[15:16:44] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[15:16:45] [Worker-Main-1/INFO]: Preparing spawn area: 28%
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.547Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=5073 methods=31048 fields=21195 unmapped=27335 (tsrg=mcp_config_1.20.1.zip)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.557Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.21.1 (5073 classes, 31048 methods, 21195 fields)
+[15:16:45] [Server thread/INFO]: Time elapsed: 803 ms
+[15:16:45] [Server thread/INFO]: Done (1.871s)! For help, type "help"
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.695Z] [INFO] [NexusLoader] ForgeSrgRemapper: Clumps-forge-1.20.1-12.0.0.4.jar remapped srg->obf(host): 15 classes, 137 ms -> Clumps-forge-1.20.1-12.0.0.4__srg__1.21.1__8809c7aa.jar
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.698Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.733Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-forge-1.20.1-12.0.0.4.jar (legacy API surface + adapters pre-defined)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.736Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.737Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.749Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDERR]: ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.857Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.860Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.20.2-13.0.0.6.jar (legacy API surface + adapters pre-defined)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.861Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.862Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.875Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.876Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.878Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.20.4-15.0.0.2.jar (legacy API surface + adapters pre-defined)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.878Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.879Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.895Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.898Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.899Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Clumps-neoforge-1.21.1-19.0.0.1.jar (legacy API surface + adapters pre-defined)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.930Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.934Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.Clumps remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.951Z] [INFO] [NexusLoader] NamespaceRemapper: com.blamejared.clumps.ClumpsCommon remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.952Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.958Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to Jade-1.21.1-NeoForge-15.11.0.jar (legacy API surface + adapters pre-defined)
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.960Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=DedicatedServer instance captured at runtime
+[15:16:45] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:45.981Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.util.CommonProxy remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.001Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaCommonRegistration remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.030Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IWailaClientRegistration remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.031Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.platform.PlatformWailaClientRegistration remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.044Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.addon.universal.ItemIterator remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.045Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.addon.universal.ItemIterator$ContainerItemIterator remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.046Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.addon.universal.ItemIterator$SlottedItemIterator remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.071Z] [INFO] [NexusLoader] NamespaceRemapper: net.neoforged.neoforge.entity.PartEntity remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.071Z] [INFO] [NexusLoader] API-DEFINE: net.neoforged.neoforge.entity.PartEntity @ nexus-probe-jade from jar:file:/home/z/my-project/nexus-baseline/dist/lib/nexus-api.jar!/net/neoforged/neoforge/entity/PartEntity.class remapChanged=true
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.072Z] [INFO] [NexusLoader] NamespaceRemapper: snownee.jade.api.IJadeProvider remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.077Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.080Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to MITE-1.6.4-R196-dropin.jar (legacy API surface + adapters pre-defined)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.081Z] [RESULT] [NexusLoader] NEXUS-MOD MITE-1.6.4-R196-dropin.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.242Z] [INFO] [NexusLoader] DependencyMount: declared dep 'crafttweaker' for mekanism not present in batch (no jar mounted)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.245Z] [INFO] [NexusLoader] DependencyMount: declared dep 'curios' for mekanism not present in batch (no jar mounted)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.246Z] [INFO] [NexusLoader] DependencyMount: mekanism bay += jei-1.20.1-forge-15.75.0.244.jar (declared dep 'jei', forge)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.247Z] [INFO] [NexusLoader] DependencyMount: declared dep 'jsonthings' for mekanism not present in batch (no jar mounted)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.248Z] [INFO] [NexusLoader] DependencyMount: declared dep 'wthit' for mekanism not present in batch (no jar mounted)
+[15:16:46] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:46.982Z] [INFO] [NexusLoader] ForgeSrgRemapper: chain built classes=5073 methods=31048 fields=21195 unmapped=27335 (tsrg=mcp_config_1.20.1.zip)
+[15:16:47] [nexus-probes/INFO]: [STDOUT]: [2026-12-28 15:16:47.032Z] [INFO] [NexusLoader] ForgeSrgRemapper chain armed for 1.20.1->1.21.1 (5073 classes, 31048 methods, 21195 fields)
+[15:16:49] [Server thread/INFO]: Stopping server
+[15:16:49] [Server thread/INFO]: Saving players
+[15:16:49] [Server thread/INFO]: Saving worlds

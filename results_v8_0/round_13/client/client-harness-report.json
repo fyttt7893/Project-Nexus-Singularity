@@ -1,0 +1,14 @@
+{
+  "env": "client",
+  "envEvidence": "forced by -Dnexus.side\u003dclient",
+  "forcedSide": "client",
+  "mod": "qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar",
+  "ecosystem": "quilt",
+  "modId": "quilted_fabric_api",
+  "entrypointsMain": [],
+  "entrypointsClient": [],
+  "entrypointsServer": [],
+  "verdict": "RECOGNIZED_ISOLATED",
+  "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+  "sideSelectionNote": "client entrypoints invoked on CLIENT env; server entrypoints skipped (see EntrypointInvoker SIDE log lines)"
+}

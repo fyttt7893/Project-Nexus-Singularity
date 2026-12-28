@@ -1,0 +1,420 @@
+{
+ "rounds": 16,
+ "total_slots": 1168,
+ "functional": 521,
+ "loaded": 0,
+ "failed": 647,
+ "verdict_counts": {
+  "FAILED_DIAGNOSED": 388,
+  "NEXUS_LOADED": 457,
+  "RECOGNIZED_ISOLATED": 224,
+  "ISOLATED_PROBED": 35,
+  "FUNCTIONAL_VERIFIED": 64
+ },
+ "per_round": {
+  "1": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.21.1 proto=767"
+  },
+  "2": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=24w06a proto=1073742000"
+  },
+  "3": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.16.5 proto=754"
+  },
+  "4": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.18.2 proto=758"
+  },
+  "5": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.20.4 proto=765"
+  },
+  "6": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.21.1 proto=767"
+  },
+  "7": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=24w06a proto=1073742000"
+  },
+  "8": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.16.5 proto=754"
+  },
+  "9": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.18.2 proto=758"
+  },
+  "10": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.20.4 proto=765"
+  },
+  "11": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.21.1 proto=767"
+  },
+  "12": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=24w06a proto=1073742000"
+  },
+  "13": {
+   "functional": 32,
+   "loaded": 0,
+   "failed": 41,
+   "total": 73,
+   "host": "host=1.16.5 proto=754"
+  },
+  "14": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.18.2 proto=758"
+  },
+  "15": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.20.4 proto=765"
+  },
+  "16": {
+   "functional": 33,
+   "loaded": 0,
+   "failed": 40,
+   "total": 73,
+   "host": "host=1.21.1 proto=767"
+  }
+ },
+ "heavy_ancient": [
+  {
+   "file": "MITE-1.6.4-R196-dropin.jar",
+   "loader": "forge",
+   "mc": "1.6.4",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "BTWMod4-B0000003-dropin.jar",
+   "loader": "forge",
+   "mc": "1.5.2",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "loader": "forge",
+   "mc": "1.10.2",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "PortalGun-1.12.2-7.1.0.jar",
+   "loader": "forge",
+   "mc": "1.12.2",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "Morph-1.12.2-7.2.1.jar",
+   "loader": "forge",
+   "mc": "1.12.2",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "Morph-1.16.5-10.2.1.jar",
+   "loader": "forge",
+   "mc": "1.16.5",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "SRParasites-1.12.2v1.9.21.jar",
+   "loader": "forge",
+   "mc": "1.12.2",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "TConstruct-1.16.5-3.3.4.335.jar",
+   "loader": "forge",
+   "mc": "1.16.5",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+   "loader": "neoforge",
+   "mc": "1.21.1",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  },
+  {
+   "file": "slimefun-united-4.10-alpha.jar",
+   "loader": "paper",
+   "mc": "1.20.4",
+   "rounds": 16,
+   "functional": 0,
+   "failed": 16,
+   "best": "FAILED"
+  }
+ ],
+ "unique_all_rounds_failed": {
+  "create-1.20.1-6.0.8.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.20.1"
+  },
+  "MITE-1.6.4-R196-dropin.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.6.4"
+  },
+  "BTWMod4-B0000003-dropin.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.5.2"
+  },
+  "PortalGun-1.10.2-6.0.1-fix-1.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.10.2"
+  },
+  "PortalGun-1.12.2-7.1.0.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.12.2"
+  },
+  "Morph-1.12.2-7.2.1.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.12.2"
+  },
+  "Morph-1.16.5-10.2.1.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.16.5"
+  },
+  "SRParasites-1.12.2v1.9.21.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.12.2"
+  },
+  "TConstruct-1.16.5-3.3.4.335.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.16.5"
+  },
+  "Mekanism-1.20.1-10.4.16.80.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.20.1"
+  },
+  "waystones-forge-1.20.1-14.1.21.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.20.1"
+  },
+  "jei-1.20.1-forge-15.75.0.244.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.20.1"
+  },
+  "create-1.21.1-6.0.10.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "create-aeronautics-bundled-1.21.1-1.3.3.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "supplementaries-1.21.1-4.1.9-neoforge.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "Mekanism-1.21.1-10.7.20.86.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "waystones-neoforge-1.21.1-21.1.48.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "starlight-1.1.2+fabric.dbc156f.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.1"
+  },
+  "ferritecore-6.0.1-fabric.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.1"
+  },
+  "lazydfu-0.1.3.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.19.2"
+  },
+  "entityculling-fabric-1.12.3-mc1.20.1.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.1"
+  },
+  "dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.4"
+  },
+  "sodium-fabric-0.5.8+mc1.20.4.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.4"
+  },
+  "fabric-carpet-1.20-1.4.112+v230608.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.1"
+  },
+  "sodium-fabric-0.5.13+mc1.20.1.jar": {
+   "fails": 16,
+   "loader": "quilt",
+   "mc": "1.20.1"
+  },
+  "qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar": {
+   "fails": 16,
+   "loader": "quilt",
+   "mc": "1.20.1"
+  },
+  "ferritecore-6.0.3-fabric.jar": {
+   "fails": 16,
+   "loader": "quilt",
+   "mc": "1.20.4"
+  },
+  "slimefun-united-4.10-alpha.jar": {
+   "fails": 16,
+   "loader": "paper",
+   "mc": "1.20.4"
+  },
+  "worldedit-bukkit-7.3.10-beta-01.jar": {
+   "fails": 16,
+   "loader": "paper",
+   "mc": "1.20.4"
+  },
+  "LuckPerms-Bukkit-5.5.95.jar": {
+   "fails": 48,
+   "loader": "paper",
+   "mc": "1.20.4"
+  },
+  "CoreProtect-CE-25.0.jar": {
+   "fails": 16,
+   "loader": "paper",
+   "mc": "1.21.1"
+  },
+  "worldedit-bukkit-7.2.20.jar": {
+   "fails": 16,
+   "loader": "paper",
+   "mc": "1.18.2"
+  },
+  "balm-forge-1.20.1-7.3.44.jar": {
+   "fails": 16,
+   "loader": "forge",
+   "mc": "1.20.1"
+  },
+  "balm-neoforge-1.21.1-21.0.68.jar": {
+   "fails": 16,
+   "loader": "neoforge",
+   "mc": "1.21.1"
+  },
+  "fixture-dropin.jar": {
+   "fails": 16,
+   "loader": "none",
+   "mc": "pre-classic-era"
+  },
+  "fixture-sharedlib-v1.jar": {
+   "fails": 16,
+   "loader": "none",
+   "mc": "*"
+  },
+  "fixture-sharedlib-v2.jar": {
+   "fails": 16,
+   "loader": "none",
+   "mc": "*"
+  },
+  "fixture-autocontent.jar": {
+   "fails": 16,
+   "loader": "fabric",
+   "mc": "1.20.4"
+  }
+ },
+ "acceptance": {
+  "v8_blocking": {
+   "side_detection_confirmed": true,
+   "base_game_version": true,
+   "no_standalone": true,
+   "spoof_gateway_e2e": true
+  }
+ }
+}

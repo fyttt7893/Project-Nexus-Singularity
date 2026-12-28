@@ -1,0 +1,21 @@
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+(empty response)
+------------------------------------------------------------
+>>> nexus
+(empty response)
+------------------------------------------------------------
+>>> diag
+Unknown or incomplete command, see below for errordiag<--[HERE]
+------------------------------------------------------------
+>>> chunky
+Error executing: chunky (java.lang.NoClassDefFoundError: org/popcraft/chunky/platform/BukkitSender)
+------------------------------------------------------------
+>>> luckperms
+Unknown or incomplete command, see below for errorluckperms<--[HERE]
+------------------------------------------------------------
+>>> serverredirect
+(empty response)
+------------------------------------------------------------
