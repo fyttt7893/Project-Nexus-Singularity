@@ -53,6 +53,19 @@ public final class MixinSupport {
             return;
         }
         booted = true;
+        // v9 真实修复（fat-jar selftest 两次运行真实堆栈驱动）：
+        // MixinEnvironment 的「当前环境兼容级别」在 mixin.env.compatLevel 未显式
+        // 设置时默认 JAVA_13，而内核自有配置 nexus.mixins.json 声明 JAVA_17 ->
+        // MixinConfig 直接抛 MixinInitialisationError: Error initialising mixin
+        // config nexus.mixins.json（DEBUG 行："Compatibility level JAVA_17 ... is
+        // higher than the maximum level supported ... (JAVA_13)"）。
+        // 修复：内核启动前显式钉住当前环境级别为 JAVA_17（sponge-mixin 0.8.7
+        // 枚举面上限 JAVA_25，JAVA_17 为字节码层面的安全下限）；用户显式配置优先。
+        if (System.getProperty("mixin.env.compatLevel") == null) {
+            System.setProperty("mixin.env.compatLevel", "JAVA_17");
+            NexusLogger.info("mixin.env.compatLevel pinned to JAVA_17 "
+                    + "(kernel boot requirement, user override respected)");
+        }
         try {
             System.setProperty("mixin.bootstrapService", "nexus.mixin.NexusServiceBootstrap");
             System.setProperty("mixin.service", "nexus.mixin.NexusMixinService");

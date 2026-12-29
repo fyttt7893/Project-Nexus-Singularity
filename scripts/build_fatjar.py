@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""build_fatjar.py — v9 目标5：构建自包含 nexus-loader-fat.jar。
+
+将 dist/nexus-loader.jar（agent 本体）与 dist/lib/*.jar（全部运行时依赖）解包
+合并为单一可执行 jar：
+  - 排除签名文件（META-INF/*.SF *.RSA *.DSA）与各依赖的 MANIFEST.MF
+    （未排除会导致 SecurityException：签名对不上合并后的内容）
+  - 排除 module-info.class 与 META-INF/versions/**（非模块 jar 中的碎片）
+  - META-INF/services/** 逐文件「追加 + 去重」合并（ServiceLoader 正确性）
+  - 保留 agent 清单（Premain-Class / Agent-Class / Main-Class=SelfTest），
+    使 fat jar 同时可作 -javaagent 注入与 java -jar 自测运行
+
+用法: python3 scripts/build_fatjar.py <repo_root>
+输出: <root>/dist/nexus-loader-fat.jar
+"""
+import os
+import sys
+import zipfile
+
+
+def merge(repo_root: str) -> str:
+    dist = os.path.join(repo_root, "dist")
+    loader_jar = os.path.join(dist, "nexus-loader.jar")
+    lib_dir = os.path.join(dist, "lib")
+    out_jar = os.path.join(dist, "nexus-loader-fat.jar")
+    if not os.path.isfile(loader_jar):
+        raise SystemExit("FATAL: dist/nexus-loader.jar missing (run build.sh first)")
+
+    def is_excluded(name: str) -> bool:
+        if name.endswith("/"):
+            return True
+        if name in ("META-INF/MANIFEST.MF", "module-info.class"):
+            return True
+        top, _, rest = name.partition("/")
+        if top != "META-INF":
+            return False
+        rest = rest.upper()
+        if rest.endswith((".SF", ".RSA", ".DSA")):
+            return True
+        return rest.startswith("VERSIONS/")
+
+    services = {}   # service file name -> set(lines)
+    entries = {}    # entry name -> bytes (first writer wins, agent jar 优先)
+    class_count = 0
+
+    def absorb(path: str) -> None:
+        nonlocal class_count
+        with zipfile.ZipFile(path) as z:
+            for info in z.infolist():
+                name = info.filename
+                if is_excluded(name):
+                    continue
+                data = z.read(info)
+                if name.startswith("META-INF/services/") and not name.endswith("/"):
+                    lines = {ln for ln in data.decode("utf-8", "replace").splitlines()
+                             if ln.strip() and not ln.startswith("#")}
+                    merged = services.setdefault(name, set())
+                    before = len(merged)
+                    merged.update(lines)
+                    if len(merged) != before:
+                        print(f"   services-merge: {name} (+{len(merged) - before} providers)")
+                    continue
+                if name in entries:
+                    continue  # 重复资源以 agent jar 为准（首个吸收者）
+                entries[name] = data
+                if name.endswith(".class"):
+                    class_count += 1
+
+    print(f"   absorbing: {os.path.basename(loader_jar)} (agent classes)")
+    absorb(loader_jar)
+    libs = sorted(f for f in os.listdir(lib_dir) if f.endswith(".jar"))
+    for lib in libs:
+        print(f"   absorbing: lib/{lib}")
+        absorb(os.path.join(lib_dir, lib))
+
+    # agent 清单直接复用（Premain/Agent/Main-Class 已在 build.sh [5/6] 写入）
+    with zipfile.ZipFile(loader_jar) as z:
+        manifest = z.read("META-INF/MANIFEST.MF")
+
+    with zipfile.ZipFile(out_jar, "w", zipfile.ZIP_DEFLATED) as out:
+        out.writestr("META-INF/MANIFEST.MF", manifest)
+        for name in sorted(entries):
+            out.writestr(name, entries[name])
+        for name, lines in sorted(services.items()):
+            out.writestr(name, "\n".join(sorted(lines)) + "\n")
+
+    size = os.path.getsize(out_jar)
+    print(f"   fat jar: {out_jar}")
+    print(f"   classes merged: {class_count}, service files: {len(services)}, "
+          f"size: {size / 1048576:.1f} MB")
+    if class_count < 8000:
+        raise SystemExit(f"FATAL: fat jar suspiciously small ({class_count} classes) - aborting")
+    return out_jar
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        raise SystemExit("usage: build_fatjar.py <repo_root>")
+    merge(sys.argv[1])
+    print("FAT JAR OK")

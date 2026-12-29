@@ -3,7 +3,22 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-JDK="${JDK:-/home/z/my-project/jdk17/jdk-17.0.21.1+2}"
+# v9 修复：JDK 探测（旧路径硬编码已失效——环境 JDK 位置随沙箱变化）。
+# 顺序：$JDK 环境变量 -> 仓库约定 tools/jdk21 -> 历史路径 -> PATH 上的 javac。
+if [ -z "${JDK:-}" ]; then
+  for __cand in "$ROOT/tools/jdk21" "/home/z/my-project/tools/jdk21" \
+                "/home/z/my-project/jdk17/jdk-17.0.21.1+2" /usr/lib/jvm/*; do
+    if [ -x "${__cand%/}/bin/javac" ]; then JDK="${__cand%/}"; break; fi
+  done
+fi
+if [ -z "${JDK:-}" ] && command -v javac >/dev/null 2>&1; then
+  JDK="$(dirname "$(dirname "$(command -v javac)")")"
+fi
+if [ ! -x "$JDK/bin/javac" ]; then
+  echo "FATAL: no JDK with javac found (set JDK=/path/to/jdk)" >&2
+  exit 1
+fi
+echo "   JDK: $JDK ($("$JDK/bin/javac" -version 2>&1))"
 LIB="$ROOT/lib"
 DIST="$ROOT/dist"
 BUILD="$ROOT/build"
@@ -32,11 +47,22 @@ if [ ! -s "$LIB/sponge-mixin.jar" ]; then
   echo "   -> $MIXVER"
   curl -fsSL -o "$LIB/sponge-mixin.jar" "$FABRIC_MAVEN/net/fabricmc/sponge-mixin/$MIXVER/sponge-mixin-$MIXVER.jar"
 fi
+# v9 修复：fabric-loader 版本必须落 sidecar（lib/fabric-loader.version）。
+# 旧逻辑：jar manifest 无 Implementation-Version -> 安装器清单回退 "1.0.0" 假坐标
+# -> dist/maven 发布 fabric-loader-1.0.0.jar -> 远端 404。真实版本自 jar 内
+# fabric.mod.json 的 version 字段提取（或 meta.fabricmc.net 下载时直接记录）。
 if [ ! -s "$LIB/fabric-loader.jar" ]; then
   echo "   net.fabricmc:fabric-loader (latest stable)"
   FLVER=$(curl -fsSL "https://meta.fabricmc.net/v2/versions/loader" | python3 -c "import json,sys;d=json.load(sys.stdin);print(next(v['version'] for v in d if v.get('stable')))")
   echo "   -> $FLVER"
   curl -fsSL -o "$LIB/fabric-loader.jar" "$FABRIC_MAVEN/net/fabricmc/fabric-loader/$FLVER/fabric-loader-$FLVER.jar"
+  printf '%s' "$FLVER" > "$LIB/fabric-loader.version"
+elif [ ! -s "$LIB/fabric-loader.version" ]; then
+  FLVER=$(unzip -p "$LIB/fabric-loader.jar" fabric.mod.json | python3 -c "import json,sys;print(json.load(sys.stdin)['version'])")
+  printf '%s' "$FLVER" > "$LIB/fabric-loader.version"
+  echo "   fabric-loader (cached) real version: $FLVER"
+else
+  echo "   fabric-loader (cached) version: $(cat "$LIB/fabric-loader.version")"
 fi
 if [ ! -s "$LIB/tiny-remapper.jar" ]; then
   echo "   net.fabricmc:tiny-remapper (latest release)"
@@ -207,6 +233,16 @@ TABLE = {
     "adventure-text.jar":  ("net.kyori", "adventure-text-serializer-plain", NEXUS, "4.17.0"),
 }
 
+def sidecar_version(fname):
+    """v9：下载期落盘的真实版本 sidecar（lib/<artifact>.version）优先于 manifest。"""
+    sc = os.path.join(root, "lib", fname.replace(".jar", ".version"))
+    if os.path.isfile(sc):
+        ver = open(sc).read().strip()
+        if ver:
+            return ver
+    return None
+
+
 def jar_version(path, fallback):
     try:
         with __import__("zipfile").ZipFile(path) as zf:
@@ -229,7 +265,11 @@ for fname in sorted(os.listdir(os.path.join(root, "dist", "lib"))):
     group, artifact, repo, ver = entry
     p = os.path.join(root, "dist", "lib", fname)
     if ver is None:
-        ver = jar_version(p, "1.0.0")
+        # v9：sidecar（真实版本） -> jar manifest -> 显式失败（绝不发布 1.0.0 假坐标）
+        ver = sidecar_version(fname) or jar_version(p, None)
+        if ver is None:
+            raise SystemExit("FATAL: cannot resolve real version of %s "
+                             "(no sidecar, no manifest Implementation-Version)" % fname)
     coord = "%s:%s:%s" % (group, artifact, ver)
     sha = sha1(p)
     size = os.path.getsize(p)
@@ -356,4 +396,19 @@ cp "$ROOT/dist/nexus-loader.jar" "$UPATH"
   -C "$INST_BUILD" .
 sha1sum "$DIST/nexus-installer.jar" | cut -c1-40
 echo "   installer: $DIST/nexus-installer.jar"
-echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar + $DIST/nexus-installer.jar"
+
+# v9：剔除 dist/maven 中 fabric-loader 的历史假版本目录（1.0.0 从未存在于
+# maven.fabricmc.net——远端解析必 404 的根因），只保留 sidecar 记录的真实版本。
+FLVER_REAL="$(cat "$LIB/fabric-loader.version")"
+for stale in "$ROOT"/dist/maven/net/fabricmc/fabric-loader/*/; do
+  stale_name="$(basename "$stale")"
+  if [ "$stale_name" != "$FLVER_REAL" ]; then
+    echo "   removing stale fake fabric-loader version dir: $stale_name"
+    rm -rf "$stale"
+  fi
+done
+
+echo "== [8/8] Fat Jar: 自包含 nexus-loader-fat.jar（agent + 全部运行时依赖合并）"
+python3 "$ROOT/scripts/build_fatjar.py" "$ROOT"
+
+echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar + $DIST/nexus-installer.jar + $DIST/nexus-loader-fat.jar"
