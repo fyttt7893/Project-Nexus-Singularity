@@ -211,4 +211,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7673 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28311 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7673 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28318 |
