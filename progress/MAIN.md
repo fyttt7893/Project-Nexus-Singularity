@@ -76,3 +76,18 @@ python3 tools/ast_analyzer.py src && python3 tools/stub_eraser.py && python3 too
 - 家族变化：NCNFE 24→0（根除）；ICCE 1→0；Clumps 全五宿主修复（VE 主靶根除）；SRParasites 全五宿主修复
 - 新暴露：NSME 11→15、NSFE 1→5、ITE 16→22、VE 2→3（继承链通过后 mod 走深撞 SRG 成员映射/跨版本形变层）
 - 下一迭代：T3-P SRG 成员映射运行时生效链路（T3-O 静态修复已入库但运行时 TranslationEngine 集成待查）+ ITE 根因再细分
+
+## T3-P 战果（2026-12-31 17:11，572813a）
+- jarjar 内嵌提取扫描（14 嵌套库）+ mezzdev 白名单（67 类入 jar）+ balm 闭包雪崩根除（net/blay09 白名单回退——balm/waystones 是语料 mod，依赖 stage 才是正解）
+- inheritance 产物 docs 双写（沙箱 build/ 异步清理对抗）+ 门禁 6 读 docs 副本
+- BUILD OK / REVIEW 6:6 / SELFTEST ALL PASS / 五宿主双端 HOST_OK 全准
+- BOTH_FAIL 维持 45（mezzdev 桩入 jar 但运行时仍 CNFE——加载深因待挖）
+
+## T3-Q 攻击计划（下一迭代，按优先级）
+1. **mezzdev 桩运行时 CNFE 深挖**：桩在 nexus-loader.jar（67 类）但 jei 槽仍报缺——抓 jei 槽完整堆栈（results/dual_end/work/*/nexus-report.json），判：extras 真类优先失败 vs 桩解析路径缺失（NexusClassLoader 桥接域顺序）
+2. **依赖 stage（F6 根治）**：dual_end runner 的 stage 段（python 内嵌 ~L214）加 mods.toml/fabric.mod.json 依赖解析——waystones 槽同批装 balm-forge jar（语料池查 modId 映射）；16 槽 plan.json 的 modset 依赖闭包
+3. **NSME 15+ITE 根因 7（SRG 成员映射运行时）**：T3-O 静态修复已入库（回测 92.6% 改写率）但双端仍 NSME——查 TranslationEngine/NexusKernel 的 ForgeSrgRemapper 调用链是否真正启用（grep NexusKernel:704 调用点 + 运行时日志 remapper 命中计数）
+4. **NSFE 5**：字段映射（T3-O 修复的 v1/v2 字段 desc）运行时同链路
+5. **VE 3 新形态**：FullCanteenItemPredicate（Mekanism，Bad return type，跨命名空间 class_5819/RandomSource）——考虑 class_5819 与 RandomSource 的桥接统一
+6. **白名单净空后的 261 kept 面回归**：Clumps/SRParasites 十槽修复不回退（family_delta 哨兵）
+- 每步完成立即 commit+push（红线 4）；T3-A 工具链现状：javac 编译命令在 progress/T3-A.md 重放节

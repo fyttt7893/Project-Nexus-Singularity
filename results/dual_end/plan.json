@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T16:39:38+00:00",
+ "generatedAt": "2026-12-31T17:11:38+00:00",
  "hosts": [
   "1.16.5",
   "1.18.2",
@@ -192,7 +192,7 @@
   },
   "loaderJar": {
    "path": "dist/nexus-loader.jar",
-   "bytes": 1853799
+   "bytes": 1896084
   },
   "clientJar": {
    "path": "versions/1.20.4/client-1.20.4.jar",

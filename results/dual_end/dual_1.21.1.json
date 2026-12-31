@@ -1,6 +1,6 @@
 {
  "host": "1.21.1",
- "generatedAt": "2026-12-31T16:43:26+00:00",
+ "generatedAt": "2026-12-31T17:15:27+00:00",
  "slots": 16,
  "modsetSource": "quota:round_v4_01.json (前 16 槽)",
  "loaderJar": "dist/nexus-loader.jar",
@@ -116,7 +116,7 @@
    {
     "file": "jei-1.20.1-forge-15.75.0.244.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoClassDefFoundError: net/mezzdev/config/api/Configs | nexus-probe-jei//mezz.jei.common.config.ServerConfig.register(ServerConfig.java:25) | nexus-probe-jei//mezz.jei.forge.config.ServerConfig.register(ServerConfig.java:18) <- java.lang.ClassNotFoundException: net.mezzdev.config.api.Configs (nexus bay nexus-probe-jei: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | "
+    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:72) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NullPointerException: Cannot invoke \"net.mezzdev.config.api.IConfigRegistration.createServerSchemaBuilder(String, String)\" because the return value of \"net.mezzdev.config.api.Configs.forMod(String)\" is null | nexus-probe-jei//mezz.jei.common.config.ServerConfig.register(ServerConfig.java:26) | nexus-probe-jei//mezz.jei.forge.config.ServerConfig.register(ServerConfig.java:18) | "
    }
   ]
  },
@@ -264,7 +264,7 @@
     "exitCode": 1,
     "envClient": true,
     "crashed": false,
-    "diagnostic": "mezz.jei.forge.JustEnoughItems -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NoClassDefFoundError: net/mezzdev/config/api/Configs | client-harness-jei//mezz.jei.common.config.ServerConfig.register(ServerConfig.java:25) | client-harness-jei//mezz.jei.forge.config.ServerConfig.register(ServerConfig.java:18) <- java.lang.ClassNotFoundException: net.mezzdev.config.api.Configs (nexus bay client-harness-jei: not in own jars, kernel chain, or host loader) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)",
+    "diagnostic": "mezz.jei.forge.JustEnoughItems -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:72) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NullPointerException: Cannot invoke \"net.mezzdev.config.api.IConfigRegistration.createServerSchemaBuilder(String, String)\" because the return value of \"net.mezzdev.config.api.Configs.forMod(String)\" is null | client-harness-jei//mezz.jei.common.config.ServerConfig.register(ServerConfig.java:26) | client-harness-jei//mezz.jei.forge.config.ServerConfig.register(ServerConfig.java:18)",
     "harnessDir": "client/16"
    }
   ],
