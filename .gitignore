@@ -41,3 +41,10 @@ nexus-embedded/
 # v8: 整合包二进制（mrpack + 内层 mods 可由 manifest 经 Modrinth 重取）
 modpacks/*/
 !modpacks/manifest.json
+
+# v9.1: 语料重建产物（recon 脚本可重建）与瞬态文件
+data/version_manifest.json
+data/plugin_recon/
+data/fetch.lock
+data/fetch.pid
+data/fetch_plugins.pid

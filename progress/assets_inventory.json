@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-31T12:41:02.902998+00:00",
+  "host_jars": {
+    "1.16.5": {
+      "path": "versions/1.16.5/server-1.16.5.jar",
+      "exists": true,
+      "bytes": 37962360,
+      "sha1_ok": true
+    },
+    "1.18.2": {
+      "path": "versions/1.18.2/server-1.18.2.jar",
+      "exists": true,
+      "bytes": 46592587,
+      "sha1_ok": true
+    },
+    "1.20.4": {
+      "path": "versions/1.20.4/server-1.20.4.jar",
+      "exists": true,
+      "bytes": 49150256,
+      "sha1_ok": true
+    },
+    "1.21.1": {
+      "path": "versions/1.21.1/server-1.21.1.jar",
+      "exists": true,
+      "bytes": 51627615,
+      "sha1_ok": true
+    },
+    "24w06a": {
+      "path": "versions/24w06a/server-24w06a.jar",
+      "exists": true,
+      "bytes": 50140129,
+      "sha1_ok": true
+    },
+    "client_1.20.4": {
+      "path": "versions/1.20.4/client-1.20.4.jar",
+      "exists": true,
+      "bytes": 24445539,
+      "sha1_ok": true
+    }
+  },
+  "version_manifest": true,
+  "mod_corpus_count": 75,
+  "plugin_corpus_count": 60,
+  "modpacks": 3,
+  "fetch_started": true,
+  "fetch_completed": true,
+  "fetch_log": "data/fetch_assets.log",
+  "fetch_pid_file": "data/fetch.pid",
+  "stage_stats": {
+    "host": {
+      "files": 16,
+      "bytes": 260656172
+    },
+    "mods": {
+      "files": 75,
+      "bytes": 270027497
+    },
+    "plugins": {
+      "files": 62,
+      "bytes": 249924345
+    },
+    "modpacks": {
+      "files": 64,
+      "bytes": 505184956
+    },
+    "mappings": {
+      "files": 22,
+      "bytes": 111644477
+    },
+    "total": {
+      "files": 239,
+      "bytes": 1397550839
+    }
+  },
+  "modpacks_downloaded": [
+    "create-aeronautics",
+    "fabulously-optimized",
+    "the-pixelmon-modpack"
+  ],
+  "gaps": [
+    "recon_small_plugins.py 小插件子语料为空：javap 半装（binary 存在但缺 lib/server/libjvm.so，-version 失败）——空扫描会自删下载物，脚本已改为功能性探测并在 javap 不可用时 SKIP；JDK 完整后可 `bash scripts/fetch_deps_and_assets.sh --only plugins` 重跑补齐（注意：其 >300KB/无 bukkit 引用的候选会被该脚本按设计过滤删除）",
+    "16 个点名整合包中 13 个 Modrinth 不可得（CurseForge 独占，如 RLCraft/ATM9/ATM10/SevTech 等）——与上一波 fetch 相同的既定结果；可下载的 3 个（fabulously-optimized / create-aeronautics / the-pixelmon-modpack）已全部拉取"
+  ],
+  "preserved_assets_untouched": {
+    "data/heavy_pool": "8 个重型远古模组（MITE/BTW/PortalGun×2/Morph×2/SRParasites/slimefun），53MB",
+    "data/component_pool": "上一波 244MB 组件池（未被本轮触碰）",
+    "dist/fixtures": "7 个场景 fixture jar（build 产物，在位）"
+  }
+}

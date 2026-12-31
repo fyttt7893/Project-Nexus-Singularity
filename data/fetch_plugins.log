@@ -1,0 +1,86 @@
+[2026-12-31T12:50:46Z] FETCH ====== NexusLoader V9.1 资产重拉（ROOT=/home/z/my-project/nexus-baseline）======
+[2026-12-31T12:50:46Z] FETCH 参数：only=plugins  budget=1200MB  force=0
+[2026-12-31T12:50:46Z] FETCH 网络预检：piston-meta 可达
+[2026-12-31T12:50:47Z] FETCH 网络预检：Modrinth 可达
+[2026-12-31T12:50:47Z] FETCH 跳过阶段 [host]（--only 未选）
+[2026-12-31T12:50:47Z] FETCH 跳过阶段 [mods]（--only 未选）
+[2026-12-31T12:50:47Z] FETCH ====== 阶段 [plugins] Bukkit 插件语料（recon_plugins.py / recon_small_plugins.py -> data/plugin_recon/）======
+total hits: 19949
+slug                     file                                              bytes  mcver        main
+itemswapper              itemswapperplugin-0.2.1-SNAPSHOT.jar               7168  None         dev.tr7zw.itemswapperplugin.ItemSwapperPlugin
+skippy-pearls            SkippyPearls-1.1.0.0.jar                           7261  None         io.github.derexxd.skippyPearls.SkippyPearls
+veinminer-enchantment    veinminer-enchant-2.14.1+1.21.1.jar               23718  None         de.miraculixx.veinminerEnchant.paper.VeinminerEnchantment
+common-network           common-networking-paper-26.4.1-1.1.1.jar          24003  None         commonnetwork.CommonNetworkPaper
+swinging-lanterns        swinginglanterns-paper-1.0.1.jar                  26111  None         dev.rilith.swinginglanterns.paper.SwingingLanternsPaper
+osc-dp                   OrbitalStrikeCannon-7.0.jar                       36035  None         com.orbitalstrike.plugin.OrbitalStrikePlugin
+string-dupers-return     StringDupersReturn-1.0.15.jar                     36929  None         dev.novinity.stringDupersReturn.StringDupersReturn
+voicemessages            voicemessages-paper-1.0.14.jar                    41641  None         ru.dimaskama.voicemessages.paper.VoiceMessagesPaper
+armor-stand-arms         armor-stand-arms-v2.7.3-paper.jar                 45630  None         
+no-enderman-grief        no-enderman-grief-v3.1.2-paper.jar                48317  None         
+lmd                      LetMeDespawn-1.26.10.3.jar                        58746  None         com.frikinjay.letmedespawn.LetMeDespawnPlugin
+villager-in-a-bucket     VillagerInABukkit-paper-1.6.4.jar                 64440  None         com.imjustdoom.villagerinabucket.VillagerInABucket
+legacyfreecam            legacyfreecam-paper-2.0.0.jar                     64487  None         com.pulse.legacyfreecam.bukkit.LegacyFreecamPlugin
+voxelmap-updated         voxelmap-paper-26.3-1.17.0.jar                    68887  None         com.mamiyaotaru.voxelmap.paper.VoxelmapPaperPlugin
+server-redirect          ServerRedirect-Plugin-1.4.3.jar                   76840  None         net.kaikk.mc.serverredirect.bukkit.ServerRedirect
+chunkyborder             ChunkyBorder-Paper-1.2.89.jar                    124138  None         org.popcraft.chunkyborder.ChunkyBorderPaper
+buildpaste               BuildPaste_Plugin-1.17.1-26.3v2.1.0.jar          178546  None         de.mistrx.buildpaste.main.Main
+clickvillagers           ClickVillagers-paper-1.6.4.jar                   262828  None         de.clickism.clickvillagers.ClickVillagers
+advanced-backups         AdvancedBackups-spigot-1.21-3.7.1.jar            328561  None         computer.heather.AdvancedBackups.AdvancedBackups
+viarewind                ViaRewind-5.0.1-SNAPSHOT.jar                     350612  None         com.viaversion.viarewind.BukkitPlugin
+chunky                   Chunky-Paper-1.5.123.jar                         405400  None         org.popcraft.chunky.ChunkyPaper
+calcmod                  calcmod-1.6.0+paper.26.3.jar                     423063  None         net.jsa2025.calcmod.CalcMod
+zannaghs-armor-hider     armor-hider-paper-0.17.0+paper.jar               500607  None         de.zannagh.armorhider.paper.ArmorHiderPlugin
+chunksmith               chunksmith-5.1.0+26.x-plugin.jar                 637517  None         com.kishku7.chunksmith.ChunksmithBukkit
+tps-hud                  tps-hud-2.0.0+26.2.jar                           692667  None         me.obsilabor.tpshud.server.TpsHudPaperServer
+simple-voice-chat        voicechat-bukkit-2.6.28.jar                      899751  None         de.maxhenkel.voicechat.Voicechat
+patpat                   patpat-plugin-1.2.5.jar                         1117042  None         net.lopymine.patpat.plugin.PatPatPlugin
+placeholderapi           PlaceholderAPI-2.12.3.jar                       1160690  None         "me.clip.placeholderapi.PlaceholderAPIPlugin"
+worldguard               worldguard-bukkit-7.0.22.jar                    1201738  None         com.sk89q.worldguard.bukkit.WorldGuardPlugin
+veinminer                veinminer-paper-2.14.1.jar                      1320322  None         de.miraculixx.veinminer.Veinminer
+viabackwards             ViaBackwards-5.13.3-SNAPSHOT.jar                1450157  None         com.viaversion.viabackwards.BukkitPlugin
+luckperms                LuckPerms-Bukkit-5.5.95.jar                     1509558  None         me.lucko.luckperms.bukkit.loader.BukkitLoaderPlugin
+infinite-villager-trading instantrestock_2.6.8.jar                        1516895  None         me.spartacus04.instantrestock.InstantRestock
+lifestealz               lifestealz-2.21.1.jar                           1555504  None         com.zetaplugins.lifestealz.LifeStealZ
+mclogs                   mclogs-bukkit-26.4-3.4.0-all.jar                1587223  None         gs.mclo.MclogsBukkitPlugin
+fancyholograms           FancyHolograms-3.0.0-SNAPSHOT.106.jar           2196027  None         com.fancyinnovations.fancyholograms.main.FancyHologramsPlugi
+invsee-plus-plus         InvSee++.jar                                    2541683  None         com.janboerman.invsee.spigot.InvseePlusPlus
+journeymap               journeymap-paper-26.4.1-6.0.13.jar              2753398  None         commonnetwork.CommonNetworkPaper
+custom-player-models     CustomPlayerModels-Paper-0.6.28a.jar            2881149  None         com.tom.cpm.paper.CPMPaperPlugin
+emotecraft               emotecraft-paper-for-MC26.1-26.4-3.6.0-b.bui    3068113  None         io.github.kosmx.emotes.bukkit.BukkitWrapper
+mob-heads                mob-heads-v5.5.1-paper.jar                      3567626  None         
+multiverse-core          multiverse-core-5.9.1-pre.jar                   4648758  None         org.mvplugins.multiverse.core.MultiverseCore
+essentialsx              EssentialsX-2.22.1.jar                          4825842  None         com.earth2me.essentials.Essentials
+vexbot                   vexbot-paper-3.4.24+paper-mc26.4.jar            4967986  None         vexbot.paper.VexBotPaper
+packetevents             packetevents-spigot-2.15.1.jar                  5982960  None         io.github.retrooper.packetevents.PacketEventsPlugin
+viaversion               ViaVersion-5.13.3-SNAPSHOT.jar                  6615867  None         com.viaversion.viaversion.ViaVersionPlugin
+bluemap                  bluemap-5.31-spigot.jar                         7224779  None         de.bluecolored.bluemap.bukkit.BukkitPlugin
+fancynpcs                FancyNpcs-2.13.1.jar                            7570518  None         de.oliver.fancynpcs.FancyNpcs
+worldedit                worldedit-bukkit-7.4.7-beta-01.jar              8028931  None         com.sk89q.worldedit.bukkit.WorldEditPlugin
+skinsrestorer            SkinsRestorer.jar                               8127194  None         net.skinsrestorer.bukkit.SRBukkitBootstrap
+tab-was-taken            TAB v6.3.0.jar                                  8344558  None         me.neznamy.tab.platforms.bukkit.BukkitTAB
+voxy-server-side         voxy-server-side-paper.jar                      8511196  None         dev.vox.lss.paper.LSSPaperPlugin
+plasmo-voice             PlasmoVoice-Paper-2.2.2.jar                     9025126  None         su.plo.voice.paper.PaperVoiceLoader
+discordsrv               DiscordSRV-Build-1.30.6.jar                    10656522  None         github.scarsz.discordsrv.DiscordSRV
+dynmap                   Dynmap-3.7-beta-8-spigot.jar                   11659463  None         org.dynmap.bukkit.DynmapPlugin
+terra                    Terra-bukkit-6.6.6-BETA+451683aff-shaded.jar   11891809  None         "com.dfsek.terra.bukkit.TerraBukkitPlugin"
+grimac                   grimac-bukkit-2.3.76-6fa07ea.jar               13379529  None         ac.grim.grimac.platform.bukkit.GrimACBukkitLoaderPlugin
+coreprotect              CoreProtect-CE-25.0.jar                        14177875  None         net.coreprotect.CoreProtect
+fastasyncworldedit       FastAsyncWorldEdit-Paper-2.16.3.jar            15214397  None         com.sk89q.worldedit.bukkit.WorldEditPlugin
+geyser                   Geyser-Spigot.jar                              54199879  None         org.geysermc.geyser.platform.spigot.GeyserSpigotPlugin
+
+saved: /home/z/my-project/nexus-baseline/data/plugin_recon/candidates.json
+[2026-12-31T12:50:50Z] FETCH recon_plugins.py 完成
+[2026-12-31T12:50:50Z] FETCH 运行 recon_small_plugins.py（javap=/home/z/my-project/jdk21/bin/javap，模块级 monkeypatch 注入路径，不改源文件）
+rmotd                      RMotd-Bukkit-4.0.jar                               7499B  bukkit类=14
+pv-addon-broadcast         pv-addon-broadcast-1.1.1.jar                      60259B  bukkit类=1
+
+saved small_candidates.json; 最小面候选:
+  pv-addon-broadcast 1 ['org/bukkit/plugin/java/JavaPlugin."<init>"']
+  rmotd 14 ['org/bukkit/Bukkit.getPluginManager', 'org/bukkit/command/CommandSender\n', 'org/bukkit/command/CommandSender.isOp', 'org/bukkit/command/CommandSender.sendMessage', 'org/bukkit/command/PluginCommand.setExecutor', 'org/bukkit/configuration/file/FileConfiguration.getBoolean', 'org/bukkit/configuration/file/FileConfiguration.getString', 'org/bukkit/configuration/file/FileConfiguration.getStringList', 'org/bukkit/configuration/file/FileConfiguration.save', 'org/bukkit/configuration/file/FileConfiguration.set', 'org/bukkit/configuration/file/YamlConfiguration.loadConfiguration', 'org/bukkit/event/server/ServerListPingEvent.setMotd', 'org/bukkit/plugin/PluginManager.registerEvents', 'org/bukkit/plugin/java/JavaPlugin."<init>"']
+[2026-12-31T12:51:01Z] FETCH recon_small_plugins.py 完成
+[2026-12-31T12:51:01Z] FETCH 阶段 [plugins] 落盘小计：64 个文件，249993388 字节（239MB）
+[2026-12-31T12:51:01Z] FETCH 跳过阶段 [modpacks]（--only 未选）
+[2026-12-31T12:51:01Z] FETCH 跳过阶段 [mappings]（--only 未选）
+[2026-12-31T12:51:01Z] FETCH ====== 资产重拉总耗时 14s；失败阶段：无 ======
+[2026-12-31T12:51:01Z] FETCH 阶段 [TOTAL] 落盘小计：241 个文件，1397619880 字节（1.4GB）
+[2026-12-31T12:51:01Z] FETCH 全部所选阶段完成（ASSETS READY）

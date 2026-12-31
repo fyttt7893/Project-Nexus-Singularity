@@ -28,6 +28,7 @@ import nexus.net.NexusChannels;
  *   toggle <modId>       启用/禁用组件（config/nexus-mods.json，下次启动生效）
  *   override <jar> <eco> <mc>   手动标记版本/加载器（<jar>.nexus-override，下次启动生效）
  *   diag                 诊断（环境/侧别/通道/注册表指纹/冲突矩阵）
+ *   gui                  F3 四标签页 GUI 无头渲染（PNG 落盘 dist/gui，打印路径与字节数）
  *   mixin list [modId]   混入矩阵
  *   mixin disable <modId> <config>   禁用冲突 mixin（持久化，F4 手动接管）
  *   mixin enable <modId> <config>    重新启用
@@ -103,6 +104,8 @@ public final class NexusMenu {
                         : override(parts[1], parts[2], parts[3]);
             case "diag":
                 return diagnostics();
+            case "gui":
+                return guiRender();
             case "mixin":
                 return mixinCommand(parts);
             case "channels":
@@ -118,7 +121,7 @@ public final class NexusMenu {
 
     private static String help() {
         return "NexusMenu commands: mods | toggle <modId> | override <jar> <eco> <mc> | "
-                + "diag | mixin list [modId] | mixin disable <modId> <config> | "
+                + "diag | gui | mixin list [modId] | mixin disable <modId> <config> | "
                 + "mixin enable <modId> <config> | channels | conflicts | help";
     }
 
@@ -218,6 +221,31 @@ public final class NexusMenu {
         sb.append("auto-content: ").append(nexus.translate.ContentInjector.describeMap())
                 .append('\n');
         return sb.toString();
+    }
+
+    // ---------- v9：F3 GUI 无头渲染 ----------
+
+    /**
+     * nexus gui：GuiNexusConfig.build() 四标签页无头渲染，PNG 落盘 dist/gui
+     * （目录不存在则创建）；打印每张 PNG 的路径与字节数。
+     */
+    private static String guiRender() {
+        try {
+            Path outDir = home.resolve("dist").resolve("gui");
+            Files.createDirectories(outDir);
+            List<Path> pngs = nexus.gui.GuiNexusConfig.build().renderEachTab(outDir);
+            StringBuilder sb = new StringBuilder("Nexus GUI rendered ")
+                    .append(pngs.size()).append(" tab PNG(s) to ").append(outDir).append(":\n");
+            for (Path p : pngs) {
+                long bytes = Files.isRegularFile(p) ? Files.size(p) : -1L;
+                sb.append("  ").append(p).append(" (").append(bytes).append(" bytes)\n");
+                NexusLogger.result("NEXUS-MENU-GUI: " + p + " (" + bytes + " bytes)");
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            NexusLogger.warn("NEXUS-MENU-GUI: render failed: " + t);
+            return "gui render failed: " + t;
+        }
     }
 
     // ---------- mixin control ----------

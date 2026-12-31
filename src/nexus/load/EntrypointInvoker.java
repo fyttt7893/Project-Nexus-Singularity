@@ -258,19 +258,17 @@ public final class EntrypointInvoker {
                 }
                 if (quiltInit != null) {
                     Class<?> containerClass = quiltInit.getParameterTypes()[0];
+                    // V9（T2-E）Quilt 垫片：留痕 + 语义默认值，绝不抛 UOE。
+                    // 历史根因：v3-v8 的裸代理对 id() 之外的任何方法（metadata()/
+                    // getRootPaths()/…）一律抛 UnsupportedOperationException，
+                    // Quilt 模组在 onInitialize(ModContainer) 内首次触碰容器即瞬崩。
+                    // 现按 V9 共享契约引用 nexus.runtime.BehaviorProbe（全 no-throw）：
+                    // record("nexus.load.EntrypointInvoker.quiltModContainer", …) 留痕后
+                    // 返回 instance()/typedDefault() 语义默认值。
                     Object container = java.lang.reflect.Proxy.newProxyInstance(
                             containerClass.getClassLoader(), new Class[] {containerClass},
-                            (proxy, method, args) -> {
-                                if (method.getName().equals("id")) {
-                                    return artifact.modId;
-                                }
-                                if (method.getDeclaringClass() == Object.class) {
-                                    return method.getName().equals("hashCode")
-                                            ? System.identityHashCode(proxy) : null;
-                                }
-                                throw new UnsupportedOperationException(
-                                        "Quilt ModContainer shim: " + method.getName() + " not provided");
-                            });
+                            (proxy, method, args) ->
+                                    quiltContainerInvoke(artifact, proxy, method, args));
                     quiltInit.invoke(instance, container);
                     invoked++;
                     notes.add(entry + " -> QSL ModInitializer.onInitialize(ModContainer) OK");
@@ -288,6 +286,98 @@ public final class EntrypointInvoker {
         boolean anyFailure = notes.stream().anyMatch(n -> n.contains("failed"));
         return new ProbeResult(anyFailure ? CompatVerdict.ISOLATED_PROBED : CompatVerdict.NEXUS_LOADED,
                 String.join("; ", notes));
+    }
+
+    /**
+     * V9（T2-E）：Quilt ModContainer 垫片回调 —— 留痕 + 语义默认值，绝不抛 UOE。
+     *
+     * 语义分层：
+     *  - id()：真实 modId（真实数据，非垫片）；
+     *  - Object 方法：hashCode/equals/toString 常规语义；
+     *  - 其余方法：nexus.runtime.BehaviorProbe.record("nexus.load.
+     *    EntrypointInvoker.quiltModContainer", 方法名->返回类型) 留痕后返回
+     *    instance()/typedDefault() 语义默认值（全 no-throw 契约）。
+     */
+    private static Object quiltContainerInvoke(ModArtifact artifact, Object proxy,
+            Method method, Object[] args) {
+        String name = method.getName();
+        if (name.equals("id")) {
+            return artifact.modId;
+        }
+        if (method.getDeclaringClass() == Object.class) {
+            if (name.equals("hashCode")) {
+                return System.identityHashCode(proxy);
+            }
+            if (name.equals("equals")) {
+                return proxy == args[0];
+            }
+            if (name.equals("toString")) {
+                return "NexusQuiltModContainer(" + artifact.modId + ")";
+            }
+        }
+        try {
+            nexus.runtime.BehaviorProbe.record(
+                    "nexus.load.EntrypointInvoker.quiltModContainer",
+                    name + " -> " + method.getReturnType().getName());
+        } catch (Throwable probeDown) {
+            // 契约上 record 全 no-throw；此 catch 仅为极端防御（探针缺失/早期阶段），
+            // 绝不改变垫片行为（仍返回语义默认值）。
+            nexus.core.NexusLogger.warn("BehaviorProbe.record unavailable on Quilt shim: "
+                    + probeDown.getClass().getSimpleName());
+        }
+        return quiltShimDefault(method.getReturnType());
+    }
+
+    /**
+     * V9：返回类型的语义默认值。
+     * 主径 typedDefault()（原生/包装零值、零长数组、List/Set/Map 空集合、
+     * Optional.empty、其余类型内部本身会委托 instance() 反射尽力构造）；
+     * 兜底径 instance()；契约上全 no-throw，双重 catch 后最终退 null
+     * （引用类型 null 即 ABSENT 语义默认值，绝不抛）。
+     * 原生类型本地零值兜底：代理层对原生返回 null 会直接 NPE，违反绝不抛铁律。
+     */
+    private static Object quiltShimDefault(Class<?> type) {
+        if (type == void.class) {
+            return null;
+        }
+        Object v = null;
+        try {
+            v = nexus.runtime.BehaviorProbe.typedDefault(type);
+        } catch (Throwable primaryDown) {
+            try {
+                v = nexus.runtime.BehaviorProbe.instance(type);
+            } catch (Throwable downToo) {
+                v = null;
+            }
+        }
+        if (v != null || !type.isPrimitive()) {
+            return v;
+        }
+        if (type == boolean.class) {
+            return Boolean.FALSE;
+        }
+        if (type == byte.class) {
+            return (byte) 0;
+        }
+        if (type == short.class) {
+            return (short) 0;
+        }
+        if (type == int.class) {
+            return Integer.valueOf(0);
+        }
+        if (type == long.class) {
+            return Long.valueOf(0L);
+        }
+        if (type == float.class) {
+            return Float.valueOf(0f);
+        }
+        if (type == double.class) {
+            return Double.valueOf(0d);
+        }
+        if (type == char.class) {
+            return Character.valueOf('\0');
+        }
+        return Integer.valueOf(0);
     }
 
     /** 字段/方法引用持有的初始化器真实调用（onInitialize / onServerStartup / accept 形态探测）。 */

@@ -9,74 +9,250 @@ import org.bukkit.plugin.messaging.Messenger;
 import org.bukkit.scheduler.BukkitScheduler;
 import org.bukkit.World;
 
-/** Bukkit 静态门面（转发到当前 Server 实例）。 */
+import nexus.runtime.BehaviorProbe;
+
+/**
+ * Bukkit 静态门面（转发到当前 Server 实例）。
+ *
+ * V9.1 行为化契约（UOE 消灭三连之 1）：
+ *  - setServer：历史 UnsupportedOperationException 是 LuckPerms / WorldEdit 家族
+ *    重型插件瞬崩根因之一。真实 Bukkit 的语义边界是"运行期不可重绑"（状态非法）
+ *    而非"操作不受支持"，故改抛 IllegalStateException；以 null 调用保持历史
+ *    复位语义（自测/卸载路径，复位后可重新绑定）。
+ *  - 其余成员按项目行为化惯例：{@code BehaviorProbe.record("org.bukkit.Bukkit.方法", "签名")}
+ *    留痕后转发已绑定 Server；未绑定或转发失败退语义默认值（typedDefault：
+ *    String 返 null 即 ABSENT、集合返不可变空集合、int 返 0；getLogger 例外地
+ *    返回真实可用 Logger——插件早期 getLogger().info(...) 直接可用，不 NPE 瞬崩）。
+ *    全链 no-throw，插件早期触碰任何成员均不再瞬崩。
+ *  - getServer 与 setServer 配对 → 状态化（Bukkit 全静态门面，状态字段亦 static）。
+ */
 public final class Bukkit {
 
-    private static Server server;
+    /** 已绑定 Server（getServer 的状态化后端；仅 setServer 写入）。 */
+    private static Server __nexus_server;
 
     private Bukkit() {
     }
 
+    /**
+     * 绑定底层 Server 实现。
+     *
+     * 已绑定非 null 实例后再次以非 null 调用属运行期重绑，抛
+     * IllegalStateException（真实 Bukkit 同边界，历史为 UOE——瞬崩根因）；
+     * 以 null 调用保持历史复位语义，复位后允许重新绑定。
+     */
     public static void setServer(Server s) {
-        if (server != null && s != null) {
-            throw new UnsupportedOperationException("Cannot redefine server implementation");
+        if (__nexus_server != null && s != null) {
+            BehaviorProbe.record("org.bukkit.Bukkit.setServer",
+                    "(Lorg/bukkit/Server;)V :: rebind rejected (ISE)");
+            throw new IllegalStateException("Bukkit.setServer: server implementation "
+                    + "cannot be rebound at runtime (already bound)");
         }
-        server = s;
+        BehaviorProbe.record("org.bukkit.Bukkit.setServer",
+                "(Lorg/bukkit/Server;)V :: bound=" + (s != null));
+        __nexus_server = s;
     }
 
+    /** 当前绑定的 Server（状态化读取；未绑定时为 null——ABSENT 语义）。 */
     public static Server getServer() {
-        return server;
+        return __nexus_server;
     }
 
     public static String getName() {
-        return server.getName();
+        BehaviorProbe.record("org.bukkit.Bukkit.getName", "()Ljava/lang/String;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getName();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getName",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(String.class);
     }
 
     public static String getVersion() {
-        return server.getVersion();
+        BehaviorProbe.record("org.bukkit.Bukkit.getVersion", "()Ljava/lang/String;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getVersion();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getVersion",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(String.class);
     }
 
     public static String getBukkitVersion() {
-        return server.getBukkitVersion();
+        BehaviorProbe.record("org.bukkit.Bukkit.getBukkitVersion", "()Ljava/lang/String;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getBukkitVersion();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getBukkitVersion",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(String.class);
     }
 
+    /**
+     * 服务器 Logger。转发已绑定 Server；未绑定时返回真实可用的
+     * "Bukkit" Logger（语义默认值——重型插件初始化期最先触碰的成员之一，
+     * 返回 null 会在随后的 info(...) 调用上 NPE 瞬崩）。
+     */
     public static Logger getLogger() {
-        return server.getLogger();
+        BehaviorProbe.record("org.bukkit.Bukkit.getLogger", "()Ljava/util/logging/Logger;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getLogger();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getLogger",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        try {
+            return Logger.getLogger("Bukkit");
+        } catch (Throwable t) {
+            return BehaviorProbe.typedDefault(Logger.class);
+        }
     }
 
     public static PluginManager getPluginManager() {
-        return server.getPluginManager();
+        BehaviorProbe.record("org.bukkit.Bukkit.getPluginManager", "()Lorg/bukkit/plugin/PluginManager;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getPluginManager();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getPluginManager",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(PluginManager.class);
     }
 
     public static BukkitScheduler getScheduler() {
-        return server.getScheduler();
+        BehaviorProbe.record("org.bukkit.Bukkit.getScheduler", "()Lorg/bukkit/scheduler/BukkitScheduler;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getScheduler();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getScheduler",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(BukkitScheduler.class);
     }
 
     public static Messenger getMessenger() {
-        return server.getMessenger();
+        BehaviorProbe.record("org.bukkit.Bukkit.getMessenger", "()Lorg/bukkit/plugin/messaging/Messenger;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getMessenger();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getMessenger",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(Messenger.class);
     }
 
+    /** 在线玩家集合。未绑定时语义默认值为不可变空集合（无在线玩家）。 */
     public static java.util.Collection<? extends Player> getOnlinePlayers() {
-        return server.getOnlinePlayers();
+        BehaviorProbe.record("org.bukkit.Bukkit.getOnlinePlayers", "()Ljava/util/Collection;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getOnlinePlayers();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getOnlinePlayers",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
+    /** 按名查玩家。未命中/未绑定为 null（ABSENT——与真实 API 的"无此玩家"语义一致）。 */
     public static Player getPlayer(String name) {
-        return server.getPlayer(name);
+        BehaviorProbe.record("org.bukkit.Bukkit.getPlayer", "(Ljava/lang/String;)Lorg/bukkit/entity/Player;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getPlayer(name);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getPlayer",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(Player.class);
     }
 
+    /** 按 UUID 查玩家。未命中/未绑定为 null（ABSENT）。 */
     public static Player getPlayer(java.util.UUID uuid) {
-        return server.getPlayer(uuid);
+        BehaviorProbe.record("org.bukkit.Bukkit.getPlayer", "(Ljava/util/UUID;)Lorg/bukkit/entity/Player;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getPlayer(uuid);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getPlayer",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(Player.class);
     }
 
     public static ConsoleCommandSender getConsoleSender() {
-        return server.getConsoleSender();
+        BehaviorProbe.record("org.bukkit.Bukkit.getConsoleSender",
+                "()Lorg/bukkit/command/ConsoleCommandSender;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getConsoleSender();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getConsoleSender",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(ConsoleCommandSender.class);
     }
 
+    /** 全服广播；返回值为收件人数。未绑定时语义默认值为 0（零收件人）。 */
     public static int broadcastMessage(String message) {
-        return server.broadcastMessage(message);
+        BehaviorProbe.record("org.bukkit.Bukkit.broadcastMessage", "(Ljava/lang/String;)I");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.broadcastMessage(message);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.broadcastMessage",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        Integer d = BehaviorProbe.typedDefault(Integer.class);
+        return d != null ? d.intValue() : 0;
     }
 
+    /** 世界列表。未绑定时语义默认值为不可变空列表（无世界）。 */
     public static java.util.List<World> getWorlds() {
-        return server.getWorlds();
+        BehaviorProbe.record("org.bukkit.Bukkit.getWorlds", "()Ljava/util/List;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getWorlds();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getWorlds",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(java.util.List.class);
     }
 }

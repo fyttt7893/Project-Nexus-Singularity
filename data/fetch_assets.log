@@ -1,0 +1,277 @@
+[2026-12-31T12:32:14Z] FETCH ====== NexusLoader V9.1 资产重拉（ROOT=/home/z/my-project/nexus-baseline）======
+[2026-12-31T12:32:14Z] FETCH 参数：only=全部（host mods plugins modpacks mappings）  budget=1200MB  force=0
+[2026-12-31T12:32:14Z] FETCH 网络预检：piston-meta 可达
+[2026-12-31T12:32:14Z] FETCH 网络预检：Modrinth 可达
+[2026-12-31T12:32:14Z] FETCH ====== 阶段 [host] 宿主版本资产（清单 + 5×server jar + 客户端 version json + 1.20.4 client jar）======
+[2026-12-31T12:32:14Z] FETCH 拉取版本清单 -> data/version_manifest_v2.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  276k  100  276k    0     0  1140k      0 --:--:-- --:--:-- --:--:-- 1137k
+VERSION-JSON 1.16.5 -> data/version_details/1.16.5.json (29287B)
+VERSION-JSON 1.18.2 -> data/version_details/1.18.2.json (30533B)
+VERSION-JSON 1.20.4 -> data/version_details/1.20.4.json (35078B)
+VERSION-JSON 1.21.1 -> data/version_details/1.21.1.json (38472B)
+VERSION-JSON 24w06a -> data/version_details/24w06a.json (38162B)
+HOST-PLAN 6 entries (5 server + 1 client)
+[2026-12-31T12:32:15Z] FETCH 下载 server 1.16.5 -> versions/1.16.5/server-1.16.5.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 98 36.2M   98 35.8M    0     0  41.5M      0 --:--:-- --:--:-- --:--:-- 41.4M100 36.2M  100 36.2M    0     0  41.8M      0 --:--:-- --:--:-- --:--:-- 41.8M
+[2026-12-31T12:32:16Z] FETCH OK server 1.16.5（37962360B，SHA1 校验通过）
+[2026-12-31T12:32:16Z] FETCH 下载 server 1.18.2 -> versions/1.18.2/server-1.18.2.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 73 44.4M   73 32.4M    0     0  33.6M      0  0:00:01 --:--:--  0:00:01 33.6M100 44.4M  100 44.4M    0     0  34.3M      0  0:00:01  0:00:01 --:--:-- 34.3M
+[2026-12-31T12:32:18Z] FETCH OK server 1.18.2（46592587B，SHA1 校验通过）
+[2026-12-31T12:32:18Z] FETCH 下载 server 1.20.4 -> versions/1.20.4/server-1.20.4.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  2 46.8M    2 1110k    0     0  1772k      0  0:00:27 --:--:--  0:00:27 1771k 13 46.8M   13 6294k    0     0  3887k      0  0:00:12  0:00:01  0:00:11 3887k 18 46.8M   18 8678k    0     0  3315k      0  0:00:14  0:00:02  0:00:12 3314k 52 46.8M   52 24.4M    0     0  6908k      0  0:00:06  0:00:03  0:00:03 6907k 75 46.8M   75 35.2M    0     0  7815k      0  0:00:06  0:00:04  0:00:02 7815k100 46.8M  100 46.8M    0     0  9504k      0  0:00:05  0:00:05 --:--:-- 10.3M
+[2026-12-31T12:32:23Z] FETCH OK server 1.20.4（49150256B，SHA1 校验通过）
+[2026-12-31T12:32:23Z] FETCH 下载 server 1.21.1 -> versions/1.21.1/server-1.21.1.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 76 49.2M   76 37.6M    0     0  72.5M      0 --:--:-- --:--:-- --:--:-- 72.4M100 49.2M  100 49.2M    0     0  73.9M      0 --:--:-- --:--:-- --:--:-- 73.9M
+[2026-12-31T12:32:23Z] FETCH OK server 1.21.1（51627615B，SHA1 校验通过）
+[2026-12-31T12:32:23Z] FETCH 下载 server 24w06a -> versions/24w06a/server-24w06a.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0 47.8M    0  112k    0     0  38646      0  0:21:37  0:00:02  0:21:35 38643  0 47.8M    0  307k    0     0  80318      0  0:10:24  0:00:03  0:10:21 80317  0 47.8M    0  472k    0     0  99566      0  0:08:23  0:00:04  0:08:19 99555 16 47.8M   16 8192k    0     0  1211k      0  0:00:40  0:00:06  0:00:34 1473k 16 47.8M   16 8224k    0     0  1096k      0  0:00:44  0:00:07  0:00:37 1553k 16 47.8M   16 8256k    0     0  1056k      0  0:00:46  0:00:07  0:00:39 1682k 17 47.8M   17 8649k    0     0   970k      0  0:00:50  0:00:08  0:00:42 1669k 33 47.8M   33 16.0M    0     0  1565k      0  0:00:31  0:00:10  0:00:21 2839k 33 47.8M   33 16.0M    0     0  1444k      0  0:00:33  0:00:11  0:00:22 1788k 33 47.8M   33 16.1M    0     0  1387k      0  0:00:35  0:00:11  0:00:24 1878k 34 47.8M   34 16.6M    0     0  1326k      0  0:00:36  0:00:12  0:00:24 1745k 50 47.8M   50 24.0M    0     0  1735k      0  0:00:28  0:00:14  0:00:14 3037k 50 47.8M   50 24.0M    0     0  1638k      0  0:00:29  0:00:15  0:00:14 1804k 50 47.8M   50 24.3M    0     0  1563k      0  0:00:31  0:00:15  0:00:16 1857k 52 47.8M   52 25.0M    0     0  1523k      0  0:00:32  0:00:16  0:00:16 1855k 66 47.8M   66 32.0M    0     0  1801k      0  0:00:27  0:00:18  0:00:09 2948k 66 47.8M   66 32.0M    0     0  1732k      0  0:00:28  0:00:18  0:00:10 1724k 67 47.8M   67 32.2M    0     0  1664k      0  0:00:29  0:00:19  0:00:10 1745k 68 47.8M   68 32.8M    0     0  1614k      0  0:00:30  0:00:20  0:00:10 1781k 83 47.8M   83 40.0M    0     0  1846k      0  0:00:26  0:00:22  0:00:04 2854k 83 47.8M   83 40.0M    0     0  1781k      0  0:00:27  0:00:23  0:00:04 1705k 84 47.8M   84 40.2M    0     0  1723k      0  0:00:28  0:00:23  0:00:05 1688k 84 47.8M   84 40.4M    0     0  1668k      0  0:00:29  0:00:24  0:00:05 1685k100 47.8M  100 47.8M    0     0  1949k      0  0:00:25  0:00:25 --:--:-- 3569k
+[2026-12-31T12:32:49Z] FETCH OK server 24w06a（50140129B，SHA1 校验通过）
+[2026-12-31T12:32:49Z] FETCH 下载 client 1.20.4 -> versions/1.20.4/client-1.20.4.jar
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 23.3M  100 23.3M    0     0  55.1M      0 --:--:-- --:--:-- --:--:-- 55.2M
+[2026-12-31T12:32:49Z] FETCH OK client 1.20.4（24445539B，SHA1 校验通过）
+[2026-12-31T12:32:49Z] FETCH 阶段 [host] 下载统计：成功 6 / 跳过 0 / 失败 0
+[2026-12-31T12:32:49Z] FETCH 阶段 [host] 落盘小计：13 个文件，260656172 字节（249MB）
+[2026-12-31T12:32:49Z] FETCH ====== 阶段 [mods] 模组语料（64 槽位池 + heavy_pool 提取 + balm 依赖 -> data/components/）======
+[MOD]   ok  clumps                     forge     1.16.5  -> Clumps-6.0.0.28.jar
+[MOD]   ok  spark                      forge     1.16.5  -> spark-1.9.1-forge.jar
+[MOD]   ok  spark                      forge     1.19.2  -> spark-1.10.37-forge.jar
+[MOD]   ok  clumps                     forge     1.20.1  -> Clumps-forge-1.20.1-12.0.0.4.jar
+[MOD]   ok  appleskin                  forge     1.20.1  -> appleskin-forge-mc1.20.1-2.5.1.jar
+[MOD]   ok  spark                      forge     1.20.4  -> spark-1.10.58-forge.jar
+[MOD]   ok  jade                       forge     1.20.4  -> Jade-1.20.4-forge-13.2.1.jar
+[MOD]   ok  create                     forge     1.20.1  -> create-1.20.1-6.0.8.jar
+[MOD]   ok  tinkers-construct          forge     1.16.5  -> TConstruct-1.16.5-3.3.4.335.jar
+[MOD]   ok  mekanism                   forge     1.20.1  -> Mekanism-1.20.1-10.4.16.80.jar
+[MOD]   ok  waystones                  forge     1.20.1  -> waystones-forge-1.20.1-14.1.21.jar
+[MOD]   ok  supplementaries            forge     1.20.1  -> supplementaries-1.20-3.1.45-forge.jar
+[MOD]   ok  jei                        forge     1.20.1  -> jei-1.20.1-forge-15.75.0.244.jar
+[MOD]   ok  patchouli                  forge     1.20.1  -> Patchouli-1.20.1-85-FORGE.jar
+[MOD]   ok  clumps                     neoforge  1.20.2  -> Clumps-neoforge-1.20.2-13.0.0.6.jar
+[MOD]   ok  spark                      neoforge  1.20.4  -> spark-1.10.61-neoforge.jar
+[MOD]   ok  clumps                     neoforge  1.21.1  -> Clumps-neoforge-1.21.1-19.0.0.1.jar
+[MOD]   ok  create                     neoforge  1.21.1  -> create-1.21.1-6.0.10.jar
+[MOD]   ok  create-aeronautics         neoforge  1.21.1  -> create-aeronautics-bundled-1.21.1-1.3.3.jar
+[MOD]   ok  curios                     neoforge  1.21.1  -> curios-neoforge-9.6.1+1.21.1.jar
+[MOD]   ok  jade                       neoforge  1.21.1  -> Jade-1.21.1-NeoForge-15.11.0.jar
+[MOD]   ok  architectury-api           neoforge  1.21.1  -> architectury-13.0.12-neoforge.jar
+[MOD]   ok  appleskin                  neoforge  1.21.1  -> appleskin-neoforge-mc1.21-3.0.9.jar
+[MOD]   ok  cloth-config               neoforge  1.21.1  -> cloth-config-15.0.166-neoforge.jar
+[MOD]   ok  spark                      neoforge  1.21.1  -> spark-1.10.124-neoforge.jar
+[MOD]   ok  supplementaries            neoforge  1.21.1  -> supplementaries-1.21.1-4.1.10-neoforge.jar
+[MOD]   ok  patchouli                  neoforge  1.21.1  -> Patchouli-1.21.1-93-NEOFORGE.jar
+[MOD]   ok  mekanism                   neoforge  1.21.1  -> Mekanism-1.21.1-10.7.20.86.jar
+[MOD]   ok  waystones                  neoforge  1.21.1  -> waystones-neoforge-1.21.1-21.1.48.jar
+[MOD]   ok  clumps                     neoforge  1.20.4  -> Clumps-neoforge-1.20.4-15.0.0.2.jar
+[MOD]   ok  memoryleakfix              fabric    1.16.5  -> memoryleakfix-fabric-pre1.17-1.1.5.jar
+[MOD]   ok  carpet                     fabric    1.16.5  -> fabric-carpet-1.16.5-1.4.44+v210714.jar
+[MOD]   ok  lithium                    fabric    1.16.5  -> lithium-fabric-mc1.16.5-0.6.6.jar
+[MOD]   ok  lithium                    fabric    1.20.4  -> lithium-fabric-mc1.20.4-0.12.1.jar
+[MOD]   ok  krypton                    fabric    1.20.1  -> krypton-0.2.3.jar
+[MOD]   ok  starlight                  fabric    1.20.1  -> starlight-1.1.2+fabric.dbc156f.jar
+[MOD]   ok  ferrite-core               fabric    1.20.1  -> ferritecore-6.0.1-fabric.jar
+[MOD]   ok  lazydfu                    fabric    1.19.2  -> lazydfu-0.1.3.jar
+[MOD]   ok  entityculling              fabric    1.20.1  -> entityculling-fabric-1.12.3-mc1.20.1.jar
+[MOD]   ok  c2me-fabric                fabric    1.20.1  -> c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar
+[MOD]   ok  dynamic-fps                fabric    1.20.4  -> dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar
+[MOD]   ok  sodium                     fabric    1.20.4  -> sodium-fabric-0.5.8+mc1.20.4.jar
+[MOD]   ok  memoryleakfix              fabric    1.20.4  -> memoryleakfix-fabric-1.17+-1.1.5.jar
+[MOD]   ok  noisium                    fabric    1.20.4  -> noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar
+[MOD]   ok  carpet                     fabric    1.20.1  -> fabric-carpet-1.20-1.4.112+v230608.jar
+[MOD]   ok  krypton                    fabric    1.21.1  -> krypton-0.2.8.jar
+[MOD]   ok  noisium                    quilt     1.20.1  -> noisium-fabric-2.3.0+mc1.20-1.20.1.jar
+[MOD]   ok  sodium                     quilt     1.20.1  -> sodium-fabric-0.5.13+mc1.20.1.jar
+[MOD]   ok  indium                     quilt     1.20.1  -> indium-1.0.36+mc1.20.1.jar
+[MOD]   ok  qsl                        quilt     1.20.1  -> qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar
+[MOD]   ok  lithium                    quilt     1.20.1  -> lithium-fabric-mc1.20.1-0.11.4.jar
+[MOD]   ok  alternate-current          quilt     1.20.1  -> alternate-current-mc1.20-1.9.0.jar
+[MOD]   ok  ferrite-core               quilt     1.20.4  -> ferritecore-6.0.3-fabric.jar
+[MOD]   ok  indium                     quilt     1.20.4  -> indium-1.0.31+mc1.20.4.jar
+[MOD]   ok  lithium                    quilt     1.21.1  -> lithium-fabric-0.15.4+mc1.21.1.jar
+[MOD]   ok  alternate-current          quilt     1.21.1  -> alternate-current-mc1.21-1.9.0.jar
+[MOD]   ok  chunky                     paper     1.18.2  -> Chunky-1.3.146.jar
+[MOD]   ok  server-redirect            spigot    1.16.5  -> ServerRedirect-Plugin-1.4.3.jar
+[MOD]   ok  worldedit                  paper     1.20.4  -> worldedit-bukkit-7.3.10-beta-01.jar
+[MOD]   ok  coreprotect                paper     1.20.4  -> CoreProtect-CE-25.0.jar
+[MOD]   ok  luckperms                  paper     1.20.4  -> LuckPerms-Bukkit-5.5.95.jar
+[MOD]   ok  chunky                     paper     1.20.4  -> Chunky-1.3.146.jar
+[MOD]   ok  coreprotect                paper     1.21.1  -> CoreProtect-CE-25.0.jar
+[MOD]   ok  worldedit                  paper     1.21.1  -> worldedit-bukkit-7.3.10-beta-01.jar
+[MOD]   ok  luckperms                  paper     1.21.1  -> LuckPerms-Bukkit-5.5.95.jar
+[MOD]   ok  chunky                     paper     1.21.1  -> Chunky-Bukkit-1.4.40.jar
+[MOD]   ok  literally-nothing          paper     1.21.1  -> Literally-Nothing.jar
+[MOD]   ok  worldedit                  paper     1.18.2  -> worldedit-bukkit-7.2.20.jar
+[MOD]   ok  discordsrv                 paper     1.18.2  -> DiscordSRV-Build-1.30.6.jar
+[MOD]   ok  luckperms                  paper     1.18.2  -> LuckPerms-Bukkit-5.5.95.jar
+[HEAVY]  ok  MITE-1.6.4-R196.zip                        -> MITE-1.6.4-R196-dropin.jar (heavy-pool+extracted)
+[HEAVY]  ok  BTWMod4-B0000003.zip                       -> BTWMod4-B0000003-dropin.jar (heavy-pool+extracted)
+[HEAVY]  ok  PortalGun-1.10.2-6.0.1-fix-1.jar           -> PortalGun-1.10.2-6.0.1-fix-1.jar (heavy-pool)
+[HEAVY]  ok  PortalGun-1.12.2-7.1.0.jar                 -> PortalGun-1.12.2-7.1.0.jar (heavy-pool)
+[HEAVY]  ok  Morph-1.12.2-7.2.1.jar                     -> Morph-1.12.2-7.2.1.jar (heavy-pool)
+[HEAVY]  ok  Morph-1.16.5-10.2.1.jar                    -> Morph-1.16.5-10.2.1.jar (heavy-pool)
+[HEAVY]  ok  SRParasites-1.12.2v1.9.21.jar              -> SRParasites-1.12.2v1.9.21.jar (heavy-pool)
+[HEAVY]  ok  slimefun-united-4.10-alpha.jar             -> slimefun-united-4.10-alpha.jar (heavy-pool)
+[DEP]   balm forge     1.20.1  -> balm-forge-1.20.1-7.3.44.jar
+[DEP]   balm neoforge  1.21.1  -> balm-neoforge-1.21.1-21.0.68.jar
+MODS-STAGE ok=78 none=0 fail=0（唯一拉取目标 70）
+[2026-12-31T12:34:12Z] FETCH 阶段 [mods] fetch_round_v8 语料拉取退出码 0
+[2026-12-31T12:34:12Z] FETCH 阶段 [mods] 场景 fixture 在位：dist/fixtures/fixture-*.jar ×7（预期 7；缺失需跑 build.sh 重建）
+[2026-12-31T12:34:12Z] FETCH 阶段 [mods] 落盘小计：75 个文件，270027497 字节（258MB）
+[2026-12-31T12:34:12Z] FETCH ====== 阶段 [plugins] Bukkit 插件语料（recon_plugins.py / recon_small_plugins.py -> data/plugin_recon/）======
+total hits: 19949
+slug                     file                                              bytes  mcver        main
+itemswapper              itemswapperplugin-0.2.1-SNAPSHOT.jar               7168  None         dev.tr7zw.itemswapperplugin.ItemSwapperPlugin
+skippy-pearls            SkippyPearls-1.1.0.0.jar                           7261  None         io.github.derexxd.skippyPearls.SkippyPearls
+veinminer-enchantment    veinminer-enchant-2.14.1+1.21.1.jar               23718  None         de.miraculixx.veinminerEnchant.paper.VeinminerEnchantment
+common-network           common-networking-paper-26.4.1-1.1.1.jar          24003  None         commonnetwork.CommonNetworkPaper
+swinging-lanterns        swinginglanterns-paper-1.0.1.jar                  26111  None         dev.rilith.swinginglanterns.paper.SwingingLanternsPaper
+osc-dp                   OrbitalStrikeCannon-7.0.jar                       36035  None         com.orbitalstrike.plugin.OrbitalStrikePlugin
+string-dupers-return     StringDupersReturn-1.0.15.jar                     36929  None         dev.novinity.stringDupersReturn.StringDupersReturn
+voicemessages            voicemessages-paper-1.0.14.jar                    41641  None         ru.dimaskama.voicemessages.paper.VoiceMessagesPaper
+armor-stand-arms         armor-stand-arms-v2.7.3-paper.jar                 45630  None         
+no-enderman-grief        no-enderman-grief-v3.1.2-paper.jar                48317  None         
+lmd                      LetMeDespawn-1.26.10.3.jar                        58746  None         com.frikinjay.letmedespawn.LetMeDespawnPlugin
+villager-in-a-bucket     VillagerInABukkit-paper-1.6.4.jar                 64440  None         com.imjustdoom.villagerinabucket.VillagerInABucket
+legacyfreecam            legacyfreecam-paper-2.0.0.jar                     64487  None         com.pulse.legacyfreecam.bukkit.LegacyFreecamPlugin
+voxelmap-updated         voxelmap-paper-26.3-1.17.0.jar                    68887  None         com.mamiyaotaru.voxelmap.paper.VoxelmapPaperPlugin
+server-redirect          ServerRedirect-Plugin-1.4.3.jar                   76840  None         net.kaikk.mc.serverredirect.bukkit.ServerRedirect
+chunkyborder             ChunkyBorder-Paper-1.2.89.jar                    124138  None         org.popcraft.chunkyborder.ChunkyBorderPaper
+buildpaste               BuildPaste_Plugin-1.17.1-26.3v2.1.0.jar          178546  None         de.mistrx.buildpaste.main.Main
+clickvillagers           ClickVillagers-paper-1.6.4.jar                   262828  None         de.clickism.clickvillagers.ClickVillagers
+advanced-backups         AdvancedBackups-spigot-1.21-3.7.1.jar            328561  None         computer.heather.AdvancedBackups.AdvancedBackups
+viarewind                ViaRewind-5.0.1-SNAPSHOT.jar                     350612  None         com.viaversion.viarewind.BukkitPlugin
+chunky                   Chunky-Paper-1.5.123.jar                         405400  None         org.popcraft.chunky.ChunkyPaper
+calcmod                  calcmod-1.6.0+paper.26.3.jar                     423063  None         net.jsa2025.calcmod.CalcMod
+zannaghs-armor-hider     armor-hider-paper-0.17.0+paper.jar               500607  None         de.zannagh.armorhider.paper.ArmorHiderPlugin
+chunksmith               chunksmith-5.1.0+26.x-plugin.jar                 637517  None         com.kishku7.chunksmith.ChunksmithBukkit
+tps-hud                  tps-hud-2.0.0+26.2.jar                           692667  None         me.obsilabor.tpshud.server.TpsHudPaperServer
+simple-voice-chat        voicechat-bukkit-2.6.28.jar                      899751  None         de.maxhenkel.voicechat.Voicechat
+patpat                   patpat-plugin-1.2.5.jar                         1117042  None         net.lopymine.patpat.plugin.PatPatPlugin
+placeholderapi           PlaceholderAPI-2.12.3.jar                       1160690  None         "me.clip.placeholderapi.PlaceholderAPIPlugin"
+worldguard               worldguard-bukkit-7.0.22.jar                    1201738  None         com.sk89q.worldguard.bukkit.WorldGuardPlugin
+veinminer                veinminer-paper-2.14.1.jar                      1320322  None         de.miraculixx.veinminer.Veinminer
+viabackwards             ViaBackwards-5.13.3-SNAPSHOT.jar                1450157  None         com.viaversion.viabackwards.BukkitPlugin
+luckperms                LuckPerms-Bukkit-5.5.95.jar                     1509558  None         me.lucko.luckperms.bukkit.loader.BukkitLoaderPlugin
+infinite-villager-trading instantrestock_2.6.8.jar                        1516895  None         me.spartacus04.instantrestock.InstantRestock
+lifestealz               lifestealz-2.21.1.jar                           1555504  None         com.zetaplugins.lifestealz.LifeStealZ
+mclogs                   mclogs-bukkit-26.4-3.4.0-all.jar                1587223  None         gs.mclo.MclogsBukkitPlugin
+fancyholograms           FancyHolograms-3.0.0-SNAPSHOT.106.jar           2196027  None         com.fancyinnovations.fancyholograms.main.FancyHologramsPlugi
+invsee-plus-plus         InvSee++.jar                                    2541683  None         com.janboerman.invsee.spigot.InvseePlusPlus
+journeymap               journeymap-paper-26.4.1-6.0.13.jar              2753398  None         commonnetwork.CommonNetworkPaper
+custom-player-models     CustomPlayerModels-Paper-0.6.28a.jar            2881149  None         com.tom.cpm.paper.CPMPaperPlugin
+emotecraft               emotecraft-paper-for-MC26.1-26.4-3.6.0-b.bui    3068113  None         io.github.kosmx.emotes.bukkit.BukkitWrapper
+mob-heads                mob-heads-v5.5.1-paper.jar                      3567626  None         
+multiverse-core          multiverse-core-5.9.1-pre.jar                   4648758  None         org.mvplugins.multiverse.core.MultiverseCore
+essentialsx              EssentialsX-2.22.1.jar                          4825842  None         com.earth2me.essentials.Essentials
+vexbot                   vexbot-paper-3.4.24+paper-mc26.4.jar            4967986  None         vexbot.paper.VexBotPaper
+packetevents             packetevents-spigot-2.15.1.jar                  5982960  None         io.github.retrooper.packetevents.PacketEventsPlugin
+viaversion               ViaVersion-5.13.3-SNAPSHOT.jar                  6615867  None         com.viaversion.viaversion.ViaVersionPlugin
+bluemap                  bluemap-5.31-spigot.jar                         7224779  None         de.bluecolored.bluemap.bukkit.BukkitPlugin
+fancynpcs                FancyNpcs-2.13.1.jar                            7570518  None         de.oliver.fancynpcs.FancyNpcs
+worldedit                worldedit-bukkit-7.4.7-beta-01.jar              8028931  None         com.sk89q.worldedit.bukkit.WorldEditPlugin
+skinsrestorer            SkinsRestorer.jar                               8127194  None         net.skinsrestorer.bukkit.SRBukkitBootstrap
+tab-was-taken            TAB v6.3.0.jar                                  8344558  None         me.neznamy.tab.platforms.bukkit.BukkitTAB
+voxy-server-side         voxy-server-side-paper.jar                      8511196  None         dev.vox.lss.paper.LSSPaperPlugin
+plasmo-voice             PlasmoVoice-Paper-2.2.2.jar                     9025126  None         su.plo.voice.paper.PaperVoiceLoader
+discordsrv               DiscordSRV-Build-1.30.6.jar                    10656522  None         github.scarsz.discordsrv.DiscordSRV
+dynmap                   Dynmap-3.7-beta-8-spigot.jar                   11659463  None         org.dynmap.bukkit.DynmapPlugin
+terra                    Terra-bukkit-6.6.6-BETA+451683aff-shaded.jar   11891809  None         "com.dfsek.terra.bukkit.TerraBukkitPlugin"
+grimac                   grimac-bukkit-2.3.76-6fa07ea.jar               13379529  None         ac.grim.grimac.platform.bukkit.GrimACBukkitLoaderPlugin
+coreprotect              CoreProtect-CE-25.0.jar                        14177875  None         net.coreprotect.CoreProtect
+fastasyncworldedit       FastAsyncWorldEdit-Paper-2.16.3.jar            15214397  None         com.sk89q.worldedit.bukkit.WorldEditPlugin
+geyser                   Geyser-Spigot.jar                              54199879  None         org.geysermc.geyser.platform.spigot.GeyserSpigotPlugin
+
+saved: /home/z/my-project/nexus-baseline/data/plugin_recon/candidates.json
+[2026-12-31T12:36:51Z] FETCH recon_plugins.py 完成
+[2026-12-31T12:36:51Z] FETCH 运行 recon_small_plugins.py（javap=/home/z/my-project/jdk21/bin/javap，模块级 monkeypatch 注入路径，不改源文件）
+
+saved small_candidates.json; 最小面候选:
+[2026-12-31T12:36:55Z] FETCH recon_small_plugins.py 完成
+[2026-12-31T12:36:55Z] FETCH 阶段 [plugins] 落盘小计：62 个文件，249924347 字节（239MB）
+[2026-12-31T12:36:55Z] FETCH ====== 阶段 [modpacks] 整合包 16 目标（fetch_modpack.py -> modpacks/）======
+=== NEXUS MODPACK ACQUISITION (Modrinth, budget 1200MB, target 16 packs) ===
+UNAVAILABLE-ON-MODRINTH: rlcraft                      RLCraft
+UNAVAILABLE-ON-MODRINTH: all-the-mods-9               All the Mods 9
+UNAVAILABLE-ON-MODRINTH: all-the-mods-10              All the Mods 10
+UNAVAILABLE-ON-MODRINTH: sevtech-ages                 SevTech: Ages
+UNAVAILABLE-ON-MODRINTH: enigmatica6                  Enigmatica 6
+UNAVAILABLE-ON-MODRINTH: e6                           Enigmatica 6 (alt slug)
+UNAVAILABLE-ON-MODRINTH: valhelsia-volcanic           Valhelsia: Volcanic
+UNAVAILABLE-ON-MODRINTH: dawncraft                    DawnCraft
+UNAVAILABLE-ON-MODRINTH: medieval-minecraft           Medieval MC
+UNAVAILABLE-ON-MODRINTH: better-mc-fabric-bmc1        Better Minecraft BMC1
+UNAVAILABLE-ON-MODRINTH: better-mc-fabric-bmc4        Better Minecraft BMC4
+UNAVAILABLE-ON-MODRINTH: crucial-2                    Crucial 2
+DOWNLOAD: fabulously-optimized         Fabulously Optimized                         0.2MB
+   -> 43 inner mods extracted (41.6MB)
+UNAVAILABLE-ON-MODRINTH: create-arcane-engineering    Create: Arcane Engineering
+DOWNLOAD: create-aeronautics           Create: Aeronautics (sky)                   31.6MB
+   -> 0 inner mods extracted (0.0MB)
+DOWNLOAD: the-pixelmon-modpack         The Pixelmon Modpack                       109.8MB
+   -> 14 inner mods extracted (298.6MB)
+=== MODPACK ACQUISITION: 3 downloaded / 16 total candidates (141.6MB used) ===
+[2026-12-31T12:37:10Z] FETCH fetch_modpack.py 完成
+[2026-12-31T12:37:10Z] FETCH 阶段 [modpacks] 落盘小计：64 个文件，505184956 字节（482MB）
+[2026-12-31T12:37:10Z] FETCH ====== 阶段 [mappings] 映射（prepare_assets.py + fetch_mappings.py -> data/mappings/）======
+== [1/4] Mojang 版本清单
+== [2/4] 版本详情 + ProGuard 官方映射（1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 24w06a）
+  fetched 1.16.5_server_mappings.txt (4400926 bytes, sha1-OK)
+  fetched 1.16.5_client_mappings.txt (5746047 bytes, sha1-OK)
+  fetched 1.18.2_server_mappings.txt (5212964 bytes, sha1-OK)
+  fetched details 1.19.2
+  fetched 1.19.2_server_mappings.txt (5584686 bytes, sha1-OK)
+  fetched 1.19.2_client_mappings.txt (7236064 bytes, sha1-OK)
+  fetched details 1.20.1
+  fetched 1.20.1_server_mappings.txt (6154195 bytes, sha1-OK)
+  fetched 1.20.1_client_mappings.txt (8001795 bytes, sha1-OK)
+  fetched 1.20.4_server_mappings.txt (6797462 bytes, sha1-OK)
+  fetched 1.20.4_client_mappings.txt (8897012 bytes, sha1-OK)
+  fetched 1.21.1_server_mappings.txt (7456063 bytes, sha1-OK)
+  fetched 24w06a_server_mappings.txt (7009361 bytes, sha1-OK)
+== [3/4] FabricMC intermediary（宿主池）
+  fetched intermediary 1.16.5 (1828393 bytes)
+  fetched intermediary 1.18.2 (2132935 bytes)
+  fetched intermediary 1.20.4 (2721669 bytes)
+  fetched intermediary 1.21.1 (2957091 bytes)
+  fetched intermediary 24w06a (2799403 bytes)
+== [4/4] Forge MCPConfig joined.tsrg（SRG 三段链数据源）
+  fetched mcp_config_1.16.5.zip (777652 bytes, sha1-OK)
+  fetched mcp_config_1.19.2.zip (1637294 bytes, sha1-OK)
+  fetched mcp_config_1.20.1.zip (1740711 bytes, sha1-OK)
+ASSETS READY
+[2026-12-31T12:37:38Z] FETCH prepare_assets.py 完成
+fetched 1.21.6 server_mappings (8185946 bytes sha1-OK)
+fetched 1.21.6 client_mappings (10987575 bytes sha1-OK)
+fetched fabric intermediary 1.21.6 (3379233 bytes)
+
+===== 1.16.5 Material 枚举真实常量 (client_mappings) =====
+enum-like fields: 0
+[]
+
+===== 1.16.5 getMaterial 真实归属 =====
+net.minecraft.world.level.block.state.BlockBehaviour obf= None getMaterial: []
+net.minecraft.world.level.block.state.BlockState obf= None getMaterial: []
+net.minecraft.world.level.block.Blocks obf= None getMaterial: []
+
+===== 1.20.4 宿主 BlockState/Block 关键方法 =====
+net.minecraft.world.level.block.state.BlockState obf= None sample: []
+net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase obf= None sample: []
+net.minecraft.world.level.block.Blocks obf= None sample: []
+[2026-12-31T12:37:39Z] FETCH fetch_mappings.py 完成
+[2026-12-31T12:37:39Z] FETCH 阶段 [mappings] 落盘小计：22 个文件，111644477 字节（107MB）
+[2026-12-31T12:37:39Z] FETCH ====== 资产重拉总耗时 325s；失败阶段：无 ======
+[2026-12-31T12:37:39Z] FETCH 阶段 [TOTAL] 落盘小计：239 个文件，1397550839 字节（1.4GB）
+[2026-12-31T12:37:39Z] FETCH 全部所选阶段完成（ASSETS READY）

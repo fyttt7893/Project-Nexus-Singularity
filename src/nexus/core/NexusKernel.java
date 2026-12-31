@@ -37,7 +37,8 @@ public final class NexusKernel {
     private static final NexusEventBus EVENT_BUS = new NexusEventBus();
     private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
 
-    private static String baseVersion = "unknown";
+    /** v9：boot 前占位与检测终值均不使用 "unknown"（VersionDetector 契约）。 */
+    private static String baseVersion = VersionDetector.UNRESOLVED;
     private static boolean fabricHost;
     private static boolean mixinOnline;
     private static String homeDir = "unknown";
@@ -872,20 +873,45 @@ public final class NexusKernel {
         return Paths.get("").toAbsolutePath();
     }
 
+    /**
+     * v9：baseGameVersion 检测委托 nexus.core.VersionDetector（8 级回退，
+     * 绝不返回 "unknown"）。detect() 返回 null（或空串）时取 UNRESOLVED。
+     * 日志：BASE-VERSION 一行 + 每条 diagnostics() 证据一行（NexusLogger.result，
+     * 供脚本化 grep，跟随 SIDE-DETECTION 惯例）。
+     * 方法签名不变（boot 调用方兼容）；检测器自行解析属性/文件/清单等环境来源。
+     */
     private static String readBaseVersion(Path home) {
-        String prop = System.getProperty("nexus.baseVersion");
-        if (prop != null && !prop.isEmpty()) {
-            return prop;
+        String v = null;
+        try {
+            v = VersionDetector.detect();
+        } catch (Throwable t) {
+            NexusLogger.warn("VersionDetector.detect() crashed: " + t
+                    + " (baseGameVersion falls back to " + VersionDetector.UNRESOLVED + ")");
         }
-        Path f = home.resolve("server").resolve("BASE_VERSION");
-        if (Files.isRegularFile(f)) {
-            try {
-                return new String(Files.readAllBytes(f), StandardCharsets.UTF_8).trim();
-            } catch (Exception ignored) {
-                // 读取失败回退 unknown
+        if (v == null || v.isEmpty()) {
+            v = VersionDetector.UNRESOLVED;
+        }
+        NexusLogger.result("BASE-VERSION: " + v + " (from " + detectorSource() + ")");
+        try {
+            for (String evidence : VersionDetector.diagnostics()) {
+                if (evidence != null && !evidence.isEmpty()) {
+                    NexusLogger.result("BASE-VERSION-EVIDENCE: " + evidence);
+                }
             }
+        } catch (Throwable t) {
+            NexusLogger.warn("VersionDetector.diagnostics() unavailable: " + t);
         }
-        return "unknown";
+        return v;
+    }
+
+    /** 检测来源描述（VersionDetector.detectedFrom 不可用时退省略值，不阻断启动）。 */
+    private static String detectorSource() {
+        try {
+            String from = VersionDetector.detectedFrom();
+            return from != null && !from.isEmpty() ? from : "unknown-source";
+        } catch (Throwable t) {
+            return "unknown-source";
+        }
     }
 
     static String version() {

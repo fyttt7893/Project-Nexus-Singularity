@@ -1,0 +1,217 @@
+# DOCUMENTATION — NexusLoader v9.1
+
+> **口径**：本文档全部内容来自当前仓库实测（目录清单、源码、脚本逐行核对）。
+> 历史脉络见 `CHANGELOG.md`；空壳根因/行为化/历史加载器/版本检测分析见
+> `ANALYSIS_REPORT.md`。终态指标（数值）在"终态指标"节以回填槽位交付，
+> 由主代理管线回填真实值后经 `tools/verify_docs.py` 复算比对。
+
+## 1. 项目概览
+
+全生态跨版本 Minecraft Mod/Plugin 加载器：Forge / NeoForge / Fabric / Quilt /
+Paper-Spigot / drop-in 混沌加载，F1-F12 十二大功能面（F1 跨版本自动补全、
+F2 冲突询问与持久化、F3 内置 UI 菜单与 GUI、F4 Mixin 冲突不崩溃、F5 多依赖
+共存、F6 drop-in 沙箱化、F7 双端通用加载、F8 客户端-服务端网络栈、F9 HMCL
+兼容安装器、F10 协议伪装与资源补全、F11 Java 跨版本字节码转译、F12 OpenGL
+渲染器转移）。
+
+制品（`dist/`）：`dist/nexus-loader.jar`（agent + 内核）、
+`dist/nexus-verifier.jar`（轮次验收 mod）、`dist/nexus-installer.jar`（F9）、
+`dist/nexus-loader-fat.jar`（自包含 fat jar）。
+
+## 2. 架构（src/nexus 各子包，实测目录）
+
+| 子包 | 职责（代表类） |
+|---|---|
+| `nexus.agent` | premain 入口（`NexusAgent`），Instrumentation 桥 |
+| `nexus.api` | mod API 面：`NexusContext` / `NexusMod` / `NexusEventBus` / `NexusProbeExitException` |
+| `nexus.bukkit` | Bukkit 内核：`BukkitKernel` / `PluginYaml` / `NexusScheduler`（Folia 三铁律）/ `HostCommandBridge` / `EntrypointDiagnostics` |
+| `nexus.compat` | F11 Java 跨版本字节码转译：`JavaVersionTranspiler` / `ClassFileVersion` |
+| `nexus.conflict` | F2 冲突询问与持久化：`ConflictResolver`（config/nexus-conflicts.json、mixin 禁用决策） |
+| `nexus.core` | 内核编排（`NexusKernel`）/ 生态枚举（`Ecosystem`，含 7 历史加载器）/ 版本检测（`VersionDetector` 8 级回退）/ `NexusLogger` / `ModArtifact` / `Sentinel` / `CompatVerdict` |
+| `nexus.forge` | Forge 内核：`ForgeKernel`（@Mod 构造注入 + 注册管线）/ `ForgeEventBus` |
+| `nexus.gui` | F3 图形界面（9 类，纯 AWT 无头渲染）：`GuiRenderer` / `AwtGuiRenderer` / `Widget` / `Button` / `CheckboxWidget` / `TabBar` / `ScrollList` / `Screen` / `GuiNexusConfig`（四标签页：Mod List / Resource Porting / Diagnostics / Mixin Conflicts） |
+| `nexus.hooks` | 宿主织入钩子（`NexusHooks`，DedicatedServer 织入点） |
+| `nexus.load` | 隔离舱类加载核心：`NexusClassLoader`（child-first + ExitGuard→Mixin→翻译管线 + F6 drop-in 沙箱守卫）/ `EntrypointInvoker`（Quilt ModContainer 垫片）/ `ExitGuardTransformer` / `LoaderAwareClassWriter`（纯字节级帧计算）/ `FabricModRegistry`（ModContainer 注入）/ `SideDetector` / `ClientHarness` / `FinalSuperclassBreaker` / `CastShim` |
+| `nexus.mixin` | Mixin 引导与 F4 冲突防护：`MixinSupport` / `MixinConflictGuard`（混入矩阵）/ `SentinelMixin` / `NexusMixinService` / `NexusServiceBootstrap` / client/server 侧别探针 |
+| `nexus.net` | F8 网络栈：`NexusChannels`（真实 TCP）/ `ProtocolGateway`（跨版本网关 + Login 翻译）/ `RegistrySyncEngine` / `HandshakeCodec` / `HeadlessClient` / `StatusResponseRewriter`；F10：`ProtocolSpoofingHandler` / `AssetAutoCompleter`；`MiniJson` |
+| `nexus.render.opengl` | F12 OpenGL 渲染器转移：`OpenGLRendererBridge`（LWJGL2 影子垫片 + GLFW 反射桥/无头后端） |
+| `nexus.report` | `JsonReport`（nexus-report.json 载体） |
+| `nexus.runtime` | 行为探针运行时：`BehaviorProbe`（record/tail/recordedCount/typedDefault——行为化 API 面的留痕记账，parent-first 单探针） |
+| `nexus.scan` | 元数据识别：`ModScanner`（readFabric/readForge/readBukkit/readHistoricalLoaders + cursed/legacy 细分）/ `MiniToml` / `MiniYaml` / `JarIntrospector` / `DropInDetector` |
+| `nexus.selftest` | 自测体系（见 §5）：`SelfTest` / `SelfTestRunner` / `EngineSelfTest` / `V4SelfTest` / `V8SelfTest` / `V9SelfTest` |
+| `nexus.translate` | 跨版本翻译引擎：`TranslationEngine`（调用点拦截 + 适配器生成）/ `ForgeSrgRemapper`（SRG 三段链）/ `ProguardMappings` / `TinyRemapperIntegration`（intermediary→official）/ `ContentInjector`（F1 donor 内容库）/ `LegacyApiBridge` + `LegacySurface`（旧版语义面）/ `HostBridge` |
+| `nexus.ui` | F3 菜单命令面：`NexusMenu`（`/nexus` 命令注册进宿主 Brigadier + 控制台交互 + gui 无头渲染入口） |
+| `nexus.weaver` | 宿主织入（`HostWeaver`） |
+
+**生成域**（StubGenerator 产物 + 手写桥，目录实测）：`src/net/minecraft`（桥接面、
+advancements/critereon 等）、`src/net/minecraftforge`、`src/net/neoforged`、
+`src/org/bukkit`、`src/org/quiltmc`、`src/com/mojang`（blaze3d/math/bridge/logging）、
+`src/com/destroystokyo`（Paper 面）、`src/me/ichun`、`src/cpw/mods`
+（modlauncher/jarhandling）。行为化契约与状态见 `ANALYSIS_REPORT.md` §1/§2。
+
+**MC 类型分离架构**（v5 引入）：内核 API 面中描述符含 MC 类型的类下沉
+`dist/lib/nexus-api.jar`（bay 本地重映射装载），由 `scripts/split-kernel-api.py`
+在构建期拆分——调用点与声明两侧类型同一命名空间，VerifyError 家族根治。
+
+## 3. 构建
+
+```bash
+JDK=/home/z/my-project/tools/jdk21 bash scripts/build.sh
+```
+
+JDK 探测序（`scripts/build.sh` 头部）：`$JDK` 环境变量 → 仓库 `tools/` 下的
+jdk21 约定 → `/home/z/my-project/tools/jdk21` → 历史路径 → PATH 上的 javac；
+无 javac 则 FATAL 退出。
+
+`scripts/build.sh` 各阶段（实测阶段名；v9.1 起 `[0/8]` 为审查门禁前置——
+`bash scripts/code_review.sh`，5/5 PASS 方可继续，见 §6）：
+
+| 阶段 | 内容 |
+|---|---|
+| `[0/8]` | 审查门禁前置（v9.1）：`bash scripts/code_review.sh` |
+| `[1/6]` | 下载真实依赖（ASM 9.11.1、gson 2.11.0、sponge-mixin/fabric-loader 最新稳定版 + 版本 sidecar、tiny-remapper、mapping-io、log4j-api、slf4j-api、brigadier；已缓存跳过） |
+| `[2/6]` | 编译全部内核源码（javac，sources.txt 全量） |
+| `[3/6]` | 编译 1.16.5 mojmap 存根（`legacy-stubs/`）+ nexus-verifier mod（stubs 优先 classpath） |
+| `[3.5/6]` | 编译 v4 场景 fixtures（dropin / sharedlib-v1+v2 / mixina+mixinb / autocontent / sideclient → `dist/fixtures/`） |
+| `[4/6]` | 打包资源 + `scripts/split-kernel-api.py` 拆分 → `dist/lib/nexus-api.jar` |
+| `[5/6]` | 打 manifest（Premain-Class `nexus.agent.NexusAgent`、Main-Class `nexus.selftest.SelfTest`、 brigadier 并入单副本）与 agent jar |
+| `[6/6]` | 产物清单（dist/lib 依赖面就位） |
+| `[7/7]` | F9 `dist/nexus-installer.jar`（install_profile.json + 内嵌依赖清单（真实 SHA1）+ universal jar 内嵌 + `dist/maven` 布局导出 + fabric-loader 历史假版本目录剔除） |
+| `[8/8]` | Fat Jar：`scripts/build_fatjar.py` → `dist/nexus-loader-fat.jar` |
+
+阶段编号沿用脚本历史原文（`[1/6]`..`[6/6]` + `[7/7]` + `[8/8]`）。
+
+## 4. 命令行
+
+### 4.1 nexus 菜单命令（`src/nexus/ui/NexusMenu.java` 实测；`/nexus` 注册进宿主真实 Brigadier，控制台 / RCON / 管道统一入口 `handleCommand`）
+
+| 命令 | 作用 |
+|---|---|
+| `mods` | 组件清单 + 判定状态（读 nexus-report.json 的 artifacts） |
+| `toggle <modId>` | 启用/禁用组件（持久化 config/nexus-mods.json，下次启动生效） |
+| `override <jar> <eco> <mc>` | 手动标记版本/加载器（写 `<jar>.nexus-override`，下次启动生效） |
+| `diag` | 诊断（侧别 / 通道 / 注册表指纹 / 冲突矩阵 / 自动补全面） |
+| `gui` | **v9 新增**：F3 四标签页无头渲染，PNG 落盘 `dist` 下的 `gui/` 子目录（命令首次运行时创建），打印每张路径与字节数 |
+| `mixin list [modId]` | 混入矩阵（多租户目标 + 优先级 + 禁用态） |
+| `mixin disable <modId> <config>` / `mixin enable <modId> <config>` | 禁用/重新启用冲突 mixin（持久化，F4 手动接管） |
+| `channels` | 通道快照 |
+| `conflicts` | 冲突待决/持久化决策计数 |
+| `help` | 命令清单 |
+| `menu` | 交互循环（`-Dnexus.menu=true` 时启动即进入；`exit`/`quit` 退出） |
+
+命令可带 `nexus ` 前缀（如 `nexus diag`）；未知命令回 usage。
+
+### 4.2 系统属性（实测清单）
+
+| 属性 | 作用 |
+|---|---|
+| `nexus.home` | 主目录（默认按 CWD 解析） |
+| `nexus.menu` | `true` 时启动即进入交互菜单 |
+| `nexus.side` | 侧别覆盖（client/server，F7 / ClientHarness） |
+| `nexus.baseGameVersion` | 版本检测 L1 显式声明（`VersionDetector`） |
+| `nexus.conflict.auto` | 冲突自动决策开关（F2） |
+| `nexus.content.donor` | F1 donor 内容库定位 |
+| `nexus.gateway.spoof` / `nexus.gateway.clientVersion` | F10 协议伪装（status JSON 名称/协议号改写） |
+| `nexus.gateway.clientProto` / `nexus.gateway.serverProto` / `nexus.gateway.port` / `nexus.server.port` | 跨版本网关参数（成对设置时启动网关） |
+| `nexus.assets.serve` / `nexus.assets.bind` / `nexus.assets.port` | F10 资源补全 HTTP 下发 |
+
+## 5. 自测体系
+
+### 5.1 主自测：`java -jar dist/nexus-loader.jar --selftest`
+
+Main-Class `nexus.selftest.SelfTest`（瘦 main）反射调入 kernel 隔离空间的
+`src/nexus/selftest/SelfTestRunner.java`，全部真实执行：
+
+1. **基线**：Mixin 子系统引导 + Sentinel 端到端 `@Inject` 织入证据；事件总线
+   收发；mods 目录扫描抽查（存在时）。
+2. **V4-01..09**（`src/nexus/selftest/V4SelfTest.java`）：codec（HandshakeCodec/
+   RegistrySync 往返）/ channels（真实 TCP loopback）/ gateway（回环 765→753）/
+   conflicts（决策持久化 + 重启模拟）/ mixin-guard（safeTransform 坏字节码不崩）/
+   coexistence（同名类库 v1+v2 双舱共存，fixtures 未构建则 SKIP）/ dropin
+   （V4-07：替换类不舱内 define——v9 根因修复后 PASS）/ side（侧别探针）/
+   content（F1 donor 内容库扫描，真实发生）。
+3. **V9-01..05**（`src/nexus/selftest/V9SelfTest.java`）：version
+   （VersionDetector 强制属性 + 非强制非 "unknown" + diagnostics 非空）/
+   probe（BehaviorProbe record→tail 可见、recordedCount 递增、typedDefault
+   int=0 / String=null（ABSENT）/ List 非空 size==0）/ gui（GuiNexusConfig
+   四标签页无头渲染 4 张 PNG，>1KB 且非单色 >8 色）/ historical（临时 jar：
+   litemod.json → LITELOADER；fabric.mod.json depends 含 legacy-fabric →
+   LEGACY_FABRIC）/ dropin（V4-07 根因回归守卫：手工合成最小 class 的
+   net.minecraft.* 替换类不得经第二定义路径泄漏，附加类对照组必须舱内 define）。
+
+期望终态：`SELFTEST final: ALL PASS`。
+
+### 5.2 独立验收主类
+
+```bash
+# F11 真实往返（未来版本 class 落地装载；对照组先证 UnsupportedClassVersionError）
+java -cp dist/nexus-loader.jar nexus.selftest.V8SelfTest f11 <workDir>
+
+# 引擎端到端预验证（官方映射 + 真实服务端 jar 类路径，不启动完整服务端）
+java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifierJar> [base]
+```
+
+### 5.3 历史混沌测试（真实宿主重型测试；由主代理在测试资产重拉后执行）
+
+`scripts/master_test_runner_v4.sh`（16×64 + fixture）/ `scripts/master_test_runner_v8.sh`
+（+ 重型远古模组维度与 acceptance_v8）/ `scripts/test_installer.sh`（F9 10/10 断言）。
+产物：`results_v4_16rounds/`、`results_v8_0/`（16 轮日志/报告/清单/RCON/网络三通道）。
+
+## 6. 审查门禁与文档查证用法
+
+### 6.1 五道门禁：`bash scripts/code_review.sh`
+
+| # | 门禁 | 通过条件 |
+|---|---|---|
+| 1 | `python3 tools/ast_analyzer.py src` | 六类空壳发现全 0（EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR） |
+| 2 | `rg` 空壳标记扫描 src/ | `TODO|FIXME|XXX\b|placeholder|UnsupportedOperationException` 命中数 = 0（行为化后源码不应残留，白名单机制不做） |
+| 3 | `python3 tools/coverage_checker.py src` | 退出码 0（API 面覆盖率 100%、empty=0） |
+| 4 | `python3 tools/verify_docs.py` | 文档查证 missing=0 |
+| 5 | `python3 tools/stub_eraser.py --check` | 无未终清发现 |
+
+任一 FAIL → 退出非 0（`CODE REVIEW: PASS 5/5` 为全绿终态；build.sh `[0/8]`
+前置调用，未过不构建）。
+
+### 6.2 行为化管线（主代理）
+
+```bash
+python3 tools/behavior_upgrader.py --src src   # 行为级转换（幂等）
+python3 tools/ast_analyzer.py src              # 六类空壳扫描（写 tools/ast_report.json）
+python3 tools/stub_eraser.py                   # 按报告终清（循环至 0 发现）
+python3 tools/coverage_checker.py src          # 覆盖率 100% / empty=0
+```
+
+### 6.3 文档查证：`python3 tools/verify_docs.py`
+
+规则（实现见 `tools/verify_docs.py`）：
+
+1. **文件引用**：三文档中 `src/...`、`tools/...`、`scripts/...`、`dist/...`
+   路径必须存在；`dist/` 四制品（nexus-loader.jar / nexus-loader-fat.jar /
+   nexus-verifier.jar / nexus-installer.jar）按构建产物白名单放行。
+2. **数字声明锚点**：终态指标节内，形如 `VERIFY:metric=键` 的 HTML 注释锚点
+   后的同行取值逐项复算——方法总数/状态化数/留痕数/手写数/覆盖率/空壳数取
+   `tools/coverage_checker.py` 输出，文件数/六类分类计数取
+   `tools/ast_analyzer.py` 的 JSON 报告；取值仍为回填占位 → missing+1
+   （强制回填真实数字）；不一致 → missing+1。锚点与回填占位只允许出现在
+   "终态指标"节（越界 → missing+1）。
+3. **语料目录**：`ANALYSIS_REPORT.md` 语料标记块内的目录必须存在，且清单
+   必须覆盖 `tools/` 与 `scripts/`（历史修复：语料曾漏这两个目录）。
+
+输出 `checked=N references, missing=M`；M>0 退出码 1。回填流程：主代理管线
+跑 §6.2 → 以实测值替换"终态指标"节的占位槽位（锚点不动）→ 重跑本工具至
+missing=0 → `bash scripts/code_review.sh` 至 5/5。
+
+---
+
+## 终态指标（v9.1 管线回填）
+
+> 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
+> 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
+> 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
+
+| 指标 | 值 | 复算来源 |
+|---|---|---|
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> PENDING-BACKFILL | `tools/coverage_checker.py` |
+| 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> PENDING-BACKFILL | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> PENDING-BACKFILL | `tools/coverage_checker.py` |

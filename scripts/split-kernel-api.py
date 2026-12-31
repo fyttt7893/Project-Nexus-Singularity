@@ -32,6 +32,12 @@ MOVABLE_PREFIXES = (
     "com/mojang/math/",
     "com/mojang/bridge/",
     "cpw/mods/",
+    # v9.1 修复（RECOVERY_V9 坑 4）：行为化后 src/me/ichun/ 为 StubGenerator 生成域
+    # （313 文件全含生成头），未列可动域时其类留 agent jar，且第 5 步硬冲突审计
+    # 将其视作内核域——真实引用下沉类即 kernel/api 面硬冲突 exit 4。加入后生成域
+    # 类（初始集+闭包）随 api 面下沉 bay 本地重命名空间，内核域（nexus/**、
+    # com/mojang/logging 等）排除生成域（第 1/116 行收集、第 5/162 行审计均生效）。
+    "me/ichun/",
 )
 
 # 内核按字符串/真实类消费、且 MC-free 的注解/枚举：强制留在 agent jar

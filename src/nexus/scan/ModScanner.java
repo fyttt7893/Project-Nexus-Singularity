@@ -6,11 +6,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.jar.Attributes;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.jar.Manifest;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -29,6 +32,13 @@ import nexus.core.ModArtifact;
  *   plugin.yml / paper-plugin.yml -> BUKKIT/PAPER/SPIGOT（统称 Bukkit 系，按 modrinth 生态回填）
  *   mcmod.info               -> FORGE (legacy 1.12-)
  * 全部缺失 -> UNKNOWN（ASM 启发式）
+ *
+ * v9 T2-D 历史加载器（见 readHistoricalLoaders）：
+ *   litemod.json             -> LITELOADER（verified）
+ *   riftmod.json             -> RIFT（verified）；mcmod.info rift 标记 / rift/ 包（candidate）
+ *   MANIFEST.MF TweakClass   -> MEDDLE（candidate，源码核实+黑名单）；meddle.json/.meddle/包（candidate）
+ *   extension.toml          -> KAOLIN（candidate）
+ *   fabric.mod.json 细分     -> CURSED_FABRIC / LEGACY_FABRIC / FISH_MOD_LOADER（readFabric 内细分）
  *
  * 识别不到元数据的 jar 也绝不抛异常（UNREADABLE 语义交由 kernel 判定）。
  */
@@ -69,7 +79,9 @@ public final class ModScanner {
                 }
             } else if (!readFabric(jf, b) && !readQuilt(jf, b) && !readForgeToml(jf, "META-INF/neoforge.mods.toml", b)
                     && !readForgeToml(jf, "META-INF/mods.toml", b) && !readBukkit(jf, b)
-                    && !readLegacyForge(jf, b)) {
+                    && !readHistoricalLoaders(jf, b) && !readLegacyForge(jf, b)) {
+                // v9 T2-D：readHistoricalLoaders 置于 readLegacyForge 之前——
+                // Rift 的 mcmod.info/rift 包候选路径必须先于 legacy Forge 的 mcmod.info 兜底
                 b.source = "ASM heuristic (no ecosystem metadata)";
                 b.ecosystem = resolveUnknown();
             }
@@ -109,6 +121,9 @@ public final class ModScanner {
         if (depends != null) {
             JsonElement mc = depends.get("minecraft");
             addVersionSpec(b, mc);
+            // v9 T2-D：cursed/legacy/fish 细分（depends 键精确匹配优先，其次 minecraft
+            // 版本约束；置信度分级与语料依据见 refineFabricFamily 注释）
+            refineFabricFamily(b, depends, mc);
         }
         JsonObject entrypoints = obj(o, "entrypoints");
         if (entrypoints != null) {
@@ -221,6 +236,19 @@ public final class ModScanner {
 
     /** legacy Forge 1.7.10-1.12.2 的 mcmod.info（JSON 数组）。 */
     private static boolean readLegacyForge(JarFile jf, ModArtifact.Builder b) throws IOException {
+        if (!readMcmodInfoInto(jf, b)) {
+            return false;
+        }
+        b.ecosystem = resolveOverride(Ecosystem.FORGE);
+        b.source = "mcmod.info";
+        return true;
+    }
+
+    /**
+     * mcmod.info 通用字段读取（不设定 ecosystem，由调用方决定归属：legacy Forge 或 Rift）。
+     * mcmod.info 为 JSON 数组形态，字段 modid/name/version/mcversion。
+     */
+    private static boolean readMcmodInfoInto(JarFile jf, ModArtifact.Builder b) throws IOException {
         JarEntry e = jf.getJarEntry("mcmod.info");
         if (e == null) {
             return false;
@@ -232,8 +260,6 @@ public final class ModScanner {
             if (o == null) {
                 return false;
             }
-            b.ecosystem = resolveOverride(Ecosystem.FORGE);
-            b.source = "mcmod.info";
             b.modId = str(o, "modid");
             b.name = str(o, "name", b.modId);
             b.version = str(o, "version");
@@ -289,6 +315,396 @@ public final class ModScanner {
         String fn = b.file == null ? "" : b.file.getFileName().toString();
         int dot = fn.lastIndexOf('.');
         return dot > 0 ? fn.substring(0, dot).toLowerCase(Locale.ROOT) : fn.toLowerCase(Locale.ROOT);
+    }
+
+    // ---------- v9 T2-D：历史/小众加载器 ----------
+
+    /**
+     * 历史加载器识别入口（LITELOADER / RIFT / MEDDLE / FISH_MOD_LOADER / KAOLIN
+     * + CURSED_FABRIC / LEGACY_FABRIC 的 fabric 家族细分）。
+     * 输入/返回风格与 readFabric/readForgeToml 一致：JarFile + Builder，返回是否命中。
+     *
+     * 置信度总表（verified=格式确定 / candidate=待真实语料闭环）：
+     *   LITELOADER     litemod.json                                verified
+     *   RIFT           riftmod.json                               verified
+     *                  mcmod.info rift 标记 / rift/ 顶层包        candidate
+     *   MEDDLE         MANIFEST.MF TweakClass/TransformerClass    candidate（源码核实+黑名单）
+     *                  meddle.json / .meddle / meddle/ 包         candidate
+     *   KAOLIN         extension.toml                             candidate
+     *   CURSED_FABRIC  depends 键 cursed-* / minecraft 含 beta     candidate（键与版本形态已源码核实）
+     *   LEGACY_FABRIC  depends 键 legacy-fabric* / mc 约束 ≤1.12.2 candidate（键已源码核实）
+     *   FISH_MOD_LOADER depends 键 fishmodloader                  candidate（键已源码核实）
+     *
+     * fabric 家族（cursed/legacy/fish）复用 readFabric 完整解析后细分——仅当细分命中
+     * （ecosystem 被 refine 为历史子类型）才返回 true；现代 FABRIC 原样返回 false，
+     * scanDeep 主链语义不变（此时 Builder 可能已被 readFabric 写入 FABRIC 元数据，
+     * 供独立调用方回退使用）。
+     */
+    public static boolean readHistoricalLoaders(JarFile jf, ModArtifact.Builder b) throws IOException {
+        if (readFabric(jf, b)) {
+            return b.ecosystem != Ecosystem.FABRIC;
+        }
+        return readLiteLoader(jf, b)
+                || readRift(jf, b)
+                || readMeddle(jf, b)
+                || readKaolin(jf, b);
+    }
+
+    /**
+     * v9 T2-D：fabric 家族历史细分（CURSED_FABRIC / LEGACY_FABRIC / FISH_MOD_LOADER）。
+     * 仅当细分命中时改写 b.ecosystem；置信度分级如下：
+     *   1. depends 键精确匹配（连字符归一化后 equals，不用 contains——
+     *      两个 fork 的 API 模块均以 legacy- 前缀命名，如 Cursed Legacy 的
+     *      legacy-attached-data/legacy-commands，contains 会交叉误伤）：
+     *      legacy-fabric / legacy-fabric-api    Legacy Fabric 官方 API modid（源码核实）
+     *      cursed-fabric-loader / cursed-*      Cursed Legacy loader modid（源码核实）
+     *      fishmodloader                       FishModLoader Constants.MOD_ID（源码核实）
+     *   2. minecraft 版本约束（candidate）：版本串含 "beta"（如 "1.0.0-beta.7.3"，
+     *      Cursed Legacy 语料形态）或 b1./a1./c0. 前缀 -> CURSED_FABRIC；
+     *      精确/上界版本 ≤1.12.2（任务保守线；Legacy Fabric 真实上界 1.13.2，
+     *      1.13.x 精确约束暂不细分，待语料闭环）-> LEGACY_FABRIC。仅比较以数字
+     *      开头的正式版号（"24w06a" 快照码 / "*" 通配一律跳过）；
+     *      单独下界（">=x"）不构成信号（保守）。
+     */
+    private static void refineFabricFamily(ModArtifact.Builder b, JsonObject depends, JsonElement mc) {
+        if (depends != null) {
+            if (hasDependsKey(depends, "legacy-fabric", "legacy-fabric-api")) {
+                b.ecosystem = Ecosystem.LEGACY_FABRIC;
+                return;
+            }
+            if (hasDependsKey(depends, "cursed-fabric-loader", "cursed-fabric", "cursedlegacy", "cursed-legacy")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                return;
+            }
+            if (hasDependsKey(depends, "fishmodloader", "fish-mod-loader")) {
+                b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+                return;
+            }
+        }
+        for (String spec : flattenVersionSpecs(mc)) {
+            String s = spec.trim().toLowerCase(Locale.ROOT);
+            if (s.contains("beta") || s.startsWith("b1.") || s.startsWith("a1.") || s.startsWith("c0.")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                return;
+            }
+        }
+        for (String spec : flattenVersionSpecs(mc)) {
+            String upper = upperBoundOf(spec);
+            // 仅对形如 "1.12.2" / "1.12.x" 的正式版号应用上界比较（"24w06a" 快照码 /
+            // "*" 通配等无法数值比较的规格一律跳过，避免误细分）
+            if (upper != null && upper.matches("\\d+(\\.\\d+)*(\\.x)?") && compareMcLoose(upper, "1.13") <= 0) {
+                b.ecosystem = Ecosystem.LEGACY_FABRIC;
+                return;
+            }
+        }
+    }
+
+    /** depends 键匹配（大小写与连字符归一化后 equals，避免 legacy- 前缀 API 模块交叉误伤）。 */
+    private static boolean hasDependsKey(JsonObject depends, String... markers) {
+        for (String key : depends.keySet()) {
+            String k = key.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
+            for (String marker : markers) {
+                if (k.equals(marker.toLowerCase(Locale.ROOT).replace("-", ""))) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** fabric 版本规格展平：字符串 / 字符串数组 / {"compatible"|"equals"|"version": "..."} 形态。 */
+    private static List<String> flattenVersionSpecs(JsonElement e) {
+        List<String> out = new ArrayList<>();
+        if (e == null) {
+            return out;
+        }
+        if (e.isJsonPrimitive()) {
+            out.add(e.getAsString());
+        } else if (e.isJsonArray()) {
+            for (JsonElement el : e.getAsJsonArray()) {
+                if (el.isJsonPrimitive()) {
+                    out.add(el.getAsString());
+                }
+            }
+        } else if (e.isJsonObject()) {
+            JsonObject o = e.getAsJsonObject();
+            for (String key : new String[] {"compatible", "equals", "version"}) {
+                JsonElement el = o.get(key);
+                if (el != null && el.isJsonPrimitive()) {
+                    out.add(el.getAsString());
+                }
+            }
+        }
+        return out;
+    }
+
+    /** 取规格的版本上界（精确版本与 <=x、<x 均构成上界；单独下界返回 null 不构成信号）。 */
+    private static String upperBoundOf(String spec) {
+        String s = spec.trim();
+        if (s.isEmpty()) {
+            return null;
+        }
+        if (s.startsWith("<=")) {
+            return s.substring(2).trim();
+        }
+        if (s.startsWith("<")) {
+            return s.substring(1).trim();
+        }
+        if (s.startsWith(">=") || s.startsWith(">") || s.startsWith("~")) {
+            return null;
+        }
+        return s;
+    }
+
+    /** MC 版本宽松比较（点分数字逐段；非数字段按 -1 处理，beta/alpha 标记自然小于正式版）。 */
+    private static int compareMcLoose(String a, String b) {
+        String[] pa = a.split("[._+-]");
+        String[] pb = b.split("[._+-]");
+        int n = Math.max(pa.length, pb.length);
+        for (int i = 0; i < n; i++) {
+            int va = i < pa.length ? looseVal(pa[i]) : -1;
+            int vb = i < pb.length ? looseVal(pb[i]) : -1;
+            if (va != vb) {
+                return Integer.compare(va, vb);
+            }
+        }
+        return 0;
+    }
+
+    private static int looseVal(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /**
+     * LITELOADER。置信度：verified（格式确定）——jar 根 litemod.json 为 LiteLoader
+     * 官方 metadata 格式，字段 name/mcversion/version/revision/author/description
+     * （官方 Metadata 文档线 + 真实教程语料核实；LiteLoader 分发惯例 .litemod 扩展名，
+     * 结构为 zip，jar 扫描同根文件）。litemod.json 无 id 字段，以 name 充当 modId。
+     */
+    private static boolean readLiteLoader(JarFile jf, ModArtifact.Builder b) throws IOException {
+        JarEntry e = jf.getJarEntry("litemod.json");
+        if (e == null) {
+            return false;
+        }
+        JsonObject o = parseJsonObject(jf.getInputStream(e));
+        if (o == null) {
+            return false;
+        }
+        b.ecosystem = Ecosystem.LITELOADER;
+        b.source = "litemod.json";
+        b.name = str(o, "name", "");
+        b.modId = b.name.isEmpty() ? jarNameFallback(b) : b.name;
+        b.version = str(o, "version", "");
+        String mcVersion = str(o, "mcversion", "");
+        if (!mcVersion.isEmpty()) {
+            b.declaredMcVersions.add(mcVersion);
+        }
+        return true;
+    }
+
+    /**
+     * RIFT。置信度分级：
+     *   1. jar 根 riftmod.json —— verified（格式确定）：DimensionalDevelopment/Rift
+     *      RiftLoader.java 源码原句 "jars containing a 'riftmod.json' at their root"，
+     *      字段 id/name/authors/listeners（ModInfo.java 核实；listeners 为
+     *      字符串或 {"class": "..."} 形态）。
+     *   2. mcmod.info 含 rift 标记 —— candidate（待语料闭环；任务假设路径，
+     *      保守判定：仅 rift 专属键（键名含 rift）或 modid 恰为 rift，避免
+     *      "Dimensional Rift" 类名称误报）。
+     *   3. rift/ 顶层包 —— candidate（待语料闭环；任务假设路径）。
+     */
+    private static boolean readRift(JarFile jf, ModArtifact.Builder b) throws IOException {
+        JarEntry riftmod = jf.getJarEntry("riftmod.json");
+        if (riftmod != null) {
+            JsonObject o = parseJsonObject(jf.getInputStream(riftmod));
+            if (o != null) {
+                b.ecosystem = Ecosystem.RIFT;
+                b.source = "riftmod.json";
+                b.modId = str(o, "id", "");
+                b.name = str(o, "name", b.modId);
+                b.version = str(o, "version", "");
+                for (String listener : stringList(o.get("listeners"))) {
+                    b.entrypoints.add(listener);
+                }
+                return true;
+            }
+        }
+        if (mcmodInfoHasRiftMarker(jf) && readMcmodInfoInto(jf, b)) {
+            b.ecosystem = Ecosystem.RIFT;
+            b.source = "mcmod.info (rift marker) [candidate]";
+            return true;
+        }
+        if (hasTopLevelDir(jf, "rift/")) {
+            b.ecosystem = Ecosystem.RIFT;
+            b.source = "rift/ package [candidate]";
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+            return true;
+        }
+        return false;
+    }
+
+    /** mcmod.info 的 rift 标记判定（candidate）：键名含 rift 或 modid 恰为 rift。 */
+    private static boolean mcmodInfoHasRiftMarker(JarFile jf) throws IOException {
+        JarEntry e = jf.getJarEntry("mcmod.info");
+        if (e == null) {
+            return false;
+        }
+        try {
+            JsonElement el = JsonParser.parseReader(new InputStreamReader(jf.getInputStream(e), StandardCharsets.UTF_8));
+            List<JsonObject> objs = new ArrayList<>();
+            if (el.isJsonArray()) {
+                for (JsonElement x : el.getAsJsonArray()) {
+                    if (x.isJsonObject()) {
+                        objs.add(x.getAsJsonObject());
+                    }
+                }
+            } else if (el.isJsonObject()) {
+                objs.add(el.getAsJsonObject());
+            }
+            for (JsonObject o : objs) {
+                for (String key : o.keySet()) {
+                    if (key.toLowerCase(Locale.ROOT).contains("rift")) {
+                        return true;
+                    }
+                }
+                if ("rift".equalsIgnoreCase(str(o, "modid"))) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException malformed) {
+            return false;
+        }
+        return false;
+    }
+
+    /**
+     * MEDDLE。置信度分级：
+     *   1. MANIFEST.MF 主属性 TweakClass / TransformerClass —— 源码核实
+     *      （FyberOptic/Meddle Meddle.java:151/181 attr.getValue("TweakClass")/
+     *      ("TransformerClass")；Meddle 为 launchwrapper TweakClass 直通加载器，
+     *      mod jar 以清单属性声明 tweak/transformer 类，MeddleMod 注解携带
+     *      id/name/author/version）。仍标 candidate：OptiFine 等第三方 tweak jar
+     *      同用该清单属性，已按已知非 Meddle tweaker 前缀黑名单排除，残余误报
+     *      待语料闭环。
+     *   2. meddle.json / .meddle 标记 / meddle/ 顶层包 —— candidate
+     *      （任务假设路径，未见真实语料佐证）。
+     */
+    private static boolean readMeddle(JarFile jf, ModArtifact.Builder b) throws IOException {
+        Manifest mf = jf.getManifest();
+        if (mf != null) {
+            Attributes attr = mf.getMainAttributes();
+            String tweak = attr.getValue("TweakClass");
+            String transformer = attr.getValue("TransformerClass");
+            String cls = null;
+            String attrName = null;
+            if (tweak != null && !tweak.isEmpty() && !isNonMeddleTweak(tweak)) {
+                cls = tweak;
+                attrName = "TweakClass";
+            } else if (transformer != null && !transformer.isEmpty() && !isNonMeddleTweak(transformer)) {
+                cls = transformer;
+                attrName = "TransformerClass";
+            }
+            if (cls != null) {
+                b.ecosystem = Ecosystem.MEDDLE;
+                b.source = "MANIFEST.MF " + attrName + " [candidate]";
+                b.modId = jarNameFallback(b);
+                b.name = b.modId;
+                return true;
+            }
+        }
+        JarEntry meddleJson = jf.getJarEntry("meddle.json");
+        if (meddleJson != null) {
+            b.ecosystem = Ecosystem.MEDDLE;
+            b.source = "meddle.json [candidate]";
+            JsonObject o = parseJsonObject(jf.getInputStream(meddleJson));
+            if (o != null) {
+                b.modId = str(o, "id", jarNameFallback(b));
+                b.name = str(o, "name", b.modId);
+                b.version = str(o, "version", "");
+                String mcVersion = str(o, "mcversion", "");
+                if (!mcVersion.isEmpty()) {
+                    b.declaredMcVersions.add(mcVersion);
+                }
+            } else {
+                b.modId = jarNameFallback(b);
+                b.name = b.modId;
+            }
+            return true;
+        }
+        if (jf.getJarEntry(".meddle") != null || hasTopLevelDir(jf, "meddle/")) {
+            b.ecosystem = Ecosystem.MEDDLE;
+            b.source = ".meddle / meddle package marker [candidate]";
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+            return true;
+        }
+        return false;
+    }
+
+    /** 已知非 Meddle 的 launchwrapper tweaker 前缀黑名单（candidate 路径误报排除）。 */
+    private static boolean isNonMeddleTweak(String tweakClass) {
+        String t = tweakClass.toLowerCase(Locale.ROOT);
+        return t.startsWith("cpw.mods.fml") // Forge FML
+                || t.startsWith("net.minecraftforge") // Forge/NeoForge
+                || t.startsWith("net.neoforged")
+                || t.startsWith("org.spongepowered")
+                || t.startsWith("optifine") // OptiFine
+                || t.startsWith("net.fybertech.meddle") // Meddle 加载器自身
+                || t.startsWith("com.mumfrey.liteloader") // LiteLoader 启动 tweaker
+                || t.startsWith("org.dimdev.riftloader"); // Rift 加载器自身
+    }
+
+    /**
+     * KAOLIN。置信度：candidate（待语料闭环）——extension.toml 文件本身 verified
+     * 真实存在（kaolinmc.com/docs "Create your extension.toml ... in the root
+     * directory of your project"），但 jar 内打包位置（此处假定根目录）与字段
+     * schema 未见语料：仅按存在性识别 + MiniToml 宽容尽力读取 id/name/version
+     * （根表与 [extension] 表都尝试）。
+     */
+    private static boolean readKaolin(JarFile jf, ModArtifact.Builder b) throws IOException {
+        JarEntry e = jf.getJarEntry("extension.toml");
+        if (e == null) {
+            return false;
+        }
+        b.ecosystem = Ecosystem.KAOLIN;
+        b.source = "extension.toml [candidate]";
+        Map<String, String> meta = null;
+        try {
+            MiniToml toml = MiniToml.parse(new InputStreamReader(jf.getInputStream(e), StandardCharsets.UTF_8));
+            meta = toml.firstTable("extension");
+            if (meta == null || meta.isEmpty()) {
+                meta = toml.root;
+            }
+        } catch (RuntimeException malformed) {
+            meta = null;
+        }
+        if (meta != null) {
+            String id = meta.getOrDefault("id", meta.get("name"));
+            b.modId = id != null && !id.isEmpty() ? id : jarNameFallback(b);
+            b.name = meta.getOrDefault("name", b.modId);
+            b.version = meta.getOrDefault("version", "");
+        } else {
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+        }
+        return true;
+    }
+
+    /** 枚举 jar 条目判定顶层包目录（如 "rift/"、"meddle/"）是否存在（candidate 识别路径用）。 */
+    private static boolean hasTopLevelDir(JarFile jf, String dir) {
+        Enumeration<JarEntry> entries = jf.entries();
+        while (entries.hasMoreElements()) {
+            String name = entries.nextElement().getName();
+            if (name.startsWith(dir) && name.length() > dir.length()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // ---------- JSON helpers ----------

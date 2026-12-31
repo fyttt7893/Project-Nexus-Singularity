@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T15:49:31.165266",
- "budget_mb": 3000,
+ "generatedAt": "2026-12-31T12:37:10.284494",
+ "budget_mb": 1200,
  "used_mb": 141.6,
  "packs": [
   {
@@ -106,10 +106,10 @@
    "slug": "the-pixelmon-modpack",
    "title": "The Pixelmon Modpack",
    "status": "downloaded",
-   "file": "The Pixelmon Modpack 9.4.5.mrpack",
-   "sha1": "6eb0d7f075f99e5bad9f5b3afc5eb5a081d31b83",
+   "file": "The Pixelmon Modpack 9.4.6.mrpack",
+   "sha1": "9e38bd05089c5b268c84107c0d481889c23b51c1",
    "size_mb": 109.8,
-   "version_number": "9.4.5",
+   "version_number": "9.4.6",
    "loaders": [
     "neoforge"
    ],
@@ -117,7 +117,7 @@
     "1.21.1"
    ],
    "mods_extracted": 14,
-   "mods_mb": 497.7
+   "mods_mb": 298.6
   }
  ]
 }

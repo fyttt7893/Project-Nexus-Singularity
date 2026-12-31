@@ -29,6 +29,15 @@ FABRIC_MAVEN="https://maven.fabricmc.net"
 ASM_VER="9.11.1"   # 9.11.1：支持解析 class file V69+（Java 25 mod 的 ExitGuard 必需，Round 7 真实案例）
 mkdir -p "$LIB" "$DIST/lib" "$BUILD/classes"
 
+# v9.1 门禁前置（T2-J）：代码审查 5 道门禁（工具由 T2-G/T2-H 并行建设），
+# 任一 FAIL -> exit 6（与后续阶段失败码区分）；行为化未完成时预期 FAIL，
+# 留待主代理管线统一重跑。历史阶段编号 [1/6]…[8/8] 保持不动。
+echo "== [0/8] 代码审查门禁 (code_review.sh)"
+if ! bash "$ROOT/scripts/code_review.sh"; then
+  echo "FATAL: code review gate failed (exit 6)" >&2
+  exit 6
+fi
+
 echo "== [1/6] 下载真实依赖"
 for a in asm asm-tree asm-commons asm-util; do
   if [ ! -s "$LIB/$a.jar" ]; then

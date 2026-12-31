@@ -49,6 +49,10 @@ public final class NexusClassLoader extends URLClassLoader
             "nexus.core.NexusLogger",
             "nexus.translate.",
             "nexus.hooks.",
+            // V9（T2-E）：行为探针运行时必须 parent-first —— BehaviorProbe 由内核
+            // 提供，若被 mod 隔离域子优先定义会产生"双探针"（各舱留痕互不可见、
+            // recordedCount/tail 记账分裂），故强制委派父链（与 nexus.hooks 同语义）。
+            "nexus.runtime.",
             "net.minecraftforge.",
             "net.neoforged.",
             "org.quiltmc.",
@@ -216,7 +220,14 @@ public final class NexusClassLoader extends URLClassLoader
             // 父链（内核）缺失：本舱 URL 的字节经完整管线（ExitGuard -> Mixin -> 翻译）
             // 定义 —— mod 携带的 net.minecraftforge.* 扩展类与 nexus-api.jar 下沉面在此
             // 获得与调用点同一命名空间的定义。
-            if (!isSelfDefined(name)) {
+            // V4-07 根因修复（dropin 沙箱泄漏）：此"第二定义路径"此前只查
+            // !isSelfDefined —— drop-in 沙箱下 net.minecraft.* 类在父链 CNFE 后仍会
+            // 从这里直接读本舱 URL 字节并 defineClass，把替换类定义泄漏进隔离域
+            // （v4 F6 的 findClass 层封死与第一路径的 SANDBOX-REDIRECT 都拦不住
+            // 这里），宿主原版类被舱内副本遮蔽 -> drop-in 场景瞬崩。守卫语义：
+            // dropInSandbox 中 net.minecraft.* 不得经第二路径定义（只认宿主/父链）。
+            if (!isSelfDefined(name)
+                    && !(dropInSandbox && name.startsWith("net.minecraft."))) {
                 String resource = name.replace('.', '/') + ".class";
                 byte[] bytes = readResourceWithRetry(resource);
                 if (bytes != null) {

@@ -92,6 +92,16 @@ public final class SelfTestRunner {
             NexusLogger.result("SELFTEST v4-features: FAILURES=" + v4Failures);
         }
 
+        // 5) v9 特性面（版本检测/行为探针/GUI 无头渲染/历史加载器/dropin 沙箱守卫）
+        List<String> v9Failures = V9SelfTest.run(home);
+        if (v9Failures.isEmpty()) {
+            NexusLogger.result("SELFTEST v9-features: PASS (version/probe/gui/historical/"
+                    + "dropin-guard)");
+        } else {
+            failures.addAll(v9Failures);
+            NexusLogger.result("SELFTEST v9-features: FAILURES=" + v9Failures);
+        }
+
         NexusLogger.result("SELFTEST final: " + (failures.isEmpty() ? "ALL PASS" : "FAILURES=" + failures));
         return failures.isEmpty() ? 0 : 1;
     }
