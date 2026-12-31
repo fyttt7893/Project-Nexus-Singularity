@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.gui.font.glyphs;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BakedGlyph$Effect {
 
     public BakedGlyph$Effect(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect.<init>", "<init>(float,float,float,float,float,float,float,float,float)");
     }
 
     public BakedGlyph$Effect() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect.<init>", "<init>()");
     }
 }

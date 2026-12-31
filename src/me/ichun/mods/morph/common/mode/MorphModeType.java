@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=5)
 package me.ichun.mods.morph.common.mode;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphModeType {
 
     public static me.ichun.mods.morph.common.mode.MorphModeType[] $VALUES = null;
@@ -11,13 +13,15 @@ public class MorphModeType {
     public static me.ichun.mods.morph.common.mode.MorphModeType DISGUISE = null;
 
     public MorphModeType(java.lang.String p0, int p1, java.util.function.Supplier p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.mode.MorphModeType.<init>", "<init>(java.lang.String,int,java.util.function.Supplier)");
     }
 
     public MorphModeType() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.mode.MorphModeType.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.common.mode.MorphMode createMode() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.mode.MorphModeType.createMode", "createMode()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.common.mode.MorphMode.class);
     }
 }

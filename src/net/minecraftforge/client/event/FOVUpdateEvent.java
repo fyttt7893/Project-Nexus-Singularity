@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FOVUpdateEvent {
+    private float __nexus_newfov;
 
     public net.minecraft.entity.player.PlayerEntity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.FOVUpdateEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.PlayerEntity.class);
     }
 
     public float getNewfov() {
-        return 0.0f;
+        return __nexus_newfov;
     }
 
     public void setNewfov(float p0) {
+        __nexus_newfov = p0;
     }
 }

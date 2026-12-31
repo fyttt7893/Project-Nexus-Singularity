@@ -2,36 +2,43 @@
 // 判定: class (kind=3, ctors=0, methods=8, fields=0)
 package net.minecraftforge.registries.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ITag {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public boolean contains(java.lang.Object p0) {
-        return false;
+        return __nexus_items.contains(p0);
     }
 
     public void forEach(java.util.function.Consumer p0) {
+        BehaviorProbe.record("net.minecraftforge.registries.tags.ITag.forEach", "forEach(java.util.function.Consumer)");
     }
 
     public net.minecraft.tags.TagKey getKey() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.registries.tags.ITag.getKey", "getKey()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.TagKey.class);
     }
 
     public boolean isBound() {
+        BehaviorProbe.record("net.minecraftforge.registries.tags.ITag.isBound", "isBound()");
         return false;
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 
     public java.util.stream.Stream stream() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.registries.tags.ITag.stream", "stream()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

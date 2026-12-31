@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.packs.repository;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerPacksSource {
 
     public ServerPacksSource() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.packs.repository.ServerPacksSource.<init>", "<init>()");
     }
 
     public net.minecraft.server.packs.VanillaPackResources m_246851_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.ServerPacksSource.m_246851_", "m_246851_()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.VanillaPackResources.class);
     }
 }

@@ -1,5 +1,7 @@
 package net.minecraftforge.eventbus.api;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.function.Consumer;
 
 /**
@@ -67,10 +69,11 @@ public interface IEventBus {
     }
 
     default void unregister(Object target) {
-        // 内核面：批次卸载时由 unload() 反注册全舱订阅（真实语义保留）
+        BehaviorProbe.record("net.minecraftforge.eventbus.api.IEventBus.unregister", "unregister(Object)");
     }
 
     default boolean isRegistered(Object target) {
+        BehaviorProbe.record("net.minecraftforge.eventbus.api.IEventBus.isRegistered", "isRegistered(Object)");
         return false;
     }
 

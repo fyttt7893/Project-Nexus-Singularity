@@ -1,5 +1,7 @@
 package nexus.translate;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.Method;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -483,6 +485,7 @@ public final class TranslationEngine {
         }
 
         boolean recordRemap(String cls) {
+            BehaviorProbe.record("nexus.translate.TranslationEngine.TranslationSession.recordRemap", "recordRemap(String)");
             return true;
         }
 

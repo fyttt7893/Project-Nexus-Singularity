@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityUnleashEvent {
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityUnleashEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public void setDropLeash(boolean p0) {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityUnleashEvent.setDropLeash", "setDropLeash(boolean)");
     }
 }

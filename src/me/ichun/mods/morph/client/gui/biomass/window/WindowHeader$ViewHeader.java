@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowHeader$ViewHeader {
 
     public WindowHeader$ViewHeader(me.ichun.mods.morph.client.gui.biomass.window.WindowHeader p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowHeader$ViewHeader.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.WindowHeader)");
     }
 
     public WindowHeader$ViewHeader() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowHeader$ViewHeader.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment getById(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowHeader$ViewHeader.getById", "getById(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 }

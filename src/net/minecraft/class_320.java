@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_320 {
 
     public java.util.UUID method_44717() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_320.method_44717", "method_44717()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

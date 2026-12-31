@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemBow {
 
     public ItemBow() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.ItemBow.<init>", "<init>()");
     }
 
     public void func_77622_d(net.minecraft.item.ItemStack p0, net.minecraft.world.World p1, net.minecraft.entity.player.EntityPlayer p2) {
+        BehaviorProbe.record("net.minecraft.item.ItemBow.func_77622_d", "func_77622_d(net.minecraft.item.ItemStack,net.minecraft.world.World,net.minecraft.entity.player.EntityPlayer)");
     }
 
     public void func_77663_a(net.minecraft.item.ItemStack p0, net.minecraft.world.World p1, net.minecraft.entity.Entity p2, int p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.item.ItemBow.func_77663_a", "func_77663_a(net.minecraft.item.ItemStack,net.minecraft.world.World,net.minecraft.entity.Entity,int,boolean)");
     }
 }

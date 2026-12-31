@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class IronGolem {
+    private boolean __nexus_playerCreated;
 
     public boolean isPlayerCreated() {
-        return false;
+        return __nexus_playerCreated;
     }
 
     public void setPlayerCreated(boolean p0) {
+        __nexus_playerCreated = p0;
     }
 }

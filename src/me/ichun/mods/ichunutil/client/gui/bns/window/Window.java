@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Window {
 
     public Window(me.ichun.mods.ichunutil.client.gui.bns.window.IWindows p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.Window.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.IWindows)");
     }
 
     public Window() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.Window.<init>", "<init>()");
     }
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.Window.init", "init()");
     }
 }

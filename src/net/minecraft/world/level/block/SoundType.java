@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=49)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundType {
 
     public static net.minecraft.world.level.block.SoundType ANVIL = null;
@@ -55,46 +57,57 @@ public class SoundType {
     public static net.minecraft.world.level.block.SoundType f_56762_ = null;
 
     public net.minecraft.sounds.SoundEvent getBreakSound() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getBreakSound", "getBreakSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public net.minecraft.sounds.SoundEvent getHitSound() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getHitSound", "getHitSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public float getPitch() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getPitch", "getPitch()");
         return 0.0f;
     }
 
     public net.minecraft.sounds.SoundEvent getPlaceSound() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getPlaceSound", "getPlaceSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public net.minecraft.sounds.SoundEvent getStepSound() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getStepSound", "getStepSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public float getVolume() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.getVolume", "getVolume()");
         return 0.0f;
     }
 
     public float m_56773_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.m_56773_", "m_56773_()");
         return 0.0f;
     }
 
     public float m_56774_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.m_56774_", "m_56774_()");
         return 0.0f;
     }
 
     public net.minecraft.sounds.SoundEvent m_56775_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.m_56775_", "m_56775_()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public net.minecraft.sounds.SoundEvent m_56777_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.m_56777_", "m_56777_()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public net.minecraft.sounds.SoundEvent m_56778_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SoundType.m_56778_", "m_56778_()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 }

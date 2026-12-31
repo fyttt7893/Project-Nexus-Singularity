@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.ichunutil.client.model.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBaseWrapper {
 
     public ModelBaseWrapper(me.ichun.mods.ichunutil.client.model.item.IModelBase p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.<init>", "<init>(me.ichun.mods.ichunutil.client.model.item.IModelBase)");
     }
 
     public ModelBaseWrapper() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.<init>", "<init>()");
     }
 
     public boolean isEntityRender(net.minecraft.client.renderer.block.model.ItemCameraTransforms$TransformType p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.isEntityRender", "isEntityRender(net.minecraft.client.renderer.block.model.ItemCameraTransforms$TransformType)");
         return false;
     }
 
     public boolean isFirstPerson(net.minecraft.client.renderer.block.model.ItemCameraTransforms$TransformType p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.isFirstPerson", "isFirstPerson(net.minecraft.client.renderer.block.model.ItemCameraTransforms$TransformType)");
         return false;
     }
 
     public me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper setItemDualHanded() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.setItemDualHanded", "setItemDualHanded()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.model.item.ModelBaseWrapper.class);
     }
 }

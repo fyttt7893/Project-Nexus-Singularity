@@ -2,68 +2,85 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InteractionResultHolder {
 
     public InteractionResultHolder(net.minecraft.world.InteractionResult p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.<init>", "<init>(net.minecraft.world.InteractionResult,java.lang.Object)");
     }
 
     public InteractionResultHolder() {
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.<init>", "<init>()");
     }
 
     public net.minecraft.world.InteractionResultHolder consume(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.consume", "consume(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder fail(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.fail", "fail(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public java.lang.Object getObject() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.getObject", "getObject()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.world.InteractionResult getResult() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.getResult", "getResult()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResult.class);
     }
 
     public net.minecraft.world.InteractionResult m_19089_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19089_", "m_19089_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResult.class);
     }
 
     public net.minecraft.world.InteractionResultHolder m_19090_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19090_", "m_19090_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder m_19092_(java.lang.Object p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19092_", "m_19092_(java.lang.Object,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public java.lang.Object m_19095_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19095_", "m_19095_()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.world.InteractionResultHolder m_19096_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19096_", "m_19096_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder m_19098_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19098_", "m_19098_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder m_19100_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.m_19100_", "m_19100_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder pass(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.pass", "pass(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder sidedSuccess(java.lang.Object p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.sidedSuccess", "sidedSuccess(java.lang.Object,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 
     public net.minecraft.world.InteractionResultHolder success(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.InteractionResultHolder.success", "success(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResultHolder.class);
     }
 }

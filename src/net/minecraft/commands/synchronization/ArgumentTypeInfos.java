@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.synchronization;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArgumentTypeInfos {
 
     public net.minecraft.commands.synchronization.ArgumentTypeInfo registerByClass(java.lang.Class p0, net.minecraft.commands.synchronization.ArgumentTypeInfo p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.synchronization.ArgumentTypeInfos.registerByClass", "registerByClass(java.lang.Class,net.minecraft.commands.synchronization.ArgumentTypeInfo)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.synchronization.ArgumentTypeInfo.class);
     }
 }

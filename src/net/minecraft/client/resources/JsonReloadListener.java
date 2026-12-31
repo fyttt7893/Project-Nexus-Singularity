@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class JsonReloadListener {
 
     public JsonReloadListener(com.google.gson.Gson p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.resources.JsonReloadListener.<init>", "<init>(com.google.gson.Gson,java.lang.String)");
     }
 
     public JsonReloadListener() {
+        BehaviorProbe.record("net.minecraft.client.resources.JsonReloadListener.<init>", "<init>()");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.audio;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleSound {
 
     public net.minecraft.client.audio.SimpleSound func_184371_a(net.minecraft.util.SoundEvent p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.audio.SimpleSound.func_184371_a", "func_184371_a(net.minecraft.util.SoundEvent,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.audio.SimpleSound.class);
     }
 }

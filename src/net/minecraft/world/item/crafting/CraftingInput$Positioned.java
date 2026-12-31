@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftingInput$Positioned {
 
     public static net.minecraft.world.item.crafting.CraftingInput$Positioned EMPTY = null;
 
     public net.minecraft.world.item.crafting.CraftingInput input() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CraftingInput$Positioned.input", "input()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.CraftingInput.class);
     }
 
     public int left() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CraftingInput$Positioned.left", "left()");
         return 0;
     }
 
     public int top() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CraftingInput$Positioned.top", "top()");
         return 0;
     }
 }

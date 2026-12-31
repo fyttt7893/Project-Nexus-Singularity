@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TextComponentTranslation {
 
     public TextComponentTranslation(java.lang.String p0, java.lang.Object[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.text.TextComponentTranslation.<init>", "<init>(java.lang.String,java.lang.Object[])");
     }
 
     public TextComponentTranslation() {
+        BehaviorProbe.record("net.minecraft.util.text.TextComponentTranslation.<init>", "<init>()");
     }
 
     public net.minecraft.util.text.ITextComponent func_150255_a(net.minecraft.util.text.Style p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TextComponentTranslation.func_150255_a", "func_150255_a(net.minecraft.util.text.Style)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.ITextComponent.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.event.sound;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundEngineLoadEvent {
 
     public net.minecraft.client.sounds.SoundEngine getEngine() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.sound.SoundEngineLoadEvent.getEngine", "getEngine()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.sounds.SoundEngine.class);
     }
 }

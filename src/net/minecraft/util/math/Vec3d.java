@@ -2,42 +2,51 @@
 // 判定: class (kind=2, ctors=2, methods=6, fields=1)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Vec3d {
 
     public static net.minecraft.util.math.Vec3d field_186680_a = null;
 
     public Vec3d(double p0, double p1, double p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.<init>", "<init>(double,double,double)");
     }
 
     public Vec3d(net.minecraft.util.math.Vec3i p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.<init>", "<init>(net.minecraft.util.math.Vec3i)");
     }
 
     public Vec3d() {
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.Vec3d func_178787_e(net.minecraft.util.math.Vec3d p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_178787_e", "func_178787_e(net.minecraft.util.math.Vec3d)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public net.minecraft.util.math.Vec3d func_178788_d(net.minecraft.util.math.Vec3d p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_178788_d", "func_178788_d(net.minecraft.util.math.Vec3d)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public net.minecraft.util.math.Vec3d func_72432_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_72432_b", "func_72432_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public double func_72433_c() {
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_72433_c", "func_72433_c()");
         return 0.0d;
     }
 
     public double func_72438_d(net.minecraft.util.math.Vec3d p0) {
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_72438_d", "func_72438_d(net.minecraft.util.math.Vec3d)");
         return 0.0d;
     }
 
     public net.minecraft.util.math.Vec3d func_72441_c(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.Vec3d.func_72441_c", "func_72441_c(double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 }

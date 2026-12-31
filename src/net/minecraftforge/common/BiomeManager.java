@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeManager {
 
     public void addBiome(net.minecraftforge.common.BiomeManager$BiomeType p0, net.minecraftforge.common.BiomeManager$BiomeEntry p1) {
+        BehaviorProbe.record("net.minecraftforge.common.BiomeManager.addBiome", "addBiome(net.minecraftforge.common.BiomeManager$BiomeType,net.minecraftforge.common.BiomeManager$BiomeEntry)");
     }
 }

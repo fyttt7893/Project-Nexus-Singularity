@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DrinkHelper {
 
     public net.minecraft.item.ItemStack func_242398_a(net.minecraft.item.ItemStack p0, net.minecraft.entity.player.PlayerEntity p1, net.minecraft.item.ItemStack p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.DrinkHelper.func_242398_a", "func_242398_a(net.minecraft.item.ItemStack,net.minecraft.entity.player.PlayerEntity,net.minecraft.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

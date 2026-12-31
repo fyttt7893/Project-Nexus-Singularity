@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.gen.structure.template;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Template {
 
     public void func_186260_a(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.world.gen.structure.template.PlacementSettings p2) {
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.Template.func_186260_a", "func_186260_a(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.world.gen.structure.template.PlacementSettings)");
     }
 }

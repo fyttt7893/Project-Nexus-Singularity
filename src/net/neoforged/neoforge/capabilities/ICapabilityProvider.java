@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.capabilities;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ICapabilityProvider {
 
     public java.lang.Object getCapability(java.lang.Object p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.capabilities.ICapabilityProvider.getCapability", "getCapability(java.lang.Object,java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

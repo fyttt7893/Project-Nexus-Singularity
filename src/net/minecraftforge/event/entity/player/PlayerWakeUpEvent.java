@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerWakeUpEvent {
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.PlayerWakeUpEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.entity.player.EntityPlayer getEntityPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.PlayerWakeUpEvent.getEntityPlayer", "getEntityPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.EntityPlayer.class);
     }
 }

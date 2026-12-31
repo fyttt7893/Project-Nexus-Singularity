@@ -2,67 +2,83 @@
 // 判定: class (kind=2, ctors=2, methods=13, fields=1)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3193 {
 
     public static com.mojang.datafixers.util.Either field_16427 = null;
 
     public class_3193(net.minecraft.class_1923 p0, int p1, net.minecraft.class_3568 p2, net.minecraft.class_3193$class_3896 p3, net.minecraft.class_3193$class_3897 p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3193.<init>", "<init>(net.minecraft.class_1923,int,net.minecraft.class_3568,net.minecraft.class_3193$class_3896,net.minecraft.class_3193$class_3897)");
     }
 
     public class_3193(net.minecraft.class_1923 p0, int p1, net.minecraft.class_5539 p2, net.minecraft.class_3568 p3, net.minecraft.class_3193$class_3896 p4, net.minecraft.class_3193$class_3897 p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3193.<init>", "<init>(net.minecraft.class_1923,int,net.minecraft.class_5539,net.minecraft.class_3568,net.minecraft.class_3193$class_3896,net.minecraft.class_3193$class_3897)");
     }
 
     public class_3193() {
+        BehaviorProbe.record("net.minecraft.class_3193.<init>", "<init>()");
     }
 
     public java.util.concurrent.CompletableFuture method_13993(net.minecraft.class_2806 p0, net.minecraft.class_3898 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_13993", "method_13993(net.minecraft.class_2806,net.minecraft.class_3898)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public net.minecraft.class_1923 method_13994() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_13994", "method_13994()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1923.class);
     }
 
     public java.util.concurrent.CompletableFuture method_14000() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_14000", "method_14000()");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public int method_14005() {
+        BehaviorProbe.record("net.minecraft.class_3193.method_14005", "method_14005()");
         return 0;
     }
 
     public void method_14006(net.minecraft.class_2818 p0) {
+        BehaviorProbe.record("net.minecraft.class_3193.method_14006", "method_14006(net.minecraft.class_2818)");
     }
 
     public net.minecraft.class_2791 method_14010() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_14010", "method_14010()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2791.class);
     }
 
     public net.minecraft.class_2806 method_14011(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_14011", "method_14011(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2806.class);
     }
 
     public void method_16143(java.util.concurrent.CompletableFuture p0) {
+        BehaviorProbe.record("net.minecraft.class_3193.method_16143", "method_16143(java.util.concurrent.CompletableFuture)");
     }
 
     public void method_16143(java.util.concurrent.CompletableFuture p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.class_3193.method_16143", "method_16143(java.util.concurrent.CompletableFuture,java.lang.String)");
     }
 
     public net.minecraft.class_2818 method_16144() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_16144", "method_16144()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2818.class);
     }
 
     public java.util.concurrent.CompletableFuture method_16145() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_16145", "method_16145()");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_16146(net.minecraft.class_2806 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_16146", "method_16146(net.minecraft.class_2806)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_60458(net.minecraft.class_2806 p0, net.minecraft.class_3898 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3193.method_60458", "method_60458(net.minecraft.class_2806,net.minecraft.class_3898)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 }

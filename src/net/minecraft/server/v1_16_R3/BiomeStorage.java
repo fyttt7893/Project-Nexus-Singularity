@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeStorage {
 
     public net.minecraft.server.v1_16_R3.BiomeBase getBiome(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.BiomeStorage.getBiome", "getBiome(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.BiomeBase.class);
     }
 }

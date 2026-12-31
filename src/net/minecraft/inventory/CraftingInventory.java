@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftingInventory {
 
     public CraftingInventory(net.minecraft.inventory.container.Container p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.inventory.CraftingInventory.<init>", "<init>(net.minecraft.inventory.container.Container,int,int)");
     }
 
     public CraftingInventory() {
+        BehaviorProbe.record("net.minecraft.inventory.CraftingInventory.<init>", "<init>()");
     }
 
     public net.minecraft.item.ItemStack func_70301_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.CraftingInventory.func_70301_a", "func_70301_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public int func_70302_i_() {
+        BehaviorProbe.record("net.minecraft.inventory.CraftingInventory.func_70302_i_", "func_70302_i_()");
         return 0;
     }
 }

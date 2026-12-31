@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=6)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumDirection {
 
     public static net.minecraft.server.v1_14_R1.EnumDirection DOWN = null;
@@ -12,22 +14,27 @@ public class EnumDirection {
     public static net.minecraft.server.v1_14_R1.EnumDirection WEST = null;
 
     public net.minecraft.server.v1_14_R1.EnumDirection fromType2(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EnumDirection.fromType2", "fromType2(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.EnumDirection.class);
     }
 
     public int get2DRotationValue() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EnumDirection.get2DRotationValue", "get2DRotationValue()");
         return 0;
     }
 
     public int getAdjacentX() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EnumDirection.getAdjacentX", "getAdjacentX()");
         return 0;
     }
 
     public int getAdjacentY() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EnumDirection.getAdjacentY", "getAdjacentY()");
         return 0;
     }
 
     public int getAdjacentZ() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EnumDirection.getAdjacentZ", "getAdjacentZ()");
         return 0;
     }
 }

@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=2)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4158 {
 
     public static java.util.function.Predicate field_18501 = null;
     public static net.minecraft.class_4158 field_18517 = null;
 
     public int comp_816() {
+        BehaviorProbe.record("net.minecraft.class_4158.comp_816", "comp_816()");
         return 0;
     }
 
     public int comp_817() {
+        BehaviorProbe.record("net.minecraft.class_4158.comp_817", "comp_817()");
         return 0;
     }
 
     public int method_19161() {
+        BehaviorProbe.record("net.minecraft.class_4158.method_19161", "method_19161()");
         return 0;
     }
 
     public java.util.function.Predicate method_19164() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4158.method_19164", "method_19164()");
+        return BehaviorProbe.typedDefault(java.util.function.Predicate.class);
     }
 
     public int method_21648() {
+        BehaviorProbe.record("net.minecraft.class_4158.method_21648", "method_21648()");
         return 0;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4158.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,27 +2,34 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=1)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FormattedText {
 
     public static net.minecraft.network.chat.FormattedText f_130760_ = null;
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.FormattedText.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
+    }
+
+    public java.lang.String getString(int p0) {
+        BehaviorProbe.record("net.minecraft.network.chat.FormattedText.getString", "getString(int)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.network.chat.FormattedText m_130762_(java.lang.String p0, net.minecraft.network.chat.Style p1) {
-        return null;
-    }
-
-    public net.minecraft.network.chat.FormattedText m_130768_(java.util.List p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.FormattedText.m_130762_", "m_130762_(java.lang.String,net.minecraft.network.chat.Style)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.FormattedText.class);
     }
 
     public net.minecraft.network.chat.FormattedText m_130773_(net.minecraft.network.chat.FormattedText[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.FormattedText.m_130773_", "m_130773_(net.minecraft.network.chat.FormattedText[])");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.FormattedText.class);
     }
 
     public java.util.Optional m_7451_(net.minecraft.network.chat.FormattedText$StyledContentConsumer p0, net.minecraft.network.chat.Style p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.FormattedText.m_7451_", "m_7451_(net.minecraft.network.chat.FormattedText$StyledContentConsumer,net.minecraft.network.chat.Style)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

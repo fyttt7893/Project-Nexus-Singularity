@@ -1,5 +1,7 @@
 package nexus.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
@@ -190,7 +192,8 @@ public final class BukkitKernel {
         /** v6：真实 Bukkit 面（宿主 server.properties 的 online-mode 真实值）。 */
         @Override
         public boolean getOnlineMode() {
-            return false; // 轮次 harness 固定 online-mode=false（master runner 真实配置）
+            BehaviorProbe.record("nexus.bukkit.BukkitKernel.NexusServerImpl.getOnlineMode", "getOnlineMode()");
+            return false;
         }
 
         @Override
@@ -235,11 +238,13 @@ public final class BukkitKernel {
 
         @Override
         public Player getPlayer(String name) {
+            BehaviorProbe.record("nexus.bukkit.BukkitKernel.NexusServerImpl.getPlayer", "getPlayer(String)");
             return null;
         }
 
         @Override
         public Player getPlayer(java.util.UUID uuid) {
+            BehaviorProbe.record("nexus.bukkit.BukkitKernel.NexusServerImpl.getPlayer", "getPlayer(java.util.UUID)");
             return null;
         }
 
@@ -641,6 +646,7 @@ public final class BukkitKernel {
 
         @Override
         public double getMaxSize() {
+            BehaviorProbe.record("nexus.bukkit.BukkitKernel.HostWorldBorder.getMaxSize", "getMaxSize()");
             return 59999968D;
         }
 

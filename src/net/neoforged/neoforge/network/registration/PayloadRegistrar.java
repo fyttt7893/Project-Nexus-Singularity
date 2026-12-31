@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.network.registration;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PayloadRegistrar {
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar configurationToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type p0, net.minecraft.network.codec.StreamCodec p1, net.neoforged.neoforge.network.handling.IPayloadHandler p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.configurationToClient", "configurationToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type,net.minecraft.network.codec.StreamCodec,net.neoforged.neoforge.network.handling.IPayloadHandler)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar configurationToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type p0, net.minecraft.network.codec.StreamCodec p1, net.neoforged.neoforge.network.handling.IPayloadHandler p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.configurationToServer", "configurationToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type,net.minecraft.network.codec.StreamCodec,net.neoforged.neoforge.network.handling.IPayloadHandler)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar optional() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.optional", "optional()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar playToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type p0, net.minecraft.network.codec.StreamCodec p1, net.neoforged.neoforge.network.handling.IPayloadHandler p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.playToClient", "playToClient(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type,net.minecraft.network.codec.StreamCodec,net.neoforged.neoforge.network.handling.IPayloadHandler)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar playToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type p0, net.minecraft.network.codec.StreamCodec p1, net.neoforged.neoforge.network.handling.IPayloadHandler p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.playToServer", "playToServer(net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type,net.minecraft.network.codec.StreamCodec,net.neoforged.neoforge.network.handling.IPayloadHandler)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar versioned(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.registration.PayloadRegistrar.versioned", "versioned(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 }

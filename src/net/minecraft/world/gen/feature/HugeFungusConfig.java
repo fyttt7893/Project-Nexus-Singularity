@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HugeFungusConfig {
 
     public HugeFungusConfig(net.minecraft.block.BlockState p0, net.minecraft.block.BlockState p1, net.minecraft.block.BlockState p2, net.minecraft.block.BlockState p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.HugeFungusConfig.<init>", "<init>(net.minecraft.block.BlockState,net.minecraft.block.BlockState,net.minecraft.block.BlockState,net.minecraft.block.BlockState,boolean)");
     }
 
     public HugeFungusConfig() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.HugeFungusConfig.<init>", "<init>()");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class User {
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.User.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.util.UUID m_240411_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.User.m_240411_", "m_240411_()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

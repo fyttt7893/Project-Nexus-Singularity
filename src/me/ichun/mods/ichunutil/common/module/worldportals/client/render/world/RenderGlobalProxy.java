@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.common.module.worldportals.client.render.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGlobalProxy {
 
     public void releaseViewFrustum(me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.client.render.world.RenderGlobalProxy.releaseViewFrustum", "releaseViewFrustum(me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal)");
     }
 }

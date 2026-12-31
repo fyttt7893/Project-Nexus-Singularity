@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HugeFungusFeature {
 
     public HugeFungusFeature(com.mojang.serialization.Codec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.HugeFungusFeature.<init>", "<init>(com.mojang.serialization.Codec)");
     }
 
     public HugeFungusFeature() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.HugeFungusFeature.<init>", "<init>()");
     }
 
     public boolean func_241855_a(net.minecraft.world.ISeedReader p0, net.minecraft.world.gen.ChunkGenerator p1, java.util.Random p2, net.minecraft.util.math.BlockPos p3, net.minecraft.world.gen.feature.HugeFungusConfig p4) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.HugeFungusFeature.func_241855_a", "func_241855_a(net.minecraft.world.ISeedReader,net.minecraft.world.gen.ChunkGenerator,java.util.Random,net.minecraft.util.math.BlockPos,net.minecraft.world.gen.feature.HugeFungusConfig)");
         return false;
     }
 }

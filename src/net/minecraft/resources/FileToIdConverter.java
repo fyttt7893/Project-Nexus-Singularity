@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FileToIdConverter {
 
     public net.minecraft.resources.FileToIdConverter json(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.FileToIdConverter.json", "json(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.FileToIdConverter.class);
     }
 
     public java.util.Map listMatchingResources(net.minecraft.server.packs.resources.ResourceManager p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.FileToIdConverter.listMatchingResources", "listMatchingResources(net.minecraft.server.packs.resources.ResourceManager)");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public net.minecraft.resources.FileToIdConverter m_246568_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.FileToIdConverter.m_246568_", "m_246568_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.FileToIdConverter.class);
     }
 
     public java.util.Map m_247457_(net.minecraft.server.packs.resources.ResourceManager p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.FileToIdConverter.m_247457_", "m_247457_(net.minecraft.server.packs.resources.ResourceManager)");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

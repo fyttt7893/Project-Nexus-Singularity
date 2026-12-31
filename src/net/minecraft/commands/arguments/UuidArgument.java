@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.commands.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UuidArgument {
 
     public java.util.UUID getUuid(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.UuidArgument.getUuid", "getUuid(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public net.minecraft.commands.arguments.UuidArgument m_113850_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.UuidArgument.m_113850_", "m_113850_()");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.UuidArgument.class);
     }
 
     public java.util.UUID m_113853_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.UuidArgument.m_113853_", "m_113853_(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public net.minecraft.commands.arguments.UuidArgument uuid() {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.UuidArgument.uuid", "uuid()");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.UuidArgument.class);
     }
 }

@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VillagerModel {
 
     public VillagerModel(net.minecraft.client.model.geom.ModelPart p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.<init>", "<init>(net.minecraft.client.model.geom.ModelPart)");
     }
 
     public VillagerModel() {
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.<init>", "<init>()");
     }
 
     public net.minecraft.client.model.geom.builders.MeshDefinition createBodyModel() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.createBodyModel", "createBodyModel()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.builders.MeshDefinition.class);
     }
 
     public net.minecraft.client.model.geom.ModelPart getHead() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.getHead", "getHead()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 
     public net.minecraft.client.model.geom.builders.MeshDefinition m_171052_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.m_171052_", "m_171052_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.builders.MeshDefinition.class);
     }
 
     public net.minecraft.client.model.geom.ModelPart m_5585_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.VillagerModel.m_5585_", "m_5585_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LazyLoadedValue {
 
     public LazyLoadedValue(java.util.function.Supplier p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.LazyLoadedValue.<init>", "<init>(java.util.function.Supplier)");
     }
 
     public LazyLoadedValue() {
+        BehaviorProbe.record("net.minecraft.util.LazyLoadedValue.<init>", "<init>()");
     }
 }

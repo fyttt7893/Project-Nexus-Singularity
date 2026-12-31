@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraftforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleModelState {
 
     public SimpleModelState(com.mojang.math.Transformation p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.model.SimpleModelState.<init>", "<init>(com.mojang.math.Transformation)");
     }
 
     public SimpleModelState(com.mojang.math.Transformation p0, boolean p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.model.SimpleModelState.<init>", "<init>(com.mojang.math.Transformation,boolean)");
     }
 
     public SimpleModelState() {
+        BehaviorProbe.record("net.minecraftforge.client.model.SimpleModelState.<init>", "<init>()");
     }
 }

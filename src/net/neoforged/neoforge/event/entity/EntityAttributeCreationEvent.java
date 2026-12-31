@@ -3,7 +3,9 @@
 package net.neoforged.neoforge.event.entity;
 
 public class EntityAttributeCreationEvent {
+    private final java.util.Map<Object, Object> __nexus_map = new java.util.HashMap<>();
 
     public void put(net.minecraft.world.entity.EntityType p0, net.minecraft.world.entity.ai.attributes.AttributeSupplier p1) {
+        __nexus_map.put(p0, p1);
     }
 }

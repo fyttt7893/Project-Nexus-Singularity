@@ -2,17 +2,21 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.core.dispenser;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OptionalDispenseItemBehavior {
 
     public OptionalDispenseItemBehavior() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack execute(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.world.item.ItemStack p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.execute", "execute(net.minecraft.core.dispenser.BlockSource,net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_7498_(net.minecraft.core.BlockSource p0, net.minecraft.world.item.ItemStack p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.dispenser.OptionalDispenseItemBehavior.m_7498_", "m_7498_(net.minecraft.core.BlockSource,net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

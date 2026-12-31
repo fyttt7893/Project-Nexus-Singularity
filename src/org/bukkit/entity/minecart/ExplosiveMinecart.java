@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.entity.minecart;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ExplosiveMinecart {
 
     public java.util.UUID getUniqueId() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.minecart.ExplosiveMinecart.getUniqueId", "getUniqueId()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

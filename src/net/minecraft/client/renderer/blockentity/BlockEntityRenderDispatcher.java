@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.renderer.blockentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEntityRenderDispatcher {
 
     public net.minecraft.client.renderer.blockentity.BlockEntityRenderer getRenderer(net.minecraft.world.level.block.entity.BlockEntity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.getRenderer", "getRenderer(net.minecraft.world.level.block.entity.BlockEntity)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.blockentity.BlockEntityRenderer.class);
     }
 
     public net.minecraft.client.renderer.blockentity.BlockEntityRenderer m_112265_(net.minecraft.world.level.block.entity.BlockEntity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.m_112265_", "m_112265_(net.minecraft.world.level.block.entity.BlockEntity)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.blockentity.BlockEntityRenderer.class);
     }
 
     public boolean m_112272_(net.minecraft.world.level.block.entity.BlockEntity p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.MultiBufferSource p2, int p3, int p4) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.m_112272_", "m_112272_(net.minecraft.world.level.block.entity.BlockEntity,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int)");
         return false;
     }
 
     public boolean renderItem(net.minecraft.world.level.block.entity.BlockEntity p0, com.mojang.blaze3d.vertex.PoseStack p1, net.minecraft.client.renderer.MultiBufferSource p2, int p3, int p4) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher.renderItem", "renderItem(net.minecraft.world.level.block.entity.BlockEntity,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int)");
         return false;
     }
 }

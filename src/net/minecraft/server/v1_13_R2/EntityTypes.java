@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTypes {
 
     public net.minecraft.server.v1_13_R2.Entity a(net.minecraft.server.v1_13_R2.World p0, net.minecraft.server.v1_13_R2.MinecraftKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.EntityTypes.a", "a(net.minecraft.server.v1_13_R2.World,net.minecraft.server.v1_13_R2.MinecraftKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.Entity.class);
     }
 
     public net.minecraft.server.v1_13_R2.MinecraftKey getName(net.minecraft.server.v1_13_R2.EntityTypes p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.EntityTypes.getName", "getName(net.minecraft.server.v1_13_R2.EntityTypes)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.MinecraftKey.class);
     }
 }

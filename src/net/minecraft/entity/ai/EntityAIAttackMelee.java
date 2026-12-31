@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAIAttackMelee {
 
     public EntityAIAttackMelee(net.minecraft.entity.EntityCreature p0, double p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIAttackMelee.<init>", "<init>(net.minecraft.entity.EntityCreature,double,boolean)");
     }
 
     public EntityAIAttackMelee() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIAttackMelee.<init>", "<init>()");
     }
 }

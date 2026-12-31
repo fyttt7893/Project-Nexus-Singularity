@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TagCollectionManager {
 
     public net.minecraft.tags.ITagCollectionSupplier func_242178_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.tags.TagCollectionManager.func_242178_a", "func_242178_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.ITagCollectionSupplier.class);
     }
 }

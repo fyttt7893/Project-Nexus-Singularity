@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HierarchicalModel {
 
     public net.minecraft.client.model.geom.ModelPart m_142109_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.HierarchicalModel.m_142109_", "m_142109_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 
     public net.minecraft.client.model.geom.ModelPart root() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.HierarchicalModel.root", "root()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 }

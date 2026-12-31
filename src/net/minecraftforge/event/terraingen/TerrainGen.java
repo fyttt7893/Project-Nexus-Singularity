@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.terraingen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TerrainGen {
 
     public boolean decorate(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.ChunkPos p2, net.minecraftforge.event.terraingen.DecorateBiomeEvent$Decorate$EventType p3) {
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.TerrainGen.decorate", "decorate(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.ChunkPos,net.minecraftforge.event.terraingen.DecorateBiomeEvent$Decorate$EventType)");
         return false;
     }
 
     public boolean saplingGrowTree(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.TerrainGen.saplingGrowTree", "saplingGrowTree(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

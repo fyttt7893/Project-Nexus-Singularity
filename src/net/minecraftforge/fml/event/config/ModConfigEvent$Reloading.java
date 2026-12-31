@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.event.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModConfigEvent$Reloading {
 
     public net.minecraftforge.fml.config.ModConfig getConfig() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.event.config.ModConfigEvent$Reloading.getConfig", "getConfig()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fml.config.ModConfig.class);
     }
 }

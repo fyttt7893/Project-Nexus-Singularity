@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IBlockAccess {
 
     default net.minecraft.block.state.IBlockState func_180495_p(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IBlockAccess.func_180495_p", "func_180495_p(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 }

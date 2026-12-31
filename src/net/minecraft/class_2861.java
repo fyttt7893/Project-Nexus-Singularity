@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2861 {
 
     public class_2861(java.io.File p0, java.io.File p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2861.<init>", "<init>(java.io.File,java.io.File,boolean)");
     }
 
     public class_2861(java.nio.file.Path p0, java.nio.file.Path p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2861.<init>", "<init>(java.nio.file.Path,java.nio.file.Path,boolean)");
     }
 
     public class_2861() {
+        BehaviorProbe.record("net.minecraft.class_2861.<init>", "<init>()");
     }
 
     public boolean method_12423(net.minecraft.class_1923 p0) {
+        BehaviorProbe.record("net.minecraft.class_2861.method_12423", "method_12423(net.minecraft.class_1923)");
         return false;
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FireBlock {
 
     public void func_180686_a(net.minecraft.block.Block p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.block.FireBlock.func_180686_a", "func_180686_a(net.minecraft.block.Block,int,int)");
     }
 }

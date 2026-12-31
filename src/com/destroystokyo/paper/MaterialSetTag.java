@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package com.destroystokyo.paper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MaterialSetTag {
 
     public boolean isTagged(org.bukkit.Material p0) {
+        BehaviorProbe.record("com.destroystokyo.paper.MaterialSetTag.isTagged", "isTagged(org.bukkit.Material)");
         return false;
     }
 }

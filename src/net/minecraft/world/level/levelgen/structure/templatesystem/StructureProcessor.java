@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureProcessor {
 
     public StructureProcessor() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.portalgun.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketRequestPortalChannelIndicator {
 
     public PacketRequestPortalChannelIndicator(java.lang.String p0, java.lang.String p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketRequestPortalChannelIndicator.<init>", "<init>(java.lang.String,java.lang.String,int)");
     }
 
     public PacketRequestPortalChannelIndicator() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketRequestPortalChannelIndicator.<init>", "<init>()");
     }
 }

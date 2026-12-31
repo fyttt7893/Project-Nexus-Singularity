@@ -2,57 +2,71 @@
 // 判定: class (kind=2, ctors=1, methods=12, fields=0)
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructurePlaceSettings {
+    private net.minecraft.world.level.block.Mirror __nexus_mirror;
+    private net.minecraft.world.level.block.Rotation __nexus_rotation;
 
     public StructurePlaceSettings() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.<init>", "<init>()");
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.addProcessor", "addProcessor(net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.class);
     }
 
     public net.minecraft.world.level.block.Mirror getMirror() {
-        return null;
+        return __nexus_mirror;
     }
 
     public net.minecraft.world.level.block.Rotation getRotation() {
-        return null;
+        return __nexus_rotation;
     }
 
     public net.minecraft.core.BlockPos getRotationPivot() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.getRotationPivot", "getRotationPivot()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings m_74377_(net.minecraft.world.level.block.Mirror p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74377_", "m_74377_(net.minecraft.world.level.block.Mirror)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings m_74379_(net.minecraft.world.level.block.Rotation p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74379_", "m_74379_(net.minecraft.world.level.block.Rotation)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings m_74383_(net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74383_", "m_74383_(net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.class);
     }
 
     public net.minecraft.world.level.block.Mirror m_74401_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74401_", "m_74401_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Mirror.class);
     }
 
     public net.minecraft.world.level.block.Rotation m_74404_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74404_", "m_74404_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public net.minecraft.core.BlockPos m_74407_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings.m_74407_", "m_74407_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings setMirror(net.minecraft.world.level.block.Mirror p0) {
-        return null;
+        __nexus_mirror = p0;
+        return this;
     }
 
     public net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings setRotation(net.minecraft.world.level.block.Rotation p0) {
-        return null;
+        __nexus_rotation = p0;
+        return this;
     }
 }

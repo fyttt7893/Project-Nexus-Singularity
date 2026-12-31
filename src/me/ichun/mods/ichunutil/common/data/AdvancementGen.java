@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.ichunutil.common.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AdvancementGen {
 
     public AdvancementGen(net.minecraft.data.DataGenerator p0, java.util.function.Consumer p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.data.AdvancementGen.<init>", "<init>(net.minecraft.data.DataGenerator,java.util.function.Consumer)");
     }
 
     public AdvancementGen() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.data.AdvancementGen.<init>", "<init>()");
     }
 }

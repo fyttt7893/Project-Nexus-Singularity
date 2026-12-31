@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.renderer.entity.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityModel {
 
     public EntityModel(java.util.function.Function p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.EntityModel.<init>", "<init>(java.util.function.Function)");
     }
 
     public EntityModel() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.EntityModel.<init>", "<init>()");
     }
 
     public void accept(net.minecraft.client.renderer.model.ModelRenderer p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.EntityModel.accept", "accept(net.minecraft.client.renderer.model.ModelRenderer)");
     }
 
     public void func_225597_a_(net.minecraft.entity.Entity p0, float p1, float p2, float p3, float p4, float p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.EntityModel.func_225597_a_", "func_225597_a_(net.minecraft.entity.Entity,float,float,float,float,float)");
     }
 }

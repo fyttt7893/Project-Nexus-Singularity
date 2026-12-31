@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_326 {
 
     public int getColor(net.minecraft.class_1799 p0, int p1) {
+        BehaviorProbe.record("net.minecraft.class_326.getColor", "getColor(net.minecraft.class_1799,int)");
         return 0;
     }
 }

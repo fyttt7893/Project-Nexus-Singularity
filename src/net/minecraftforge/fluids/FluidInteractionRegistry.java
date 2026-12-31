@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidInteractionRegistry {
 
     public void addInteraction(net.minecraftforge.fluids.FluidType p0, net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation p1) {
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidInteractionRegistry.addInteraction", "addInteraction(net.minecraftforge.fluids.FluidType,net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation)");
     }
 }

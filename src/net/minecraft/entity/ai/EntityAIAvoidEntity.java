@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAIAvoidEntity {
 
     public EntityAIAvoidEntity(net.minecraft.entity.EntityCreature p0, java.lang.Class p1, float p2, double p3, double p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIAvoidEntity.<init>", "<init>(net.minecraft.entity.EntityCreature,java.lang.Class,float,double,double)");
     }
 
     public EntityAIAvoidEntity(net.minecraft.entity.EntityCreature p0, java.lang.Class p1, com.google.common.base.Predicate p2, float p3, double p4, double p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIAvoidEntity.<init>", "<init>(net.minecraft.entity.EntityCreature,java.lang.Class,com.google.common.base.Predicate,float,double,double)");
     }
 
     public EntityAIAvoidEntity() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIAvoidEntity.<init>", "<init>()");
     }
 }

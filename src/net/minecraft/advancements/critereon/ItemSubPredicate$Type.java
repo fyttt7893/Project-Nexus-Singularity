@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemSubPredicate$Type {
 
     public ItemSubPredicate$Type(com.mojang.serialization.Codec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemSubPredicate$Type.<init>", "<init>(com.mojang.serialization.Codec)");
     }
 
     public ItemSubPredicate$Type() {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemSubPredicate$Type.<init>", "<init>()");
     }
 }

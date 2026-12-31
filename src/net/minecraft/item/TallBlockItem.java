@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TallBlockItem {
 
     public TallBlockItem(net.minecraft.block.Block p0, net.minecraft.item.Item$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.TallBlockItem.<init>", "<init>(net.minecraft.block.Block,net.minecraft.item.Item$Properties)");
     }
 
     public TallBlockItem() {
+        BehaviorProbe.record("net.minecraft.item.TallBlockItem.<init>", "<init>()");
     }
 }

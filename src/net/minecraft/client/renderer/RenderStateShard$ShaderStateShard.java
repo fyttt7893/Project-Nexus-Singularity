@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderStateShard$ShaderStateShard {
 
     public RenderStateShard$ShaderStateShard(java.util.function.Supplier p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderStateShard$ShaderStateShard.<init>", "<init>(java.util.function.Supplier)");
     }
 
     public RenderStateShard$ShaderStateShard() {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderStateShard$ShaderStateShard.<init>", "<init>()");
     }
 }

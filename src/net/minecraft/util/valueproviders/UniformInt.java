@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util.valueproviders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UniformInt {
 
     public net.minecraft.util.valueproviders.UniformInt m_146622_(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.valueproviders.UniformInt.m_146622_", "m_146622_(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.valueproviders.UniformInt.class);
     }
 
     public net.minecraft.util.valueproviders.UniformInt of(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.valueproviders.UniformInt.of", "of(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.valueproviders.UniformInt.class);
     }
 }

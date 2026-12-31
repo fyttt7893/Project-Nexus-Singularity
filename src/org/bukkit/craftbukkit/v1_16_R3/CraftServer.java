@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.craftbukkit.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftServer {
 
     public org.bukkit.plugin.PluginManager getPluginManager() {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_16_R3.CraftServer.getPluginManager", "getPluginManager()");
+        return BehaviorProbe.typedDefault(org.bukkit.plugin.PluginManager.class);
     }
 
     public net.minecraft.server.v1_16_R3.DedicatedServer getServer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_16_R3.CraftServer.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.DedicatedServer.class);
     }
 }

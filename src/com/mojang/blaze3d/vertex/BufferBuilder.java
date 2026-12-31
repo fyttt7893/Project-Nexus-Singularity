@@ -2,36 +2,46 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package com.mojang.blaze3d.vertex;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BufferBuilder {
 
     public com.mojang.blaze3d.vertex.VertexConsumer addVertex(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.addVertex", "addVertex(float,float,float)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 
     public com.mojang.blaze3d.vertex.VertexConsumer addVertex(org.joml.Matrix4f p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.addVertex", "addVertex(org.joml.Matrix4f,float,float,float)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 
     public com.mojang.blaze3d.vertex.MeshData build() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.build", "build()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.MeshData.class);
     }
 
     public com.mojang.blaze3d.vertex.MeshData buildOrThrow() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.buildOrThrow", "buildOrThrow()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.MeshData.class);
     }
 
     public void m_166779_(com.mojang.blaze3d.vertex.VertexFormat$Mode p0, com.mojang.blaze3d.vertex.VertexFormat p1) {
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.m_166779_", "m_166779_(com.mojang.blaze3d.vertex.VertexFormat$Mode,com.mojang.blaze3d.vertex.VertexFormat)");
     }
 
     public com.mojang.blaze3d.vertex.BufferBuilder$RenderedBuffer m_231175_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.m_231175_", "m_231175_()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.BufferBuilder$RenderedBuffer.class);
     }
 
     public com.mojang.blaze3d.vertex.VertexConsumer m_252986_(org.joml.Matrix4f p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.m_252986_", "m_252986_(org.joml.Matrix4f,float,float,float)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 
     public com.mojang.blaze3d.vertex.VertexConsumer m_5483_(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferBuilder.m_5483_", "m_5483_(double,double,double)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 }

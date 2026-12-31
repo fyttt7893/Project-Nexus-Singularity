@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Color {
 
     public int func_240742_a_() {
+        BehaviorProbe.record("net.minecraft.util.text.Color.func_240742_a_", "func_240742_a_()");
         return 0;
     }
 
     public net.minecraft.util.text.Color func_240743_a_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Color.func_240743_a_", "func_240743_a_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Color.class);
     }
 
     public java.lang.String func_240747_b_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Color.func_240747_b_", "func_240747_b_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

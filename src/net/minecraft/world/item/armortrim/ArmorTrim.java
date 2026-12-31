@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.item.armortrim;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArmorTrim {
 
     public ArmorTrim(net.minecraft.core.Holder p0, net.minecraft.core.Holder p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.armortrim.ArmorTrim.<init>", "<init>(net.minecraft.core.Holder,net.minecraft.core.Holder)");
     }
 
     public ArmorTrim() {
+        BehaviorProbe.record("net.minecraft.world.item.armortrim.ArmorTrim.<init>", "<init>()");
     }
 }

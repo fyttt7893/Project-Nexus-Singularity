@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerInteractManager {
 
     public PlayerInteractManager(net.minecraft.server.v1_14_R1.WorldServer p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.PlayerInteractManager.<init>", "<init>(net.minecraft.server.v1_14_R1.WorldServer)");
     }
 
     public PlayerInteractManager() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.PlayerInteractManager.<init>", "<init>()");
     }
 }

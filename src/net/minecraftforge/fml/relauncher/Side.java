@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraftforge.fml.relauncher;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Side {
 
     public static net.minecraftforge.fml.relauncher.Side CLIENT = null;
     public static net.minecraftforge.fml.relauncher.Side SERVER = null;
 
     public boolean isClient() {
+        BehaviorProbe.record("net.minecraftforge.fml.relauncher.Side.isClient", "isClient()");
         return false;
     }
 
     public boolean isServer() {
+        BehaviorProbe.record("net.minecraftforge.fml.relauncher.Side.isServer", "isServer()");
         return false;
     }
 }

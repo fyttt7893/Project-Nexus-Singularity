@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphRenderHandler$MorphTransitionState {
 
     public MorphRenderHandler$MorphTransitionState() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$MorphTransitionState.<init>", "<init>()");
     }
 
     public void renderTransitionState(net.minecraft.entity.player.PlayerEntity p0, me.ichun.mods.morph.api.morph.MorphInfo p1, com.mojang.blaze3d.matrix.MatrixStack p2, net.minecraft.client.renderer.IRenderTypeBuffer p3, int p4, int p5, float p6, float p7, float p8) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$MorphTransitionState.renderTransitionState", "renderTransitionState(net.minecraft.entity.player.PlayerEntity,me.ichun.mods.morph.api.morph.MorphInfo,com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int,int,float,float,float)");
     }
 }

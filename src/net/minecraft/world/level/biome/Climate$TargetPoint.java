@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Climate$TargetPoint {
 
     public long continentalness() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.continentalness", "continentalness()");
         return 0L;
     }
 
     public long depth() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.depth", "depth()");
         return 0L;
     }
 
     public long erosion() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.erosion", "erosion()");
         return 0L;
     }
 
     public long humidity() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.humidity", "humidity()");
         return 0L;
     }
 
     public long temperature() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.temperature", "temperature()");
         return 0L;
     }
 
     public long weirdness() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$TargetPoint.weirdness", "weirdness()");
         return 0L;
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.pathfinder;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WalkNodeEvaluator {
 
     public net.minecraft.world.level.pathfinder.PathType getPathTypeStatic(net.minecraft.world.entity.Mob p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.getPathTypeStatic", "getPathTypeStatic(net.minecraft.world.entity.Mob,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.pathfinder.PathType.class);
     }
 
     public net.minecraft.world.level.pathfinder.BlockPathTypes m_77604_(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos$MutableBlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.WalkNodeEvaluator.m_77604_", "m_77604_(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos$MutableBlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.pathfinder.BlockPathTypes.class);
     }
 }

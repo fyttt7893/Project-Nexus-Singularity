@@ -2,45 +2,57 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.client.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPlayerSP {
 
     public float func_110139_bj() {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_110139_bj", "func_110139_bj()");
         return 0.0f;
     }
 
     public net.minecraft.entity.ai.attributes.IAttributeInstance func_110148_a(net.minecraft.entity.ai.attributes.IAttribute p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_110148_a", "func_110148_a(net.minecraft.entity.ai.attributes.IAttribute)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.IAttributeInstance.class);
     }
 
     public net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public int func_145782_y() {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_145782_y", "func_145782_y()");
         return 0;
     }
 
     public java.lang.String func_175154_l() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_175154_l", "func_175154_l()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.util.SoundCategory func_184176_by() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_184176_by", "func_184176_by()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundCategory.class);
     }
 
     public java.lang.String func_70005_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_70005_c_", "func_70005_c_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public float func_70047_e() {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_70047_e", "func_70047_e()");
         return 0.0f;
     }
 
     public boolean func_70055_a(net.minecraft.block.material.Material p0) {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_70055_a", "func_70055_a(net.minecraft.block.material.Material)");
         return false;
     }
 
     public boolean func_70644_a(net.minecraft.potion.Potion p0) {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityPlayerSP.func_70644_a", "func_70644_a(net.minecraft.potion.Potion)");
         return false;
     }
 }

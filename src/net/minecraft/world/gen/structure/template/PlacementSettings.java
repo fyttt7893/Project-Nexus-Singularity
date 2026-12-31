@@ -2,29 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.world.gen.structure.template;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlacementSettings {
 
     public PlacementSettings() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.<init>", "<init>()");
     }
 
     public net.minecraft.world.gen.structure.template.PlacementSettings func_186214_a(net.minecraft.util.Mirror p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.func_186214_a", "func_186214_a(net.minecraft.util.Mirror)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.structure.template.PlacementSettings func_186218_a(net.minecraft.util.math.ChunkPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.func_186218_a", "func_186218_a(net.minecraft.util.math.ChunkPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.structure.template.PlacementSettings func_186220_a(net.minecraft.util.Rotation p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.func_186220_a", "func_186220_a(net.minecraft.util.Rotation)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.structure.template.PlacementSettings func_186222_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.func_186222_a", "func_186222_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.structure.template.PlacementSettings func_186226_b(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.structure.template.PlacementSettings.func_186226_b", "func_186226_b(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.PlacementSettings.class);
     }
 }

@@ -2,32 +2,41 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerArmorStandManipulateEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.inventory.ItemStack getArmorStandItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerArmorStandManipulateEvent.getArmorStandItem", "getArmorStandItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerArmorStandManipulateEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public org.bukkit.inventory.ItemStack getPlayerItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerArmorStandManipulateEvent.getPlayerItem", "getPlayerItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.entity.ArmorStand getRightClicked() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerArmorStandManipulateEvent.getRightClicked", "getRightClicked()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.ArmorStand.class);
     }
 
     public org.bukkit.inventory.EquipmentSlot getSlot() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerArmorStandManipulateEvent.getSlot", "getSlot()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.EquipmentSlot.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
     }
 
     public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FogRenderer {
 
     public net.minecraft.client.renderer.FogRenderer$MobEffectFogFunction getPriorityFogFunction(net.minecraft.world.entity.Entity p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.FogRenderer.getPriorityFogFunction", "getPriorityFogFunction(net.minecraft.world.entity.Entity,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.FogRenderer$MobEffectFogFunction.class);
     }
 }

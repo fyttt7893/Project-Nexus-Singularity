@@ -1,5 +1,7 @@
 package org.lwjgl.input;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.Method;
 
 /**
@@ -108,15 +110,18 @@ public final class Mouse {
     }
 
     public static int getDX() {
-        return 0; // 增量由宿主回调层消费；轮询面恒 0
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getDX", "getDX()");
+        return 0;
     }
 
     public static int getDY() {
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getDY", "getDY()");
         return 0;
     }
 
     public static int getDWheel() {
-        return 0; // 滚轮事件由宿主回调层消费
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getDWheel", "getDWheel()");
+        return 0;
     }
 
     public static int getEventX() {
@@ -132,19 +137,23 @@ public final class Mouse {
     }
 
     public static boolean getEventButtonState() {
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getEventButtonState", "getEventButtonState()");
         return false;
     }
 
     public static int getEventDWHeel() {
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getEventDWHeel", "getEventDWHeel()");
         return 0;
     }
 
     public static long getEventNanoseconds() {
+        BehaviorProbe.record("org.lwjgl.input.Mouse.getEventNanoseconds", "getEventNanoseconds()");
         return 0L;
     }
 
     /** 事件轮询：快照模型下无排队事件。 */
     public static boolean next() {
+        BehaviorProbe.record("org.lwjgl.input.Mouse.next", "next()");
         return false;
     }
 

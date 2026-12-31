@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_6760 {
 
     public java.lang.Object comp_252() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6760.comp_252", "comp_252()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.class_2338 comp_253() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6760.comp_253", "comp_253()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2338.class);
     }
 
     public long comp_254() {
+        BehaviorProbe.record("net.minecraft.class_6760.comp_254", "comp_254()");
         return 0L;
     }
 
     public net.minecraft.class_1953 comp_255() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6760.comp_255", "comp_255()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1953.class);
     }
 
     public long comp_256() {
+        BehaviorProbe.record("net.minecraft.class_6760.comp_256", "comp_256()");
         return 0L;
     }
 }

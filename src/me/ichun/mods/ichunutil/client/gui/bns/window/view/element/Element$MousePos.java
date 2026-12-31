@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Element$MousePos {
 
     public Element$MousePos(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element$MousePos.<init>", "<init>(int,int)");
     }
 
     public Element$MousePos() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element$MousePos.<init>", "<init>()");
     }
 }

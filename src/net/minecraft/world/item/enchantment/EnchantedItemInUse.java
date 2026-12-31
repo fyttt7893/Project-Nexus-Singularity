@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item.enchantment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnchantedItemInUse {
 
     public net.minecraft.world.item.ItemStack itemStack() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.EnchantedItemInUse.itemStack", "itemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.eventbus.api;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GenericEvent {
 
     public GenericEvent() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.eventbus.api.GenericEvent.<init>", "<init>()");
     }
 }

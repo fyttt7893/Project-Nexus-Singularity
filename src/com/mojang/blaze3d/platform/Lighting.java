@@ -2,23 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package com.mojang.blaze3d.platform;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Lighting {
 
     public void m_166384_() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.m_166384_", "m_166384_()");
     }
 
     public void m_84930_() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.m_84930_", "m_84930_()");
     }
 
     public void m_84931_() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.m_84931_", "m_84931_()");
     }
 
     public void setupFor3DItems() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.setupFor3DItems", "setupFor3DItems()");
     }
 
     public void setupForEntityInInventory() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.setupForEntityInInventory", "setupForEntityInInventory()");
     }
 
     public void setupForFlatItems() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.Lighting.setupForFlatItems", "setupForFlatItems()");
     }
 }

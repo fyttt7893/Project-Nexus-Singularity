@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.entity.trialspawner;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TrialSpawner {
 
-    public boolean canSpawnInLevel(net.minecraft.world.level.Level p0) {
-        return false;
+    public net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData getData() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.getData", "getData()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData.class);
     }
 
-    public net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData getData() {
-        return null;
+    public net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData m_305472_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.trialspawner.TrialSpawner.m_305472_", "m_305472_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerData.class);
     }
 }

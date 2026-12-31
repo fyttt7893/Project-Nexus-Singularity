@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.ichunutil.common.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemGeneric {
 
     public ItemGeneric() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.item.ItemGeneric.<init>", "<init>()");
     }
 
     public net.minecraftforge.fml.common.registry.IForgeRegistryEntry setRegistryName(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.item.ItemGeneric.setRegistryName", "setRegistryName(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fml.common.registry.IForgeRegistryEntry.class);
     }
 }

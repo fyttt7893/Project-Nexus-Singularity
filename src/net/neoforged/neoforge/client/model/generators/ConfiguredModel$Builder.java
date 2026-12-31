@@ -2,37 +2,47 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfiguredModel$Builder {
 
     public java.lang.Object addModel() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.addModel", "addModel()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel[] build() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel[].class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel buildLast() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.buildLast", "buildLast()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder modelFile(net.neoforged.neoforge.client.model.generators.ModelFile p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.modelFile", "modelFile(net.neoforged.neoforge.client.model.generators.ModelFile)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder nextModel() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.nextModel", "nextModel()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder rotationX(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.rotationX", "rotationX(int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder rotationY(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.rotationY", "rotationY(int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder uvLock(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.uvLock", "uvLock(boolean)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 }

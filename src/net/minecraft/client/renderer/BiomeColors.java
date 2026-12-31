@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeColors {
 
     public int getAverageWaterColor(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BiomeColors.getAverageWaterColor", "getAverageWaterColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public int m_108811_(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BiomeColors.m_108811_", "m_108811_(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos)");
         return 0;
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterColorHandlersEvent$Block {
 
     public void register(net.minecraft.client.color.block.BlockColor p0, net.minecraft.world.level.block.Block[] p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Block.register", "register(net.minecraft.client.color.block.BlockColor,net.minecraft.world.level.block.Block[])");
     }
 }

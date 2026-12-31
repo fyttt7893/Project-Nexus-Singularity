@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.server.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Filterable {
 
     public Filterable(java.lang.Object p0, java.util.Optional p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.<init>", "<init>(java.lang.Object,java.util.Optional)");
     }
 
     public Filterable() {
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.<init>", "<init>()");
     }
 
     public java.util.Optional filtered() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.filtered", "filtered()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.lang.Object get(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.get", "get(boolean)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.server.network.Filterable map(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.map", "map(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.network.Filterable.class);
     }
 
     public net.minecraft.server.network.Filterable passThrough(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.passThrough", "passThrough(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.network.Filterable.class);
     }
 
     public java.lang.Object raw() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.Filterable.raw", "raw()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.fml.common.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ByteBufUtils {
 
     public java.lang.String readUTF8String(io.netty.buffer.ByteBuf p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.ByteBufUtils.readUTF8String", "readUTF8String(io.netty.buffer.ByteBuf)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int readVarInt(io.netty.buffer.ByteBuf p0, int p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.ByteBufUtils.readVarInt", "readVarInt(io.netty.buffer.ByteBuf,int)");
         return 0;
     }
 
     public void writeUTF8String(io.netty.buffer.ByteBuf p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.ByteBufUtils.writeUTF8String", "writeUTF8String(io.netty.buffer.ByteBuf,java.lang.String)");
     }
 
     public void writeVarInt(io.netty.buffer.ByteBuf p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.ByteBufUtils.writeVarInt", "writeVarInt(io.netty.buffer.ByteBuf,int,int)");
     }
 }

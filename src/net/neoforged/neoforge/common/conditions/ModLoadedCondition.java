@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.conditions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModLoadedCondition {
 
     public ModLoadedCondition(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.ModLoadedCondition.<init>", "<init>(java.lang.String)");
     }
 
     public ModLoadedCondition() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.ModLoadedCondition.<init>", "<init>()");
     }
 }

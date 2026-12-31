@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.api.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphEvent$CanAcquire {
 
     public MorphEvent$CanAcquire(net.minecraft.entity.player.PlayerEntity p0, me.ichun.mods.morph.api.morph.MorphVariant p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.event.MorphEvent$CanAcquire.<init>", "<init>(net.minecraft.entity.player.PlayerEntity,me.ichun.mods.morph.api.morph.MorphVariant)");
     }
 
     public MorphEvent$CanAcquire() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.event.MorphEvent$CanAcquire.<init>", "<init>()");
     }
 }

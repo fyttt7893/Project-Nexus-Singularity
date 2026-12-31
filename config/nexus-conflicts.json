@@ -4,5 +4,11 @@
     "winner": "fixture-mixinb",
     "decidedBy": "auto-mode-default",
     "decidedAt": 1798294658963
+  },
+  "MIXIN_TARGET|mixin:selftest-target|modA,modB": {
+    "action": "DISABLE_MIXIN",
+    "winner": "modA",
+    "decidedBy": "non-interactive-default",
+    "decidedAt": 1798724309243
   }
 }

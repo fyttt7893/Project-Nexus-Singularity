@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStaticLiquid {
 
     public net.minecraft.block.state.IBlockState func_176223_P() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.BlockStaticLiquid.func_176223_P", "func_176223_P()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 }

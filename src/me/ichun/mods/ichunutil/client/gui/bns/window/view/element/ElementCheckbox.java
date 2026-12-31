@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementCheckbox {
 
     public ElementCheckbox(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0, java.lang.String p1, java.util.function.Consumer p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementCheckbox.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment,java.lang.String,java.util.function.Consumer)");
     }
 
     public ElementCheckbox() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementCheckbox.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementCheckbox.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setId(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementCheckbox.setId", "setId(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 }

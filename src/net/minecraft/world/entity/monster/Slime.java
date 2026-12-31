@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Slime {
 
     public int getSize() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Slime.getSize", "getSize()");
         return 0;
     }
 
     public boolean hurt(net.minecraft.world.damagesource.DamageSource p0, float p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Slime.hurt", "hurt(net.minecraft.world.damagesource.DamageSource,float)");
         return false;
     }
 
     public int m_33632_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Slime.m_33632_", "m_33632_()");
         return 0;
     }
 
     public void m_7839_(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Slime.m_7839_", "m_7839_(int,boolean)");
     }
 
     public void setSize(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Slime.setSize", "setSize(int,boolean)");
     }
 }

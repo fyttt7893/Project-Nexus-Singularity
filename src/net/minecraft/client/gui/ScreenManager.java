@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenManager {
 
     public void func_216911_a(net.minecraft.inventory.container.ContainerType p0, net.minecraft.client.gui.ScreenManager$IScreenFactory p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.ScreenManager.func_216911_a", "func_216911_a(net.minecraft.inventory.container.ContainerType,net.minecraft.client.gui.ScreenManager$IScreenFactory)");
     }
 }

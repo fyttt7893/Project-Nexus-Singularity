@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStack {
+    private net.minecraft.server.v1_13_R2.NBTTagCompound __nexus_tag;
 
     public ItemStack(net.minecraft.server.v1_13_R2.IMaterial p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.ItemStack.<init>", "<init>(net.minecraft.server.v1_13_R2.IMaterial,int)");
     }
 
     public ItemStack() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.ItemStack.<init>", "<init>()");
     }
 
     public net.minecraft.server.v1_13_R2.NBTTagCompound getTag() {
-        return null;
+        return __nexus_tag;
     }
 
     public java.lang.String j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.ItemStack.j", "j()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void setTag(net.minecraft.server.v1_13_R2.NBTTagCompound p0) {
+        __nexus_tag = p0;
     }
 }

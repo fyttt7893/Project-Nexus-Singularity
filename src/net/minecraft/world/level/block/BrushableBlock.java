@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BrushableBlock {
 
     public net.minecraft.world.level.block.Block getTurnsInto() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.BrushableBlock.getTurnsInto", "getTurnsInto()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 
     public net.minecraft.world.level.block.Block m_277074_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.BrushableBlock.m_277074_", "m_277074_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 }

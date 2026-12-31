@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.event.village;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VillagerTradesEvent {
 
     public it.unimi.dsi.fastutil.ints.Int2ObjectMap getTrades() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.village.VillagerTradesEvent.getTrades", "getTrades()");
+        return BehaviorProbe.typedDefault(it.unimi.dsi.fastutil.ints.Int2ObjectMap.class);
     }
 
     public net.minecraft.world.entity.npc.VillagerProfession getType() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.village.VillagerTradesEvent.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.npc.VillagerProfession.class);
     }
 }

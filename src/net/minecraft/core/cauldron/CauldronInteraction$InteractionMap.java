@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core.cauldron;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CauldronInteraction$InteractionMap {
 
     public java.util.Map map() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.cauldron.CauldronInteraction$InteractionMap.map", "map()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

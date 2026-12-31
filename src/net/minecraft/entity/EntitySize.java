@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySize {
 
     public net.minecraft.entity.EntitySize func_220314_b(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntitySize.func_220314_b", "func_220314_b(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.EntitySize.class);
     }
 }

@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package io.papermc.paper.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemTransportingEntityValidateTargetEvent {
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public boolean isAllowed() {
+        BehaviorProbe.record("io.papermc.paper.event.entity.ItemTransportingEntityValidateTargetEvent.isAllowed", "isAllowed()");
         return false;
     }
 }

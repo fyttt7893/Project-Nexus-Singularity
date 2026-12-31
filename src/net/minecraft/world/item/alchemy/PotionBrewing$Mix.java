@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.item.alchemy;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PotionBrewing$Mix {
 
     public net.minecraft.core.Holder from() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionBrewing$Mix.from", "from()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public net.minecraft.world.item.crafting.Ingredient ingredient() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionBrewing$Mix.ingredient", "ingredient()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 
     public net.minecraft.core.Holder to() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionBrewing$Mix.to", "to()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 }

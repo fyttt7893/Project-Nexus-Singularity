@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=3)
 package me.ichun.mods.morph.client.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HudHandler$RadialMode {
 
     public static me.ichun.mods.morph.client.core.HudHandler$RadialMode[] $VALUES = null;
@@ -9,9 +11,10 @@ public class HudHandler$RadialMode {
     public static me.ichun.mods.morph.client.core.HudHandler$RadialMode FAVOURITE = null;
 
     public HudHandler$RadialMode(java.lang.String p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$RadialMode.<init>", "<init>(java.lang.String,int)");
     }
 
     public HudHandler$RadialMode() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$RadialMode.<init>", "<init>()");
     }
 }

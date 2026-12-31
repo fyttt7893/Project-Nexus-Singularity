@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChatDeserializer {
 
     public java.lang.Object a(com.google.gson.Gson p0, java.lang.String p1, java.lang.Class p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.ChatDeserializer.a", "a(com.google.gson.Gson,java.lang.String,java.lang.Class,boolean)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

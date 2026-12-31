@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockTagIngredient {
 
     public BlockTagIngredient(net.minecraft.tags.TagKey p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.BlockTagIngredient.<init>", "<init>(net.minecraft.tags.TagKey)");
     }
 
     public BlockTagIngredient() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.BlockTagIngredient.<init>", "<init>()");
     }
 }

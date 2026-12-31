@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2835 {
 
     public int onResize(int p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.class_2835.onResize", "onResize(int,java.lang.Object)");
         return 0;
     }
 }

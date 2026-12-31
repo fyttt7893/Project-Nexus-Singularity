@@ -2,81 +2,102 @@
 // 判定: class (kind=2, ctors=0, methods=19, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractBlock$Properties {
 
     public net.minecraft.block.AbstractBlock$Properties func_200941_a(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200941_a", "func_200941_a(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200942_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200942_a", "func_200942_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200943_b(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200943_b", "func_200943_b(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200944_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200944_c", "func_200944_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200945_a(net.minecraft.block.material.Material p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200945_a", "func_200945_a(net.minecraft.block.material.Material)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200946_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200946_b", "func_200946_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200947_a(net.minecraft.block.SoundType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200947_a", "func_200947_a(net.minecraft.block.SoundType)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200948_a(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200948_a", "func_200948_a(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_200949_a(net.minecraft.block.material.Material p0, net.minecraft.block.material.MaterialColor p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_200949_a", "func_200949_a(net.minecraft.block.material.Material,net.minecraft.block.material.MaterialColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_226896_b_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_226896_b_", "func_226896_b_()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235827_a_(net.minecraft.block.AbstractBlock$IExtendedPositionPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235827_a_", "func_235827_a_(net.minecraft.block.AbstractBlock$IExtendedPositionPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235828_a_(net.minecraft.block.AbstractBlock$IPositionPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235828_a_", "func_235828_a_(net.minecraft.block.AbstractBlock$IPositionPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235838_a_(java.util.function.ToIntFunction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235838_a_", "func_235838_a_(java.util.function.ToIntFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235842_b_(net.minecraft.block.AbstractBlock$IPositionPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235842_b_", "func_235842_b_(net.minecraft.block.AbstractBlock$IPositionPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235847_c_(net.minecraft.block.AbstractBlock$IPositionPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235847_c_", "func_235847_c_(net.minecraft.block.AbstractBlock$IPositionPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties func_235861_h_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.func_235861_h_", "func_235861_h_()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties harvestLevel(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.harvestLevel", "harvestLevel(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties harvestTool(net.minecraftforge.common.ToolType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.harvestTool", "harvestTool(net.minecraftforge.common.ToolType)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 
     public net.minecraft.block.AbstractBlock$Properties lootFrom(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractBlock$Properties.lootFrom", "lootFrom(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.AbstractBlock$Properties.class);
     }
 }

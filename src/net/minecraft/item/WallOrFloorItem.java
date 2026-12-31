@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WallOrFloorItem {
 
     public WallOrFloorItem(net.minecraft.block.Block p0, net.minecraft.block.Block p1, net.minecraft.item.Item$Properties p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.WallOrFloorItem.<init>", "<init>(net.minecraft.block.Block,net.minecraft.block.Block,net.minecraft.item.Item$Properties)");
     }
 
     public WallOrFloorItem() {
+        BehaviorProbe.record("net.minecraft.item.WallOrFloorItem.<init>", "<init>()");
     }
 }

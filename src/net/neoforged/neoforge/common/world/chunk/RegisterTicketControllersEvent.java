@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.world.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterTicketControllersEvent {
 
     public void register(net.neoforged.neoforge.common.world.chunk.TicketController p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.chunk.RegisterTicketControllersEvent.register", "register(net.neoforged.neoforge.common.world.chunk.TicketController)");
     }
 }

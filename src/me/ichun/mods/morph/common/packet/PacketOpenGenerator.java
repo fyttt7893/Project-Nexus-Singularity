@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketOpenGenerator {
 
     public PacketOpenGenerator(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketOpenGenerator.<init>", "<init>(int)");
     }
 
     public PacketOpenGenerator() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketOpenGenerator.<init>", "<init>()");
     }
 
     public void handleClient(net.minecraftforge.fml.network.NetworkEvent$Context p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketOpenGenerator.handleClient", "handleClient(net.minecraftforge.fml.network.NetworkEvent$Context)");
     }
 }

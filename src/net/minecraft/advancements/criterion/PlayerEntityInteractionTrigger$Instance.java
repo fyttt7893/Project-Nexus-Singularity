@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerEntityInteractionTrigger$Instance {
 
     public net.minecraft.advancements.criterion.PlayerEntityInteractionTrigger$Instance func_241480_a_(net.minecraft.advancements.criterion.EntityPredicate$AndPredicate p0, net.minecraft.advancements.criterion.ItemPredicate$Builder p1, net.minecraft.advancements.criterion.EntityPredicate$AndPredicate p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.PlayerEntityInteractionTrigger$Instance.func_241480_a_", "func_241480_a_(net.minecraft.advancements.criterion.EntityPredicate$AndPredicate,net.minecraft.advancements.criterion.ItemPredicate$Builder,net.minecraft.advancements.criterion.EntityPredicate$AndPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.PlayerEntityInteractionTrigger$Instance.class);
     }
 }

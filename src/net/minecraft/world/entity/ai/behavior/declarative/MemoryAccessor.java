@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.behavior.declarative;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MemoryAccessor {
 
     public void erase() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor.erase", "erase()");
     }
 
     public void m_257971_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor.m_257971_", "m_257971_()");
     }
 }

@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_7733 {
 
     public net.minecraft.class_6880$class_6883 method_45602(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1, net.minecraft.class_5321 p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7733.method_45602", "method_45602(com.mojang.brigadier.context.CommandContext,java.lang.String,net.minecraft.class_5321)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_6880$class_6883.class);
     }
 
     public net.minecraft.class_7733 method_45603(net.minecraft.class_7157 p0, net.minecraft.class_5321 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7733.method_45603", "method_45603(net.minecraft.class_7157,net.minecraft.class_5321)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_7733.class);
     }
 
     public net.minecraft.class_6880$class_6883 method_45610(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7733.method_45610", "method_45610(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_6880$class_6883.class);
     }
 }

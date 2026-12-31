@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapRenderer {
 
     public void m_168771_(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, int p2, net.minecraft.world.level.saveddata.maps.MapItemSavedData p3, boolean p4, int p5) {
+        BehaviorProbe.record("net.minecraft.client.gui.MapRenderer.m_168771_", "m_168771_(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.world.level.saveddata.maps.MapItemSavedData,boolean,int)");
     }
 
     public void render(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, net.minecraft.world.level.saveddata.maps.MapId p2, net.minecraft.world.level.saveddata.maps.MapItemSavedData p3, boolean p4, int p5) {
+        BehaviorProbe.record("net.minecraft.client.gui.MapRenderer.render", "render(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,net.minecraft.world.level.saveddata.maps.MapId,net.minecraft.world.level.saveddata.maps.MapItemSavedData,boolean,int)");
     }
 }

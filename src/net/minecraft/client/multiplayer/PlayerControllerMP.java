@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.multiplayer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerControllerMP {
 
     public boolean func_78747_a() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.PlayerControllerMP.func_78747_a", "func_78747_a()");
         return false;
     }
 }

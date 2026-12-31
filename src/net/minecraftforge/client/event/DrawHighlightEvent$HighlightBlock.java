@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DrawHighlightEvent$HighlightBlock {
 
     public net.minecraft.client.renderer.WorldRenderer getContext() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.DrawHighlightEvent$HighlightBlock.getContext", "getContext()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.WorldRenderer.class);
     }
 
     public com.mojang.blaze3d.matrix.MatrixStack getMatrix() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.DrawHighlightEvent$HighlightBlock.getMatrix", "getMatrix()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.matrix.MatrixStack.class);
     }
 
     public net.minecraft.util.math.BlockRayTraceResult getTarget() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.DrawHighlightEvent$HighlightBlock.getTarget", "getTarget()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockRayTraceResult.class);
     }
 }

@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.world.level.pathfinder;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NodeEvaluator {
 
     public NodeEvaluator() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.NodeEvaluator.<init>", "<init>()");
     }
 
     public void done() {
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.NodeEvaluator.done", "done()");
     }
 
     public net.minecraft.world.level.pathfinder.PathType getPathType(net.minecraft.world.entity.Mob p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.NodeEvaluator.getPathType", "getPathType(net.minecraft.world.entity.Mob,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.pathfinder.PathType.class);
     }
 
     public void prepare(net.minecraft.world.level.PathNavigationRegion p0, net.minecraft.world.entity.Mob p1) {
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.NodeEvaluator.prepare", "prepare(net.minecraft.world.level.PathNavigationRegion,net.minecraft.world.entity.Mob)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Item {
 
     public net.minecraft.server.v1_16_R3.InteractionResultWrapper a(net.minecraft.server.v1_16_R3.World p0, net.minecraft.server.v1_16_R3.EntityHuman p1, net.minecraft.server.v1_16_R3.EnumHand p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.Item.a", "a(net.minecraft.server.v1_16_R3.World,net.minecraft.server.v1_16_R3.EntityHuman,net.minecraft.server.v1_16_R3.EnumHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.InteractionResultWrapper.class);
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.Item.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

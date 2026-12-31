@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.registry;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryNamespacedDefaultedByKey {
 
     public java.lang.Object func_177774_c(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.registry.RegistryNamespacedDefaultedByKey.func_177774_c", "func_177774_c(java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameRules$Key {
 
     public java.lang.String getId() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.GameRules$Key.getId", "getId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

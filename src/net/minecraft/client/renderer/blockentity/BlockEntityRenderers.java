@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer.blockentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEntityRenderers {
 
-    public void m_173590_(net.minecraft.world.level.block.entity.BlockEntityType p0, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider p1) {
+    public void register(net.minecraft.world.level.block.entity.BlockEntityType p0, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register", "register(net.minecraft.world.level.block.entity.BlockEntityType,net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider)");
     }
 }

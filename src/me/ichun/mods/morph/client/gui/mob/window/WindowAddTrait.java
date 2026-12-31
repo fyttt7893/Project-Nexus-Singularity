@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.morph.client.gui.mob.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowAddTrait {
 
     public WindowAddTrait(me.ichun.mods.ichunutil.client.gui.bns.Workspace p0, java.util.function.Consumer p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.Workspace,java.util.function.Consumer)");
     }
 
     public WindowAddTrait() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDockingEntirely() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait.disableDockingEntirely", "disableDockingEntirely()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public void setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait.setView", "setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View)");
     }
 }

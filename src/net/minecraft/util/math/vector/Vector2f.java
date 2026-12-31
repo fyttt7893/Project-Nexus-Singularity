@@ -2,18 +2,22 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=1)
 package net.minecraft.util.math.vector;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Vector2f {
 
     public static net.minecraft.util.math.vector.Vector2f field_189974_a = null;
 
     public Vector2f(float p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.vector.Vector2f.<init>", "<init>(float,float)");
     }
 
     public Vector2f() {
+        BehaviorProbe.record("net.minecraft.util.math.vector.Vector2f.<init>", "<init>()");
     }
 
     public boolean func_201069_c(net.minecraft.util.math.vector.Vector2f p0) {
+        BehaviorProbe.record("net.minecraft.util.math.vector.Vector2f.func_201069_c", "func_201069_c(net.minecraft.util.math.vector.Vector2f)");
         return false;
     }
 }

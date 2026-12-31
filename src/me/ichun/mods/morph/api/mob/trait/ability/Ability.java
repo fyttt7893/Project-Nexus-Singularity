@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.morph.api.mob.trait.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Ability {
 
     public Ability() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.Ability.<init>", "<init>()");
     }
 
     public void addHooks() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.Ability.addHooks", "addHooks()");
     }
 
     public void doTransitionalTick(me.ichun.mods.morph.api.mob.trait.ability.Ability p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.Ability.doTransitionalTick", "doTransitionalTick(me.ichun.mods.morph.api.mob.trait.ability.Ability,float)");
     }
 
     public void tick(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.Ability.tick", "tick(float)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.Trait p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.Ability.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.Trait,float)");
     }
 }

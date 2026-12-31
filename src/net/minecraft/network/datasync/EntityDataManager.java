@@ -2,26 +2,34 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.network.datasync;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityDataManager {
 
     public void func_187214_a(net.minecraft.network.datasync.DataParameter p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187214_a", "func_187214_a(net.minecraft.network.datasync.DataParameter,java.lang.Object)");
     }
 
     public java.lang.Object func_187225_a(net.minecraft.network.datasync.DataParameter p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187225_a", "func_187225_a(net.minecraft.network.datasync.DataParameter)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.network.datasync.DataParameter func_187226_a(java.lang.Class p0, net.minecraft.network.datasync.DataSerializer p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187226_a", "func_187226_a(java.lang.Class,net.minecraft.network.datasync.DataSerializer)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.datasync.DataParameter.class);
     }
 
     public net.minecraft.network.datasync.DataParameter func_187226_a(java.lang.Class p0, net.minecraft.network.datasync.IDataSerializer p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187226_a", "func_187226_a(java.lang.Class,net.minecraft.network.datasync.IDataSerializer)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.datasync.DataParameter.class);
     }
 
     public void func_187227_b(net.minecraft.network.datasync.DataParameter p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187227_b", "func_187227_b(net.minecraft.network.datasync.DataParameter,java.lang.Object)");
     }
 
     public void func_187230_e() {
+        BehaviorProbe.record("net.minecraft.network.datasync.EntityDataManager.func_187230_e", "func_187230_e()");
     }
 }

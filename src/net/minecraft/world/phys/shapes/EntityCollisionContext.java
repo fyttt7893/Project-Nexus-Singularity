@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.phys.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityCollisionContext {
 
     public net.minecraft.world.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.EntityCollisionContext.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.entity.Entity m_193113_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.EntityCollisionContext.m_193113_", "m_193113_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 }

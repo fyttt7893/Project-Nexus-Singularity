@@ -1,5 +1,7 @@
 package nexus.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -113,11 +115,13 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public boolean isValid() {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.isValid", "isValid()");
         return true;
     }
 
     @Override
     public void prepare() {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.prepare", "prepare()");
     }
 
     @Override
@@ -136,14 +140,17 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public void init() {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.init", "init()");
     }
 
     @Override
     public void beginPhase() {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.beginPhase", "beginPhase()");
     }
 
     @Override
     public void checkEnv(Object bootSource) {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.checkEnv", "checkEnv(Object)");
     }
 
     @Override
@@ -173,6 +180,7 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public IMixinAuditTrail getAuditTrail() {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.getAuditTrail", "getAuditTrail()");
         return null;
     }
 
@@ -213,8 +221,8 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public MixinEnvironment.CompatibilityLevel getMaxCompatibilityLevel() {
-        // null = 服务不限定上限（接口契约允许），避免绑定 fork 特定枚举值
-        return null;
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.getMaxCompatibilityLevel", "getMaxCompatibilityLevel()");
+        return BehaviorProbe.typedDefault(MixinEnvironment.CompatibilityLevel.class);
     }
 
     @Override
@@ -236,16 +244,19 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public void addTransformerExclusion(String name) {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.addTransformerExclusion", "addTransformerExclusion(String)");
     }
 
     // ---------------- IClassTracker ----------------
 
     @Override
     public void registerInvalidClass(String className) {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.registerInvalidClass", "registerInvalidClass(String)");
     }
 
     @Override
     public boolean isClassLoaded(String className) {
+        BehaviorProbe.record("nexus.mixin.NexusMixinService.isClassLoaded", "isClassLoaded(String)");
         return false;
     }
 

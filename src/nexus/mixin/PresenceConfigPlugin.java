@@ -1,5 +1,7 @@
 package nexus.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -32,7 +34,8 @@ public class PresenceConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public String getRefMapperConfig() {
-        return null; // 无引用重映射（presence 注入零 remap）
+        BehaviorProbe.record("nexus.mixin.PresenceConfigPlugin.getRefMapperConfig", "getRefMapperConfig()");
+        return BehaviorProbe.typedDefault(String.class);
     }
 
     @Override
@@ -52,18 +55,19 @@ public class PresenceConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {
-        // 无额外目标接受语义
+        BehaviorProbe.record("nexus.mixin.PresenceConfigPlugin.acceptTargets", "acceptTargets(Set,Set)");
     }
 
     @Override
     public List<String> getMixins() {
-        return null; // 全部由配置文件声明
+        BehaviorProbe.record("nexus.mixin.PresenceConfigPlugin.getMixins", "getMixins()");
+        return BehaviorProbe.typedDefault(List.class);
     }
 
     @Override
     public void preApply(String targetClassName, org.objectweb.asm.tree.ClassNode targetClass,
             String mixinClassName, IMixinInfo mixinInfo) {
-        // 预应用无操作
+        BehaviorProbe.record("nexus.mixin.PresenceConfigPlugin.preApply", "preApply(String,org.objectweb.asm.tree.ClassNode,String,IMixinInfo)");
     }
 
     @Override

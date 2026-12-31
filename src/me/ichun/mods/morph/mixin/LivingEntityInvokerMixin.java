@@ -2,29 +2,37 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=0)
 package me.ichun.mods.morph.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingEntityInvokerMixin {
 
     public net.minecraft.util.SoundEvent callGetDeathSound() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetDeathSound", "callGetDeathSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public net.minecraft.util.SoundEvent callGetDrinkSound(net.minecraft.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetDrinkSound", "callGetDrinkSound(net.minecraft.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public net.minecraft.util.SoundEvent callGetFallSound(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetFallSound", "callGetFallSound(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public net.minecraft.util.SoundEvent callGetHurtSound(net.minecraft.util.DamageSource p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetHurtSound", "callGetHurtSound(net.minecraft.util.DamageSource)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public float callGetSoundPitch() {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetSoundPitch", "callGetSoundPitch()");
         return 0.0f;
     }
 
     public float callGetSoundVolume() {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LivingEntityInvokerMixin.callGetSoundVolume", "callGetSoundVolume()");
         return 0.0f;
     }
 }

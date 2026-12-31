@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Loader {
 
     public boolean isModLoaded(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.Loader.isModLoaded", "isModLoaded(java.lang.String)");
         return false;
     }
 }

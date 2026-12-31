@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientCommandHandler {
 
     public net.neoforged.neoforge.client.ClientCommandSourceStack getSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.ClientCommandHandler.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.ClientCommandSourceStack.class);
     }
 }

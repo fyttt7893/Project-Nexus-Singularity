@@ -2,25 +2,33 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WalkAnimationState {
 
     public void m_267566_(float p0, float p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.m_267566_", "m_267566_(float,float)");
     }
 
     public float m_267756_() {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.m_267756_", "m_267756_()");
         return 0.0f;
     }
 
     public void m_267771_(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.m_267771_", "m_267771_(float)");
     }
 
     public float position() {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.position", "position()");
         return 0.0f;
     }
 
     public void setSpeed(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.setSpeed", "setSpeed(float)");
     }
 
     public void update(float p0, float p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.WalkAnimationState.update", "update(float,float)");
     }
 }

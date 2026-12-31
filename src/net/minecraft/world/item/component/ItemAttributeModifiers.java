@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemAttributeModifiers {
 
     public static java.text.DecimalFormat ATTRIBUTE_MODIFIER_FORMAT = null;
     public static net.minecraft.world.item.component.ItemAttributeModifiers EMPTY = null;
 
-    public java.util.List modifiers() {
-        return null;
+    public double compute(net.minecraft.core.Holder p0, double p1, net.minecraft.world.entity.EquipmentSlot p2) {
+        BehaviorProbe.record("net.minecraft.world.item.component.ItemAttributeModifiers.compute", "compute(net.minecraft.core.Holder,double,net.minecraft.world.entity.EquipmentSlot)");
+        return 0.0d;
     }
 }

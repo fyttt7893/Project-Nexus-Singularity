@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package com.destroystokyo.paper.event.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TNTPrimeEvent {
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.event.block.TNTPrimeEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.entity.Entity getPrimerEntity() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.event.block.TNTPrimeEvent.getPrimerEntity", "getPrimerEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public com.destroystokyo.paper.event.block.TNTPrimeEvent$PrimeReason getReason() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.event.block.TNTPrimeEvent.getReason", "getReason()");
+        return BehaviorProbe.typedDefault(com.destroystokyo.paper.event.block.TNTPrimeEvent$PrimeReason.class);
     }
 
     public boolean isCancelled() {
+        BehaviorProbe.record("com.destroystokyo.paper.event.block.TNTPrimeEvent.isCancelled", "isCancelled()");
         return false;
     }
 }

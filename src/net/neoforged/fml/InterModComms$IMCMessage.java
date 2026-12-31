@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InterModComms$IMCMessage {
 
     public java.util.function.Supplier messageSupplier() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.InterModComms$IMCMessage.messageSupplier", "messageSupplier()");
+        return BehaviorProbe.typedDefault(java.util.function.Supplier.class);
     }
 
     public java.lang.String senderModId() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.InterModComms$IMCMessage.senderModId", "senderModId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

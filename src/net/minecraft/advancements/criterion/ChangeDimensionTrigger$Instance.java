@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChangeDimensionTrigger$Instance {
 
     public net.minecraft.advancements.criterion.ChangeDimensionTrigger$Instance func_233552_a_(net.minecraft.util.RegistryKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ChangeDimensionTrigger$Instance.func_233552_a_", "func_233552_a_(net.minecraft.util.RegistryKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ChangeDimensionTrigger$Instance.class);
     }
 }

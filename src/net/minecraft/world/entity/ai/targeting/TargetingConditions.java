@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.entity.ai.targeting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TargetingConditions {
 
     public net.minecraft.world.entity.ai.targeting.TargetingConditions forNonCombat() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.targeting.TargetingConditions.forNonCombat", "forNonCombat()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.targeting.TargetingConditions.class);
     }
 
     public net.minecraft.world.entity.ai.targeting.TargetingConditions m_148353_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.targeting.TargetingConditions.m_148353_", "m_148353_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.targeting.TargetingConditions.class);
     }
 
     public net.minecraft.world.entity.ai.targeting.TargetingConditions m_26883_(double p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.targeting.TargetingConditions.m_26883_", "m_26883_(double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.targeting.TargetingConditions.class);
     }
 
     public net.minecraft.world.entity.ai.targeting.TargetingConditions range(double p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.targeting.TargetingConditions.range", "range(double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.targeting.TargetingConditions.class);
     }
 }

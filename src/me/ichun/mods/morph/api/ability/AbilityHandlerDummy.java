@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.api.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbilityHandlerDummy {
 
     public AbilityHandlerDummy() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.ability.AbilityHandlerDummy.<init>", "<init>()");
     }
 }

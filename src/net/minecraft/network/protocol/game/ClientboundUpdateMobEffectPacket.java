@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundUpdateMobEffectPacket {
 
     public ClientboundUpdateMobEffectPacket(int p0, net.minecraft.world.effect.MobEffectInstance p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket.<init>", "<init>(int,net.minecraft.world.effect.MobEffectInstance)");
     }
 
     public ClientboundUpdateMobEffectPacket(int p0, net.minecraft.world.effect.MobEffectInstance p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket.<init>", "<init>(int,net.minecraft.world.effect.MobEffectInstance,boolean)");
     }
 
     public ClientboundUpdateMobEffectPacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket.<init>", "<init>()");
     }
 }

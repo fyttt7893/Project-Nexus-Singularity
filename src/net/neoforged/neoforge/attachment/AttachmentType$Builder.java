@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.attachment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttachmentType$Builder {
 
     public net.neoforged.neoforge.attachment.AttachmentType build() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder copyHandler(net.neoforged.neoforge.attachment.IAttachmentCopyHandler p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.copyHandler", "copyHandler(net.neoforged.neoforge.attachment.IAttachmentCopyHandler)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder copyOnDeath() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.copyOnDeath", "copyOnDeath()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder serialize(com.mojang.serialization.Codec p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.serialize", "serialize(com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder serialize(com.mojang.serialization.Codec p0, java.util.function.Predicate p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.serialize", "serialize(com.mojang.serialization.Codec,java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder serialize(net.neoforged.neoforge.attachment.IAttachmentSerializer p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType$Builder.serialize", "serialize(net.neoforged.neoforge.attachment.IAttachmentSerializer)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 }

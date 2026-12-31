@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterParticleProvidersEvent {
 
     public void registerSpecial(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleProvider p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent.registerSpecial", "registerSpecial(net.minecraft.core.particles.ParticleType,net.minecraft.client.particle.ParticleProvider)");
     }
 
     public void registerSpriteSet(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleEngine$SpriteParticleRegistration p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent.registerSpriteSet", "registerSpriteSet(net.minecraft.core.particles.ParticleType,net.minecraft.client.particle.ParticleEngine$SpriteParticleRegistration)");
     }
 }

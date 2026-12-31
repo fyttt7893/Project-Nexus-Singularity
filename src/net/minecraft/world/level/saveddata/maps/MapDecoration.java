@@ -2,44 +2,54 @@
 // 判定: class (kind=2, ctors=2, methods=9, fields=0)
 package net.minecraft.world.level.saveddata.maps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapDecoration {
 
     public MapDecoration(net.minecraft.core.Holder p0, byte p1, byte p2, byte p3, java.util.Optional p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.<init>", "<init>(net.minecraft.core.Holder,byte,byte,byte,java.util.Optional)");
     }
 
     public MapDecoration(net.minecraft.world.level.saveddata.maps.MapDecoration$Type p0, byte p1, byte p2, byte p3, net.minecraft.network.chat.Component p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.<init>", "<init>(net.minecraft.world.level.saveddata.maps.MapDecoration$Type,byte,byte,byte,net.minecraft.network.chat.Component)");
     }
 
     public MapDecoration() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.<init>", "<init>()");
     }
 
     public net.minecraft.world.level.saveddata.maps.MapDecoration$Type m_77803_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.m_77803_", "m_77803_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.maps.MapDecoration$Type.class);
     }
 
     public byte m_77804_() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.m_77804_", "m_77804_()");
         return 0;
     }
 
     public byte m_77805_() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.m_77805_", "m_77805_()");
         return 0;
     }
 
     public net.minecraft.network.chat.Component m_77810_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.m_77810_", "m_77810_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public net.minecraft.core.Holder type() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.type", "type()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public byte x() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.x", "x()");
         return 0;
     }
 
     public byte y() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration.y", "y()");
         return 0;
     }
 }

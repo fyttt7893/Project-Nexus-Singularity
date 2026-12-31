@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPredicate$Builder {
 
     public net.minecraft.advancements.criterion.EntityPredicate$Builder func_203996_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EntityPredicate$Builder.func_203996_a", "func_203996_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.EntityPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.EntityPredicate$Builder func_203998_a(net.minecraft.entity.EntityType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EntityPredicate$Builder.func_203998_a", "func_203998_a(net.minecraft.entity.EntityType)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.EntityPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.EntityPredicate func_204000_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EntityPredicate$Builder.func_204000_b", "func_204000_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.EntityPredicate.class);
     }
 
     public net.minecraft.advancements.criterion.EntityPredicate$Builder func_217985_a(net.minecraft.advancements.criterion.EntityEquipmentPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EntityPredicate$Builder.func_217985_a", "func_217985_a(net.minecraft.advancements.criterion.EntityEquipmentPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.EntityPredicate$Builder.class);
     }
 }

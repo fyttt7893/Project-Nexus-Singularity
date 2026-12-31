@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tool$Rule {
 
     public Tool$Rule(net.minecraft.core.HolderSet p0, java.util.Optional p1, java.util.Optional p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.component.Tool$Rule.<init>", "<init>(net.minecraft.core.HolderSet,java.util.Optional,java.util.Optional)");
     }
 
     public Tool$Rule() {
+        BehaviorProbe.record("net.minecraft.world.item.component.Tool$Rule.<init>", "<init>()");
     }
 
     public net.minecraft.core.HolderSet blocks() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.Tool$Rule.blocks", "blocks()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.HolderSet.class);
     }
 
     public java.util.Optional correctForDrops() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.Tool$Rule.correctForDrops", "correctForDrops()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.world.item.component.Tool$Rule deniesDrops(net.minecraft.tags.TagKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.Tool$Rule.deniesDrops", "deniesDrops(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.component.Tool$Rule.class);
     }
 }

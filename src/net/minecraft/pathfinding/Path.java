@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.pathfinding;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Path {
 
     public Path(net.minecraft.pathfinding.PathPoint[] p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.pathfinding.Path.<init>", "<init>(net.minecraft.pathfinding.PathPoint[])");
     }
 
     public Path() {
+        BehaviorProbe.record("net.minecraft.pathfinding.Path.<init>", "<init>()");
     }
 
     public net.minecraft.pathfinding.PathPoint func_75870_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.Path.func_75870_c", "func_75870_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.PathPoint.class);
     }
 }

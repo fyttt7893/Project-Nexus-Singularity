@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.util.math.vector;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TransformationMatrix {
 
     public TransformationMatrix(net.minecraft.util.math.vector.Vector3f p0, net.minecraft.util.math.vector.Quaternion p1, net.minecraft.util.math.vector.Vector3f p2, net.minecraft.util.math.vector.Quaternion p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.vector.TransformationMatrix.<init>", "<init>(net.minecraft.util.math.vector.Vector3f,net.minecraft.util.math.vector.Quaternion,net.minecraft.util.math.vector.Vector3f,net.minecraft.util.math.vector.Quaternion)");
     }
 
     public TransformationMatrix() {
+        BehaviorProbe.record("net.minecraft.util.math.vector.TransformationMatrix.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.vector.TransformationMatrix func_227983_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.vector.TransformationMatrix.func_227983_a_", "func_227983_a_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.TransformationMatrix.class);
     }
 }

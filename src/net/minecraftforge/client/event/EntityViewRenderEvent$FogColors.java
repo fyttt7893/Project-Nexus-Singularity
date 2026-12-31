@@ -2,30 +2,39 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityViewRenderEvent$FogColors {
+    private float __nexus_blue;
+    private float __nexus_green;
+    private float __nexus_red;
 
     public float getBlue() {
-        return 0.0f;
+        return __nexus_blue;
     }
 
     public float getGreen() {
-        return 0.0f;
+        return __nexus_green;
     }
 
     public net.minecraft.client.renderer.ActiveRenderInfo getInfo() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogColors.getInfo", "getInfo()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.ActiveRenderInfo.class);
     }
 
     public float getRed() {
-        return 0.0f;
+        return __nexus_red;
     }
 
     public void setBlue(float p0) {
+        __nexus_blue = p0;
     }
 
     public void setGreen(float p0) {
+        __nexus_green = p0;
     }
 
     public void setRed(float p0) {
+        __nexus_red = p0;
     }
 }

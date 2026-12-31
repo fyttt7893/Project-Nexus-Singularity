@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WritableRegistry {
 
-    public net.minecraft.core.Holder$Reference m_255290_(net.minecraft.resources.ResourceKey p0, java.lang.Object p1, com.mojang.serialization.Lifecycle p2) {
-        return null;
+    public net.minecraft.core.Holder$Reference register(net.minecraft.resources.ResourceKey p0, java.lang.Object p1, net.minecraft.core.RegistrationInfo p2) {
+        BehaviorProbe.record("net.minecraft.core.WritableRegistry.register", "register(net.minecraft.resources.ResourceKey,java.lang.Object,net.minecraft.core.RegistrationInfo)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
-    public net.minecraft.core.Holder$Reference register(net.minecraft.resources.ResourceKey p0, java.lang.Object p1, net.minecraft.core.RegistrationInfo p2) {
-        return null;
+    public java.util.stream.Stream stream() {
+        BehaviorProbe.record("net.minecraft.core.WritableRegistry.stream", "stream()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

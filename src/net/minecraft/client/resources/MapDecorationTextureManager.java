@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapDecorationTextureManager {
 
     public net.minecraft.client.renderer.texture.TextureAtlasSprite get(net.minecraft.world.level.saveddata.maps.MapDecoration p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.MapDecorationTextureManager.get", "get(net.minecraft.world.level.saveddata.maps.MapDecoration)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlasSprite.class);
     }
 }

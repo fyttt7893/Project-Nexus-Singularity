@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.gen.feature.template;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Template {
 
     public void func_222857_a(net.minecraft.world.IWorld p0, int p1, net.minecraft.util.math.shapes.VoxelShapePart p2, int p3, int p4, int p5) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.Template.func_222857_a", "func_222857_a(net.minecraft.world.IWorld,int,net.minecraft.util.math.shapes.VoxelShapePart,int,int,int)");
     }
 }

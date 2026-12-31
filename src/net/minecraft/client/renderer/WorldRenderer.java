@@ -2,18 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldRenderer {
 
     public void func_184376_a(net.minecraft.world.IBlockReader p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.BlockState p2, net.minecraft.block.BlockState p3, int p4) {
+        BehaviorProbe.record("net.minecraft.client.renderer.WorldRenderer.func_184376_a", "func_184376_a(net.minecraft.world.IBlockReader,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,net.minecraft.block.BlockState,int)");
     }
 
     public int func_228421_a_(net.minecraft.world.IBlockDisplayReader p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.WorldRenderer.func_228421_a_", "func_228421_a_(net.minecraft.world.IBlockDisplayReader,net.minecraft.util.math.BlockPos)");
         return 0;
     }
 
     public void func_228429_a_(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, net.minecraft.entity.Entity p2, double p3, double p4, double p5, net.minecraft.util.math.BlockPos p6, net.minecraft.block.BlockState p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.WorldRenderer.func_228429_a_", "func_228429_a_(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,net.minecraft.entity.Entity,double,double,double,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState)");
     }
 
     public void func_228445_b_(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, net.minecraft.util.math.shapes.VoxelShape p2, double p3, double p4, double p5, float p6, float p7, float p8, float p9) {
+        BehaviorProbe.record("net.minecraft.client.renderer.WorldRenderer.func_228445_b_", "func_228445_b_(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,net.minecraft.util.math.shapes.VoxelShape,double,double,double,float,float,float,float)");
     }
 }

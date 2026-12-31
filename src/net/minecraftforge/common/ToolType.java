@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=4)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ToolType {
 
     public static net.minecraftforge.common.ToolType AXE = null;
@@ -10,6 +12,7 @@ public class ToolType {
     public static net.minecraftforge.common.ToolType SHOVEL = null;
 
     public net.minecraftforge.common.ToolType get(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.ToolType.get", "get(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.ToolType.class);
     }
 }

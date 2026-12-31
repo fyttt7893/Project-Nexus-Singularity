@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowSidebar$ViewSidebar {
 
     public WindowSidebar$ViewSidebar(me.ichun.mods.morph.client.gui.biomass.window.WindowSidebar p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowSidebar$ViewSidebar.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.WindowSidebar)");
     }
 
     public WindowSidebar$ViewSidebar() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowSidebar$ViewSidebar.<init>", "<init>()");
     }
 
     public void deselectAllExcept(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementToggle p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowSidebar$ViewSidebar.deselectAllExcept", "deselectAllExcept(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementToggle)");
     }
 }

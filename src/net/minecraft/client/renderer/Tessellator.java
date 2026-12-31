@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tessellator {
 
     public net.minecraft.client.renderer.BufferBuilder func_178180_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Tessellator.func_178180_c", "func_178180_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public net.minecraft.client.renderer.Tessellator func_178181_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Tessellator.func_178181_a", "func_178181_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.Tessellator.class);
     }
 
     public void func_78381_a() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Tessellator.func_78381_a", "func_78381_a()");
     }
 }

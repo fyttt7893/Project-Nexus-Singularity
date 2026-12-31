@@ -78,8 +78,14 @@ def default_expr(ret, type_vars=None):
     return 'BehaviorProbe.typedDefault(%s.class)' % (base + '[]' * dims)
 
 
-def build_new_body(mem, indent):
-    """生成替换 [body_open_line, body_close_line] 的新行列表。"""
+def build_new_body(mem, indent, orig_body=None):
+    """生成替换 [body_open_line, body_close_line] 的新行列表。
+
+    v9.1 字面量保留根因修复：原体为【单一句】 return <expr>; 时 expr 原样保留——
+    字面量本身即真实语义（手写内核 NexusMixinService.isValid 的 `return true;` 被
+    语义默认值改写为 false 导致 Mixin 子系统拒启的真实事故——isValid 是真实特性
+    判定，不是空壳）。语义默认值仅用于无信息量的空体/仅 this()/super() 的构造器。
+    """
     open_l = mem['body_open_line']
     close_l = mem['body_close_line']
     inner = indent + '    '
@@ -92,10 +98,33 @@ def build_new_body(mem, indent):
                         probe_sig(mem['name'], mem['is_ctor'],
                                   mem['params'])))
     if not mem['is_ctor'] and mem['ret'] and mem['ret'].strip() != 'void':
-        new_lines.append('%sreturn %s;'
-                         % (inner,
-                            default_expr(mem['ret'], mem.get('type_vars'))))
+        preserved = _literal_return(orig_body)
+        if preserved is not None:
+            new_lines.append('%sreturn %s;' % (inner, preserved))
+        else:
+            new_lines.append('%sreturn %s;'
+                             % (inner,
+                                default_expr(mem['ret'], mem.get('type_vars'))))
     return new_lines
+
+
+_LIT_RET_RE = re.compile(r'^return\s+(.+);\s*$', re.S)
+
+
+def _literal_return(orig_body):
+    """原体恰为单一句 return <expr>; 时返回 expr（含 this/null/true/false/0/链式
+    表达式），否则 None。禁止把多语句体或非 return 体当作字面量。"""
+    if not orig_body:
+        return None
+    body = '\n'.join(orig_body).strip()
+    m = _LIT_RET_RE.match(body)
+    if not m:
+        return None
+    expr = m.group(1).strip()
+    # 安全栏：表达式不得含语句边界（; 不可能——正则已限；不含 { } 防御性排除）
+    if '{' in expr or '}' in expr or ';' in expr:
+        return None
+    return expr
 
 
 def rewrite_text(text, findings, root, relpath):
@@ -140,7 +169,8 @@ def rewrite_text(text, findings, root, relpath):
             continue
         head = sig_line[:brace_col + 1]
         indent = ' ' * mem['indent']
-        new_lines = [head] + build_new_body(mem, indent) + [indent + '}']
+        orig_body = all_lines[mem['body_open_line']:mem['body_close_line'] - 1]
+        new_lines = [head] + build_new_body(mem, indent, orig_body) + [indent + '}']
         ops.append((mem['body_open_line'], mem['body_close_line'], new_lines))
         replaced_ranges.append((mem['body_open_line'], mem['body_close_line']))
         stats['rewritten'] += 1

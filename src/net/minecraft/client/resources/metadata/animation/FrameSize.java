@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.resources.metadata.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FrameSize {
 
     public FrameSize(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.resources.metadata.animation.FrameSize.<init>", "<init>(int,int)");
     }
 
     public FrameSize() {
+        BehaviorProbe.record("net.minecraft.client.resources.metadata.animation.FrameSize.<init>", "<init>()");
     }
 }

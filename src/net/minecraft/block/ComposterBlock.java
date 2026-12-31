@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ComposterBlock {
 
     public void func_220290_a(float p0, net.minecraft.util.IItemProvider p1) {
+        BehaviorProbe.record("net.minecraft.block.ComposterBlock.func_220290_a", "func_220290_a(float,net.minecraft.util.IItemProvider)");
     }
 }

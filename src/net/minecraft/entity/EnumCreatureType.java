@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumCreatureType {
 
     public static net.minecraft.entity.EnumCreatureType CREATURE = null;
     public static net.minecraft.entity.EnumCreatureType MONSTER = null;
 
     public java.lang.Class func_75598_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EnumCreatureType.func_75598_a", "func_75598_a()");
+        return BehaviorProbe.typedDefault(java.lang.Class.class);
     }
 }

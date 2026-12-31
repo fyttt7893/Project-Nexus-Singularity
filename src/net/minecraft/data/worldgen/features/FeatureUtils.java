@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.data.worldgen.features;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FeatureUtils {
 
     public void m_254977_(net.minecraft.data.worldgen.BootstapContext p0, net.minecraft.resources.ResourceKey p1, net.minecraft.world.level.levelgen.feature.Feature p2, net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration p3) {
+        BehaviorProbe.record("net.minecraft.data.worldgen.features.FeatureUtils.m_254977_", "m_254977_(net.minecraft.data.worldgen.BootstapContext,net.minecraft.resources.ResourceKey,net.minecraft.world.level.levelgen.feature.Feature,net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration)");
     }
 
     public void register(net.minecraft.data.worldgen.BootstrapContext p0, net.minecraft.resources.ResourceKey p1, net.minecraft.world.level.levelgen.feature.Feature p2, net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration p3) {
+        BehaviorProbe.record("net.minecraft.data.worldgen.features.FeatureUtils.register", "register(net.minecraft.data.worldgen.BootstrapContext,net.minecraft.resources.ResourceKey,net.minecraft.world.level.levelgen.feature.Feature,net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration)");
     }
 }

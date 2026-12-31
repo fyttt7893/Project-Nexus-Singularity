@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerLifecycleHooks {
 
     public net.minecraft.server.MinecraftServer getCurrentServer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer", "getCurrentServer()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.MinecraftServer.class);
     }
 }

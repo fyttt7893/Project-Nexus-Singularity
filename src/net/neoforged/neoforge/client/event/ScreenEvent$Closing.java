@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$Closing {
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Closing.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 }

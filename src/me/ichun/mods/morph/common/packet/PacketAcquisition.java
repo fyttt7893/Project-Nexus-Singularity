@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketAcquisition {
 
     public PacketAcquisition(int p0, int p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketAcquisition.<init>", "<init>(int,int,boolean)");
     }
 
     public PacketAcquisition() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketAcquisition.<init>", "<init>()");
     }
 
     public void handleClient(net.minecraftforge.fml.network.NetworkEvent$Context p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketAcquisition.handleClient", "handleClient(net.minecraftforge.fml.network.NetworkEvent$Context)");
     }
 }

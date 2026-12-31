@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SmithingRecipe {
 
-    public net.minecraft.resources.ResourceLocation m_6423_() {
-        return null;
+    public net.minecraft.world.item.ItemStack getToastSymbol() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SmithingRecipe.getToastSymbol", "getToastSymbol()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_8042_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SmithingRecipe.m_8042_", "m_8042_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_8043_(net.minecraft.core.RegistryAccess p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SmithingRecipe.m_8043_", "m_8043_(net.minecraft.core.RegistryAccess)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

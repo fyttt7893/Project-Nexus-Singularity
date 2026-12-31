@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreatureEntity {
 
     public double func_70068_e(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.CreatureEntity.func_70068_e", "func_70068_e(net.minecraft.entity.Entity)");
         return 0.0d;
     }
 
     public net.minecraft.pathfinding.PathNavigator func_70661_as() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.CreatureEntity.func_70661_as", "func_70661_as()");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.PathNavigator.class);
     }
 }

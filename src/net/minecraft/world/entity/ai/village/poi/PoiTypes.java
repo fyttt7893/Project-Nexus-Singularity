@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.world.entity.ai.village.poi;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoiTypes {
 
     public static net.minecraft.resources.ResourceKey MEETING = null;
     public static net.minecraft.resources.ResourceKey f_218061_ = null;
 
     public java.util.Optional forState(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiTypes.forState", "forState(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional m_218075_(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiTypes.m_218075_", "m_218075_(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

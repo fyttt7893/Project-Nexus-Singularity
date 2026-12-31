@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.network.play;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerPlayNetHandler {
 
     public net.minecraft.network.NetworkManager func_147298_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.play.ServerPlayNetHandler.func_147298_b", "func_147298_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.NetworkManager.class);
     }
 
     public void func_147359_a(net.minecraft.network.IPacket p0) {
+        BehaviorProbe.record("net.minecraft.network.play.ServerPlayNetHandler.func_147359_a", "func_147359_a(net.minecraft.network.IPacket)");
     }
 
     public void func_175089_a(double p0, double p1, double p2, float p3, float p4, java.util.Set p5) {
+        BehaviorProbe.record("net.minecraft.network.play.ServerPlayNetHandler.func_175089_a", "func_175089_a(double,double,double,float,float,java.util.Set)");
     }
 }

@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.client.gui.overlay;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeGui {
 
     public net.minecraft.client.Minecraft getMinecraft() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.gui.overlay.ForgeGui.getMinecraft", "getMinecraft()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.Minecraft.class);
     }
 
     public int m_93079_() {
+        BehaviorProbe.record("net.minecraftforge.client.gui.overlay.ForgeGui.m_93079_", "m_93079_()");
         return 0;
     }
 
     public net.minecraft.client.gui.Font m_93082_() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.gui.overlay.ForgeGui.m_93082_", "m_93082_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.Font.class);
     }
 
     public void setupOverlayRenderState(boolean p0, boolean p1) {
+        BehaviorProbe.record("net.minecraftforge.client.gui.overlay.ForgeGui.setupOverlayRenderState", "setupOverlayRenderState(boolean,boolean)");
     }
 
     public boolean shouldDrawSurvivalElements() {
+        BehaviorProbe.record("net.minecraftforge.client.gui.overlay.ForgeGui.shouldDrawSurvivalElements", "shouldDrawSurvivalElements()");
         return false;
     }
 }

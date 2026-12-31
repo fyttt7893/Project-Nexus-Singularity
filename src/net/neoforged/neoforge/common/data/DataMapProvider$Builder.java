@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataMapProvider$Builder {
 
     public net.neoforged.neoforge.common.data.DataMapProvider$Builder add(net.minecraft.core.Holder p0, java.lang.Object p1, boolean p2, net.neoforged.neoforge.common.conditions.ICondition[] p3) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.data.DataMapProvider$Builder.add", "add(net.minecraft.core.Holder,java.lang.Object,boolean,net.neoforged.neoforge.common.conditions.ICondition[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.data.DataMapProvider$Builder.class);
     }
 }

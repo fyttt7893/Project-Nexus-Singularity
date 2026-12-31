@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package me.ichun.mods.ichunutil.common.module.worldportals.common.portal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class QuaternionFormula {
 
     public float[] applyPositionalRotation(float[] p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.QuaternionFormula.applyPositionalRotation", "applyPositionalRotation(float[])");
+        return BehaviorProbe.typedDefault(float[].class);
     }
 
     public float[] applyRotationalRotation(float[] p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.QuaternionFormula.applyRotationalRotation", "applyRotationalRotation(float[])");
+        return BehaviorProbe.typedDefault(float[].class);
     }
 }

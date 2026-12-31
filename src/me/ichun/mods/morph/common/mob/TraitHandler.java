@@ -2,10 +2,13 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package me.ichun.mods.morph.common.mob;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TraitHandler {
 
     public static java.util.HashMap TRAITS = null;
 
     public void registerTrait(java.lang.String p0, java.lang.Class p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.mob.TraitHandler.registerTrait", "registerTrait(java.lang.String,java.lang.Class)");
     }
 }

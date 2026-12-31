@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeFlowingFluid$Source {
 
     public ForgeFlowingFluid$Source(net.minecraftforge.fluids.ForgeFlowingFluid$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Source.<init>", "<init>(net.minecraftforge.fluids.ForgeFlowingFluid$Properties)");
     }
 
     public ForgeFlowingFluid$Source() {
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Source.<init>", "<init>()");
     }
 }

@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=4)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum BellAttachType {
     CEILING,
     DOUBLE_WALL,
@@ -10,10 +12,12 @@ public enum BellAttachType {
 
 
     public java.lang.String getSerializedName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.BellAttachType.getSerializedName", "getSerializedName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_7912_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.BellAttachType.m_7912_", "m_7912_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

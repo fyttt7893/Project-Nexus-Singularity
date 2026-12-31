@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.gen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkGenerator {
 
     public int func_222531_c(int p0, int p1, net.minecraft.world.gen.Heightmap$Type p2) {
+        BehaviorProbe.record("net.minecraft.world.gen.ChunkGenerator.func_222531_c", "func_222531_c(int,int,net.minecraft.world.gen.Heightmap$Type)");
         return 0;
     }
 
     public int func_230355_e_() {
+        BehaviorProbe.record("net.minecraft.world.gen.ChunkGenerator.func_230355_e_", "func_230355_e_()");
         return 0;
     }
 
     public int func_230356_f_() {
+        BehaviorProbe.record("net.minecraft.world.gen.ChunkGenerator.func_230356_f_", "func_230356_f_()");
         return 0;
     }
 }

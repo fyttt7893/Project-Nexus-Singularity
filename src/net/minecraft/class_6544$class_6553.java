@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_6544$class_6553 {
 
     public class_6544$class_6553(long p0, long p1, long p2, long p3, long p4, long p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_6544$class_6553.<init>", "<init>(long,long,long,long,long,long)");
     }
 
     public class_6544$class_6553() {
+        BehaviorProbe.record("net.minecraft.class_6544$class_6553.<init>", "<init>()");
     }
 }

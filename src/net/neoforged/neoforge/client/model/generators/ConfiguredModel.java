@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfiguredModel {
 
     public net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ConfiguredModel$Builder.class);
     }
 }

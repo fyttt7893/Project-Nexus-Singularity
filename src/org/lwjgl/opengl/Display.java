@@ -1,5 +1,7 @@
 package org.lwjgl.opengl;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.Method;
 
 /**
@@ -117,11 +119,11 @@ public final class Display {
     }
 
     public static void makeCurrent() {
-        // GLFW 上下文由宿主管理：空操作
+        BehaviorProbe.record("org.lwjgl.opengl.Display.makeCurrent", "makeCurrent()");
     }
 
     public static void releaseContext() {
-        // GLFW 上下文由宿主管理：空操作
+        BehaviorProbe.record("org.lwjgl.opengl.Display.releaseContext", "releaseContext()");
     }
 
     public static void destroy() {
@@ -229,10 +231,11 @@ public final class Display {
     }
 
     public static void setFullscreen(boolean fullscreen) {
-        // 全屏切换由宿主窗口管理：记录语义，不强制切换
+        BehaviorProbe.record("org.lwjgl.opengl.Display.setFullscreen", "setFullscreen(boolean)");
     }
 
     public static boolean isFullscreen() {
+        BehaviorProbe.record("org.lwjgl.opengl.Display.isFullscreen", "isFullscreen()");
         return false;
     }
 
@@ -257,7 +260,7 @@ public final class Display {
     }
 
     public static void setIcon(java.nio.IntBuffer... icons) {
-        // 宿主窗口已持有图标：空操作
+        BehaviorProbe.record("org.lwjgl.opengl.Display.setIcon", "setIcon(java.nio.IntBuffer[])");
     }
 
     public static void setLocation(int x, int y) {
@@ -269,10 +272,12 @@ public final class Display {
     }
 
     public static int getX() {
+        BehaviorProbe.record("org.lwjgl.opengl.Display.getX", "getX()");
         return 0;
     }
 
     public static int getY() {
+        BehaviorProbe.record("org.lwjgl.opengl.Display.getY", "getY()");
         return 0;
     }
 
@@ -287,7 +292,8 @@ public final class Display {
     }
 
     public static java.awt.Canvas getParent() {
-        return null; // GLFW 原生窗口无 AWT 父件
+        BehaviorProbe.record("org.lwjgl.opengl.Display.getParent", "getParent()");
+        return BehaviorProbe.typedDefault(java.awt.Canvas.class);
     }
 
     public static void setSwapInterval(int interval) {
@@ -299,6 +305,6 @@ public final class Display {
     }
 
     public static void setInitialBackground(float r, float g, float b) {
-        // 清屏色由 mod 的 GL 调用自行处理
+        BehaviorProbe.record("org.lwjgl.opengl.Display.setInitialBackground", "setInitialBackground(float,float,float)");
     }
 }

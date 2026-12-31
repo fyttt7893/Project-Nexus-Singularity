@@ -2,22 +2,29 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.client.renderer.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderManager {
 
     public void func_178631_a(float p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.RenderManager.func_178631_a", "func_178631_a(float)");
     }
 
     public void func_178633_a(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.RenderManager.func_178633_a", "func_178633_a(boolean)");
     }
 
     public void func_188391_a(net.minecraft.entity.Entity p0, double p1, double p2, double p3, float p4, float p5, boolean p6) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.RenderManager.func_188391_a", "func_188391_a(net.minecraft.entity.Entity,double,double,double,float,float,boolean)");
     }
 
     public net.minecraft.client.renderer.entity.Render func_78713_a(net.minecraft.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.RenderManager.func_78713_a", "func_78713_a(net.minecraft.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.Render.class);
     }
 
     public net.minecraft.client.renderer.entity.Render func_78715_a(java.lang.Class p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.RenderManager.func_78715_a", "func_78715_a(java.lang.Class)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.Render.class);
     }
 }

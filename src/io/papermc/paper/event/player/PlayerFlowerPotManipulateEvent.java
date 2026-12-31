@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package io.papermc.paper.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerFlowerPotManipulateEvent {
 
     public org.bukkit.block.Block getFlowerpot() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerFlowerPotManipulateEvent.getFlowerpot", "getFlowerpot()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.inventory.ItemStack getItem() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerFlowerPotManipulateEvent.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerFlowerPotManipulateEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public boolean isPlacing() {
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerFlowerPotManipulateEvent.isPlacing", "isPlacing()");
         return false;
     }
 }

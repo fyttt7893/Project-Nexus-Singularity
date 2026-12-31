@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SharedSeedRandom {
 
     public int nextInt(int p0) {
+        BehaviorProbe.record("net.minecraft.util.SharedSeedRandom.nextInt", "nextInt(int)");
         return 0;
     }
 }

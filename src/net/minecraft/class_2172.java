@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2172 {
 
     public boolean method_27136(java.lang.String p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.class_2172.method_27136", "method_27136(java.lang.String,java.lang.String)");
         return false;
     }
 
     public java.util.concurrent.CompletableFuture method_9253(java.lang.String[] p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2172.method_9253", "method_9253(java.lang.String[],com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_9257(java.util.stream.Stream p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2172.method_9257", "method_9257(java.util.stream.Stream,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_9264(java.util.stream.Stream p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2172.method_9264", "method_9264(java.util.stream.Stream,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_9265(java.lang.Iterable p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2172.method_9265", "method_9265(java.lang.Iterable,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture method_9270(java.lang.Iterable p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2172.method_9270", "method_9270(java.lang.Iterable,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 }

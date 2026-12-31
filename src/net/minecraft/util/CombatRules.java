@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CombatRules {
 
     public float func_189427_a(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.util.CombatRules.func_189427_a", "func_189427_a(float,float,float)");
         return 0.0f;
     }
 }

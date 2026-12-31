@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_5473 {
 
     public float method_30660(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.class_5473.method_30660", "method_30660(com.mojang.brigadier.context.CommandContext,java.lang.String)");
         return 0.0f;
     }
 }

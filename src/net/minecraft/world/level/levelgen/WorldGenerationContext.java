@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.levelgen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldGenerationContext {
 
     public int getGenDepth() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.WorldGenerationContext.getGenDepth", "getGenDepth()");
         return 0;
     }
 
     public int getMinGenY() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.WorldGenerationContext.getMinGenY", "getMinGenY()");
         return 0;
     }
 
     public int m_142201_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.WorldGenerationContext.m_142201_", "m_142201_()");
         return 0;
     }
 
     public int m_142208_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.WorldGenerationContext.m_142208_", "m_142208_()");
         return 0;
     }
 }

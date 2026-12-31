@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FrontAndTop {
 
     public net.minecraft.core.FrontAndTop fromFrontAndTop(net.minecraft.core.Direction p0, net.minecraft.core.Direction p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.FrontAndTop.fromFrontAndTop", "fromFrontAndTop(net.minecraft.core.Direction,net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.FrontAndTop.class);
     }
 
     public net.minecraft.core.Direction front() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.FrontAndTop.front", "front()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public net.minecraft.core.Direction top() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.FrontAndTop.top", "top()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 }

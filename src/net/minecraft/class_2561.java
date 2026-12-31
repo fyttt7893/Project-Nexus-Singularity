@@ -2,37 +2,47 @@
 // 判定: class (kind=3, ctors=0, methods=9, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2561 {
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String method_10851() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_10851", "method_10851()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_5250 method_27661() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_27661", "method_27661()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5481 method_30937() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_30937", "method_30937()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5481.class);
     }
 
     public net.minecraft.class_5250 method_43469(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_43469", "method_43469(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_43470(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_43470", "method_43470(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_43471(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_43471", "method_43471(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_43473() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2561.method_43473", "method_43473()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 }

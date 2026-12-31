@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerContainerEvent$Open {
 
     public net.minecraft.world.inventory.AbstractContainerMenu getContainer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open.getContainer", "getContainer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.AbstractContainerMenu.class);
     }
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.PlayerContainerEvent$Open.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 }

@@ -2,33 +2,42 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2385 {
 
     public net.minecraft.class_2960 method_10221(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_10221", "method_10221(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2960.class);
     }
 
     public java.lang.Object method_10223(net.minecraft.class_2960 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_10223", "method_10223(net.minecraft.class_2960)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.util.Set method_10235() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_10235", "method_10235()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public java.util.Optional method_17966(net.minecraft.class_2960 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_17966", "method_17966(net.minecraft.class_2960)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.lang.Object method_29107(net.minecraft.class_5321 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_29107", "method_29107(net.minecraft.class_5321)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.util.Set method_29722() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_29722", "method_29722()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public java.lang.Object method_31140(net.minecraft.class_5321 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2385.method_31140", "method_31140(net.minecraft.class_5321)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

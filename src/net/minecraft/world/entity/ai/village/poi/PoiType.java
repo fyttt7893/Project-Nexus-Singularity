@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.ai.village.poi;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoiType {
 
     public PoiType(java.util.Set p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiType.<init>", "<init>(java.util.Set,int,int)");
     }
 
     public PoiType() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiType.<init>", "<init>()");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InfestedBlock {
 
     public net.minecraft.world.level.block.Block getHostBlock() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.InfestedBlock.getHostBlock", "getHostBlock()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 
     public net.minecraft.world.level.block.Block m_54192_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.InfestedBlock.m_54192_", "m_54192_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 }

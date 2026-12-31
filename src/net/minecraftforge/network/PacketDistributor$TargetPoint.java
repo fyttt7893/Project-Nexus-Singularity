@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketDistributor$TargetPoint {
 
     public java.util.function.Supplier p(double p0, double p1, double p2, double p3, net.minecraft.resources.ResourceKey p4) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.PacketDistributor$TargetPoint.p", "p(double,double,double,double,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(java.util.function.Supplier.class);
     }
 }

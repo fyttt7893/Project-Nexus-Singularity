@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.audio;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PositionedSound {
 
     public PositionedSound(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundCategory p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSound.<init>", "<init>(net.minecraft.util.SoundEvent,net.minecraft.util.SoundCategory)");
     }
 
     public PositionedSound() {
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSound.<init>", "<init>()");
     }
 }

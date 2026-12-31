@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GrassColor {
 
     public int get(double p0, double p1) {
+        BehaviorProbe.record("net.minecraft.world.level.GrassColor.get", "get(double,double)");
         return 0;
     }
 
     public int m_46415_(double p0, double p1) {
+        BehaviorProbe.record("net.minecraft.world.level.GrassColor.m_46415_", "m_46415_(double,double)");
         return 0;
     }
 }

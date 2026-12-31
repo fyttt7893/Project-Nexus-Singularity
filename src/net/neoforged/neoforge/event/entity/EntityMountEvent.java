@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityMountEvent {
 
     public net.minecraft.world.entity.Entity getEntityBeingMounted() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityMountEvent.getEntityBeingMounted", "getEntityBeingMounted()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.entity.Entity getEntityMounting() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityMountEvent.getEntityMounting", "getEntityMounting()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public boolean isDismounting() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityMountEvent.isDismounting", "isDismounting()");
         return false;
     }
 
     public boolean isMounting() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityMountEvent.isMounting", "isMounting()");
         return false;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityMountEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.gameevent;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameEvent$Context {
 
     public net.minecraft.world.level.gameevent.GameEvent$Context m_223719_(net.minecraft.world.entity.Entity p0, net.minecraft.world.level.block.state.BlockState p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.gameevent.GameEvent$Context.m_223719_", "m_223719_(net.minecraft.world.entity.Entity,net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.gameevent.GameEvent$Context.class);
     }
 
     public net.minecraft.world.level.gameevent.GameEvent$Context of(net.minecraft.world.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.gameevent.GameEvent$Context.of", "of(net.minecraft.world.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.gameevent.GameEvent$Context.class);
     }
 
     public net.minecraft.world.level.gameevent.GameEvent$Context of(net.minecraft.world.entity.Entity p0, net.minecraft.world.level.block.state.BlockState p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.gameevent.GameEvent$Context.of", "of(net.minecraft.world.entity.Entity,net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.gameevent.GameEvent$Context.class);
     }
 
     public net.minecraft.world.level.gameevent.GameEvent$Context of(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.gameevent.GameEvent$Context.of", "of(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.gameevent.GameEvent$Context.class);
     }
 }

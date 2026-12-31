@@ -2,33 +2,43 @@
 // 判定: interface (kind=1, ctors=0, methods=8, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IAttributeInstance {
 
     default void func_111121_a(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111121_a", "func_111121_a(net.minecraft.entity.ai.attributes.AttributeModifier)");
     }
 
     default void func_111124_b(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111124_b", "func_111124_b(net.minecraft.entity.ai.attributes.AttributeModifier)");
     }
 
     default double func_111125_b() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111125_b", "func_111125_b()");
         return 0.0d;
     }
 
     default double func_111126_e() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111126_e", "func_111126_e()");
         return 0.0d;
     }
 
     default net.minecraft.entity.ai.attributes.AttributeModifier func_111127_a(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111127_a", "func_111127_a(java.util.UUID)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifier.class);
     }
 
     default void func_111128_a(double p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_111128_a", "func_111128_a(double)");
     }
 
     default boolean func_180374_a(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_180374_a", "func_180374_a(net.minecraft.entity.ai.attributes.AttributeModifier)");
         return false;
     }
 
     default void func_188479_b(java.util.UUID p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttributeInstance.func_188479_b", "func_188479_b(java.util.UUID)");
     }
 }

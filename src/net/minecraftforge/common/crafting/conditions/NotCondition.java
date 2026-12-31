@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.common.crafting.conditions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NotCondition {
 
     public NotCondition(net.minecraftforge.common.crafting.conditions.ICondition p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.crafting.conditions.NotCondition.<init>", "<init>(net.minecraftforge.common.crafting.conditions.ICondition)");
     }
 
     public NotCondition() {
+        BehaviorProbe.record("net.minecraftforge.common.crafting.conditions.NotCondition.<init>", "<init>()");
     }
 }

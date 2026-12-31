@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.command.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTCompoundTagArgument {
 
     public net.minecraft.nbt.CompoundNBT func_218042_a(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.NBTCompoundTagArgument.func_218042_a", "func_218042_a(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public net.minecraft.command.arguments.NBTCompoundTagArgument func_218043_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.NBTCompoundTagArgument.func_218043_a", "func_218043_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.command.arguments.NBTCompoundTagArgument.class);
     }
 }

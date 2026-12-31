@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GLAllocation {
 
     public void func_74523_b(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GLAllocation.func_74523_b", "func_74523_b(int)");
     }
 
     public java.nio.FloatBuffer func_74529_h(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.GLAllocation.func_74529_h", "func_74529_h(int)");
+        return BehaviorProbe.typedDefault(java.nio.FloatBuffer.class);
     }
 }

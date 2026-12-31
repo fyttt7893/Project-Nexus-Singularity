@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Display$ItemDisplay {
 
     public net.minecraft.world.entity.SlotAccess getSlot(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.Display$ItemDisplay.getSlot", "getSlot(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.SlotAccess.class);
     }
 
     public net.minecraft.world.entity.SlotAccess m_141942_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.Display$ItemDisplay.m_141942_", "m_141942_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.SlotAccess.class);
     }
 }

@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTUtil {
 
     public net.minecraft.nbt.CompoundNBT func_180708_a(net.minecraft.nbt.CompoundNBT p0, com.mojang.authlib.GameProfile p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_180708_a", "func_180708_a(net.minecraft.nbt.CompoundNBT,com.mojang.authlib.GameProfile)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public boolean func_181123_a(net.minecraft.nbt.INBT p0, net.minecraft.nbt.INBT p1, boolean p2) {
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_181123_a", "func_181123_a(net.minecraft.nbt.INBT,net.minecraft.nbt.INBT,boolean)");
         return false;
     }
 
     public net.minecraft.nbt.CompoundNBT func_186859_a(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_186859_a", "func_186859_a(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public java.util.UUID func_186860_b(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_186860_b", "func_186860_b(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public net.minecraft.util.math.BlockPos func_186861_c(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_186861_c", "func_186861_c(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.nbt.NBTTagCompound func_186862_a(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NBTUtil.func_186862_a", "func_186862_a(java.util.UUID)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

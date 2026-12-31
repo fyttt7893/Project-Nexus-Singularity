@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CompoundIngredient {
 
     public java.util.Collection getChildren() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.crafting.CompoundIngredient.getChildren", "getChildren()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

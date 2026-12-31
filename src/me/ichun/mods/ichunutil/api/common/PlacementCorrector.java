@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.api.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlacementCorrector {
 
     public void multiplyStackWithStack(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.matrix.MatrixStack p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.api.common.PlacementCorrector.multiplyStackWithStack", "multiplyStackWithStack(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.matrix.MatrixStack)");
     }
 }

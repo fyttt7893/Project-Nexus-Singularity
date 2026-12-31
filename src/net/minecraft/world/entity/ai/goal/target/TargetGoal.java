@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.goal.target;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TargetGoal {
 
     public void m_8041_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.TargetGoal.m_8041_", "m_8041_()");
     }
 
     public void stop() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.TargetGoal.stop", "stop()");
     }
 }

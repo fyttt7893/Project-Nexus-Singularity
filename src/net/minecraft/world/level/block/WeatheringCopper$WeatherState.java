@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=5)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum WeatheringCopper$WeatherState {
     EXPOSED,
     OXIDIZED,
@@ -10,6 +12,7 @@ public enum WeatheringCopper$WeatherState {
 
 
     public java.lang.String getSerializedName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.WeatheringCopper$WeatherState.getSerializedName", "getSerializedName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

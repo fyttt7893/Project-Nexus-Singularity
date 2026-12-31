@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FoodStats {
 
     public void func_75122_a(int p0, float p1) {
+        BehaviorProbe.record("net.minecraft.util.FoodStats.func_75122_a", "func_75122_a(int,float)");
     }
 }

@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfiguredFeature {
 
     public net.minecraft.world.gen.feature.ConfiguredFeature func_227228_a_(net.minecraft.world.gen.placement.ConfiguredPlacement p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.ConfiguredFeature.func_227228_a_", "func_227228_a_(net.minecraft.world.gen.placement.ConfiguredPlacement)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.ConfiguredFeature.class);
     }
 
     public java.lang.Object func_242728_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.ConfiguredFeature.func_242728_a", "func_242728_a()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object func_242731_b(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.ConfiguredFeature.func_242731_b", "func_242731_b(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public boolean func_242765_a(net.minecraft.world.ISeedReader p0, net.minecraft.world.gen.ChunkGenerator p1, java.util.Random p2, net.minecraft.util.math.BlockPos p3) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.ConfiguredFeature.func_242765_a", "func_242765_a(net.minecraft.world.ISeedReader,net.minecraft.world.gen.ChunkGenerator,java.util.Random,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

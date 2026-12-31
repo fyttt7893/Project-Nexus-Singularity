@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=9)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemDisplayContext {
 
     public static net.minecraft.world.item.ItemDisplayContext FIRST_PERSON_LEFT_HAND = null;
@@ -15,10 +17,12 @@ public class ItemDisplayContext {
     public static net.minecraft.world.item.ItemDisplayContext THIRD_PERSON_RIGHT_HAND = null;
 
     public boolean firstPerson() {
+        BehaviorProbe.record("net.minecraft.world.item.ItemDisplayContext.firstPerson", "firstPerson()");
         return false;
     }
 
     public boolean m_269069_() {
+        BehaviorProbe.record("net.minecraft.world.item.ItemDisplayContext.m_269069_", "m_269069_()");
         return false;
     }
 }

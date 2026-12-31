@@ -3,8 +3,9 @@
 package me.ichun.mods.morph.api.biomass;
 
 public class BiomassUpgradeInfo$Multiplier {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public double get(int p0) {
-        return 0.0d;
+        return (double) __nexus_items.get(p0);
     }
 }

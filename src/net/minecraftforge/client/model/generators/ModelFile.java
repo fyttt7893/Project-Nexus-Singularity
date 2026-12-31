@@ -1,5 +1,7 @@
 package net.minecraftforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -27,6 +29,7 @@ public class ModelFile {
 
     /** 真实 Forge：未生成模型（exists()=false）——内核面返回 false。 */
     public boolean exists() {
+        BehaviorProbe.record("net.minecraftforge.client.model.generators.ModelFile.exists", "exists()");
         return false;
     }
 
@@ -39,6 +42,7 @@ public class ModelFile {
 
         @Override
         public boolean exists() {
+            BehaviorProbe.record("net.minecraftforge.client.model.generators.ModelFile.ExistingModelFile.exists", "exists()");
             return true;
         }
     }

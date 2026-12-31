@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity.npc;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VillagerDataHolder {
 
     public net.minecraft.world.entity.npc.VillagerData getVillagerData() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.npc.VillagerDataHolder.getVillagerData", "getVillagerData()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.npc.VillagerData.class);
     }
 }

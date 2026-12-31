@@ -2,13 +2,17 @@
 // 判定: interface (kind=1, ctors=0, methods=2, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IBlockReader {
 
     default net.minecraft.tileentity.TileEntity func_175625_s(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IBlockReader.func_175625_s", "func_175625_s(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.tileentity.TileEntity.class);
     }
 
     default net.minecraft.block.BlockState func_180495_p(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IBlockReader.func_180495_p", "func_180495_p(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 }

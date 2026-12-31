@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidInteractionRegistry {
 
     public void addInteraction(net.neoforged.neoforge.fluids.FluidType p0, net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.FluidInteractionRegistry.addInteraction", "addInteraction(net.neoforged.neoforge.fluids.FluidType,net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation)");
     }
 }

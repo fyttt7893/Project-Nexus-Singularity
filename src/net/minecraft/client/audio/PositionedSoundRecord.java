@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.client.audio;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PositionedSoundRecord {
 
     public PositionedSoundRecord(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundCategory p1, float p2, float p3, float p4, float p5, float p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSoundRecord.<init>", "<init>(net.minecraft.util.SoundEvent,net.minecraft.util.SoundCategory,float,float,float,float,float)");
     }
 
     public PositionedSoundRecord(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundCategory p1, float p2, float p3, boolean p4, int p5, net.minecraft.client.audio.ISound$AttenuationType p6, float p7, float p8, float p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSoundRecord.<init>", "<init>(net.minecraft.util.SoundEvent,net.minecraft.util.SoundCategory,float,float,boolean,int,net.minecraft.client.audio.ISound$AttenuationType,float,float,float)");
     }
 
     public PositionedSoundRecord() {
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSoundRecord.<init>", "<init>()");
     }
 
     public net.minecraft.client.audio.PositionedSoundRecord func_194007_a(net.minecraft.util.SoundEvent p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.audio.PositionedSoundRecord.func_194007_a", "func_194007_a(net.minecraft.util.SoundEvent,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.audio.PositionedSoundRecord.class);
     }
 }

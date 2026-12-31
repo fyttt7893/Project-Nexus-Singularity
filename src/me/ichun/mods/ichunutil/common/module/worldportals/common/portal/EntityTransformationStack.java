@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.ichunutil.common.module.worldportals.common.portal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTransformationStack {
 
     public EntityTransformationStack(net.minecraft.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack.<init>", "<init>(net.minecraft.entity.Entity)");
     }
 
     public EntityTransformationStack() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack moveEntity(double p0, double p1, double p2, float[] p3, float[] p4, float p5) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack.moveEntity", "moveEntity(double,double,double,float[],float[],float)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack.class);
     }
 
     public void reset() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.EntityTransformationStack.reset", "reset()");
     }
 }

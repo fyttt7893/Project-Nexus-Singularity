@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.scene;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SceneMorphs {
 
     public SceneMorphs(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.scene.SceneMorphs.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph)");
     }
 
     public SceneMorphs() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.scene.SceneMorphs.<init>", "<init>()");
     }
 }

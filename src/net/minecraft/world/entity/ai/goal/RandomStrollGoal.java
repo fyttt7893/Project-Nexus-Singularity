@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomStrollGoal {
 
     public RandomStrollGoal(net.minecraft.world.entity.PathfinderMob p0, double p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.RandomStrollGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double)");
     }
 
     public RandomStrollGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.RandomStrollGoal.<init>", "<init>()");
     }
 
     public boolean canContinueToUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.RandomStrollGoal.canContinueToUse", "canContinueToUse()");
         return false;
     }
 
     public boolean canUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.RandomStrollGoal.canUse", "canUse()");
         return false;
     }
 }

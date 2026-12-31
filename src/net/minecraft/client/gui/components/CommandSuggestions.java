@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandSuggestions {
 
     public CommandSuggestions(net.minecraft.client.Minecraft p0, net.minecraft.client.gui.screens.Screen p1, net.minecraft.client.gui.components.EditBox p2, net.minecraft.client.gui.Font p3, boolean p4, boolean p5, int p6, int p7, boolean p8, int p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.components.CommandSuggestions.<init>", "<init>(net.minecraft.client.Minecraft,net.minecraft.client.gui.screens.Screen,net.minecraft.client.gui.components.EditBox,net.minecraft.client.gui.Font,boolean,boolean,int,int,boolean,int)");
     }
 
     public CommandSuggestions() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.CommandSuggestions.<init>", "<init>()");
     }
 }

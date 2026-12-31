@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package me.ichun.mods.morph.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart {
 
     public MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart(me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart.<init>", "<init>(me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part)");
     }
 
     public MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart(me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part p0, me.ichun.mods.morph.client.render.MorphRenderHandler$1 p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart.<init>", "<init>(me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part,me.ichun.mods.morph.client.render.MorphRenderHandler$1)");
     }
 
     public MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart.<init>", "<init>()");
     }
 }

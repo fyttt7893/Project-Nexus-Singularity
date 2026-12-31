@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.commands.arguments.selector;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySelector {
 
     public net.minecraft.server.level.ServerPlayer findSinglePlayer(net.minecraft.commands.CommandSourceStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.selector.EntitySelector.findSinglePlayer", "findSinglePlayer(net.minecraft.commands.CommandSourceStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.level.ServerPlayer.class);
     }
 
     public net.minecraft.server.level.ServerPlayer m_121163_(net.minecraft.commands.CommandSourceStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.selector.EntitySelector.m_121163_", "m_121163_(net.minecraft.commands.CommandSourceStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.level.ServerPlayer.class);
     }
 }

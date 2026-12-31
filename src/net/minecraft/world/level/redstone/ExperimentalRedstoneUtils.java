@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.redstone;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ExperimentalRedstoneUtils {
 
     public net.minecraft.world.level.redstone.Orientation a(net.minecraft.world.level.World p0, net.minecraft.core.EnumDirection p1, net.minecraft.core.EnumDirection p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.redstone.ExperimentalRedstoneUtils.a", "a(net.minecraft.world.level.World,net.minecraft.core.EnumDirection,net.minecraft.core.EnumDirection)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.redstone.Orientation.class);
     }
 }

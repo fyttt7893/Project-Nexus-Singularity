@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlaySoundAtEntityEvent {
+    private net.minecraft.util.SoundEvent __nexus_sound;
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.PlaySoundAtEntityEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.util.SoundEvent getSound() {
-        return null;
+        return __nexus_sound;
     }
 
     public void setSound(net.minecraft.util.SoundEvent p0) {
+        __nexus_sound = p0;
     }
 }

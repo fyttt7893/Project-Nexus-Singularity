@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResourceKeyArgument {
 
     public net.minecraft.commands.arguments.ResourceKeyArgument m_212386_(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceKeyArgument.m_212386_", "m_212386_(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceKeyArgument.class);
     }
 }

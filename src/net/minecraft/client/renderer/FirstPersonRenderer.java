@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FirstPersonRenderer {
 
     public void func_187460_a(net.minecraft.util.Hand p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.FirstPersonRenderer.func_187460_a", "func_187460_a(net.minecraft.util.Hand)");
     }
 
     public void func_228401_a_(com.mojang.blaze3d.matrix.MatrixStack p0, net.minecraft.client.renderer.IRenderTypeBuffer p1, int p2, float p3, float p4, net.minecraft.util.HandSide p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.FirstPersonRenderer.func_228401_a_", "func_228401_a_(com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int,float,float,net.minecraft.util.HandSide)");
     }
 }

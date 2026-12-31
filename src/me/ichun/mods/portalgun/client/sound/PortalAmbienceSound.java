@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.portalgun.client.sound;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalAmbienceSound {
 
     public PortalAmbienceSound(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundCategory p1, float p2, float p3, me.ichun.mods.portalgun.common.portal.world.PortalPlacement p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.sound.PortalAmbienceSound.<init>", "<init>(net.minecraft.util.SoundEvent,net.minecraft.util.SoundCategory,float,float,me.ichun.mods.portalgun.common.portal.world.PortalPlacement)");
     }
 
     public PortalAmbienceSound() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.sound.PortalAmbienceSound.<init>", "<init>()");
     }
 }

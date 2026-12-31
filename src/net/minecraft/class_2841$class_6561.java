@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2841$class_6561 {
 
     public net.minecraft.class_6490 comp_118() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2841$class_6561.comp_118", "comp_118()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_6490.class);
     }
 
     public net.minecraft.class_2837 comp_119() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2841$class_6561.comp_119", "comp_119()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2837.class);
     }
 }

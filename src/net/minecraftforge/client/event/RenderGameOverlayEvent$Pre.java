@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGameOverlayEvent$Pre {
 
     public net.minecraftforge.client.event.RenderGameOverlayEvent$ElementType getType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Pre.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.event.RenderGameOverlayEvent$ElementType.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

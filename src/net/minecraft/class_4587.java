@@ -2,30 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4587 {
 
     public void method_22903() {
+        BehaviorProbe.record("net.minecraft.class_4587.method_22903", "method_22903()");
     }
 
     public void method_22904(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.class_4587.method_22904", "method_22904(double,double,double)");
     }
 
     public void method_22905(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.class_4587.method_22905", "method_22905(float,float,float)");
     }
 
     public void method_22907(org.joml.Quaternionf p0) {
+        BehaviorProbe.record("net.minecraft.class_4587.method_22907", "method_22907(org.joml.Quaternionf)");
     }
 
     public void method_22909() {
+        BehaviorProbe.record("net.minecraft.class_4587.method_22909", "method_22909()");
     }
 
     public net.minecraft.class_4587$class_4665 method_23760() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4587.method_23760", "method_23760()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4587$class_4665.class);
     }
 
     public void method_34425(org.joml.Matrix4f p0) {
+        BehaviorProbe.record("net.minecraft.class_4587.method_34425", "method_34425(org.joml.Matrix4f)");
     }
 
     public void method_46416(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.class_4587.method_46416", "method_46416(float,float,float)");
     }
 }

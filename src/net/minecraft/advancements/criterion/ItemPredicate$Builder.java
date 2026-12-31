@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemPredicate$Builder {
 
     public net.minecraft.advancements.criterion.ItemPredicate$Builder func_200307_a(net.minecraft.tags.ITag p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_200307_a", "func_200307_a(net.minecraft.tags.ITag)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.ItemPredicate$Builder func_200308_a(net.minecraft.util.IItemProvider p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_200308_a", "func_200308_a(net.minecraft.util.IItemProvider)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.ItemPredicate$Builder func_200309_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_200309_a", "func_200309_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.ItemPredicate func_200310_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_200310_b", "func_200310_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate.class);
     }
 
     public net.minecraft.advancements.criterion.ItemPredicate$Builder func_218002_a(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_218002_a", "func_218002_a(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.criterion.ItemPredicate$Builder func_218003_a(net.minecraft.advancements.criterion.EnchantmentPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemPredicate$Builder.func_218003_a", "func_218003_a(net.minecraft.advancements.criterion.EnchantmentPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemPredicate$Builder.class);
     }
 }

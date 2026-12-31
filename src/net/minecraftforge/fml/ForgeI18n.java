@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeI18n {
 
     public java.lang.String getPattern(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.ForgeI18n.getPattern", "getPattern(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String parseMessage(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.ForgeI18n.parseMessage", "parseMessage(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

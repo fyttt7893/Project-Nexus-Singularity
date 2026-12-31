@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.server.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModIdArgument {
 
     public net.minecraftforge.server.command.ModIdArgument modIdArgument() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.server.command.ModIdArgument.modIdArgument", "modIdArgument()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.server.command.ModIdArgument.class);
     }
 }

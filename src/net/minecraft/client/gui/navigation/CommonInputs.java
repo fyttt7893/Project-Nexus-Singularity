@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui.navigation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommonInputs {
 
     public boolean m_278691_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.CommonInputs.m_278691_", "m_278691_(int)");
         return false;
     }
 
     public boolean selected(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.CommonInputs.selected", "selected(int)");
         return false;
     }
 }

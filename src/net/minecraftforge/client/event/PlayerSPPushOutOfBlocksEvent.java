@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerSPPushOutOfBlocksEvent {
 
     public net.minecraft.entity.player.EntityPlayer getEntityPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.PlayerSPPushOutOfBlocksEvent.getEntityPlayer", "getEntityPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.EntityPlayer.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.PlayerSPPushOutOfBlocksEvent.setCanceled", "setCanceled(boolean)");
     }
 
     public void setEntityBoundingBox(net.minecraft.util.math.AxisAlignedBB p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.PlayerSPPushOutOfBlocksEvent.setEntityBoundingBox", "setEntityBoundingBox(net.minecraft.util.math.AxisAlignedBB)");
     }
 }

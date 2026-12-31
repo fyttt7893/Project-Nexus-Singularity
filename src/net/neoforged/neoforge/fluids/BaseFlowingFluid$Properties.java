@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.neoforged.neoforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseFlowingFluid$Properties {
 
     public BaseFlowingFluid$Properties(java.util.function.Supplier p0, java.util.function.Supplier p1, java.util.function.Supplier p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.<init>", "<init>(java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier)");
     }
 
     public BaseFlowingFluid$Properties() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.<init>", "<init>()");
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties block(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.block", "block(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties bucket(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.bucket", "bucket(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties explosionResistance(float p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.explosionResistance", "explosionResistance(float)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties levelDecreasePerBlock(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.levelDecreasePerBlock", "levelDecreasePerBlock(int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties slopeFindDistance(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.slopeFindDistance", "slopeFindDistance(int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 
     public net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties tickRate(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.tickRate", "tickRate(int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties.class);
     }
 }

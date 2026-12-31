@@ -2,26 +2,32 @@
 // 判定: class (kind=2, ctors=2, methods=3, fields=0)
 package me.ichun.mods.ichunutil.common.module.worldportals.common.portal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldPortal {
 
     public WorldPortal(net.minecraft.world.World p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.<init>", "<init>(net.minecraft.world.World)");
     }
 
     public WorldPortal(net.minecraft.world.World p0, net.minecraft.util.math.Vec3d p1, net.minecraft.util.EnumFacing p2, net.minecraft.util.EnumFacing p3, float p4, float p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.<init>", "<init>(net.minecraft.world.World,net.minecraft.util.math.Vec3d,net.minecraft.util.EnumFacing,net.minecraft.util.EnumFacing,float,float)");
     }
 
     public WorldPortal() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.<init>", "<init>()");
     }
 
     public void handleClient() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.handleClient", "handleClient()");
     }
 
     public void handleClientEntityTeleport(net.minecraft.entity.Entity p0, float[] p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.handleClientEntityTeleport", "handleClientEntityTeleport(net.minecraft.entity.Entity,float[])");
     }
 
     public boolean isValid() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal.isValid", "isValid()");
         return false;
     }
 }

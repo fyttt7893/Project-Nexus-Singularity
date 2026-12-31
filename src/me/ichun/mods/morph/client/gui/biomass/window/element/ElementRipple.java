@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementRipple {
 
     public ElementRipple(me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassUpgrades p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassUpgrades)");
     }
 
     public ElementRipple() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.vector.Vector3d getAsVector() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.getAsVector", "getAsVector()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public int getLeft() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.getLeft", "getLeft()");
         return 0;
     }
 
     public int getTop() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.getTop", "getTop()");
         return 0;
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.Workspace getWorkspace() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.getWorkspace", "getWorkspace()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.Workspace.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setPos(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementRipple.setPos", "setPos(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 }

@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.common.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigServer {
 
     public ConfigServer() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.config.ConfigServer.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.common.config.ConfigBase init() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.config.ConfigServer.init", "init()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.config.ConfigBase.class);
     }
 
     public void parseDisabledMobs() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.config.ConfigServer.parseDisabledMobs", "parseDisabledMobs()");
     }
 
     public void parseSupportedAttributes() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.config.ConfigServer.parseSupportedAttributes", "parseSupportedAttributes()");
     }
 }

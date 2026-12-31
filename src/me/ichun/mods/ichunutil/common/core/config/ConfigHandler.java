@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.common.core.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigHandler {
 
     public me.ichun.mods.ichunutil.common.core.config.ConfigBase registerConfig(me.ichun.mods.ichunutil.common.core.config.ConfigBase p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.config.ConfigHandler.registerConfig", "registerConfig(me.ichun.mods.ichunutil.common.core.config.ConfigBase)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.core.config.ConfigBase.class);
     }
 }

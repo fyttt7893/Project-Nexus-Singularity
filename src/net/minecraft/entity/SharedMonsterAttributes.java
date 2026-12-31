@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=7)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SharedMonsterAttributes {
 
     public static net.minecraft.entity.ai.attributes.IAttribute field_111263_d = null;
@@ -13,6 +15,6 @@ public class SharedMonsterAttributes {
     public static net.minecraft.entity.ai.attributes.IAttribute field_188791_g = null;
 
     public SharedMonsterAttributes() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.SharedMonsterAttributes.<init>", "<init>()");
     }
 }

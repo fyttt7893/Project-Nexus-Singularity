@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceRecipe {
 
     public net.minecraft.item.ItemStack func_77572_b(net.minecraft.inventory.IInventory p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.crafting.FurnaceRecipe.func_77572_b", "func_77572_b(net.minecraft.inventory.IInventory)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

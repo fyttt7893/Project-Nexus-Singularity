@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=2)
 package net.minecraft.world.entity.schedule;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Activity {
 
     public static net.minecraft.world.entity.schedule.Activity PANIC = null;
     public static net.minecraft.world.entity.schedule.Activity f_37984_ = null;
 
     public Activity(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.schedule.Activity.<init>", "<init>(java.lang.String)");
     }
 
     public Activity() {
+        BehaviorProbe.record("net.minecraft.world.entity.schedule.Activity.<init>", "<init>()");
     }
 }

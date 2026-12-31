@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.conditions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NotCondition {
 
     public NotCondition(net.neoforged.neoforge.common.conditions.ICondition p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.NotCondition.<init>", "<init>(net.neoforged.neoforge.common.conditions.ICondition)");
     }
 
     public NotCondition() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.NotCondition.<init>", "<init>()");
     }
 }

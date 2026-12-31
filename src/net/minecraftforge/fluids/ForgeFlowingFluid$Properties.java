@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeFlowingFluid$Properties {
 
     public ForgeFlowingFluid$Properties(java.util.function.Supplier p0, java.util.function.Supplier p1, java.util.function.Supplier p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.<init>", "<init>(java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier)");
     }
 
     public ForgeFlowingFluid$Properties() {
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.<init>", "<init>()");
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties block(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.block", "block(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties bucket(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.bucket", "bucket(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties explosionResistance(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.explosionResistance", "explosionResistance(float)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties levelDecreasePerBlock(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.levelDecreasePerBlock", "levelDecreasePerBlock(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties slopeFindDistance(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.slopeFindDistance", "slopeFindDistance(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 
     public net.minecraftforge.fluids.ForgeFlowingFluid$Properties tickRate(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Properties.tickRate", "tickRate(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.ForgeFlowingFluid$Properties.class);
     }
 }

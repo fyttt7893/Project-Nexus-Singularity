@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.entity.ai.village.poi;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoiManager {
 
     public void add(net.minecraft.core.BlockPos p0, net.minecraft.core.Holder p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiManager.add", "add(net.minecraft.core.BlockPos,net.minecraft.core.Holder)");
     }
 
     public java.util.Optional find(java.util.function.Predicate p0, java.util.function.Predicate p1, net.minecraft.core.BlockPos p2, int p3, net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy p4) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiManager.find", "find(java.util.function.Predicate,java.util.function.Predicate,net.minecraft.core.BlockPos,int,net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.stream.Stream getInRange(java.util.function.Predicate p0, net.minecraft.core.BlockPos p1, int p2, net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiManager.getInRange", "getInRange(java.util.function.Predicate,net.minecraft.core.BlockPos,int,net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy)");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public void m_217919_(net.minecraft.core.BlockPos p0, net.minecraft.core.Holder p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiManager.m_217919_", "m_217919_(net.minecraft.core.BlockPos,net.minecraft.core.Holder)");
     }
 
     public java.util.Optional m_27186_(java.util.function.Predicate p0, java.util.function.Predicate p1, net.minecraft.core.BlockPos p2, int p3, net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy p4) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiManager.m_27186_", "m_27186_(java.util.function.Predicate,java.util.function.Predicate,net.minecraft.core.BlockPos,int,net.minecraft.world.entity.ai.village.poi.PoiManager$Occupancy)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

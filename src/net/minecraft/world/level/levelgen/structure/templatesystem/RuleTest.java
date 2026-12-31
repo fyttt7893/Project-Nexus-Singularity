@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RuleTest {
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static com.mojang.serialization.Codec f_74307_ = null;
 
     public boolean m_213865_(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.util.RandomSource p1) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest.m_213865_", "m_213865_(net.minecraft.world.level.block.state.BlockState,net.minecraft.util.RandomSource)");
         return false;
     }
 
     public boolean test(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.util.RandomSource p1) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest.test", "test(net.minecraft.world.level.block.state.BlockState,net.minecraft.util.RandomSource)");
         return false;
     }
 }

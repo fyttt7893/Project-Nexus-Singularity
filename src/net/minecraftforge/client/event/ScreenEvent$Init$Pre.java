@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$Init$Pre {
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$Init$Pre.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$Init$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

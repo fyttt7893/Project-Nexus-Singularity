@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Property {
 
     public int[] getIntList() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.config.Property.getIntList", "getIntList()");
+        return BehaviorProbe.typedDefault(int[].class);
     }
 }

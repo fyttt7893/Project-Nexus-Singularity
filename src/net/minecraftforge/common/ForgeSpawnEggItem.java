@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeSpawnEggItem {
 
     public ForgeSpawnEggItem(java.util.function.Supplier p0, int p1, int p2, net.minecraft.world.item.Item$Properties p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.ForgeSpawnEggItem.<init>", "<init>(java.util.function.Supplier,int,int,net.minecraft.world.item.Item$Properties)");
     }
 
     public ForgeSpawnEggItem() {
+        BehaviorProbe.record("net.minecraftforge.common.ForgeSpawnEggItem.<init>", "<init>()");
     }
 }

@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package org.bukkit.event.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TNTPrimeEvent {
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.TNTPrimeEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.event.block.TNTPrimeEvent$PrimeCause getCause() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.TNTPrimeEvent.getCause", "getCause()");
+        return BehaviorProbe.typedDefault(org.bukkit.event.block.TNTPrimeEvent$PrimeCause.class);
     }
 
     public org.bukkit.entity.Entity getPrimingEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.TNTPrimeEvent.getPrimingEntity", "getPrimingEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public boolean isCancelled() {
+        BehaviorProbe.record("org.bukkit.event.block.TNTPrimeEvent.isCancelled", "isCancelled()");
         return false;
     }
 }

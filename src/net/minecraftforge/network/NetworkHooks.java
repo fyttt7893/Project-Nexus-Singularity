@@ -2,18 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetworkHooks {
 
     public net.minecraft.network.protocol.Packet getEntitySpawningPacket(net.minecraft.world.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.NetworkHooks.getEntitySpawningPacket", "getEntitySpawningPacket(net.minecraft.world.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.protocol.Packet.class);
     }
 
     public void openScreen(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.MenuProvider p1) {
+        BehaviorProbe.record("net.minecraftforge.network.NetworkHooks.openScreen", "openScreen(net.minecraft.server.level.ServerPlayer,net.minecraft.world.MenuProvider)");
     }
 
     public void openScreen(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.MenuProvider p1, java.util.function.Consumer p2) {
+        BehaviorProbe.record("net.minecraftforge.network.NetworkHooks.openScreen", "openScreen(net.minecraft.server.level.ServerPlayer,net.minecraft.world.MenuProvider,java.util.function.Consumer)");
     }
 
     public void openScreen(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.MenuProvider p1, net.minecraft.core.BlockPos p2) {
+        BehaviorProbe.record("net.minecraftforge.network.NetworkHooks.openScreen", "openScreen(net.minecraft.server.level.ServerPlayer,net.minecraft.world.MenuProvider,net.minecraft.core.BlockPos)");
     }
 }

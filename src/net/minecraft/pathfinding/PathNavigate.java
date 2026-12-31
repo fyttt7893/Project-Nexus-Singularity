@@ -2,39 +2,50 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.minecraft.pathfinding;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathNavigate {
 
     public boolean func_75484_a(net.minecraft.pathfinding.Path p0, double p1) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75484_a", "func_75484_a(net.minecraft.pathfinding.Path,double)");
         return false;
     }
 
     public net.minecraft.pathfinding.Path func_75488_a(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75488_a", "func_75488_a(double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.Path.class);
     }
 
     public void func_75489_a(double p0) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75489_a", "func_75489_a(double)");
     }
 
     public boolean func_75492_a(double p0, double p1, double p2, double p3) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75492_a", "func_75492_a(double,double,double,double)");
         return false;
     }
 
     public net.minecraft.pathfinding.Path func_75494_a(net.minecraft.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75494_a", "func_75494_a(net.minecraft.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.Path.class);
     }
 
     public boolean func_75497_a(net.minecraft.entity.Entity p0, double p1) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75497_a", "func_75497_a(net.minecraft.entity.Entity,double)");
         return false;
     }
 
     public void func_75499_g() {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75499_g", "func_75499_g()");
     }
 
     public boolean func_75500_f() {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75500_f", "func_75500_f()");
         return false;
     }
 
     public net.minecraft.pathfinding.Path func_75505_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigate.func_75505_d", "func_75505_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.Path.class);
     }
 }

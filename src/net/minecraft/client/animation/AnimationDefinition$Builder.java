@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.client.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AnimationDefinition$Builder {
 
     public net.minecraft.client.animation.AnimationDefinition$Builder addAnimation(java.lang.String p0, net.minecraft.client.animation.AnimationChannel p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.addAnimation", "addAnimation(java.lang.String,net.minecraft.client.animation.AnimationChannel)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition$Builder.class);
     }
 
     public net.minecraft.client.animation.AnimationDefinition build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition.class);
     }
 
     public net.minecraft.client.animation.AnimationDefinition$Builder m_232275_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.m_232275_", "m_232275_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition$Builder.class);
     }
 
     public net.minecraft.client.animation.AnimationDefinition$Builder m_232279_(java.lang.String p0, net.minecraft.client.animation.AnimationChannel p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.m_232279_", "m_232279_(java.lang.String,net.minecraft.client.animation.AnimationChannel)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition$Builder.class);
     }
 
     public net.minecraft.client.animation.AnimationDefinition m_232282_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.m_232282_", "m_232282_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition.class);
     }
 
     public net.minecraft.client.animation.AnimationDefinition$Builder withLength(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition$Builder.withLength", "withLength(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationDefinition$Builder.class);
     }
 }

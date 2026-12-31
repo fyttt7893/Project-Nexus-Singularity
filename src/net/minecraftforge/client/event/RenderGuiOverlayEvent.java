@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGuiOverlayEvent {
 
     public net.minecraftforge.client.gui.overlay.NamedGuiOverlay getOverlay() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent.getOverlay", "getOverlay()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.gui.overlay.NamedGuiOverlay.class);
     }
 }

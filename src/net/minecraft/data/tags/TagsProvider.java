@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.data.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TagsProvider {
 
     public TagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.lang.String p3, net.minecraftforge.common.data.ExistingFileHelper p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.TagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.lang.String,net.minecraftforge.common.data.ExistingFileHelper)");
     }
 
     public TagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.lang.String p3, net.neoforged.neoforge.common.data.ExistingFileHelper p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.TagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.lang.String,net.neoforged.neoforge.common.data.ExistingFileHelper)");
     }
 
     public TagsProvider() {
+        BehaviorProbe.record("net.minecraft.data.tags.TagsProvider.<init>", "<init>()");
     }
 }

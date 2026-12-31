@@ -2,24 +2,29 @@
 // 判定: class (kind=2, ctors=2, methods=2, fields=0)
 package net.minecraft.client.settings;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyBinding {
 
     public KeyBinding(java.lang.String p0, net.minecraftforge.client.settings.IKeyConflictContext p1, net.minecraft.client.util.InputMappings$Input p2, java.lang.String p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.settings.KeyBinding.<init>", "<init>(java.lang.String,net.minecraftforge.client.settings.IKeyConflictContext,net.minecraft.client.util.InputMappings$Input,java.lang.String)");
     }
 
     public KeyBinding(java.lang.String p0, net.minecraftforge.client.settings.IKeyConflictContext p1, net.minecraftforge.client.settings.KeyModifier p2, net.minecraft.client.util.InputMappings$Input p3, java.lang.String p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.settings.KeyBinding.<init>", "<init>(java.lang.String,net.minecraftforge.client.settings.IKeyConflictContext,net.minecraftforge.client.settings.KeyModifier,net.minecraft.client.util.InputMappings$Input,java.lang.String)");
     }
 
     public KeyBinding() {
+        BehaviorProbe.record("net.minecraft.client.settings.KeyBinding.<init>", "<init>()");
     }
 
     public int func_151463_i() {
+        BehaviorProbe.record("net.minecraft.client.settings.KeyBinding.func_151463_i", "func_151463_i()");
         return 0;
     }
 
     public boolean func_151470_d() {
+        BehaviorProbe.record("net.minecraft.client.settings.KeyBinding.func_151470_d", "func_151470_d()");
         return false;
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=32)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameRules {
 
     public static net.minecraft.world.level.GameRules$Key RULE_BLOCK_EXPLOSION_DROP_DECAY = null;
@@ -38,29 +40,36 @@ public class GameRules {
     public static net.minecraft.world.level.GameRules$Key f_46155_ = null;
 
     public boolean getBoolean(net.minecraft.world.level.GameRules$Key p0) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.getBoolean", "getBoolean(net.minecraft.world.level.GameRules$Key)");
         return false;
     }
 
     public int getInt(net.minecraft.world.level.GameRules$Key p0) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.getInt", "getInt(net.minecraft.world.level.GameRules$Key)");
         return 0;
     }
 
     public net.minecraft.world.level.GameRules$Value getRule(net.minecraft.world.level.GameRules$Key p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.getRule", "getRule(net.minecraft.world.level.GameRules$Key)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.GameRules$Value.class);
     }
 
     public net.minecraft.world.level.GameRules$Value m_46170_(net.minecraft.world.level.GameRules$Key p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.m_46170_", "m_46170_(net.minecraft.world.level.GameRules$Key)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.GameRules$Value.class);
     }
 
     public boolean m_46207_(net.minecraft.world.level.GameRules$Key p0) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.m_46207_", "m_46207_(net.minecraft.world.level.GameRules$Key)");
         return false;
     }
 
     public int m_46215_(net.minecraft.world.level.GameRules$Key p0) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.m_46215_", "m_46215_(net.minecraft.world.level.GameRules$Key)");
         return 0;
     }
 
     public void visitGameRuleTypes(net.minecraft.world.level.GameRules$GameRuleTypeVisitor p0) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules.visitGameRuleTypes", "visitGameRuleTypes(net.minecraft.world.level.GameRules$GameRuleTypeVisitor)");
     }
 }

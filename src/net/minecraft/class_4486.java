@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=3)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4486 {
 
     public static net.minecraft.class_4486 field_20442 = null;
@@ -9,10 +11,12 @@ public class class_4486 {
     public static net.minecraft.class_4486 field_20444 = null;
 
     public java.io.InputStream method_21885(java.io.InputStream p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4486.method_21885", "method_21885(java.io.InputStream)");
+        return BehaviorProbe.typedDefault(java.io.InputStream.class);
     }
 
     public java.io.OutputStream method_21886(java.io.OutputStream p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4486.method_21886", "method_21886(java.io.OutputStream)");
+        return BehaviorProbe.typedDefault(java.io.OutputStream.class);
     }
 }

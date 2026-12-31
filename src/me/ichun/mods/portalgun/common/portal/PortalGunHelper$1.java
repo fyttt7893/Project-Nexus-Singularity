@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.portalgun.common.portal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalGunHelper$1 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public PortalGunHelper$1(net.minecraft.util.math.BlockPos p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.PortalGunHelper$1.<init>", "<init>(net.minecraft.util.math.BlockPos)");
     }
 
     public PortalGunHelper$1() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.PortalGunHelper$1.<init>", "<init>()");
     }
 
     public boolean add(java.lang.Object p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 }

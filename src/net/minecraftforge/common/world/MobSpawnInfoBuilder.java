@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MobSpawnInfoBuilder {
 
     public net.minecraft.world.biome.MobSpawnInfo$Builder func_242575_a(net.minecraft.entity.EntityClassification p0, net.minecraft.world.biome.MobSpawnInfo$Spawners p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.world.MobSpawnInfoBuilder.func_242575_a", "func_242575_a(net.minecraft.entity.EntityClassification,net.minecraft.world.biome.MobSpawnInfo$Spawners)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.MobSpawnInfo$Builder.class);
     }
 }

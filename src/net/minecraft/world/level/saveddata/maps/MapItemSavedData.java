@@ -2,41 +2,53 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.world.level.saveddata.maps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapItemSavedData {
 
     public void checkBanners(net.minecraft.world.level.BlockGetter p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.checkBanners", "checkBanners(net.minecraft.world.level.BlockGetter,int,int)");
     }
 
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData createFresh(double p0, double p1, byte p2, boolean p3, boolean p4, net.minecraft.resources.ResourceKey p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.createFresh", "createFresh(double,double,byte,boolean,boolean,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.maps.MapItemSavedData.class);
     }
 
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData$HoldingPlayer getHoldingPlayer(net.minecraft.world.entity.player.Player p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.getHoldingPlayer", "getHoldingPlayer(net.minecraft.world.entity.player.Player)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.maps.MapItemSavedData$HoldingPlayer.class);
     }
 
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData m_164780_(double p0, double p1, byte p2, boolean p3, boolean p4, net.minecraft.resources.ResourceKey p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.m_164780_", "m_164780_(double,double,byte,boolean,boolean,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.maps.MapItemSavedData.class);
     }
 
     public boolean m_164792_(int p0, int p1, byte p2) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.m_164792_", "m_164792_(int,int,byte)");
         return false;
     }
 
     public net.minecraft.world.level.saveddata.maps.MapItemSavedData$HoldingPlayer m_77916_(net.minecraft.world.entity.player.Player p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.m_77916_", "m_77916_(net.minecraft.world.entity.player.Player)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.maps.MapItemSavedData$HoldingPlayer.class);
     }
 
     public void m_77918_(net.minecraft.world.entity.player.Player p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.m_77918_", "m_77918_(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack)");
     }
 
     public void m_77930_(net.minecraft.world.level.BlockGetter p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.m_77930_", "m_77930_(net.minecraft.world.level.BlockGetter,int,int)");
     }
 
     public void tickCarriedBy(net.minecraft.world.entity.player.Player p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.tickCarriedBy", "tickCarriedBy(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack)");
     }
 
     public boolean updateColor(int p0, int p1, byte p2) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapItemSavedData.updateColor", "updateColor(int,int,byte)");
         return false;
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SuspiciousStewItem {
 
     public void m_43258_(net.minecraft.world.item.ItemStack p0, net.minecraft.world.effect.MobEffect p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.item.SuspiciousStewItem.m_43258_", "m_43258_(net.minecraft.world.item.ItemStack,net.minecraft.world.effect.MobEffect,int)");
     }
 }

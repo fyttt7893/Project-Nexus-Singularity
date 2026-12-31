@@ -2,43 +2,57 @@
 // 判定: class (kind=2, ctors=0, methods=12, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Sheep {
+    private net.minecraft.world.item.DyeColor __nexus_color;
 
     public net.minecraft.world.item.DyeColor getColor() {
-        return null;
+        return __nexus_color;
     }
 
     public void m_146922_(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_146922_", "m_146922_(float)");
     }
 
     public void m_29855_(net.minecraft.world.item.DyeColor p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_29855_", "m_29855_(net.minecraft.world.item.DyeColor)");
     }
 
     public net.minecraft.world.item.DyeColor m_29874_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_29874_", "m_29874_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public void m_29878_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_29878_", "m_29878_(boolean)");
     }
 
     public void m_5851_(net.minecraft.sounds.SoundSource p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_5851_", "m_5851_(net.minecraft.sounds.SoundSource)");
     }
 
     public void m_6034_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.m_6034_", "m_6034_(double,double,double)");
     }
 
     public void setColor(net.minecraft.world.item.DyeColor p0) {
+        __nexus_color = p0;
     }
 
     public void setPos(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.setPos", "setPos(double,double,double)");
     }
 
     public void setSheared(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.setSheared", "setSheared(boolean)");
     }
 
     public void setYRot(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.setYRot", "setYRot(float)");
     }
 
     public void shear(net.minecraft.sounds.SoundSource p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Sheep.shear", "shear(net.minecraft.sounds.SoundSource)");
     }
 }

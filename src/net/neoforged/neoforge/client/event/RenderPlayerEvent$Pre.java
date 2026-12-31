@@ -2,32 +2,41 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderPlayerEvent$Pre {
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public net.minecraft.client.renderer.MultiBufferSource getMultiBufferSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getMultiBufferSource", "getMultiBufferSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.MultiBufferSource.class);
     }
 
     public int getPackedLight() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getPackedLight", "getPackedLight()");
         return 0;
     }
 
     public float getPartialTick() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getPartialTick", "getPartialTick()");
         return 0.0f;
     }
 
     public com.mojang.blaze3d.vertex.PoseStack getPoseStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getPoseStack", "getPoseStack()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.PoseStack.class);
     }
 
     public net.minecraft.client.renderer.entity.player.PlayerRenderer getRenderer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.getRenderer", "getRenderer()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.player.PlayerRenderer.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderPlayerEvent$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

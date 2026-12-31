@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.portalgun.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderPortalProjectile$RenderFactory {
 
     public RenderPortalProjectile$RenderFactory() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.RenderPortalProjectile$RenderFactory.<init>", "<init>()");
     }
 }

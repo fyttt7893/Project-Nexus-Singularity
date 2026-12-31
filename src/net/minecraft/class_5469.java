@@ -4,5 +4,5 @@ package net.minecraft;
 
 public class class_5469 {
 
-    public static net.minecraft.class_5321 field_26280 = null;
+    public static net.minecraft.class_5497 field_26280 = null;
 }

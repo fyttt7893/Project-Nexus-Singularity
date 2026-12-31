@@ -2,44 +2,55 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityDimensions {
 
     public EntityDimensions(float p0, float p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.<init>", "<init>(float,float,boolean)");
     }
 
     public EntityDimensions() {
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.<init>", "<init>()");
     }
 
     public net.minecraft.world.entity.EntityDimensions fixed(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.fixed", "fixed(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.EntityDimensions.class);
     }
 
     public float height() {
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.height", "height()");
         return 0.0f;
     }
 
     public net.minecraft.world.phys.AABB m_20384_(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.m_20384_", "m_20384_(double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.AABB.class);
     }
 
     public net.minecraft.world.entity.EntityDimensions m_20398_(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.m_20398_", "m_20398_(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.EntityDimensions.class);
     }
 
     public net.minecraft.world.phys.AABB makeBoundingBox(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.makeBoundingBox", "makeBoundingBox(double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.AABB.class);
     }
 
     public net.minecraft.world.phys.AABB makeBoundingBox(net.minecraft.world.phys.Vec3 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.makeBoundingBox", "makeBoundingBox(net.minecraft.world.phys.Vec3)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.AABB.class);
     }
 
     public float width() {
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.width", "width()");
         return 0.0f;
     }
 
     public net.minecraft.world.entity.EntityDimensions withEyeHeight(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntityDimensions.withEyeHeight", "withEyeHeight(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.EntityDimensions.class);
     }
 }

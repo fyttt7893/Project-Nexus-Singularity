@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=12, fields=6)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumDirection {
 
     public static net.minecraft.core.EnumDirection a = null;
@@ -12,50 +14,62 @@ public class EnumDirection {
     public static net.minecraft.core.EnumDirection f = null;
 
     public net.minecraft.core.EnumDirection b(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.b", "b(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.EnumDirection.class);
     }
 
     public int d() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.d", "d()");
         return 0;
     }
 
     public int e() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.e", "e()");
         return 0;
     }
 
     public net.minecraft.core.EnumDirection fromType2(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.fromType2", "fromType2(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.EnumDirection.class);
     }
 
     public int get2DRotationValue() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.get2DRotationValue", "get2DRotationValue()");
         return 0;
     }
 
     public int getAdjacentX() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.getAdjacentX", "getAdjacentX()");
         return 0;
     }
 
     public int getAdjacentY() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.getAdjacentY", "getAdjacentY()");
         return 0;
     }
 
     public int getAdjacentZ() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.getAdjacentZ", "getAdjacentZ()");
         return 0;
     }
 
     public int i() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.i", "i()");
         return 0;
     }
 
     public int j() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.j", "j()");
         return 0;
     }
 
     public int k() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.k", "k()");
         return 0;
     }
 
     public int l() {
+        BehaviorProbe.record("net.minecraft.core.EnumDirection.l", "l()");
         return 0;
     }
 }

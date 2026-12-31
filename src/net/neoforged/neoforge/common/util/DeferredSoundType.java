@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DeferredSoundType {
 
     public DeferredSoundType(float p0, float p1, java.util.function.Supplier p2, java.util.function.Supplier p3, java.util.function.Supplier p4, java.util.function.Supplier p5, java.util.function.Supplier p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.DeferredSoundType.<init>", "<init>(float,float,java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier,java.util.function.Supplier)");
     }
 
     public DeferredSoundType() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.DeferredSoundType.<init>", "<init>()");
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=5)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3230 {
 
     public static net.minecraft.class_3230 field_14030 = null;
@@ -11,14 +13,17 @@ public class class_3230 {
     public static net.minecraft.class_3230 field_19347 = null;
 
     public net.minecraft.class_3230 method_14291(java.lang.String p0, java.util.Comparator p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3230.method_14291", "method_14291(java.lang.String,java.util.Comparator)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3230.class);
     }
 
     public long method_20629() {
+        BehaviorProbe.record("net.minecraft.class_3230.method_20629", "method_20629()");
         return 0L;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3230.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,14 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client.particle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ParticleManager {
 
     public void func_199283_a(net.minecraft.particles.ParticleType p0, net.minecraft.client.particle.IParticleFactory p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleManager.func_199283_a", "func_199283_a(net.minecraft.particles.ParticleType,net.minecraft.client.particle.IParticleFactory)");
     }
 
     public void func_215234_a(net.minecraft.particles.ParticleType p0, net.minecraft.client.particle.ParticleManager$IParticleMetaFactory p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleManager.func_215234_a", "func_215234_a(net.minecraft.particles.ParticleType,net.minecraft.client.particle.ParticleManager$IParticleMetaFactory)");
     }
 
     public void func_78873_a(net.minecraft.client.particle.Particle p0) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleManager.func_78873_a", "func_78873_a(net.minecraft.client.particle.Particle)");
     }
 }

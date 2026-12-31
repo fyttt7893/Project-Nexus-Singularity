@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.gui.navigation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenPosition {
 
     public ScreenPosition(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.ScreenPosition.<init>", "<init>(int,int)");
     }
 
     public ScreenPosition() {
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.ScreenPosition.<init>", "<init>()");
     }
 
     public int f_263694_() {
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.ScreenPosition.f_263694_", "f_263694_()");
         return 0;
     }
 
     public int f_263719_() {
+        BehaviorProbe.record("net.minecraft.client.gui.navigation.ScreenPosition.f_263719_", "f_263719_()");
         return 0;
     }
 }

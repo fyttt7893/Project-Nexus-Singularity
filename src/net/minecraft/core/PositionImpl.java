@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PositionImpl {
 
     public PositionImpl(double p0, double p1, double p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.PositionImpl.<init>", "<init>(double,double,double)");
     }
 
     public PositionImpl() {
+        BehaviorProbe.record("net.minecraft.core.PositionImpl.<init>", "<init>()");
     }
 }

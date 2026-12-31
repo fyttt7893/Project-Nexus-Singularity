@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=4)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Rarity {
 
     public static net.minecraft.world.item.Rarity COMMON = null;
@@ -10,6 +12,7 @@ public class Rarity {
     public static net.minecraft.world.item.Rarity UNCOMMON = null;
 
     public java.util.function.UnaryOperator getStyleModifier() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Rarity.getStyleModifier", "getStyleModifier()");
+        return BehaviorProbe.typedDefault(java.util.function.UnaryOperator.class);
     }
 }

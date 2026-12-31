@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=4)
 package net.minecraft.world.gen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionSettings {
 
     public static net.minecraft.util.RegistryKey field_242735_d = null;
@@ -10,10 +12,12 @@ public class DimensionSettings {
     public static net.minecraft.util.RegistryKey field_242739_h = null;
 
     public net.minecraft.world.gen.settings.DimensionStructuresSettings func_236108_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.DimensionSettings.func_236108_a_", "func_236108_a_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.settings.DimensionStructuresSettings.class);
     }
 
     public net.minecraft.world.gen.DimensionSettings func_242746_i() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.DimensionSettings.func_242746_i", "func_242746_i()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.DimensionSettings.class);
     }
 }

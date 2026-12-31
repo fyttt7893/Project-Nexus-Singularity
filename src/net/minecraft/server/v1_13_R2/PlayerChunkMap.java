@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerChunkMap {
 
     public void flagDirty(net.minecraft.server.v1_13_R2.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.PlayerChunkMap.flagDirty", "flagDirty(net.minecraft.server.v1_13_R2.BlockPosition)");
     }
 }

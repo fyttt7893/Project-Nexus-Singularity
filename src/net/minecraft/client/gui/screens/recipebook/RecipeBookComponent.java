@@ -2,48 +2,61 @@
 // 判定: class (kind=2, ctors=1, methods=11, fields=1)
 package net.minecraft.client.gui.screens.recipebook;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeBookComponent {
 
     public static net.minecraft.client.gui.components.WidgetSprites RECIPE_BUTTON_SPRITES = null;
 
     public RecipeBookComponent() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.<init>", "<init>()");
     }
 
     public boolean hasClickedOutside(double p0, double p1, int p2, int p3, int p4, int p5, int p6) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.hasClickedOutside", "hasClickedOutside(double,double,int,int,int,int,int)");
         return false;
     }
 
     public void init(int p0, int p1, net.minecraft.client.Minecraft p2, boolean p3, net.minecraft.world.inventory.RecipeBookMenu p4) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.init", "init(int,int,net.minecraft.client.Minecraft,boolean,net.minecraft.world.inventory.RecipeBookMenu)");
     }
 
     public boolean isVisible() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.isVisible", "isVisible()");
         return false;
     }
 
     public boolean m_100385_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.m_100385_", "m_100385_()");
         return false;
     }
 
     public boolean mouseClicked(double p0, double p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.mouseClicked", "mouseClicked(double,double,int)");
         return false;
     }
 
     public void recipesUpdated() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.recipesUpdated", "recipesUpdated()");
     }
 
     public void render(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.render", "render(net.minecraft.client.gui.GuiGraphics,int,int,float)");
     }
 
     public void renderGhostRecipe(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, boolean p3, float p4) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.renderGhostRecipe", "renderGhostRecipe(net.minecraft.client.gui.GuiGraphics,int,int,boolean,float)");
     }
 
     public void slotClicked(net.minecraft.world.inventory.Slot p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.slotClicked", "slotClicked(net.minecraft.world.inventory.Slot)");
     }
 
     public void tick() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.tick", "tick()");
     }
 
     public void toggleVisibility() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookComponent.toggleVisibility", "toggleVisibility()");
     }
 }

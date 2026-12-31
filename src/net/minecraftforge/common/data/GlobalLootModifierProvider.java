@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.common.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlobalLootModifierProvider {
 
     public GlobalLootModifierProvider(net.minecraft.data.DataGenerator p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.data.GlobalLootModifierProvider.<init>", "<init>(net.minecraft.data.DataGenerator,java.lang.String)");
     }
 
     public GlobalLootModifierProvider() {
+        BehaviorProbe.record("net.minecraftforge.common.data.GlobalLootModifierProvider.<init>", "<init>()");
     }
 }

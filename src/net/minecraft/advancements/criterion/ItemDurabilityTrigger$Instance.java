@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemDurabilityTrigger$Instance {
 
     public net.minecraft.advancements.criterion.ItemDurabilityTrigger$Instance func_234816_a_(net.minecraft.advancements.criterion.EntityPredicate$AndPredicate p0, net.minecraft.advancements.criterion.ItemPredicate p1, net.minecraft.advancements.criterion.MinMaxBounds$IntBound p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemDurabilityTrigger$Instance.func_234816_a_", "func_234816_a_(net.minecraft.advancements.criterion.EntityPredicate$AndPredicate,net.minecraft.advancements.criterion.ItemPredicate,net.minecraft.advancements.criterion.MinMaxBounds$IntBound)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.ItemDurabilityTrigger$Instance.class);
     }
 }

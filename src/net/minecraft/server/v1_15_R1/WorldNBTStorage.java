@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldNBTStorage {
 
     public WorldNBTStorage(java.io.File p0, java.lang.String p1, net.minecraft.server.v1_15_R1.MinecraftServer p2, com.mojang.datafixers.DataFixer p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.WorldNBTStorage.<init>", "<init>(java.io.File,java.lang.String,net.minecraft.server.v1_15_R1.MinecraftServer,com.mojang.datafixers.DataFixer)");
     }
 
     public WorldNBTStorage() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.WorldNBTStorage.<init>", "<init>()");
     }
 
     public java.io.File getDirectory() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.WorldNBTStorage.getDirectory", "getDirectory()");
+        return BehaviorProbe.typedDefault(java.io.File.class);
     }
 }

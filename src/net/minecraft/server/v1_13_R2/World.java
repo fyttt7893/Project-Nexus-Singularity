@@ -2,35 +2,45 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class World {
 
     public net.minecraft.server.v1_13_R2.Chunk getChunkAt(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.getChunkAt", "getChunkAt(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.Chunk.class);
     }
 
     public org.bukkit.craftbukkit.v1_13_R2.CraftServer getServer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_13_R2.CraftServer.class);
     }
 
     public net.minecraft.server.v1_13_R2.TileEntity getTileEntity(net.minecraft.server.v1_13_R2.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.getTileEntity", "getTileEntity(net.minecraft.server.v1_13_R2.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.TileEntity.class);
     }
 
     public net.minecraft.server.v1_13_R2.IBlockData getType(net.minecraft.server.v1_13_R2.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.getType", "getType(net.minecraft.server.v1_13_R2.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IBlockData.class);
     }
 
     public org.bukkit.craftbukkit.v1_13_R2.CraftWorld getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_13_R2.CraftWorld.class);
     }
 
     public boolean r(net.minecraft.server.v1_13_R2.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.r", "r(net.minecraft.server.v1_13_R2.BlockPosition)");
         return false;
     }
 
     public void update(net.minecraft.server.v1_13_R2.BlockPosition p0, net.minecraft.server.v1_13_R2.Block p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.update", "update(net.minecraft.server.v1_13_R2.BlockPosition,net.minecraft.server.v1_13_R2.Block)");
     }
 
     public void updateAdjacentComparators(net.minecraft.server.v1_13_R2.BlockPosition p0, net.minecraft.server.v1_13_R2.Block p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.World.updateAdjacentComparators", "updateAdjacentComparators(net.minecraft.server.v1_13_R2.BlockPosition,net.minecraft.server.v1_13_R2.Block)");
     }
 }

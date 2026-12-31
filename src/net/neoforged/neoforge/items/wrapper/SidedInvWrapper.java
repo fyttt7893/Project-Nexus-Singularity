@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SidedInvWrapper {
 
     public SidedInvWrapper(net.minecraft.world.WorldlyContainer p0, net.minecraft.core.Direction p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.SidedInvWrapper.<init>", "<init>(net.minecraft.world.WorldlyContainer,net.minecraft.core.Direction)");
     }
 
     public SidedInvWrapper() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.SidedInvWrapper.<init>", "<init>()");
     }
 }

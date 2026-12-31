@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryEvent$Register {
 
     public net.minecraftforge.registries.IForgeRegistry getRegistry() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.RegistryEvent$Register.getRegistry", "getRegistry()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.registries.IForgeRegistry.class);
     }
 }

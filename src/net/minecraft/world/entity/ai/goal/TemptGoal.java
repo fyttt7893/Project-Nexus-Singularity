@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TemptGoal {
 
     public TemptGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, java.util.function.Predicate p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.TemptGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double,java.util.function.Predicate,boolean)");
     }
 
     public TemptGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, net.minecraft.world.item.crafting.Ingredient p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.TemptGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double,net.minecraft.world.item.crafting.Ingredient,boolean)");
     }
 
     public TemptGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.TemptGoal.<init>", "<init>()");
     }
 }

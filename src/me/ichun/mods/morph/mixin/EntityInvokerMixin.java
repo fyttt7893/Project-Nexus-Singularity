@@ -2,15 +2,20 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package me.ichun.mods.morph.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityInvokerMixin {
 
     public float callPlayFlySound(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.EntityInvokerMixin.callPlayFlySound", "callPlayFlySound(float)");
         return 0.0f;
     }
 
     public void callPlayStepSound(net.minecraft.util.math.BlockPos p0, net.minecraft.block.BlockState p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.EntityInvokerMixin.callPlayStepSound", "callPlayStepSound(net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState)");
     }
 
     public void callPlaySwimSound(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.EntityInvokerMixin.callPlaySwimSound", "callPlaySwimSound(float)");
     }
 }

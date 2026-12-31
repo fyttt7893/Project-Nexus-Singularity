@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CartographyTableMenu {
 
     public net.minecraft.world.inventory.Slot getSlot(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.CartographyTableMenu.getSlot", "getSlot(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 
     public net.minecraft.world.inventory.Slot m_38853_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.CartographyTableMenu.m_38853_", "m_38853_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemModelMesher {
 
     public net.minecraft.client.renderer.model.IBakedModel func_199312_b(net.minecraft.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.ItemModelMesher.func_199312_b", "func_199312_b(net.minecraft.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.IBakedModel.class);
     }
 }

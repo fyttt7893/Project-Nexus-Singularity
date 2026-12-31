@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer.block.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockElementFace {
 
     public net.minecraft.core.Direction cullForDirection() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementFace.cullForDirection", "cullForDirection()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public java.lang.String texture() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementFace.texture", "texture()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

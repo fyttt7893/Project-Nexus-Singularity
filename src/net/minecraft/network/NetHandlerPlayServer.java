@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetHandlerPlayServer {
 
     public void func_147359_a(net.minecraft.network.Packet p0) {
+        BehaviorProbe.record("net.minecraft.network.NetHandlerPlayServer.func_147359_a", "func_147359_a(net.minecraft.network.Packet)");
     }
 }

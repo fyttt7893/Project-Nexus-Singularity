@@ -2,11 +2,15 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArmedModel {
 
     public void m_6002_(net.minecraft.world.entity.HumanoidArm p0, com.mojang.blaze3d.vertex.PoseStack p1) {
+        BehaviorProbe.record("net.minecraft.client.model.ArmedModel.m_6002_", "m_6002_(net.minecraft.world.entity.HumanoidArm,com.mojang.blaze3d.vertex.PoseStack)");
     }
 
     public void translateToHand(net.minecraft.world.entity.HumanoidArm p0, com.mojang.blaze3d.vertex.PoseStack p1) {
+        BehaviorProbe.record("net.minecraft.client.model.ArmedModel.translateToHand", "translateToHand(net.minecraft.world.entity.HumanoidArm,com.mojang.blaze3d.vertex.PoseStack)");
     }
 }

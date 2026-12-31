@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.morph.common.morph.save;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphSavedData {
 
     public void func_76185_a() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.MorphSavedData.func_76185_a", "func_76185_a()");
     }
 }

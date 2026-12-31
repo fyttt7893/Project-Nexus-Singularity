@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.portalgun.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelPortalProjectile {
 
     public ModelPortalProjectile() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalProjectile.<init>", "<init>()");
     }
 
     public void render(me.ichun.mods.portalgun.common.entity.EntityPortalProjectile p0, float p1, float p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalProjectile.render", "render(me.ichun.mods.portalgun.common.entity.EntityPortalProjectile,float,float)");
     }
 
     public void setRotateAngle(net.minecraft.client.model.ModelRenderer p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalProjectile.setRotateAngle", "setRotateAngle(net.minecraft.client.model.ModelRenderer,float,float,float)");
     }
 }

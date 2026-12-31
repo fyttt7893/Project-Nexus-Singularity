@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.api.mob.trait;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ExplosiveImmunityTrait {
 
     public ExplosiveImmunityTrait() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ExplosiveImmunityTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.ExplosiveImmunityTrait copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ExplosiveImmunityTrait.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.ExplosiveImmunityTrait.class);
     }
 }

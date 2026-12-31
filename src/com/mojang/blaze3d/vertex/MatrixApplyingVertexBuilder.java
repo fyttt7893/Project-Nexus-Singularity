@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package com.mojang.blaze3d.vertex;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MatrixApplyingVertexBuilder {
 
     public MatrixApplyingVertexBuilder(com.mojang.blaze3d.vertex.IVertexBuilder p0, net.minecraft.util.math.vector.Matrix4f p1, net.minecraft.util.math.vector.Matrix3f p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.MatrixApplyingVertexBuilder.<init>", "<init>(com.mojang.blaze3d.vertex.IVertexBuilder,net.minecraft.util.math.vector.Matrix4f,net.minecraft.util.math.vector.Matrix3f)");
     }
 
     public MatrixApplyingVertexBuilder() {
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.MatrixApplyingVertexBuilder.<init>", "<init>()");
     }
 }

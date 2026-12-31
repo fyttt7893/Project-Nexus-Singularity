@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ShieldBlockEvent {
 
     public boolean isCanceled() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.ShieldBlockEvent.isCanceled", "isCanceled()");
         return false;
     }
 
     public boolean shieldTakesDamage() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.ShieldBlockEvent.shieldTakesDamage", "shieldTakesDamage()");
         return false;
     }
 }

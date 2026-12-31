@@ -2,38 +2,47 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=1)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlobalPos {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public GlobalPos(net.minecraft.resources.ResourceKey p0, net.minecraft.core.BlockPos p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.<init>", "<init>(net.minecraft.resources.ResourceKey,net.minecraft.core.BlockPos)");
     }
 
     public GlobalPos() {
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.<init>", "<init>()");
     }
 
     public net.minecraft.resources.ResourceKey dimension() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.dimension", "dimension()");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
     }
 
     public net.minecraft.resources.ResourceKey m_122640_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.m_122640_", "m_122640_()");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
     }
 
     public net.minecraft.core.GlobalPos m_122643_(net.minecraft.resources.ResourceKey p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.m_122643_", "m_122643_(net.minecraft.resources.ResourceKey,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.GlobalPos.class);
     }
 
     public net.minecraft.core.BlockPos m_122646_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.m_122646_", "m_122646_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.core.GlobalPos of(net.minecraft.resources.ResourceKey p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.of", "of(net.minecraft.resources.ResourceKey,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.GlobalPos.class);
     }
 
     public net.minecraft.core.BlockPos pos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.GlobalPos.pos", "pos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 }

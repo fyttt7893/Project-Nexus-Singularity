@@ -2,20 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Util$OS {
 
     public void m_137644_(java.io.File p0) {
+        BehaviorProbe.record("net.minecraft.Util$OS.m_137644_", "m_137644_(java.io.File)");
     }
 
     public void m_137646_(java.lang.String p0) {
-    }
-
-    public void m_137648_(java.net.URI p0) {
+        BehaviorProbe.record("net.minecraft.Util$OS.m_137646_", "m_137646_(java.lang.String)");
     }
 
     public void openFile(java.io.File p0) {
+        BehaviorProbe.record("net.minecraft.Util$OS.openFile", "openFile(java.io.File)");
     }
 
     public void openUri(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.Util$OS.openUri", "openUri(java.lang.String)");
+    }
+
+    public void openUri(java.net.URI p0) {
+        BehaviorProbe.record("net.minecraft.Util$OS.openUri", "openUri(java.net.URI)");
     }
 }

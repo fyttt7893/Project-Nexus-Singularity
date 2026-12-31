@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1954 {
 
     public class_1954(net.minecraft.class_2338 p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1954.<init>", "<init>(net.minecraft.class_2338,java.lang.Object)");
     }
 
     public class_1954(net.minecraft.class_2338 p0, java.lang.Object p1, long p2, net.minecraft.class_1953 p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1954.<init>", "<init>(net.minecraft.class_2338,java.lang.Object,long,net.minecraft.class_1953)");
     }
 
     public class_1954() {
+        BehaviorProbe.record("net.minecraft.class_1954.<init>", "<init>()");
     }
 
     public java.lang.Object method_8683() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1954.method_8683", "method_8683()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

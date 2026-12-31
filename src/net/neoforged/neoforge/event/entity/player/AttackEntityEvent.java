@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttackEntityEvent {
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.AttackEntityEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public net.minecraft.world.entity.Entity getTarget() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.AttackEntityEvent.getTarget", "getTarget()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.AttackEntityEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RayTraceContext {
 
     public RayTraceContext(net.minecraft.util.math.vector.Vector3d p0, net.minecraft.util.math.vector.Vector3d p1, net.minecraft.util.math.RayTraceContext$BlockMode p2, net.minecraft.util.math.RayTraceContext$FluidMode p3, net.minecraft.entity.Entity p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceContext.<init>", "<init>(net.minecraft.util.math.vector.Vector3d,net.minecraft.util.math.vector.Vector3d,net.minecraft.util.math.RayTraceContext$BlockMode,net.minecraft.util.math.RayTraceContext$FluidMode,net.minecraft.entity.Entity)");
     }
 
     public RayTraceContext() {
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceContext.<init>", "<init>()");
     }
 }

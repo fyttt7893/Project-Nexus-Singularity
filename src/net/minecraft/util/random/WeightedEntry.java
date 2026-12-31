@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util.random;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WeightedEntry {
 
     public net.minecraft.util.random.WeightedEntry$Wrapper m_146290_(java.lang.Object p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.random.WeightedEntry.m_146290_", "m_146290_(java.lang.Object,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.random.WeightedEntry$Wrapper.class);
     }
 
     public net.minecraft.util.random.WeightedEntry$Wrapper wrap(java.lang.Object p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.random.WeightedEntry.wrap", "wrap(java.lang.Object,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.random.WeightedEntry$Wrapper.class);
     }
 }

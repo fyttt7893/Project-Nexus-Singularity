@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_151 {
 
     public java.lang.String getMessage() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_151.getMessage", "getMessage()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

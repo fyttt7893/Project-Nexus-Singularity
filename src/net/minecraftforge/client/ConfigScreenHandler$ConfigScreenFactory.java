@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigScreenHandler$ConfigScreenFactory {
 
     public ConfigScreenHandler$ConfigScreenFactory(java.util.function.BiFunction p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.ConfigScreenHandler$ConfigScreenFactory.<init>", "<init>(java.util.function.BiFunction)");
     }
 
     public ConfigScreenHandler$ConfigScreenFactory() {
+        BehaviorProbe.record("net.minecraftforge.client.ConfigScreenHandler$ConfigScreenFactory.<init>", "<init>()");
     }
 }

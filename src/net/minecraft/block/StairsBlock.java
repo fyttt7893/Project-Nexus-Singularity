@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StairsBlock {
 
     public StairsBlock(java.util.function.Supplier p0, net.minecraft.block.AbstractBlock$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.StairsBlock.<init>", "<init>(java.util.function.Supplier,net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public StairsBlock() {
+        BehaviorProbe.record("net.minecraft.block.StairsBlock.<init>", "<init>()");
     }
 
     public boolean func_189539_a(net.minecraft.block.BlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, int p3, int p4) {
+        BehaviorProbe.record("net.minecraft.block.StairsBlock.func_189539_a", "func_189539_a(net.minecraft.block.BlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,int,int)");
         return false;
     }
 
     public void func_196243_a(net.minecraft.block.BlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.BlockState p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.block.StairsBlock.func_196243_a", "func_196243_a(net.minecraft.block.BlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,boolean)");
     }
 }

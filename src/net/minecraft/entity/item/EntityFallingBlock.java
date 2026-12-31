@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityFallingBlock {
 
     public EntityFallingBlock(net.minecraft.world.World p0, double p1, double p2, double p3, net.minecraft.block.state.IBlockState p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.EntityFallingBlock.<init>", "<init>(net.minecraft.world.World,double,double,double,net.minecraft.block.state.IBlockState)");
     }
 
     public EntityFallingBlock() {
+        BehaviorProbe.record("net.minecraft.entity.item.EntityFallingBlock.<init>", "<init>()");
     }
 }

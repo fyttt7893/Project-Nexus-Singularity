@@ -2,77 +2,96 @@
 // 判定: class (kind=2, ctors=1, methods=17, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Item$Properties {
 
     public Item$Properties() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.Item$Properties attributes(net.minecraft.world.item.component.ItemAttributeModifiers p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.attributes", "attributes(net.minecraft.world.item.component.ItemAttributeModifiers)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties component(java.util.function.Supplier p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.component", "component(java.util.function.Supplier,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties component(net.minecraft.core.component.DataComponentType p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.component", "component(net.minecraft.core.component.DataComponentType,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties craftRemainder(net.minecraft.world.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.craftRemainder", "craftRemainder(net.minecraft.world.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties durability(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.durability", "durability(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties fireResistant() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.fireResistant", "fireResistant()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties food(net.minecraft.world.food.FoodProperties p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.food", "food(net.minecraft.world.food.FoodProperties)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41486_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41486_", "m_41486_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41487_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41487_", "m_41487_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41489_(net.minecraft.world.food.FoodProperties p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41489_", "m_41489_(net.minecraft.world.food.FoodProperties)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41495_(net.minecraft.world.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41495_", "m_41495_(net.minecraft.world.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41497_(net.minecraft.world.item.Rarity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41497_", "m_41497_(net.minecraft.world.item.Rarity)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41499_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41499_", "m_41499_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties m_41503_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.m_41503_", "m_41503_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties rarity(net.minecraft.world.item.Rarity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.rarity", "rarity(net.minecraft.world.item.Rarity)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties setNoRepair() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.setNoRepair", "setNoRepair()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 
     public net.minecraft.world.item.Item$Properties stacksTo(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Item$Properties.stacksTo", "stacksTo(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item$Properties.class);
     }
 }

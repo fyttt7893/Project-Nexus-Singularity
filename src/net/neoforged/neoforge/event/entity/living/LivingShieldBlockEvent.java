@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingShieldBlockEvent {
 
     public boolean getBlocked() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent.getBlocked", "getBlocked()");
         return false;
     }
 
     public float getBlockedDamage() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent.getBlockedDamage", "getBlockedDamage()");
         return 0.0f;
     }
 
     public boolean isCanceled() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent.isCanceled", "isCanceled()");
         return false;
     }
 
     public float shieldDamage() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent.shieldDamage", "shieldDamage()");
         return 0.0f;
     }
 }

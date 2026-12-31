@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.fml.common.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetworkRegistry$TargetPoint {
 
     public NetworkRegistry$TargetPoint(int p0, double p1, double p2, double p3, double p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.NetworkRegistry$TargetPoint.<init>", "<init>(int,double,double,double,double)");
     }
 
     public NetworkRegistry$TargetPoint() {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.NetworkRegistry$TargetPoint.<init>", "<init>()");
     }
 }

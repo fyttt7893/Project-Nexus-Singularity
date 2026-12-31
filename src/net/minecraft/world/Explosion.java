@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Explosion {
 
     public Explosion(net.minecraft.world.World p0, net.minecraft.entity.Entity p1, double p2, double p3, double p4, float p5, boolean p6, boolean p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.Explosion.<init>", "<init>(net.minecraft.world.World,net.minecraft.entity.Entity,double,double,double,float,boolean,boolean)");
     }
 
     public Explosion(net.minecraft.world.World p0, net.minecraft.entity.Entity p1, net.minecraft.util.DamageSource p2, net.minecraft.world.ExplosionContext p3, double p4, double p5, double p6, float p7, boolean p8, net.minecraft.world.Explosion$Mode p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.Explosion.<init>", "<init>(net.minecraft.world.World,net.minecraft.entity.Entity,net.minecraft.util.DamageSource,net.minecraft.world.ExplosionContext,double,double,double,float,boolean,net.minecraft.world.Explosion$Mode)");
     }
 
     public Explosion() {
+        BehaviorProbe.record("net.minecraft.world.Explosion.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.vector.Vector3d getPosition() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.Explosion.getPosition", "getPosition()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 }

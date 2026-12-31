@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.client.resources.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockModelRotation {
 
     public static net.minecraft.client.resources.model.BlockModelRotation X0_Y0 = null;
 
     public com.mojang.math.Transformation getRotation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.model.BlockModelRotation.getRotation", "getRotation()");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 
     public com.mojang.math.Transformation m_6189_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.model.BlockModelRotation.m_6189_", "m_6189_()");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 }

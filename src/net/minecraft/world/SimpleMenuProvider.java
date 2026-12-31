@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleMenuProvider {
 
     public SimpleMenuProvider(net.minecraft.world.inventory.MenuConstructor p0, net.minecraft.network.chat.Component p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.SimpleMenuProvider.<init>", "<init>(net.minecraft.world.inventory.MenuConstructor,net.minecraft.network.chat.Component)");
     }
 
     public SimpleMenuProvider() {
+        BehaviorProbe.record("net.minecraft.world.SimpleMenuProvider.<init>", "<init>()");
     }
 }

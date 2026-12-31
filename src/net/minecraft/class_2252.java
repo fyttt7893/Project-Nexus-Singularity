@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2252 {
 
     public java.util.concurrent.CompletableFuture listSuggestions(com.mojang.brigadier.context.CommandContext p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2252.listSuggestions", "listSuggestions(com.mojang.brigadier.context.CommandContext,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.function.Predicate method_9644(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2252.method_9644", "method_9644(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.function.Predicate.class);
     }
 
     public net.minecraft.class_2252 method_9645() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2252.method_9645", "method_9645()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2252.class);
     }
 
     public net.minecraft.class_2252 method_9645(net.minecraft.class_7157 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2252.method_9645", "method_9645(net.minecraft.class_7157)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2252.class);
     }
 }

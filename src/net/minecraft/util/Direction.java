@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=13, fields=6)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Direction {
     DOWN,
     EAST,
@@ -12,46 +14,57 @@ public enum Direction {
 
 
     public net.minecraft.util.math.vector.Vector3i func_176730_m() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176730_m", "func_176730_m()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3i.class);
     }
 
     public net.minecraft.util.Direction func_176734_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176734_d", "func_176734_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public net.minecraft.util.Direction func_176735_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176735_f", "func_176735_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public int func_176736_b() {
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176736_b", "func_176736_b()");
         return 0;
     }
 
     public net.minecraft.util.Direction$Axis func_176740_k() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176740_k", "func_176740_k()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction$Axis.class);
     }
 
     public int func_176745_a() {
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176745_a", "func_176745_a()");
         return 0;
     }
 
     public net.minecraft.util.Direction func_176746_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_176746_e", "func_176746_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public int func_82599_e() {
+        BehaviorProbe.record("net.minecraft.util.Direction.func_82599_e", "func_82599_e()");
         return 0;
     }
 
     public net.minecraft.util.Direction func_82600_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Direction.func_82600_a", "func_82600_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public int func_82601_c() {
+        BehaviorProbe.record("net.minecraft.util.Direction.func_82601_c", "func_82601_c()");
         return 0;
     }
 
     public int func_96559_d() {
+        BehaviorProbe.record("net.minecraft.util.Direction.func_96559_d", "func_96559_d()");
         return 0;
     }
 }

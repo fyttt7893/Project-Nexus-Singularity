@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InSquarePlacement {
 
     public net.minecraft.world.level.levelgen.placement.InSquarePlacement m_191715_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.InSquarePlacement.m_191715_", "m_191715_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.InSquarePlacement.class);
     }
 
     public net.minecraft.world.level.levelgen.placement.InSquarePlacement spread() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.InSquarePlacement.spread", "spread()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.InSquarePlacement.class);
     }
 }

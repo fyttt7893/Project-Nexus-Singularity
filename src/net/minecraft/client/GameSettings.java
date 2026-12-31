@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameSettings {
 
     public net.minecraft.client.settings.PointOfView func_243230_g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.GameSettings.func_243230_g", "func_243230_g()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.settings.PointOfView.class);
     }
 }

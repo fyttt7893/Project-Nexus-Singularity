@@ -2,55 +2,69 @@
 // 判定: class (kind=2, ctors=1, methods=11, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2826 {
 
     public class_2826(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2826.<init>", "<init>(int)");
     }
 
     public class_2826() {
+        BehaviorProbe.record("net.minecraft.class_2826.<init>", "<init>()");
     }
 
     public void method_12253() {
+        BehaviorProbe.record("net.minecraft.class_2826.method_12253", "method_12253()");
     }
 
     public net.minecraft.class_2680 method_12254(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2826.method_12254", "method_12254(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2680.class);
     }
 
     public net.minecraft.class_3610 method_12255(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2826.method_12255", "method_12255(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3610.class);
     }
 
     public int method_12259() {
+        BehaviorProbe.record("net.minecraft.class_2826.method_12259", "method_12259()");
         return 0;
     }
 
     public boolean method_12261() {
+        BehaviorProbe.record("net.minecraft.class_2826.method_12261", "method_12261()");
         return false;
     }
 
     public net.minecraft.class_2841 method_12265() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2826.method_12265", "method_12265()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2841.class);
     }
 
     public net.minecraft.class_2680 method_16675(int p0, int p1, int p2, net.minecraft.class_2680 p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2826.method_16675", "method_16675(int,int,int,net.minecraft.class_2680)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2680.class);
     }
 
     public boolean method_18090(net.minecraft.class_2826 p0) {
+        BehaviorProbe.record("net.minecraft.class_2826.method_18090", "method_18090(net.minecraft.class_2826)");
         return false;
     }
 
     public boolean method_19523(java.util.function.Predicate p0) {
+        BehaviorProbe.record("net.minecraft.class_2826.method_19523", "method_19523(java.util.function.Predicate)");
         return false;
     }
 
     public boolean method_38292() {
+        BehaviorProbe.record("net.minecraft.class_2826.method_38292", "method_38292()");
         return false;
     }
 
     public net.minecraft.class_7522 method_38294() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2826.method_38294", "method_38294()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_7522.class);
     }
 }

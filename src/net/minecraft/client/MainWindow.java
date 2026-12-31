@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MainWindow {
 
     public int func_198087_p() {
+        BehaviorProbe.record("net.minecraft.client.MainWindow.func_198087_p", "func_198087_p()");
         return 0;
     }
 
     public long func_198092_i() {
+        BehaviorProbe.record("net.minecraft.client.MainWindow.func_198092_i", "func_198092_i()");
         return 0L;
     }
 
     public int func_198107_o() {
+        BehaviorProbe.record("net.minecraft.client.MainWindow.func_198107_o", "func_198107_o()");
         return 0;
     }
 }

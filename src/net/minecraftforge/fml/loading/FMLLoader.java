@@ -1,5 +1,7 @@
 package net.minecraftforge.fml.loading;
 
+import nexus.runtime.BehaviorProbe;
+
 import net.minecraftforge.api.distmarker.Dist;
 
 /**
@@ -46,6 +48,7 @@ public final class FMLLoader {
     }
 
     public static boolean isProduction() {
+        BehaviorProbe.record("net.minecraftforge.fml.loading.FMLLoader.isProduction", "isProduction()");
         return true;
     }
 

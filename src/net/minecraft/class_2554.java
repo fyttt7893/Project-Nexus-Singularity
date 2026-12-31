@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2554 {
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2554.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_5250 method_10852(net.minecraft.class_2561 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2554.method_10852", "method_10852(net.minecraft.class_2561)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_10862(net.minecraft.class_2583 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2554.method_10862", "method_10862(net.minecraft.class_2583)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_2583 method_10866() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2554.method_10866", "method_10866()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2583.class);
     }
 
     public net.minecraft.class_5250 method_27693(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2554.method_27693", "method_27693(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 }

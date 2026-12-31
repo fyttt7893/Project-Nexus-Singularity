@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.craftbukkit.v1_21_R2.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftItemStack {
 
     public org.bukkit.craftbukkit.v1_21_R2.inventory.CraftItemStack asCraftMirror(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R2.inventory.CraftItemStack.asCraftMirror", "asCraftMirror(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_21_R2.inventory.CraftItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack asNMSCopy(org.bukkit.inventory.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R2.inventory.CraftItemStack.asNMSCopy", "asNMSCopy(org.bukkit.inventory.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

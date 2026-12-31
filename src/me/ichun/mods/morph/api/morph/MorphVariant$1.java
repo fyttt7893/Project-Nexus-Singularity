@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.api.morph;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphVariant$1 {
 
     public MorphVariant$1(me.ichun.mods.morph.api.morph.MorphVariant p0, com.mojang.authlib.GameProfile p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphVariant$1.<init>", "<init>(me.ichun.mods.morph.api.morph.MorphVariant,com.mojang.authlib.GameProfile)");
     }
 
     public MorphVariant$1() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphVariant$1.<init>", "<init>()");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.craftbukkit.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftWorld {
 
     public org.bukkit.block.Block getBlockAt(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_13_R2.CraftWorld.getBlockAt", "getBlockAt(int,int,int)");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public net.minecraft.server.v1_13_R2.WorldServer getHandle() {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_13_R2.CraftWorld.getHandle", "getHandle()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.WorldServer.class);
     }
 }

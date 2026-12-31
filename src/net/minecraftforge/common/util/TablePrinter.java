@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraftforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TablePrinter {
 
     public TablePrinter() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.util.TablePrinter.<init>", "<init>()");
     }
 
     public net.minecraftforge.common.util.TablePrinter add(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.util.TablePrinter.add", "add(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.util.TablePrinter.class);
     }
 
     public void build(java.lang.StringBuilder p0) {
+        BehaviorProbe.record("net.minecraftforge.common.util.TablePrinter.build", "build(java.lang.StringBuilder)");
     }
 
     public net.minecraftforge.common.util.TablePrinter header(java.lang.String p0, java.util.function.Function p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.util.TablePrinter.header", "header(java.lang.String,java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.util.TablePrinter.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemDurabilityTrigger {
 
     public void func_193158_a(net.minecraft.entity.player.ServerPlayerEntity p0, net.minecraft.item.ItemStack p1, int p2) {
+        BehaviorProbe.record("net.minecraft.advancements.criterion.ItemDurabilityTrigger.func_193158_a", "func_193158_a(net.minecraft.entity.player.ServerPlayerEntity,net.minecraft.item.ItemStack,int)");
     }
 }

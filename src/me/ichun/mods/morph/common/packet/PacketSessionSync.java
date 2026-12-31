@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketSessionSync {
 
     public PacketSessionSync(java.util.Collection p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketSessionSync.<init>", "<init>(java.util.Collection)");
     }
 
     public PacketSessionSync() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketSessionSync.<init>", "<init>()");
     }
 
     public java.lang.String readString(net.minecraft.network.PacketBuffer p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketSessionSync.readString", "readString(net.minecraft.network.PacketBuffer)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

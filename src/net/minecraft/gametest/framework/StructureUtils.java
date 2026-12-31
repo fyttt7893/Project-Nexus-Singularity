@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureUtils {
 
     public net.minecraft.world.level.block.Rotation getRotationForRotationSteps(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.StructureUtils.getRotationForRotationSteps", "getRotationForRotationSteps(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public net.minecraft.world.level.block.Rotation m_127835_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.StructureUtils.m_127835_", "m_127835_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 }

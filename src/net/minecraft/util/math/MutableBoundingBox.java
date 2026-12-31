@@ -2,35 +2,44 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MutableBoundingBox {
 
     public MutableBoundingBox(net.minecraft.util.math.vector.Vector3i p0, net.minecraft.util.math.vector.Vector3i p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.<init>", "<init>(net.minecraft.util.math.vector.Vector3i,net.minecraft.util.math.vector.Vector3i)");
     }
 
     public MutableBoundingBox() {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.<init>", "<init>()");
     }
 
     public boolean func_175898_b(net.minecraft.util.math.vector.Vector3i p0) {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_175898_b", "func_175898_b(net.minecraft.util.math.vector.Vector3i)");
         return false;
     }
 
     public int func_78880_d() {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_78880_d", "func_78880_d()");
         return 0;
     }
 
     public int func_78882_c() {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_78882_c", "func_78882_c()");
         return 0;
     }
 
     public int func_78883_b() {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_78883_b", "func_78883_b()");
         return 0;
     }
 
     public net.minecraft.util.math.MutableBoundingBox func_78887_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_78887_a", "func_78887_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.MutableBoundingBox.class);
     }
 
     public void func_78888_b(net.minecraft.util.math.MutableBoundingBox p0) {
+        BehaviorProbe.record("net.minecraft.util.math.MutableBoundingBox.func_78888_b", "func_78888_b(net.minecraft.util.math.MutableBoundingBox)");
     }
 }

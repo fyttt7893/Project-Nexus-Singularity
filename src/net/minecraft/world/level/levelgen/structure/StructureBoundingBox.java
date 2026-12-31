@@ -2,40 +2,50 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft.world.level.levelgen.structure;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureBoundingBox {
 
     public StructureBoundingBox(int p0, int p1, int p2, int p3, int p4, int p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.<init>", "<init>(int,int,int,int,int,int)");
     }
 
     public StructureBoundingBox() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.<init>", "<init>()");
     }
 
     public int g() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.g", "g()");
         return 0;
     }
 
     public int h() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.h", "h()");
         return 0;
     }
 
     public int i() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.i", "i()");
         return 0;
     }
 
     public int j() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.j", "j()");
         return 0;
     }
 
     public int k() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.k", "k()");
         return 0;
     }
 
     public int l() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.l", "l()");
         return 0;
     }
 
     public int m() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructureBoundingBox.m", "m()");
         return 0;
     }
 }

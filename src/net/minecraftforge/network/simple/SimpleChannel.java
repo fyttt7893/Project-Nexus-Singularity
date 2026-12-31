@@ -2,29 +2,38 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraftforge.network.simple;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleChannel {
 
     public net.minecraftforge.network.simple.SimpleChannel$MessageBuilder messageBuilder(java.lang.Class p0, int p1, net.minecraftforge.network.NetworkDirection p2) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.messageBuilder", "messageBuilder(java.lang.Class,int,net.minecraftforge.network.NetworkDirection)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.class);
     }
 
     public net.minecraftforge.network.simple.IndexedMessageCodec$MessageHandler registerMessage(int p0, java.lang.Class p1, java.util.function.BiConsumer p2, java.util.function.Function p3, java.util.function.BiConsumer p4) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.registerMessage", "registerMessage(int,java.lang.Class,java.util.function.BiConsumer,java.util.function.Function,java.util.function.BiConsumer)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.IndexedMessageCodec$MessageHandler.class);
     }
 
     public net.minecraftforge.network.simple.IndexedMessageCodec$MessageHandler registerMessage(int p0, java.lang.Class p1, java.util.function.BiConsumer p2, java.util.function.Function p3, java.util.function.BiConsumer p4, java.util.Optional p5) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.registerMessage", "registerMessage(int,java.lang.Class,java.util.function.BiConsumer,java.util.function.Function,java.util.function.BiConsumer,java.util.Optional)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.IndexedMessageCodec$MessageHandler.class);
     }
 
     public void reply(java.lang.Object p0, net.minecraftforge.network.NetworkEvent$Context p1) {
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.reply", "reply(java.lang.Object,net.minecraftforge.network.NetworkEvent$Context)");
     }
 
     public void send(net.minecraftforge.network.PacketDistributor$PacketTarget p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.send", "send(net.minecraftforge.network.PacketDistributor$PacketTarget,java.lang.Object)");
     }
 
     public void sendTo(java.lang.Object p0, net.minecraft.network.Connection p1, net.minecraftforge.network.NetworkDirection p2) {
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.sendTo", "sendTo(java.lang.Object,net.minecraft.network.Connection,net.minecraftforge.network.NetworkDirection)");
     }
 
     public void sendToServer(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel.sendToServer", "sendToServer(java.lang.Object)");
     }
 }

@@ -116,6 +116,14 @@ public final class MixinSupport {
         } catch (Throwable t) {
             active = false;
             NexusLogger.error("Mixin subsystem boot FAILED (degraded to isolation-only mode)", t);
+            // v9.1：全链堆栈直印（历史该处只留一行 ExceptionInInitializerError: null，
+            // 真实根因被吞——回归定位必须看到完整 cause chain）
+            Throwable root = t;
+            while (root.getCause() != null && root.getCause() != root) {
+                root = root.getCause();
+            }
+            System.err.println("[MIXIN-BOOT-ROOT] " + root);
+            root.printStackTrace(System.err);
         }
     }
 

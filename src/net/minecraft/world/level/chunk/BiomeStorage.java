@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeStorage {
 
     public net.minecraft.world.level.biome.BiomeBase getBiome(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.chunk.BiomeStorage.getBiome", "getBiome(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.BiomeBase.class);
     }
 
     public void setBiome(int p0, int p1, int p2, net.minecraft.world.level.biome.BiomeBase p3) {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.BiomeStorage.setBiome", "setBiome(int,int,int,net.minecraft.world.level.biome.BiomeBase)");
     }
 }

@@ -2,28 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3898$class_3216 {
 
     public void method_14048(net.minecraft.class_4076 p0, net.minecraft.class_3222 p1) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_14048", "method_14048(net.minecraft.class_4076,net.minecraft.class_3222)");
     }
 
     public void method_14051(net.minecraft.class_4076 p0, net.minecraft.class_3222 p1) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_14051", "method_14051(net.minecraft.class_4076,net.minecraft.class_3222)");
     }
 
     public boolean method_15892(net.minecraft.class_3898 p0) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_15892", "method_15892(net.minecraft.class_3898)");
         return false;
     }
 
     public void method_17290(net.minecraft.class_3230 p0, net.minecraft.class_1923 p1, int p2, java.lang.Object p3) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_17290", "method_17290(net.minecraft.class_3230,net.minecraft.class_1923,int,java.lang.Object)");
     }
 
     public void method_17291(net.minecraft.class_3230 p0, net.minecraft.class_1923 p1, int p2, java.lang.Object p3) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_17291", "method_17291(net.minecraft.class_3230,net.minecraft.class_1923,int,java.lang.Object)");
     }
 
     public void method_17292(net.minecraft.class_3230 p0, net.minecraft.class_1923 p1, int p2, java.lang.Object p3) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_17292", "method_17292(net.minecraft.class_3230,net.minecraft.class_1923,int,java.lang.Object)");
     }
 
     public boolean method_20800(long p0) {
+        BehaviorProbe.record("net.minecraft.class_3898$class_3216.method_20800", "method_20800(long)");
         return false;
     }
 }

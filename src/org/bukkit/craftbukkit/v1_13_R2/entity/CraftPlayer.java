@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.craftbukkit.v1_13_R2.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftPlayer {
 
     public net.minecraft.server.v1_13_R2.EntityPlayer getHandle() {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_13_R2.entity.CraftPlayer.getHandle", "getHandle()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.EntityPlayer.class);
     }
 }

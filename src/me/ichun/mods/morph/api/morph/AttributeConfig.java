@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.api.morph;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeConfig {
 
     public AttributeConfig(boolean p0, java.lang.Double p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.AttributeConfig.<init>", "<init>(boolean,java.lang.Double)");
     }
 
     public AttributeConfig() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.AttributeConfig.<init>", "<init>()");
     }
 }

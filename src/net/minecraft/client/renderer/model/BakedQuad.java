@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BakedQuad {
 
     public net.minecraft.util.Direction func_178210_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.model.BakedQuad.func_178210_d", "func_178210_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 }

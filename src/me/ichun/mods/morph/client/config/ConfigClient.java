@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=1)
 package me.ichun.mods.morph.client.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigClient {
 
     public static java.util.HashMap GUI_ELEMENT_OVERRIDES = null;
 
     public ConfigClient() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.config.ConfigClient.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.common.config.ConfigBase init() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.config.ConfigClient.init", "init()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.config.ConfigBase.class);
     }
 }

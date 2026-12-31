@@ -2,14 +2,18 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package me.ichun.mods.morph.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Morph$EntityTypes {
 
     public static net.minecraft.entity.EntityType ACQUISITION = null;
     public static net.minecraft.entity.EntityType BIOMASS_ABILITY = null;
 
     public void access$100(net.minecraftforge.event.RegistryEvent$Register p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$EntityTypes.access$100", "access$100(net.minecraftforge.event.RegistryEvent$Register)");
     }
 
     public void onEntityTypeRegistry(net.minecraftforge.event.RegistryEvent$Register p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$EntityTypes.onEntityTypeRegistry", "onEntityTypeRegistry(net.minecraftforge.event.RegistryEvent$Register)");
     }
 }

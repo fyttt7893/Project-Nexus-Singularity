@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IronBarsBlock {
 
     public IronBarsBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.IronBarsBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public IronBarsBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.IronBarsBlock.<init>", "<init>()");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.event.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerStoppedEvent {
 
     public net.minecraft.server.MinecraftServer getServer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.server.ServerStoppedEvent.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.MinecraftServer.class);
     }
 }

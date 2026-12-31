@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.animal.horse;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Llama {
 
     public int getStrength() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.horse.Llama.getStrength", "getStrength()");
         return 0;
     }
 
     public int m_30823_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.horse.Llama.m_30823_", "m_30823_()");
         return 0;
     }
 }

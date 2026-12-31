@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Creature {
 
     public org.bukkit.inventory.EntityEquipment getEquipment() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.Creature.getEquipment", "getEquipment()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.EntityEquipment.class);
     }
 }

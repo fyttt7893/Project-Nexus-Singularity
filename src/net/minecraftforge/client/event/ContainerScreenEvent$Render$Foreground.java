@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ContainerScreenEvent$Render$Foreground {
 
     public net.minecraft.client.gui.screens.inventory.AbstractContainerScreen getContainerScreen() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ContainerScreenEvent$Render$Foreground.getContainerScreen", "getContainerScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.class);
     }
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ContainerScreenEvent$Render$Foreground.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public int getMouseX() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ContainerScreenEvent$Render$Foreground.getMouseX", "getMouseX()");
         return 0;
     }
 
     public int getMouseY() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ContainerScreenEvent$Render$Foreground.getMouseY", "getMouseY()");
         return 0;
     }
 }

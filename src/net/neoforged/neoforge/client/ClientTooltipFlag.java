@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientTooltipFlag {
 
     public net.minecraft.world.item.TooltipFlag of(net.minecraft.world.item.TooltipFlag p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.ClientTooltipFlag.of", "of(net.minecraft.world.item.TooltipFlag)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.TooltipFlag.class);
     }
 }

@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.api.mob.trait.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClimbAbility {
 
     public ClimbAbility() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.ClimbAbility.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.ability.ClimbAbility copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.ClimbAbility.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.ability.ClimbAbility.class);
     }
 }

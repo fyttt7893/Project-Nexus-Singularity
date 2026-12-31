@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.fml.common.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FMLInterModComms$IMCMessage {
 
     public java.lang.String getStringValue() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.event.FMLInterModComms$IMCMessage.getStringValue", "getStringValue()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isStringMessage() {
+        BehaviorProbe.record("net.minecraftforge.fml.common.event.FMLInterModComms$IMCMessage.isStringMessage", "isStringMessage()");
         return false;
     }
 }

@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.neoforged.neoforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CombinedInvWrapper {
 
     public CombinedInvWrapper(net.neoforged.neoforge.items.IItemHandlerModifiable[] p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.<init>", "<init>(net.neoforged.neoforge.items.IItemHandlerModifiable[])");
     }
 
     public CombinedInvWrapper() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack extractItem(int p0, int p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.extractItem", "extractItem(int,int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack insertItem(int p0, net.minecraft.world.item.ItemStack p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.insertItem", "insertItem(int,net.minecraft.world.item.ItemStack,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public boolean isItemValid(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.isItemValid", "isItemValid(int,net.minecraft.world.item.ItemStack)");
         return false;
     }
 }

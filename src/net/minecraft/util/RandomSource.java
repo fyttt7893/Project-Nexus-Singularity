@@ -2,115 +2,145 @@
 // 判定: class (kind=3, ctors=0, methods=28, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomSource {
 
     public net.minecraft.util.RandomSource a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.a", "a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public net.minecraft.util.RandomSource create() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.create", "create()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public net.minecraft.util.RandomSource create(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.create", "create(long)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public net.minecraft.util.RandomSource createNewThreadLocalInstance() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.createNewThreadLocalInstance", "createNewThreadLocalInstance()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public boolean m_188499_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188499_", "m_188499_()");
         return false;
     }
 
     public double m_188500_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188500_", "m_188500_()");
         return 0.0d;
     }
 
     public float m_188501_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188501_", "m_188501_()");
         return 0.0f;
     }
 
     public int m_188502_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188502_", "m_188502_()");
         return 0;
     }
 
     public int m_188503_(int p0) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188503_", "m_188503_(int)");
         return 0;
     }
 
     public long m_188505_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188505_", "m_188505_()");
         return 0L;
     }
 
     public double m_188583_() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188583_", "m_188583_()");
         return 0.0d;
     }
 
     public void m_188584_(long p0) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_188584_", "m_188584_(long)");
     }
 
     public net.minecraft.util.RandomSource m_216327_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_216327_", "m_216327_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public int m_216332_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_216332_", "m_216332_(int,int)");
         return 0;
     }
 
     public net.minecraft.util.RandomSource m_216335_(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_216335_", "m_216335_(long)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public int m_216339_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_216339_", "m_216339_(int,int)");
         return 0;
     }
 
     public net.minecraft.util.RandomSource m_216343_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.RandomSource.m_216343_", "m_216343_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.RandomSource.class);
     }
 
     public boolean nextBoolean() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextBoolean", "nextBoolean()");
         return false;
     }
 
     public double nextDouble() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextDouble", "nextDouble()");
         return 0.0d;
     }
 
     public float nextFloat() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextFloat", "nextFloat()");
         return 0.0f;
     }
 
     public double nextGaussian() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextGaussian", "nextGaussian()");
         return 0.0d;
     }
 
     public int nextInt() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextInt", "nextInt()");
         return 0;
     }
 
     public int nextInt(int p0) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextInt", "nextInt(int)");
         return 0;
     }
 
     public int nextInt(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextInt", "nextInt(int,int)");
         return 0;
     }
 
     public int nextIntBetweenInclusive(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextIntBetweenInclusive", "nextIntBetweenInclusive(int,int)");
         return 0;
     }
 
     public long nextLong() {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.nextLong", "nextLong()");
         return 0L;
     }
 
     public void setSeed(long p0) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.setSeed", "setSeed(long)");
     }
 
     public double triangle(double p0, double p1) {
+        BehaviorProbe.record("net.minecraft.util.RandomSource.triangle", "triangle(double,double)");
         return 0.0d;
     }
 }

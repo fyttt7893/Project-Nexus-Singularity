@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.pathfinder;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathFinder {
 
     public PathFinder(net.minecraft.world.level.pathfinder.NodeEvaluator p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.PathFinder.<init>", "<init>(net.minecraft.world.level.pathfinder.NodeEvaluator,int)");
     }
 
     public PathFinder() {
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.PathFinder.<init>", "<init>()");
     }
 }

@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4585 {
 
     public class_4585() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_4585.<init>", "<init>()");
     }
 
     public void method_22919(net.minecraft.class_4587$class_4665 p0, net.minecraft.class_777 p1, float p2, float p3, float p4, int p5, int p6) {
+        BehaviorProbe.record("net.minecraft.class_4585.method_22919", "method_22919(net.minecraft.class_4587$class_4665,net.minecraft.class_777,float,float,float,int,int)");
     }
 
     public void method_22920(net.minecraft.class_4587$class_4665 p0, net.minecraft.class_777 p1, float[] p2, float p3, float p4, float p5, int[] p6, int p7, boolean p8) {
+        BehaviorProbe.record("net.minecraft.class_4585.method_22920", "method_22920(net.minecraft.class_4587$class_4665,net.minecraft.class_777,float[],float,float,float,int[],int,boolean)");
     }
 }

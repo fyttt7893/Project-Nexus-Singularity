@@ -2,25 +2,33 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.client.gui.font.glyphs;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BakedGlyph {
 
     public net.minecraft.client.renderer.RenderType m_181387_(net.minecraft.client.gui.Font$DisplayMode p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.m_181387_", "m_181387_(net.minecraft.client.gui.Font$DisplayMode)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public void m_5626_(boolean p0, float p1, float p2, org.joml.Matrix4f p3, com.mojang.blaze3d.vertex.VertexConsumer p4, float p5, float p6, float p7, float p8, int p9) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.m_5626_", "m_5626_(boolean,float,float,org.joml.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,float,float,float,float,int)");
     }
 
     public void m_95220_(net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect p0, org.joml.Matrix4f p1, com.mojang.blaze3d.vertex.VertexConsumer p2, int p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.m_95220_", "m_95220_(net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect,org.joml.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,int)");
     }
 
     public void render(boolean p0, float p1, float p2, org.joml.Matrix4f p3, com.mojang.blaze3d.vertex.VertexConsumer p4, float p5, float p6, float p7, float p8, int p9) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.render", "render(boolean,float,float,org.joml.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,float,float,float,float,int)");
     }
 
     public void renderEffect(net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect p0, org.joml.Matrix4f p1, com.mojang.blaze3d.vertex.VertexConsumer p2, int p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.renderEffect", "renderEffect(net.minecraft.client.gui.font.glyphs.BakedGlyph$Effect,org.joml.Matrix4f,com.mojang.blaze3d.vertex.VertexConsumer,int)");
     }
 
     public net.minecraft.client.renderer.RenderType renderType(net.minecraft.client.gui.Font$DisplayMode p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.glyphs.BakedGlyph.renderType", "renderType(net.minecraft.client.gui.Font$DisplayMode)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 }

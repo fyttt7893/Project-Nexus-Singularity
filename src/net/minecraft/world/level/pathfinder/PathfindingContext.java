@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.pathfinder;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathfindingContext {
 
     public net.minecraft.world.level.CollisionGetter level() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.PathfindingContext.level", "level()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.CollisionGetter.class);
     }
 }

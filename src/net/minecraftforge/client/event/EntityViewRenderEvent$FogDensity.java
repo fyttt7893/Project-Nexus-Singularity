@@ -2,31 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityViewRenderEvent$FogDensity {
+    private float __nexus_density;
 
     public float getDensity() {
-        return 0.0f;
+        return __nexus_density;
     }
 
     public net.minecraft.client.renderer.ActiveRenderInfo getInfo() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogDensity.getInfo", "getInfo()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.ActiveRenderInfo.class);
     }
 
     public double getRenderPartialTicks() {
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogDensity.getRenderPartialTicks", "getRenderPartialTicks()");
         return 0.0d;
     }
 
     public net.minecraft.client.renderer.GameRenderer getRenderer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogDensity.getRenderer", "getRenderer()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.GameRenderer.class);
     }
 
     public net.minecraft.client.renderer.FogRenderer$FogType getType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogDensity.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.FogRenderer$FogType.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.EntityViewRenderEvent$FogDensity.setCanceled", "setCanceled(boolean)");
     }
 
     public void setDensity(float p0) {
+        __nexus_density = p0;
     }
 }

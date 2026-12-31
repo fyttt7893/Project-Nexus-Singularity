@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.gui.screens.multiplayer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WarningScreen {
 
     public WarningScreen(net.minecraft.network.chat.Component p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2, net.minecraft.network.chat.Component p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.multiplayer.WarningScreen.<init>", "<init>(net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component)");
     }
 
     public WarningScreen() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.multiplayer.WarningScreen.<init>", "<init>()");
     }
 }

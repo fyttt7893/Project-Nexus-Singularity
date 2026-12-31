@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.gui.screens;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfirmLinkScreen {
 
     public ConfirmLinkScreen(it.unimi.dsi.fastutil.booleans.BooleanConsumer p0, java.lang.String p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmLinkScreen.<init>", "<init>(it.unimi.dsi.fastutil.booleans.BooleanConsumer,java.lang.String,boolean)");
     }
 
     public ConfirmLinkScreen() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmLinkScreen.<init>", "<init>()");
     }
 
     public void confirmLinkNow(net.minecraft.client.gui.screens.Screen p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmLinkScreen.confirmLinkNow", "confirmLinkNow(net.minecraft.client.gui.screens.Screen,java.lang.String)");
     }
 }

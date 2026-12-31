@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.advancements;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CriterionTrigger$Listener {
 
     public net.minecraft.advancements.CriterionTriggerInstance m_13685_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.CriterionTrigger$Listener.m_13685_", "m_13685_()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.CriterionTriggerInstance.class);
     }
 
     public void m_13686_(net.minecraft.server.PlayerAdvancements p0) {
+        BehaviorProbe.record("net.minecraft.advancements.CriterionTrigger$Listener.m_13686_", "m_13686_(net.minecraft.server.PlayerAdvancements)");
     }
 
     public void run(net.minecraft.server.PlayerAdvancements p0) {
+        BehaviorProbe.record("net.minecraft.advancements.CriterionTrigger$Listener.run", "run(net.minecraft.server.PlayerAdvancements)");
     }
 
     public net.minecraft.advancements.CriterionTriggerInstance trigger() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.CriterionTrigger$Listener.trigger", "trigger()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.CriterionTriggerInstance.class);
     }
 }

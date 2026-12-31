@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameTestRegistry {
 
     public net.minecraft.gametest.framework.TestFunction m_127681_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestRegistry.m_127681_", "m_127681_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.gametest.framework.TestFunction.class);
     }
 }

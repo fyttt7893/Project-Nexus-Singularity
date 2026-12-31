@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumColor {
 
     public static net.minecraft.server.v1_15_R1.EnumColor RED = null;
 
     public int getColorIndex() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.EnumColor.getColorIndex", "getColorIndex()");
         return 0;
     }
 }

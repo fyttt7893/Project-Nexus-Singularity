@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingEvent$LivingVisibilityEvent {
 
-    public net.minecraft.world.entity.LivingEntity getEntity() {
-        return null;
+    public net.minecraft.entity.Entity getLookingEntity() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingEvent$LivingVisibilityEvent.getLookingEntity", "getLookingEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public void modifyVisibility(double p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingEvent$LivingVisibilityEvent.modifyVisibility", "modifyVisibility(double)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TopSolidRangeConfig {
 
     public TopSolidRangeConfig(int p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.placement.TopSolidRangeConfig.<init>", "<init>(int,int,int)");
     }
 
     public TopSolidRangeConfig() {
+        BehaviorProbe.record("net.minecraft.world.gen.placement.TopSolidRangeConfig.<init>", "<init>()");
     }
 }

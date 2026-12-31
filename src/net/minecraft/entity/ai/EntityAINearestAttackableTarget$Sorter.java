@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAINearestAttackableTarget$Sorter {
 
     public EntityAINearestAttackableTarget$Sorter(net.minecraft.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAINearestAttackableTarget$Sorter.<init>", "<init>(net.minecraft.entity.Entity)");
     }
 
     public EntityAINearestAttackableTarget$Sorter() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAINearestAttackableTarget$Sorter.<init>", "<init>()");
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LazyValue {
 
     public LazyValue(java.util.function.Supplier p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.LazyValue.<init>", "<init>(java.util.function.Supplier)");
     }
 
     public LazyValue() {
+        BehaviorProbe.record("net.minecraft.util.LazyValue.<init>", "<init>()");
     }
 
     public java.lang.Object func_179281_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.LazyValue.func_179281_c", "func_179281_c()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

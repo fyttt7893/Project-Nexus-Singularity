@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeDecorator {
 
     public BiomeDecorator() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.biome.BiomeDecorator.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package me.ichun.mods.morph.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Morph$Sounds {
 
     public static net.minecraftforge.fml.RegistryObject MORPH = null;
     public static net.minecraftforge.registries.DeferredRegister REGISTRY = null;
 
     public net.minecraftforge.registries.DeferredRegister access$000() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$Sounds.access$000", "access$000()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.registries.DeferredRegister.class);
     }
 }

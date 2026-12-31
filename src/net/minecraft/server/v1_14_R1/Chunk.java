@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Chunk {
 
     public net.minecraft.server.v1_14_R1.TileEntity a(net.minecraft.server.v1_14_R1.BlockPosition p0, net.minecraft.server.v1_14_R1.Chunk$EnumTileEntityState p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.Chunk.a", "a(net.minecraft.server.v1_14_R1.BlockPosition,net.minecraft.server.v1_14_R1.Chunk$EnumTileEntityState)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.TileEntity.class);
     }
 
     public net.minecraft.server.v1_14_R1.ChunkSection[] getSections() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.Chunk.getSections", "getSections()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.ChunkSection[].class);
     }
 
     public net.minecraft.server.v1_14_R1.PlayerChunk$State getState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.Chunk.getState", "getState()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.PlayerChunk$State.class);
     }
 
     public net.minecraft.server.v1_14_R1.IBlockData getType(net.minecraft.server.v1_14_R1.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.Chunk.getType", "getType(net.minecraft.server.v1_14_R1.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.IBlockData.class);
     }
 
     public net.minecraft.server.v1_14_R1.IBlockData setType(net.minecraft.server.v1_14_R1.BlockPosition p0, net.minecraft.server.v1_14_R1.IBlockData p1, boolean p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.Chunk.setType", "setType(net.minecraft.server.v1_14_R1.BlockPosition,net.minecraft.server.v1_14_R1.IBlockData,boolean,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.IBlockData.class);
     }
 }

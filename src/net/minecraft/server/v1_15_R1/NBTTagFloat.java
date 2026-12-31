@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagFloat {
 
     public net.minecraft.server.v1_15_R1.NBTTagFloat a(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagFloat.a", "a(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.NBTTagFloat.class);
     }
 
     public float asFloat() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagFloat.asFloat", "asFloat()");
         return 0.0f;
     }
 }

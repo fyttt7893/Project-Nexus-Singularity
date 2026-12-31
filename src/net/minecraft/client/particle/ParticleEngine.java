@@ -2,35 +2,48 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.client.particle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ParticleEngine {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void add(net.minecraft.client.particle.Particle p0) {
+        __nexus_items.add(p0);
     }
 
     public void addBlockHitEffects(net.minecraft.core.BlockPos p0, net.minecraft.world.phys.BlockHitResult p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.addBlockHitEffects", "addBlockHitEffects(net.minecraft.core.BlockPos,net.minecraft.world.phys.BlockHitResult)");
     }
 
     public void crack(net.minecraft.core.BlockPos p0, net.minecraft.core.Direction p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.crack", "crack(net.minecraft.core.BlockPos,net.minecraft.core.Direction)");
     }
 
     public void createTrackingEmitter(net.minecraft.world.entity.Entity p0, net.minecraft.core.particles.ParticleOptions p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.createTrackingEmitter", "createTrackingEmitter(net.minecraft.world.entity.Entity,net.minecraft.core.particles.ParticleOptions,int)");
     }
 
     public void m_107332_(net.minecraft.world.entity.Entity p0, net.minecraft.core.particles.ParticleOptions p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.m_107332_", "m_107332_(net.minecraft.world.entity.Entity,net.minecraft.core.particles.ParticleOptions,int)");
     }
 
     public void m_107344_(net.minecraft.client.particle.Particle p0) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.m_107344_", "m_107344_(net.minecraft.client.particle.Particle)");
     }
 
     public void m_107355_(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.m_107355_", "m_107355_(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public void m_107367_(net.minecraft.core.BlockPos p0, net.minecraft.core.Direction p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.m_107367_", "m_107367_(net.minecraft.core.BlockPos,net.minecraft.core.Direction)");
     }
 
-    public void m_107378_(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleEngine$SpriteParticleRegistration p1) {
+    public void register(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleEngine$SpriteParticleRegistration p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.register", "register(net.minecraft.core.particles.ParticleType,net.minecraft.client.particle.ParticleEngine$SpriteParticleRegistration)");
     }
 
-    public void m_107381_(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleProvider p1) {
+    public void register(net.minecraft.core.particles.ParticleType p0, net.minecraft.client.particle.ParticleProvider p1) {
+        BehaviorProbe.record("net.minecraft.client.particle.ParticleEngine.register", "register(net.minecraft.core.particles.ParticleType,net.minecraft.client.particle.ParticleProvider)");
     }
 }

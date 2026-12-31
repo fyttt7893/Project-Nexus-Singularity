@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PaintingTextureManager {
 
     public net.minecraft.client.renderer.texture.TextureAtlasSprite get(net.minecraft.world.entity.decoration.PaintingVariant p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.PaintingTextureManager.get", "get(net.minecraft.world.entity.decoration.PaintingVariant)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlasSprite.class);
     }
 
     public net.minecraft.client.renderer.texture.TextureAtlasSprite m_235033_(net.minecraft.world.entity.decoration.PaintingVariant p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.PaintingTextureManager.m_235033_", "m_235033_(net.minecraft.world.entity.decoration.PaintingVariant)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlasSprite.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ILiquidContainer {
 
     public boolean func_204509_a(net.minecraft.world.IWorld p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.BlockState p2, net.minecraft.fluid.FluidState p3) {
+        BehaviorProbe.record("net.minecraft.block.ILiquidContainer.func_204509_a", "func_204509_a(net.minecraft.world.IWorld,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,net.minecraft.fluid.FluidState)");
         return false;
     }
 
     public boolean func_204510_a(net.minecraft.world.IBlockReader p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.BlockState p2, net.minecraft.fluid.Fluid p3) {
+        BehaviorProbe.record("net.minecraft.block.ILiquidContainer.func_204510_a", "func_204510_a(net.minecraft.world.IBlockReader,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,net.minecraft.fluid.Fluid)");
         return false;
     }
 }

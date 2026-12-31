@@ -2,58 +2,74 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package me.ichun.mods.portalgun.common.tileentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TilePortalBase {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public TilePortalBase() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.<init>", "<init>()");
     }
 
     public boolean addPortal(me.ichun.mods.portalgun.common.portal.world.PortalPlacement p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public void checkValidity() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.checkValidity", "checkValidity()");
     }
 
     public void clearPortalsForRemoval() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.clearPortalsForRemoval", "clearPortalsForRemoval()");
     }
 
     public void func_145829_t() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_145829_t", "func_145829_t()");
     }
 
     public net.minecraft.world.World func_145831_w() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_145831_w", "func_145831_w()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void func_145839_a(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_145839_a", "func_145839_a(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public void func_145843_s() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_145843_s", "func_145843_s()");
     }
 
     public net.minecraft.util.math.BlockPos func_174877_v() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_174877_v", "func_174877_v()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.nbt.NBTTagCompound func_189515_b(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_189515_b", "func_189515_b(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 
     public net.minecraft.nbt.NBTTagCompound func_189517_E_() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_189517_E_", "func_189517_E_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 
     public void func_70296_d() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.func_70296_d", "func_70296_d()");
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalPlacement getPortalPlacementFromInfo(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.getPortalPlacementFromInfo", "getPortalPlacementFromInfo(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalPlacement.class);
     }
 
     public boolean onBlockRemoval() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalBase.onBlockRemoval", "onBlockRemoval()");
         return false;
     }
 
     public void removePortal(me.ichun.mods.portalgun.common.portal.world.PortalPlacement p0) {
+        __nexus_items.remove(p0);
     }
 }

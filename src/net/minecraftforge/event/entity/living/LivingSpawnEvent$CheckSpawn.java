@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingSpawnEvent$CheckSpawn {
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingSpawnEvent$CheckSpawn.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.world.World getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingSpawnEvent$CheckSpawn.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void setResult(net.minecraftforge.fml.common.eventhandler.Event$Result p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingSpawnEvent$CheckSpawn.setResult", "setResult(net.minecraftforge.fml.common.eventhandler.Event$Result)");
     }
 }

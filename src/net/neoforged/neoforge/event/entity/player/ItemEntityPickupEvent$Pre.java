@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemEntityPickupEvent$Pre {
 
     public net.neoforged.neoforge.common.util.TriState canPickup() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre.canPickup", "canPickup()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.util.TriState.class);
     }
 
     public net.minecraft.world.entity.item.ItemEntity getItemEntity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre.getItemEntity", "getItemEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.item.ItemEntity.class);
     }
 
     public net.minecraft.world.entity.player.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public void setCanPickup(net.neoforged.neoforge.common.util.TriState p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre.setCanPickup", "setCanPickup(net.neoforged.neoforge.common.util.TriState)");
     }
 }

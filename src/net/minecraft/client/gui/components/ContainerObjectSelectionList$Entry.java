@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ContainerObjectSelectionList$Entry {
 
     public ContainerObjectSelectionList$Entry() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.components.ContainerObjectSelectionList$Entry.<init>", "<init>()");
     }
 }

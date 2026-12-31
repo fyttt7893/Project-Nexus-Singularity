@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.world.level.saveddata.maps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapDecoration$Type {
 
     public static net.minecraft.world.level.saveddata.maps.MapDecoration$Type RED_MARKER = null;
 
     public boolean m_181306_() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration$Type.m_181306_", "m_181306_()");
         return false;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.maps.MapDecoration$Type.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.event.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEvent$CropGrowEvent$Pre {
+    private net.minecraftforge.fml.common.eventhandler.Event$Result __nexus_result;
 
     public net.minecraft.util.math.BlockPos getPos() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.world.BlockEvent$CropGrowEvent$Pre.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraftforge.fml.common.eventhandler.Event$Result getResult() {
-        return null;
+        return __nexus_result;
     }
 
     public net.minecraft.world.World getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.world.BlockEvent$CropGrowEvent$Pre.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void setResult(net.minecraftforge.fml.common.eventhandler.Event$Result p0) {
+        __nexus_result = p0;
     }
 }

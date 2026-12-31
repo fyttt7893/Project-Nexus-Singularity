@@ -2,26 +2,33 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameTestHelper {
 
     public GameTestHelper(net.minecraft.gametest.framework.GameTestInfo p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.<init>", "<init>(net.minecraft.gametest.framework.GameTestInfo)");
     }
 
     public GameTestHelper() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.<init>", "<init>()");
     }
 
     public void fail(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.fail", "fail(java.lang.String)");
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.getBlockEntity", "getBlockEntity(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public void m_177284_(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.m_177284_", "m_177284_(java.lang.String)");
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity m_177347_(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestHelper.m_177347_", "m_177347_(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 }

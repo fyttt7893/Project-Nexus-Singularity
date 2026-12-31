@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityJumpHelper {
 
     public void func_75660_a() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityJumpHelper.func_75660_a", "func_75660_a()");
     }
 }

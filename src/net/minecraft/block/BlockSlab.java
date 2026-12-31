@@ -2,22 +2,27 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=1)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockSlab {
 
     public static net.minecraft.block.properties.PropertyEnum field_176554_a = null;
 
     public BlockSlab(net.minecraft.block.material.Material p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockSlab.<init>", "<init>(net.minecraft.block.material.Material)");
     }
 
     public BlockSlab() {
+        BehaviorProbe.record("net.minecraft.block.BlockSlab.<init>", "<init>()");
     }
 
     public java.lang.String func_149739_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.BlockSlab.func_149739_a", "func_149739_a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.block.state.IBlockState func_176223_P() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.BlockSlab.func_176223_P", "func_176223_P()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.math.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VoxelShapePart {
 
     public void func_199625_a(int p0, int p1, int p2, boolean p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapePart.func_199625_a", "func_199625_a(int,int,int,boolean,boolean)");
     }
 }

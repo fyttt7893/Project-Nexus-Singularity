@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBuilder$ElementBuilder {
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder end() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.end", "end()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder face(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.face", "face(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder faces(java.util.function.BiConsumer p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.faces", "faces(java.util.function.BiConsumer)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder from(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.from", "from(float,float,float)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder to(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.to", "to(float,float,float)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.class);
     }
 }

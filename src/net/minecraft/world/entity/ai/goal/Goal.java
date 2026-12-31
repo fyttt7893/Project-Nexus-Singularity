@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Goal {
 
     public Goal() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.<init>", "<init>()");
     }
 
     public boolean canContinueToUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.canContinueToUse", "canContinueToUse()");
         return false;
     }
 
     public void m_8041_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.m_8041_", "m_8041_()");
     }
 
     public void m_8056_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.m_8056_", "m_8056_()");
     }
 
     public void start() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.start", "start()");
     }
 
     public void stop() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.Goal.stop", "stop()");
     }
 }

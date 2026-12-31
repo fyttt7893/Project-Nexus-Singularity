@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GeneratorSettings {
 
     public static com.mojang.serialization.Codec a = null;
 
     public net.minecraft.server.v1_16_R3.RegistryMaterials d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.GeneratorSettings.d", "d()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.RegistryMaterials.class);
     }
 }

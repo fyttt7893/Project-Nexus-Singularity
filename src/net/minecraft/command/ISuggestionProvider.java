@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ISuggestionProvider {
 
     public java.util.concurrent.CompletableFuture func_197013_a(java.util.stream.Stream p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.ISuggestionProvider.func_197013_a", "func_197013_a(java.util.stream.Stream,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.concurrent.CompletableFuture func_197014_a(java.lang.Iterable p0, com.mojang.brigadier.suggestion.SuggestionsBuilder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.ISuggestionProvider.func_197014_a", "func_197014_a(java.lang.Iterable,com.mojang.brigadier.suggestion.SuggestionsBuilder)");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 }

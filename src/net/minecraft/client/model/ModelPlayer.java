@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelPlayer {
 
     public void func_78087_a(float p0, float p1, float p2, float p3, float p4, float p5, net.minecraft.entity.Entity p6) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelPlayer.func_78087_a", "func_78087_a(float,float,float,float,float,float,net.minecraft.entity.Entity)");
     }
 }

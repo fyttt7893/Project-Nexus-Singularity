@@ -2,23 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingHurtEvent {
+    private float __nexus_amount;
 
     public float getAmount() {
-        return 0.0f;
+        return __nexus_amount;
     }
 
-    public net.minecraft.world.entity.LivingEntity getEntity() {
-        return null;
-    }
-
-    public net.minecraft.world.damagesource.DamageSource getSource() {
-        return null;
+    public net.minecraft.util.DamageSource getSource() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingHurtEvent.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.DamageSource.class);
     }
 
     public void setAmount(float p0) {
+        __nexus_amount = p0;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.LivingHurtEvent.setCanceled", "setCanceled(boolean)");
     }
 }

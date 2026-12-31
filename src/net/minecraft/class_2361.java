@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2361 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public java.lang.Object method_10200(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2361.method_10200", "method_10200(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public int method_10204() {
+        BehaviorProbe.record("net.minecraft.class_2361.method_10204", "method_10204()");
         return 0;
     }
 
     public int method_10206(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.class_2361.method_10206", "method_10206(java.lang.Object)");
         return 0;
     }
 }

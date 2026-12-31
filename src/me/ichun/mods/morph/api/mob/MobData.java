@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.api.mob;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MobData {
 
     public MobData() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.MobData.<init>", "<init>()");
     }
 }

@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeModifierManager {
 
     public net.minecraft.entity.ai.attributes.ModifiableAttributeInstance func_233779_a_(net.minecraft.entity.ai.attributes.Attribute p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifierManager.func_233779_a_", "func_233779_a_(net.minecraft.entity.ai.attributes.Attribute)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.class);
     }
 
     public void func_233785_a_(com.google.common.collect.Multimap p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifierManager.func_233785_a_", "func_233785_a_(com.google.common.collect.Multimap)");
     }
 
     public boolean func_233790_b_(net.minecraft.entity.ai.attributes.Attribute p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifierManager.func_233790_b_", "func_233790_b_(net.minecraft.entity.ai.attributes.Attribute)");
         return false;
     }
 
     public void func_233793_b_(com.google.common.collect.Multimap p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifierManager.func_233793_b_", "func_233793_b_(com.google.common.collect.Multimap)");
     }
 }

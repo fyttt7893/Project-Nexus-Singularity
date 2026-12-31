@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TextureAtlasStitchedEvent {
 
     public net.minecraft.client.renderer.texture.TextureAtlas getAtlas() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent.getAtlas", "getAtlas()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlas.class);
     }
 }

@@ -2,16 +2,21 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Waterlogged {
+    private boolean __nexus_waterlogged;
 
     public java.lang.String getAsString() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.Waterlogged.getAsString", "getAsString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isWaterlogged() {
-        return false;
+        return __nexus_waterlogged;
     }
 
     public void setWaterlogged(boolean p0) {
+        __nexus_waterlogged = p0;
     }
 }

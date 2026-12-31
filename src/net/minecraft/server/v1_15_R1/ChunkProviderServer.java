@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkProviderServer {
 
     public void flagDirty(net.minecraft.server.v1_15_R1.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.ChunkProviderServer.flagDirty", "flagDirty(net.minecraft.server.v1_15_R1.BlockPosition)");
     }
 }

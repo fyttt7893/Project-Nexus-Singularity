@@ -2,17 +2,21 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.model.geom.builders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MeshDefinition {
 
     public MeshDefinition() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.MeshDefinition.<init>", "<init>()");
     }
 
     public net.minecraft.client.model.geom.builders.PartDefinition getRoot() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.MeshDefinition.getRoot", "getRoot()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.builders.PartDefinition.class);
     }
 
     public net.minecraft.client.model.geom.builders.PartDefinition m_171576_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.MeshDefinition.m_171576_", "m_171576_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.builders.PartDefinition.class);
     }
 }

@@ -2,36 +2,44 @@
 // 判定: class (kind=2, ctors=2, methods=6, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2960 {
 
     public class_2960(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2960.<init>", "<init>(java.lang.String)");
     }
 
     public class_2960(java.lang.String p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2960.<init>", "<init>(java.lang.String,java.lang.String)");
     }
 
     public class_2960() {
+        BehaviorProbe.record("net.minecraft.class_2960.<init>", "<init>()");
     }
 
     public net.minecraft.class_2960 method_12829(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2960.method_12829", "method_12829(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2960.class);
     }
 
     public java.lang.String method_12832() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2960.method_12832", "method_12832()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_2960 method_12835(com.mojang.brigadier.StringReader p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2960.method_12835", "method_12835(com.mojang.brigadier.StringReader)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2960.class);
     }
 
     public java.lang.String method_12836() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2960.method_12836", "method_12836()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2960.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

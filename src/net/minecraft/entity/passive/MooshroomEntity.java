@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MooshroomEntity {
 
     public net.minecraft.entity.passive.MooshroomEntity$Type func_213444_dV() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.passive.MooshroomEntity.func_213444_dV", "func_213444_dV()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.passive.MooshroomEntity$Type.class);
     }
 
     public boolean func_70631_g_() {
+        BehaviorProbe.record("net.minecraft.entity.passive.MooshroomEntity.func_70631_g_", "func_70631_g_()");
         return false;
     }
 }

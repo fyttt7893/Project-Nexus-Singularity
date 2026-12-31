@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3448 {
 
     public net.minecraft.class_3445 method_14956(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3448.method_14956", "method_14956(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3445.class);
     }
 
     public boolean method_14958(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.class_3448.method_14958", "method_14958(java.lang.Object)");
         return false;
     }
 
     public net.minecraft.class_2378 method_14959() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3448.method_14959", "method_14959()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2378.class);
     }
 }

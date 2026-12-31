@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultiPartBlockStateBuilder$PartBuilder {
 
     public net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder$PartBuilder condition(net.minecraft.world.level.block.state.properties.Property p0, java.lang.Comparable[] p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder$PartBuilder.condition", "condition(net.minecraft.world.level.block.state.properties.Property,java.lang.Comparable[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder$PartBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder end() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder$PartBuilder.end", "end()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder.class);
     }
 }

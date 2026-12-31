@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGuiEvent$Pre {
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderGuiEvent$Pre.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderGuiEvent$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

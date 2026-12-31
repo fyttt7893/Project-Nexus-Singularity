@@ -2,21 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemTooltipEvent {
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.ItemTooltipEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public net.minecraft.world.item.TooltipFlag getFlags() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.ItemTooltipEvent.getFlags", "getFlags()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.TooltipFlag.class);
     }
 
-    public net.minecraft.world.item.ItemStack getItemStack() {
-        return null;
-    }
-
-    public java.util.List getToolTip() {
-        return null;
+    public net.minecraft.item.ItemStack getItemStack() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.ItemTooltipEvent.getItemStack", "getItemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=14)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEntityType {
 
     public static net.minecraft.world.level.block.entity.BlockEntityType BRUSHABLE_BLOCK = null;
@@ -20,34 +22,42 @@ public class BlockEntityType {
     public static net.minecraft.world.level.block.entity.BlockEntityType f_58938_ = null;
 
     public net.minecraft.core.Holder$Reference builtInRegistryHolder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.builtInRegistryHolder", "builtInRegistryHolder()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity create(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.create", "create(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.getBlockEntity", "getBlockEntity(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public java.util.Set getValidBlocks() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.getValidBlocks", "getValidBlocks()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public boolean isValid(net.minecraft.world.level.block.state.BlockState p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.isValid", "isValid(net.minecraft.world.level.block.state.BlockState)");
         return false;
     }
 
     public boolean m_155262_(net.minecraft.world.level.block.state.BlockState p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.m_155262_", "m_155262_(net.minecraft.world.level.block.state.BlockState)");
         return false;
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity m_155264_(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.m_155264_", "m_155264_(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity m_58949_(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType.m_58949_", "m_58949_(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 }

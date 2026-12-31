@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Property {
 
     public java.lang.String func_177701_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.Property.func_177701_a", "func_177701_a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

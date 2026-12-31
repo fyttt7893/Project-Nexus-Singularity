@@ -2,23 +2,30 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=0)
 package org.bukkit.block.data.type;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlassPane {
+    private boolean __nexus_waterlogged;
 
     public java.util.Set getAllowedFaces() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.type.GlassPane.getAllowedFaces", "getAllowedFaces()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public boolean hasFace(org.bukkit.block.BlockFace p0) {
+        BehaviorProbe.record("org.bukkit.block.data.type.GlassPane.hasFace", "hasFace(org.bukkit.block.BlockFace)");
         return false;
     }
 
     public boolean isWaterlogged() {
-        return false;
+        return __nexus_waterlogged;
     }
 
     public void setFace(org.bukkit.block.BlockFace p0, boolean p1) {
+        BehaviorProbe.record("org.bukkit.block.data.type.GlassPane.setFace", "setFace(org.bukkit.block.BlockFace,boolean)");
     }
 
     public void setWaterlogged(boolean p0) {
+        __nexus_waterlogged = p0;
     }
 }

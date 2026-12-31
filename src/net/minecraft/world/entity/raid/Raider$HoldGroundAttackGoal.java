@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.raid;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Raider$HoldGroundAttackGoal {
 
     public Raider$HoldGroundAttackGoal(net.minecraft.world.entity.raid.Raider p0, net.minecraft.world.entity.monster.AbstractIllager p1, float p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raider$HoldGroundAttackGoal.<init>", "<init>(net.minecraft.world.entity.raid.Raider,net.minecraft.world.entity.monster.AbstractIllager,float)");
     }
 
     public Raider$HoldGroundAttackGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raider$HoldGroundAttackGoal.<init>", "<init>()");
     }
 }

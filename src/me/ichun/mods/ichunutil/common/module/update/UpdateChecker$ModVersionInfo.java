@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.ichunutil.common.module.update;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UpdateChecker$ModVersionInfo {
 
     public UpdateChecker$ModVersionInfo(java.lang.String p0, java.lang.String p1, java.lang.String p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.update.UpdateChecker$ModVersionInfo.<init>", "<init>(java.lang.String,java.lang.String,java.lang.String,boolean)");
     }
 
     public UpdateChecker$ModVersionInfo() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.update.UpdateChecker$ModVersionInfo.<init>", "<init>()");
     }
 }

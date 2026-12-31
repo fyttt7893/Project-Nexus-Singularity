@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.commands.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResourceArgument {
 
     public net.minecraft.core.Holder$Reference getSummonableEntityType(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceArgument.getSummonableEntityType", "getSummonableEntityType(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
     public net.minecraft.core.Holder$Reference m_246781_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1, net.minecraft.resources.ResourceKey p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceArgument.m_246781_", "m_246781_(com.mojang.brigadier.context.CommandContext,java.lang.String,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
     public net.minecraft.commands.arguments.ResourceArgument m_247102_(net.minecraft.commands.CommandBuildContext p0, net.minecraft.resources.ResourceKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceArgument.m_247102_", "m_247102_(net.minecraft.commands.CommandBuildContext,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceArgument.class);
     }
 
     public net.minecraft.core.Holder$Reference m_247713_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceArgument.m_247713_", "m_247713_(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
     public net.minecraft.commands.arguments.ResourceArgument resource(net.minecraft.commands.CommandBuildContext p0, net.minecraft.resources.ResourceKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceArgument.resource", "resource(net.minecraft.commands.CommandBuildContext,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceArgument.class);
     }
 }

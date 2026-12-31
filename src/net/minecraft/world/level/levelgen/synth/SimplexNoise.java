@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.synth;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimplexNoise {
 
     public SimplexNoise(net.minecraft.util.RandomSource p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.synth.SimplexNoise.<init>", "<init>(net.minecraft.util.RandomSource)");
     }
 
     public SimplexNoise() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.synth.SimplexNoise.<init>", "<init>()");
     }
 
     public double getValue(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.synth.SimplexNoise.getValue", "getValue(double,double,double)");
         return 0.0d;
     }
 
     public double m_75467_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.synth.SimplexNoise.m_75467_", "m_75467_(double,double,double)");
         return 0.0d;
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.behavior.declarative;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BehaviorBuilder {
 
     public net.minecraft.world.entity.ai.behavior.OneShot create(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.create", "create(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.OneShot m_258034_(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.m_258034_", "m_258034_(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 }

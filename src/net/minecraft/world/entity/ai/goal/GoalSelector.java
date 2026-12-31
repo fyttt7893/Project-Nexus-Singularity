@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GoalSelector {
 
     public void addGoal(int p0, net.minecraft.world.entity.ai.goal.Goal p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.GoalSelector.addGoal", "addGoal(int,net.minecraft.world.entity.ai.goal.Goal)");
     }
 
     public java.util.Set getAvailableGoals() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.GoalSelector.getAvailableGoals", "getAvailableGoals()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public void m_25352_(int p0, net.minecraft.world.entity.ai.goal.Goal p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.GoalSelector.m_25352_", "m_25352_(int,net.minecraft.world.entity.ai.goal.Goal)");
     }
 
     public java.util.stream.Stream m_25386_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.GoalSelector.m_25386_", "m_25386_()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

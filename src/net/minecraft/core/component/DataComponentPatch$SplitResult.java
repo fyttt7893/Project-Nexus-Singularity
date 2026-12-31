@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentPatch$SplitResult {
 
     public net.minecraft.core.component.DataComponentMap added() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPatch$SplitResult.added", "added()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap.class);
     }
 }

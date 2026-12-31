@@ -2,21 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.scene;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Scene {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public Scene(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.scene.Scene.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph)");
     }
 
     public Scene() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.scene.Scene.<init>", "<init>()");
     }
 
     public void addWindows(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph p0) {
+        __nexus_items.add(p0);
     }
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.scene.Scene.init", "init()");
     }
 
     public void removeWindows(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph p0) {
+        __nexus_items.remove(p0);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=15)
 package net.minecraft.world.entity.ai.memory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MemoryModuleType {
 
     public static net.minecraft.world.entity.ai.memory.MemoryModuleType ATTACK_TARGET = null;
@@ -21,9 +23,10 @@ public class MemoryModuleType {
     public static net.minecraft.world.entity.ai.memory.MemoryModuleType f_26377_ = null;
 
     public MemoryModuleType(java.util.Optional p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.memory.MemoryModuleType.<init>", "<init>(java.util.Optional)");
     }
 
     public MemoryModuleType() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.memory.MemoryModuleType.<init>", "<init>()");
     }
 }

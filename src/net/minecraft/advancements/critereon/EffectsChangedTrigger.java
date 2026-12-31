@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EffectsChangedTrigger {
 
     public void m_149262_(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.entity.Entity p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.EffectsChangedTrigger.m_149262_", "m_149262_(net.minecraft.server.level.ServerPlayer,net.minecraft.world.entity.Entity)");
     }
 
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.entity.Entity p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.EffectsChangedTrigger.trigger", "trigger(net.minecraft.server.level.ServerPlayer,net.minecraft.world.entity.Entity)");
     }
 }

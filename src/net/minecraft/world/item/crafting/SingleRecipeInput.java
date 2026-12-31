@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SingleRecipeInput {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public SingleRecipeInput(net.minecraft.world.item.ItemStack p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SingleRecipeInput.<init>", "<init>(net.minecraft.world.item.ItemStack)");
     }
 
     public SingleRecipeInput() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SingleRecipeInput.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SingleRecipeInput.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public net.minecraft.world.item.ItemStack item() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SingleRecipeInput.item", "item()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

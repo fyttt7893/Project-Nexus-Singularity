@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Parrot {
+    private org.bukkit.entity.Parrot$Variant __nexus_variant;
 
     public org.bukkit.entity.Parrot$Variant getVariant() {
-        return null;
+        return __nexus_variant;
     }
 
     public void setVariant(org.bukkit.entity.Parrot$Variant p0) {
+        __nexus_variant = p0;
     }
 }

@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=2)
 package net.minecraft.server.packs.metadata.pack;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PackMetadataSection {
 
     public static net.minecraft.server.packs.metadata.MetadataSectionType TYPE = null;
     public static net.minecraft.server.packs.metadata.MetadataSectionType f_243696_ = null;
 
     public PackMetadataSection(net.minecraft.network.chat.Component p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.packs.metadata.pack.PackMetadataSection.<init>", "<init>(net.minecraft.network.chat.Component,int)");
     }
 
     public PackMetadataSection() {
+        BehaviorProbe.record("net.minecraft.server.packs.metadata.pack.PackMetadataSection.<init>", "<init>()");
     }
 }

@@ -2,23 +2,28 @@
 // 判定: class (kind=2, ctors=2, methods=2, fields=0)
 package net.minecraft.world.gen.feature.structure;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TemplateStructurePiece {
 
     public TemplateStructurePiece(net.minecraft.world.gen.feature.structure.IStructurePieceType p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.TemplateStructurePiece.<init>", "<init>(net.minecraft.world.gen.feature.structure.IStructurePieceType,int)");
     }
 
     public TemplateStructurePiece(net.minecraft.world.gen.feature.structure.IStructurePieceType p0, net.minecraft.nbt.CompoundNBT p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.TemplateStructurePiece.<init>", "<init>(net.minecraft.world.gen.feature.structure.IStructurePieceType,net.minecraft.nbt.CompoundNBT)");
     }
 
     public TemplateStructurePiece() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.TemplateStructurePiece.<init>", "<init>()");
     }
 
     public void func_143011_b(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.TemplateStructurePiece.func_143011_b", "func_143011_b(net.minecraft.nbt.CompoundNBT)");
     }
 
     public boolean func_230383_a_(net.minecraft.world.ISeedReader p0, net.minecraft.world.gen.feature.structure.StructureManager p1, net.minecraft.world.gen.ChunkGenerator p2, java.util.Random p3, net.minecraft.util.math.MutableBoundingBox p4, net.minecraft.util.math.ChunkPos p5, net.minecraft.util.math.BlockPos p6) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.TemplateStructurePiece.func_230383_a_", "func_230383_a_(net.minecraft.world.ISeedReader,net.minecraft.world.gen.feature.structure.StructureManager,net.minecraft.world.gen.ChunkGenerator,java.util.Random,net.minecraft.util.math.MutableBoundingBox,net.minecraft.util.math.ChunkPos,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

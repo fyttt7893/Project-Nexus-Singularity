@@ -190,16 +190,4 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 状态化数 | <!--VERIFY:metric=methods.stateful--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 NOT_IMPL | <!--VERIFY:metric=findings.NOT_IMPL--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 MARKER | <!--VERIFY:metric=findings.MARKER--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| 空壳分类 EMPTY_CTOR | <!--VERIFY:metric=findings.EMPTY_CTOR--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 28642 || 状态化数 | <!--VERIFY:metric=methods.stateful--> 1375 || 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25512 || 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 1755 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7433 || 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 || 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 || 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 || 空壳分类 NOT_IMPL | <!--VERIFY:metric=findings.NOT_IMPL--> 0 || 空壳分类 MARKER | <!--VERIFY:metric=findings.MARKER--> 0 || 空壳分类 EMPTY_CTOR | <!--VERIFY:metric=findings.EMPTY_CTOR--> 0 |

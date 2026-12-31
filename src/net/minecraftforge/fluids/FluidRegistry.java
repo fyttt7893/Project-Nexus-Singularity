@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidRegistry {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public boolean addBucketForFluid(net.minecraftforge.fluids.Fluid p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public void enableUniversalBucket() {
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidRegistry.enableUniversalBucket", "enableUniversalBucket()");
     }
 
     public boolean registerFluid(net.minecraftforge.fluids.Fluid p0) {
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidRegistry.registerFluid", "registerFluid(net.minecraftforge.fluids.Fluid)");
         return false;
     }
 }

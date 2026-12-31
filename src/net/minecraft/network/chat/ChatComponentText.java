@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChatComponentText {
 
     public ChatComponentText(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.chat.ChatComponentText.<init>", "<init>(java.lang.String)");
     }
 
     public ChatComponentText() {
+        BehaviorProbe.record("net.minecraft.network.chat.ChatComponentText.<init>", "<init>()");
     }
 }

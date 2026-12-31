@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NeoForgeExtraCodecs {
 
     public com.mojang.serialization.MapCodec aliasedFieldOf(com.mojang.serialization.Codec p0, java.lang.String[] p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.NeoForgeExtraCodecs.aliasedFieldOf", "aliasedFieldOf(com.mojang.serialization.Codec,java.lang.String[])");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public com.mojang.serialization.MapCodec dispatchMapOrElse(com.mojang.serialization.Codec p0, java.util.function.Function p1, java.util.function.Function p2, com.mojang.serialization.MapCodec p3) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.NeoForgeExtraCodecs.dispatchMapOrElse", "dispatchMapOrElse(com.mojang.serialization.Codec,java.util.function.Function,java.util.function.Function,com.mojang.serialization.MapCodec)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public com.mojang.serialization.MapCodec optionalFieldAlwaysWrite(com.mojang.serialization.Codec p0, java.lang.String p1, java.lang.Object p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.NeoForgeExtraCodecs.optionalFieldAlwaysWrite", "optionalFieldAlwaysWrite(com.mojang.serialization.Codec,java.lang.String,java.lang.Object)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public com.mojang.serialization.MapCodec withAlternative(com.mojang.serialization.MapCodec p0, com.mojang.serialization.MapCodec p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.NeoForgeExtraCodecs.withAlternative", "withAlternative(com.mojang.serialization.MapCodec,com.mojang.serialization.MapCodec)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public com.mojang.serialization.MapCodec xor(com.mojang.serialization.MapCodec p0, com.mojang.serialization.MapCodec p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.NeoForgeExtraCodecs.xor", "xor(com.mojang.serialization.MapCodec,com.mojang.serialization.MapCodec)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 }

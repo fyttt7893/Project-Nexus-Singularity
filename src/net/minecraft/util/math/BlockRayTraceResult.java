@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockRayTraceResult {
 
     public BlockRayTraceResult(net.minecraft.util.math.vector.Vector3d p0, net.minecraft.util.Direction p1, net.minecraft.util.math.BlockPos p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.<init>", "<init>(net.minecraft.util.math.vector.Vector3d,net.minecraft.util.Direction,net.minecraft.util.math.BlockPos,boolean)");
     }
 
     public BlockRayTraceResult() {
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.RayTraceResult$Type func_216346_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.func_216346_c", "func_216346_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.RayTraceResult$Type.class);
     }
 
     public net.minecraft.util.math.vector.Vector3d func_216347_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.func_216347_e", "func_216347_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public net.minecraft.util.math.BlockPos func_216350_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.func_216350_a", "func_216350_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.util.Direction func_216354_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.BlockRayTraceResult.func_216354_b", "func_216354_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=14, fields=6)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum EnumFacing {
     DOWN,
     EAST,
@@ -12,46 +14,57 @@ public enum EnumFacing {
 
 
     public net.minecraft.util.math.Vec3i func_176730_m() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176730_m", "func_176730_m()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3i.class);
     }
 
     public net.minecraft.util.EnumFacing func_176733_a(double p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176733_a", "func_176733_a(double)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public net.minecraft.util.EnumFacing func_176734_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176734_d", "func_176734_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public int func_176736_b() {
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176736_b", "func_176736_b()");
         return 0;
     }
 
     public net.minecraft.util.EnumFacing func_176737_a(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176737_a", "func_176737_a(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public net.minecraft.util.EnumFacing$Axis func_176740_k() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176740_k", "func_176740_k()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing$Axis.class);
     }
 
     public int func_176745_a() {
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_176745_a", "func_176745_a()");
         return 0;
     }
 
     public int func_82599_e() {
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_82599_e", "func_82599_e()");
         return 0;
     }
 
     public net.minecraft.util.EnumFacing func_82600_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_82600_a", "func_82600_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public int func_82601_c() {
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_82601_c", "func_82601_c()");
         return 0;
     }
 
     public int func_96559_d() {
+        BehaviorProbe.record("net.minecraft.util.EnumFacing.func_96559_d", "func_96559_d()");
         return 0;
     }
 }

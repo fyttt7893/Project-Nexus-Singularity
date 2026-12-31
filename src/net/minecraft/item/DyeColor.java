@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=7, fields=16)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum DyeColor {
     BLACK,
     BLUE,
@@ -22,26 +24,32 @@ public enum DyeColor {
 
 
     public java.lang.String func_176610_l() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.DyeColor.func_176610_l", "func_176610_l()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public float[] func_193349_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.DyeColor.func_193349_f", "func_193349_f()");
+        return BehaviorProbe.typedDefault(float[].class);
     }
 
     public net.minecraft.block.material.MaterialColor func_196055_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.DyeColor.func_196055_e", "func_196055_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.MaterialColor.class);
     }
 
     public int func_196059_a() {
+        BehaviorProbe.record("net.minecraft.item.DyeColor.func_196059_a", "func_196059_a()");
         return 0;
     }
 
     public net.minecraft.item.DyeColor getColor(net.minecraft.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.DyeColor.getColor", "getColor(net.minecraft.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.DyeColor.class);
     }
 
     public net.minecraftforge.common.Tags$IOptionalNamedTag getTag() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.DyeColor.getTag", "getTag()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.Tags$IOptionalNamedTag.class);
     }
 }

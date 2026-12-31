@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.model.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IModelData {
 
     public java.lang.Object getData(net.minecraftforge.client.model.data.ModelProperty p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.data.IModelData.getData", "getData(net.minecraftforge.client.model.data.ModelProperty)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public boolean hasProperty(net.minecraftforge.client.model.data.ModelProperty p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.data.IModelData.hasProperty", "hasProperty(net.minecraftforge.client.model.data.ModelProperty)");
         return false;
     }
 
     public java.lang.Object setData(net.minecraftforge.client.model.data.ModelProperty p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.data.IModelData.setData", "setData(net.minecraftforge.client.model.data.ModelProperty,java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

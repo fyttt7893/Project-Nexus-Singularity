@@ -2,60 +2,75 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package me.ichun.mods.portalgun.common.portal.info;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalInfo {
+    private me.ichun.mods.portalgun.common.portal.info.PortalInfo __nexus_pair;
+    private net.minecraft.util.math.BlockPos __nexus_pos;
 
     public PortalInfo() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.<init>", "<init>()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo getPair() {
-        return null;
+        return __nexus_pair;
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalPlacement getPortalPlacement(net.minecraft.world.World p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.getPortalPlacement", "getPortalPlacement(net.minecraft.world.World)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalPlacement.class);
     }
 
     public net.minecraft.util.math.BlockPos getPos() {
-        return null;
+        return __nexus_pos;
     }
 
     public me.ichun.mods.portalgun.common.tileentity.TilePortalMaster getTileEntity(net.minecraft.world.World p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.getTileEntity", "getTileEntity(net.minecraft.world.World)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.class);
     }
 
     public boolean isPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.isPair", "isPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
         return false;
     }
 
     public boolean isSameType(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.isSameType", "isSameType(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
         return false;
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo readFromNBT(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.readFromNBT", "readFromNBT(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.PortalInfo.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo setColour(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.setColour", "setColour(int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.PortalInfo.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo setInfo(java.lang.String p0, java.lang.String p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.setInfo", "setInfo(java.lang.String,java.lang.String,boolean)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.PortalInfo.class);
     }
 
     public void setPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
+        __nexus_pair = p0;
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo setPos(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.setPos", "setPos(int,int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.PortalInfo.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo setPos(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        __nexus_pos = p0;
+        return this;
     }
 
     public net.minecraft.nbt.NBTTagCompound writeToNBT(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.PortalInfo.writeToNBT", "writeToNBT(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

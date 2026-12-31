@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IChatBaseComponent$ChatSerializer {
 
     public net.minecraft.server.v1_13_R2.IChatBaseComponent a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.IChatBaseComponent$ChatSerializer.a", "a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IChatBaseComponent.class);
     }
 
     public java.lang.String a(net.minecraft.server.v1_13_R2.IChatBaseComponent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.IChatBaseComponent$ChatSerializer.a", "a(net.minecraft.server.v1_13_R2.IChatBaseComponent)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.server.v1_13_R2.IChatBaseComponent b(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.IChatBaseComponent$ChatSerializer.b", "b(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IChatBaseComponent.class);
     }
 }

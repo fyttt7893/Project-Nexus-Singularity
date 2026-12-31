@@ -2,52 +2,66 @@
 // 判定: class (kind=2, ctors=0, methods=12, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldServer {
 
     public boolean func_175636_b(double p0, double p1, double p2, double p3) {
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175636_b", "func_175636_b(double,double,double,double)");
         return false;
     }
 
     public net.minecraft.world.DifficultyInstance func_175649_E(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175649_E", "func_175649_E(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.DifficultyInstance.class);
     }
 
     public net.minecraft.util.math.BlockPos func_175694_M() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175694_M", "func_175694_M()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.world.border.WorldBorder func_175723_af() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175723_af", "func_175723_af()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.border.WorldBorder.class);
     }
 
     public net.minecraft.entity.Entity func_175733_a(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175733_a", "func_175733_a(java.util.UUID)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public void func_175739_a(net.minecraft.util.EnumParticleTypes p0, double p1, double p2, double p3, int p4, double p5, double p6, double p7, double p8, int[] p9) {
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_175739_a", "func_175739_a(net.minecraft.util.EnumParticleTypes,double,double,double,int,double,double,double,double,int[])");
     }
 
     public net.minecraft.block.state.IBlockState func_180495_p(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_180495_p", "func_180495_p(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 
     public net.minecraft.world.gen.structure.template.TemplateManager func_184163_y() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_184163_y", "func_184163_y()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.structure.template.TemplateManager.class);
     }
 
     public net.minecraft.server.management.PlayerChunkMap func_184164_w() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_184164_w", "func_184164_w()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.management.PlayerChunkMap.class);
     }
 
     public boolean func_72838_d(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_72838_d", "func_72838_d(net.minecraft.entity.Entity)");
         return false;
     }
 
     public net.minecraft.world.storage.WorldInfo func_72912_H() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_72912_H", "func_72912_H()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.storage.WorldInfo.class);
     }
 
     public net.minecraft.world.GameRules func_82736_K() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldServer.func_82736_K", "func_82736_K()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.GameRules.class);
     }
 }

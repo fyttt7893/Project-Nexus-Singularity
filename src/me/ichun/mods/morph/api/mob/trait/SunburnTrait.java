@@ -2,21 +2,26 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.api.mob.trait;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SunburnTrait {
 
     public SunburnTrait() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SunburnTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.SunburnTrait copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SunburnTrait.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.SunburnTrait.class);
     }
 
     public boolean isPlayerInDaylight() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SunburnTrait.isPlayerInDaylight", "isPlayerInDaylight()");
         return false;
     }
 
     public boolean shouldPlayerBurn() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SunburnTrait.shouldPlayerBurn", "shouldPlayerBurn()");
         return false;
     }
 }

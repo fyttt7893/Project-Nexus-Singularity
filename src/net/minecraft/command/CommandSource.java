@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandSource {
 
     public net.minecraft.entity.Entity func_197022_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.CommandSource.func_197022_f", "func_197022_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.world.server.ServerWorld func_197023_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.CommandSource.func_197023_e", "func_197023_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.server.ServerWorld.class);
     }
 
     public void func_197030_a(net.minecraft.util.text.ITextComponent p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.command.CommandSource.func_197030_a", "func_197030_a(net.minecraft.util.text.ITextComponent,boolean)");
     }
 
     public boolean func_197034_c(int p0) {
+        BehaviorProbe.record("net.minecraft.command.CommandSource.func_197034_c", "func_197034_c(int)");
         return false;
     }
 
     public net.minecraft.entity.player.ServerPlayerEntity func_197035_h() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.CommandSource.func_197035_h", "func_197035_h()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.ServerPlayerEntity.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Saddleable {
 
     public boolean isSaddled() {
+        BehaviorProbe.record("net.minecraft.world.entity.Saddleable.isSaddled", "isSaddled()");
         return false;
     }
 }

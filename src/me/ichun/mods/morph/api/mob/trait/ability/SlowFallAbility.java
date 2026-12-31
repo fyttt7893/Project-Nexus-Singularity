@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.morph.api.mob.trait.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlowFallAbility {
 
     public SlowFallAbility() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.class);
     }
 
     public void setFallDistance(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.setFallDistance", "setFallDistance(float)");
     }
 
     public void setMotion(double p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.setMotion", "setMotion(double,float)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.SlowFallAbility,float)");
     }
 }

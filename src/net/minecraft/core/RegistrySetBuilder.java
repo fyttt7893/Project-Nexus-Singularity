@@ -2,17 +2,21 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistrySetBuilder {
 
     public RegistrySetBuilder() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.RegistrySetBuilder.<init>", "<init>()");
     }
 
     public net.minecraft.core.RegistrySetBuilder add(net.minecraft.resources.ResourceKey p0, net.minecraft.core.RegistrySetBuilder$RegistryBootstrap p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistrySetBuilder.add", "add(net.minecraft.resources.ResourceKey,net.minecraft.core.RegistrySetBuilder$RegistryBootstrap)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.RegistrySetBuilder.class);
     }
 
     public net.minecraft.core.RegistrySetBuilder m_254916_(net.minecraft.resources.ResourceKey p0, net.minecraft.core.RegistrySetBuilder$RegistryBootstrap p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistrySetBuilder.m_254916_", "m_254916_(net.minecraft.resources.ResourceKey,net.minecraft.core.RegistrySetBuilder$RegistryBootstrap)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.RegistrySetBuilder.class);
     }
 }

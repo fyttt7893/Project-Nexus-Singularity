@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package io.papermc.paper.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerPickItemEvent {
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerPickItemEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public int getTargetSlot() {
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerPickItemEvent.getTargetSlot", "getTargetSlot()");
         return 0;
     }
 
     public void setCancelled(boolean p0) {
+        BehaviorProbe.record("io.papermc.paper.event.player.PlayerPickItemEvent.setCancelled", "setCancelled(boolean)");
     }
 }

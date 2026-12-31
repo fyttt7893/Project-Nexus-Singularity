@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.event.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockGrowFeatureEvent {
 
     public boolean isCanceled() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockGrowFeatureEvent.isCanceled", "isCanceled()");
         return false;
     }
 }

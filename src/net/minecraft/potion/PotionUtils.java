@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.potion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PotionUtils {
 
     public net.minecraft.potion.Potion func_185187_c(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionUtils.func_185187_c", "func_185187_c(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.Potion.class);
     }
 
     public net.minecraft.potion.PotionType func_185187_c(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionUtils.func_185187_c", "func_185187_c(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.PotionType.class);
     }
 
     public net.minecraft.item.ItemStack func_185188_a(net.minecraft.item.ItemStack p0, net.minecraft.potion.Potion p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionUtils.func_185188_a", "func_185188_a(net.minecraft.item.ItemStack,net.minecraft.potion.Potion)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

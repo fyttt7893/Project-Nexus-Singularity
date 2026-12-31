@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FaceAttachable {
 
     public org.bukkit.block.data.FaceAttachable$AttachedFace getAttachedFace() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.FaceAttachable.getAttachedFace", "getAttachedFace()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.data.FaceAttachable$AttachedFace.class);
     }
 }

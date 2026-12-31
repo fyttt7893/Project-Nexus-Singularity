@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.portalgun.client.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EventHandlerClient {
 
     public EventHandlerClient() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.core.EventHandlerClient.<init>", "<init>()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelIndicator getPortalChannelIndicator(java.lang.String p0, java.lang.String p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.core.EventHandlerClient.getPortalChannelIndicator", "getPortalChannelIndicator(java.lang.String,java.lang.String,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.class);
     }
 }

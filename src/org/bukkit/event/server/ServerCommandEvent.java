@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerCommandEvent {
+    private java.lang.String __nexus_command;
 
     public java.lang.String getCommand() {
-        return null;
+        return __nexus_command;
     }
 
     public org.bukkit.command.CommandSender getSender() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.server.ServerCommandEvent.getSender", "getSender()");
+        return BehaviorProbe.typedDefault(org.bukkit.command.CommandSender.class);
     }
 
     public void setCommand(java.lang.String p0) {
+        __nexus_command = p0;
     }
 }

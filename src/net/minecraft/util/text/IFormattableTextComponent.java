@@ -2,41 +2,52 @@
 // 判定: interface (kind=1, ctors=0, methods=9, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IFormattableTextComponent {
 
     default net.minecraft.util.text.Style func_150256_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_150256_b", "func_150256_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_230529_a_(net.minecraft.util.text.ITextComponent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_230529_a_", "func_230529_a_(net.minecraft.util.text.ITextComponent)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_230530_a_(net.minecraft.util.text.Style p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_230530_a_", "func_230530_a_(net.minecraft.util.text.Style)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_240699_a_(net.minecraft.util.text.TextFormatting p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_240699_a_", "func_240699_a_(net.minecraft.util.text.TextFormatting)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_240700_a_(java.util.function.UnaryOperator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_240700_a_", "func_240700_a_(java.util.function.UnaryOperator)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_240701_a_(net.minecraft.util.text.TextFormatting[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_240701_a_", "func_240701_a_(net.minecraft.util.text.TextFormatting[])");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.text.IFormattableTextComponent func_240702_b_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_240702_b_", "func_240702_b_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     default net.minecraft.util.IReorderingProcessor func_241878_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.func_241878_f", "func_241878_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.IReorderingProcessor.class);
     }
 
     default java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.IFormattableTextComponent.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

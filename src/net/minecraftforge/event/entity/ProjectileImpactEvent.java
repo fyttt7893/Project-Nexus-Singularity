@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProjectileImpactEvent {
 
     public net.minecraft.world.entity.projectile.Projectile getProjectile() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.ProjectileImpactEvent.getProjectile", "getProjectile()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.projectile.Projectile.class);
     }
 
     public net.minecraft.world.phys.HitResult getRayTraceResult() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.ProjectileImpactEvent.getRayTraceResult", "getRayTraceResult()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.ProjectileImpactEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package org.bukkit.event.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEvent {
 
     public BlockEvent(org.bukkit.block.Block p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.event.block.BlockEvent.<init>", "<init>(org.bukkit.block.Block)");
     }
 
     public BlockEvent() {
+        BehaviorProbe.record("org.bukkit.event.block.BlockEvent.<init>", "<init>()");
     }
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.BlockEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 }

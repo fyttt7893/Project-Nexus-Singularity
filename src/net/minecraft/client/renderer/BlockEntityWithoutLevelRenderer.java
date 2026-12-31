@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEntityWithoutLevelRenderer {
 
     public BlockEntityWithoutLevelRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher p0, net.minecraft.client.model.geom.EntityModelSet p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.<init>", "<init>(net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher,net.minecraft.client.model.geom.EntityModelSet)");
     }
 
     public BlockEntityWithoutLevelRenderer() {
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.<init>", "<init>()");
     }
 
     public void m_108829_(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemDisplayContext p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.MultiBufferSource p3, int p4, int p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.m_108829_", "m_108829_(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemDisplayContext,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int)");
     }
 
     public void renderByItem(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemDisplayContext p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.MultiBufferSource p3, int p4, int p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.renderByItem", "renderByItem(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemDisplayContext,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int)");
     }
 }

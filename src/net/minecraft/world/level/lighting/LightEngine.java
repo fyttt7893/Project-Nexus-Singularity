@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.lighting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LightEngine {
 
     public void a(net.minecraft.core.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.world.level.lighting.LightEngine.a", "a(net.minecraft.core.BlockPosition)");
     }
 }

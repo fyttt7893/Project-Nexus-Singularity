@@ -2,33 +2,42 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2186 {
 
     public java.util.Collection getExamples() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.getExamples", "getExamples()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.class_2186 method_9305() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9305", "method_9305()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2186.class);
     }
 
     public net.minecraft.class_2186 method_9306() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9306", "method_9306()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2186.class);
     }
 
     public java.util.Collection method_9307(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9307", "method_9307(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.class_2186 method_9308() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9308", "method_9308()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2186.class);
     }
 
     public net.minecraft.class_2186 method_9309() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9309", "method_9309()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2186.class);
     }
 
     public java.util.Collection method_9317(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2186.method_9317", "method_9317(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

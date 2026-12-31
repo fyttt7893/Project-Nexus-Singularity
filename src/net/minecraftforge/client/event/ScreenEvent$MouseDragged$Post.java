@@ -2,32 +2,41 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$MouseDragged$Post {
 
     public double getDragX() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getDragX", "getDragX()");
         return 0.0d;
     }
 
     public double getDragY() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getDragY", "getDragY()");
         return 0.0d;
     }
 
     public int getMouseButton() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getMouseButton", "getMouseButton()");
         return 0;
     }
 
     public double getMouseX() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getMouseX", "getMouseX()");
         return 0.0d;
     }
 
     public double getMouseY() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getMouseY", "getMouseY()");
         return 0.0d;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseDragged$Post.setCanceled", "setCanceled(boolean)");
     }
 }

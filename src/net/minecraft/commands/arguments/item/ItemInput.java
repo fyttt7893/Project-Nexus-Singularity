@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.arguments.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemInput {
 
     public net.minecraft.world.item.ItemStack createItemStack(int p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.item.ItemInput.createItemStack", "createItemStack(int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

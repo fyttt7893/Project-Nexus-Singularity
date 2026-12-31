@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketMorphInput {
 
     public PacketMorphInput(java.lang.String p0, boolean p1, boolean p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketMorphInput.<init>", "<init>(java.lang.String,boolean,boolean,boolean)");
     }
 
     public PacketMorphInput() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketMorphInput.<init>", "<init>()");
     }
 
     public java.lang.String readString(net.minecraft.network.PacketBuffer p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketMorphInput.readString", "readString(net.minecraft.network.PacketBuffer)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

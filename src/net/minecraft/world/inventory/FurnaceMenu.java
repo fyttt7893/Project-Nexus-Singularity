@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceMenu {
 
     public net.minecraft.world.inventory.Slot m_38853_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.FurnaceMenu.m_38853_", "m_38853_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 }

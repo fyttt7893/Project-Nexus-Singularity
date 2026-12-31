@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementBiomassBar {
 
     public ElementBiomassBar(me.ichun.mods.morph.client.gui.biomass.window.WindowHeader$ViewHeader p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.WindowHeader$ViewHeader)");
     }
 
     public ElementBiomassBar() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public int getHeight() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.getHeight", "getHeight()");
         return 0;
     }
 
     public int getLeft() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.getLeft", "getLeft()");
         return 0;
     }
 
     public int getTop() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.getTop", "getTop()");
         return 0;
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setSize(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassBar.setSize", "setSize(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 }

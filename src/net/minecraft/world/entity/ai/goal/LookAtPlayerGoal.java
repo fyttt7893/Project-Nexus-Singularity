@@ -2,40 +2,49 @@
 // 判定: class (kind=2, ctors=3, methods=6, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LookAtPlayerGoal {
 
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, float p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,float)");
     }
 
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, float p2, float p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,float,float)");
     }
 
     public LookAtPlayerGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, float p2, float p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,float,float,boolean)");
     }
 
     public LookAtPlayerGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.<init>", "<init>()");
     }
 
     public boolean canUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.canUse", "canUse()");
         return false;
     }
 
     public boolean m_8036_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.m_8036_", "m_8036_()");
         return false;
     }
 
     public void m_8037_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.m_8037_", "m_8037_()");
     }
 
     public void m_8041_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.m_8041_", "m_8041_()");
     }
 
     public void stop() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.stop", "stop()");
     }
 
     public void tick() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.LookAtPlayerGoal.tick", "tick()");
     }
 }

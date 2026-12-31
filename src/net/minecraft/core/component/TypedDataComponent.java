@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TypedDataComponent {
 
     public net.minecraft.core.component.DataComponentType type() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.TypedDataComponent.type", "type()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentType.class);
     }
 
     public java.lang.Object value() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.TypedDataComponent.value", "value()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

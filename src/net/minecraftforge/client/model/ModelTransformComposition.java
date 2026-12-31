@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelTransformComposition {
 
     public ModelTransformComposition(net.minecraft.client.renderer.model.IModelTransform p0, net.minecraft.client.renderer.model.IModelTransform p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.model.ModelTransformComposition.<init>", "<init>(net.minecraft.client.renderer.model.IModelTransform,net.minecraft.client.renderer.model.IModelTransform)");
     }
 
     public ModelTransformComposition() {
+        BehaviorProbe.record("net.minecraftforge.client.model.ModelTransformComposition.<init>", "<init>()");
     }
 }

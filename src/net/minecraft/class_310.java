@@ -2,135 +2,170 @@
 // 判定: class (kind=2, ctors=0, methods=33, fields=2)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_310 {
 
     public static boolean field_1703 = false;
     public static net.minecraft.class_2960 field_24211 = null;
 
     public void execute(java.lang.Runnable p0) {
+        BehaviorProbe.record("net.minecraft.class_310.execute", "execute(java.lang.Runnable)");
     }
 
     public net.minecraft.class_3300 method_1478() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1478", "method_1478()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3300.class);
     }
 
     public net.minecraft.class_918 method_1480() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1480", "method_1480()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_918.class);
     }
 
     public net.minecraft.class_1144 method_1483() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1483", "method_1483()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1144.class);
     }
 
     public boolean method_1493() {
+        BehaviorProbe.record("net.minecraft.class_310.method_1493", "method_1493()");
         return false;
     }
 
     public net.minecraft.class_324 method_1505() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1505", "method_1505()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_324.class);
     }
 
     public void method_1507(net.minecraft.class_437 p0) {
+        BehaviorProbe.record("net.minecraft.class_310.method_1507", "method_1507(net.minecraft.class_437)");
     }
 
     public java.util.concurrent.CompletableFuture method_1513() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1513", "method_1513()");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public net.minecraft.class_276 method_1522() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1522", "method_1522()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_276.class);
     }
 
     public net.minecraft.class_1060 method_1531() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1531", "method_1531()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1060.class);
     }
 
     public net.minecraft.class_776 method_1541() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1541", "method_1541()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_776.class);
     }
 
     public boolean method_1542() {
+        BehaviorProbe.record("net.minecraft.class_310.method_1542", "method_1542()");
         return false;
     }
 
     public net.minecraft.class_320 method_1548() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1548", "method_1548()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_320.class);
     }
 
     public net.minecraft.class_310 method_1551() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1551", "method_1551()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_310.class);
     }
 
     public net.minecraft.class_1092 method_1554() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1554", "method_1554()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1092.class);
     }
 
     public net.minecraft.class_898 method_1561() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1561", "method_1561()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_898.class);
     }
 
     public net.minecraft.class_374 method_1566() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_1566", "method_1566()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_374.class);
     }
 
     public boolean method_1573() {
+        BehaviorProbe.record("net.minecraft.class_310.method_1573", "method_1573()");
         return false;
     }
 
     public boolean method_1588() {
+        BehaviorProbe.record("net.minecraft.class_310.method_1588", "method_1588()");
         return false;
     }
 
     public void method_15993() {
+        BehaviorProbe.record("net.minecraft.class_310.method_15993", "method_15993()");
     }
 
     public net.minecraft.class_3695 method_16011() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_16011", "method_16011()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3695.class);
     }
 
     public net.minecraft.class_4071 method_18506() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_18506", "method_18506()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4071.class);
     }
 
     public boolean method_18854() {
+        BehaviorProbe.record("net.minecraft.class_310.method_18854", "method_18854()");
         return false;
     }
 
     public void method_18858(java.lang.Runnable p0) {
+        BehaviorProbe.record("net.minecraft.class_310.method_18858", "method_18858(java.lang.Runnable)");
     }
 
     public boolean method_22108() {
+        BehaviorProbe.record("net.minecraft.class_310.method_22108", "method_22108()");
         return false;
     }
 
     public net.minecraft.class_1041 method_22683() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_22683", "method_22683()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1041.class);
     }
 
     public net.minecraft.class_4599 method_22940() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_22940", "method_22940()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4599.class);
     }
 
     public void method_24041(int p0) {
+        BehaviorProbe.record("net.minecraft.class_310.method_24041", "method_24041(int)");
     }
 
     public boolean method_27022(net.minecraft.class_1297 p0) {
+        BehaviorProbe.record("net.minecraft.class_310.method_27022", "method_27022(net.minecraft.class_1297)");
         return false;
     }
 
     public boolean method_29611() {
+        BehaviorProbe.record("net.minecraft.class_310.method_29611", "method_29611()");
         return false;
     }
 
     public net.minecraft.class_824 method_31975() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_31975", "method_31975()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_824.class);
     }
 
     public net.minecraft.class_8015 method_48186() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_48186", "method_48186()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_8015.class);
     }
 
     public net.minecraft.class_340 method_53526() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_310.method_53526", "method_53526()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_340.class);
     }
 }

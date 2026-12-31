@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.fml.common.eventhandler;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EventBus {
 
     public boolean post(net.minecraftforge.fml.common.eventhandler.Event p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.eventhandler.EventBus.post", "post(net.minecraftforge.fml.common.eventhandler.Event)");
         return false;
     }
 
     public void register(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.eventhandler.EventBus.register", "register(java.lang.Object)");
     }
 }

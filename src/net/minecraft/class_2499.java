@@ -2,48 +2,57 @@
 // 判定: class (kind=2, ctors=1, methods=10, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2499 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public class_2499() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2499.<init>", "<init>()");
     }
 
     public boolean add(java.lang.Object p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public boolean addAll(java.util.Collection p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public void clear() {
+        __nexus_items.clear();
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public net.minecraft.class_2487 method_10602(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2499.method_10602", "method_10602(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2487.class);
     }
 
     public net.minecraft.class_2499 method_10603(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2499.method_10603", "method_10603(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2499.class);
     }
 
     public java.lang.String method_10608(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2499.method_10608", "method_10608(int)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public double method_10611(int p0) {
+        BehaviorProbe.record("net.minecraft.class_2499.method_10611", "method_10611(int)");
         return 0.0d;
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 
     public java.util.stream.Stream stream() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2499.stream", "stream()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

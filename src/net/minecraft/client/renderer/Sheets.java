@@ -2,52 +2,65 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=2)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Sheets {
 
     public static java.util.Map f_173376_ = null;
     public static java.util.Map f_271486_ = null;
 
     public net.minecraft.client.renderer.RenderType cutoutBlockSheet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.cutoutBlockSheet", "cutoutBlockSheet()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.resources.model.Material getBannerMaterial(net.minecraft.core.Holder p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.getBannerMaterial", "getBannerMaterial(net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.Material.class);
     }
 
     public net.minecraft.client.resources.model.Material getDecoratedPotMaterial(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.getDecoratedPotMaterial", "getDecoratedPotMaterial(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.Material.class);
     }
 
     public net.minecraft.client.renderer.RenderType m_110789_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.m_110789_", "m_110789_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType m_110790_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.m_110790_", "m_110790_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType m_110791_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.m_110791_", "m_110791_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType m_110792_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.m_110792_", "m_110792_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.resources.model.Material m_272280_(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.m_272280_", "m_272280_(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.Material.class);
     }
 
     public net.minecraft.client.renderer.RenderType solidBlockSheet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.solidBlockSheet", "solidBlockSheet()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType translucentCullBlockSheet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.translucentCullBlockSheet", "translucentCullBlockSheet()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType translucentItemSheet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Sheets.translucentItemSheet", "translucentItemSheet()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 }

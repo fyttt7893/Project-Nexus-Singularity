@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChestLidController {
 
     public ChestLidController() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.<init>", "<init>()");
     }
 
     public float getOpenness(float p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.getOpenness", "getOpenness(float)");
         return 0.0f;
     }
 
     public void m_155374_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.m_155374_", "m_155374_()");
     }
 
     public float m_155375_(float p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.m_155375_", "m_155375_(float)");
         return 0.0f;
     }
 
     public void m_155377_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.m_155377_", "m_155377_(boolean)");
     }
 
     public void shouldBeOpen(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.shouldBeOpen", "shouldBeOpen(boolean)");
     }
 
     public void tickLid() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChestLidController.tickLid", "tickLid()");
     }
 }

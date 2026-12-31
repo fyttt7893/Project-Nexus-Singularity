@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SuspiciousStewEffects$Entry {
 
     public net.minecraft.world.effect.MobEffectInstance createEffectInstance() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.SuspiciousStewEffects$Entry.createEffectInstance", "createEffectInstance()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.effect.MobEffectInstance.class);
     }
 }

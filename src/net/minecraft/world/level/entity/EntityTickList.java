@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTickList {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public boolean contains(net.minecraft.world.entity.Entity p0) {
-        return false;
+        return __nexus_items.contains(p0);
     }
 
     public boolean m_156914_(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntityTickList.m_156914_", "m_156914_(net.minecraft.world.entity.Entity)");
         return false;
     }
 }

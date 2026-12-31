@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=3)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum RedstoneSide {
     NONE,
     SIDE,
@@ -9,10 +11,12 @@ public enum RedstoneSide {
 
 
     public boolean isConnected() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.RedstoneSide.isConnected", "isConnected()");
         return false;
     }
 
     public boolean m_61761_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.RedstoneSide.m_61761_", "m_61761_()");
         return false;
     }
 }

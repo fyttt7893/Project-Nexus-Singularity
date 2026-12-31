@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeProvider {
 
     public RecipeProvider(net.minecraft.data.DataGenerator p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.RecipeProvider.<init>", "<init>(net.minecraft.data.DataGenerator)");
     }
 
     public RecipeProvider() {
+        BehaviorProbe.record("net.minecraft.data.RecipeProvider.<init>", "<init>()");
     }
 
     public net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance func_200403_a(net.minecraft.util.IItemProvider p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.RecipeProvider.func_200403_a", "func_200403_a(net.minecraft.util.IItemProvider)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance.class);
     }
 
     public net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance func_200405_a(net.minecraft.advancements.criterion.ItemPredicate[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.RecipeProvider.func_200405_a", "func_200405_a(net.minecraft.advancements.criterion.ItemPredicate[])");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance.class);
     }
 }

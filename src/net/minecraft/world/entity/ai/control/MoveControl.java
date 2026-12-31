@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.entity.ai.control;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MoveControl {
 
     public MoveControl(net.minecraft.world.entity.Mob p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.MoveControl.<init>", "<init>(net.minecraft.world.entity.Mob)");
     }
 
     public MoveControl() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.MoveControl.<init>", "<init>()");
     }
 
     public void setWantedPosition(double p0, double p1, double p2, double p3) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.MoveControl.setWantedPosition", "setWantedPosition(double,double,double,double)");
     }
 
     public void tick() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.MoveControl.tick", "tick()");
     }
 }

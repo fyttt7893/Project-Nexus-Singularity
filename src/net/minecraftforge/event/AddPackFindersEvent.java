@@ -2,12 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AddPackFindersEvent {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addRepositorySource(net.minecraft.server.packs.repository.RepositorySource p0) {
+        __nexus_items.add(p0);
     }
 
     public net.minecraft.server.packs.PackType getPackType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.AddPackFindersEvent.getPackType", "getPackType()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.PackType.class);
     }
 }

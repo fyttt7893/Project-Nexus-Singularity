@@ -3,11 +3,13 @@
 package org.bukkit.block.data;
 
 public class Bisected {
+    private org.bukkit.block.data.Bisected$Half __nexus_half;
 
     public org.bukkit.block.data.Bisected$Half getHalf() {
-        return null;
+        return __nexus_half;
     }
 
     public void setHalf(org.bukkit.block.data.Bisected$Half p0) {
+        __nexus_half = p0;
     }
 }

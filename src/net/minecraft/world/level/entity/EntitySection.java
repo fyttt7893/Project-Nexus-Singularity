@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySection {
 
     public java.util.stream.Stream getEntities() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntitySection.getEntities", "getEntities()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public net.minecraft.world.level.entity.Visibility getStatus() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntitySection.getStatus", "getStatus()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.entity.Visibility.class);
     }
 
     public java.util.stream.Stream m_156845_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntitySection.m_156845_", "m_156845_()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public net.minecraft.world.level.entity.Visibility m_156848_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntitySection.m_156848_", "m_156848_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.entity.Visibility.class);
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultifaceSpreader$DefaultSpreaderConfig {
 
     public MultifaceSpreader$DefaultSpreaderConfig(net.minecraft.world.level.block.MultifaceBlock p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.MultifaceSpreader$DefaultSpreaderConfig.<init>", "<init>(net.minecraft.world.level.block.MultifaceBlock)");
     }
 
     public MultifaceSpreader$DefaultSpreaderConfig() {
+        BehaviorProbe.record("net.minecraft.world.level.block.MultifaceSpreader$DefaultSpreaderConfig.<init>", "<init>()");
     }
 
     public boolean canSpreadInto(net.minecraft.world.level.BlockGetter p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.MultifaceSpreader$SpreadPos p2) {
+        BehaviorProbe.record("net.minecraft.world.level.block.MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto", "canSpreadInto(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos,net.minecraft.world.level.block.MultifaceSpreader$SpreadPos)");
         return false;
     }
 }

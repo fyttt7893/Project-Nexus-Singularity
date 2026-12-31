@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.extensions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IMenuTypeExtension {
 
     public net.minecraft.world.inventory.MenuType create(net.neoforged.neoforge.network.IContainerFactory p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create", "create(net.neoforged.neoforge.network.IContainerFactory)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.MenuType.class);
     }
 }

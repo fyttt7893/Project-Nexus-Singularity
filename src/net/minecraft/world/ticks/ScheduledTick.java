@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.ticks;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScheduledTick {
 
     public ScheduledTick(java.lang.Object p0, net.minecraft.core.BlockPos p1, long p2, long p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.<init>", "<init>(java.lang.Object,net.minecraft.core.BlockPos,long,long)");
     }
 
     public ScheduledTick() {
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.<init>", "<init>()");
     }
 
     public java.lang.Object f_193376_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.f_193376_", "f_193376_()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public net.minecraft.core.BlockPos f_193377_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.f_193377_", "f_193377_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.core.BlockPos pos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.pos", "pos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public java.lang.Object type() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.ScheduledTick.type", "type()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

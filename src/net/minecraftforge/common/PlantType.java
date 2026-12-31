@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlantType {
 
     public static net.minecraftforge.common.PlantType PLAINS = null;
 
     public net.minecraftforge.common.PlantType get(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.PlantType.get", "get(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.PlantType.class);
     }
 }

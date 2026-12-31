@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=2, methods=4, fields=4)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FenceGateBlock {
 
     public static net.minecraft.world.level.block.state.properties.DirectionProperty FACING = null;
@@ -10,29 +12,34 @@ public class FenceGateBlock {
     public static net.minecraft.world.level.block.state.properties.DirectionProperty f_54117_ = null;
 
     public FenceGateBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0, net.minecraft.world.level.block.state.properties.WoodType p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties,net.minecraft.world.level.block.state.properties.WoodType)");
     }
 
     public FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.<init>", "<init>(net.minecraft.world.level.block.state.properties.WoodType,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public FenceGateBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.<init>", "<init>()");
     }
 
     public boolean connectsToDirection(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.core.Direction p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.connectsToDirection", "connectsToDirection(net.minecraft.world.level.block.state.BlockState,net.minecraft.core.Direction)");
         return false;
     }
 
     public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.getFluidState", "getFluidState(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FluidState.class);
     }
 
     public boolean m_53378_(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.core.Direction p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.m_53378_", "m_53378_(net.minecraft.world.level.block.state.BlockState,net.minecraft.core.Direction)");
         return false;
     }
 
     public net.minecraft.world.level.material.FluidState m_5888_(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.FenceGateBlock.m_5888_", "m_5888_(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FluidState.class);
     }
 }

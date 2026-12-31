@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLeaveLevelEvent {
 
     public net.minecraft.world.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityLeaveLevelEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 }

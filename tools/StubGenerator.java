@@ -48,12 +48,27 @@ public final class StubGenerator {
             // me/ichun/mods/ichunutil/common/core/config/ConfigBase 等——旧版
             // iChunUtil 不在 Modrinth，按既有五维扫描机制从 mod 真实字节码
             // 引用面生成桩）
-            "me/ichun/");
+            "me/ichun/",
+            // v9.1 修复：语料重拉后暴露的生成闭包缺口（90 编译错误根因）——
+            // ① net/md_5/bungee：Bukkit/Paper 生态聊天 API（BookMeta$Spigot、
+            //    Title$Builder、PaperBrigadier 等生成类引用），与 org/bukkit 同生态域
+            // ② ac/grim：GrimAC 插件自身命名空间（含其 shaded 副本
+            //    ac/grim/grimac/shaded/kyori/**——shaded 命名空间宿主不存在，
+            //    只能由行为级生成面承接）
+            "net/md_5/bungee/",
+            // v9.1：Fabric API 是 mod 生态公共 API（fabric mod 的渲染/事件扩展面，
+            // 如 class_1087 签名引用 fabric.api.renderer.v1.render）。fabric-loader.jar
+            // 只提供 net/fabricmc/{loader,api}（SKIP 保护），fabric/api 由生成面承接
+            "net/fabricmc/fabric/");
 
     /** MC 桥接面（最后手段兜底；宿主优先解析——见 NexusClassLoader 解析顺序）。 */
     static final List<String> BRIDGE_PREFIXES = List.of(
             "net/minecraft/",
             "com/mojang/blaze3d/",
+            // v9.1 修复：Render Pearl 是 Mojang 新渲染库（1.21.5+/24w14a+ 快照引入），
+            // 语料中现代 mod 的 TextureSetup/SamplerCache/RenderPipeline 引用面需要；
+            // 通用 "com/mojang/" 前缀在 SKIP_PREFIXES 全族跳过，此处按 blaze3d 同级桥接豁免
+            "com/mojang/renderpearl/",
             "com/mojang/math/",
             "com/mojang/bridge/",
             "cpw/mods/",
@@ -63,7 +78,11 @@ public final class StubGenerator {
     static final List<String> SKIP_PREFIXES = List.of(
             "java/", "javax/", "jdk/", "sun/", "com/sun/", "io/netty/", "org/slf4j/",
             "org/apache/", "com/google/", "org/jetbrains/", "org/objectweb/",
-            "net/fabricmc/", "com/mojang/", "io/papermc/lib/",
+            "net/fabricmc/loader/", "net/fabricmc/api/", "com/mojang/",
+            // v9.1：shaded adventure 的 platform 子域（viaversion/bukkit 适配层）——
+            // 只被 GrimAC 自身引用（其 io.papermc 桥接类仅需要 adventure.text.Component），
+            // 生成它只会拖进 viaversion/mongodb 等 mod 自供的可选依赖闭包
+            "ac/grim/grimac/shaded/kyori/adventure/platform/", "com/mojang/", "io/papermc/lib/",
             "org/spongepowered/", "it/unimi/", "oshi/", "com/sun/jna/", "org/intellij/",
             "org/jetbrains/");
 
@@ -107,7 +126,11 @@ public final class StubGenerator {
         Set<String> processed = new TreeSet<>();
 
         // 迭代到不动点（生成签名引入新类型 -> 递归补全）
-        for (int pass = 0; pass < 8; pass++) {
+        // v9.1 修复：pass 上限 8 -> 32。语料扩到 144 jar / 92584 method-ref owner 后，
+        // 深链类型（如 WorldGenContext 构造器参数 LevelChunk$UnsavedListener、
+        // BindGroupLayouts 字段类型 BindGroupLayout）在 pass 8 截断未生成 -> 90+ 编译错误。
+        // 循环在 todo 空时提前 break，上限提高不增加已收敛时的成本。
+        for (int pass = 0; pass < 32; pass++) {
             Set<String> todo = new TreeSet<>();
             todo.addAll(methodRefs.keySet());
             todo.addAll(fieldRefs.keySet());
@@ -198,6 +221,56 @@ public final class StubGenerator {
         }
 
         /**
+         * v9.1 连字符包名规范化：字节码内部名允许 '-'（如 GrimAC shade 的
+         * ac/grim/grimac/shaded/packetevents-impl/**），但 Java 源码包名非法
+         * （javac: ';' expected）。引用收集层单点规范化 '-' -> '_'：
+         * owner / desc / 签名在入口统一映射，下游生成、描述符解析、落盘全部
+         * 自洽。运行时该域类由 mod jar 自供（shade 副本随 mod 分发），桩仅为
+         * 签名闭包存在，规范化不影响运行时解析。
+         */
+        static String norm(String s) {
+            return (s == null || s.indexOf('-') < 0) ? s : s.replace('-', '_');
+        }
+
+        /**
+         * v9.1 阴影命名空间过滤（污染根治）：现代插件（SkinsRestorer/Geyser 等）
+         * 携带改包 API 副本，其 shaded 签名会混入 canonical 域（如 ItemMeta 的
+         * hasDisplayName(Lnet/skinsrestorer/shadow/...Component;)Z），并把插件
+         * 内部机器（shadow hikari→prometheus、mongodb、viaversion）无界拖进闭包。
+         * 这些方法在 canonical 域内必存在干净变体（真实 API 签名），污染变体
+         * 的调用方自带副本自供。规则：owner/desc/签名命中阴影标记一律不收集。
+         * ca/spottedleaf/ 是 Paper fork 补丁域，同理（fork 内部，非公共 API）。
+         */
+        static boolean foreignInternal(String s) {
+            return s != null && (s.contains("shadow/") || s.contains("shaded/")
+                    || s.contains("ca/spottedleaf/"));
+        }
+
+        /**
+         * v9.1 混淆视图过滤：老版本 mod（1.8-1.12 混淆名时代）按 aa/ab/q 等
+         * 默认包单字母类编译，其方法描述符（Laa; 无斜杠类型）混入 canonical 域
+         * （MinecraftServer.E()Laa; 等真实案例）导致生成的桩引用不存在的
+         * 默认包类 aa。与 shadow 污染同理：混淆变体丢弃，mojmap/intermediary
+         * 干净变体保留，调用方自带副本自供。
+         */
+        static final java.util.regex.Pattern OBF_TYPE =
+                java.util.regex.Pattern.compile("L[\\w$]+;");
+
+        static boolean obfuscatedView(String desc) {
+            if (desc == null || desc.indexOf('L') < 0) {
+                return false;
+            }
+            java.util.regex.Matcher m = OBF_TYPE.matcher(desc);
+            while (m.find()) {
+                String t = m.group();
+                if (t.indexOf('/') < 0) {
+                    return true;   // Lxx; 无包名类型 = 混淆视图
+                }
+            }
+            return false;
+        }
+
+        /**
          * v6 接口形态推断修复：扫描类声明 implements X / extends X 时记录——
          * implements 列表中的类型必为接口（v5 只靠 invokeinterface 推断，
          * Patchouli BookModel implements BakedModel / architectury ExtendedSpriteSet
@@ -210,13 +283,16 @@ public final class StubGenerator {
                 String superName, String[] interfaces) {
             if (interfaces != null) {
                 for (String i : interfaces) {
-                    if (!"java/lang/Object".equals(i) && !i.startsWith("[")) {
+                    i = norm(i);
+                    if (!"java/lang/Object".equals(i) && !i.startsWith("[")
+                            && !foreignInternal(i)) {
                         forcedInterface.add(i);
                     }
                 }
             }
+            superName = norm(superName);
             if (superName != null && !"java/lang/Object".equals(superName)
-                    && !superName.startsWith("java/")) {
+                    && !superName.startsWith("java/") && !foreignInternal(superName)) {
                 markKind(superName, 2);
             }
         }
@@ -226,10 +302,12 @@ public final class StubGenerator {
                 String[] exceptions) {
             // v6 扫描维度补全：扫描类自身方法的参数/返回类型入生成集（方法签名引用但
             // 从未被调用的类型—— FMLLoadCompleteEvent/PlayerLoginEvent 等事件面）。
-            if (d != null) {
+            d = norm(d);
+            sig = norm(sig);
+            if (d != null && !foreignInternal(d) && !obfuscatedView(d)) {
                 collectDescTypes(d);
             }
-            if (sig != null) {
+            if (sig != null && !foreignInternal(sig)) {
                 // v6 修复：泛型签名只取 L...; 形式（类型变量 TT;/通配符 * 不入引用面——
                 // 朴素 replace 产生过 "TT"/"*" 垃圾名）
                 java.util.regex.Matcher m = java.util.regex.Pattern
@@ -243,6 +321,11 @@ public final class StubGenerator {
                 @Override
                 public void visitMethodInsn(int opcode, String owner, String mname,
                         String desc, boolean itf) {
+                    owner = norm(owner);
+                    desc = norm(desc);
+                    if (foreignInternal(owner) || foreignInternal(desc) || obfuscatedView(desc)) {
+                        return;
+                    }
                     if ("java/lang/Object".equals(owner) || owner.startsWith("[")) {
                         return;
                     }
@@ -262,10 +345,12 @@ public final class StubGenerator {
                     // registerEvent(PlayerLoginEvent.class, ...) 引用由此捕获）
                     if (value instanceof org.objectweb.asm.Type) {
                         org.objectweb.asm.Type t = (org.objectweb.asm.Type) value;
-                        if (t.getSort() == org.objectweb.asm.Type.OBJECT
-                                && t.getInternalName().indexOf('/') > 0) {
-                            descTypeRefs.add(t.getInternalName());
-                            markKind(t.getInternalName(), 2);
+                        if (t.getSort() == org.objectweb.asm.Type.OBJECT) {
+                            String in = norm(t.getInternalName());
+                            if (in.indexOf('/') > 0 && !foreignInternal(in)) {
+                                descTypeRefs.add(in);
+                                markKind(in, 2);
+                            }
                         }
                     }
                 }
@@ -273,6 +358,11 @@ public final class StubGenerator {
                 @Override
                 public void visitFieldInsn(int opcode, String owner, String fname,
                         String desc) {
+                    owner = norm(owner);
+                    desc = norm(desc);
+                    if (foreignInternal(owner) || foreignInternal(desc) || obfuscatedView(desc)) {
+                        return;
+                    }
                     if (opcode == Opcodes.GETSTATIC || opcode == Opcodes.PUTSTATIC) {
                         fieldRefs.computeIfAbsent(owner, k -> new LinkedHashMap<>())
                                 .putIfAbsent(fname, desc);
@@ -285,7 +375,10 @@ public final class StubGenerator {
 
                 @Override
                 public void visitTypeInsn(int opcode, String type) {
-                    markKind(type, 2);
+                    type = norm(type);
+                    if (!foreignInternal(type)) {
+                        markKind(type, 2);
+                    }
                 }
             };
         }
@@ -340,16 +433,25 @@ public final class StubGenerator {
             // Enum final 方法（枚举形态生成时不可显式声明）
             "name", "ordinal", "equals", "hashCode", "compareTo");
 
+    /** Object 公共（非 final）方法：接口形态下只能出抽象声明（JLS 9.4.4：default
+     *  方法覆写 Object 公共成员是编译错误；抽象声明合法——类实现时自然继承或覆写）。 */
+    static final java.util.Set<String> OBJECT_PUBLIC = java.util.Set.of(
+            "toString", "hashCode", "equals");
+
     static boolean existsInSrc(String internalName) {
         if (Files.isRegularFile(Paths.get(SRC, internalName + ".java").normalize())) {
             return true;
         }
-        // 内部类：仅当外层为手写源（PREEXISTING）时视为已提供（手写外层通常含真实嵌套类；
-        // 生成的外层不含嵌套——其 X$Y 必须作为顶层 X$Y 文件生成）
+        // v9.1 修复（PREEXISTING 污染）：旧逻辑"外层在 PREEXISTING 即视为已提供"——
+        // 但 snapshotPreexisting 在工具启动时快照 src 全部 .java（含此前运行生成的
+        // 文件），迭代重生成时生成外层混入 PREEXISTING，其 X$Y 伴生被误判已提供
+        // （IFluidHandler$FluidAction / CustomPacketPayload$TypeAndCodec 真实案例：
+        // 外层存在但不声明嵌套 -> 点分引用无解析 -> 26 个 cannot find symbol）。
+        // 改为按外层文件【实际内容】判定：真实声明嵌套成员 -> 点分形式可解析 ->
+        // 视为已提供；未声明（无论手写还是生成外层）-> 必须生成顶层 X$Y 伴生。
         int dollar = internalName.indexOf('$');
         while (dollar > 0) {
-            String outer = internalName.substring(0, dollar);
-            if (PREEXISTING.contains(outer)) {
+            if (StubGeneratorHelper.hasNestedDeclaration(internalName)) {
                 return true;
             }
             dollar = internalName.indexOf('$', dollar + 1);
@@ -474,7 +576,16 @@ public final class StubGenerator {
             if (OBJECT_FINAL.contains(name)) {
                 continue;
             }
+            // v9.1 修复：接口 default 方法不得覆写 Object 公共方法（JLS 9.4.4——
+            // javac: "default method toString in interface Key overrides a member
+            // of java.lang.Object"）。toString/hashCode/equals 在接口形态下出抽象声明。
+            boolean abstractObjMethod = asInterface && OBJECT_PUBLIC.contains(name);
             sb.append('\n');
+            if (abstractObjMethod) {
+                sb.append("    ").append(ret).append(' ').append(javaMethodName(name))
+                        .append('(').append(String.join(", ", params)).append(");\n");
+                continue;
+            }
             sb.append(asInterface ? "    default " : "    public ");
             sb.append(ret).append(' ').append(javaMethodName(name)).append('(')
                     .append(String.join(", ", params)).append(") {\n");
@@ -613,6 +724,26 @@ public final class StubGenerator {
                     // -> 保持二进制名 $ 形式（顶层 X$Y 类）。
                     // 旧逻辑按 PREEXISTING 文件存在性判定 -> 对"文件存在但无该嵌套"
                     // 的外层误用点分形式（MatrixStack$Entry 14 文件真实案例）。
+                    //
+                    // v9.1 修复（第三形态）：外层不在生成域（JDK/真实 jar 类——
+                    // java.util.Map$Entry、guava ImmutableList$Builder 等）-> 点分形式。
+                    // 嵌套类是真实字节码成员，不存在伴生 $ 文件；旧逻辑按文件存在性
+                    // 判定外层文件不在 src -> 误保 $ 二进制名 -> javac cannot find symbol。
+                    // 判据改为域前缀：GENERATE ∪ BRIDGE 域内的外层才可能出伴生 $ 类，
+                    // 域外一律真实类 -> 点分。前缀判定与 pass 时序无关（确定性）。
+                    String outerInternal = internal.substring(0, dollar);
+                    boolean outerInGenDomain = false;
+                    for (String p : GENERATE_PREFIXES) {
+                        if (outerInternal.startsWith(p)) { outerInGenDomain = true; break; }
+                    }
+                    if (!outerInGenDomain) {
+                        for (String p : BRIDGE_PREFIXES) {
+                            if (outerInternal.startsWith(p)) { outerInGenDomain = true; break; }
+                        }
+                    }
+                    if (!outerInGenDomain) {
+                        return out0.replace('$', '.');
+                    }
                     return StubGeneratorHelper.hasNestedDeclaration(internal)
                             ? out0.replace('$', '.') : out0;
                 }

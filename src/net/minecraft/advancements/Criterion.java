@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.advancements;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Criterion {
 
     public Criterion(net.minecraft.advancements.CriterionTrigger p0, net.minecraft.advancements.CriterionTriggerInstance p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.advancements.Criterion.<init>", "<init>(net.minecraft.advancements.CriterionTrigger,net.minecraft.advancements.CriterionTriggerInstance)");
     }
 
     public Criterion() {
+        BehaviorProbe.record("net.minecraft.advancements.Criterion.<init>", "<init>()");
     }
 }

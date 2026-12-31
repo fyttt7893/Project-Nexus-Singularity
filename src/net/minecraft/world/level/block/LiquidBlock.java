@@ -2,27 +2,32 @@
 // 判定: class (kind=2, ctors=2, methods=2, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LiquidBlock {
 
     public static net.minecraft.world.level.block.state.properties.IntegerProperty LEVEL = null;
     public static net.minecraft.world.level.block.state.properties.IntegerProperty f_54688_ = null;
 
     public LiquidBlock(java.util.function.Supplier p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.LiquidBlock.<init>", "<init>(java.util.function.Supplier,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public LiquidBlock(net.minecraft.world.level.material.FlowingFluid p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.LiquidBlock.<init>", "<init>(net.minecraft.world.level.material.FlowingFluid,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public LiquidBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.LiquidBlock.<init>", "<init>()");
+    }
+
+    public net.minecraft.world.level.block.state.BlockState defaultBlockState() {
+        BehaviorProbe.record("net.minecraft.world.level.block.LiquidBlock.defaultBlockState", "defaultBlockState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.material.FlowingFluid getFluid() {
-        return null;
-    }
-
-    public net.minecraft.world.level.block.state.BlockState m_49966_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.LiquidBlock.getFluid", "getFluid()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FlowingFluid.class);
     }
 }

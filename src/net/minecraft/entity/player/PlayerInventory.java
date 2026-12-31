@@ -2,42 +2,54 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerInventory {
 
     public net.minecraft.util.text.ITextComponent func_145748_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_145748_c_", "func_145748_c_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.ITextComponent.class);
     }
 
     public void func_191975_a(net.minecraft.world.World p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_191975_a", "func_191975_a(net.minecraft.world.World,net.minecraft.item.ItemStack)");
     }
 
     public void func_70299_a(int p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70299_a", "func_70299_a(int,net.minecraft.item.ItemStack)");
     }
 
     public net.minecraft.item.ItemStack func_70301_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70301_a", "func_70301_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public int func_70302_i_() {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70302_i_", "func_70302_i_()");
         return 0;
     }
 
     public void func_70437_b(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70437_b", "func_70437_b(net.minecraft.item.ItemStack)");
     }
 
     public boolean func_70441_a(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70441_a", "func_70441_a(net.minecraft.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.item.ItemStack func_70445_o() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70445_o", "func_70445_o()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public int func_70447_i() {
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70447_i", "func_70447_i()");
         return 0;
     }
 
     public net.minecraft.item.ItemStack func_70448_g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.PlayerInventory.func_70448_g", "func_70448_g()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

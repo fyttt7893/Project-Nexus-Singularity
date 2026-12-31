@@ -3,7 +3,9 @@
 package net.minecraft.server.v1_16_R3;
 
 public class Clearable {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void clear() {
+        __nexus_items.clear();
     }
 }

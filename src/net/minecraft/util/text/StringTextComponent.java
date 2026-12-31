@@ -2,38 +2,47 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=1)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StringTextComponent {
 
     public static net.minecraft.util.text.ITextComponent field_240750_d_ = null;
 
     public StringTextComponent(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.<init>", "<init>(java.lang.String)");
     }
 
     public StringTextComponent() {
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.<init>", "<init>()");
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_230529_a_(net.minecraft.util.text.ITextComponent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.func_230529_a_", "func_230529_a_(net.minecraft.util.text.ITextComponent)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240699_a_(net.minecraft.util.text.TextFormatting p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.func_240699_a_", "func_240699_a_(net.minecraft.util.text.TextFormatting)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240700_a_(java.util.function.UnaryOperator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.func_240700_a_", "func_240700_a_(java.util.function.UnaryOperator)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240701_a_(net.minecraft.util.text.TextFormatting[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.func_240701_a_", "func_240701_a_(net.minecraft.util.text.TextFormatting[])");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240702_b_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.func_240702_b_", "func_240702_b_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.StringTextComponent.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

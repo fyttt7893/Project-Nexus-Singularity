@@ -1,5 +1,7 @@
 package org.bukkit.plugin;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.io.File;
 import java.io.InputStream;
 import java.util.List;
@@ -116,23 +118,28 @@ public abstract class PluginBase implements Plugin {
     // Round 1 真实案例：Wall_Climbing 未覆写 onLoad）
     @Override
     public void onLoad() {
+        BehaviorProbe.record("org.bukkit.plugin.PluginBase.onLoad", "onLoad()");
     }
 
     @Override
     public void onEnable() {
+        BehaviorProbe.record("org.bukkit.plugin.PluginBase.onEnable", "onEnable()");
     }
 
     @Override
     public void onDisable() {
+        BehaviorProbe.record("org.bukkit.plugin.PluginBase.onDisable", "onDisable()");
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        BehaviorProbe.record("org.bukkit.plugin.PluginBase.onCommand", "onCommand(CommandSender,Command,String,String[])");
         return false;
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        BehaviorProbe.record("org.bukkit.plugin.PluginBase.onTabComplete", "onTabComplete(CommandSender,Command,String,String[])");
         return null;
     }
 }

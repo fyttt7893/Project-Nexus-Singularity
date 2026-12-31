@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldData {
 
     public WorldData(net.minecraft.server.v1_14_R1.NBTTagCompound p0, com.mojang.datafixers.DataFixer p1, int p2, net.minecraft.server.v1_14_R1.NBTTagCompound p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.WorldData.<init>", "<init>(net.minecraft.server.v1_14_R1.NBTTagCompound,com.mojang.datafixers.DataFixer,int,net.minecraft.server.v1_14_R1.NBTTagCompound)");
     }
 
     public WorldData() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.WorldData.<init>", "<init>()");
     }
 
     public net.minecraft.server.v1_14_R1.NBTTagCompound a(net.minecraft.server.v1_14_R1.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.WorldData.a", "a(net.minecraft.server.v1_14_R1.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.NBTTagCompound.class);
     }
 
     public void setName(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.WorldData.setName", "setName(java.lang.String)");
     }
 }

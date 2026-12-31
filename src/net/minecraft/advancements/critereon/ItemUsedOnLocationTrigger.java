@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemUsedOnLocationTrigger {
 
     public void m_285767_(net.minecraft.server.level.ServerPlayer p0, net.minecraft.core.BlockPos p1, net.minecraft.world.item.ItemStack p2) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger.m_285767_", "m_285767_(net.minecraft.server.level.ServerPlayer,net.minecraft.core.BlockPos,net.minecraft.world.item.ItemStack)");
     }
 
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.core.BlockPos p1, net.minecraft.world.item.ItemStack p2) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemUsedOnLocationTrigger.trigger", "trigger(net.minecraft.server.level.ServerPlayer,net.minecraft.core.BlockPos,net.minecraft.world.item.ItemStack)");
     }
 }

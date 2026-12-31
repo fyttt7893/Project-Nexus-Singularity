@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package com.mojang.blaze3d.vertex;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoseStack$Pose {
 
     public com.mojang.blaze3d.vertex.PoseStack$Pose copy() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.PoseStack$Pose.copy", "copy()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.PoseStack$Pose.class);
     }
 
     public org.joml.Matrix4f m_252922_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.PoseStack$Pose.m_252922_", "m_252922_()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix4f.class);
     }
 
     public org.joml.Matrix3f m_252943_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.PoseStack$Pose.m_252943_", "m_252943_()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix3f.class);
     }
 
     public org.joml.Matrix3f normal() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.PoseStack$Pose.normal", "normal()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix3f.class);
     }
 
     public org.joml.Matrix4f pose() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.PoseStack$Pose.pose", "pose()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix4f.class);
     }
 }

@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.forgespi.language;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModFileScanData$AnnotationData {
 
     public java.util.Map annotationData() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.forgespi.language.ModFileScanData$AnnotationData.annotationData", "annotationData()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public org.objectweb.asm.Type annotationType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.forgespi.language.ModFileScanData$AnnotationData.annotationType", "annotationType()");
+        return BehaviorProbe.typedDefault(org.objectweb.asm.Type.class);
     }
 
     public org.objectweb.asm.Type clazz() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.forgespi.language.ModFileScanData$AnnotationData.clazz", "clazz()");
+        return BehaviorProbe.typedDefault(org.objectweb.asm.Type.class);
     }
 
     public java.lang.String memberName() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.forgespi.language.ModFileScanData$AnnotationData.memberName", "memberName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.annotation.ElementType targetType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.forgespi.language.ModFileScanData$AnnotationData.targetType", "targetType()");
+        return BehaviorProbe.typedDefault(java.lang.annotation.ElementType.class);
     }
 }

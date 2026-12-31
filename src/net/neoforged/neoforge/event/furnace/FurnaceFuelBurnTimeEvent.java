@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.event.furnace;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceFuelBurnTimeEvent {
 
     public net.minecraft.world.item.ItemStack getItemStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent.getItemStack", "getItemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void setBurnTime(int p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent.setBurnTime", "setBurnTime(int)");
     }
 }

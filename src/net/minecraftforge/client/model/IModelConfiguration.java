@@ -2,21 +2,27 @@
 // 判定: interface (kind=1, ctors=0, methods=4, fields=0)
 package net.minecraftforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IModelConfiguration {
 
     default net.minecraft.client.renderer.model.IModelTransform getCombinedTransform() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.IModelConfiguration.getCombinedTransform", "getCombinedTransform()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.IModelTransform.class);
     }
 
     default boolean isSideLit() {
+        BehaviorProbe.record("net.minecraftforge.client.model.IModelConfiguration.isSideLit", "isSideLit()");
         return false;
     }
 
     default boolean isTexturePresent(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.IModelConfiguration.isTexturePresent", "isTexturePresent(java.lang.String)");
         return false;
     }
 
     default net.minecraft.client.renderer.model.RenderMaterial resolveTexture(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.IModelConfiguration.resolveTexture", "resolveTexture(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.RenderMaterial.class);
     }
 }

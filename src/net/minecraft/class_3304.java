@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3304 {
 
     public void close() {
+        BehaviorProbe.record("net.minecraft.class_3304.close", "close()");
     }
 
     public void method_14477(net.minecraft.class_3302 p0) {
+        BehaviorProbe.record("net.minecraft.class_3304.method_14477", "method_14477(net.minecraft.class_3302)");
     }
 }

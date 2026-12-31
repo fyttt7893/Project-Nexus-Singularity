@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArmorStandEntity {
 
     public boolean func_181026_s() {
+        BehaviorProbe.record("net.minecraft.entity.item.ArmorStandEntity.func_181026_s", "func_181026_s()");
         return false;
     }
 }

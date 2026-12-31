@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=3)
 package net.minecraft.world.level.levelgen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Feature {
 
     public static net.minecraft.world.level.levelgen.feature.Feature ORE = null;
@@ -9,17 +11,20 @@ public class Feature {
     public static net.minecraft.world.level.levelgen.feature.Feature f_65781_ = null;
 
     public Feature(com.mojang.serialization.Codec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.Feature.<init>", "<init>(com.mojang.serialization.Codec)");
     }
 
     public Feature() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.Feature.<init>", "<init>()");
     }
 
     public boolean m_142674_(net.minecraft.world.level.levelgen.feature.FeaturePlaceContext p0) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.Feature.m_142674_", "m_142674_(net.minecraft.world.level.levelgen.feature.FeaturePlaceContext)");
         return false;
     }
 
     public boolean place(net.minecraft.world.level.levelgen.feature.FeaturePlaceContext p0) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.Feature.place", "place(net.minecraft.world.level.levelgen.feature.FeaturePlaceContext)");
         return false;
     }
 }

@@ -2,26 +2,33 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.neoforged.neoforge.items;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlotItemHandler {
 
     public SlotItemHandler(net.neoforged.neoforge.items.IItemHandler p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.<init>", "<init>(net.neoforged.neoforge.items.IItemHandler,int,int,int)");
     }
 
     public SlotItemHandler() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.<init>", "<init>()");
     }
 
     public boolean isActive() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.isActive", "isActive()");
         return false;
     }
 
     public boolean mayPlace(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.mayPlace", "mayPlace(net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public void set(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.set", "set(net.minecraft.world.item.ItemStack)");
     }
 
     public void setChanged() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.SlotItemHandler.setChanged", "setChanged()");
     }
 }

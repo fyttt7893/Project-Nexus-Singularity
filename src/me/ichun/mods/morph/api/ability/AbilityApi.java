@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package me.ichun.mods.morph.api.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbilityApi {
 
     public static com.google.gson.Gson GSON = null;
     public static me.ichun.mods.morph.api.ability.IAbilityHandler apiImpl = null;
 
     public void setApiImpl(me.ichun.mods.morph.api.ability.IAbilityHandler p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.ability.AbilityApi.setApiImpl", "setApiImpl(me.ichun.mods.morph.api.ability.IAbilityHandler)");
     }
 }

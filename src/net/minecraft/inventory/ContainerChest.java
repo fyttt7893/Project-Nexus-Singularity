@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ContainerChest {
 
     public ContainerChest(net.minecraft.inventory.IInventory p0, net.minecraft.inventory.IInventory p1, net.minecraft.entity.player.EntityPlayer p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.inventory.ContainerChest.<init>", "<init>(net.minecraft.inventory.IInventory,net.minecraft.inventory.IInventory,net.minecraft.entity.player.EntityPlayer)");
     }
 
     public ContainerChest() {
+        BehaviorProbe.record("net.minecraft.inventory.ContainerChest.<init>", "<init>()");
     }
 
     public net.minecraft.inventory.IInventory func_85151_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.ContainerChest.func_85151_d", "func_85151_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.inventory.IInventory.class);
     }
 }

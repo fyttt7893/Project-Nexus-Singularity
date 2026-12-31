@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.core.particles;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleParticleType {
 
     public SimpleParticleType(boolean p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.particles.SimpleParticleType.<init>", "<init>(boolean)");
     }
 
     public SimpleParticleType() {
+        BehaviorProbe.record("net.minecraft.core.particles.SimpleParticleType.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundBlockUpdatePacket {
 
     public ClientboundBlockUpdatePacket(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket.<init>", "<init>(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public ClientboundBlockUpdatePacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundBlockUpdatePacket.<init>", "<init>()");
     }
 }

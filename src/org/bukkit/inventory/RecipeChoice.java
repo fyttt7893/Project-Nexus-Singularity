@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeChoice {
 
     public boolean test(org.bukkit.inventory.ItemStack p0) {
+        BehaviorProbe.record("org.bukkit.inventory.RecipeChoice.test", "test(org.bukkit.inventory.ItemStack)");
         return false;
     }
 }

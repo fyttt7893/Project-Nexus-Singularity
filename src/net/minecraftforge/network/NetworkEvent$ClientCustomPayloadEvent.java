@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetworkEvent$ClientCustomPayloadEvent {
 
     public net.minecraft.network.FriendlyByteBuf getPayload() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.NetworkEvent$ClientCustomPayloadEvent.getPayload", "getPayload()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.FriendlyByteBuf.class);
     }
 
     public java.util.function.Supplier getSource() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.NetworkEvent$ClientCustomPayloadEvent.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(java.util.function.Supplier.class);
     }
 }

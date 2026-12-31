@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraftforge.client.gui.widget;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeSlider {
 
     public ForgeSlider(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.network.chat.Component p5, double p6, double p7, double p8, double p9, int p10, boolean p11) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.gui.widget.ForgeSlider.<init>", "<init>(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,double,double,double,double,int,boolean)");
     }
 
     public ForgeSlider(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.network.chat.Component p5, double p6, double p7, double p8, boolean p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.gui.widget.ForgeSlider.<init>", "<init>(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,double,double,double,boolean)");
     }
 
     public ForgeSlider() {
+        BehaviorProbe.record("net.minecraftforge.client.gui.widget.ForgeSlider.<init>", "<init>()");
     }
 }

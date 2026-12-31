@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.fml.relauncher;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ReflectionHelper {
 
     public java.lang.Object getPrivateValue(java.lang.Class p0, java.lang.Object p1, java.lang.String[] p2) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.relauncher.ReflectionHelper.getPrivateValue", "getPrivateValue(java.lang.Class,java.lang.Object,java.lang.String[])");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public void setPrivateValue(java.lang.Class p0, java.lang.Object p1, java.lang.Object p2, java.lang.String[] p3) {
+        BehaviorProbe.record("net.minecraftforge.fml.relauncher.ReflectionHelper.setPrivateValue", "setPrivateValue(java.lang.Class,java.lang.Object,java.lang.Object,java.lang.String[])");
     }
 }

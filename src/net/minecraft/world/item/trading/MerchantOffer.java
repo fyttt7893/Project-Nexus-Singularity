@@ -2,112 +2,137 @@
 // 判定: class (kind=2, ctors=4, methods=22, fields=0)
 package net.minecraft.world.item.trading;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MerchantOffer {
 
     public MerchantOffer(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemStack p2, int p3, int p4, float p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.<init>", "<init>(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,int,int,float)");
     }
 
     public MerchantOffer(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1, net.minecraft.world.item.ItemStack p2, int p3, int p4, int p5, float p6, int p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.<init>", "<init>(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,int,int,int,float,int)");
     }
 
     public MerchantOffer(net.minecraft.world.item.trading.ItemCost p0, java.util.Optional p1, net.minecraft.world.item.ItemStack p2, int p3, int p4, float p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.<init>", "<init>(net.minecraft.world.item.trading.ItemCost,java.util.Optional,net.minecraft.world.item.ItemStack,int,int,float)");
     }
 
     public MerchantOffer(net.minecraft.world.item.trading.ItemCost p0, java.util.Optional p1, net.minecraft.world.item.ItemStack p2, int p3, int p4, int p5, float p6, int p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.<init>", "<init>(net.minecraft.world.item.trading.ItemCost,java.util.Optional,net.minecraft.world.item.ItemStack,int,int,int,float,int)");
     }
 
     public MerchantOffer() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack getBaseCostA() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getBaseCostA", "getBaseCostA()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack getCostA() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getCostA", "getCostA()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack getCostB() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getCostB", "getCostB()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public int getDemand() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getDemand", "getDemand()");
         return 0;
     }
 
     public int getMaxUses() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getMaxUses", "getMaxUses()");
         return 0;
     }
 
     public float getPriceMultiplier() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getPriceMultiplier", "getPriceMultiplier()");
         return 0.0f;
     }
 
     public net.minecraft.world.item.ItemStack getResult() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getResult", "getResult()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public int getUses() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getUses", "getUses()");
         return 0;
     }
 
     public int getXp() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.getXp", "getXp()");
         return 0;
     }
 
     public boolean isOutOfStock() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.isOutOfStock", "isOutOfStock()");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack m_45352_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45352_", "m_45352_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_45358_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45358_", "m_45358_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_45364_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45364_", "m_45364_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_45368_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45368_", "m_45368_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public int m_45371_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45371_", "m_45371_()");
         return 0;
     }
 
     public int m_45373_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45373_", "m_45373_()");
         return 0;
     }
 
     public int m_45375_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45375_", "m_45375_()");
         return 0;
     }
 
     public float m_45378_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45378_", "m_45378_()");
         return 0.0f;
     }
 
     public int m_45379_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45379_", "m_45379_()");
         return 0;
     }
 
     public boolean m_45380_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45380_", "m_45380_()");
         return false;
     }
 
     public boolean m_45383_() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.m_45383_", "m_45383_()");
         return false;
     }
 
     public boolean shouldRewardExp() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffer.shouldRewardExp", "shouldRewardExp()");
         return false;
     }
 }

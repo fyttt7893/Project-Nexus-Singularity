@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.registries.datamaps.builtin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Waxable {
 
     public Waxable(net.minecraft.world.level.block.Block p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.builtin.Waxable.<init>", "<init>(net.minecraft.world.level.block.Block)");
     }
 
     public Waxable() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.builtin.Waxable.<init>", "<init>()");
     }
 }

@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.morph.api.mob.trait;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SwimmerTrait {
 
     public SwimmerTrait() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SwimmerTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.SwimmerTrait copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SwimmerTrait.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.SwimmerTrait.class);
     }
 
     public void multiplyMotion(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SwimmerTrait.multiplyMotion", "multiplyMotion(float)");
     }
 
     public void setSwimAttribute(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SwimmerTrait.setSwimAttribute", "setSwimAttribute(float)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.SwimmerTrait p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.SwimmerTrait.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.SwimmerTrait,float)");
     }
 }

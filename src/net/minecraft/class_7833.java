@@ -2,6 +2,8 @@
 // 判定: interface (kind=1, ctors=0, methods=2, fields=3)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface class_7833 {
 
     public static net.minecraft.class_7833 field_40714 = null;
@@ -9,10 +11,12 @@ public interface class_7833 {
     public static net.minecraft.class_7833 field_40718 = null;
 
     default org.joml.Quaternionf rotation(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7833.rotation", "rotation(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     default org.joml.Quaternionf rotationDegrees(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7833.rotationDegrees", "rotationDegrees(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 }

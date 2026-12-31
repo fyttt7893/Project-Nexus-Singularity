@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CompassItem {
 
     public boolean m_40736_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CompassItem.m_40736_", "m_40736_(net.minecraft.world.item.ItemStack)");
         return false;
     }
 }

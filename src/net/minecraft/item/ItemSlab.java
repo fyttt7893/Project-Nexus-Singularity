@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemSlab {
 
     public ItemSlab(net.minecraft.block.Block p0, net.minecraft.block.BlockSlab p1, net.minecraft.block.BlockSlab p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.ItemSlab.<init>", "<init>(net.minecraft.block.Block,net.minecraft.block.BlockSlab,net.minecraft.block.BlockSlab)");
     }
 
     public ItemSlab() {
+        BehaviorProbe.record("net.minecraft.item.ItemSlab.<init>", "<init>()");
     }
 }

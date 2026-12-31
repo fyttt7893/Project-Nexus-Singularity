@@ -2,64 +2,81 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPlayerMP {
 
     public EntityPlayerMP(net.minecraft.server.MinecraftServer p0, net.minecraft.world.WorldServer p1, com.mojang.authlib.GameProfile p2, net.minecraft.server.management.PlayerInteractionManager p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.<init>", "<init>(net.minecraft.server.MinecraftServer,net.minecraft.world.WorldServer,com.mojang.authlib.GameProfile,net.minecraft.server.management.PlayerInteractionManager)");
     }
 
     public EntityPlayerMP() {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.<init>", "<init>()");
     }
 
     public net.minecraft.entity.ai.attributes.IAttributeInstance func_110148_a(net.minecraft.entity.ai.attributes.IAttribute p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_110148_a", "func_110148_a(net.minecraft.entity.ai.attributes.IAttribute)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.IAttributeInstance.class);
     }
 
     public net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void func_145747_a(net.minecraft.util.text.ITextComponent p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_145747_a", "func_145747_a(net.minecraft.util.text.ITextComponent)");
     }
 
     public int func_145782_y() {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_145782_y", "func_145782_y()");
         return 0;
     }
 
     public net.minecraft.server.MinecraftServer func_184102_h() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184102_h", "func_184102_h()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.MinecraftServer.class);
     }
 
     public net.minecraft.util.SoundCategory func_184176_by() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184176_by", "func_184176_by()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundCategory.class);
     }
 
     public net.minecraft.item.ItemStack func_184607_cu() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184607_cu", "func_184607_cu()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public net.minecraft.item.ItemStack func_184614_ca() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184614_ca", "func_184614_ca()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public void func_184810_cG() {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184810_cG", "func_184810_cG()");
     }
 
     public float func_184825_o(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_184825_o", "func_184825_o(float)");
         return 0.0f;
     }
 
     public java.lang.String func_70005_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_70005_c_", "func_70005_c_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public double func_70068_e(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_70068_e", "func_70068_e(net.minecraft.entity.Entity)");
         return 0.0d;
     }
 
     public void func_71029_a(net.minecraft.stats.StatBase p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_71029_a", "func_71029_a(net.minecraft.stats.StatBase)");
     }
 
     public void func_71059_n(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.EntityPlayerMP.func_71059_n", "func_71059_n(net.minecraft.entity.Entity)");
     }
 }

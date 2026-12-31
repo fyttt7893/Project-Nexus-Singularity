@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.boss;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WitherEntity {
 
     public int func_82212_n() {
+        BehaviorProbe.record("net.minecraft.entity.boss.WitherEntity.func_82212_n", "func_82212_n()");
         return 0;
     }
 }

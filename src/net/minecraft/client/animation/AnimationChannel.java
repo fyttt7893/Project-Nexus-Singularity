@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AnimationChannel {
 
     public AnimationChannel(net.minecraft.client.animation.AnimationChannel$Target p0, net.minecraft.client.animation.Keyframe[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationChannel.<init>", "<init>(net.minecraft.client.animation.AnimationChannel$Target,net.minecraft.client.animation.Keyframe[])");
     }
 
     public AnimationChannel() {
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationChannel.<init>", "<init>()");
     }
 
     public net.minecraft.client.animation.AnimationChannel$Target f_232211_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationChannel.f_232211_", "f_232211_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationChannel$Target.class);
     }
 
     public net.minecraft.client.animation.Keyframe[] f_232212_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationChannel.f_232212_", "f_232212_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.Keyframe[].class);
     }
 }

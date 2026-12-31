@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.server.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerPlayerConnection {
 
     public net.minecraft.server.level.ServerPlayer getPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.ServerPlayerConnection.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.level.ServerPlayer.class);
     }
 }

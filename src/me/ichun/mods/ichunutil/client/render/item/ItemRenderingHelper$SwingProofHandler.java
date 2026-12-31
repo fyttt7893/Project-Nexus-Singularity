@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.ichunutil.client.render.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemRenderingHelper$SwingProofHandler {
 
     public ItemRenderingHelper$SwingProofHandler(java.lang.Class p0, me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler$IItemEquippedHandler p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler.<init>", "<init>(java.lang.Class,me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler$IItemEquippedHandler)");
     }
 
     public ItemRenderingHelper$SwingProofHandler() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler.<init>", "<init>()");
     }
 }

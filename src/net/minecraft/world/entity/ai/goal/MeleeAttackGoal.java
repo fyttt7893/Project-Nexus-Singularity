@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MeleeAttackGoal {
 
     public MeleeAttackGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double,boolean)");
     }
 
     public MeleeAttackGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.<init>", "<init>()");
     }
 
     public boolean canContinueToUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.canContinueToUse", "canContinueToUse()");
         return false;
     }
 
     public boolean canUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MeleeAttackGoal.canUse", "canUse()");
         return false;
     }
 }

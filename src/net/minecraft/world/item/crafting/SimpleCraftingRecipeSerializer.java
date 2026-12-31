@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleCraftingRecipeSerializer {
 
     public SimpleCraftingRecipeSerializer(net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer$Factory p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer.<init>", "<init>(net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer$Factory)");
     }
 
     public SimpleCraftingRecipeSerializer() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer.<init>", "<init>()");
     }
 }

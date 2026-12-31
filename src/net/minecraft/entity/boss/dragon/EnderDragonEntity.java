@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.boss.dragon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnderDragonEntity {
 
     public net.minecraft.entity.boss.dragon.phase.PhaseManager func_184670_cT() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.boss.dragon.EnderDragonEntity.func_184670_cT", "func_184670_cT()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.boss.dragon.phase.PhaseManager.class);
     }
 
     public void func_94061_f(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.boss.dragon.EnderDragonEntity.func_94061_f", "func_94061_f(boolean)");
     }
 }

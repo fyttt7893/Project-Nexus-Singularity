@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryReadOps {
 
     public net.minecraft.server.v1_16_R3.RegistryReadOps a(com.mojang.serialization.DynamicOps p0, net.minecraft.server.v1_16_R3.IResourceManager p1, net.minecraft.server.v1_16_R3.IRegistryCustom$Dimension p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.RegistryReadOps.a", "a(com.mojang.serialization.DynamicOps,net.minecraft.server.v1_16_R3.IResourceManager,net.minecraft.server.v1_16_R3.IRegistryCustom$Dimension)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.RegistryReadOps.class);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=8)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HumanoidModel$ArmPose {
 
     public static net.minecraft.client.model.HumanoidModel$ArmPose BLOCK = null;
@@ -14,10 +16,12 @@ public class HumanoidModel$ArmPose {
     public static net.minecraft.client.model.HumanoidModel$ArmPose THROW_SPEAR = null;
 
     public boolean isTwoHanded() {
+        BehaviorProbe.record("net.minecraft.client.model.HumanoidModel$ArmPose.isTwoHanded", "isTwoHanded()");
         return false;
     }
 
     public boolean m_102897_() {
+        BehaviorProbe.record("net.minecraft.client.model.HumanoidModel$ArmPose.m_102897_", "m_102897_()");
         return false;
     }
 }

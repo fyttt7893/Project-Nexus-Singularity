@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WidgetTooltipHolder {
 
     public void refreshTooltipForNextRenderPass(boolean p0, boolean p1, net.minecraft.client.gui.navigation.ScreenRectangle p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.WidgetTooltipHolder.refreshTooltipForNextRenderPass", "refreshTooltipForNextRenderPass(boolean,boolean,net.minecraft.client.gui.navigation.ScreenRectangle)");
     }
 }

@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderNameplateEvent {
+    private net.minecraftforge.eventbus.api.Event.Result __nexus_result;
 
     public RenderNameplateEvent(net.minecraft.entity.Entity p0, net.minecraft.util.text.ITextComponent p1, net.minecraft.client.renderer.entity.EntityRenderer p2, com.mojang.blaze3d.matrix.MatrixStack p3, net.minecraft.client.renderer.IRenderTypeBuffer p4, int p5, float p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderNameplateEvent.<init>", "<init>(net.minecraft.entity.Entity,net.minecraft.util.text.ITextComponent,net.minecraft.client.renderer.entity.EntityRenderer,com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int,float)");
     }
 
     public RenderNameplateEvent() {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderNameplateEvent.<init>", "<init>()");
     }
 
     public net.minecraft.util.text.ITextComponent getContent() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderNameplateEvent.getContent", "getContent()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.ITextComponent.class);
     }
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderNameplateEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraftforge.eventbus.api.Event.Result getResult() {
-        return null;
+        return __nexus_result;
     }
 
     public void setResult(net.minecraftforge.eventbus.api.Event.Result p0) {
+        __nexus_result = p0;
     }
 }

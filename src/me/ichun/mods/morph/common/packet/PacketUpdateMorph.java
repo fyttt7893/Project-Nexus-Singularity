@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketUpdateMorph {
 
     public PacketUpdateMorph(net.minecraft.nbt.CompoundNBT p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketUpdateMorph.<init>", "<init>(net.minecraft.nbt.CompoundNBT)");
     }
 
     public PacketUpdateMorph() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketUpdateMorph.<init>", "<init>()");
     }
 }

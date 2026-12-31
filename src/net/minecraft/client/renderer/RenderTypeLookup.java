@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderTypeLookup {
 
     public void setRenderLayer(net.minecraft.block.Block p0, net.minecraft.client.renderer.RenderType p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderTypeLookup.setRenderLayer", "setRenderLayer(net.minecraft.block.Block,net.minecraft.client.renderer.RenderType)");
     }
 
     public void setRenderLayer(net.minecraft.fluid.Fluid p0, net.minecraft.client.renderer.RenderType p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderTypeLookup.setRenderLayer", "setRenderLayer(net.minecraft.fluid.Fluid,net.minecraft.client.renderer.RenderType)");
     }
 }

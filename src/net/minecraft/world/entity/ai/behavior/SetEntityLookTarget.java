@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.behavior;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SetEntityLookTarget {
 
     public net.minecraft.world.entity.ai.behavior.OneShot create(net.minecraft.world.entity.EntityType p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.SetEntityLookTarget.create", "create(net.minecraft.world.entity.EntityType,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.OneShot m_258096_(net.minecraft.world.entity.EntityType p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.SetEntityLookTarget.m_258096_", "m_258096_(net.minecraft.world.entity.EntityType,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 }

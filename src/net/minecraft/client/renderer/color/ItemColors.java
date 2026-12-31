@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer.color;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemColors {
 
     public void func_199877_a(net.minecraft.client.renderer.color.IItemColor p0, net.minecraft.util.IItemProvider[] p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.color.ItemColors.func_199877_a", "func_199877_a(net.minecraft.client.renderer.color.IItemColor,net.minecraft.util.IItemProvider[])");
     }
 }

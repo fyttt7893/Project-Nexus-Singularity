@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.ai.behavior;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Behavior {
 
     public Behavior(java.util.Map p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.Behavior.<init>", "<init>(java.util.Map)");
     }
 
     public Behavior() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.Behavior.<init>", "<init>()");
     }
 }

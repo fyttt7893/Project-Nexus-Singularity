@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerAdvancements {
 
     public net.minecraft.advancements.AdvancementProgress func_192747_a(net.minecraft.advancements.Advancement p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.PlayerAdvancements.func_192747_a", "func_192747_a(net.minecraft.advancements.Advancement)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.AdvancementProgress.class);
     }
 
     public boolean func_192750_a(net.minecraft.advancements.Advancement p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.advancements.PlayerAdvancements.func_192750_a", "func_192750_a(net.minecraft.advancements.Advancement,java.lang.String)");
         return false;
     }
 }

@@ -2,9 +2,12 @@
 // 判定: interface (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IItemProvider {
 
     default net.minecraft.item.Item func_199767_j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.IItemProvider.func_199767_j", "func_199767_j()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 }

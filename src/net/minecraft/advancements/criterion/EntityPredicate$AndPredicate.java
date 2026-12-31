@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPredicate$AndPredicate {
 
     public static net.minecraft.advancements.criterion.EntityPredicate$AndPredicate field_234582_a_ = null;
 
     public net.minecraft.advancements.criterion.EntityPredicate$AndPredicate func_234585_a_(net.minecraft.advancements.criterion.EntityPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EntityPredicate$AndPredicate.func_234585_a_", "func_234585_a_(net.minecraft.advancements.criterion.EntityPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.EntityPredicate$AndPredicate.class);
     }
 }

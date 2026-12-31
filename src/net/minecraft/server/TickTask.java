@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TickTask {
 
     public TickTask(int p0, java.lang.Runnable p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.TickTask.<init>", "<init>(int,java.lang.Runnable)");
     }
 
     public TickTask() {
+        BehaviorProbe.record("net.minecraft.server.TickTask.<init>", "<init>()");
     }
 }

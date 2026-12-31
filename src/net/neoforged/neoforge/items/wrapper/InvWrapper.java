@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.neoforged.neoforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InvWrapper {
 
     public InvWrapper(net.minecraft.world.Container p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.InvWrapper.<init>", "<init>(net.minecraft.world.Container)");
     }
 
     public InvWrapper() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.InvWrapper.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack extractItem(int p0, int p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.InvWrapper.extractItem", "extractItem(int,int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

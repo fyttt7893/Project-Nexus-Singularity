@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBiped {
 
     public ModelBiped() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.ModelBiped.<init>", "<init>()");
     }
 
     public void func_178686_a(net.minecraft.client.model.ModelBase p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelBiped.func_178686_a", "func_178686_a(net.minecraft.client.model.ModelBase)");
     }
 
     public void func_178719_a(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelBiped.func_178719_a", "func_178719_a(boolean)");
     }
 }

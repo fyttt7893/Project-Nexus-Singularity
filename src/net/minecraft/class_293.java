@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_293 {
 
-    public com.google.common.collect.ImmutableList method_1357() {
-        return null;
+    public int method_1359() {
+        BehaviorProbe.record("net.minecraft.class_293.method_1359", "method_1359()");
+        return 0;
     }
 
     public int method_1362() {
+        BehaviorProbe.record("net.minecraft.class_293.method_1362", "method_1362()");
         return 0;
     }
 }

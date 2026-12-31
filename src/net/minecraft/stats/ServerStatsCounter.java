@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.stats;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerStatsCounter {
 
     public int getValue(net.minecraft.stats.Stat p0) {
+        BehaviorProbe.record("net.minecraft.stats.ServerStatsCounter.getValue", "getValue(net.minecraft.stats.Stat)");
         return 0;
     }
 
     public int m_13015_(net.minecraft.stats.Stat p0) {
+        BehaviorProbe.record("net.minecraft.stats.ServerStatsCounter.m_13015_", "m_13015_(net.minecraft.stats.Stat)");
         return 0;
     }
 }

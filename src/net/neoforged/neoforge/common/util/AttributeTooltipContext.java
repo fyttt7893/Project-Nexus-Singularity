@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeTooltipContext {
 
     public net.minecraft.world.item.TooltipFlag flag() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.AttributeTooltipContext.flag", "flag()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.TooltipFlag.class);
     }
 
     public net.neoforged.neoforge.common.util.AttributeTooltipContext of(net.minecraft.world.entity.player.Player p0, net.minecraft.world.item.Item$TooltipContext p1, net.minecraft.world.item.TooltipFlag p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.AttributeTooltipContext.of", "of(net.minecraft.world.entity.player.Player,net.minecraft.world.item.Item$TooltipContext,net.minecraft.world.item.TooltipFlag)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.util.AttributeTooltipContext.class);
     }
 
     public net.minecraft.world.entity.player.Player player() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.AttributeTooltipContext.player", "player()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 }

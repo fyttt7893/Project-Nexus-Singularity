@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockRendererDispatcher {
 
     public net.minecraft.client.renderer.BlockModelRenderer func_175019_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockRendererDispatcher.func_175019_b", "func_175019_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BlockModelRenderer.class);
     }
 
     public net.minecraft.client.renderer.BlockModelShapes func_175023_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockRendererDispatcher.func_175023_a", "func_175023_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BlockModelShapes.class);
     }
 
     public void func_228792_a_(net.minecraft.block.BlockState p0, net.minecraft.util.math.BlockPos p1, net.minecraft.world.IBlockDisplayReader p2, com.mojang.blaze3d.matrix.MatrixStack p3, com.mojang.blaze3d.vertex.IVertexBuilder p4) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockRendererDispatcher.func_228792_a_", "func_228792_a_(net.minecraft.block.BlockState,net.minecraft.util.math.BlockPos,net.minecraft.world.IBlockDisplayReader,com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder)");
     }
 }

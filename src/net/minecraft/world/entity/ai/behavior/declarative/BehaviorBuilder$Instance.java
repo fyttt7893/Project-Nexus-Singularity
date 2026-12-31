@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.entity.ai.behavior.declarative;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BehaviorBuilder$Instance {
 
     public com.mojang.datafixers.Products.P1 group(com.mojang.datafixers.kinds.App p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$Instance.group", "group(com.mojang.datafixers.kinds.App)");
+        return BehaviorProbe.typedDefault(com.mojang.datafixers.Products.P1.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder m_257492_(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$Instance.m_257492_", "m_257492_(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.class);
     }
 
     public java.util.Optional m_257828_(net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$Instance.m_257828_", "m_257828_(net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder registered(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$Instance.registered", "registered(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder.class);
     }
 
     public java.util.Optional tryGet(net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.declarative.BehaviorBuilder$Instance.tryGet", "tryGet(net.minecraft.world.entity.ai.behavior.declarative.MemoryAccessor)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

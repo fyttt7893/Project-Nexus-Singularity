@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CustomRecipeBuilder {
 
     public void func_200499_a(java.util.function.Consumer p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.data.CustomRecipeBuilder.func_200499_a", "func_200499_a(java.util.function.Consumer,java.lang.String)");
     }
 
     public net.minecraft.data.CustomRecipeBuilder func_218656_a(net.minecraft.item.crafting.SpecialRecipeSerializer p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.CustomRecipeBuilder.func_218656_a", "func_218656_a(net.minecraft.item.crafting.SpecialRecipeSerializer)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.CustomRecipeBuilder.class);
     }
 }

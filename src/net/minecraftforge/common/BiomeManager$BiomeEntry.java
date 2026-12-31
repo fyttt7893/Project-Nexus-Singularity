@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeManager$BiomeEntry {
 
     public BiomeManager$BiomeEntry(net.minecraft.world.biome.Biome p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.BiomeManager$BiomeEntry.<init>", "<init>(net.minecraft.world.biome.Biome,int)");
     }
 
     public BiomeManager$BiomeEntry() {
+        BehaviorProbe.record("net.minecraftforge.common.BiomeManager$BiomeEntry.<init>", "<init>()");
     }
 }

@@ -2,60 +2,73 @@
 // 判定: class (kind=2, ctors=3, methods=10, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1923 {
 
     public class_1923(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1923.<init>", "<init>(int,int)");
     }
 
     public class_1923(long p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1923.<init>", "<init>(long)");
     }
 
     public class_1923(net.minecraft.class_2338 p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1923.<init>", "<init>(net.minecraft.class_2338)");
     }
 
     public class_1923() {
+        BehaviorProbe.record("net.minecraft.class_1923.<init>", "<init>()");
     }
 
     public int method_17885() {
+        BehaviorProbe.record("net.minecraft.class_1923.method_17885", "method_17885()");
         return 0;
     }
 
     public int method_17886() {
+        BehaviorProbe.record("net.minecraft.class_1923.method_17886", "method_17886()");
         return 0;
     }
 
     public long method_37232(net.minecraft.class_2338 p0) {
+        BehaviorProbe.record("net.minecraft.class_1923.method_37232", "method_37232(net.minecraft.class_2338)");
         return 0L;
     }
 
     public net.minecraft.class_2338 method_8323() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1923.method_8323", "method_8323()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2338.class);
     }
 
     public long method_8324() {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8324", "method_8324()");
         return 0L;
     }
 
     public int method_8325(long p0) {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8325", "method_8325(long)");
         return 0;
     }
 
     public int method_8326() {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8326", "method_8326()");
         return 0;
     }
 
     public int method_8328() {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8328", "method_8328()");
         return 0;
     }
 
     public long method_8331(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8331", "method_8331(int,int)");
         return 0L;
     }
 
     public int method_8332(long p0) {
+        BehaviorProbe.record("net.minecraft.class_1923.method_8332", "method_8332(long)");
         return 0;
     }
 }

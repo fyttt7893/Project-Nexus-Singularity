@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SwordItem {
 
     public SwordItem(net.minecraft.world.item.Tier p0, int p1, float p2, net.minecraft.world.item.Item$Properties p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.SwordItem.<init>", "<init>(net.minecraft.world.item.Tier,int,float,net.minecraft.world.item.Item$Properties)");
     }
 
     public SwordItem(net.minecraft.world.item.Tier p0, net.minecraft.world.item.Item$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.SwordItem.<init>", "<init>(net.minecraft.world.item.Tier,net.minecraft.world.item.Item$Properties)");
     }
 
     public SwordItem() {
+        BehaviorProbe.record("net.minecraft.world.item.SwordItem.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.component.ItemAttributeModifiers createAttributes(net.minecraft.world.item.Tier p0, int p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.SwordItem.createAttributes", "createAttributes(net.minecraft.world.item.Tier,int,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.component.ItemAttributeModifiers.class);
     }
 }

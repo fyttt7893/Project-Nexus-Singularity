@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldGenAbstractTree {
 
     public WorldGenAbstractTree(boolean p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenAbstractTree.<init>", "<init>(boolean)");
     }
 
     public WorldGenAbstractTree() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenAbstractTree.<init>", "<init>()");
     }
 
     public void func_175904_e() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenAbstractTree.func_175904_e", "func_175904_e()");
     }
 
     public boolean func_180709_b(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenAbstractTree.func_180709_b", "func_180709_b(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.BlockPos)");
         return false;
     }
 
     public void func_180711_a(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenAbstractTree.func_180711_a", "func_180711_a(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.BlockPos)");
     }
 }

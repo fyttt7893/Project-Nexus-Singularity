@@ -2,26 +2,32 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LanternBlock {
 
     public static net.minecraft.world.level.block.state.properties.BooleanProperty HANGING = null;
     public static net.minecraft.world.level.block.state.properties.BooleanProperty f_153459_ = null;
 
     public LanternBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.LanternBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public LanternBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.LanternBlock.<init>", "<init>()");
     }
 
     public void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.LanternBlock.createBlockStateDefinition", "createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 
     public net.minecraft.core.Direction getConnectedDirection(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.LanternBlock.getConnectedDirection", "getConnectedDirection(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.LanternBlock.getStateForPlacement", "getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

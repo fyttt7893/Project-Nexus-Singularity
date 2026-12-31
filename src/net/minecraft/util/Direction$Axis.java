@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=3)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Direction$Axis {
     X,
     Y,
@@ -9,10 +11,12 @@ public enum Direction$Axis {
 
 
     public boolean func_176722_c() {
+        BehaviorProbe.record("net.minecraft.util.Direction$Axis.func_176722_c", "func_176722_c()");
         return false;
     }
 
     public boolean func_200128_b() {
+        BehaviorProbe.record("net.minecraft.util.Direction$Axis.func_200128_b", "func_200128_b()");
         return false;
     }
 }

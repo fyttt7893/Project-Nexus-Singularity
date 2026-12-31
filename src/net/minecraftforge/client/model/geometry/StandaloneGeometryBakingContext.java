@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.model.geometry;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StandaloneGeometryBakingContext {
 
     public net.minecraftforge.client.model.geometry.StandaloneGeometryBakingContext$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.geometry.StandaloneGeometryBakingContext.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.model.geometry.StandaloneGeometryBakingContext$Builder.class);
     }
 }

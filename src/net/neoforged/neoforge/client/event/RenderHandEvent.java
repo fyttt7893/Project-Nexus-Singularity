@@ -2,40 +2,51 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderHandEvent {
 
     public float getEquipProgress() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getEquipProgress", "getEquipProgress()");
         return 0.0f;
     }
 
     public net.minecraft.world.InteractionHand getHand() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getHand", "getHand()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionHand.class);
     }
 
     public net.minecraft.world.item.ItemStack getItemStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getItemStack", "getItemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.client.renderer.MultiBufferSource getMultiBufferSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getMultiBufferSource", "getMultiBufferSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.MultiBufferSource.class);
     }
 
     public int getPackedLight() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getPackedLight", "getPackedLight()");
         return 0;
     }
 
     public float getPartialTick() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getPartialTick", "getPartialTick()");
         return 0.0f;
     }
 
     public com.mojang.blaze3d.vertex.PoseStack getPoseStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getPoseStack", "getPoseStack()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.PoseStack.class);
     }
 
     public float getSwingProgress() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.getSwingProgress", "getSwingProgress()");
         return 0.0f;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderHandEvent.setCanceled", "setCanceled(boolean)");
     }
 }

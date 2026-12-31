@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.world.level.levelgen.structure.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructurePlacement$ExclusionZone {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public int chunkCount() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.placement.StructurePlacement$ExclusionZone.chunkCount", "chunkCount()");
         return 0;
     }
 
     public net.minecraft.core.Holder otherSet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.placement.StructurePlacement$ExclusionZone.otherSet", "otherSet()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 }

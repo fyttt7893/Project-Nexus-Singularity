@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputMappings {
 
     public net.minecraft.client.util.InputMappings$Input func_197955_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.util.InputMappings.func_197955_a", "func_197955_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.util.InputMappings$Input.class);
     }
 
     public boolean func_216506_a(long p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.util.InputMappings.func_216506_a", "func_216506_a(long,int)");
         return false;
     }
 }

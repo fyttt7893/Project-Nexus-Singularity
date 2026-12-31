@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package org.bukkit.metadata;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FixedMetadataValue {
 
     public FixedMetadataValue(org.bukkit.plugin.Plugin p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.metadata.FixedMetadataValue.<init>", "<init>(org.bukkit.plugin.Plugin,java.lang.Object)");
     }
 
     public FixedMetadataValue() {
+        BehaviorProbe.record("org.bukkit.metadata.FixedMetadataValue.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAIHurtByTarget {
 
     public EntityAIHurtByTarget(net.minecraft.entity.EntityCreature p0, boolean p1, java.lang.Class[] p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIHurtByTarget.<init>", "<init>(net.minecraft.entity.EntityCreature,boolean,java.lang.Class[])");
     }
 
     public EntityAIHurtByTarget() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAIHurtByTarget.<init>", "<init>()");
     }
 }

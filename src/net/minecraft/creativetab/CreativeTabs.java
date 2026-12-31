@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=2)
 package net.minecraft.creativetab;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreativeTabs {
 
     public static net.minecraft.creativetab.CreativeTabs field_78035_l = null;
     public static net.minecraft.creativetab.CreativeTabs field_78040_i = null;
 
     public CreativeTabs(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.creativetab.CreativeTabs.<init>", "<init>(java.lang.String)");
     }
 
     public CreativeTabs() {
+        BehaviorProbe.record("net.minecraft.creativetab.CreativeTabs.<init>", "<init>()");
     }
 }

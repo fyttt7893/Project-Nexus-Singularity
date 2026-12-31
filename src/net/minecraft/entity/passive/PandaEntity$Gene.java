@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PandaEntity$Gene {
 
     public boolean func_221107_c() {
+        BehaviorProbe.record("net.minecraft.entity.passive.PandaEntity$Gene.func_221107_c", "func_221107_c()");
         return false;
     }
 }

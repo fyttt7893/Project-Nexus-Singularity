@@ -2,16 +2,21 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.block.data.type;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Sapling {
+    private int __nexus_stage;
 
     public int getMaximumStage() {
+        BehaviorProbe.record("org.bukkit.block.data.type.Sapling.getMaximumStage", "getMaximumStage()");
         return 0;
     }
 
     public int getStage() {
-        return 0;
+        return __nexus_stage;
     }
 
     public void setStage(int p0) {
+        __nexus_stage = p0;
     }
 }

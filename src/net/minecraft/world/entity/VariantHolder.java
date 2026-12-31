@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VariantHolder {
 
     public java.lang.Object getVariant() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.VariantHolder.getVariant", "getVariant()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

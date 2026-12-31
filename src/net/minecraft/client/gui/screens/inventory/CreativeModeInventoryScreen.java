@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=2)
 package net.minecraft.client.gui.screens.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreativeModeInventoryScreen {
 
     public static net.minecraft.world.item.CreativeModeTab f_98507_ = null;
     public static net.minecraft.world.item.CreativeModeTab selectedTab = null;
 
     public net.minecraft.world.inventory.Slot findSlot(double p0, double p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.findSlot", "findSlot(double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 
     public boolean isInventoryOpen() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.isInventoryOpen", "isInventoryOpen()");
         return false;
     }
 
     public boolean m_258017_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.m_258017_", "m_258017_()");
         return false;
     }
 }

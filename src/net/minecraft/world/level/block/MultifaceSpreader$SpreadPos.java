@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultifaceSpreader$SpreadPos {
 
     public net.minecraft.core.Direction face() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.MultifaceSpreader$SpreadPos.face", "face()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public net.minecraft.core.BlockPos pos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.MultifaceSpreader$SpreadPos.pos", "pos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 }

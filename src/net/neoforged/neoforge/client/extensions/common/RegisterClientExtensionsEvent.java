@@ -2,17 +2,23 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.client.extensions.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterClientExtensionsEvent {
 
     public void registerBlock(net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions p0, net.minecraft.core.Holder[] p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.registerBlock", "registerBlock(net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions,net.minecraft.core.Holder[])");
     }
 
     public void registerFluidType(net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions p0, net.neoforged.neoforge.fluids.FluidType[] p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.registerFluidType", "registerFluidType(net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions,net.neoforged.neoforge.fluids.FluidType[])");
     }
 
     public void registerItem(net.neoforged.neoforge.client.extensions.common.IClientItemExtensions p0, net.minecraft.core.Holder[] p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.registerItem", "registerItem(net.neoforged.neoforge.client.extensions.common.IClientItemExtensions,net.minecraft.core.Holder[])");
     }
 
     public void registerItem(net.neoforged.neoforge.client.extensions.common.IClientItemExtensions p0, net.minecraft.world.item.Item[] p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent.registerItem", "registerItem(net.neoforged.neoforge.client.extensions.common.IClientItemExtensions,net.minecraft.world.item.Item[])");
     }
 }

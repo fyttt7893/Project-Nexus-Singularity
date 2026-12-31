@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomSupport {
 
     public long generateUniqueSeed() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.RandomSupport.generateUniqueSeed", "generateUniqueSeed()");
         return 0L;
     }
 
     public long m_224599_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.RandomSupport.m_224599_", "m_224599_()");
         return 0L;
     }
 }

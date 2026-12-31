@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeModifierMap$MutableAttribute {
 
     public net.minecraft.entity.ai.attributes.AttributeModifierMap func_233813_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifierMap$MutableAttribute.func_233813_a_", "func_233813_a_()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifierMap.class);
     }
 }

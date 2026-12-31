@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStateEnum {
 
     public java.util.Optional b(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.BlockStateEnum.b", "b(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

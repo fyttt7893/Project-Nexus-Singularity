@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTypes {
 
     public java.util.Optional a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.EntityTypes.a", "a(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.server.v1_16_R3.Entity a(net.minecraft.server.v1_16_R3.World p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.EntityTypes.a", "a(net.minecraft.server.v1_16_R3.World)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.Entity.class);
     }
 
     public net.minecraft.server.v1_16_R3.MinecraftKey getName(net.minecraft.server.v1_16_R3.EntityTypes p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.EntityTypes.getName", "getName(net.minecraft.server.v1_16_R3.EntityTypes)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.MinecraftKey.class);
     }
 }

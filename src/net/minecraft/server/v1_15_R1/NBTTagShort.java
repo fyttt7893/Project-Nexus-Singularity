@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagShort {
 
     public net.minecraft.server.v1_15_R1.NBTTagShort a(short p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagShort.a", "a(short)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.NBTTagShort.class);
     }
 
     public short asShort() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagShort.asShort", "asShort()");
         return 0;
     }
 }

@@ -2,51 +2,64 @@
 // 判定: class (kind=2, ctors=1, methods=10, fields=0)
 package me.ichun.mods.morph.client.gui.nbt.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowNbt {
 
     public WindowNbt(me.ichun.mods.morph.client.gui.nbt.WorkspaceNbt p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.<init>", "<init>(me.ichun.mods.morph.client.gui.nbt.WorkspaceNbt)");
     }
 
     public WindowNbt() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableBringToFront() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.disableBringToFront", "disableBringToFront()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDockingEntirely() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.disableDockingEntirely", "disableDockingEntirely()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDrag() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.disableDrag", "disableDrag()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDragResize() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.disableDragResize", "disableDragResize()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableTitle() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.disableTitle", "disableTitle()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt getCurrentView() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.getCurrentView", "getCurrentView()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setId(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.setId", "setId(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public void setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.setView", "setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View)");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window size(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt.size", "size(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 }

@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SkullModel {
 
     public SkullModel(net.minecraft.client.model.geom.ModelPart p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.SkullModel.<init>", "<init>(net.minecraft.client.model.geom.ModelPart)");
     }
 
     public SkullModel() {
+        BehaviorProbe.record("net.minecraft.client.model.SkullModel.<init>", "<init>()");
     }
 
     public void m_6251_(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.model.SkullModel.m_6251_", "m_6251_(float,float,float)");
     }
 }

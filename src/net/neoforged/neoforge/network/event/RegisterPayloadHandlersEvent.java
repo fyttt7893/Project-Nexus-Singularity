@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.network.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterPayloadHandlersEvent {
 
     public net.neoforged.neoforge.network.registration.PayloadRegistrar registrar(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent.registrar", "registrar(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.network.registration.PayloadRegistrar.class);
     }
 }

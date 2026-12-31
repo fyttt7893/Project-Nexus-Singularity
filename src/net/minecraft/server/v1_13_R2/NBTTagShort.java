@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagShort {
 
     public NBTTagShort(short p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagShort.<init>", "<init>(short)");
     }
 
     public NBTTagShort() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagShort.<init>", "<init>()");
     }
 
     public short asShort() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagShort.asShort", "asShort()");
         return 0;
     }
 }

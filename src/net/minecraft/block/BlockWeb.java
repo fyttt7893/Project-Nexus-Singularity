@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockWeb {
 
     public BlockWeb() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockWeb.<init>", "<init>()");
     }
 
     public void func_180634_a(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.state.IBlockState p2, net.minecraft.entity.Entity p3) {
+        BehaviorProbe.record("net.minecraft.block.BlockWeb.func_180634_a", "func_180634_a(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.state.IBlockState,net.minecraft.entity.Entity)");
     }
 }

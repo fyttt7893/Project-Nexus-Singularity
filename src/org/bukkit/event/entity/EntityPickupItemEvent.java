@@ -2,17 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPickupItemEvent {
 
-    public org.bukkit.entity.LivingEntity getEntity() {
-        return null;
-    }
-
     public org.bukkit.entity.EntityType getEntityType() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPickupItemEvent.getEntityType", "getEntityType()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.EntityType.class);
     }
 
     public org.bukkit.entity.Item getItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPickupItemEvent.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Item.class);
+    }
+
+    public void setCancelled(boolean p0) {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPickupItemEvent.setCancelled", "setCancelled(boolean)");
     }
 }

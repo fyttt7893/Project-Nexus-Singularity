@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.tracker;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientEntityTracker {
 
     public int getNextEntId() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.tracker.ClientEntityTracker.getNextEntId", "getNextEntId()");
         return 0;
     }
 }

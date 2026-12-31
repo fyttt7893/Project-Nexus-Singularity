@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util.text.translation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class I18n {
 
     public java.lang.String func_74837_a(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.translation.I18n.func_74837_a", "func_74837_a(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String func_74838_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.translation.I18n.func_74838_a", "func_74838_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

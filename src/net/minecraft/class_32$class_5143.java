@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_32$class_5143 {
 
     public java.nio.file.Path method_27010(net.minecraft.class_5218 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_32$class_5143.method_27010", "method_27010(net.minecraft.class_5218)");
+        return BehaviorProbe.typedDefault(java.nio.file.Path.class);
     }
 
     public net.minecraft.class_5219 method_27013(com.mojang.serialization.DynamicOps p0, net.minecraft.class_5359 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_32$class_5143.method_27013", "method_27013(com.mojang.serialization.DynamicOps,net.minecraft.class_5359)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5219.class);
     }
 
     public java.io.File method_27424(net.minecraft.class_5321 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_32$class_5143.method_27424", "method_27424(net.minecraft.class_5321)");
+        return BehaviorProbe.typedDefault(java.io.File.class);
     }
 
     public net.minecraft.class_5359 method_29585() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_32$class_5143.method_29585", "method_29585()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5359.class);
     }
 }

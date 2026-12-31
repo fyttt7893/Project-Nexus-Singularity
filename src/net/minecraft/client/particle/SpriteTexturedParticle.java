@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.particle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpriteTexturedParticle {
 
     public SpriteTexturedParticle(net.minecraft.client.world.ClientWorld p0, double p1, double p2, double p3, double p4, double p5, double p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.particle.SpriteTexturedParticle.<init>", "<init>(net.minecraft.client.world.ClientWorld,double,double,double,double,double,double)");
     }
 
     public SpriteTexturedParticle() {
+        BehaviorProbe.record("net.minecraft.client.particle.SpriteTexturedParticle.<init>", "<init>()");
     }
 
     public int func_189214_a(float p0) {
+        BehaviorProbe.record("net.minecraft.client.particle.SpriteTexturedParticle.func_189214_a", "func_189214_a(float)");
         return 0;
     }
 }

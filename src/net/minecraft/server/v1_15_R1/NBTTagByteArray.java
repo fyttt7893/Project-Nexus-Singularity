@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagByteArray {
 
     public NBTTagByteArray(byte[] p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagByteArray.<init>", "<init>(byte[])");
     }
 
     public NBTTagByteArray() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagByteArray.<init>", "<init>()");
     }
 
     public byte[] getBytes() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagByteArray.getBytes", "getBytes()");
+        return BehaviorProbe.typedDefault(byte[].class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TagMatchTest {
 
     public TagMatchTest(net.minecraft.tags.TagKey p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest.<init>", "<init>(net.minecraft.tags.TagKey)");
     }
 
     public TagMatchTest() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.handler;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTHandler$TagModifier {
 
     public NBTHandler$TagModifier() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.handler.NBTHandler$TagModifier.<init>", "<init>()");
     }
 
     public void modifyTag(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.handler.NBTHandler$TagModifier.modifyTag", "modifyTag(net.minecraft.nbt.NBTTagCompound)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundSetSubtitleTextPacket {
 
     public ClientboundSetSubtitleTextPacket(net.minecraft.network.chat.Component p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket.<init>", "<init>(net.minecraft.network.chat.Component)");
     }
 
     public ClientboundSetSubtitleTextPacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket.<init>", "<init>()");
     }
 }

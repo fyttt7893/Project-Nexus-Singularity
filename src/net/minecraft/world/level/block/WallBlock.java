@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=8)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WallBlock {
 
     public static net.minecraft.world.level.block.state.properties.EnumProperty NORTH_WALL = null;
@@ -14,9 +16,10 @@ public class WallBlock {
     public static net.minecraft.world.level.block.state.properties.EnumProperty f_57953_ = null;
 
     public WallBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.WallBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public WallBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.WallBlock.<init>", "<init>()");
     }
 }

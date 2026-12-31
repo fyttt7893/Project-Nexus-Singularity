@@ -2,28 +2,36 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MouseEvent {
 
     public int getButton() {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.getButton", "getButton()");
         return 0;
     }
 
     public int getDwheel() {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.getDwheel", "getDwheel()");
         return 0;
     }
 
     public int getDx() {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.getDx", "getDx()");
         return 0;
     }
 
     public int getDy() {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.getDy", "getDy()");
         return 0;
     }
 
     public boolean isButtonstate() {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.isButtonstate", "isButtonstate()");
         return false;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.MouseEvent.setCanceled", "setCanceled(boolean)");
     }
 }

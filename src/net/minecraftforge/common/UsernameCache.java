@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UsernameCache {
 
     public java.lang.String getLastKnownUsername(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.UsernameCache.getLastKnownUsername", "getLastKnownUsername(java.util.UUID)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.util.Map getMap() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.UsernameCache.getMap", "getMap()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

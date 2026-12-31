@@ -2,29 +2,38 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft.client.renderer.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerRenderer {
 
     public net.minecraft.client.model.EntityModel getModel() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.getModel", "getModel()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.EntityModel.class);
     }
 
     public net.minecraft.world.phys.Vec3 getRenderOffset(net.minecraft.client.player.AbstractClientPlayer p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.getRenderOffset", "getRenderOffset(net.minecraft.client.player.AbstractClientPlayer,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public void m_117770_(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, int p2, net.minecraft.client.player.AbstractClientPlayer p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.m_117770_", "m_117770_(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.player.AbstractClientPlayer)");
     }
 
     public void m_117813_(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, int p2, net.minecraft.client.player.AbstractClientPlayer p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.m_117813_", "m_117813_(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.player.AbstractClientPlayer)");
     }
 
     public net.minecraft.client.model.EntityModel m_7200_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.m_7200_", "m_7200_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.EntityModel.class);
     }
 
     public void renderLeftHand(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, int p2, net.minecraft.client.player.AbstractClientPlayer p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.renderLeftHand", "renderLeftHand(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.player.AbstractClientPlayer)");
     }
 
     public void renderRightHand(com.mojang.blaze3d.vertex.PoseStack p0, net.minecraft.client.renderer.MultiBufferSource p1, int p2, net.minecraft.client.player.AbstractClientPlayer p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.player.PlayerRenderer.renderRightHand", "renderRightHand(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.player.AbstractClientPlayer)");
     }
 }

@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Zombie {
 
     public java.util.Collection getActiveEffects() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.getActiveEffects", "getActiveEffects()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public boolean isOnFire() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.isOnFire", "isOnFire()");
         return false;
     }
 
     public java.util.Collection m_21220_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.m_21220_", "m_21220_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public boolean m_6060_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.m_6060_", "m_6060_()");
         return false;
     }
 
     public void m_8061_(net.minecraft.world.entity.EquipmentSlot p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.m_8061_", "m_8061_(net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack)");
     }
 
     public void setItemSlot(net.minecraft.world.entity.EquipmentSlot p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Zombie.setItemSlot", "setItemSlot(net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack)");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IWorldWriter {
 
     default boolean func_180501_a(net.minecraft.util.math.BlockPos p0, net.minecraft.block.BlockState p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.IWorldWriter.func_180501_a", "func_180501_a(net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,int)");
         return false;
     }
 }

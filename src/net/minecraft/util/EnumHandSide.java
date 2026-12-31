@@ -2,12 +2,15 @@
 // 判定: enum (kind=2, ctors=0, methods=3, fields=2)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum EnumHandSide {
     LEFT,
     RIGHT;
 
 
     public net.minecraft.util.EnumHandSide func_188468_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumHandSide.func_188468_a", "func_188468_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumHandSide.class);
     }
 }

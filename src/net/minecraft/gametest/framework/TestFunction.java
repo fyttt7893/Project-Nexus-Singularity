@@ -2,19 +2,23 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TestFunction {
 
     public TestFunction(java.lang.String p0, java.lang.String p1, java.lang.String p2, net.minecraft.world.level.block.Rotation p3, int p4, long p5, boolean p6, int p7, int p8, java.util.function.Consumer p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.gametest.framework.TestFunction.<init>", "<init>(java.lang.String,java.lang.String,java.lang.String,net.minecraft.world.level.block.Rotation,int,long,boolean,int,int,java.util.function.Consumer)");
     }
 
     public TestFunction(java.lang.String p0, java.lang.String p1, java.lang.String p2, net.minecraft.world.level.block.Rotation p3, int p4, long p5, boolean p6, boolean p7, int p8, int p9, boolean p10, java.util.function.Consumer p11) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.gametest.framework.TestFunction.<init>", "<init>(java.lang.String,java.lang.String,java.lang.String,net.minecraft.world.level.block.Rotation,int,long,boolean,boolean,int,int,boolean,java.util.function.Consumer)");
     }
 
     public TestFunction() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.TestFunction.<init>", "<init>()");
     }
 
     public void m_128076_(net.minecraft.gametest.framework.GameTestHelper p0) {
+        BehaviorProbe.record("net.minecraft.gametest.framework.TestFunction.m_128076_", "m_128076_(net.minecraft.gametest.framework.GameTestHelper)");
     }
 }

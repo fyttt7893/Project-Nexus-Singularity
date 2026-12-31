@@ -2,41 +2,52 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FastColor$ABGR32 {
 
     public int alpha(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.alpha", "alpha(int)");
         return 0;
     }
 
     public int blue(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.blue", "blue(int)");
         return 0;
     }
 
     public int color(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.color", "color(int,int)");
         return 0;
     }
 
     public int green(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.green", "green(int)");
         return 0;
     }
 
     public int m_266247_(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.m_266247_", "m_266247_(int)");
         return 0;
     }
 
     public int m_266313_(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.m_266313_", "m_266313_(int)");
         return 0;
     }
 
     public int m_266446_(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.m_266446_", "m_266446_(int)");
         return 0;
     }
 
     public int m_266498_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.m_266498_", "m_266498_(int,int)");
         return 0;
     }
 
     public int red(int p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor$ABGR32.red", "red(int)");
         return 0;
     }
 }

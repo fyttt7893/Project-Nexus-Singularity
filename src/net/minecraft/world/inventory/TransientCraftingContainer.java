@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TransientCraftingContainer {
 
     public TransientCraftingContainer(net.minecraft.world.inventory.AbstractContainerMenu p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.TransientCraftingContainer.<init>", "<init>(net.minecraft.world.inventory.AbstractContainerMenu,int,int)");
     }
 
     public TransientCraftingContainer() {
+        BehaviorProbe.record("net.minecraft.world.inventory.TransientCraftingContainer.<init>", "<init>()");
     }
 }

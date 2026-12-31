@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputEvent$InteractionKeyMappingTriggered {
 
     public net.minecraft.world.InteractionHand getHand() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.getHand", "getHand()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionHand.class);
     }
 
     public net.minecraft.client.KeyMapping getKeyMapping() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.getKeyMapping", "getKeyMapping()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.KeyMapping.class);
     }
 
     public boolean isAttack() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.isAttack", "isAttack()");
         return false;
     }
 
     public boolean isUseItem() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.isUseItem", "isUseItem()");
         return false;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.setCanceled", "setCanceled(boolean)");
     }
 
     public void setSwingHand(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$InteractionKeyMappingTriggered.setSwingHand", "setSwingHand(boolean)");
     }
 }

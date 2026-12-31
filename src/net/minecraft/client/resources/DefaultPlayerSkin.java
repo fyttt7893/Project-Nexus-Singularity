@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DefaultPlayerSkin {
 
-    public net.minecraft.resources.ResourceLocation m_118627_(java.util.UUID p0) {
-        return null;
+    public net.minecraft.resources.Identifier getDefaultTexture() {
+        BehaviorProbe.record("net.minecraft.client.resources.DefaultPlayerSkin.getDefaultTexture", "getDefaultTexture()");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.Identifier.class);
     }
 }

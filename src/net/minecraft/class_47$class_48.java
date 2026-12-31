@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_47$class_48 {
 
     public class_47$class_48(net.minecraft.class_3218 p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_47$class_48.<init>", "<init>(net.minecraft.class_3218)");
     }
 
     public class_47$class_48() {
+        BehaviorProbe.record("net.minecraft.class_47$class_48.<init>", "<init>()");
     }
 
     public net.minecraft.class_47$class_48 method_306(net.minecraft.class_169 p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_47$class_48.method_306", "method_306(net.minecraft.class_169,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_47$class_48.class);
     }
 
     public net.minecraft.class_47$class_48 method_311(java.util.Random p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_47$class_48.method_311", "method_311(java.util.Random)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_47$class_48.class);
     }
 
     public net.minecraft.class_47$class_48 method_312(net.minecraft.class_169 p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_47$class_48.method_312", "method_312(net.minecraft.class_169,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_47$class_48.class);
     }
 }

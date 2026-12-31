@@ -3,11 +3,13 @@
 package org.bukkit.block.data;
 
 public class Lightable {
+    private boolean __nexus_lit;
 
     public boolean isLit() {
-        return false;
+        return __nexus_lit;
     }
 
     public void setLit(boolean p0) {
+        __nexus_lit = p0;
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.pathfinding;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathNavigateFlying {
 
     public void func_192877_c(boolean p0) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigateFlying.func_192877_c", "func_192877_c(boolean)");
     }
 }

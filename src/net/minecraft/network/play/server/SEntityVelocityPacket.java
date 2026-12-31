@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.play.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SEntityVelocityPacket {
 
     public SEntityVelocityPacket(net.minecraft.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.play.server.SEntityVelocityPacket.<init>", "<init>(net.minecraft.entity.Entity)");
     }
 
     public SEntityVelocityPacket() {
+        BehaviorProbe.record("net.minecraft.network.play.server.SEntityVelocityPacket.<init>", "<init>()");
     }
 }

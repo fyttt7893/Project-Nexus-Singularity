@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConditionalRecipe {
 
     public net.minecraftforge.common.crafting.ConditionalRecipe$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.crafting.ConditionalRecipe.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.crafting.ConditionalRecipe$Builder.class);
     }
 }

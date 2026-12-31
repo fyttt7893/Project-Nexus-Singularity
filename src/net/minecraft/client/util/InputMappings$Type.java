@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.client.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputMappings$Type {
 
     public static net.minecraft.client.util.InputMappings$Type KEYSYM = null;
 
     public net.minecraft.client.util.InputMappings$Input func_197944_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.util.InputMappings$Type.func_197944_a", "func_197944_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.util.InputMappings$Input.class);
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagFloat {
 
     public NBTTagFloat(float p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagFloat.<init>", "<init>(float)");
     }
 
     public NBTTagFloat() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagFloat.<init>", "<init>()");
     }
 
     public float asFloat() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagFloat.asFloat", "asFloat()");
         return 0.0f;
     }
 }

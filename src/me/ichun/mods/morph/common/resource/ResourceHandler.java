@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=4)
 package me.ichun.mods.morph.common.resource;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResourceHandler {
 
     public static com.google.gson.Gson GSON = null;
@@ -10,19 +12,24 @@ public class ResourceHandler {
     public static java.nio.file.Path morphDir = null;
 
     public void extractFiles(java.nio.file.Path p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.resource.ResourceHandler.extractFiles", "extractFiles(java.nio.file.Path)");
     }
 
     public java.nio.file.Path getMorphDir() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.resource.ResourceHandler.getMorphDir", "getMorphDir()");
+        return BehaviorProbe.typedDefault(java.nio.file.Path.class);
     }
 
     public void loadResources() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.resource.ResourceHandler.loadResources", "loadResources()");
     }
 
     public void reloadAllResources() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.resource.ResourceHandler.reloadAllResources", "reloadAllResources()");
     }
 
     public boolean setupEnv() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.resource.ResourceHandler.setupEnv", "setupEnv()");
         return false;
     }
 }

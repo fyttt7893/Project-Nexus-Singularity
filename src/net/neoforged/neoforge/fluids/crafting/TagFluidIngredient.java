@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.fluids.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TagFluidIngredient {
 
     public net.minecraft.tags.TagKey tag() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.TagFluidIngredient.tag", "tag()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.TagKey.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient tag(net.minecraft.tags.TagKey p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.TagFluidIngredient.tag", "tag(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 }

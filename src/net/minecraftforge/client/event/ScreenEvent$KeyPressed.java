@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$KeyPressed {
 
     public int getKeyCode() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$KeyPressed.getKeyCode", "getKeyCode()");
         return 0;
     }
 
     public int getModifiers() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$KeyPressed.getModifiers", "getModifiers()");
         return 0;
     }
 
     public int getScanCode() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$KeyPressed.getScanCode", "getScanCode()");
         return 0;
     }
 }

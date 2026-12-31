@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelInfo {
 
     public ModelInfo(java.lang.Class p0, net.minecraft.client.renderer.entity.Render p1, net.minecraft.client.model.ModelBase p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelInfo.<init>", "<init>(java.lang.Class,net.minecraft.client.renderer.entity.Render,net.minecraft.client.model.ModelBase)");
     }
 
     public ModelInfo() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelInfo.<init>", "<init>()");
     }
 
     public void forceRender(net.minecraft.entity.Entity p0, double p1, double p2, double p3, float p4, float p5) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelInfo.forceRender", "forceRender(net.minecraft.entity.Entity,double,double,double,float,float)");
     }
 }

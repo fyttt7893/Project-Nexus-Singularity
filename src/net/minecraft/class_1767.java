@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=8, fields=16)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum class_1767 {
     field_7942,
     field_7944,
@@ -22,22 +24,27 @@ public enum class_1767 {
 
 
     public int method_16357() {
+        BehaviorProbe.record("net.minecraft.class_1767.method_16357", "method_16357()");
         return 0;
     }
 
     public int method_7789() {
+        BehaviorProbe.record("net.minecraft.class_1767.method_7789", "method_7789()");
         return 0;
     }
 
     public java.lang.String method_7792() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1767.method_7792", "method_7792()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_3620 method_7794() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1767.method_7794", "method_7794()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3620.class);
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1767.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

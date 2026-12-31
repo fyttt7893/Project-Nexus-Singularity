@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.morph.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Morph$1 {
 
     public Morph$1(me.ichun.mods.morph.common.Morph p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$1.<init>", "<init>(me.ichun.mods.morph.common.Morph)");
     }
 
     public Morph$1() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$1.<init>", "<init>()");
     }
 
     public void readNBT(net.minecraftforge.common.capabilities.Capability p0, me.ichun.mods.morph.api.morph.MorphInfo p1, net.minecraft.util.Direction p2, net.minecraft.nbt.INBT p3) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$1.readNBT", "readNBT(net.minecraftforge.common.capabilities.Capability,me.ichun.mods.morph.api.morph.MorphInfo,net.minecraft.util.Direction,net.minecraft.nbt.INBT)");
     }
 
     public net.minecraft.nbt.INBT writeNBT(net.minecraftforge.common.capabilities.Capability p0, me.ichun.mods.morph.api.morph.MorphInfo p1, net.minecraft.util.Direction p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.Morph$1.writeNBT", "writeNBT(net.minecraftforge.common.capabilities.Capability,me.ichun.mods.morph.api.morph.MorphInfo,net.minecraft.util.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.INBT.class);
     }
 }

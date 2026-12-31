@@ -2,26 +2,33 @@
 // 判定: interface (kind=1, ctors=0, methods=5, fields=1)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface class_2615 {
 
     public static net.minecraft.class_265 field_12026 = null;
 
     default net.minecraft.class_265 method_11262() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2615.method_11262", "method_11262()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_265.class);
     }
 
     default double method_11264() {
+        BehaviorProbe.record("net.minecraft.class_2615.method_11264", "method_11264()");
         return 0.0d;
     }
 
     default double method_11265() {
+        BehaviorProbe.record("net.minecraft.class_2615.method_11265", "method_11265()");
         return 0.0d;
     }
 
     default double method_11266() {
+        BehaviorProbe.record("net.minecraft.class_2615.method_11266", "method_11266()");
         return 0.0d;
     }
 
     default void method_5431() {
+        BehaviorProbe.record("net.minecraft.class_2615.method_5431", "method_5431()");
     }
 }

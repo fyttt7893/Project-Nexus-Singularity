@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.entity.raid;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Raid {
 
     public net.minecraft.core.BlockPos getCenter() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.getCenter", "getCenter()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public float getEnchantOdds() {
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.getEnchantOdds", "getEnchantOdds()");
         return 0.0f;
     }
 
     public net.minecraft.world.entity.raid.Raider getLeader(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.getLeader", "getLeader(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.raid.Raider.class);
     }
 
     public int getNumGroups(net.minecraft.world.Difficulty p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.getNumGroups", "getNumGroups(net.minecraft.world.Difficulty)");
         return 0;
     }
 
     public void joinRaid(int p0, net.minecraft.world.entity.raid.Raider p1, net.minecraft.core.BlockPos p2, boolean p3) {
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.joinRaid", "joinRaid(int,net.minecraft.world.entity.raid.Raider,net.minecraft.core.BlockPos,boolean)");
     }
 
     public void removeFromRaid(net.minecraft.world.entity.raid.Raider p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.raid.Raid.removeFromRaid", "removeFromRaid(net.minecraft.world.entity.raid.Raider,boolean)");
     }
 }

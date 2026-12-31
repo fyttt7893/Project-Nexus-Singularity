@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientChatEvent {
 
     public java.lang.String getMessage() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ClientChatEvent.getMessage", "getMessage()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ClientChatEvent.setCanceled", "setCanceled(boolean)");
     }
 }

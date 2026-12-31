@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractSliderButton {
 
     public AbstractSliderButton(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, double p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractSliderButton.<init>", "<init>(int,int,int,int,net.minecraft.network.chat.Component,double)");
     }
 
     public AbstractSliderButton() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractSliderButton.<init>", "<init>()");
     }
 
     public net.minecraft.network.chat.MutableComponent createNarrationMessage() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractSliderButton.createNarrationMessage", "createNarrationMessage()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.MutableComponent.class);
     }
 
-    public boolean m_7933_(int p0, int p1, int p2) {
+    public boolean keyPressed(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractSliderButton.keyPressed", "keyPressed(int,int,int)");
         return false;
     }
 
-    public boolean m_7979_(double p0, double p1, int p2, double p3, double p4) {
+    public boolean mouseDragged(double p0, double p1, int p2, double p3, double p4) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractSliderButton.mouseDragged", "mouseDragged(double,double,int,double,double)");
         return false;
     }
 }

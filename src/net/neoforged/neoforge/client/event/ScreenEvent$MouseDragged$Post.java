@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$MouseDragged$Post {
 
     public double getDragX() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getDragX", "getDragX()");
         return 0.0d;
     }
 
     public double getDragY() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getDragY", "getDragY()");
         return 0.0d;
     }
 
     public int getMouseButton() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getMouseButton", "getMouseButton()");
         return 0;
     }
 
     public double getMouseX() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getMouseX", "getMouseX()");
         return 0.0d;
     }
 
     public double getMouseY() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getMouseY", "getMouseY()");
         return 0.0d;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseDragged$Post.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 }

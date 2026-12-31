@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tuple {
 
     public Tuple(java.lang.Object p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.Tuple.<init>", "<init>(java.lang.Object,java.lang.Object)");
     }
 
     public Tuple() {
+        BehaviorProbe.record("net.minecraft.util.Tuple.<init>", "<init>()");
     }
 
     public java.lang.Object getA() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Tuple.getA", "getA()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object getB() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Tuple.getB", "getB()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object m_14418_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Tuple.m_14418_", "m_14418_()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object m_14419_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Tuple.m_14419_", "m_14419_()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

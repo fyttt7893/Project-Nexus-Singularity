@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AnimationDefinition {
 
     public float f_232255_() {
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition.f_232255_", "f_232255_()");
         return 0.0f;
     }
 
     public boolean f_232256_() {
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition.f_232256_", "f_232256_()");
         return false;
     }
 
     public java.util.Map f_232257_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.AnimationDefinition.f_232257_", "f_232257_()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

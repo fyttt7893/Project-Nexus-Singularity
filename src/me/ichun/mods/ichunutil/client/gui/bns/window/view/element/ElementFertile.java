@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementFertile {
 
     public ElementFertile(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementFertile.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment)");
     }
 
     public ElementFertile() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementFertile.<init>", "<init>()");
     }
 
     public boolean func_231044_a_(double p0, double p1, int p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementFertile.func_231044_a_", "func_231044_a_(double,double,int)");
         return false;
     }
 
     public boolean func_231048_c_(double p0, double p1, int p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementFertile.func_231048_c_", "func_231048_c_(double,double,int)");
         return false;
     }
 
     public void tick() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementFertile.tick", "tick()");
     }
 }

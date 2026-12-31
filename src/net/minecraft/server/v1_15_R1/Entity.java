@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Entity {
 
     public void f(net.minecraft.server.v1_15_R1.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Entity.f", "f(net.minecraft.server.v1_15_R1.NBTTagCompound)");
     }
 
     public org.bukkit.craftbukkit.v1_15_R1.entity.CraftEntity getBukkitEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Entity.getBukkitEntity", "getBukkitEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_15_R1.entity.CraftEntity.class);
     }
 
     public net.minecraft.server.v1_15_R1.EntityTypes getEntityType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Entity.getEntityType", "getEntityType()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.EntityTypes.class);
     }
 
     public net.minecraft.server.v1_15_R1.NBTTagCompound save(net.minecraft.server.v1_15_R1.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Entity.save", "save(net.minecraft.server.v1_15_R1.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.NBTTagCompound.class);
     }
 
     public void setLocation(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Entity.setLocation", "setLocation(double,double,double,float,float)");
     }
 }

@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraftforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTeleportEvent {
 
     public EntityTeleportEvent(net.minecraft.entity.Entity p0, double p1, double p2, double p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.<init>", "<init>(net.minecraft.entity.Entity,double,double,double)");
     }
 
     public EntityTeleportEvent() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.<init>", "<init>()");
     }
 
     public double getTargetX() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.getTargetX", "getTargetX()");
         return 0.0d;
     }
 
     public double getTargetY() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.getTargetY", "getTargetY()");
         return 0.0d;
     }
 
     public double getTargetZ() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.getTargetZ", "getTargetZ()");
         return 0.0d;
     }
 
     public boolean isCanceled() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.living.EntityTeleportEvent.isCanceled", "isCanceled()");
         return false;
     }
 }

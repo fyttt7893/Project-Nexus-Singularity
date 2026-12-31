@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.data.loading;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DatagenModLoader {
 
     public boolean isRunningDataGen() {
+        BehaviorProbe.record("net.minecraftforge.data.loading.DatagenModLoader.isRunningDataGen", "isRunningDataGen()");
         return false;
     }
 }

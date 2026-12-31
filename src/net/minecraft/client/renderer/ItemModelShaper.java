@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemModelShaper {
 
     public net.minecraft.client.resources.model.BakedModel m_109406_(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.ItemModelShaper.m_109406_", "m_109406_(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.BakedModel.class);
     }
 }

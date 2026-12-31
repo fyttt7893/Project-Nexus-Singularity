@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketPlayOutTileEntityData {
 
     public PacketPlayOutTileEntityData(net.minecraft.core.BlockPosition p0, int p1, net.minecraft.nbt.NBTTagCompound p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.<init>", "<init>(net.minecraft.core.BlockPosition,int,net.minecraft.nbt.NBTTagCompound)");
     }
 
     public PacketPlayOutTileEntityData() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.<init>", "<init>()");
     }
 
     public net.minecraft.network.protocol.game.PacketPlayOutTileEntityData a(net.minecraft.world.level.block.entity.TileEntity p0, java.util.function.BiFunction p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.a", "a(net.minecraft.world.level.block.entity.TileEntity,java.util.function.BiFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.class);
     }
 
     public net.minecraft.network.protocol.game.PacketPlayOutTileEntityData a(net.minecraft.world.level.block.entity.TileEntity p0, java.util.function.Function p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.a", "a(net.minecraft.world.level.block.entity.TileEntity,java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.protocol.game.PacketPlayOutTileEntityData.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InterModComms {
 
     public boolean sendTo(java.lang.String p0, java.lang.String p1, java.util.function.Supplier p2) {
+        BehaviorProbe.record("net.minecraftforge.fml.InterModComms.sendTo", "sendTo(java.lang.String,java.lang.String,java.util.function.Supplier)");
         return false;
     }
 }

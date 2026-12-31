@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAINearestAttackableTarget {
 
     public EntityAINearestAttackableTarget(net.minecraft.entity.EntityCreature p0, java.lang.Class p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAINearestAttackableTarget.<init>", "<init>(net.minecraft.entity.EntityCreature,java.lang.Class,boolean)");
     }
 
     public EntityAINearestAttackableTarget(net.minecraft.entity.EntityCreature p0, java.lang.Class p1, boolean p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAINearestAttackableTarget.<init>", "<init>(net.minecraft.entity.EntityCreature,java.lang.Class,boolean,boolean)");
     }
 
     public EntityAINearestAttackableTarget() {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAINearestAttackableTarget.<init>", "<init>()");
     }
 }

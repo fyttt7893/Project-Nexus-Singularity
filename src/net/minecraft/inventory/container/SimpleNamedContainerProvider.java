@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.inventory.container;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleNamedContainerProvider {
 
     public SimpleNamedContainerProvider(net.minecraft.inventory.container.IContainerProvider p0, net.minecraft.util.text.ITextComponent p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.inventory.container.SimpleNamedContainerProvider.<init>", "<init>(net.minecraft.inventory.container.IContainerProvider,net.minecraft.util.text.ITextComponent)");
     }
 
     public SimpleNamedContainerProvider() {
+        BehaviorProbe.record("net.minecraft.inventory.container.SimpleNamedContainerProvider.<init>", "<init>()");
     }
 }

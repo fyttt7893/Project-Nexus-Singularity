@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FogRenderer$FogData {
 
     public FogRenderer$FogData(net.minecraft.client.renderer.FogRenderer$FogMode p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.FogRenderer$FogData.<init>", "<init>(net.minecraft.client.renderer.FogRenderer$FogMode)");
     }
 
     public FogRenderer$FogData() {
+        BehaviorProbe.record("net.minecraft.client.renderer.FogRenderer$FogData.<init>", "<init>()");
     }
 }

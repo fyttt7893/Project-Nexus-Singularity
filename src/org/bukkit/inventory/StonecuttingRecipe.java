@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StonecuttingRecipe {
 
     public org.bukkit.inventory.RecipeChoice getInputChoice() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.StonecuttingRecipe.getInputChoice", "getInputChoice()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.RecipeChoice.class);
     }
 }

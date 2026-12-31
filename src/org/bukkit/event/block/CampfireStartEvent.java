@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CampfireStartEvent {
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.CampfireStartEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.inventory.ItemStack getSource() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.CampfireStartEvent.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 }

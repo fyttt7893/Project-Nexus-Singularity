@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.entity.projectile;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProjectileHelper {
 
     public net.minecraft.util.math.RayTraceResult func_188802_a(net.minecraft.entity.Entity p0, boolean p1, boolean p2, net.minecraft.entity.Entity p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.projectile.ProjectileHelper.func_188802_a", "func_188802_a(net.minecraft.entity.Entity,boolean,boolean,net.minecraft.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.RayTraceResult.class);
     }
 
     public void func_188803_a(net.minecraft.entity.Entity p0, float p1) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.ProjectileHelper.func_188803_a", "func_188803_a(net.minecraft.entity.Entity,float)");
     }
 
     public net.minecraft.util.math.EntityRayTraceResult func_221269_a(net.minecraft.world.World p0, net.minecraft.entity.Entity p1, net.minecraft.util.math.vector.Vector3d p2, net.minecraft.util.math.vector.Vector3d p3, net.minecraft.util.math.AxisAlignedBB p4, java.util.function.Predicate p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.projectile.ProjectileHelper.func_221269_a", "func_221269_a(net.minecraft.world.World,net.minecraft.entity.Entity,net.minecraft.util.math.vector.Vector3d,net.minecraft.util.math.vector.Vector3d,net.minecraft.util.math.AxisAlignedBB,java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.EntityRayTraceResult.class);
     }
 }

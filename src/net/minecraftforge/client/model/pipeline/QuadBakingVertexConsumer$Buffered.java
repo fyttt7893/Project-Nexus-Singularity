@@ -2,28 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraftforge.client.model.pipeline;
 
+import nexus.runtime.BehaviorProbe;
+
 public class QuadBakingVertexConsumer$Buffered {
 
     public QuadBakingVertexConsumer$Buffered() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.<init>", "<init>()");
     }
 
     public net.minecraft.client.renderer.block.model.BakedQuad getQuad() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.getQuad", "getQuad()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.block.model.BakedQuad.class);
     }
 
     public void setDirection(net.minecraft.core.Direction p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.setDirection", "setDirection(net.minecraft.core.Direction)");
     }
 
     public void setHasAmbientOcclusion(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.setHasAmbientOcclusion", "setHasAmbientOcclusion(boolean)");
     }
 
     public void setShade(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.setShade", "setShade(boolean)");
     }
 
     public void setSprite(net.minecraft.client.renderer.texture.TextureAtlasSprite p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.setSprite", "setSprite(net.minecraft.client.renderer.texture.TextureAtlasSprite)");
     }
 
     public void setTintIndex(int p0) {
+        BehaviorProbe.record("net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer$Buffered.setTintIndex", "setTintIndex(int)");
     }
 }

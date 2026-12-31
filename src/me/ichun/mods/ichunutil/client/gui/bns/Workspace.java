@@ -2,22 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Workspace {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public Workspace(net.minecraft.client.gui.screen.Screen p0, net.minecraft.util.text.ITextComponent p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.Workspace.<init>", "<init>(net.minecraft.client.gui.screen.Screen,net.minecraft.util.text.ITextComponent,int)");
     }
 
     public Workspace() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.Workspace.<init>", "<init>()");
     }
 
     public net.minecraft.client.Minecraft getMinecraft() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.Workspace.getMinecraft", "getMinecraft()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.Minecraft.class);
     }
 
     public void openWindowInCenter(me.ichun.mods.ichunutil.client.gui.bns.window.Window p0, double p1, double p2, boolean p3) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.Workspace.openWindowInCenter", "openWindowInCenter(me.ichun.mods.ichunutil.client.gui.bns.window.Window,double,double,boolean)");
     }
 
     public void removeWindow(me.ichun.mods.ichunutil.client.gui.bns.window.Window p0) {
+        __nexus_items.remove(p0);
     }
 }

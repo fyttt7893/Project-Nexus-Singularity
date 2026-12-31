@@ -2,31 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InventoryCreativeEvent {
+    private org.bukkit.inventory.ItemStack __nexus_cursor;
 
     public org.bukkit.event.inventory.ClickType getClick() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryCreativeEvent.getClick", "getClick()");
+        return BehaviorProbe.typedDefault(org.bukkit.event.inventory.ClickType.class);
     }
 
     public org.bukkit.inventory.ItemStack getCurrentItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryCreativeEvent.getCurrentItem", "getCurrentItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.inventory.ItemStack getCursor() {
-        return null;
+        return __nexus_cursor;
     }
 
     public org.bukkit.event.inventory.InventoryType$SlotType getSlotType() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryCreativeEvent.getSlotType", "getSlotType()");
+        return BehaviorProbe.typedDefault(org.bukkit.event.inventory.InventoryType$SlotType.class);
     }
 
     public org.bukkit.entity.HumanEntity getWhoClicked() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryCreativeEvent.getWhoClicked", "getWhoClicked()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.HumanEntity.class);
     }
 
     public void setCancelled(boolean p0) {
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryCreativeEvent.setCancelled", "setCancelled(boolean)");
     }
 
     public void setCursor(org.bukkit.inventory.ItemStack p0) {
+        __nexus_cursor = p0;
     }
 }

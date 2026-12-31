@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelEvent$ModifyBakingResult {
 
     public net.minecraft.client.resources.model.ModelBakery getModelBakery() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ModelEvent$ModifyBakingResult.getModelBakery", "getModelBakery()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.ModelBakery.class);
     }
 
     public java.util.Map getModels() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ModelEvent$ModifyBakingResult.getModels", "getModels()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

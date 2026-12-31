@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Climate$Parameter {
 
     public long max() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$Parameter.max", "max()");
         return 0L;
     }
 
     public long min() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$Parameter.min", "min()");
         return 0L;
     }
 }

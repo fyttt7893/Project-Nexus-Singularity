@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntity {
 
     public net.minecraft.server.v1_16_R3.IBlockData getBlock() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.TileEntity.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.IBlockData.class);
     }
 
     public void load(net.minecraft.server.v1_16_R3.IBlockData p0, net.minecraft.server.v1_16_R3.NBTTagCompound p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.TileEntity.load", "load(net.minecraft.server.v1_16_R3.IBlockData,net.minecraft.server.v1_16_R3.NBTTagCompound)");
     }
 
     public net.minecraft.server.v1_16_R3.NBTTagCompound save(net.minecraft.server.v1_16_R3.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.TileEntity.save", "save(net.minecraft.server.v1_16_R3.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.NBTTagCompound.class);
     }
 }

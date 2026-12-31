@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.fluid;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FlowingFluid {
 
     public int func_205569_a(net.minecraft.world.IWorldReader p0) {
+        BehaviorProbe.record("net.minecraft.fluid.FlowingFluid.func_205569_a", "func_205569_a(net.minecraft.world.IWorldReader)");
         return 0;
     }
 
     public net.minecraft.fluid.FluidState func_207204_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.fluid.FlowingFluid.func_207204_a", "func_207204_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.fluid.FluidState.class);
     }
 }

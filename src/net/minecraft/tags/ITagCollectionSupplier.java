@@ -2,17 +2,22 @@
 // 判定: interface (kind=1, ctors=0, methods=3, fields=0)
 package net.minecraft.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface ITagCollectionSupplier {
 
     default net.minecraft.tags.ITagCollection func_241835_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.tags.ITagCollectionSupplier.func_241835_a", "func_241835_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.ITagCollection.class);
     }
 
     default net.minecraft.tags.ITagCollection func_241836_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.tags.ITagCollectionSupplier.func_241836_b", "func_241836_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.ITagCollection.class);
     }
 
     default net.minecraft.tags.ITagCollection func_241837_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.tags.ITagCollectionSupplier.func_241837_c", "func_241837_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.ITagCollection.class);
     }
 }

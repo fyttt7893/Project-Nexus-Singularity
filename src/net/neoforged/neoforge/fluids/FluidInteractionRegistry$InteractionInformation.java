@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.neoforged.neoforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidInteractionRegistry$InteractionInformation {
 
     public FluidInteractionRegistry$InteractionInformation(net.neoforged.neoforge.fluids.FluidType p0, java.util.function.Function p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation.<init>", "<init>(net.neoforged.neoforge.fluids.FluidType,java.util.function.Function)");
     }
 
     public FluidInteractionRegistry$InteractionInformation() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation.<init>", "<init>()");
     }
 
     public net.neoforged.neoforge.fluids.FluidInteractionRegistry$FluidInteraction interaction() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation.interaction", "interaction()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.FluidInteractionRegistry$FluidInteraction.class);
     }
 
     public net.neoforged.neoforge.fluids.FluidInteractionRegistry$HasFluidInteraction predicate() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.FluidInteractionRegistry$InteractionInformation.predicate", "predicate()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.FluidInteractionRegistry$HasFluidInteraction.class);
     }
 }

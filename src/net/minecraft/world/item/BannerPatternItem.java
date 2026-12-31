@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BannerPatternItem {
 
     public BannerPatternItem(net.minecraft.tags.TagKey p0, net.minecraft.world.item.Item$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.BannerPatternItem.<init>", "<init>(net.minecraft.tags.TagKey,net.minecraft.world.item.Item$Properties)");
     }
 
     public BannerPatternItem() {
+        BehaviorProbe.record("net.minecraft.world.item.BannerPatternItem.<init>", "<init>()");
     }
 
     public net.minecraft.tags.TagKey getBannerPattern() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.BannerPatternItem.getBannerPattern", "getBannerPattern()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.TagKey.class);
     }
 
     public net.minecraft.tags.TagKey m_220010_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.BannerPatternItem.m_220010_", "m_220010_()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.TagKey.class);
     }
 }

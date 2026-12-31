@@ -3,7 +3,9 @@
 package net.minecraftforge.network.event;
 
 public class EventNetworkChannel {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addListener(java.util.function.Consumer p0) {
+        __nexus_items.add(p0);
     }
 }

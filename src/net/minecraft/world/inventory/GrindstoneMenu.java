@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GrindstoneMenu {
 
     public GrindstoneMenu(int p0, net.minecraft.world.entity.player.Inventory p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.GrindstoneMenu.<init>", "<init>(int,net.minecraft.world.entity.player.Inventory)");
     }
 
     public GrindstoneMenu() {
+        BehaviorProbe.record("net.minecraft.world.inventory.GrindstoneMenu.<init>", "<init>()");
     }
 
     public void m_39593_() {
+        BehaviorProbe.record("net.minecraft.world.inventory.GrindstoneMenu.m_39593_", "m_39593_()");
     }
 }

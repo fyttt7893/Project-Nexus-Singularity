@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StringRepresentable$EnumCodec {
 
     public StringRepresentable$EnumCodec(java.lang.Enum[] p0, java.util.function.Function p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.<init>", "<init>(java.lang.Enum[],java.util.function.Function)");
     }
 
     public StringRepresentable$EnumCodec() {
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.<init>", "<init>()");
     }
 
     public com.mojang.serialization.MapCodec fieldOf(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.fieldOf", "fieldOf(java.lang.String)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public java.lang.Enum m_262792_(java.lang.String p0, java.lang.Enum p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.m_262792_", "m_262792_(java.lang.String,java.lang.Enum)");
+        return BehaviorProbe.typedDefault(java.lang.Enum.class);
     }
 
     public com.mojang.serialization.MapCodec optionalFieldOf(java.lang.String p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.optionalFieldOf", "optionalFieldOf(java.lang.String,java.lang.Object)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.MapCodec.class);
     }
 
     public com.mojang.serialization.Codec xmap(java.util.function.Function p0, java.util.function.Function p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.StringRepresentable$EnumCodec.xmap", "xmap(java.util.function.Function,java.util.function.Function)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 }

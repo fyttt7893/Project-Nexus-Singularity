@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerItemBreakEvent {
 
     public org.bukkit.inventory.ItemStack getBrokenItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerItemBreakEvent.getBrokenItem", "getBrokenItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerItemBreakEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 }

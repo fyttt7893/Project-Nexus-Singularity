@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.fml.loading.modscan;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModAnnotation$EnumHolder {
 
     public java.lang.String value() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.loading.modscan.ModAnnotation$EnumHolder.value", "value()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

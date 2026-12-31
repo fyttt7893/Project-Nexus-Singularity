@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=3)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RedStoneWireBlock {
 
     public static net.minecraft.world.level.block.state.properties.IntegerProperty POWER = null;
@@ -9,10 +11,12 @@ public class RedStoneWireBlock {
     public static net.minecraft.world.level.block.state.properties.IntegerProperty f_55500_ = null;
 
     public int getColorForPower(int p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.RedStoneWireBlock.getColorForPower", "getColorForPower(int)");
         return 0;
     }
 
     public int m_55606_(int p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.RedStoneWireBlock.m_55606_", "m_55606_(int)");
         return 0;
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.datafix;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataConverterRegistry {
 
     public com.mojang.datafixers.DataFixer a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.datafix.DataConverterRegistry.a", "a()");
+        return BehaviorProbe.typedDefault(com.mojang.datafixers.DataFixer.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4540 {
 
     public long method_22372(long p0, long p1) {
+        BehaviorProbe.record("net.minecraft.class_4540.method_22372", "method_22372(long,long)");
         return 0L;
     }
 }

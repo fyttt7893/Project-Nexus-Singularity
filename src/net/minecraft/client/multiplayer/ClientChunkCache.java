@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.multiplayer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientChunkCache {
 
     public int getLoadedChunksCount() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.ClientChunkCache.getLoadedChunksCount", "getLoadedChunksCount()");
         return 0;
     }
 
     public int m_8482_() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.ClientChunkCache.m_8482_", "m_8482_()");
         return 0;
     }
 }

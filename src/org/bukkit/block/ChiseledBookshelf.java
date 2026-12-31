@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChiseledBookshelf {
 
     public org.bukkit.inventory.ChiseledBookshelfInventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.ChiseledBookshelf.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ChiseledBookshelfInventory.class);
     }
 
     public int getSlot(org.bukkit.util.Vector p0) {
+        BehaviorProbe.record("org.bukkit.block.ChiseledBookshelf.getSlot", "getSlot(org.bukkit.util.Vector)");
         return 0;
     }
 }

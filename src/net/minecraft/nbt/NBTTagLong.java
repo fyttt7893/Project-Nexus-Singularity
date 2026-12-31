@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagLong {
 
-    public net.minecraft.nbt.NBTTagLong a(long p0) {
-        return null;
-    }
-
     public long asLong() {
+        BehaviorProbe.record("net.minecraft.nbt.NBTTagLong.asLong", "asLong()");
         return 0L;
     }
 
     public long e() {
+        BehaviorProbe.record("net.minecraft.nbt.NBTTagLong.e", "e()");
         return 0L;
     }
 
     public long f() {
+        BehaviorProbe.record("net.minecraft.nbt.NBTTagLong.f", "f()");
+        return 0L;
+    }
+
+    public long g() {
+        BehaviorProbe.record("net.minecraft.nbt.NBTTagLong.g", "g()");
         return 0L;
     }
 }

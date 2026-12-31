@@ -2,14 +2,17 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=1)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnchantmentPredicate {
 
     public static net.minecraft.advancements.criterion.EnchantmentPredicate[] field_226534_b_ = null;
 
     public EnchantmentPredicate(net.minecraft.enchantment.Enchantment p0, net.minecraft.advancements.criterion.MinMaxBounds$IntBound p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EnchantmentPredicate.<init>", "<init>(net.minecraft.enchantment.Enchantment,net.minecraft.advancements.criterion.MinMaxBounds$IntBound)");
     }
 
     public EnchantmentPredicate() {
+        BehaviorProbe.record("net.minecraft.advancements.criterion.EnchantmentPredicate.<init>", "<init>()");
     }
 }

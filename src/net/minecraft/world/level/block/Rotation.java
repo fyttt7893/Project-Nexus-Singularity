@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=12, fields=5)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Rotation {
     CLOCKWISE_180,
     CLOCKWISE_90,
@@ -10,30 +12,37 @@ public enum Rotation {
 
 
     public net.minecraft.world.level.block.Rotation getRotated(net.minecraft.world.level.block.Rotation p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.getRotated", "getRotated(net.minecraft.world.level.block.Rotation)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public int m_55949_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.m_55949_", "m_55949_(int,int)");
         return 0;
     }
 
     public net.minecraft.world.level.block.Rotation m_55952_(net.minecraft.world.level.block.Rotation p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.m_55952_", "m_55952_(net.minecraft.world.level.block.Rotation)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public net.minecraft.core.Direction m_55954_(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.m_55954_", "m_55954_(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public int rotate(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.rotate", "rotate(int,int)");
         return 0;
     }
 
     public net.minecraft.core.Direction rotate(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.rotate", "rotate(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public com.mojang.math.OctahedralGroup rotation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Rotation.rotation", "rotation()");
+        return BehaviorProbe.typedDefault(com.mojang.math.OctahedralGroup.class);
     }
 }

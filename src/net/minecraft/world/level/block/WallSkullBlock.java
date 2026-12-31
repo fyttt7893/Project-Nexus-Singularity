@@ -2,29 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WallSkullBlock {
 
     public static net.minecraft.world.level.block.state.properties.DirectionProperty FACING = null;
     public static net.minecraft.world.level.block.state.properties.DirectionProperty f_58097_ = null;
 
     public WallSkullBlock(net.minecraft.world.level.block.SkullBlock$Type p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.<init>", "<init>(net.minecraft.world.level.block.SkullBlock$Type,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public WallSkullBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.<init>", "<init>()");
     }
 
     public void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.createBlockStateDefinition", "createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.phys.shapes.CollisionContext p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.getShape", "getShape(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos,net.minecraft.world.phys.shapes.CollisionContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_5940_(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.BlockGetter p1, net.minecraft.core.BlockPos p2, net.minecraft.world.phys.shapes.CollisionContext p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.m_5940_", "m_5940_(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos,net.minecraft.world.phys.shapes.CollisionContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.WallSkullBlock.m_7926_", "m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 }

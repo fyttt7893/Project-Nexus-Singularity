@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractClientPlayer {
 
     public java.lang.String func_175154_l() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.AbstractClientPlayer.func_175154_l", "func_175154_l()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

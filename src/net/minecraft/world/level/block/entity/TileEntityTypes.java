@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntityTypes {
 
     public net.minecraft.world.level.block.entity.TileEntity a(net.minecraft.core.BlockPosition p0, net.minecraft.world.level.block.state.IBlockData p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.TileEntityTypes.a", "a(net.minecraft.core.BlockPosition,net.minecraft.world.level.block.state.IBlockData)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.TileEntity.class);
     }
 }

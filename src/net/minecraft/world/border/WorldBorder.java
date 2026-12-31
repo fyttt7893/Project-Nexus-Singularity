@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.border;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldBorder {
 
     public boolean func_177730_a(net.minecraft.util.math.ChunkPos p0) {
+        BehaviorProbe.record("net.minecraft.world.border.WorldBorder.func_177730_a", "func_177730_a(net.minecraft.util.math.ChunkPos)");
         return false;
     }
 
     public boolean func_177746_a(net.minecraft.util.math.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.border.WorldBorder.func_177746_a", "func_177746_a(net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

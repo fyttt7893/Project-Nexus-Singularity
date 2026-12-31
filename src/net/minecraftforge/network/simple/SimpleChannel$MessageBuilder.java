@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.network.simple;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleChannel$MessageBuilder {
 
     public void add() {
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.add", "add()");
     }
 
     public net.minecraftforge.network.simple.SimpleChannel$MessageBuilder consumerNetworkThread(java.util.function.BiConsumer p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.consumerNetworkThread", "consumerNetworkThread(java.util.function.BiConsumer)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.class);
     }
 
     public net.minecraftforge.network.simple.SimpleChannel$MessageBuilder decoder(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.decoder", "decoder(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.class);
     }
 
     public net.minecraftforge.network.simple.SimpleChannel$MessageBuilder encoder(java.util.function.BiConsumer p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.encoder", "encoder(java.util.function.BiConsumer)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.network.simple.SimpleChannel$MessageBuilder.class);
     }
 }

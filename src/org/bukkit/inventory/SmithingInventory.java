@@ -2,13 +2,17 @@
 // 判定: interface (kind=1, ctors=0, methods=2, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface SmithingInventory {
 
     default org.bukkit.inventory.ItemStack[] getContents() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.SmithingInventory.getContents", "getContents()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack[].class);
     }
 
     default org.bukkit.inventory.ItemStack getResult() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.SmithingInventory.getResult", "getResult()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 }

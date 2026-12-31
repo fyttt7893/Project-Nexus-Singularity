@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.portalgun.common.portal.info;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChannelIndicator {
 
     public ChannelIndicator(me.ichun.mods.portalgun.common.portal.info.ChannelInfo p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.<init>", "<init>(me.ichun.mods.portalgun.common.portal.info.ChannelInfo,int)");
     }
 
     public ChannelIndicator() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.<init>", "<init>()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelIndicator setPortalAStatus(boolean p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.setPortalAStatus", "setPortalAStatus(boolean)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelIndicator setPortalBStatus(boolean p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.setPortalBStatus", "setPortalBStatus(boolean)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.class);
     }
 }

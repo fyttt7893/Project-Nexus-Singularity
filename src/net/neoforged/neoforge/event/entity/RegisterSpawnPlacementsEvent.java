@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterSpawnPlacementsEvent {
 
     public void register(net.minecraft.world.entity.EntityType p0, net.minecraft.world.entity.SpawnPlacementType p1, net.minecraft.world.level.levelgen.Heightmap$Types p2, net.minecraft.world.entity.SpawnPlacements$SpawnPredicate p3, net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent$Operation p4) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.register", "register(net.minecraft.world.entity.EntityType,net.minecraft.world.entity.SpawnPlacementType,net.minecraft.world.level.levelgen.Heightmap$Types,net.minecraft.world.entity.SpawnPlacements$SpawnPredicate,net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent$Operation)");
     }
 }

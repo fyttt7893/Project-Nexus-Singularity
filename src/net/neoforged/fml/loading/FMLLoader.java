@@ -1,5 +1,7 @@
 package net.neoforged.fml.loading;
 
+import nexus.runtime.BehaviorProbe;
+
 import net.neoforged.api.distmarker.Dist;
 
 /** NeoForge FMLLoader（内核 API 面；真实侧别/状态语义）。 */
@@ -40,6 +42,7 @@ public final class FMLLoader {
     }
 
     public static boolean isProduction() {
+        BehaviorProbe.record("net.neoforged.fml.loading.FMLLoader.isProduction", "isProduction()");
         return true;
     }
 

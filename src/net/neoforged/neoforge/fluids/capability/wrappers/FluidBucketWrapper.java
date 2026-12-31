@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.neoforged.neoforge.fluids.capability.wrappers;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidBucketWrapper {
 
     public FluidBucketWrapper(net.minecraft.world.item.ItemStack p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper.<init>", "<init>(net.minecraft.world.item.ItemStack)");
     }
 
     public FluidBucketWrapper() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper.<init>", "<init>()");
     }
 
     public net.neoforged.neoforge.fluids.FluidStack getFluid() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.capability.wrappers.FluidBucketWrapper.getFluid", "getFluid()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.FluidStack.class);
     }
 }

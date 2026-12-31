@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MobSpawnInfo$Spawners {
 
     public MobSpawnInfo$Spawners(net.minecraft.entity.EntityType p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.biome.MobSpawnInfo$Spawners.<init>", "<init>(net.minecraft.entity.EntityType,int,int,int)");
     }
 
     public MobSpawnInfo$Spawners() {
+        BehaviorProbe.record("net.minecraft.world.biome.MobSpawnInfo$Spawners.<init>", "<init>()");
     }
 }

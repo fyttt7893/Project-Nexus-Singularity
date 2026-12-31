@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.resources.sounds;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractTickableSoundInstance {
 
     public AbstractTickableSoundInstance(net.minecraft.sounds.SoundEvent p0, net.minecraft.sounds.SoundSource p1, net.minecraft.util.RandomSource p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.<init>", "<init>(net.minecraft.sounds.SoundEvent,net.minecraft.sounds.SoundSource,net.minecraft.util.RandomSource)");
     }
 
     public AbstractTickableSoundInstance() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.<init>", "<init>()");
     }
 
     public boolean canPlaySound() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.canPlaySound", "canPlaySound()");
         return false;
     }
 
     public float getVolume() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.getVolume", "getVolume()");
         return 0.0f;
     }
 
     public boolean m_7767_() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.m_7767_", "m_7767_()");
         return false;
     }
 
     public float m_7769_() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.AbstractTickableSoundInstance.m_7769_", "m_7769_()");
         return 0.0f;
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=3)
 package net.minecraft.world.level.dimension;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldDimension {
 
     public static net.minecraft.resources.ResourceKey b = null;
@@ -9,17 +11,20 @@ public class WorldDimension {
     public static net.minecraft.resources.ResourceKey d = null;
 
     public WorldDimension(net.minecraft.core.Holder p0, net.minecraft.world.level.chunk.ChunkGenerator p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.dimension.WorldDimension.<init>", "<init>(net.minecraft.core.Holder,net.minecraft.world.level.chunk.ChunkGenerator)");
     }
 
     public WorldDimension() {
+        BehaviorProbe.record("net.minecraft.world.level.dimension.WorldDimension.<init>", "<init>()");
     }
 
     public net.minecraft.world.level.chunk.ChunkGenerator b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.dimension.WorldDimension.b", "b()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkGenerator.class);
     }
 
     public net.minecraft.world.level.chunk.ChunkGenerator c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.dimension.WorldDimension.c", "c()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkGenerator.class);
     }
 }

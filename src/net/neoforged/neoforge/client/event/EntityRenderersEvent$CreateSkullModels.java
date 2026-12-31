@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRenderersEvent$CreateSkullModels {
 
     public net.minecraft.client.model.geom.EntityModelSet getEntityModelSet() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$CreateSkullModels.getEntityModelSet", "getEntityModelSet()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.EntityModelSet.class);
     }
 
     public void registerSkullModel(net.minecraft.world.level.block.SkullBlock$Type p0, net.minecraft.client.model.SkullModelBase p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$CreateSkullModels.registerSkullModel", "registerSkullModel(net.minecraft.world.level.block.SkullBlock$Type,net.minecraft.client.model.SkullModelBase)");
     }
 }

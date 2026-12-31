@@ -2,17 +2,20 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldGenerator {
 
     public WorldGenerator() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenerator.<init>", "<init>()");
     }
 
     public WorldGenerator(boolean p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenerator.<init>", "<init>(boolean)");
     }
 
     public boolean func_180709_b(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenerator.func_180709_b", "func_180709_b(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

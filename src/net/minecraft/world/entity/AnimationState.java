@@ -2,39 +2,50 @@
 // 判定: class (kind=2, ctors=1, methods=9, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AnimationState {
 
     public AnimationState() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.<init>", "<init>()");
     }
 
     public boolean isStarted() {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.isStarted", "isStarted()");
         return false;
     }
 
     public void m_216973_() {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216973_", "m_216973_()");
     }
 
     public void m_216974_(float p0, float p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216974_", "m_216974_(float,float)");
     }
 
     public void m_216977_(int p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216977_", "m_216977_(int)");
     }
 
     public void m_216979_(java.util.function.Consumer p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216979_", "m_216979_(java.util.function.Consumer)");
     }
 
     public long m_216981_() {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216981_", "m_216981_()");
         return 0L;
     }
 
     public boolean m_216984_() {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.m_216984_", "m_216984_()");
         return false;
     }
 
     public void start(int p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.start", "start(int)");
     }
 
     public void stop() {
+        BehaviorProbe.record("net.minecraft.world.entity.AnimationState.stop", "stop()");
     }
 }

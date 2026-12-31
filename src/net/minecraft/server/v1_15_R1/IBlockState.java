@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IBlockState {
 
     public java.lang.String a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.IBlockState.a", "a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.util.Collection getValues() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.IBlockState.getValues", "getValues()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.levelgen.structure;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructurePiece {
 
     public StructurePiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, int p1, net.minecraft.world.level.levelgen.structure.BoundingBox p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructurePiece.<init>", "<init>(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,int,net.minecraft.world.level.levelgen.structure.BoundingBox)");
     }
 
     public StructurePiece() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.StructurePiece.<init>", "<init>()");
     }
 }

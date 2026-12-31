@@ -2,23 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModContainer {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addConfig(net.minecraftforge.fml.config.ModConfig p0) {
+        __nexus_items.add(p0);
     }
 
     public java.util.Optional getCustomExtension(java.lang.Class p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.ModContainer.getCustomExtension", "getCustomExtension(java.lang.Class)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.lang.String getModId() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.ModContainer.getModId", "getModId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraftforge.forgespi.language.IModInfo getModInfo() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.ModContainer.getModInfo", "getModInfo()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.forgespi.language.IModInfo.class);
     }
 
     public void registerExtensionPoint(java.lang.Class p0, java.util.function.Supplier p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.ModContainer.registerExtensionPoint", "registerExtensionPoint(java.lang.Class,java.util.function.Supplier)");
     }
 }

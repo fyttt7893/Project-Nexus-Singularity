@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.event.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEvent$BreakEvent {
+    private int __nexus_expToDrop;
 
     public int getExpToDrop() {
-        return 0;
+        return __nexus_expToDrop;
     }
 
     public net.minecraft.entity.player.EntityPlayer getPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.world.BlockEvent$BreakEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.EntityPlayer.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.world.BlockEvent$BreakEvent.setCanceled", "setCanceled(boolean)");
     }
 
     public void setExpToDrop(int p0) {
+        __nexus_expToDrop = p0;
     }
 }

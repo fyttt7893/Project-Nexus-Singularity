@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=7)
 package net.minecraft.world.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeModifier$Operation {
 
     public static net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation ADDITION = null;
@@ -13,10 +15,12 @@ public class AttributeModifier$Operation {
     public static net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation MULTIPLY_TOTAL = null;
 
     public int id() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.id", "id()");
         return 0;
     }
 
     public int m_22235_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation.m_22235_", "m_22235_()");
         return 0;
     }
 }

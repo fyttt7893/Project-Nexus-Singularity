@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BeehiveBlockEntity {
 
     public int getOccupantCount() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BeehiveBlockEntity.getOccupantCount", "getOccupantCount()");
         return 0;
     }
 
     public boolean isFull() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BeehiveBlockEntity.isFull", "isFull()");
         return false;
     }
 
     public boolean m_58775_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BeehiveBlockEntity.m_58775_", "m_58775_()");
         return false;
     }
 
     public int m_58776_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BeehiveBlockEntity.m_58776_", "m_58776_()");
         return 0;
     }
 }

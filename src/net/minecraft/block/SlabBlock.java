@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlabBlock {
 
     public SlabBlock(net.minecraft.block.AbstractBlock$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.SlabBlock.<init>", "<init>(net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public SlabBlock() {
+        BehaviorProbe.record("net.minecraft.block.SlabBlock.<init>", "<init>()");
     }
 
     public boolean func_189539_a(net.minecraft.block.BlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, int p3, int p4) {
+        BehaviorProbe.record("net.minecraft.block.SlabBlock.func_189539_a", "func_189539_a(net.minecraft.block.BlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,int,int)");
         return false;
     }
 
     public void func_196243_a(net.minecraft.block.BlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.BlockState p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.block.SlabBlock.func_196243_a", "func_196243_a(net.minecraft.block.BlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,boolean)");
     }
 }

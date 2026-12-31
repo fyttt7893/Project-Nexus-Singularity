@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=6, fields=3)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Mirror {
     FRONT_BACK,
     LEFT_RIGHT,
@@ -9,10 +11,12 @@ public enum Mirror {
 
 
     public net.minecraft.util.Rotation func_185800_a(net.minecraft.util.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Mirror.func_185800_a", "func_185800_a(net.minecraft.util.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Rotation.class);
     }
 
     public net.minecraft.util.Direction func_185803_b(net.minecraft.util.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Mirror.func_185803_b", "func_185803_b(net.minecraft.util.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 }

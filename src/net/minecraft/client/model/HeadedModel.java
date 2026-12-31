@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HeadedModel {
 
     public net.minecraft.client.model.geom.ModelPart getHead() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.HeadedModel.getHead", "getHead()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 
     public net.minecraft.client.model.geom.ModelPart m_5585_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.HeadedModel.m_5585_", "m_5585_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 }

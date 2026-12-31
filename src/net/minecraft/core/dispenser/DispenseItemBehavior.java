@@ -2,16 +2,20 @@
 // 判定: interface (kind=1, ctors=0, methods=3, fields=2)
 package net.minecraft.core.dispenser;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface DispenseItemBehavior {
 
     public static net.minecraft.core.dispenser.DispenseItemBehavior NOOP = null;
     public static net.minecraft.core.dispenser.DispenseItemBehavior f_123393_ = null;
 
     default net.minecraft.world.item.ItemStack dispense(net.minecraft.core.dispenser.BlockSource p0, net.minecraft.world.item.ItemStack p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.dispenser.DispenseItemBehavior.dispense", "dispense(net.minecraft.core.dispenser.BlockSource,net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     default net.minecraft.world.item.ItemStack m_6115_(net.minecraft.core.BlockSource p0, net.minecraft.world.item.ItemStack p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.dispenser.DispenseItemBehavior.m_6115_", "m_6115_(net.minecraft.core.BlockSource,net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

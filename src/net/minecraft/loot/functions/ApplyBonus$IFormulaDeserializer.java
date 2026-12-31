@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ApplyBonus$IFormulaDeserializer {
 
     public net.minecraft.loot.functions.ApplyBonus$IFormula deserialize(com.google.gson.JsonObject p0, com.google.gson.JsonDeserializationContext p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.loot.functions.ApplyBonus$IFormulaDeserializer.deserialize", "deserialize(com.google.gson.JsonObject,com.google.gson.JsonDeserializationContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.loot.functions.ApplyBonus$IFormula.class);
     }
 }

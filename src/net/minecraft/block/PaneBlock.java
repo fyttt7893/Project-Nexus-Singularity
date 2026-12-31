@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PaneBlock {
 
     public PaneBlock(net.minecraft.block.AbstractBlock$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.PaneBlock.<init>", "<init>(net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public PaneBlock() {
+        BehaviorProbe.record("net.minecraft.block.PaneBlock.<init>", "<init>()");
     }
 
     public boolean func_200122_a(net.minecraft.block.BlockState p0, net.minecraft.block.BlockState p1, net.minecraft.util.Direction p2) {
+        BehaviorProbe.record("net.minecraft.block.PaneBlock.func_200122_a", "func_200122_a(net.minecraft.block.BlockState,net.minecraft.block.BlockState,net.minecraft.util.Direction)");
         return false;
     }
 }

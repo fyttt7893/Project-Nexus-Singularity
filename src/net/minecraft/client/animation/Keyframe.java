@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Keyframe {
 
     public Keyframe(float p0, org.joml.Vector3f p1, net.minecraft.client.animation.AnimationChannel$Interpolation p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.animation.Keyframe.<init>", "<init>(float,org.joml.Vector3f,net.minecraft.client.animation.AnimationChannel$Interpolation)");
     }
 
     public Keyframe() {
+        BehaviorProbe.record("net.minecraft.client.animation.Keyframe.<init>", "<init>()");
     }
 
     public float f_232283_() {
+        BehaviorProbe.record("net.minecraft.client.animation.Keyframe.f_232283_", "f_232283_()");
         return 0.0f;
     }
 
     public net.minecraft.client.animation.AnimationChannel$Interpolation f_232285_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.Keyframe.f_232285_", "f_232285_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.animation.AnimationChannel$Interpolation.class);
     }
 }

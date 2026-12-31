@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntity {
 
     public void load(net.minecraft.server.v1_14_R1.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.TileEntity.load", "load(net.minecraft.server.v1_14_R1.NBTTagCompound)");
     }
 
     public net.minecraft.server.v1_14_R1.NBTTagCompound save(net.minecraft.server.v1_14_R1.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.TileEntity.save", "save(net.minecraft.server.v1_14_R1.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.NBTTagCompound.class);
     }
 }

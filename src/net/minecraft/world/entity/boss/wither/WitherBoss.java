@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.boss.wither;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WitherBoss {
 
     public boolean isPowered() {
+        BehaviorProbe.record("net.minecraft.world.entity.boss.wither.WitherBoss.isPowered", "isPowered()");
         return false;
     }
 
     public boolean m_7090_() {
+        BehaviorProbe.record("net.minecraft.world.entity.boss.wither.WitherBoss.m_7090_", "m_7090_()");
         return false;
     }
 }

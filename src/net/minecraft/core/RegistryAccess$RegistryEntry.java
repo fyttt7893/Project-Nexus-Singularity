@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryAccess$RegistryEntry {
 
     public net.minecraft.core.Registry f_206234_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryAccess$RegistryEntry.f_206234_", "f_206234_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Registry.class);
     }
 }

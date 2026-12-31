@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseCommandBlock {
+    private java.lang.String __nexus_command;
 
     public java.lang.String getCommand() {
-        return null;
+        return __nexus_command;
     }
 
     public java.lang.String m_45438_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.BaseCommandBlock.m_45438_", "m_45438_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void m_6590_(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.world.level.BaseCommandBlock.m_6590_", "m_6590_(java.lang.String)");
     }
 
     public void setCommand(java.lang.String p0) {
+        __nexus_command = p0;
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PostChain {
 
     public java.lang.String m_110022_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.PostChain.m_110022_", "m_110022_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

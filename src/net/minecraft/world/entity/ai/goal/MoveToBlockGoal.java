@@ -2,57 +2,72 @@
 // 判定: class (kind=2, ctors=2, methods=12, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MoveToBlockGoal {
 
     public MoveToBlockGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double,int)");
     }
 
     public MoveToBlockGoal(net.minecraft.world.entity.PathfinderMob p0, double p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,double,int,int)");
     }
 
     public MoveToBlockGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.<init>", "<init>()");
     }
 
     public double acceptedDistance() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.acceptedDistance", "acceptedDistance()");
         return 0.0d;
     }
 
     public boolean canUse() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.canUse", "canUse()");
         return false;
     }
 
     public net.minecraft.core.BlockPos getMoveToTarget() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.getMoveToTarget", "getMoveToTarget()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public void m_8037_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.m_8037_", "m_8037_()");
     }
 
     public void m_8041_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.m_8041_", "m_8041_()");
     }
 
     public double m_8052_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.m_8052_", "m_8052_()");
         return 0.0d;
     }
 
     public void m_8056_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.m_8056_", "m_8056_()");
     }
 
     public void moveMobToBlock() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.moveMobToBlock", "moveMobToBlock()");
     }
 
     public boolean shouldRecalculatePath() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.shouldRecalculatePath", "shouldRecalculatePath()");
         return false;
     }
 
     public void start() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.start", "start()");
     }
 
     public void stop() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.stop", "stop()");
     }
 
     public void tick() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.MoveToBlockGoal.tick", "tick()");
     }
 }

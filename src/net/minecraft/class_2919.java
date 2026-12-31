@@ -2,24 +2,29 @@
 // 判定: class (kind=2, ctors=2, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2919 {
 
     public class_2919() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2919.<init>", "<init>()");
     }
 
     public class_2919(net.minecraft.class_5819 p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2919.<init>", "<init>(net.minecraft.class_5819)");
     }
 
     public java.util.Random method_12662(int p0, int p1, long p2, long p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2919.method_12662", "method_12662(int,int,long,long)");
+        return BehaviorProbe.typedDefault(java.util.Random.class);
     }
 
     public void method_33650(int p0) {
+        BehaviorProbe.record("net.minecraft.class_2919.method_33650", "method_33650(int)");
     }
 
     public int method_43054() {
+        BehaviorProbe.record("net.minecraft.class_2919.method_43054", "method_43054()");
         return 0;
     }
 }

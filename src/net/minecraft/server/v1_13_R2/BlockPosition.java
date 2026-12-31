@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockPosition {
 
     public BlockPosition(int p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.<init>", "<init>(int,int,int)");
     }
 
     public BlockPosition() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.<init>", "<init>()");
     }
 
     public int getX() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.getX", "getX()");
         return 0;
     }
 
     public int getY() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.getY", "getY()");
         return 0;
     }
 
     public int getZ() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.getZ", "getZ()");
         return 0;
     }
 
     public net.minecraft.server.v1_13_R2.BlockPosition shift(net.minecraft.server.v1_13_R2.EnumDirection p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockPosition.shift", "shift(net.minecraft.server.v1_13_R2.EnumDirection)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.BlockPosition.class);
     }
 }

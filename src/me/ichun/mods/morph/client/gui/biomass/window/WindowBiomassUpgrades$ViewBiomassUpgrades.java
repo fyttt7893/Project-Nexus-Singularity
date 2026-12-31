@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowBiomassUpgrades$ViewBiomassUpgrades {
 
     public WindowBiomassUpgrades$ViewBiomassUpgrades(me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades$ViewBiomassUpgrades.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades)");
     }
 
     public WindowBiomassUpgrades$ViewBiomassUpgrades() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades$ViewBiomassUpgrades.<init>", "<init>()");
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagLongArray {
 
     public NBTTagLongArray(long[] p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagLongArray.<init>", "<init>(long[])");
     }
 
     public NBTTagLongArray() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagLongArray.<init>", "<init>()");
     }
 
     public long[] d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagLongArray.d", "d()");
+        return BehaviorProbe.typedDefault(long[].class);
     }
 }

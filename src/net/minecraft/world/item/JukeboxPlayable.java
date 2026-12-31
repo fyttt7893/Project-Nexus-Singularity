@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class JukeboxPlayable {
 
     public JukeboxPlayable(net.minecraft.world.item.EitherHolder p0, boolean p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.JukeboxPlayable.<init>", "<init>(net.minecraft.world.item.EitherHolder,boolean)");
     }
 
     public JukeboxPlayable() {
+        BehaviorProbe.record("net.minecraft.world.item.JukeboxPlayable.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.EitherHolder song() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.JukeboxPlayable.song", "song()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.EitherHolder.class);
     }
 }

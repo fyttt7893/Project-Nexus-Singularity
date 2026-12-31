@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerInteractEntityEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.inventory.EquipmentSlot getHand() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerInteractEntityEvent.getHand", "getHand()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.EquipmentSlot.class);
     }
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerInteractEntityEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public org.bukkit.entity.Entity getRightClicked() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerInteractEntityEvent.getRightClicked", "getRightClicked()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
     }
 
     public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

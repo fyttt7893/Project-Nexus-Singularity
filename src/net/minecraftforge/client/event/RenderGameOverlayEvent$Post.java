@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGameOverlayEvent$Post {
 
     public com.mojang.blaze3d.matrix.MatrixStack getMatrixStack() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Post.getMatrixStack", "getMatrixStack()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.matrix.MatrixStack.class);
     }
 
     public float getPartialTicks() {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Post.getPartialTicks", "getPartialTicks()");
         return 0.0f;
     }
 
     public net.minecraftforge.client.event.RenderGameOverlayEvent$ElementType getType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Post.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.event.RenderGameOverlayEvent$ElementType.class);
     }
 
     public net.minecraft.client.MainWindow getWindow() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGameOverlayEvent$Post.getWindow", "getWindow()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.MainWindow.class);
     }
 }

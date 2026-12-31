@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.fml.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ObfuscationReflectionHelper {
 
     public java.lang.reflect.Field findField(java.lang.Class p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.util.ObfuscationReflectionHelper.findField", "findField(java.lang.Class,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.reflect.Field.class);
     }
 
     public java.lang.Object getPrivateValue(java.lang.Class p0, java.lang.Object p1, java.lang.String p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.util.ObfuscationReflectionHelper.getPrivateValue", "getPrivateValue(java.lang.Class,java.lang.Object,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntityStructure {
 
     public TileEntityStructure(net.minecraft.core.BlockPosition p0, net.minecraft.world.level.block.state.IBlockData p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.TileEntityStructure.<init>", "<init>(net.minecraft.core.BlockPosition,net.minecraft.world.level.block.state.IBlockData)");
     }
 
     public TileEntityStructure() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.TileEntityStructure.<init>", "<init>()");
     }
 
     public void a(net.minecraft.world.level.World p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.TileEntityStructure.a", "a(net.minecraft.world.level.World)");
     }
 }

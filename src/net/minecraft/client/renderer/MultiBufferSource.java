@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultiBufferSource {
 
     public com.mojang.blaze3d.vertex.VertexConsumer getBuffer(net.minecraft.client.renderer.RenderType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.MultiBufferSource.getBuffer", "getBuffer(net.minecraft.client.renderer.RenderType)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 
     public net.minecraft.client.renderer.MultiBufferSource$BufferSource m_109898_(com.mojang.blaze3d.vertex.BufferBuilder p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.MultiBufferSource.m_109898_", "m_109898_(com.mojang.blaze3d.vertex.BufferBuilder)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.MultiBufferSource$BufferSource.class);
     }
 
     public com.mojang.blaze3d.vertex.VertexConsumer m_6299_(net.minecraft.client.renderer.RenderType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.MultiBufferSource.m_6299_", "m_6299_(net.minecraft.client.renderer.RenderType)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.VertexConsumer.class);
     }
 }

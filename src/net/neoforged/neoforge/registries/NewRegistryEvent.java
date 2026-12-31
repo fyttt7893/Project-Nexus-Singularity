@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NewRegistryEvent {
 
     public void register(net.minecraft.core.Registry p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.NewRegistryEvent.register", "register(net.minecraft.core.Registry)");
     }
 }

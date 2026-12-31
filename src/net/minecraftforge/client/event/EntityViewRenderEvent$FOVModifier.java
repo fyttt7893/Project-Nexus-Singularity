@@ -3,11 +3,13 @@
 package net.minecraftforge.client.event;
 
 public class EntityViewRenderEvent$FOVModifier {
+    private float __nexus_fOV;
 
     public float getFOV() {
-        return 0.0f;
+        return __nexus_fOV;
     }
 
     public void setFOV(float p0) {
+        __nexus_fOV = p0;
     }
 }

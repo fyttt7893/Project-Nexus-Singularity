@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2303 {
 
     public class_2303(com.mojang.brigadier.StringReader p0, boolean p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2303.<init>", "<init>(com.mojang.brigadier.StringReader,boolean)");
     }
 
     public class_2303() {
+        BehaviorProbe.record("net.minecraft.class_2303.<init>", "<init>()");
     }
 
     public net.minecraft.class_2300 method_9882() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2303.method_9882", "method_9882()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2300.class);
     }
 }

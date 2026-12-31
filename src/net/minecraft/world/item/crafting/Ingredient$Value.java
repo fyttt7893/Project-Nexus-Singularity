@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Ingredient$Value {
 
     public java.util.Collection getItems() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$Value.getItems", "getItems()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public java.util.Collection m_6223_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$Value.m_6223_", "m_6223_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public com.google.gson.JsonObject m_6544_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$Value.m_6544_", "m_6544_()");
+        return BehaviorProbe.typedDefault(com.google.gson.JsonObject.class);
     }
 }

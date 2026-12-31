@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBuilder$ElementBuilder$FaceBuilder {
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder end() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.end", "end()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder texture(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.texture", "texture(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder uvs(float p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.uvs", "uvs(float,float,float,float)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.ModelBuilder$ElementBuilder$FaceBuilder.class);
     }
 }

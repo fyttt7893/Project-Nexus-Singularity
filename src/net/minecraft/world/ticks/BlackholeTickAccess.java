@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.ticks;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlackholeTickAccess {
 
     public net.minecraft.world.ticks.TickContainerAccess emptyContainer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.BlackholeTickAccess.emptyContainer", "emptyContainer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.ticks.TickContainerAccess.class);
     }
 
     public net.minecraft.world.ticks.TickContainerAccess m_193144_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ticks.BlackholeTickAccess.m_193144_", "m_193144_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.ticks.TickContainerAccess.class);
     }
 }

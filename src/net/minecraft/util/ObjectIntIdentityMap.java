@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ObjectIntIdentityMap {
 
     public java.lang.Object func_148745_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ObjectIntIdentityMap.func_148745_a", "func_148745_a(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

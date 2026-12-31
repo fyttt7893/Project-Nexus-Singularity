@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkPos {
 
     public ChunkPos(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.ChunkPos.<init>", "<init>(int,int)");
     }
 
     public ChunkPos(net.minecraft.util.math.BlockPos p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.ChunkPos.<init>", "<init>(net.minecraft.util.math.BlockPos)");
     }
 
     public ChunkPos() {
+        BehaviorProbe.record("net.minecraft.util.math.ChunkPos.<init>", "<init>()");
     }
 }

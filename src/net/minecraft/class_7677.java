@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_7677 {
 
     public net.minecraft.class_7677 method_45252(java.lang.String p0, com.mojang.serialization.Codec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_7677.method_45252", "method_45252(java.lang.String,com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_7677.class);
     }
 }

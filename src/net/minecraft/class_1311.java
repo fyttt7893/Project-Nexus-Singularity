@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=10, fields=5)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum class_1311 {
     field_24460,
     field_6294,
@@ -11,30 +13,37 @@ public enum class_1311 {
 
 
     public java.lang.String method_15434() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1311.method_15434", "method_15434()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_1311 method_28307(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1311.method_28307", "method_28307(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1311.class);
     }
 
     public java.lang.String method_6133() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1311.method_6133", "method_6133()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int method_6134() {
+        BehaviorProbe.record("net.minecraft.class_1311.method_6134", "method_6134()");
         return 0;
     }
 
     public boolean method_6135() {
+        BehaviorProbe.record("net.minecraft.class_1311.method_6135", "method_6135()");
         return false;
     }
 
     public boolean method_6136() {
+        BehaviorProbe.record("net.minecraft.class_1311.method_6136", "method_6136()");
         return false;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1311.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockLiquid {
 
     public static net.minecraft.block.properties.PropertyInteger field_176367_b = null;
 
     public float func_149801_b(int p0) {
+        BehaviorProbe.record("net.minecraft.block.BlockLiquid.func_149801_b", "func_149801_b(int)");
         return 0.0f;
     }
 }

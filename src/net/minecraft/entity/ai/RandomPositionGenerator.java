@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomPositionGenerator {
 
     public net.minecraft.util.math.Vec3d func_191377_b(net.minecraft.entity.EntityCreature p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.RandomPositionGenerator.func_191377_b", "func_191377_b(net.minecraft.entity.EntityCreature,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public net.minecraft.util.math.vector.Vector3d func_75461_b(net.minecraft.entity.CreatureEntity p0, int p1, int p2, net.minecraft.util.math.vector.Vector3d p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.RandomPositionGenerator.func_75461_b", "func_75461_b(net.minecraft.entity.CreatureEntity,int,int,net.minecraft.util.math.vector.Vector3d)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public net.minecraft.util.math.Vec3d func_75461_b(net.minecraft.entity.EntityCreature p0, int p1, int p2, net.minecraft.util.math.Vec3d p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.RandomPositionGenerator.func_75461_b", "func_75461_b(net.minecraft.entity.EntityCreature,int,int,net.minecraft.util.math.Vec3d)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public net.minecraft.util.math.Vec3d func_75463_a(net.minecraft.entity.EntityCreature p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.RandomPositionGenerator.func_75463_a", "func_75463_a(net.minecraft.entity.EntityCreature,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 }

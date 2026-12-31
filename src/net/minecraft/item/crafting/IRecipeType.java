@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IRecipeType {
 
     public static net.minecraft.item.crafting.IRecipeType field_222149_a = null;
     public static net.minecraft.item.crafting.IRecipeType field_222150_b = null;
 
     public net.minecraft.item.crafting.IRecipeType func_222147_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.crafting.IRecipeType.func_222147_a", "func_222147_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.crafting.IRecipeType.class);
     }
 }

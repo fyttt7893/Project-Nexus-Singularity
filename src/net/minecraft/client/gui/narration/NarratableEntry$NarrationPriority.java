@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=3)
 package net.minecraft.client.gui.narration;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NarratableEntry$NarrationPriority {
 
     public static net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority FOCUSED = null;
     public static net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority HOVERED = null;
     public static net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority NONE = null;
 
-    public boolean m_169123_() {
+    public boolean isTerminal() {
+        BehaviorProbe.record("net.minecraft.client.gui.narration.NarratableEntry$NarrationPriority.isTerminal", "isTerminal()");
         return false;
     }
 }

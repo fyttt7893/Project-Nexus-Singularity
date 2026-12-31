@@ -2,93 +2,117 @@
 // 判定: class (kind=3, ctors=0, methods=22, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LevelReader {
 
     public net.minecraft.world.level.dimension.DimensionType dimensionType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.dimensionType", "dimensionType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.dimension.DimensionType.class);
     }
 
     public net.minecraft.core.Holder getBiome(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getBiome", "getBiome(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getBlockEntity", "getBlockEntity(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getBlockState(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getBlockState", "getBlockState(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.chunk.ChunkAccess getChunk(int p0, int p1, net.minecraft.world.level.chunk.status.ChunkStatus p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getChunk", "getChunk(int,int,net.minecraft.world.level.chunk.status.ChunkStatus)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkAccess.class);
     }
 
     public net.minecraft.world.level.chunk.ChunkAccess getChunk(int p0, int p1, net.minecraft.world.level.chunk.status.ChunkStatus p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getChunk", "getChunk(int,int,net.minecraft.world.level.chunk.status.ChunkStatus,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkAccess.class);
     }
 
     public int getMaxLocalRawBrightness(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getMaxLocalRawBrightness", "getMaxLocalRawBrightness(net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public boolean hasChunkAt(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.hasChunkAt", "hasChunkAt(net.minecraft.core.BlockPos)");
         return false;
     }
 
     public boolean isClientSide() {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.isClientSide", "isClientSide()");
         return false;
     }
 
     public boolean isEmptyBlock(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.isEmptyBlock", "isEmptyBlock(net.minecraft.core.BlockPos)");
         return false;
     }
 
     public net.minecraft.core.Holder m_204166_(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_204166_", "m_204166_(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public int m_46803_(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46803_", "m_46803_(net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public boolean m_46805_(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46805_", "m_46805_(net.minecraft.core.BlockPos)");
         return false;
     }
 
     public net.minecraft.world.level.chunk.ChunkAccess m_46819_(int p0, int p1, net.minecraft.world.level.chunk.ChunkStatus p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46819_", "m_46819_(int,int,net.minecraft.world.level.chunk.ChunkStatus)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkAccess.class);
     }
 
     public boolean m_46859_(net.minecraft.core.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46859_", "m_46859_(net.minecraft.core.BlockPos)");
         return false;
     }
 
     public boolean m_5776_() {
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_5776_", "m_5776_()");
         return false;
     }
 
     public net.minecraft.world.level.dimension.DimensionType m_6042_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_6042_", "m_6042_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.dimension.DimensionType.class);
     }
 
     public net.minecraft.world.level.chunk.ChunkAccess m_6522_(int p0, int p1, net.minecraft.world.level.chunk.ChunkStatus p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_6522_", "m_6522_(int,int,net.minecraft.world.level.chunk.ChunkStatus,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.chunk.ChunkAccess.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity m_7702_(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_7702_", "m_7702_(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_8055_(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_8055_", "m_8055_(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.core.RegistryAccess m_9598_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_9598_", "m_9598_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.RegistryAccess.class);
     }
 
     public net.minecraft.core.RegistryAccess registryAccess() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.LevelReader.registryAccess", "registryAccess()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.RegistryAccess.class);
     }
 }

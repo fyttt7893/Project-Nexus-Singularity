@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.ai.behavior;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTracker {
 
     public EntityTracker(net.minecraft.world.entity.Entity p0, boolean p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.EntityTracker.<init>", "<init>(net.minecraft.world.entity.Entity,boolean)");
     }
 
     public EntityTracker() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.EntityTracker.<init>", "<init>()");
     }
 }

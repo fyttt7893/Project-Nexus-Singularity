@@ -2,17 +2,23 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.ticks;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LevelTicks {
 
     public void clearArea(net.minecraft.world.level.levelgen.structure.BoundingBox p0) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelTicks.clearArea", "clearArea(net.minecraft.world.level.levelgen.structure.BoundingBox)");
     }
 
     public void copyArea(net.minecraft.world.level.levelgen.structure.BoundingBox p0, net.minecraft.core.Vec3i p1) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelTicks.copyArea", "copyArea(net.minecraft.world.level.levelgen.structure.BoundingBox,net.minecraft.core.Vec3i)");
     }
 
     public void m_193234_(net.minecraft.world.level.levelgen.structure.BoundingBox p0) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelTicks.m_193234_", "m_193234_(net.minecraft.world.level.levelgen.structure.BoundingBox)");
     }
 
     public void m_193242_(net.minecraft.world.level.levelgen.structure.BoundingBox p0, net.minecraft.core.Vec3i p1) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelTicks.m_193242_", "m_193242_(net.minecraft.world.level.levelgen.structure.BoundingBox,net.minecraft.core.Vec3i)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RangedWrapper {
 
     public RangedWrapper(net.minecraftforge.items.IItemHandlerModifiable p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RangedWrapper.<init>", "<init>(net.minecraftforge.items.IItemHandlerModifiable,int,int)");
     }
 
     public RangedWrapper() {
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RangedWrapper.<init>", "<init>()");
     }
 }

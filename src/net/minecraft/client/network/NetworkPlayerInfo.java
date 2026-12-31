@@ -2,26 +2,33 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetworkPlayerInfo {
 
     public NetworkPlayerInfo(com.mojang.authlib.GameProfile p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.<init>", "<init>(com.mojang.authlib.GameProfile)");
     }
 
     public NetworkPlayerInfo() {
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.<init>", "<init>()");
     }
 
     public void func_178838_a(int p0) {
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.func_178838_a", "func_178838_a(int)");
     }
 
     public void func_178839_a(net.minecraft.world.GameType p0) {
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.func_178839_a", "func_178839_a(net.minecraft.world.GameType)");
     }
 
     public net.minecraft.world.GameType func_178848_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.func_178848_b", "func_178848_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.GameType.class);
     }
 
     public int func_178853_c() {
+        BehaviorProbe.record("net.minecraft.client.network.NetworkPlayerInfo.func_178853_c", "func_178853_c()");
         return 0;
     }
 }

@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=1)
 package net.minecraftforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderTypeGroup {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static net.minecraftforge.client.RenderTypeGroup EMPTY = null;
 
     public net.minecraft.client.renderer.RenderType block() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.RenderTypeGroup.block", "block()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType entity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.RenderTypeGroup.entity", "entity()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public net.minecraft.client.renderer.RenderType entityFabulous() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.RenderTypeGroup.entityFabulous", "entityFabulous()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 }

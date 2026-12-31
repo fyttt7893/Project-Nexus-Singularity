@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.neoforged.neoforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeWrapper {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public RecipeWrapper(net.neoforged.neoforge.items.IItemHandler p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.RecipeWrapper.<init>", "<init>(net.neoforged.neoforge.items.IItemHandler)");
     }
 
     public RecipeWrapper() {
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.RecipeWrapper.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.wrapper.RecipeWrapper.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 }

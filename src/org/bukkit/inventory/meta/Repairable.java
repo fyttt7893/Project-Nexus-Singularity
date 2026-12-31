@@ -3,11 +3,13 @@
 package org.bukkit.inventory.meta;
 
 public class Repairable {
+    private int __nexus_repairCost;
 
     public int getRepairCost() {
-        return 0;
+        return __nexus_repairCost;
     }
 
     public void setRepairCost(int p0) {
+        __nexus_repairCost = p0;
     }
 }

@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RayTraceResult {
 
     public RayTraceResult(net.minecraft.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceResult.<init>", "<init>(net.minecraft.entity.Entity)");
     }
 
     public RayTraceResult() {
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceResult.<init>", "<init>()");
     }
 
     public net.minecraft.util.math.BlockPos func_178782_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceResult.func_178782_a", "func_178782_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.util.math.RayTraceResult$Type func_216346_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.RayTraceResult.func_216346_c", "func_216346_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.RayTraceResult$Type.class);
     }
 }

@@ -2,21 +2,26 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SkullBlock {
 
     public static net.minecraft.world.level.block.state.properties.IntegerProperty ROTATION = null;
     public static net.minecraft.world.level.block.state.properties.IntegerProperty f_56314_ = null;
 
     public SkullBlock(net.minecraft.world.level.block.SkullBlock$Type p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.SkullBlock.<init>", "<init>(net.minecraft.world.level.block.SkullBlock$Type,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public SkullBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SkullBlock.<init>", "<init>()");
     }
 
     public void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.SkullBlock.createBlockStateDefinition", "createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 
     public void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.SkullBlock.m_7926_", "m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 }

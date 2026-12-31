@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.model.obj;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ObjModel {
 
     public net.minecraft.client.resources.model.BakedModel bake(net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext p0, net.minecraft.client.resources.model.ModelBaker p1, java.util.function.Function p2, net.minecraft.client.resources.model.ModelState p3, net.minecraft.client.renderer.block.model.ItemOverrides p4) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.obj.ObjModel.bake", "bake(net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext,net.minecraft.client.resources.model.ModelBaker,java.util.function.Function,net.minecraft.client.resources.model.ModelState,net.minecraft.client.renderer.block.model.ItemOverrides)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.BakedModel.class);
     }
 
     public java.util.Set getRootComponentNames() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.obj.ObjModel.getRootComponentNames", "getRootComponentNames()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public void resolveParents(java.util.function.Function p0, net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.obj.ObjModel.resolveParents", "resolveParents(java.util.function.Function,net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext)");
     }
 }

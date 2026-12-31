@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SystemUtils {
 
     public long b() {
+        BehaviorProbe.record("net.minecraft.SystemUtils.b", "b()");
         return 0L;
     }
 
     public long c() {
+        BehaviorProbe.record("net.minecraft.SystemUtils.c", "c()");
         return 0L;
     }
 
     public long getMonotonicMillis() {
+        BehaviorProbe.record("net.minecraft.SystemUtils.getMonotonicMillis", "getMonotonicMillis()");
         return 0L;
     }
 }

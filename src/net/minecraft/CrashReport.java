@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CrashReport {
 
     public net.minecraft.CrashReport forThrowable(java.lang.Throwable p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.CrashReport.forThrowable", "forThrowable(java.lang.Throwable,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.CrashReport.class);
     }
 
     public net.minecraft.CrashReportCategory m_127514_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.CrashReport.m_127514_", "m_127514_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.CrashReportCategory.class);
     }
 
     public net.minecraft.CrashReport m_127521_(java.lang.Throwable p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.CrashReport.m_127521_", "m_127521_(java.lang.Throwable,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.CrashReport.class);
     }
 }

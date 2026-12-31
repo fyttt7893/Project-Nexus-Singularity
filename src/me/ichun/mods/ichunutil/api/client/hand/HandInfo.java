@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package me.ichun.mods.ichunutil.api.client.hand;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HandInfo {
 
     public net.minecraft.client.renderer.model.ModelRenderer[] getHandParts(net.minecraft.util.HandSide p0, net.minecraft.client.renderer.entity.model.EntityModel p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.api.client.hand.HandInfo.getHandParts", "getHandParts(net.minecraft.util.HandSide,net.minecraft.client.renderer.entity.model.EntityModel)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.ModelRenderer[].class);
     }
 
     public com.mojang.blaze3d.matrix.MatrixStack[] getPlacementCorrectors(net.minecraft.util.HandSide p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.api.client.hand.HandInfo.getPlacementCorrectors", "getPlacementCorrectors(net.minecraft.util.HandSide)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.matrix.MatrixStack[].class);
     }
 
     public boolean setup() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.api.client.hand.HandInfo.setup", "setup()");
         return false;
     }
 }

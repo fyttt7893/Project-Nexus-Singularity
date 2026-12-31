@@ -1,5 +1,7 @@
 package net.minecraftforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,6 +29,7 @@ public class RegisterEvent extends Event implements IModBusEvent {
     private final Map<String, Object> registered = new LinkedHashMap<>();
 
     public RegisterEvent() {
+        BehaviorProbe.record("net.minecraftforge.registries.RegisterEvent.<init>", "<init>()");
     }
 
     public static void addListener(Consumer<RegisterEvent> listener) {

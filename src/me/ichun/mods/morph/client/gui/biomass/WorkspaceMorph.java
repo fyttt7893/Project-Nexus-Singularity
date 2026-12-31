@@ -2,16 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package me.ichun.mods.morph.client.gui.biomass;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorkspaceMorph {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static java.text.DecimalFormat FORMATTER = null;
 
     public void func_238651_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph.func_238651_a_", "func_238651_a_(com.mojang.blaze3d.matrix.MatrixStack,int)");
     }
 
     public void removeWindow(me.ichun.mods.ichunutil.client.gui.bns.window.Window p0) {
+        __nexus_items.remove(p0);
     }
 
     public void setScene(me.ichun.mods.morph.client.gui.biomass.scene.Scene p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph.setScene", "setScene(me.ichun.mods.morph.client.gui.biomass.scene.Scene)");
     }
 }

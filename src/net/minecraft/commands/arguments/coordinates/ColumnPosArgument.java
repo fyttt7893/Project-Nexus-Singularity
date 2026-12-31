@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.commands.arguments.coordinates;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ColumnPosArgument {
 
     public net.minecraft.commands.arguments.coordinates.ColumnPosArgument columnPos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.coordinates.ColumnPosArgument.columnPos", "columnPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.coordinates.ColumnPosArgument.class);
     }
 
     public net.minecraft.server.level.ColumnPos getColumnPos(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.coordinates.ColumnPosArgument.getColumnPos", "getColumnPos(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.level.ColumnPos.class);
     }
 
     public net.minecraft.commands.arguments.coordinates.ColumnPosArgument m_118989_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.coordinates.ColumnPosArgument.m_118989_", "m_118989_()");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.coordinates.ColumnPosArgument.class);
     }
 
     public net.minecraft.server.level.ColumnPos m_118992_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.coordinates.ColumnPosArgument.m_118992_", "m_118992_(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.level.ColumnPos.class);
     }
 }

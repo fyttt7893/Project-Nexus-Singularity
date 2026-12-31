@@ -3,18 +3,22 @@
 package org.bukkit.entity;
 
 public class Chicken {
+    private org.bukkit.entity.Chicken$SoundVariant __nexus_soundVariant;
+    private org.bukkit.entity.Chicken$Variant __nexus_variant;
 
     public org.bukkit.entity.Chicken$SoundVariant getSoundVariant() {
-        return null;
+        return __nexus_soundVariant;
     }
 
     public org.bukkit.entity.Chicken$Variant getVariant() {
-        return null;
+        return __nexus_variant;
     }
 
     public void setSoundVariant(org.bukkit.entity.Chicken$SoundVariant p0) {
+        __nexus_soundVariant = p0;
     }
 
     public void setVariant(org.bukkit.entity.Chicken$Variant p0) {
+        __nexus_variant = p0;
     }
 }

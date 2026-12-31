@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package com.destroystokyo.paper.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRemoveFromWorldEvent {
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.event.entity.EntityRemoveFromWorldEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 }

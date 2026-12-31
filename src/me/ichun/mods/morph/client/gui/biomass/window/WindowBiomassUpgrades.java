@@ -2,46 +2,58 @@
 // 判定: class (kind=2, ctors=1, methods=9, fields=0)
 package me.ichun.mods.morph.client.gui.biomass.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowBiomassUpgrades {
 
     public WindowBiomassUpgrades(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.WorkspaceMorph)");
     }
 
     public WindowBiomassUpgrades() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableBringToFront() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.disableBringToFront", "disableBringToFront()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDockingEntirely() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.disableDockingEntirely", "disableDockingEntirely()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDrag() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.disableDrag", "disableDrag()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableDragResize() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.disableDragResize", "disableDragResize()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Window disableTitle() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.disableTitle", "disableTitle()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Window.class);
     }
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.init", "init()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setId(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.setId", "setId(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public void setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.WindowBiomassUpgrades.setView", "setView(me.ichun.mods.ichunutil.client.gui.bns.window.view.View)");
     }
 }

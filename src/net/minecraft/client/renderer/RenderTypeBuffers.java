@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderTypeBuffers {
 
     public net.minecraft.client.renderer.IRenderTypeBuffer$Impl func_228487_b_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderTypeBuffers.func_228487_b_", "func_228487_b_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.IRenderTypeBuffer$Impl.class);
     }
 
     public net.minecraft.client.renderer.IRenderTypeBuffer$Impl func_228489_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderTypeBuffers.func_228489_c_", "func_228489_c_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.IRenderTypeBuffer$Impl.class);
     }
 }

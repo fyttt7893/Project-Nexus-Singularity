@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=19)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MenuType {
 
     public static net.minecraft.world.inventory.MenuType GENERIC_9x1 = null;
@@ -25,17 +27,20 @@ public class MenuType {
     public static net.minecraft.world.inventory.MenuType f_39978_ = null;
 
     public MenuType(net.minecraft.world.inventory.MenuType$MenuSupplier p0, net.minecraft.world.flag.FeatureFlagSet p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.MenuType.<init>", "<init>(net.minecraft.world.inventory.MenuType$MenuSupplier,net.minecraft.world.flag.FeatureFlagSet)");
     }
 
     public MenuType() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MenuType.<init>", "<init>()");
     }
 
     public net.minecraft.world.inventory.AbstractContainerMenu create(int p0, net.minecraft.world.entity.player.Inventory p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MenuType.create", "create(int,net.minecraft.world.entity.player.Inventory)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.AbstractContainerMenu.class);
     }
 
     public net.minecraft.world.inventory.AbstractContainerMenu m_39985_(int p0, net.minecraft.world.entity.player.Inventory p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MenuType.m_39985_", "m_39985_(int,net.minecraft.world.entity.player.Inventory)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.AbstractContainerMenu.class);
     }
 }

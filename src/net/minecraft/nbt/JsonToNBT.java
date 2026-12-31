@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class JsonToNBT {
 
     public JsonToNBT(com.mojang.brigadier.StringReader p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.nbt.JsonToNBT.<init>", "<init>(com.mojang.brigadier.StringReader)");
     }
 
     public JsonToNBT() {
+        BehaviorProbe.record("net.minecraft.nbt.JsonToNBT.<init>", "<init>()");
     }
 
     public net.minecraft.nbt.CompoundNBT func_180713_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.JsonToNBT.func_180713_a", "func_180713_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public net.minecraft.nbt.CompoundNBT func_193593_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.JsonToNBT.func_193593_f", "func_193593_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public net.minecraft.nbt.INBT func_193610_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.JsonToNBT.func_193610_d", "func_193610_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.INBT.class);
     }
 }

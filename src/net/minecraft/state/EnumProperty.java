@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumProperty {
 
     public net.minecraft.state.EnumProperty func_177709_a(java.lang.String p0, java.lang.Class p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.EnumProperty.func_177709_a", "func_177709_a(java.lang.String,java.lang.Class)");
+        return BehaviorProbe.typedDefault(net.minecraft.state.EnumProperty.class);
     }
 }

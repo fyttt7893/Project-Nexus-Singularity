@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.hooks;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BasicEventHooks {
 
     public void firePlayerCraftingEvent(net.minecraft.entity.player.PlayerEntity p0, net.minecraft.item.ItemStack p1, net.minecraft.inventory.IInventory p2) {
+        BehaviorProbe.record("net.minecraftforge.fml.hooks.BasicEventHooks.firePlayerCraftingEvent", "firePlayerCraftingEvent(net.minecraft.entity.player.PlayerEntity,net.minecraft.item.ItemStack,net.minecraft.inventory.IInventory)");
     }
 }

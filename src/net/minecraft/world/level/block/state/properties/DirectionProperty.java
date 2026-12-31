@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DirectionProperty {
 
     public java.util.Collection getPossibleValues() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.DirectionProperty.getPossibleValues", "getPossibleValues()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public java.util.Collection m_6908_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.DirectionProperty.m_6908_", "m_6908_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

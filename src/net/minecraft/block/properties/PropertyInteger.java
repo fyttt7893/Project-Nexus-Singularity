@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PropertyInteger {
 
     public net.minecraft.block.properties.PropertyInteger func_177719_a(java.lang.String p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.properties.PropertyInteger.func_177719_a", "func_177719_a(java.lang.String,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.properties.PropertyInteger.class);
     }
 }

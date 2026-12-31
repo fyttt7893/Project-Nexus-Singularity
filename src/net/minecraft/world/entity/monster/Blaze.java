@@ -2,17 +2,23 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Blaze {
 
     public void m_146922_(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Blaze.m_146922_", "m_146922_(float)");
     }
 
     public void m_20343_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Blaze.m_20343_", "m_20343_(double,double,double)");
     }
 
     public void setPosRaw(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Blaze.setPosRaw", "setPosRaw(double,double,double)");
     }
 
     public void setYRot(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Blaze.setYRot", "setYRot(float)");
     }
 }

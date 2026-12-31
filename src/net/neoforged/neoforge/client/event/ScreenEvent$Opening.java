@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$Opening {
+    private net.minecraft.client.gui.screens.Screen __nexus_newScreen;
 
     public net.minecraft.client.gui.screens.Screen getCurrentScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Opening.getCurrentScreen", "getCurrentScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public net.minecraft.client.gui.screens.Screen getNewScreen() {
-        return null;
+        return __nexus_newScreen;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Opening.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Opening.setCanceled", "setCanceled(boolean)");
     }
 
     public void setNewScreen(net.minecraft.client.gui.screens.Screen p0) {
+        __nexus_newScreen = p0;
     }
 }

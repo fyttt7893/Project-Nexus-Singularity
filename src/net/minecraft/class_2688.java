@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2688 {
 
     public class_2688(java.lang.Object p0, com.google.common.collect.ImmutableMap p1, com.mojang.serialization.MapCodec p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2688.<init>", "<init>(java.lang.Object,com.google.common.collect.ImmutableMap,com.mojang.serialization.MapCodec)");
     }
 
     public class_2688() {
+        BehaviorProbe.record("net.minecraft.class_2688.<init>", "<init>()");
     }
 }

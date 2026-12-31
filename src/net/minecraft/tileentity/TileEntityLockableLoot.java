@@ -2,30 +2,38 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.tileentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntityLockableLoot {
 
     public TileEntityLockableLoot() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.<init>", "<init>()");
     }
 
     public void func_145836_u() {
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.func_145836_u", "func_145836_u()");
     }
 
     public void func_145839_a(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.func_145839_a", "func_145839_a(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public boolean func_145842_c(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.func_145842_c", "func_145842_c(int,int)");
         return false;
     }
 
     public void func_145843_s() {
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.func_145843_s", "func_145843_s()");
     }
 
     public net.minecraft.nbt.NBTTagCompound func_189515_b(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.func_189515_b", "func_189515_b(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 
     public java.lang.Object getCapability(net.minecraftforge.common.capabilities.Capability p0, net.minecraft.util.EnumFacing p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.tileentity.TileEntityLockableLoot.getCapability", "getCapability(net.minecraftforge.common.capabilities.Capability,net.minecraft.util.EnumFacing)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

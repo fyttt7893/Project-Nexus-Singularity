@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTeleportEvent {
 
     public EntityTeleportEvent(net.minecraft.world.entity.Entity p0, double p1, double p2, double p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityTeleportEvent.<init>", "<init>(net.minecraft.world.entity.Entity,double,double,double)");
     }
 
     public EntityTeleportEvent() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityTeleportEvent.<init>", "<init>()");
     }
 }

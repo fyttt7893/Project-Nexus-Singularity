@@ -2,9 +2,12 @@
 // 判定: interface (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.inventory.container;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface INamedContainerProvider {
 
     default net.minecraft.util.text.ITextComponent func_145748_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.container.INamedContainerProvider.func_145748_c_", "func_145748_c_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.ITextComponent.class);
     }
 }

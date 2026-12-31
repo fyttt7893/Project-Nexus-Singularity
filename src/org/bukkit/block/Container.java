@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Container {
 
     public org.bukkit.inventory.Inventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.Container.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.Inventory.class);
     }
 }

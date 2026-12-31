@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1869 {
 
     public int method_8150() {
+        BehaviorProbe.record("net.minecraft.class_1869.method_8150", "method_8150()");
         return 0;
     }
 
     public int method_8158() {
+        BehaviorProbe.record("net.minecraft.class_1869.method_8158", "method_8158()");
         return 0;
     }
 }

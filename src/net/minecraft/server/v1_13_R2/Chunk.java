@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Chunk {
 
     public net.minecraft.server.v1_13_R2.IBlockData getBlockData(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.Chunk.getBlockData", "getBlockData(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IBlockData.class);
     }
 
     public net.minecraft.server.v1_13_R2.ChunkSection[] getSections() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.Chunk.getSections", "getSections()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.ChunkSection[].class);
     }
 
     public net.minecraft.server.v1_13_R2.IBlockData getType(net.minecraft.server.v1_13_R2.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.Chunk.getType", "getType(net.minecraft.server.v1_13_R2.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IBlockData.class);
     }
 
     public net.minecraft.server.v1_13_R2.IBlockData setType(net.minecraft.server.v1_13_R2.BlockPosition p0, net.minecraft.server.v1_13_R2.IBlockData p1, boolean p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.Chunk.setType", "setType(net.minecraft.server.v1_13_R2.BlockPosition,net.minecraft.server.v1_13_R2.IBlockData,boolean,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IBlockData.class);
     }
 }

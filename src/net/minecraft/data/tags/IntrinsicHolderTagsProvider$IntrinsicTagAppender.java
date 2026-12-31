@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.data.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IntrinsicHolderTagsProvider$IntrinsicTagAppender {
 
     public net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender add(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender.add", "add(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender.class);
     }
 
     public net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender m_255245_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender.m_255245_", "m_255245_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.tags.IntrinsicHolderTagsProvider$IntrinsicTagAppender.class);
     }
 }

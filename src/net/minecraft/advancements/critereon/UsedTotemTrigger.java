@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UsedTotemTrigger {
 
     public void func_193187_a(net.minecraft.entity.player.EntityPlayerMP p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.UsedTotemTrigger.func_193187_a", "func_193187_a(net.minecraft.entity.player.EntityPlayerMP,net.minecraft.item.ItemStack)");
     }
 }

@@ -2,47 +2,59 @@
 // 判定: class (kind=2, ctors=2, methods=9, fields=0)
 package me.ichun.mods.morph.client.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HudHandler$BiomassValue {
 
     public HudHandler$BiomassValue(double p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.<init>", "<init>(double)");
     }
 
     public HudHandler$BiomassValue(double p0, me.ichun.mods.morph.client.core.HudHandler$1 p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.<init>", "<init>(double,me.ichun.mods.morph.client.core.HudHandler$1)");
     }
 
     public HudHandler$BiomassValue() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.<init>", "<init>()");
     }
 
     public void access$100(me.ichun.mods.morph.client.core.HudHandler$BiomassValue p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.access$100", "access$100(me.ichun.mods.morph.client.core.HudHandler$BiomassValue)");
     }
 
     public double access$200(me.ichun.mods.morph.client.core.HudHandler$BiomassValue p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.access$200", "access$200(me.ichun.mods.morph.client.core.HudHandler$BiomassValue,float)");
         return 0.0d;
     }
 
     public boolean access$300(me.ichun.mods.morph.client.core.HudHandler$BiomassValue p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.access$300", "access$300(me.ichun.mods.morph.client.core.HudHandler$BiomassValue)");
         return false;
     }
 
     public void access$400(me.ichun.mods.morph.client.core.HudHandler$BiomassValue p0, double p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.access$400", "access$400(me.ichun.mods.morph.client.core.HudHandler$BiomassValue,double)");
     }
 
     public double getDisplayValue(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.getDisplayValue", "getDisplayValue(float)");
         return 0.0d;
     }
 
     public boolean requiresUpdate() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.requiresUpdate", "requiresUpdate()");
         return false;
     }
 
     public void set(double p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.set", "set(double)");
     }
 
     public void tick() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.tick", "tick()");
     }
 
     public void updateTarget(double p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.HudHandler$BiomassValue.updateTarget", "updateTarget(double)");
     }
 }

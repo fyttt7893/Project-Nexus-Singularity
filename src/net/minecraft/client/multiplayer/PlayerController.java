@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.multiplayer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerController {
 
     public net.minecraft.world.GameType func_178889_l() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.multiplayer.PlayerController.func_178889_l", "func_178889_l()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.GameType.class);
     }
 
     public boolean func_181040_m() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.PlayerController.func_181040_m", "func_181040_m()");
         return false;
     }
 
     public void func_78756_a(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.PlayerController.func_78756_a", "func_78756_a(int,int)");
     }
 
     public float func_78757_d() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.PlayerController.func_78757_d", "func_78757_d()");
         return 0.0f;
     }
 }

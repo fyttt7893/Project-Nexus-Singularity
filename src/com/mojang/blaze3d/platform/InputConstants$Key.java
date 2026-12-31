@@ -2,37 +2,47 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package com.mojang.blaze3d.platform;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputConstants$Key {
 
     public net.minecraft.network.chat.Component getDisplayName() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.getDisplayName", "getDisplayName()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public com.mojang.blaze3d.platform.InputConstants$Type getType() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.getType", "getType()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.platform.InputConstants$Type.class);
     }
 
     public int getValue() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.getValue", "getValue()");
         return 0;
     }
 
     public com.mojang.blaze3d.platform.InputConstants$Type m_84868_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.m_84868_", "m_84868_()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.platform.InputConstants$Type.class);
     }
 
     public int m_84873_() {
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.m_84873_", "m_84873_()");
         return 0;
     }
 
     public java.lang.String m_84874_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.m_84874_", "m_84874_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.network.chat.Component m_84875_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.platform.InputConstants$Key.m_84875_", "m_84875_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 }

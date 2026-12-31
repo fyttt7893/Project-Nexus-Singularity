@@ -2,35 +2,43 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=2)
 package net.neoforged.neoforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SizedIngredient {
 
     public static com.mojang.serialization.Codec FLAT_CODEC = null;
     public static net.minecraft.network.codec.StreamCodec STREAM_CODEC = null;
 
     public SizedIngredient(net.minecraft.world.item.crafting.Ingredient p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.<init>", "<init>(net.minecraft.world.item.crafting.Ingredient,int)");
     }
 
     public SizedIngredient() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.<init>", "<init>()");
     }
 
     public int count() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.count", "count()");
         return 0;
     }
 
     public net.minecraft.world.item.ItemStack[] getItems() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.getItems", "getItems()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack[].class);
     }
 
     public net.minecraft.world.item.crafting.Ingredient ingredient() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.ingredient", "ingredient()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 
     public boolean test(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.test", "test(net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.SizedIngredient.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

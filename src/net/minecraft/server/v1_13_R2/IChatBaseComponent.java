@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IChatBaseComponent {
 
     public net.minecraft.server.v1_13_R2.IChatBaseComponent addSibling(net.minecraft.server.v1_13_R2.IChatBaseComponent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.IChatBaseComponent.addSibling", "addSibling(net.minecraft.server.v1_13_R2.IChatBaseComponent)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IChatBaseComponent.class);
     }
 }

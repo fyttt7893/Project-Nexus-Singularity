@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAITasks {
 
     public void func_75776_a(int p0, net.minecraft.entity.ai.EntityAIBase p1) {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAITasks.func_75776_a", "func_75776_a(int,net.minecraft.entity.ai.EntityAIBase)");
     }
 
     public void func_85156_a(net.minecraft.entity.ai.EntityAIBase p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityAITasks.func_85156_a", "func_85156_a(net.minecraft.entity.ai.EntityAIBase)");
     }
 }

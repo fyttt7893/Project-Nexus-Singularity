@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4227 {
 
     public void method_19670(float p0) {
+        BehaviorProbe.record("net.minecraft.class_4227.method_19670", "method_19670(float)");
     }
 }

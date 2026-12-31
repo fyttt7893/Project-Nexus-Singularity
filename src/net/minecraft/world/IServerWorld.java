@@ -2,21 +2,27 @@
 // 判定: interface (kind=1, ctors=0, methods=4, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IServerWorld {
 
     default net.minecraft.world.Difficulty func_175659_aa() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IServerWorld.func_175659_aa", "func_175659_aa()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.Difficulty.class);
     }
 
     default net.minecraft.block.BlockState func_180495_p(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IServerWorld.func_180495_p", "func_180495_p(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 
     default boolean func_180501_a(net.minecraft.util.math.BlockPos p0, net.minecraft.block.BlockState p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.IServerWorld.func_180501_a", "func_180501_a(net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,int)");
         return false;
     }
 
     default net.minecraft.fluid.FluidState func_204610_c(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.IServerWorld.func_204610_c", "func_204610_c(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.fluid.FluidState.class);
     }
 }

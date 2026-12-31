@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IllagerModel {
 
     public IllagerModel(net.minecraft.client.model.geom.ModelPart p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.IllagerModel.<init>", "<init>(net.minecraft.client.model.geom.ModelPart)");
     }
 
     public IllagerModel() {
+        BehaviorProbe.record("net.minecraft.client.model.IllagerModel.<init>", "<init>()");
     }
 
     public net.minecraft.client.model.geom.ModelPart getHat() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.IllagerModel.getHat", "getHat()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.ModelPart.class);
     }
 
     public void prepareMobModel(net.minecraft.world.entity.Entity p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.model.IllagerModel.prepareMobModel", "prepareMobModel(net.minecraft.world.entity.Entity,float,float,float)");
     }
 
     public void setupAnim(net.minecraft.world.entity.monster.AbstractIllager p0, float p1, float p2, float p3, float p4, float p5) {
+        BehaviorProbe.record("net.minecraft.client.model.IllagerModel.setupAnim", "setupAnim(net.minecraft.world.entity.monster.AbstractIllager,float,float,float,float,float)");
     }
 }

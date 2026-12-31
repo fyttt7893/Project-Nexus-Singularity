@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.core.particles;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockParticleOption {
 
     public BlockParticleOption(net.minecraft.core.particles.ParticleType p0, net.minecraft.world.level.block.state.BlockState p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.particles.BlockParticleOption.<init>", "<init>(net.minecraft.core.particles.ParticleType,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public BlockParticleOption() {
+        BehaviorProbe.record("net.minecraft.core.particles.BlockParticleOption.<init>", "<init>()");
     }
 
     public net.minecraft.core.particles.BlockParticleOption setPos(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.particles.BlockParticleOption.setPos", "setPos(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.particles.BlockParticleOption.class);
     }
 }

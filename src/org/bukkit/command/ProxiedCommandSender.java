@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProxiedCommandSender {
 
     public org.bukkit.command.CommandSender getCallee() {
-        return null;
+        BehaviorProbe.record("org.bukkit.command.ProxiedCommandSender.getCallee", "getCallee()");
+        return BehaviorProbe.typedDefault(org.bukkit.command.CommandSender.class);
     }
 }

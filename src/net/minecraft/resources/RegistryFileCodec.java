@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryFileCodec {
 
     public net.minecraft.resources.RegistryFileCodec create(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.RegistryFileCodec.create", "create(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.RegistryFileCodec.class);
     }
 
     public net.minecraft.resources.RegistryFileCodec m_135589_(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.RegistryFileCodec.m_135589_", "m_135589_(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.RegistryFileCodec.class);
     }
 }

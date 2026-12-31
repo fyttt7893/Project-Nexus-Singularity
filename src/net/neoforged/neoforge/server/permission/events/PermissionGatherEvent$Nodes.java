@@ -2,15 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.server.permission.events;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PermissionGatherEvent$Nodes {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addNodes(java.lang.Iterable p0) {
+        __nexus_items.add(p0);
     }
 
     public void addNodes(net.neoforged.neoforge.server.permission.nodes.PermissionNode[] p0) {
+        __nexus_items.add(p0);
     }
 
     public java.util.Collection getNodes() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.server.permission.events.PermissionGatherEvent$Nodes.getNodes", "getNodes()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

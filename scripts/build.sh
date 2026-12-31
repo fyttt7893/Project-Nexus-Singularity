@@ -95,8 +95,27 @@ if [ ! -s "$LIB/brigadier.jar" ]; then
   echo "   com.mojang:brigadier 1.2.9 (Mojang 官方 libraries，并入 agent jar 单副本)"
   curl -fsSL -o "$LIB/brigadier.jar" "https://libraries.minecraft.net/com/mojang/brigadier/1.2.9/brigadier-1.2.9.jar"
 fi
+# v9.1 修复：adventure 真品三件（历史 lib/adventure-key.jar 内容被 examination 投毒——
+# 经自托管 dist/maven 循环进入 git；现改为 Central 直取 + Aliyun 镜像兜底，内容
+# 已验证：key/Key、legacy/LegacyComponentSerializer、logger/slf4j/ComponentLogger）
+fetch_adv() {
+  local name="$1"; local path="$2"
+  if [ ! -s "$LIB/$name.jar" ]; then
+    echo "   net.kyori:$name"
+    curl -fsSL --retry 3 --retry-delay 5 -o "$LIB/$name.jar" \
+      "https://repo.maven.apache.org/maven2/$path" \
+      || curl -fsSL --retry 3 --retry-delay 5 -o "$LIB/$name.jar" \
+      "https://maven.aliyun.com/repository/public/$path" || { rm -f "$LIB/$name.jar"; return 1; }
+  fi
+}
+fetch_adv adventure-key "net/kyori/adventure-key/4.17.0/adventure-key-4.17.0.jar"        || exit 1
+fetch_adv adventure-legacy "net/kyori/adventure-text-serializer-legacy/4.17.0/adventure-text-serializer-legacy-4.17.0.jar" || exit 1
+fetch_adv adventure-logger-slf4j "net/kyori/adventure-text-logger-slf4j/4.17.0/adventure-text-logger-slf4j-4.17.0.jar" || exit 1
+# v9.1：examination-api——adventure 的真实编译依赖（历史被捆进坏 adventure-key.jar
+# 里供编译，换真品后必须独立补齐）
+fetch_adv examination "net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar" || exit 1
 
-CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/gson.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
+CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/adventure-legacy.jar:$LIB/adventure-logger-slf4j.jar:$LIB/examination.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/gson.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
 
 echo "== [2/6] 编译全部内核源码 (javac, 含 nexus.translate / nexus.bukkit / org.bukkit 内核)"
 rm -rf "$BUILD/classes"
@@ -187,7 +206,7 @@ mkdir -p "$BUILD/brigadier"
 (cd "$BUILD/brigadier" && "$JDK/bin/jar" xf "$ROOT/lib/brigadier.jar")
 cp -r "$BUILD/brigadier/com" "$BUILD/classes/"
 "$JDK/bin/jar" cfm "$DIST/nexus-loader.jar" "$BUILD/MANIFEST.MF" -C "$BUILD/classes" .
-cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB"/datafixerupper.jar "$LIB"/authlib.jar "$LIB"/guava.jar "$LIB"/netty.jar "$LIB"/fastutil.jar "$LIB"/commons-lang3.jar "$LIB"/maven-artifact.jar "$LIB"/adventure-api.jar "$LIB"/adventure-key.jar "$LIB"/adventure-text.jar "$LIB"/asm.jar "$LIB"/asm-tree.jar "$LIB"/asm-commons.jar "$LIB"/asm-util.jar \
+cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB"/datafixerupper.jar "$LIB"/authlib.jar "$LIB"/guava.jar "$LIB"/netty.jar "$LIB"/fastutil.jar "$LIB"/commons-lang3.jar "$LIB"/maven-artifact.jar "$LIB"/adventure-api.jar "$LIB"/adventure-key.jar "$LIB"/adventure-text.jar "$LIB"/adventure-legacy.jar "$LIB"/adventure-logger-slf4j.jar "$LIB"/examination.jar "$LIB"/asm.jar "$LIB"/asm-tree.jar "$LIB"/asm-commons.jar "$LIB"/asm-util.jar \
    "$LIB"/gson.jar "$LIB"/sponge-mixin.jar "$LIB"/fabric-loader.jar \
    "$LIB"/tiny-remapper.jar "$LIB"/mapping-io.jar "$LIB"/slf4j-api.jar "$LIB"/log4j-api.jar "$DIST/lib/"
 
@@ -237,9 +256,14 @@ TABLE = {
     "maven-artifact.jar": ("org.apache.maven", "maven-artifact", CENTRAL, "3.9.6"),
     "nightconfig-core.jar": ("com.electronwill.nightconfig", "core", CENTRAL, "3.6.7"),
     "nightconfig-toml.jar": ("com.electronwill.nightconfig", "toml", CENTRAL, "3.6.7"),
-    "adventure-api.jar":  ("net.kyori", "adventure-api", NEXUS, "4.17.0"),
-    "adventure-key.jar":   ("net.kyori", "adventure-key", NEXUS, "4.17.0"),
-    "adventure-text.jar":  ("net.kyori", "adventure-text-serializer-plain", NEXUS, "4.17.0"),
+    # v9.1：adventure 家族坐标修正——key 历史自托管 jar 内容投毒（examination 冒充
+    # Key），改指 Central 真品；legacy/logger-slf4j 为 90 编译错误补齐的新增真依赖
+    "adventure-api.jar":  ("net.kyori", "adventure-api", CENTRAL, "4.17.0"),
+    "adventure-key.jar":   ("net.kyori", "adventure-key", CENTRAL, "4.17.0"),
+    "adventure-text.jar":  ("net.kyori", "adventure-text-serializer-plain", CENTRAL, "4.17.0"),
+    "adventure-legacy.jar": ("net.kyori", "adventure-text-serializer-legacy", CENTRAL, "4.17.0"),
+    "adventure-logger-slf4j.jar": ("net.kyori", "adventure-text-logger-slf4j", CENTRAL, "4.17.0"),
+    "examination.jar":    ("net.kyori", "examination-api", CENTRAL, "1.3.0"),
 }
 
 def sidecar_version(fname):

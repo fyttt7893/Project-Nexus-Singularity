@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLiving$SpawnPlacementType {
 
     public boolean canSpawnAt(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLiving$SpawnPlacementType.canSpawnAt", "canSpawnAt(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

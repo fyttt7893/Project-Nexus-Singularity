@@ -2,17 +2,23 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package org.bukkit.block.data.type;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Door {
 
     public void setFacing(org.bukkit.block.BlockFace p0) {
+        BehaviorProbe.record("org.bukkit.block.data.type.Door.setFacing", "setFacing(org.bukkit.block.BlockFace)");
     }
 
     public void setHalf(org.bukkit.block.data.Bisected$Half p0) {
+        BehaviorProbe.record("org.bukkit.block.data.type.Door.setHalf", "setHalf(org.bukkit.block.data.Bisected$Half)");
     }
 
     public void setHinge(org.bukkit.block.data.type.Door$Hinge p0) {
+        BehaviorProbe.record("org.bukkit.block.data.type.Door.setHinge", "setHinge(org.bukkit.block.data.type.Door$Hinge)");
     }
 
     public void setOpen(boolean p0) {
+        BehaviorProbe.record("org.bukkit.block.data.type.Door.setOpen", "setOpen(boolean)");
     }
 }

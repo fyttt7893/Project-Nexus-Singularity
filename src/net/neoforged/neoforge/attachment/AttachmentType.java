@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.attachment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttachmentType {
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder builder(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType.builder", "builder(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 
     public net.neoforged.neoforge.attachment.AttachmentType$Builder serializable(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.attachment.AttachmentType.serializable", "serializable(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.attachment.AttachmentType$Builder.class);
     }
 }

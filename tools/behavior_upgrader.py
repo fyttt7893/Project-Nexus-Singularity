@@ -343,7 +343,8 @@ def plan_decisions(members, code, lines):
                         static = bool(gm['static'] or sm['static'])
                         state_fields[field] = (gm['ret'].strip(), static)
                         decisions[gi] = ('get', field)
-                        decisions[si] = ('set', field, sm['param_names'][0])
+                        decisions[si] = ('set', field, sm['param_names'][0],
+                                          (sm['ret'] or '').strip())
                         used.add(si)
                         class_pairs += 1
                         break
@@ -412,6 +413,24 @@ def plan_decisions(members, code, lines):
 # ---------------- 单文件转换 ----------------
 
 
+_LIT_RET_RE = re.compile(r'^return\s+(.+);\s*$', re.S)
+
+
+def _literal_return(orig_body_lines):
+    """v9.1 字面量保留（与 stub_eraser 同规则）：原体恰为单一句
+    return <expr>; 时返回 expr（字面量即语义），否则 None。"""
+    if not orig_body_lines:
+        return None
+    body = '\n'.join(orig_body_lines).strip()
+    m2 = _LIT_RET_RE.match(body)
+    if not m2:
+        return None
+    expr = m2.group(1).strip()
+    if '{' in expr or '}' in expr or ';' in expr:
+        return None
+    return expr
+
+
 def upgrade_text(text):
     """返回 (new_text 或 None, fstats)。new_text 为 None = 无改动（幂等）。"""
     code, lines, info = analyze_full(text)
@@ -459,7 +478,19 @@ def upgrade_text(text):
             stmts.append('return %s;' % dec[1])
             fstats['state_methods'] += 1
         elif dec[0] == 'set':
+            # v9.1 修复（fluent setter）：非 void 返回的 setX 是 builder 风格链式 API
+            # （MC MutableComponent.setStyle 返回 MutableComponent 的真实案例）——
+            # 只赋值不 return 会产出 missing return statement 编译错误。
+            # 返回声明类型（可链 this）→ return this;（真实 fluent 语义）；
+            # 其它非 void → 语义默认值；static 不得 return this。
             stmts.append('%s = %s;' % (dec[1], dec[2]))
+            set_ret = dec[3] if len(dec) > 3 else ''
+            if set_ret and set_ret != 'void':
+                if (not m['static'] and (set_ret == m['class_fqcn']
+                        or set_ret.split('.')[-1] == m['class_fqcn'].split('.')[-1])):
+                    stmts.append('return this;')
+                else:
+                    stmts.append('return %s;' % default_expr(set_ret, m['type_vars']))
             fstats['state_methods'] += 1
         elif dec[0] == 'coll':
             stmts.append(dec[1])
@@ -470,8 +501,16 @@ def upgrade_text(text):
             stmts.append('BehaviorProbe.record("%s", "%s");' % (key, sig))
             ret = m['ret'].strip() if m['ret'] else ''
             if ret and ret != 'void':
-                stmts.append('return %s;'
-                             % default_expr(ret, m['type_vars']))
+                # v9.1 字面量保留（与 stub_eraser 同规则）：原体单一句
+                # return <expr>; 时 expr 原样保留——字面量即语义（return true
+                # 是真实特性判定，语义默认值会翻转成 false——isValid 事故）。
+                orig = _literal_return(
+                    all_lines[o:c - 1])
+                if orig is not None:
+                    stmts.append('return %s;' % orig)
+                else:
+                    stmts.append('return %s;'
+                                 % default_expr(ret, m['type_vars']))
             fstats['record_methods'] += 1
         else:  # ctor
             key = probe_key(m['class_fqcn'], m['name'], True)

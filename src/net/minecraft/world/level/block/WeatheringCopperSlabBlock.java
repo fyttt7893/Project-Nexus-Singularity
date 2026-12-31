@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WeatheringCopperSlabBlock {
 
     public WeatheringCopperSlabBlock(net.minecraft.world.level.block.WeatheringCopper$WeatherState p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.WeatheringCopperSlabBlock.<init>", "<init>(net.minecraft.world.level.block.WeatheringCopper$WeatherState,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public WeatheringCopperSlabBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.WeatheringCopperSlabBlock.<init>", "<init>()");
     }
 }

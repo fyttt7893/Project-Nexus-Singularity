@@ -2,38 +2,47 @@
 // 判定: class (kind=2, ctors=2, methods=7, fields=0)
 package me.ichun.mods.morph.api.biomass;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomassUpgrade {
 
     public BiomassUpgrade() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.<init>", "<init>()");
     }
 
     public BiomassUpgrade(java.lang.String p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.<init>", "<init>(java.lang.String,java.lang.String)");
     }
 
     public me.ichun.mods.morph.api.biomass.BiomassUpgrade createFromNBT(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.createFromNBT", "createFromNBT(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.biomass.BiomassUpgrade.class);
     }
 
     public java.lang.String getId() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.getId", "getId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public double getValue() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.getValue", "getValue()");
         return 0.0d;
     }
 
     public void read(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.read", "read(net.minecraft.nbt.CompoundNBT)");
     }
 
     public void setLevel(int p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.setLevel", "setLevel(int)");
     }
 
     public void updateUpgradeInfo() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.updateUpgradeInfo", "updateUpgradeInfo()");
     }
 
     public net.minecraft.nbt.CompoundNBT write(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.biomass.BiomassUpgrade.write", "write(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 }

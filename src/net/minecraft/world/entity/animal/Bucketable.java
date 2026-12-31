@@ -2,25 +2,33 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Bucketable {
 
     public net.minecraft.world.item.ItemStack getBucketItemStack() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.getBucketItemStack", "getBucketItemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void m_27497_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.m_27497_", "m_27497_(boolean)");
     }
 
     public net.minecraft.world.item.ItemStack m_28282_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.m_28282_", "m_28282_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void m_6872_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.m_6872_", "m_6872_(net.minecraft.world.item.ItemStack)");
     }
 
     public void saveToBucketTag(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.saveToBucketTag", "saveToBucketTag(net.minecraft.world.item.ItemStack)");
     }
 
     public void setFromBucket(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Bucketable.setFromBucket", "setFromBucket(boolean)");
     }
 }

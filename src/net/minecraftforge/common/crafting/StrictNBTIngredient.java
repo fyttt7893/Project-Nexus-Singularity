@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StrictNBTIngredient {
 
     public net.minecraftforge.common.crafting.StrictNBTIngredient of(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.crafting.StrictNBTIngredient.of", "of(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.crafting.StrictNBTIngredient.class);
     }
 }

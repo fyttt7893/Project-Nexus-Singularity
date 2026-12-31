@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceInventory {
 
     public org.bukkit.inventory.ItemStack getResult() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.FurnaceInventory.getResult", "getResult()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 
     public org.bukkit.inventory.ItemStack getSmelting() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.FurnaceInventory.getSmelting", "getSmelting()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 }

@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputEvent$ClickInputEvent {
 
     public net.minecraft.util.Hand getHand() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$ClickInputEvent.getHand", "getHand()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Hand.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$ClickInputEvent.setCanceled", "setCanceled(boolean)");
     }
 
     public void setSwingHand(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$ClickInputEvent.setSwingHand", "setSwingHand(boolean)");
     }
 }

@@ -2,45 +2,57 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CycleButton$Builder {
 
     public net.minecraft.client.gui.components.CycleButton create(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.client.gui.components.CycleButton$OnValueChange p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.create", "create(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.client.gui.components.CycleButton$OnValueChange)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder displayOnlyValue() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.displayOnlyValue", "displayOnlyValue()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder m_168929_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.m_168929_", "m_168929_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton m_168936_(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, net.minecraft.client.gui.components.CycleButton$OnValueChange p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.m_168936_", "m_168936_(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.client.gui.components.CycleButton$OnValueChange)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder m_168948_(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.m_168948_", "m_168948_(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder m_232498_(net.minecraft.client.OptionInstance$TooltipSupplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.m_232498_", "m_232498_(net.minecraft.client.OptionInstance$TooltipSupplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder m_232502_(java.util.Collection p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.m_232502_", "m_232502_(java.util.Collection)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder withInitialValue(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.withInitialValue", "withInitialValue(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder withTooltip(net.minecraft.client.OptionInstance$TooltipSupplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.withTooltip", "withTooltip(net.minecraft.client.OptionInstance$TooltipSupplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 
     public net.minecraft.client.gui.components.CycleButton$Builder withValues(java.util.Collection p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.CycleButton$Builder.withValues", "withValues(java.util.Collection)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.CycleButton$Builder.class);
     }
 }

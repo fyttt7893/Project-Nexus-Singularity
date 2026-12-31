@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockPart {
 
     public BlockPart(net.minecraft.util.math.vector.Vector3f p0, net.minecraft.util.math.vector.Vector3f p1, java.util.Map p2, net.minecraft.client.renderer.model.BlockPartRotation p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.model.BlockPart.<init>", "<init>(net.minecraft.util.math.vector.Vector3f,net.minecraft.util.math.vector.Vector3f,java.util.Map,net.minecraft.client.renderer.model.BlockPartRotation,boolean)");
     }
 
     public BlockPart() {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.BlockPart.<init>", "<init>()");
     }
 }

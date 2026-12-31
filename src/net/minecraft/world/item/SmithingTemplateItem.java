@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SmithingTemplateItem {
 
     public net.minecraft.world.item.SmithingTemplateItem createArmorTrimTemplate(net.minecraft.resources.ResourceKey p0, net.minecraft.world.flag.FeatureFlag[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.SmithingTemplateItem.createArmorTrimTemplate", "createArmorTrimTemplate(net.minecraft.resources.ResourceKey,net.minecraft.world.flag.FeatureFlag[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.SmithingTemplateItem.class);
     }
 }

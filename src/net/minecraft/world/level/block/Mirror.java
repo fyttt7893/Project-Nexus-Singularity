@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=9, fields=4)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Mirror {
     FRONT_BACK,
     LEFT_RIGHT,
@@ -9,22 +11,27 @@ public enum Mirror {
 
 
     public net.minecraft.world.level.block.Rotation getRotation(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Mirror.getRotation", "getRotation(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public net.minecraft.world.level.block.Rotation m_54846_(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Mirror.m_54846_", "m_54846_(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Rotation.class);
     }
 
     public net.minecraft.core.Direction m_54848_(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Mirror.m_54848_", "m_54848_(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public int mirror(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.Mirror.mirror", "mirror(int,int)");
         return 0;
     }
 
     public net.minecraft.core.Direction mirror(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.Mirror.mirror", "mirror(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 }

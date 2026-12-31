@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.fml.event.lifecycle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GatherDataEvent {
 
     public net.minecraftforge.common.data.ExistingFileHelper getExistingFileHelper() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.event.lifecycle.GatherDataEvent.getExistingFileHelper", "getExistingFileHelper()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.data.ExistingFileHelper.class);
     }
 
     public net.minecraft.data.DataGenerator getGenerator() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.event.lifecycle.GatherDataEvent.getGenerator", "getGenerator()");
+        return BehaviorProbe.typedDefault(net.minecraft.data.DataGenerator.class);
     }
 
     public boolean includeClient() {
+        BehaviorProbe.record("net.minecraftforge.fml.event.lifecycle.GatherDataEvent.includeClient", "includeClient()");
         return false;
     }
 
     public boolean includeServer() {
+        BehaviorProbe.record("net.minecraftforge.fml.event.lifecycle.GatherDataEvent.includeServer", "includeServer()");
         return false;
     }
 }

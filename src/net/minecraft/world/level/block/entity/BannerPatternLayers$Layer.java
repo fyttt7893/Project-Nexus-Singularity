@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BannerPatternLayers$Layer {
 
     public BannerPatternLayers$Layer(net.minecraft.core.Holder p0, net.minecraft.world.item.DyeColor p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BannerPatternLayers$Layer.<init>", "<init>(net.minecraft.core.Holder,net.minecraft.world.item.DyeColor)");
     }
 
     public BannerPatternLayers$Layer() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BannerPatternLayers$Layer.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.DyeColor color() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BannerPatternLayers$Layer.color", "color()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public net.minecraft.core.Holder pattern() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BannerPatternLayers$Layer.pattern", "pattern()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 }

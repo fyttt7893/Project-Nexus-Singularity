@@ -2,30 +2,39 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package me.ichun.mods.portalgun.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelPortalGun {
 
     public ModelPortalGun() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.<init>", "<init>()");
     }
 
     public void renderBarrel(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderBarrel", "renderBarrel(float)");
     }
 
     public void renderBase(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderBase", "renderBase(float)");
     }
 
     public void renderClaw(float p0, boolean p1, float p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderClaw", "renderClaw(float,boolean,float)");
     }
 
     public void renderCore(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderCore", "renderCore(float)");
     }
 
     public void renderIndicator(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderIndicator", "renderIndicator(float)");
     }
 
     public void renderTube(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.renderTube", "renderTube(float)");
     }
 
     public void setRotateAngle(net.minecraft.client.model.ModelRenderer p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.model.ModelPortalGun.setRotateAngle", "setRotateAngle(net.minecraft.client.model.ModelRenderer,float,float,float)");
     }
 }

@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DynamicFluidContainerModel$Colors {
 
     public DynamicFluidContainerModel$Colors() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.DynamicFluidContainerModel$Colors.<init>", "<init>()");
     }
 }

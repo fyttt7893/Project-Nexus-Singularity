@@ -2,40 +2,49 @@
 // 判定: class (kind=3, ctors=0, methods=8, fields=2)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentMap {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static net.minecraft.core.component.DataComponentMap EMPTY = null;
 
     public net.minecraft.core.component.DataComponentMap$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap$Builder.class);
     }
 
     public java.lang.Object get(net.minecraft.core.component.DataComponentType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.get", "get(net.minecraft.core.component.DataComponentType)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object getOrDefault(net.minecraft.core.component.DataComponentType p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.getOrDefault", "getOrDefault(net.minecraft.core.component.DataComponentType,java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public boolean has(net.minecraft.core.component.DataComponentType p0) {
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.has", "has(net.minecraft.core.component.DataComponentType)");
         return false;
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public java.util.Set keySet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.keySet", "keySet()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public java.util.stream.Stream stream() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap.stream", "stream()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

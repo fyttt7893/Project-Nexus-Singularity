@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockModelRenderer {
 
     public void renderModel(com.mojang.blaze3d.matrix.MatrixStack$Entry p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, net.minecraft.block.BlockState p2, net.minecraft.client.renderer.model.IBakedModel p3, float p4, float p5, float p6, int p7, int p8, net.minecraftforge.client.model.data.IModelData p9) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockModelRenderer.renderModel", "renderModel(com.mojang.blaze3d.matrix.MatrixStack$Entry,com.mojang.blaze3d.vertex.IVertexBuilder,net.minecraft.block.BlockState,net.minecraft.client.renderer.model.IBakedModel,float,float,float,int,int,net.minecraftforge.client.model.data.IModelData)");
     }
 }

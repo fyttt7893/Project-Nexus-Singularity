@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.gen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkGeneratorSettings$Factory {
 
     public net.minecraft.world.gen.ChunkGeneratorSettings func_177864_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.ChunkGeneratorSettings$Factory.func_177864_b", "func_177864_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.ChunkGeneratorSettings.class);
     }
 
     public net.minecraft.world.gen.ChunkGeneratorSettings$Factory func_177865_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.ChunkGeneratorSettings$Factory.func_177865_a", "func_177865_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.ChunkGeneratorSettings$Factory.class);
     }
 }

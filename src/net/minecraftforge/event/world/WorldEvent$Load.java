@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldEvent$Load {
 
     public net.minecraft.world.IWorld getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.world.WorldEvent$Load.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.IWorld.class);
     }
 }

@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.data.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GatherDataEvent {
 
     public net.minecraftforge.common.data.ExistingFileHelper getExistingFileHelper() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.data.event.GatherDataEvent.getExistingFileHelper", "getExistingFileHelper()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.data.ExistingFileHelper.class);
     }
 
     public net.minecraft.data.DataGenerator getGenerator() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.data.event.GatherDataEvent.getGenerator", "getGenerator()");
+        return BehaviorProbe.typedDefault(net.minecraft.data.DataGenerator.class);
     }
 
     public java.util.concurrent.CompletableFuture getLookupProvider() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.data.event.GatherDataEvent.getLookupProvider", "getLookupProvider()");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public boolean includeClient() {
+        BehaviorProbe.record("net.minecraftforge.data.event.GatherDataEvent.includeClient", "includeClient()");
         return false;
     }
 
     public boolean includeServer() {
+        BehaviorProbe.record("net.minecraftforge.data.event.GatherDataEvent.includeServer", "includeServer()");
         return false;
     }
 }

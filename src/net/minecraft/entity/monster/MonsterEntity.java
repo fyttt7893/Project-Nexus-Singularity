@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MonsterEntity {
 
     public boolean func_223323_a(net.minecraft.world.IServerWorld p0, net.minecraft.util.math.BlockPos p1, java.util.Random p2) {
+        BehaviorProbe.record("net.minecraft.entity.monster.MonsterEntity.func_223323_a", "func_223323_a(net.minecraft.world.IServerWorld,net.minecraft.util.math.BlockPos,java.util.Random)");
         return false;
     }
 
     public net.minecraft.entity.ai.attributes.AttributeModifierMap$MutableAttribute func_234295_eP_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.monster.MonsterEntity.func_234295_eP_", "func_234295_eP_()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifierMap$MutableAttribute.class);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=10)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum RailShape {
     ASCENDING_EAST,
     ASCENDING_NORTH,
@@ -16,10 +18,12 @@ public enum RailShape {
 
 
     public boolean isAscending() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.RailShape.isAscending", "isAscending()");
         return false;
     }
 
     public boolean m_61745_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.RailShape.m_61745_", "m_61745_()");
         return false;
     }
 }

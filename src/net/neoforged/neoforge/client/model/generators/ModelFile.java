@@ -1,5 +1,7 @@
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 import net.minecraft.resources.ResourceLocation;
 
 /** NeoForge ModelFile（内核 API 面；描述符精确与 forge 侧一致）。 */
@@ -21,6 +23,7 @@ public class ModelFile {
     }
 
     public boolean exists() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelFile.exists", "exists()");
         return false;
     }
 
@@ -33,6 +36,7 @@ public class ModelFile {
 
         @Override
         public boolean exists() {
+            BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.ModelFile.ExistingModelFile.exists", "exists()");
             return true;
         }
     }

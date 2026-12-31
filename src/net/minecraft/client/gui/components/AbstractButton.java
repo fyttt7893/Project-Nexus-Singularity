@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractButton {
 
     public AbstractButton(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractButton.<init>", "<init>(int,int,int,int,net.minecraft.network.chat.Component)");
     }
 
     public AbstractButton() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractButton.<init>", "<init>()");
     }
 
-    public void m_88315_(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3) {
+    public void renderWidget(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.AbstractButton.renderWidget", "renderWidget(net.minecraft.client.gui.GuiGraphics,int,int,float)");
     }
 }

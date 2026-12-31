@@ -2,25 +2,31 @@
 // 判定: class (kind=2, ctors=2, methods=3, fields=0)
 package me.ichun.mods.portalgun.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TileEntityRendererPortalMaster$PortalShaderCallback {
 
     public TileEntityRendererPortalMaster$PortalShaderCallback(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.<init>", "<init>(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster)");
     }
 
     public TileEntityRendererPortalMaster$PortalShaderCallback(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster p0, me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$1 p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.<init>", "<init>(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster,me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$1)");
     }
 
     public TileEntityRendererPortalMaster$PortalShaderCallback() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.<init>", "<init>()");
     }
 
     public void access$100(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback p0, float p1, float p2, float p3, float p4, float p5, int p6) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.access$100", "access$100(me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback,float,float,float,float,float,int)");
     }
 
     public void init(int p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.init", "init(int)");
     }
 
     public void set(float p0, float p1, float p2, float p3, float p4, int p5) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.client.render.TileEntityRendererPortalMaster$PortalShaderCallback.set", "set(float,float,float,float,float,int)");
     }
 }

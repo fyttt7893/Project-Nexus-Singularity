@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGuiOverlayEvent$Pre {
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent$Pre.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public net.minecraftforge.client.gui.overlay.NamedGuiOverlay getOverlay() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent$Pre.getOverlay", "getOverlay()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.gui.overlay.NamedGuiOverlay.class);
     }
 
     public float getPartialTick() {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent$Pre.getPartialTick", "getPartialTick()");
         return 0.0f;
     }
 
     public com.mojang.blaze3d.platform.Window getWindow() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent$Pre.getWindow", "getWindow()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.platform.Window.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiOverlayEvent$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

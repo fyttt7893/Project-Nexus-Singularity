@@ -2,13 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OnDatapackSyncEvent {
 
-    public net.minecraft.server.level.ServerPlayer getPlayer() {
-        return null;
-    }
-
-    public net.minecraft.server.players.PlayerList getPlayerList() {
-        return null;
+    public net.minecraft.entity.player.ServerPlayerEntity getPlayer() {
+        BehaviorProbe.record("net.minecraftforge.event.OnDatapackSyncEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.ServerPlayerEntity.class);
     }
 }

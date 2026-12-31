@@ -2,109 +2,137 @@
 // 判定: class (kind=2, ctors=2, methods=26, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2487 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public class_2487() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2487.<init>", "<init>()");
     }
 
     public class_2487(java.util.Map p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2487.<init>", "<init>(java.util.Map)");
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Set method_10541() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10541", "method_10541()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public net.minecraft.class_2487 method_10543(net.minecraft.class_2487 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10543", "method_10543(net.minecraft.class_2487)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2487.class);
     }
 
     public boolean method_10545(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10545", "method_10545(java.lang.String)");
         return false;
     }
 
     public int method_10546() {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10546", "method_10546()");
         return 0;
     }
 
     public byte[] method_10547(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10547", "method_10547(java.lang.String)");
+        return BehaviorProbe.typedDefault(byte[].class);
     }
 
     public void method_10548(java.lang.String p0, float p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10548", "method_10548(java.lang.String,float)");
     }
 
     public int method_10550(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10550", "method_10550(java.lang.String)");
         return 0;
     }
 
     public void method_10551(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10551", "method_10551(java.lang.String)");
     }
 
     public net.minecraft.class_2487 method_10553() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10553", "method_10553()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2487.class);
     }
 
     public net.minecraft.class_2499 method_10554(java.lang.String p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10554", "method_10554(java.lang.String,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2499.class);
     }
 
     public void method_10556(java.lang.String p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10556", "method_10556(java.lang.String,boolean)");
     }
 
     public java.lang.String method_10558(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10558", "method_10558(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_2487 method_10562(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10562", "method_10562(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2487.class);
     }
 
     public void method_10564(java.lang.String p0, long[] p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10564", "method_10564(java.lang.String,long[])");
     }
 
     public net.minecraft.class_2520 method_10566(java.lang.String p0, net.minecraft.class_2520 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10566", "method_10566(java.lang.String,net.minecraft.class_2520)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2520.class);
     }
 
     public void method_10567(java.lang.String p0, byte p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10567", "method_10567(java.lang.String,byte)");
     }
 
     public void method_10569(java.lang.String p0, int p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10569", "method_10569(java.lang.String,int)");
     }
 
     public void method_10570(java.lang.String p0, byte[] p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10570", "method_10570(java.lang.String,byte[])");
     }
 
     public byte method_10571(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10571", "method_10571(java.lang.String)");
         return 0;
     }
 
     public boolean method_10573(java.lang.String p0, int p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10573", "method_10573(java.lang.String,int)");
         return false;
     }
 
     public boolean method_10577(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10577", "method_10577(java.lang.String)");
         return false;
     }
 
     public net.minecraft.class_2520 method_10580(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.method_10580", "method_10580(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2520.class);
     }
 
     public void method_10582(java.lang.String p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.class_2487.method_10582", "method_10582(java.lang.String,java.lang.String)");
     }
 
     public boolean method_33133() {
+        BehaviorProbe.record("net.minecraft.class_2487.method_33133", "method_33133()");
         return false;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2487.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

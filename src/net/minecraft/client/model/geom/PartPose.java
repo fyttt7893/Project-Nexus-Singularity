@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=2)
 package net.minecraft.client.model.geom;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PartPose {
 
     public static net.minecraft.client.model.geom.PartPose ZERO = null;
     public static net.minecraft.client.model.geom.PartPose f_171404_ = null;
 
     public net.minecraft.client.model.geom.PartPose m_171419_(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.m_171419_", "m_171419_(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 
     public net.minecraft.client.model.geom.PartPose m_171423_(float p0, float p1, float p2, float p3, float p4, float p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.m_171423_", "m_171423_(float,float,float,float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 
     public net.minecraft.client.model.geom.PartPose m_171430_(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.m_171430_", "m_171430_(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 
     public net.minecraft.client.model.geom.PartPose offset(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.offset", "offset(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 
     public net.minecraft.client.model.geom.PartPose offsetAndRotation(float p0, float p1, float p2, float p3, float p4, float p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.offsetAndRotation", "offsetAndRotation(float,float,float,float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 
     public net.minecraft.client.model.geom.PartPose rotation(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.geom.PartPose.rotation", "rotation(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.geom.PartPose.class);
     }
 }

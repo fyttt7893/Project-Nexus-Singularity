@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2631 {
 
     public com.mojang.authlib.GameProfile method_11335(com.mojang.authlib.GameProfile p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2631.method_11335", "method_11335(com.mojang.authlib.GameProfile)");
+        return BehaviorProbe.typedDefault(com.mojang.authlib.GameProfile.class);
     }
 
     public void method_11335(com.mojang.authlib.GameProfile p0, java.util.function.Consumer p1) {
+        BehaviorProbe.record("net.minecraft.class_2631.method_11335", "method_11335(com.mojang.authlib.GameProfile,java.util.function.Consumer)");
     }
 }

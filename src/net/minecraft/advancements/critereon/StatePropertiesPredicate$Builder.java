@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StatePropertiesPredicate$Builder {
 
     public net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder hasProperty(net.minecraft.world.level.block.state.properties.Property p0, java.lang.Comparable p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.hasProperty", "hasProperty(net.minecraft.world.level.block.state.properties.Property,java.lang.Comparable)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder m_67693_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.m_67693_", "m_67693_()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder m_67697_(net.minecraft.world.level.block.state.properties.Property p0, java.lang.Comparable p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.m_67697_", "m_67697_(net.minecraft.world.level.block.state.properties.Property,java.lang.Comparable)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.class);
     }
 
     public net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder properties() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.properties", "properties()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.StatePropertiesPredicate$Builder.class);
     }
 }

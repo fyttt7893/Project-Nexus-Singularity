@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2975 {
 
     public class_2975(net.minecraft.class_3031 p0, net.minecraft.class_3037 p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2975.<init>", "<init>(net.minecraft.class_3031,net.minecraft.class_3037)");
     }
 
     public class_2975() {
+        BehaviorProbe.record("net.minecraft.class_2975.<init>", "<init>()");
     }
 
     public net.minecraft.class_3031 comp_332() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2975.comp_332", "comp_332()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3031.class);
     }
 
     public boolean method_12862(net.minecraft.class_5281 p0, net.minecraft.class_2794 p1, java.util.Random p2, net.minecraft.class_2338 p3) {
+        BehaviorProbe.record("net.minecraft.class_2975.method_12862", "method_12862(net.minecraft.class_5281,net.minecraft.class_2794,java.util.Random,net.minecraft.class_2338)");
         return false;
     }
 
     public boolean method_12862(net.minecraft.class_5281 p0, net.minecraft.class_2794 p1, net.minecraft.class_5819 p2, net.minecraft.class_2338 p3) {
+        BehaviorProbe.record("net.minecraft.class_2975.method_12862", "method_12862(net.minecraft.class_5281,net.minecraft.class_2794,net.minecraft.class_5819,net.minecraft.class_2338)");
         return false;
     }
 
     public net.minecraft.class_3037 method_30381() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2975.method_30381", "method_30381()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3037.class);
     }
 }

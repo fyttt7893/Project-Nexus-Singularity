@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=4)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Difficulty {
     EASY,
     HARD,
@@ -10,10 +12,12 @@ public enum Difficulty {
 
 
     public int getId() {
+        BehaviorProbe.record("net.minecraft.world.Difficulty.getId", "getId()");
         return 0;
     }
 
     public int m_19028_() {
+        BehaviorProbe.record("net.minecraft.world.Difficulty.m_19028_", "m_19028_()");
         return 0;
     }
 }

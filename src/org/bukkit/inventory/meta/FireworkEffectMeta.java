@@ -2,20 +2,26 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=0)
 package org.bukkit.inventory.meta;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FireworkEffectMeta {
+    private org.bukkit.FireworkEffect __nexus_effect;
 
     public org.bukkit.FireworkEffect getEffect() {
-        return null;
+        return __nexus_effect;
     }
 
     public boolean hasEffect() {
+        BehaviorProbe.record("org.bukkit.inventory.meta.FireworkEffectMeta.hasEffect", "hasEffect()");
         return false;
     }
 
     public java.util.Map serialize() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.meta.FireworkEffectMeta.serialize", "serialize()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public void setEffect(org.bukkit.FireworkEffect p0) {
+        __nexus_effect = p0;
     }
 }

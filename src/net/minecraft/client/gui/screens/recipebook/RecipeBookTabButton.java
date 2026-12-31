@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.gui.screens.recipebook;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeBookTabButton {
 
     public int m_252754_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton.m_252754_", "m_252754_()");
         return 0;
     }
 
     public int m_252907_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton.m_252907_", "m_252907_()");
         return 0;
     }
 
     public int m_5711_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton.m_5711_", "m_5711_()");
         return 0;
     }
 
     public int m_93694_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.recipebook.RecipeBookTabButton.m_93694_", "m_93694_()");
         return 0;
     }
 }

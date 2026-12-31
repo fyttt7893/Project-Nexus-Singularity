@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.data.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnchantmentTagsProvider {
 
     public EnchantmentTagsProvider(net.minecraft.data.PackOutput p0, java.util.concurrent.CompletableFuture p1, java.lang.String p2, net.neoforged.neoforge.common.data.ExistingFileHelper p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.EnchantmentTagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,java.util.concurrent.CompletableFuture,java.lang.String,net.neoforged.neoforge.common.data.ExistingFileHelper)");
     }
 
     public EnchantmentTagsProvider() {
+        BehaviorProbe.record("net.minecraft.data.tags.EnchantmentTagsProvider.<init>", "<init>()");
     }
 }

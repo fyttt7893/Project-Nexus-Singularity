@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DatapackBuiltinEntriesProvider {
 
     public DatapackBuiltinEntriesProvider(net.minecraft.data.PackOutput p0, java.util.concurrent.CompletableFuture p1, net.minecraft.core.RegistrySetBuilder p2, java.util.Set p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider.<init>", "<init>(net.minecraft.data.PackOutput,java.util.concurrent.CompletableFuture,net.minecraft.core.RegistrySetBuilder,java.util.Set)");
     }
 
     public DatapackBuiltinEntriesProvider() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider.<init>", "<init>()");
     }
 }

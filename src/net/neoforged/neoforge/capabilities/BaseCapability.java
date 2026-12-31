@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.capabilities;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseCapability {
 
     public java.lang.Class contextClass() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.capabilities.BaseCapability.contextClass", "contextClass()");
+        return BehaviorProbe.typedDefault(java.lang.Class.class);
     }
 
     public java.lang.Class typeClass() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.capabilities.BaseCapability.typeClass", "typeClass()");
+        return BehaviorProbe.typedDefault(java.lang.Class.class);
     }
 }

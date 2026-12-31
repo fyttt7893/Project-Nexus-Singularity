@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpawnerBlockEntity {
 
     public net.minecraft.world.level.BaseSpawner getSpawner() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SpawnerBlockEntity.getSpawner", "getSpawner()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.BaseSpawner.class);
     }
 
     public net.minecraft.world.level.BaseSpawner m_59801_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SpawnerBlockEntity.m_59801_", "m_59801_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.BaseSpawner.class);
     }
 }

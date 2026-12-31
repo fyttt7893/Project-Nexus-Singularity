@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.ichunutil.common.module.tabula.project;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Project$Part {
 
     public Project$Part(me.ichun.mods.ichunutil.common.module.tabula.project.Identifiable p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part.<init>", "<init>(me.ichun.mods.ichunutil.common.module.tabula.project.Identifiable,int)");
     }
 
     public Project$Part() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.tabula.project.Project$Part.<init>", "<init>()");
     }
 }

@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterShadersEvent {
 
     public net.minecraft.server.packs.resources.ResourceProvider getResourceProvider() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RegisterShadersEvent.getResourceProvider", "getResourceProvider()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.resources.ResourceProvider.class);
     }
 
     public void registerShader(net.minecraft.client.renderer.ShaderInstance p0, java.util.function.Consumer p1) {
+        BehaviorProbe.record("net.minecraftforge.client.event.RegisterShadersEvent.registerShader", "registerShader(net.minecraft.client.renderer.ShaderInstance,java.util.function.Consumer)");
     }
 }

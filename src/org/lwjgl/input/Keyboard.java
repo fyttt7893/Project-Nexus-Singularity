@@ -1,5 +1,7 @@
 package org.lwjgl.input;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.Method;
 
 /**
@@ -172,11 +174,12 @@ public final class Keyboard {
     }
 
     public static boolean isRepeatEvent() {
-        return false; // 事件级重复由 GLFW 回调层决定；轮询面恒 false
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.isRepeatEvent", "isRepeatEvent()");
+        return false;
     }
 
     public static void enableRepeatEvents(boolean enable) {
-        // GLFW 重复由系统输入层提供：空操作
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.enableRepeatEvents", "enableRepeatEvents(boolean)");
     }
 
     // ==================== 查询 ====================
@@ -330,6 +333,7 @@ public final class Keyboard {
      * 无事件返回 false——调用方循环自然退出，游戏循环不空转。
      */
     public static boolean next() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.next", "next()");
         return false;
     }
 
@@ -338,6 +342,7 @@ public final class Keyboard {
     }
 
     public static boolean getEventKeyState() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventKeyState", "getEventKeyState()");
         return false;
     }
 
@@ -346,6 +351,7 @@ public final class Keyboard {
     }
 
     public static long getEventNanoseconds() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventNanoseconds", "getEventNanoseconds()");
         return 0L;
     }
 

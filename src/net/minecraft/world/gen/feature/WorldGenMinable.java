@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldGenMinable {
 
     public WorldGenMinable(net.minecraft.block.state.IBlockState p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenMinable.<init>", "<init>(net.minecraft.block.state.IBlockState,int)");
     }
 
     public WorldGenMinable() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenMinable.<init>", "<init>()");
     }
 }

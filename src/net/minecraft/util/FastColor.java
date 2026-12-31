@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FastColor {
 
     public int as8BitChannel(float p0) {
+        BehaviorProbe.record("net.minecraft.util.FastColor.as8BitChannel", "as8BitChannel(float)");
         return 0;
     }
 }

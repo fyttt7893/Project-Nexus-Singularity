@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentIngredient {
 
     public boolean isStrict() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.DataComponentIngredient.isStrict", "isStrict()");
         return false;
     }
 
     public net.minecraft.world.item.crafting.Ingredient of(boolean p0, net.minecraft.core.component.DataComponentPredicate p1, net.minecraft.core.Holder[] p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.DataComponentIngredient.of", "of(boolean,net.minecraft.core.component.DataComponentPredicate,net.minecraft.core.Holder[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 }

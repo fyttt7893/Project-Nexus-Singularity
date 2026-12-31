@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RangedAttribute {
 
     public RangedAttribute(net.minecraft.entity.ai.attributes.IAttribute p0, java.lang.String p1, double p2, double p3, double p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.RangedAttribute.<init>", "<init>(net.minecraft.entity.ai.attributes.IAttribute,java.lang.String,double,double,double)");
     }
 
     public RangedAttribute() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.RangedAttribute.<init>", "<init>()");
     }
 
     public net.minecraft.entity.ai.attributes.BaseAttribute func_111112_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.RangedAttribute.func_111112_a", "func_111112_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.BaseAttribute.class);
     }
 
     public net.minecraft.entity.ai.attributes.RangedAttribute func_111117_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.RangedAttribute.func_111117_a", "func_111117_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.RangedAttribute.class);
     }
 }

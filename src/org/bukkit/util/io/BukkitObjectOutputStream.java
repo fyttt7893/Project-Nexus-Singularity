@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package org.bukkit.util.io;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BukkitObjectOutputStream {
 
     public BukkitObjectOutputStream(java.io.OutputStream p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.util.io.BukkitObjectOutputStream.<init>", "<init>(java.io.OutputStream)");
     }
 
     public BukkitObjectOutputStream() {
+        BehaviorProbe.record("org.bukkit.util.io.BukkitObjectOutputStream.<init>", "<init>()");
     }
 
     public void close() {
+        BehaviorProbe.record("org.bukkit.util.io.BukkitObjectOutputStream.close", "close()");
     }
 
     public void flush() {
+        BehaviorProbe.record("org.bukkit.util.io.BukkitObjectOutputStream.flush", "flush()");
     }
 
     public void writeObject(java.lang.Object p0) {
+        BehaviorProbe.record("org.bukkit.util.io.BukkitObjectOutputStream.writeObject", "writeObject(java.lang.Object)");
     }
 }

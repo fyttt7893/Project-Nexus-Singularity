@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.portalgun.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketGrabEvent {
 
     public PacketGrabEvent(java.lang.String p0, int p1, int p2, float p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketGrabEvent.<init>", "<init>(java.lang.String,int,int,float,boolean)");
     }
 
     public PacketGrabEvent() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketGrabEvent.<init>", "<init>()");
     }
 
     public void handleClient() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketGrabEvent.handleClient", "handleClient()");
     }
 }

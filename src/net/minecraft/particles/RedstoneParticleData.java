@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.particles;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RedstoneParticleData {
 
     public RedstoneParticleData(float p0, float p1, float p2, float p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.particles.RedstoneParticleData.<init>", "<init>(float,float,float,float)");
     }
 
     public RedstoneParticleData() {
+        BehaviorProbe.record("net.minecraft.particles.RedstoneParticleData.<init>", "<init>()");
     }
 }

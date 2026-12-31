@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_5573 {
 
     public void method_31777(net.minecraft.class_238 p0, net.minecraft.class_7927 p1) {
+        BehaviorProbe.record("net.minecraft.class_5573.method_31777", "method_31777(net.minecraft.class_238,net.minecraft.class_7927)");
     }
 
     public java.util.stream.Stream method_31782(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5573.method_31782", "method_31782(long)");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public net.minecraft.class_5572 method_31784(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5573.method_31784", "method_31784(long)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5572.class);
     }
 
     public net.minecraft.class_5572 method_31785(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5573.method_31785", "method_31785(long)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5572.class);
     }
 
     public void method_31786(long p0) {
+        BehaviorProbe.record("net.minecraft.class_5573.method_31786", "method_31786(long)");
     }
 }

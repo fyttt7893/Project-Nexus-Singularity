@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=4)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ActionResultType {
 
     public static net.minecraft.util.ActionResultType CONSUME = null;
@@ -10,14 +12,17 @@ public class ActionResultType {
     public static net.minecraft.util.ActionResultType SUCCESS = null;
 
     public boolean func_226246_a_() {
+        BehaviorProbe.record("net.minecraft.util.ActionResultType.func_226246_a_", "func_226246_a_()");
         return false;
     }
 
     public boolean func_226247_b_() {
+        BehaviorProbe.record("net.minecraft.util.ActionResultType.func_226247_b_", "func_226247_b_()");
         return false;
     }
 
     public net.minecraft.util.ActionResultType func_233537_a_(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ActionResultType.func_233537_a_", "func_233537_a_(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ActionResultType.class);
     }
 }

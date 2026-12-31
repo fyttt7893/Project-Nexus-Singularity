@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.client.event.sound;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlaySoundEvent {
+    private net.minecraft.client.resources.sounds.SoundInstance __nexus_sound;
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.sound.PlaySoundEvent.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.client.resources.sounds.SoundInstance getOriginalSound() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.sound.PlaySoundEvent.getOriginalSound", "getOriginalSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SoundInstance getSound() {
-        return null;
+        return __nexus_sound;
     }
 
     public void setSound(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        __nexus_sound = p0;
     }
 }

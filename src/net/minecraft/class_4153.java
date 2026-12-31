@@ -2,37 +2,48 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4153 {
 
     public void method_19112(net.minecraft.class_2338 p0) {
+        BehaviorProbe.record("net.minecraft.class_4153.method_19112", "method_19112(net.minecraft.class_2338)");
     }
 
     public void method_19115(net.minecraft.class_2338 p0, net.minecraft.class_4158 p1) {
+        BehaviorProbe.record("net.minecraft.class_4153.method_19115", "method_19115(net.minecraft.class_2338,net.minecraft.class_4158)");
     }
 
     public void method_19115(net.minecraft.class_2338 p0, net.minecraft.class_6880 p1) {
+        BehaviorProbe.record("net.minecraft.class_4153.method_19115", "method_19115(net.minecraft.class_2338,net.minecraft.class_6880)");
     }
 
     public java.util.stream.Stream method_19125(java.util.function.Predicate p0, net.minecraft.class_2338 p1, int p2, net.minecraft.class_4153$class_4155 p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153.method_19125", "method_19125(java.util.function.Predicate,net.minecraft.class_2338,int,net.minecraft.class_4153$class_4155)");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public java.util.Optional method_19127(java.util.function.Predicate p0, java.util.function.Predicate p1, net.minecraft.class_2338 p2, int p3, net.minecraft.class_4153$class_4155 p4) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153.method_19127", "method_19127(java.util.function.Predicate,java.util.function.Predicate,net.minecraft.class_2338,int,net.minecraft.class_4153$class_4155)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional method_19132(net.minecraft.class_2338 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153.method_19132", "method_19132(net.minecraft.class_2338)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional method_20005(java.util.function.Predicate p0, java.util.function.Predicate p1, net.minecraft.class_4153$class_4155 p2, net.minecraft.class_2338 p3, int p4, net.minecraft.class_5819 p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153.method_20005", "method_20005(java.util.function.Predicate,java.util.function.Predicate,net.minecraft.class_4153$class_4155,net.minecraft.class_2338,int,net.minecraft.class_5819)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.stream.Stream method_22383(java.util.function.Predicate p0, net.minecraft.class_2338 p1, int p2, net.minecraft.class_4153$class_4155 p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153.method_22383", "method_22383(java.util.function.Predicate,net.minecraft.class_2338,int,net.minecraft.class_4153$class_4155)");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public void method_22439(net.minecraft.class_4538 p0, net.minecraft.class_2338 p1, int p2) {
+        BehaviorProbe.record("net.minecraft.class_4153.method_22439", "method_22439(net.minecraft.class_4538,net.minecraft.class_2338,int)");
     }
 }

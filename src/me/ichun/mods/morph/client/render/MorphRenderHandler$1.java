@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphRenderHandler$1 {
 
     public MorphRenderHandler$1(net.minecraft.client.entity.player.AbstractClientPlayerEntity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$1.<init>", "<init>(net.minecraft.client.entity.player.AbstractClientPlayerEntity)");
     }
 
     public MorphRenderHandler$1() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$1.<init>", "<init>()");
     }
 }

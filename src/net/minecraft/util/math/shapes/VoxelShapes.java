@@ -2,33 +2,42 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft.util.math.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VoxelShapes {
 
     public net.minecraft.util.math.shapes.VoxelShape func_197868_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197868_b", "func_197868_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_197872_a(net.minecraft.util.math.shapes.VoxelShape p0, net.minecraft.util.math.shapes.VoxelShape p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197872_a", "func_197872_a(net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.VoxelShape)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_197873_a(double p0, double p1, double p2, double p3, double p4, double p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197873_a", "func_197873_a(double,double,double,double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_197878_a(net.minecraft.util.math.shapes.VoxelShape p0, net.minecraft.util.math.shapes.VoxelShape p1, net.minecraft.util.math.shapes.IBooleanFunction p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197878_a", "func_197878_a(net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.IBooleanFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_197880_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197880_a", "func_197880_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_197882_b(net.minecraft.util.math.shapes.VoxelShape p0, net.minecraft.util.math.shapes.VoxelShape p1, net.minecraft.util.math.shapes.IBooleanFunction p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_197882_b", "func_197882_b(net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.IBooleanFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 
     public net.minecraft.util.math.shapes.VoxelShape func_216384_a(net.minecraft.util.math.shapes.VoxelShape p0, net.minecraft.util.math.shapes.VoxelShape[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShapes.func_216384_a", "func_216384_a(net.minecraft.util.math.shapes.VoxelShape,net.minecraft.util.math.shapes.VoxelShape[])");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 }

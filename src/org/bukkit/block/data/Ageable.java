@@ -2,16 +2,21 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Ageable {
+    private int __nexus_age;
 
     public int getAge() {
-        return 0;
+        return __nexus_age;
     }
 
     public int getMaximumAge() {
+        BehaviorProbe.record("org.bukkit.block.data.Ageable.getMaximumAge", "getMaximumAge()");
         return 0;
     }
 
     public void setAge(int p0) {
+        __nexus_age = p0;
     }
 }

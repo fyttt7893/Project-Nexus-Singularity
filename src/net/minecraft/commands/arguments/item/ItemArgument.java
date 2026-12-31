@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.commands.arguments.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemArgument {
 
     public net.minecraft.commands.arguments.item.ItemInput getItem(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.item.ItemArgument.getItem", "getItem(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.item.ItemInput.class);
     }
 
     public net.minecraft.commands.arguments.item.ItemArgument item(net.minecraft.commands.CommandBuildContext p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.item.ItemArgument.item", "item(net.minecraft.commands.CommandBuildContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.item.ItemArgument.class);
     }
 }

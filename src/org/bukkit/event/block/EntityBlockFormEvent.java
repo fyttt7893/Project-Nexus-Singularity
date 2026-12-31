@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package org.bukkit.event.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityBlockFormEvent {
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.EntityBlockFormEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.EntityBlockFormEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public org.bukkit.block.BlockState getNewState() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.EntityBlockFormEvent.getNewState", "getNewState()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.BlockState.class);
     }
 
     public boolean isCancelled() {
+        BehaviorProbe.record("org.bukkit.event.block.EntityBlockFormEvent.isCancelled", "isCancelled()");
         return false;
     }
 }

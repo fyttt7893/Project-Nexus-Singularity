@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WrittenBookItem {
 
     public boolean m_43471_(net.minecraft.nbt.CompoundTag p0) {
+        BehaviorProbe.record("net.minecraft.world.item.WrittenBookItem.m_43471_", "m_43471_(net.minecraft.nbt.CompoundTag)");
         return false;
     }
 }

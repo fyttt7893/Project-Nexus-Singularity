@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=2)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1934 {
 
     public static net.minecraft.class_1934 field_9219 = null;
     public static net.minecraft.class_1934 field_9220 = null;
 
     public net.minecraft.class_1934 method_8378(java.lang.String p0, net.minecraft.class_1934 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1934.method_8378", "method_8378(java.lang.String,net.minecraft.class_1934)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1934.class);
     }
 
     public int method_8379() {
+        BehaviorProbe.record("net.minecraft.class_1934.method_8379", "method_8379()");
         return 0;
     }
 
     public net.minecraft.class_1934 method_8380(int p0, net.minecraft.class_1934 p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1934.method_8380", "method_8380(int,net.minecraft.class_1934)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1934.class);
     }
 
     public java.lang.String method_8381() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1934.method_8381", "method_8381()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_1934 method_8384(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1934.method_8384", "method_8384(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1934.class);
     }
 
     public boolean method_8386() {
+        BehaviorProbe.record("net.minecraft.class_1934.method_8386", "method_8386()");
         return false;
     }
 
     public boolean method_8388() {
+        BehaviorProbe.record("net.minecraft.class_1934.method_8388", "method_8388()");
         return false;
     }
 }

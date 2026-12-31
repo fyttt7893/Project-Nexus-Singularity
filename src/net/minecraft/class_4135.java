@@ -2,34 +2,44 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4135 {
 
     public boolean method_19055(net.minecraft.class_4135 p0) {
+        BehaviorProbe.record("net.minecraft.class_4135.method_19055", "method_19055(net.minecraft.class_4135)");
         return false;
     }
 
     public boolean method_19056() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_19056", "method_19056()");
         return false;
     }
 
     public boolean method_6264() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_6264", "method_6264()");
         return false;
     }
 
     public boolean method_6266() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_6266", "method_6266()");
         return false;
     }
 
     public void method_6268() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_6268", "method_6268()");
     }
 
     public void method_6269() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_6269", "method_6269()");
     }
 
     public void method_6270() {
+        BehaviorProbe.record("net.minecraft.class_4135.method_6270", "method_6270()");
     }
 
     public java.util.EnumSet method_6271() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4135.method_6271", "method_6271()");
+        return BehaviorProbe.typedDefault(java.util.EnumSet.class);
     }
 }

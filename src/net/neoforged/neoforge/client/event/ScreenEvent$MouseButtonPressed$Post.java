@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$MouseButtonPressed$Post {
 
     public int getButton() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post.getButton", "getButton()");
         return 0;
     }
 
     public double getMouseX() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post.getMouseX", "getMouseX()");
         return 0.0d;
     }
 
     public double getMouseY() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post.getMouseY", "getMouseY()");
         return 0.0d;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setResult(net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post$Result p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post.setResult", "setResult(net.neoforged.neoforge.client.event.ScreenEvent$MouseButtonPressed$Post$Result)");
     }
 }

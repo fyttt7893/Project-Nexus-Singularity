@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.inventory.container;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftingResultSlot {
 
     public CraftingResultSlot(net.minecraft.entity.player.PlayerEntity p0, net.minecraft.inventory.CraftingInventory p1, net.minecraft.inventory.IInventory p2, int p3, int p4, int p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.inventory.container.CraftingResultSlot.<init>", "<init>(net.minecraft.entity.player.PlayerEntity,net.minecraft.inventory.CraftingInventory,net.minecraft.inventory.IInventory,int,int,int)");
     }
 
     public CraftingResultSlot() {
+        BehaviorProbe.record("net.minecraft.inventory.container.CraftingResultSlot.<init>", "<init>()");
     }
 }

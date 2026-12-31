@@ -2,24 +2,30 @@
 // 判定: interface (kind=1, ctors=0, methods=4, fields=2)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface TooltipFlag {
 
     public static net.minecraft.world.item.TooltipFlag$Default NORMAL = null;
     public static net.minecraft.world.item.TooltipFlag$Default f_256752_ = null;
 
     default boolean isAdvanced() {
+        BehaviorProbe.record("net.minecraft.world.item.TooltipFlag.isAdvanced", "isAdvanced()");
         return false;
     }
 
     default boolean isCreative() {
+        BehaviorProbe.record("net.minecraft.world.item.TooltipFlag.isCreative", "isCreative()");
         return false;
     }
 
     default boolean m_257552_() {
+        BehaviorProbe.record("net.minecraft.world.item.TooltipFlag.m_257552_", "m_257552_()");
         return false;
     }
 
     default boolean m_7050_() {
+        BehaviorProbe.record("net.minecraft.world.item.TooltipFlag.m_7050_", "m_7050_()");
         return false;
     }
 }

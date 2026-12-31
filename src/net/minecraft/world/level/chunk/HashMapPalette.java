@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.world.level.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HashMapPalette {
 
     public HashMapPalette(net.minecraft.core.IdMap p0, int p1, net.minecraft.world.level.chunk.PaletteResize p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.<init>", "<init>(net.minecraft.core.IdMap,int,net.minecraft.world.level.chunk.PaletteResize)");
     }
 
     public HashMapPalette() {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.<init>", "<init>()");
     }
 
     public int getSize() {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.getSize", "getSize()");
         return 0;
     }
 
     public int idFor(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.idFor", "idFor(java.lang.Object)");
         return 0;
     }
 
     public java.lang.Object m_5795_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.m_5795_", "m_5795_(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public int m_62680_() {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.m_62680_", "m_62680_()");
         return 0;
     }
 
     public int m_6796_(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.m_6796_", "m_6796_(java.lang.Object)");
         return 0;
     }
 
     public java.lang.Object valueFor(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.chunk.HashMapPalette.valueFor", "valueFor(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

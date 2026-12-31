@@ -1,5 +1,7 @@
 package nexus.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.nio.file.Path;
 
 /**
@@ -23,6 +25,7 @@ public abstract class GuiRenderer {
 
     /** 构造子类实例时无需参数；帧在 begin 时分配。 */
     protected GuiRenderer() {
+        BehaviorProbe.record("nexus.gui.GuiRenderer.<init>", "<init>()");
     }
 
     /**

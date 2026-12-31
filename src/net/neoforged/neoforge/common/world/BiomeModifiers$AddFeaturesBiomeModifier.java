@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeModifiers$AddFeaturesBiomeModifier {
 
     public BiomeModifiers$AddFeaturesBiomeModifier(net.minecraft.core.HolderSet p0, net.minecraft.core.HolderSet p1, net.minecraft.world.level.levelgen.GenerationStep$Decoration p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.BiomeModifiers$AddFeaturesBiomeModifier.<init>", "<init>(net.minecraft.core.HolderSet,net.minecraft.core.HolderSet,net.minecraft.world.level.levelgen.GenerationStep$Decoration)");
     }
 
     public BiomeModifiers$AddFeaturesBiomeModifier() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.BiomeModifiers$AddFeaturesBiomeModifier.<init>", "<init>()");
     }
 }

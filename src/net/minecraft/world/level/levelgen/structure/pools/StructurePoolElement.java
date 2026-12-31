@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.structure.pools;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructurePoolElement {
 
     public java.util.function.Function legacy(java.lang.String p0, net.minecraft.core.Holder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.legacy", "legacy(java.lang.String,net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(java.util.function.Function.class);
     }
 
     public java.util.function.Function m_210512_(java.lang.String p0, net.minecraft.core.Holder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement.m_210512_", "m_210512_(java.lang.String,net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(java.util.function.Function.class);
     }
 }

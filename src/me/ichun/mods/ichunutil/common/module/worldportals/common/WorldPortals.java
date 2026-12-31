@@ -2,10 +2,13 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package me.ichun.mods.ichunutil.common.module.worldportals.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldPortals {
 
     public static me.ichun.mods.ichunutil.common.module.worldportals.client.core.EventHandlerWorldPortalClient eventHandlerClient = null;
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.module.worldportals.common.WorldPortals.init", "init()");
     }
 }

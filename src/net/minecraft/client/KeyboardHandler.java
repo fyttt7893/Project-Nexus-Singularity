@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyboardHandler {
+    private java.lang.String __nexus_clipboard;
 
     public java.lang.String getClipboard() {
-        return null;
+        return __nexus_clipboard;
     }
 
     public java.lang.String m_90876_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.KeyboardHandler.m_90876_", "m_90876_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void m_90911_(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.KeyboardHandler.m_90911_", "m_90911_(java.lang.String)");
     }
 
     public void setClipboard(java.lang.String p0) {
+        __nexus_clipboard = p0;
     }
 }

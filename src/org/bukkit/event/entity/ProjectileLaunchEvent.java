@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProjectileLaunchEvent {
 
     public org.bukkit.entity.Projectile getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.ProjectileLaunchEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Projectile.class);
     }
 }

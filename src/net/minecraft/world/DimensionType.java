@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionType {
 
     public boolean func_236040_e_() {
+        BehaviorProbe.record("net.minecraft.world.DimensionType.func_236040_e_", "func_236040_e_()");
         return false;
     }
 }

@@ -2,33 +2,41 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.world.gen.feature.template;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlacementSettings {
 
     public PlacementSettings() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.<init>", "<init>()");
     }
 
     public net.minecraft.util.Mirror func_186212_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_186212_b", "func_186212_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Mirror.class);
     }
 
     public net.minecraft.world.gen.feature.template.PlacementSettings func_186214_a(net.minecraft.util.Mirror p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_186214_a", "func_186214_a(net.minecraft.util.Mirror)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.template.PlacementSettings.class);
     }
 
     public net.minecraft.util.Rotation func_186215_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_186215_c", "func_186215_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Rotation.class);
     }
 
     public net.minecraft.world.gen.feature.template.PlacementSettings func_186220_a(net.minecraft.util.Rotation p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_186220_a", "func_186220_a(net.minecraft.util.Rotation)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.feature.template.PlacementSettings func_186222_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_186222_a", "func_186222_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.template.PlacementSettings.class);
     }
 
     public net.minecraft.world.gen.feature.template.PlacementSettings func_215222_a(net.minecraft.world.gen.feature.template.StructureProcessor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.template.PlacementSettings.func_215222_a", "func_215222_a(net.minecraft.world.gen.feature.template.StructureProcessor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.template.PlacementSettings.class);
     }
 }

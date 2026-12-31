@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Rotations {
 
     public Rotations(float p0, float p1, float p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.Rotations.<init>", "<init>(float,float,float)");
     }
 
     public Rotations() {
+        BehaviorProbe.record("net.minecraft.util.math.Rotations.<init>", "<init>()");
     }
 
     public float func_179413_d() {
+        BehaviorProbe.record("net.minecraft.util.math.Rotations.func_179413_d", "func_179413_d()");
         return 0.0f;
     }
 
     public float func_179415_b() {
+        BehaviorProbe.record("net.minecraft.util.math.Rotations.func_179415_b", "func_179415_b()");
         return 0.0f;
     }
 
     public float func_179416_c() {
+        BehaviorProbe.record("net.minecraft.util.math.Rotations.func_179416_c", "func_179416_c()");
         return 0.0f;
     }
 }

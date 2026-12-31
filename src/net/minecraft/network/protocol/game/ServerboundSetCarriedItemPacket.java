@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerboundSetCarriedItemPacket {
 
     public int getSlot() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket.getSlot", "getSlot()");
         return 0;
     }
 }

@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingExperienceDropEvent {
 
     public net.minecraft.world.entity.player.Player getAttackingPlayer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent.getAttackingPlayer", "getAttackingPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent.setCanceled", "setCanceled(boolean)");
     }
 }

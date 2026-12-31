@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChestType {
 
     public static net.minecraft.world.level.block.state.properties.ChestType RIGHT = null;
     public static net.minecraft.world.level.block.state.properties.ChestType SINGLE = null;
 
     public net.minecraft.world.level.block.state.properties.ChestType getOpposite() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.ChestType.getOpposite", "getOpposite()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.properties.ChestType.class);
     }
 
     public net.minecraft.world.level.block.state.properties.ChestType m_61486_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.ChestType.m_61486_", "m_61486_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.properties.ChestType.class);
     }
 }

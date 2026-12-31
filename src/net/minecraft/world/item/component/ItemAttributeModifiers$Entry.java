@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemAttributeModifiers$Entry {
 
     public net.minecraft.core.Holder attribute() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.ItemAttributeModifiers$Entry.attribute", "attribute()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public net.minecraft.world.entity.ai.attributes.AttributeModifier modifier() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.ItemAttributeModifiers$Entry.modifier", "modifier()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeModifier.class);
     }
 }

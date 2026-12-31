@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.dimension.end;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EndDragonFight$Data {
 
     public boolean dragonKilled() {
+        BehaviorProbe.record("net.minecraft.world.level.dimension.end.EndDragonFight$Data.dragonKilled", "dragonKilled()");
         return false;
     }
 
     public boolean f_289711_() {
+        BehaviorProbe.record("net.minecraft.world.level.dimension.end.EndDragonFight$Data.f_289711_", "f_289711_()");
         return false;
     }
 }

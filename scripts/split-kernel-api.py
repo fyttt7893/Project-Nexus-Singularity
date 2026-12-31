@@ -38,6 +38,13 @@ MOVABLE_PREFIXES = (
     # 类（初始集+闭包）随 api 面下沉 bay 本地重命名空间，内核域（nexus/**、
     # com/mojang/logging 等）排除生成域（第 1/116 行收集、第 5/162 行审计均生效）。
     "me/ichun/",
+    # v9.1 续（同坑 4 语义）：语料重拉后新增的生成域——fabric-api（mod 生态公共
+    # API 面，class_1087 等桥接签名引用）、bungee 聊天 API（Bukkit 生态）、
+    # Render Pearl（Mojang 新渲染库，blaze3d 同级桥接）。未列可动域则留 agent jar
+    # 被硬冲突审计判 kernel 域（8 冲突全在 fabric/api 的真实案例）。
+    "net/fabricmc/fabric/",
+    "net/md_5/bungee/",
+    "com/mojang/renderpearl/",
 )
 
 # 内核按字符串/真实类消费、且 MC-free 的注解/枚举：强制留在 agent jar

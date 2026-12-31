@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CampfireCookingRecipe {
 
     public int getCookingTime() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CampfireCookingRecipe.getCookingTime", "getCookingTime()");
         return 0;
     }
 
     public int m_43753_() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CampfireCookingRecipe.m_43753_", "m_43753_()");
         return 0;
     }
 }

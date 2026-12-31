@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package io.papermc.paper.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityBreakEvent {
+    private boolean __nexus_cancelled;
 
     public io.papermc.paper.event.entity.EntityBreakEvent$RemoveCause getCause() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.EntityBreakEvent.getCause", "getCause()");
+        return BehaviorProbe.typedDefault(io.papermc.paper.event.entity.EntityBreakEvent$RemoveCause.class);
     }
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.EntityBreakEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
     }
 
     public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

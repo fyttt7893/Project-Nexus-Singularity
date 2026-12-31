@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLookup {
 
     public int count() {
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntityLookup.count", "count()");
         return 0;
     }
 
     public int m_156821_() {
+        BehaviorProbe.record("net.minecraft.world.level.entity.EntityLookup.m_156821_", "m_156821_()");
         return 0;
     }
 }

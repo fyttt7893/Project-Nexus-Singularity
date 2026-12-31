@@ -2,21 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.morph.api.mob.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NbtModifier {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public NbtModifier() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.nbt.NbtModifier.<init>", "<init>()");
     }
 
     public void addModifier(me.ichun.mods.morph.api.mob.nbt.NbtModifier$Modifier p0) {
+        __nexus_items.add(p0);
     }
 
     public void apply(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.nbt.NbtModifier.apply", "apply(net.minecraft.nbt.CompoundNBT)");
     }
 
     public void setup() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.nbt.NbtModifier.setup", "setup()");
     }
 
     public void setupValues() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.nbt.NbtModifier.setupValues", "setupValues()");
     }
 }

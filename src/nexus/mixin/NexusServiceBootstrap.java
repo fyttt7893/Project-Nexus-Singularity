@@ -1,5 +1,7 @@
 package nexus.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 import org.spongepowered.asm.service.IMixinServiceBootstrap;
 
 /**
@@ -22,6 +24,6 @@ public final class NexusServiceBootstrap implements IMixinServiceBootstrap {
 
     @Override
     public void bootstrap() {
-        // 无需额外 classloader 预备：agent 已在系统 classpath 上
+        BehaviorProbe.record("nexus.mixin.NexusServiceBootstrap.bootstrap", "bootstrap()");
     }
 }

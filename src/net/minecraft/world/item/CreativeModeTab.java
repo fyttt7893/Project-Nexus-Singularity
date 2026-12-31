@@ -2,66 +2,83 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreativeModeTab {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public CreativeModeTab(net.minecraft.world.item.CreativeModeTab$Builder p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.<init>", "<init>(net.minecraft.world.item.CreativeModeTab$Builder)");
     }
 
     public CreativeModeTab() {
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.<init>", "<init>()");
     }
 
     public void buildContents(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.buildContents", "buildContents(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters)");
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public boolean contains(net.minecraft.world.item.ItemStack p0) {
-        return false;
+        return __nexus_items.contains(p0);
     }
 
     public java.util.Collection getDisplayItems() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.getDisplayItems", "getDisplayItems()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.network.chat.Component getDisplayName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.getDisplayName", "getDisplayName()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public java.util.Collection getSearchTabDisplayItems() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.getSearchTabDisplayItems", "getSearchTabDisplayItems()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Type getType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Type.class);
     }
 
     public boolean m_257497_() {
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_257497_", "m_257497_()");
         return false;
     }
 
     public boolean m_257694_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_257694_", "m_257694_(net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.world.item.CreativeModeTab$Type m_257962_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_257962_", "m_257962_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Type.class);
     }
 
     public java.util.Collection m_260957_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_260957_", "m_260957_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public java.util.Collection m_261235_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_261235_", "m_261235_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public void m_269498_(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_269498_", "m_269498_(net.minecraft.world.item.CreativeModeTab$ItemDisplayParameters)");
     }
 
     public net.minecraft.network.chat.Component m_40786_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab.m_40786_", "m_40786_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 }

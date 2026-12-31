@@ -3,12 +3,13 @@
 package net.minecraft.nbt;
 
 public class CollectionTag {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public java.lang.Object get(int p0) {
-        return null;
+        return (java.lang.Object) __nexus_items.get(p0);
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 }

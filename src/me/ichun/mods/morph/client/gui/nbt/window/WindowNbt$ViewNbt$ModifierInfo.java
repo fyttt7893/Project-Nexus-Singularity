@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.gui.nbt.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowNbt$ViewNbt$ModifierInfo {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public WindowNbt$ViewNbt$ModifierInfo(me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo p0, java.lang.String p1, net.minecraft.nbt.INBT p2, me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo$Info p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo.<init>", "<init>(me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo,java.lang.String,net.minecraft.nbt.INBT,me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo$Info)");
     }
 
     public WindowNbt$ViewNbt$ModifierInfo() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo.<init>", "<init>()");
     }
 
     public void addChild(me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo p0) {
+        __nexus_items.add(p0);
     }
 }

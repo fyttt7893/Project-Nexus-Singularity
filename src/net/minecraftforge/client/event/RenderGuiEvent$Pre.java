@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGuiEvent$Pre {
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiEvent$Pre.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public com.mojang.blaze3d.platform.Window getWindow() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiEvent$Pre.getWindow", "getWindow()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.platform.Window.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderGuiEvent$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OwnableEntity {
 
     public java.util.UUID getOwnerUUID() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.OwnableEntity.getOwnerUUID", "getOwnerUUID()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public java.util.UUID m_21805_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.OwnableEntity.m_21805_", "m_21805_()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

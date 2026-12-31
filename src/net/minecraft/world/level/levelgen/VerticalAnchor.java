@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VerticalAnchor {
 
     public net.minecraft.world.level.levelgen.VerticalAnchor absolute(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.VerticalAnchor.absolute", "absolute(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.VerticalAnchor.class);
     }
 
     public net.minecraft.world.level.levelgen.VerticalAnchor m_158922_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.VerticalAnchor.m_158922_", "m_158922_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.VerticalAnchor.class);
     }
 }

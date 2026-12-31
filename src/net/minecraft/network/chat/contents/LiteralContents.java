@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.network.chat.contents;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LiteralContents {
 
     public java.lang.String f_237368_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.contents.LiteralContents.f_237368_", "f_237368_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

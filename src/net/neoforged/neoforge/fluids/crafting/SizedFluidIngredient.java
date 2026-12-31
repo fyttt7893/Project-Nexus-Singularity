@@ -2,47 +2,58 @@
 // 判定: class (kind=2, ctors=1, methods=10, fields=2)
 package net.neoforged.neoforge.fluids.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SizedFluidIngredient {
 
     public static com.mojang.serialization.Codec FLAT_CODEC = null;
     public static net.minecraft.network.codec.StreamCodec STREAM_CODEC = null;
 
     public SizedFluidIngredient(net.neoforged.neoforge.fluids.crafting.FluidIngredient p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.<init>", "<init>(net.neoforged.neoforge.fluids.crafting.FluidIngredient,int)");
     }
 
     public SizedFluidIngredient() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.<init>", "<init>()");
     }
 
     public int amount() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.amount", "amount()");
         return 0;
     }
 
     public net.neoforged.neoforge.fluids.FluidStack[] getFluids() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.getFluids", "getFluids()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.FluidStack[].class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient ingredient() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.ingredient", "ingredient()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient of(net.minecraft.tags.TagKey p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of", "of(net.minecraft.tags.TagKey,int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient of(net.minecraft.world.level.material.Fluid p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of", "of(net.minecraft.world.level.material.Fluid,int)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient of(net.neoforged.neoforge.fluids.FluidStack p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.of", "of(net.neoforged.neoforge.fluids.FluidStack)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.class);
     }
 
     public boolean test(net.neoforged.neoforge.fluids.FluidStack p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.test", "test(net.neoforged.neoforge.fluids.FluidStack)");
         return false;
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

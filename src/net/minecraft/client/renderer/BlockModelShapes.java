@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockModelShapes {
 
     public net.minecraft.client.renderer.model.ModelManager func_178126_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BlockModelShapes.func_178126_b", "func_178126_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.ModelManager.class);
     }
 }

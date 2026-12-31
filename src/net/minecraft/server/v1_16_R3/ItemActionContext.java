@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemActionContext {
 
     public ItemActionContext(net.minecraft.server.v1_16_R3.EntityHuman p0, net.minecraft.server.v1_16_R3.EnumHand p1, net.minecraft.server.v1_16_R3.MovingObjectPositionBlock p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.ItemActionContext.<init>", "<init>(net.minecraft.server.v1_16_R3.EntityHuman,net.minecraft.server.v1_16_R3.EnumHand,net.minecraft.server.v1_16_R3.MovingObjectPositionBlock)");
     }
 
     public ItemActionContext() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.ItemActionContext.<init>", "<init>()");
     }
 }

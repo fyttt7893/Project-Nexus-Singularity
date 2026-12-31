@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPlayer {
 
     public EntityPlayer(net.minecraft.server.v1_14_R1.MinecraftServer p0, net.minecraft.server.v1_14_R1.WorldServer p1, com.mojang.authlib.GameProfile p2, net.minecraft.server.v1_14_R1.PlayerInteractManager p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EntityPlayer.<init>", "<init>(net.minecraft.server.v1_14_R1.MinecraftServer,net.minecraft.server.v1_14_R1.WorldServer,com.mojang.authlib.GameProfile,net.minecraft.server.v1_14_R1.PlayerInteractManager)");
     }
 
     public EntityPlayer() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.EntityPlayer.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemNameBlockItem {
 
     public ItemNameBlockItem(net.minecraft.world.level.block.Block p0, net.minecraft.world.item.Item$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.ItemNameBlockItem.<init>", "<init>(net.minecraft.world.level.block.Block,net.minecraft.world.item.Item$Properties)");
     }
 
     public ItemNameBlockItem() {
+        BehaviorProbe.record("net.minecraft.world.item.ItemNameBlockItem.<init>", "<init>()");
     }
 }

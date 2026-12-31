@@ -2,69 +2,88 @@
 // 判定: class (kind=2, ctors=0, methods=17, fields=0)
 package net.minecraft.client.renderer.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRenderDispatcher {
 
     public org.joml.Quaternionf cameraOrientation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.cameraOrientation", "cameraOrientation()");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     public double distanceToSqr(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.distanceToSqr", "distanceToSqr(double,double,double)");
         return 0.0d;
     }
 
     public double distanceToSqr(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.distanceToSqr", "distanceToSqr(net.minecraft.world.entity.Entity)");
         return 0.0d;
     }
 
     public net.minecraft.client.renderer.ItemInHandRenderer getItemInHandRenderer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getItemInHandRenderer", "getItemInHandRenderer()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.ItemInHandRenderer.class);
     }
 
     public net.minecraft.client.renderer.entity.EntityRenderer getRenderer(net.minecraft.world.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getRenderer", "getRenderer(net.minecraft.world.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRenderer.class);
     }
 
     public java.util.Map getSkinMap() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.getSkinMap", "getSkinMap()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public boolean m_114377_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114377_", "m_114377_()");
         return false;
     }
 
     public double m_114378_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114378_", "m_114378_(double,double,double)");
         return 0.0d;
     }
 
     public net.minecraft.client.renderer.entity.EntityRenderer m_114382_(net.minecraft.world.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114382_", "m_114382_(net.minecraft.world.entity.Entity)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRenderer.class);
     }
 
     public void m_114384_(net.minecraft.world.entity.Entity p0, double p1, double p2, double p3, float p4, float p5, com.mojang.blaze3d.vertex.PoseStack p6, net.minecraft.client.renderer.MultiBufferSource p7, int p8) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114384_", "m_114384_(net.minecraft.world.entity.Entity,double,double,double,float,float,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int)");
     }
 
     public void m_114468_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114468_", "m_114468_(boolean)");
     }
 
     public double m_114471_(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_114471_", "m_114471_(net.minecraft.world.entity.Entity)");
         return 0.0d;
     }
 
     public net.minecraft.client.renderer.ItemInHandRenderer m_234586_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_234586_", "m_234586_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.ItemInHandRenderer.class);
     }
 
     public org.joml.Quaternionf m_253208_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.m_253208_", "m_253208_()");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     public void render(net.minecraft.world.entity.Entity p0, double p1, double p2, double p3, float p4, float p5, com.mojang.blaze3d.vertex.PoseStack p6, net.minecraft.client.renderer.MultiBufferSource p7, int p8) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.render", "render(net.minecraft.world.entity.Entity,double,double,double,float,float,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int)");
     }
 
     public void setRenderShadow(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.setRenderShadow", "setRenderShadow(boolean)");
     }
 
     public boolean shouldRenderHitBoxes() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.EntityRenderDispatcher.shouldRenderHitBoxes", "shouldRenderHitBoxes()");
         return false;
     }
 }

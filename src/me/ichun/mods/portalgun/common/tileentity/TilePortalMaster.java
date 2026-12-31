@@ -2,37 +2,47 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package me.ichun.mods.portalgun.common.tileentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TilePortalMaster {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public TilePortalMaster() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.<init>", "<init>()");
     }
 
     public boolean addPortal(me.ichun.mods.portalgun.common.portal.world.PortalPlacement p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public void clearPortalsForRemoval() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.clearPortalsForRemoval", "clearPortalsForRemoval()");
     }
 
     public net.minecraft.world.World func_145831_w() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.func_145831_w", "func_145831_w()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void func_145839_a(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.func_145839_a", "func_145839_a(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public net.minecraft.util.math.BlockPos func_174877_v() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.func_174877_v", "func_174877_v()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalPlacement getPortalPlacementFromInfo(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.getPortalPlacementFromInfo", "getPortalPlacementFromInfo(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalPlacement.class);
     }
 
     public void removePortal(me.ichun.mods.portalgun.common.portal.world.PortalPlacement p0) {
+        __nexus_items.remove(p0);
     }
 
     public void triggerFirstUpdate() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.tileentity.TilePortalMaster.triggerFirstUpdate", "triggerFirstUpdate()");
     }
 }

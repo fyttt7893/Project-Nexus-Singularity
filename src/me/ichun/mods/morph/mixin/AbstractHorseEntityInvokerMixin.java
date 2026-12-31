@@ -2,12 +2,16 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package me.ichun.mods.morph.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractHorseEntityInvokerMixin {
 
     public void callSetHorseWatchableBoolean(int p0, boolean p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.AbstractHorseEntityInvokerMixin.callSetHorseWatchableBoolean", "callSetHorseWatchableBoolean(int,boolean)");
     }
 
     public net.minecraft.inventory.Inventory getHorseChest() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.AbstractHorseEntityInvokerMixin.getHorseChest", "getHorseChest()");
+        return BehaviorProbe.typedDefault(net.minecraft.inventory.Inventory.class);
     }
 }

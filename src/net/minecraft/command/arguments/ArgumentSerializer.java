@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.command.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArgumentSerializer {
 
     public ArgumentSerializer(java.util.function.Supplier p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.command.arguments.ArgumentSerializer.<init>", "<init>(java.util.function.Supplier)");
     }
 
     public ArgumentSerializer() {
+        BehaviorProbe.record("net.minecraft.command.arguments.ArgumentSerializer.<init>", "<init>()");
     }
 }

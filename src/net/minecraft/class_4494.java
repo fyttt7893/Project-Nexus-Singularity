@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4494 {
 
     public void method_35613(java.nio.Buffer p0) {
+        BehaviorProbe.record("net.minecraft.class_4494.method_35613", "method_35613(java.nio.Buffer)");
     }
 }

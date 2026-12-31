@@ -2,45 +2,57 @@
 // 判定: class (kind=2, ctors=1, methods=10, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3225 {
 
     public class_3225(net.minecraft.class_3218 p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3225.<init>", "<init>(net.minecraft.class_3218)");
     }
 
     public class_3225() {
+        BehaviorProbe.record("net.minecraft.class_3225.<init>", "<init>()");
     }
 
     public net.minecraft.class_1269 method_14256(net.minecraft.class_3222 p0, net.minecraft.class_1937 p1, net.minecraft.class_1799 p2, net.minecraft.class_1268 p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3225.method_14256", "method_14256(net.minecraft.class_3222,net.minecraft.class_1937,net.minecraft.class_1799,net.minecraft.class_1268)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1269.class);
     }
 
     public net.minecraft.class_1934 method_14257() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3225.method_14257", "method_14257()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1934.class);
     }
 
     public net.minecraft.class_1269 method_14262(net.minecraft.class_3222 p0, net.minecraft.class_1937 p1, net.minecraft.class_1799 p2, net.minecraft.class_1268 p3, net.minecraft.class_3965 p4) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3225.method_14262", "method_14262(net.minecraft.class_3222,net.minecraft.class_1937,net.minecraft.class_1799,net.minecraft.class_1268,net.minecraft.class_3965)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1269.class);
     }
 
     public void method_14263(net.minecraft.class_2338 p0, net.minecraft.class_2846$class_2847 p1, net.minecraft.class_2350 p2, int p3) {
+        BehaviorProbe.record("net.minecraft.class_3225.method_14263", "method_14263(net.minecraft.class_2338,net.minecraft.class_2846$class_2847,net.minecraft.class_2350,int)");
     }
 
     public void method_14263(net.minecraft.class_2338 p0, net.minecraft.class_2846$class_2847 p1, net.minecraft.class_2350 p2, int p3, int p4) {
+        BehaviorProbe.record("net.minecraft.class_3225.method_14263", "method_14263(net.minecraft.class_2338,net.minecraft.class_2846$class_2847,net.minecraft.class_2350,int,int)");
     }
 
     public boolean method_14266(net.minecraft.class_2338 p0) {
+        BehaviorProbe.record("net.minecraft.class_3225.method_14266", "method_14266(net.minecraft.class_2338)");
         return false;
     }
 
     public boolean method_14267() {
+        BehaviorProbe.record("net.minecraft.class_3225.method_14267", "method_14267()");
         return false;
     }
 
     public boolean method_14268() {
+        BehaviorProbe.record("net.minecraft.class_3225.method_14268", "method_14268()");
         return false;
     }
 
     public void method_30118(net.minecraft.class_1934 p0) {
+        BehaviorProbe.record("net.minecraft.class_3225.method_30118", "method_30118(net.minecraft.class_1934)");
     }
 }

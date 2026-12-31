@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.level.storage;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionDataStorage {
 
     public net.minecraft.world.level.saveddata.SavedData computeIfAbsent(net.minecraft.world.level.saveddata.SavedData$Factory p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.DimensionDataStorage.computeIfAbsent", "computeIfAbsent(net.minecraft.world.level.saveddata.SavedData$Factory,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.SavedData.class);
     }
 
     public void m_164855_(java.lang.String p0, net.minecraft.world.level.saveddata.SavedData p1) {
+        BehaviorProbe.record("net.minecraft.world.level.storage.DimensionDataStorage.m_164855_", "m_164855_(java.lang.String,net.minecraft.world.level.saveddata.SavedData)");
     }
 
     public net.minecraft.world.level.saveddata.SavedData m_164861_(java.util.function.Function p0, java.util.function.Supplier p1, java.lang.String p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.DimensionDataStorage.m_164861_", "m_164861_(java.util.function.Function,java.util.function.Supplier,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.saveddata.SavedData.class);
     }
 }

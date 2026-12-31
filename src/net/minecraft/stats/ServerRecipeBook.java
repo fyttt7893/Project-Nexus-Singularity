@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.stats;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ServerRecipeBook {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public boolean contains(net.minecraft.world.item.crafting.RecipeHolder p0) {
-        return false;
+        return __nexus_items.contains(p0);
     }
 
     public boolean m_12709_(net.minecraft.world.item.crafting.Recipe p0) {
+        BehaviorProbe.record("net.minecraft.stats.ServerRecipeBook.m_12709_", "m_12709_(net.minecraft.world.item.crafting.Recipe)");
         return false;
     }
 }

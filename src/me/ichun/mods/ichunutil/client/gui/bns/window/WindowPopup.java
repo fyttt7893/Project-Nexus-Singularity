@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowPopup {
 
     public void popup(me.ichun.mods.ichunutil.client.gui.bns.Workspace p0, double p1, double p2, java.util.function.Consumer p3, java.lang.String[] p4) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.WindowPopup.popup", "popup(me.ichun.mods.ichunutil.client.gui.bns.Workspace,double,double,java.util.function.Consumer,java.lang.String[])");
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=5)
 package org.bukkit.entity.memory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MemoryKey {
 
     public static org.bukkit.entity.memory.MemoryKey HOME = null;
@@ -11,14 +13,17 @@ public class MemoryKey {
     public static org.bukkit.entity.memory.MemoryKey POTENTIAL_JOB_SITE = null;
 
     public org.bukkit.entity.memory.MemoryKey getByKey(org.bukkit.NamespacedKey p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.memory.MemoryKey.getByKey", "getByKey(org.bukkit.NamespacedKey)");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.memory.MemoryKey.class);
     }
 
     public org.bukkit.NamespacedKey getKey() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.memory.MemoryKey.getKey", "getKey()");
+        return BehaviorProbe.typedDefault(org.bukkit.NamespacedKey.class);
     }
 
     public java.lang.Class getMemoryClass() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.memory.MemoryKey.getMemoryClass", "getMemoryClass()");
+        return BehaviorProbe.typedDefault(java.lang.Class.class);
     }
 }

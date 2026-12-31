@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.neoforged.neoforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseFlowingFluid {
 
     public BaseFlowingFluid(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid.<init>", "<init>(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties)");
     }
 
     public BaseFlowingFluid() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid.<init>", "<init>()");
     }
 
     public net.minecraft.world.level.material.Fluid getFlowing() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid.getFlowing", "getFlowing()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.Fluid.class);
     }
 
     public net.minecraft.world.level.material.Fluid getSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.Fluid.class);
     }
 }

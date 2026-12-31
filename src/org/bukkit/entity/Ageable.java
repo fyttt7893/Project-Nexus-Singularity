@@ -2,39 +2,51 @@
 // 判定: class (kind=3, ctors=0, methods=10, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Ageable {
+    private int __nexus_age;
+    private boolean __nexus_ageLock;
 
     public boolean canBreed() {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.canBreed", "canBreed()");
         return false;
     }
 
     public int getAge() {
-        return 0;
+        return __nexus_age;
     }
 
     public boolean getAgeLock() {
-        return false;
+        return __nexus_ageLock;
     }
 
     public boolean isAdult() {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.isAdult", "isAdult()");
         return false;
     }
 
     public void setAdult() {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.setAdult", "setAdult()");
     }
 
     public void setAge(int p0) {
+        __nexus_age = p0;
     }
 
     public void setAgeLock(boolean p0) {
+        __nexus_ageLock = p0;
     }
 
     public void setBaby() {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.setBaby", "setBaby()");
     }
 
     public void setBreed(boolean p0) {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.setBreed", "setBreed(boolean)");
     }
 
     public void setMaxHealth(double p0) {
+        BehaviorProbe.record("org.bukkit.entity.Ageable.setMaxHealth", "setMaxHealth(double)");
     }
 }

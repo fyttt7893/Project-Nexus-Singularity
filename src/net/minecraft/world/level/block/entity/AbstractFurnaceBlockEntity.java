@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractFurnaceBlockEntity {
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.nbt.CompoundTag m_187482_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.m_187482_", "m_187482_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public boolean m_7983_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.m_7983_", "m_7983_()");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack m_8020_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.m_8020_", "m_8020_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

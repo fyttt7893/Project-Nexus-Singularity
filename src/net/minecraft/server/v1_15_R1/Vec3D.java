@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Vec3D {
 
     public Vec3D(double p0, double p1, double p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Vec3D.<init>", "<init>(double,double,double)");
     }
 
     public Vec3D(net.minecraft.server.v1_15_R1.BaseBlockPosition p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Vec3D.<init>", "<init>(net.minecraft.server.v1_15_R1.BaseBlockPosition)");
     }
 
     public Vec3D() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.Vec3D.<init>", "<init>()");
     }
 }

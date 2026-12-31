@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeUtil {
 
     public void applyTextFor(net.minecraft.world.item.ItemStack p0, java.util.function.Consumer p1, com.google.common.collect.Multimap p2, net.neoforged.neoforge.common.util.AttributeTooltipContext p3) {
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.AttributeUtil.applyTextFor", "applyTextFor(net.minecraft.world.item.ItemStack,java.util.function.Consumer,com.google.common.collect.Multimap,net.neoforged.neoforge.common.util.AttributeTooltipContext)");
     }
 }

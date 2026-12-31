@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.block.material;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MaterialLiquid {
 
     public MaterialLiquid(net.minecraft.block.material.MapColor p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.material.MaterialLiquid.<init>", "<init>(net.minecraft.block.material.MapColor)");
     }
 
     public MaterialLiquid() {
+        BehaviorProbe.record("net.minecraft.block.material.MaterialLiquid.<init>", "<init>()");
     }
 }

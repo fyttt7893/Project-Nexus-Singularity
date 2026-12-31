@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BundleContents$Mutable {
 
     public BundleContents$Mutable(net.minecraft.world.item.component.BundleContents p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.component.BundleContents$Mutable.<init>", "<init>(net.minecraft.world.item.component.BundleContents)");
     }
 
     public BundleContents$Mutable() {
+        BehaviorProbe.record("net.minecraft.world.item.component.BundleContents$Mutable.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack removeOne() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.BundleContents$Mutable.removeOne", "removeOne()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.component.BundleContents toImmutable() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.BundleContents$Mutable.toImmutable", "toImmutable()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.component.BundleContents.class);
     }
 
     public int tryInsert(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.item.component.BundleContents$Mutable.tryInsert", "tryInsert(net.minecraft.world.item.ItemStack)");
         return 0;
     }
 }

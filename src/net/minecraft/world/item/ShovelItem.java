@@ -4,5 +4,5 @@ package net.minecraft.world.item;
 
 public class ShovelItem {
 
-    public static java.util.Map f_43110_ = null;
+    public static java.util.Map FLATTENABLES = null;
 }

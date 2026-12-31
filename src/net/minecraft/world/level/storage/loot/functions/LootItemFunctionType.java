@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.world.level.storage.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LootItemFunctionType {
 
     public LootItemFunctionType(com.mojang.serialization.MapCodec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.LootItemFunctionType.<init>", "<init>(com.mojang.serialization.MapCodec)");
     }
 
     public LootItemFunctionType(net.minecraft.world.level.storage.loot.Serializer p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.LootItemFunctionType.<init>", "<init>(net.minecraft.world.level.storage.loot.Serializer)");
     }
 
     public LootItemFunctionType() {
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.LootItemFunctionType.<init>", "<init>()");
     }
 }

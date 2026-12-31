@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResourcePackType {
 
     public static net.minecraft.resources.ResourcePackType CLIENT_RESOURCES = null;
     public static net.minecraft.resources.ResourcePackType SERVER_DATA = null;
 
     public java.lang.String func_198956_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.ResourcePackType.func_198956_a", "func_198956_a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

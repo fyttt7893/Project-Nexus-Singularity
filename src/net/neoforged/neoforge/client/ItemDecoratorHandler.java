@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemDecoratorHandler {
 
     public net.neoforged.neoforge.client.ItemDecoratorHandler of(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.ItemDecoratorHandler.of", "of(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.ItemDecoratorHandler.class);
     }
 
     public void render(net.minecraft.client.gui.GuiGraphics p0, net.minecraft.client.gui.Font p1, net.minecraft.world.item.ItemStack p2, int p3, int p4) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.ItemDecoratorHandler.render", "render(net.minecraft.client.gui.GuiGraphics,net.minecraft.client.gui.Font,net.minecraft.world.item.ItemStack,int,int)");
     }
 }

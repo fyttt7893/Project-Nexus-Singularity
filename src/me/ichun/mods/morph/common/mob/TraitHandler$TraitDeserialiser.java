@@ -2,21 +2,26 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.common.mob;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TraitHandler$TraitDeserialiser {
 
     public TraitHandler$TraitDeserialiser() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.mob.TraitHandler$TraitDeserialiser.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.Trait _deserialize(com.google.gson.JsonElement p0, java.lang.reflect.Type p1, com.google.gson.JsonDeserializationContext p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.mob.TraitHandler$TraitDeserialiser._deserialize", "_deserialize(com.google.gson.JsonElement,java.lang.reflect.Type,com.google.gson.JsonDeserializationContext)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.Trait.class);
     }
 
     public me.ichun.mods.morph.api.mob.trait.Trait deserialize(com.google.gson.JsonElement p0, java.lang.reflect.Type p1, com.google.gson.JsonDeserializationContext p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.mob.TraitHandler$TraitDeserialiser.deserialize", "deserialize(com.google.gson.JsonElement,java.lang.reflect.Type,com.google.gson.JsonDeserializationContext)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.Trait.class);
     }
 
     public com.google.gson.JsonElement serialize(me.ichun.mods.morph.api.mob.trait.Trait p0, java.lang.reflect.Type p1, com.google.gson.JsonSerializationContext p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.mob.TraitHandler$TraitDeserialiser.serialize", "serialize(me.ichun.mods.morph.api.mob.trait.Trait,java.lang.reflect.Type,com.google.gson.JsonSerializationContext)");
+        return BehaviorProbe.typedDefault(com.google.gson.JsonElement.class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundContainerSetSlotPacket {
 
     public ClientboundContainerSetSlotPacket(int p0, int p1, int p2, net.minecraft.world.item.ItemStack p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket.<init>", "<init>(int,int,int,net.minecraft.world.item.ItemStack)");
     }
 
     public ClientboundContainerSetSlotPacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.level.portal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalInfo {
 
     public PortalInfo(net.minecraft.world.phys.Vec3 p0, net.minecraft.world.phys.Vec3 p1, float p2, float p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.portal.PortalInfo.<init>", "<init>(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,float,float)");
     }
 
     public PortalInfo() {
+        BehaviorProbe.record("net.minecraft.world.level.portal.PortalInfo.<init>", "<init>()");
     }
 }

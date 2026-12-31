@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TradeWithPlayerGoal {
 
     public TradeWithPlayerGoal(net.minecraft.world.entity.npc.AbstractVillager p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal.<init>", "<init>(net.minecraft.world.entity.npc.AbstractVillager)");
     }
 
     public TradeWithPlayerGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.TradeWithPlayerGoal.<init>", "<init>()");
     }
 }

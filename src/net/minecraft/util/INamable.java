@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class INamable {
 
     public java.lang.String c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.INamable.c", "c()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.INamable.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

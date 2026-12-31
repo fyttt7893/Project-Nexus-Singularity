@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CustomizeGuiOverlayEvent$BossEventProgress {
 
     public int getIncrement() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent$BossEventProgress.getIncrement", "getIncrement()");
         return 0;
     }
 
     public int getY() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent$BossEventProgress.getY", "getY()");
         return 0;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent$BossEventProgress.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.common.mode;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandMode {
 
     public CommandMode(boolean p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.mode.CommandMode.<init>", "<init>(boolean)");
     }
 
     public CommandMode() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.mode.CommandMode.<init>", "<init>()");
     }
 }

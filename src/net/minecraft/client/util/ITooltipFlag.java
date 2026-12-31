@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.client.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface ITooltipFlag {
 
     default boolean func_194127_a() {
+        BehaviorProbe.record("net.minecraft.client.util.ITooltipFlag.func_194127_a", "func_194127_a()");
         return false;
     }
 }

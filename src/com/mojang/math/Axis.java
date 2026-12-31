@@ -2,6 +2,8 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=12)
 package com.mojang.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Axis {
 
     public static com.mojang.math.Axis XN = null;
@@ -18,26 +20,32 @@ public class Axis {
     public static com.mojang.math.Axis f_252529_ = null;
 
     public org.joml.Quaternionf m_252961_(float p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.m_252961_", "m_252961_(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     public org.joml.Quaternionf m_252977_(float p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.m_252977_", "m_252977_(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     public com.mojang.math.Axis m_253057_(org.joml.Vector3f p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.m_253057_", "m_253057_(org.joml.Vector3f)");
+        return BehaviorProbe.typedDefault(com.mojang.math.Axis.class);
     }
 
     public com.mojang.math.Axis of(org.joml.Vector3f p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.of", "of(org.joml.Vector3f)");
+        return BehaviorProbe.typedDefault(com.mojang.math.Axis.class);
     }
 
     public org.joml.Quaternionf rotation(float p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.rotation", "rotation(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 
     public org.joml.Quaternionf rotationDegrees(float p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Axis.rotationDegrees", "rotationDegrees(float)");
+        return BehaviorProbe.typedDefault(org.joml.Quaternionf.class);
     }
 }

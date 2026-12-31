@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerChunk$State {
 
     public static net.minecraft.server.v1_14_R1.PlayerChunk$State TICKING = null;
 
     public boolean isAtLeast(net.minecraft.server.v1_14_R1.PlayerChunk$State p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.PlayerChunk$State.isAtLeast", "isAtLeast(net.minecraft.server.v1_14_R1.PlayerChunk$State)");
         return false;
     }
 }

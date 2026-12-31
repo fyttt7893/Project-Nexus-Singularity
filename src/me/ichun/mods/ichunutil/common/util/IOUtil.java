@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package me.ichun.mods.ichunutil.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IOUtil {
 
     public int extractFiles(java.nio.file.Path p0, java.io.InputStream p1, boolean p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.util.IOUtil.extractFiles", "extractFiles(java.nio.file.Path,java.io.InputStream,boolean)");
         return 0;
     }
 
     public int scourDirectoryForFiles(java.nio.file.Path p0, java.util.function.Function p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.util.IOUtil.scourDirectoryForFiles", "scourDirectoryForFiles(java.nio.file.Path,java.util.function.Function)");
         return 0;
     }
 }

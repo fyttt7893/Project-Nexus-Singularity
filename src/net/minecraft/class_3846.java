@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3846 {
 
     public class_3846(net.minecraft.class_3847 p0, java.util.concurrent.Executor p1, java.lang.String p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3846.<init>", "<init>(net.minecraft.class_3847,java.util.concurrent.Executor,java.lang.String)");
     }
 
     public class_3846() {
+        BehaviorProbe.record("net.minecraft.class_3846.<init>", "<init>()");
     }
 }

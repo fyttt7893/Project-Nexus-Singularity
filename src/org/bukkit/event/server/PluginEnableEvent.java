@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PluginEnableEvent {
 
     public org.bukkit.plugin.Plugin getPlugin() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.server.PluginEnableEvent.getPlugin", "getPlugin()");
+        return BehaviorProbe.typedDefault(org.bukkit.plugin.Plugin.class);
     }
 }

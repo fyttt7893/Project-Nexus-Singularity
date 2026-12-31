@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.event.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SaplingGrowTreeEvent {
 
     public net.minecraftforge.eventbus.api.Event.Result getResult() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.level.SaplingGrowTreeEvent.getResult", "getResult()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.eventbus.api.Event.Result.class);
     }
 }

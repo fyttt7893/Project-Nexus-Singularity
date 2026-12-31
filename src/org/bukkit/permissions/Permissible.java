@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package org.bukkit.permissions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Permissible {
 
     public java.util.Set getEffectivePermissions() {
-        return null;
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.getEffectivePermissions", "getEffectivePermissions()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public boolean hasPermission(java.lang.String p0) {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.hasPermission", "hasPermission(java.lang.String)");
         return false;
     }
 
     public boolean isOp() {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.isOp", "isOp()");
         return false;
     }
 
     public boolean isPermissionSet(java.lang.String p0) {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.isPermissionSet", "isPermissionSet(java.lang.String)");
         return false;
     }
 }

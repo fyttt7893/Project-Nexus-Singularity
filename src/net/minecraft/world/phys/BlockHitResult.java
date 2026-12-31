@@ -2,68 +2,85 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.world.phys;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockHitResult {
 
     public BlockHitResult(net.minecraft.world.phys.Vec3 p0, net.minecraft.core.Direction p1, net.minecraft.core.BlockPos p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.<init>", "<init>(net.minecraft.world.phys.Vec3,net.minecraft.core.Direction,net.minecraft.core.BlockPos,boolean)");
     }
 
     public BlockHitResult() {
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.<init>", "<init>()");
     }
 
     public net.minecraft.core.BlockPos getBlockPos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.getBlockPos", "getBlockPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.core.Direction getDirection() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.getDirection", "getDirection()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public net.minecraft.world.phys.Vec3 getLocation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.getLocation", "getLocation()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public net.minecraft.world.phys.HitResult$Type getType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult$Type.class);
     }
 
     public boolean isInside() {
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.isInside", "isInside()");
         return false;
     }
 
     public net.minecraft.world.phys.HitResult$Type m_6662_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_6662_", "m_6662_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult$Type.class);
     }
 
     public net.minecraft.core.BlockPos m_82425_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82425_", "m_82425_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.phys.BlockHitResult m_82426_(net.minecraft.world.phys.Vec3 p0, net.minecraft.core.Direction p1, net.minecraft.core.BlockPos p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82426_", "m_82426_(net.minecraft.world.phys.Vec3,net.minecraft.core.Direction,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.BlockHitResult.class);
     }
 
     public net.minecraft.world.phys.BlockHitResult m_82430_(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82430_", "m_82430_(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.BlockHitResult.class);
     }
 
     public net.minecraft.core.Direction m_82434_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82434_", "m_82434_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public boolean m_82436_() {
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82436_", "m_82436_()");
         return false;
     }
 
     public net.minecraft.world.phys.Vec3 m_82450_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.m_82450_", "m_82450_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public net.minecraft.world.phys.BlockHitResult miss(net.minecraft.world.phys.Vec3 p0, net.minecraft.core.Direction p1, net.minecraft.core.BlockPos p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.miss", "miss(net.minecraft.world.phys.Vec3,net.minecraft.core.Direction,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.BlockHitResult.class);
     }
 
     public net.minecraft.world.phys.BlockHitResult withPosition(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.BlockHitResult.withPosition", "withPosition(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.BlockHitResult.class);
     }
 }

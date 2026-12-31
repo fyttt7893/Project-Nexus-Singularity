@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.client.gui.mob;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorkspaceMobData {
 
     public WorkspaceMobData(net.minecraft.client.gui.screen.Screen p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.WorkspaceMobData.<init>", "<init>(net.minecraft.client.gui.screen.Screen)");
     }
 
     public WorkspaceMobData() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.WorkspaceMobData.<init>", "<init>()");
     }
 
     public void func_231175_as__() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.WorkspaceMobData.func_231175_as__", "func_231175_as__()");
     }
 
     public void func_238651_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.WorkspaceMobData.func_238651_a_", "func_238651_a_(com.mojang.blaze3d.matrix.MatrixStack,int)");
     }
 
     public net.minecraft.client.Minecraft getMinecraft() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.WorkspaceMobData.getMinecraft", "getMinecraft()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.Minecraft.class);
     }
 }

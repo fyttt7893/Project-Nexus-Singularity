@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IntegerProperty {
 
     public net.minecraft.world.level.block.state.properties.IntegerProperty create(java.lang.String p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.create", "create(java.lang.String,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.properties.IntegerProperty.class);
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.util.Collection getPossibleValues() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.getPossibleValues", "getPossibleValues()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.world.level.block.state.properties.IntegerProperty m_61631_(java.lang.String p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.m_61631_", "m_61631_(java.lang.String,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.properties.IntegerProperty.class);
     }
 
     public java.lang.String m_61708_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.m_61708_", "m_61708_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.util.Collection m_6908_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.IntegerProperty.m_6908_", "m_6908_()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

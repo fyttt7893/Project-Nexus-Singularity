@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderGuiEvent$Post {
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderGuiEvent$Post.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public net.minecraft.client.DeltaTracker getPartialTick() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderGuiEvent$Post.getPartialTick", "getPartialTick()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.DeltaTracker.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.scores;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScoreHolder {
 
     public net.minecraft.world.scores.ScoreHolder forNameOnly(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.scores.ScoreHolder.forNameOnly", "forNameOnly(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.scores.ScoreHolder.class);
     }
 }

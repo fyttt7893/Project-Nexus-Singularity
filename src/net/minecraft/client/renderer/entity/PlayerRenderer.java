@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client.renderer.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerRenderer {
 
     public net.minecraft.client.renderer.entity.EntityRendererManager func_177068_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.PlayerRenderer.func_177068_d", "func_177068_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRendererManager.class);
     }
 
     public void func_229144_a_(com.mojang.blaze3d.matrix.MatrixStack p0, net.minecraft.client.renderer.IRenderTypeBuffer p1, int p2, net.minecraft.client.entity.player.AbstractClientPlayerEntity p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.PlayerRenderer.func_229144_a_", "func_229144_a_(com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int,net.minecraft.client.entity.player.AbstractClientPlayerEntity)");
     }
 
     public void func_229146_b_(com.mojang.blaze3d.matrix.MatrixStack p0, net.minecraft.client.renderer.IRenderTypeBuffer p1, int p2, net.minecraft.client.entity.player.AbstractClientPlayerEntity p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.PlayerRenderer.func_229146_b_", "func_229146_b_(com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int,net.minecraft.client.entity.player.AbstractClientPlayerEntity)");
     }
 }

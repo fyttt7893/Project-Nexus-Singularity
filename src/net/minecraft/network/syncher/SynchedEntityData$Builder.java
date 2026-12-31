@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.network.syncher;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SynchedEntityData$Builder {
 
     public net.minecraft.network.syncher.SynchedEntityData$Builder define(net.minecraft.network.syncher.EntityDataAccessor p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.syncher.SynchedEntityData$Builder.define", "define(net.minecraft.network.syncher.EntityDataAccessor,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.syncher.SynchedEntityData$Builder.class);
     }
 }

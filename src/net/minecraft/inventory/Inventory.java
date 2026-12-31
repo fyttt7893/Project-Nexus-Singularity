@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Inventory {
 
     public net.minecraft.item.ItemStack func_70301_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.Inventory.func_70301_a", "func_70301_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

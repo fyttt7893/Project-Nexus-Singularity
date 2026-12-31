@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=6)
 package net.minecraft.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidTags {
 
     public static net.minecraft.tags.TagKey LAVA = null;
@@ -11,7 +13,8 @@ public class FluidTags {
     public static net.minecraft.tags.ITag$INamedTag field_206959_a = null;
     public static net.minecraft.tags.ITag$INamedTag field_206960_b = null;
 
-    public net.minecraft.tags.TagKey create(net.minecraft.resources.ResourceLocation p0) {
-        return null;
+    public net.minecraft.tags.ITag$INamedTag func_206956_a(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.tags.FluidTags.func_206956_a", "func_206956_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.ITag$INamedTag.class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ReportedException {
 
     public ReportedException(net.minecraft.CrashReport p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.ReportedException.<init>", "<init>(net.minecraft.CrashReport)");
     }
 
     public ReportedException() {
+        BehaviorProbe.record("net.minecraft.ReportedException.<init>", "<init>()");
     }
 }

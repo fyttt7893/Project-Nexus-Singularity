@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.neoforged.neoforge.common.damagesource;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DamageContainer {
+    private float __nexus_newDamage;
 
     public DamageContainer(net.minecraft.world.damagesource.DamageSource p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.damagesource.DamageContainer.<init>", "<init>(net.minecraft.world.damagesource.DamageSource,float)");
     }
 
     public DamageContainer() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.damagesource.DamageContainer.<init>", "<init>()");
     }
 
     public float getNewDamage() {
-        return 0.0f;
+        return __nexus_newDamage;
     }
 
     public net.minecraft.world.damagesource.DamageSource getSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.damagesource.DamageContainer.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.damagesource.DamageSource.class);
     }
 
     public void setNewDamage(float p0) {
+        __nexus_newDamage = p0;
     }
 }

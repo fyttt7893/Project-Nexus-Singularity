@@ -2,25 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package org.bukkit.event.entity;
 
-public class EntityExplodeEvent {
+import nexus.runtime.BehaviorProbe;
 
-    public java.util.List blockList() {
-        return null;
-    }
+public class EntityExplodeEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityExplodeEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
+    }
+
+    public org.bukkit.entity.EntityType getEntityType() {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityExplodeEvent.getEntityType", "getEntityType()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.EntityType.class);
     }
 
     public org.bukkit.ExplosionResult getExplosionResult() {
-        return null;
-    }
-
-    public org.bukkit.Location getLocation() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityExplodeEvent.getExplosionResult", "getExplosionResult()");
+        return BehaviorProbe.typedDefault(org.bukkit.ExplosionResult.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
+    }
+
+    public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

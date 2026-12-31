@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class JukeboxSong {
 
     public net.minecraft.network.chat.Component description() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.JukeboxSong.description", "description()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkPopulateEvent {
 
     public org.bukkit.Chunk getChunk() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.world.ChunkPopulateEvent.getChunk", "getChunk()");
+        return BehaviorProbe.typedDefault(org.bukkit.Chunk.class);
     }
 
     public org.bukkit.World getWorld() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.world.ChunkPopulateEvent.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.World.class);
     }
 }

@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Tadpole {
+    private int __nexus_age;
 
     public int getAge() {
-        return 0;
+        return __nexus_age;
     }
 
     public void setAge(int p0) {
+        __nexus_age = p0;
     }
 }

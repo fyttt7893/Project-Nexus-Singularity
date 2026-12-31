@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagDouble {
 
     public net.minecraft.server.v1_15_R1.NBTTagDouble a(double p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagDouble.a", "a(double)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.NBTTagDouble.class);
     }
 
     public double asDouble() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagDouble.asDouble", "asDouble()");
         return 0.0d;
     }
 }

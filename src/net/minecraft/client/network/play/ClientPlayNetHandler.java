@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.network.play;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientPlayNetHandler {
 
     public net.minecraft.client.network.play.NetworkPlayerInfo func_175102_a(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.network.play.ClientPlayNetHandler.func_175102_a", "func_175102_a(java.util.UUID)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.network.play.NetworkPlayerInfo.class);
     }
 }

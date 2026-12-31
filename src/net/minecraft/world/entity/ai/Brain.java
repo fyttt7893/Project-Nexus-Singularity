@@ -2,45 +2,59 @@
 // 判定: class (kind=2, ctors=0, methods=12, fields=0)
 package net.minecraft.world.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Brain {
 
     public void eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.eraseMemory", "eraseMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
     }
 
     public java.util.Optional getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.getMemory", "getMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public boolean isActive(net.minecraft.world.entity.schedule.Activity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.isActive", "isActive(net.minecraft.world.entity.schedule.Activity)");
         return false;
     }
 
     public void m_21862_(long p0, long p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21862_", "m_21862_(long,long)");
     }
 
     public void m_21879_(net.minecraft.world.entity.ai.memory.MemoryModuleType p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21879_", "m_21879_(net.minecraft.world.entity.ai.memory.MemoryModuleType,java.lang.Object)");
     }
 
     public void m_21889_(net.minecraft.world.entity.schedule.Activity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21889_", "m_21889_(net.minecraft.world.entity.schedule.Activity)");
     }
 
     public void m_21936_(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21936_", "m_21936_(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
     }
 
     public java.util.Optional m_21952_(net.minecraft.world.entity.ai.memory.MemoryModuleType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21952_", "m_21952_(net.minecraft.world.entity.ai.memory.MemoryModuleType)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public boolean m_21954_(net.minecraft.world.entity.schedule.Activity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.m_21954_", "m_21954_(net.minecraft.world.entity.schedule.Activity)");
         return false;
     }
 
     public void setActiveActivityIfPossible(net.minecraft.world.entity.schedule.Activity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.setActiveActivityIfPossible", "setActiveActivityIfPossible(net.minecraft.world.entity.schedule.Activity)");
     }
 
     public void setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.setMemory", "setMemory(net.minecraft.world.entity.ai.memory.MemoryModuleType,java.lang.Object)");
     }
 
     public void updateActivityFromSchedule(long p0, long p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.Brain.updateActivityFromSchedule", "updateActivityFromSchedule(long,long)");
     }
 }

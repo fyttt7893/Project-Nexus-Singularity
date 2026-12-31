@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IRegistryCustom {
 
     public net.minecraft.server.v1_16_R3.IRegistryCustom$Dimension b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IRegistryCustom.b", "b()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.IRegistryCustom$Dimension.class);
     }
 
     public net.minecraft.server.v1_16_R3.IRegistryWritable b(net.minecraft.server.v1_16_R3.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IRegistryCustom.b", "b(net.minecraft.server.v1_16_R3.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.IRegistryWritable.class);
     }
 }

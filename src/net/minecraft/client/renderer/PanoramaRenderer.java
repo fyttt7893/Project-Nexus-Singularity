@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PanoramaRenderer {
 
     public PanoramaRenderer(net.minecraft.client.renderer.CubeMap p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.PanoramaRenderer.<init>", "<init>(net.minecraft.client.renderer.CubeMap)");
     }
 
     public PanoramaRenderer() {
+        BehaviorProbe.record("net.minecraft.client.renderer.PanoramaRenderer.<init>", "<init>()");
     }
 
     public void m_110003_(float p0, float p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.PanoramaRenderer.m_110003_", "m_110003_(float,float)");
     }
 
     public void render(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.client.renderer.PanoramaRenderer.render", "render(net.minecraft.client.gui.GuiGraphics,int,int,float,float)");
     }
 }

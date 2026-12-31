@@ -2,53 +2,66 @@
 // 判定: class (kind=2, ctors=1, methods=11, fields=2)
 package net.minecraft.world.item.alchemy;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PotionContents {
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static net.minecraft.world.item.alchemy.PotionContents EMPTY = null;
 
     public PotionContents(net.minecraft.core.Holder p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.<init>", "<init>(net.minecraft.core.Holder)");
     }
 
     public PotionContents() {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.<init>", "<init>()");
     }
 
     public void addPotionTooltip(java.util.function.Consumer p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.addPotionTooltip", "addPotionTooltip(java.util.function.Consumer,float,float)");
     }
 
     public net.minecraft.world.item.ItemStack createItemStack(net.minecraft.world.item.Item p0, net.minecraft.core.Holder p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.createItemStack", "createItemStack(net.minecraft.world.item.Item,net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
-    public java.util.List customEffects() {
-        return null;
+    public java.util.Optional customColor() {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.customColor", "customColor()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public void forEachEffect(java.util.function.Consumer p0) {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.forEachEffect", "forEachEffect(java.util.function.Consumer)");
     }
 
     public java.lang.Iterable getAllEffects() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.getAllEffects", "getAllEffects()");
+        return BehaviorProbe.typedDefault(java.lang.Iterable.class);
     }
 
     public int getColor() {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.getColor", "getColor()");
         return 0;
     }
 
     public boolean hasEffects() {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.hasEffects", "hasEffects()");
         return false;
     }
 
     public boolean is(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.is", "is(net.minecraft.core.Holder)");
         return false;
     }
 
     public java.util.Optional potion() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.potion", "potion()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.alchemy.PotionContents.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

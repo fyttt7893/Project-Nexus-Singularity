@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTeleportEvent$ChorusFruit {
 
     public double getTargetX() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityTeleportEvent$ChorusFruit.getTargetX", "getTargetX()");
         return 0.0d;
     }
 
     public double getTargetY() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityTeleportEvent$ChorusFruit.getTargetY", "getTargetY()");
         return 0.0d;
     }
 
     public double getTargetZ() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityTeleportEvent$ChorusFruit.getTargetZ", "getTargetZ()");
         return 0.0d;
     }
 
     public boolean isCanceled() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.EntityTeleportEvent$ChorusFruit.isCanceled", "isCanceled()");
         return false;
     }
 }

@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkPrimer {
 
     public void func_177855_a(int p0, int p1, int p2, net.minecraft.block.state.IBlockState p3) {
+        BehaviorProbe.record("net.minecraft.world.chunk.ChunkPrimer.func_177855_a", "func_177855_a(int,int,int,net.minecraft.block.state.IBlockState)");
     }
 
     public net.minecraft.block.state.IBlockState func_177856_a(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.chunk.ChunkPrimer.func_177856_a", "func_177856_a(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 }

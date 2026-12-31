@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.portalgun.common.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemPortalGun {
 
     public ItemPortalGun() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.<init>", "<init>()");
     }
 
     public boolean func_194125_a(net.minecraft.creativetab.CreativeTabs p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.func_194125_a", "func_194125_a(net.minecraft.creativetab.CreativeTabs)");
         return false;
     }
 
     public net.minecraft.item.Item func_77627_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.func_77627_a", "func_77627_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 
     public net.minecraft.item.Item func_77656_e(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.func_77656_e", "func_77656_e(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 
     public net.minecraft.item.Item func_77664_n() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.func_77664_n", "func_77664_n()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 
     public void setRandomNBTTags(net.minecraft.item.ItemStack p0, net.minecraft.entity.player.EntityPlayer p1) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.item.ItemPortalGun.setRandomNBTTags", "setRandomNBTTags(net.minecraft.item.ItemStack,net.minecraft.entity.player.EntityPlayer)");
     }
 }

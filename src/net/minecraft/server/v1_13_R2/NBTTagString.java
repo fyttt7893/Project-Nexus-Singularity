@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagString {
 
     public NBTTagString(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagString.<init>", "<init>(java.lang.String)");
     }
 
     public NBTTagString() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagString.<init>", "<init>()");
     }
 
     public java.lang.String asString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagString.asString", "asString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

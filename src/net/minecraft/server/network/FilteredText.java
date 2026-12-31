@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.server.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FilteredText {
 
     public java.lang.String f_215168_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.FilteredText.f_215168_", "f_215168_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String filteredOrEmpty() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.FilteredText.filteredOrEmpty", "filteredOrEmpty()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_243113_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.FilteredText.m_243113_", "m_243113_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String raw() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.network.FilteredText.raw", "raw()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

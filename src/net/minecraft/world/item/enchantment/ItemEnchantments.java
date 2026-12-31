@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=3)
 package net.minecraft.world.item.enchantment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemEnchantments {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static net.minecraft.world.item.enchantment.ItemEnchantments EMPTY = null;
     public static net.minecraft.network.codec.StreamCodec STREAM_CODEC = null;
 
     public void addToTooltip(net.minecraft.world.item.Item$TooltipContext p0, java.util.function.Consumer p1, net.minecraft.world.item.TooltipFlag p2) {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments.addToTooltip", "addToTooltip(net.minecraft.world.item.Item$TooltipContext,java.util.function.Consumer,net.minecraft.world.item.TooltipFlag)");
     }
 
     public java.util.Set entrySet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments.entrySet", "entrySet()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public int getLevel(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments.getLevel", "getLevel(net.minecraft.core.Holder)");
         return 0;
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Set keySet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments.keySet", "keySet()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 }

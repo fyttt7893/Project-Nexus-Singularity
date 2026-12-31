@@ -3,10 +3,11 @@
 package net.minecraft;
 
 public class class_2350$class_2353 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static net.minecraft.class_2350$class_2353 field_11062 = null;
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 }

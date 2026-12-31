@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.server.packs;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PackType {
 
     public static net.minecraft.server.packs.PackType CLIENT_RESOURCES = null;
     public static net.minecraft.server.packs.PackType SERVER_DATA = null;
 
     public java.lang.String getDirectory() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.PackType.getDirectory", "getDirectory()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_10305_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.PackType.m_10305_", "m_10305_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBakeEvent {
 
     public net.minecraft.util.registry.IRegistry getModelRegistry() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ModelBakeEvent.getModelRegistry", "getModelRegistry()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.registry.IRegistry.class);
     }
 }

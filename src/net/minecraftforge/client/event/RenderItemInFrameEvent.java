@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderItemInFrameEvent {
 
     public RenderItemInFrameEvent(net.minecraft.entity.item.ItemFrameEntity p0, net.minecraft.client.renderer.entity.ItemFrameRenderer p1, com.mojang.blaze3d.matrix.MatrixStack p2, net.minecraft.client.renderer.IRenderTypeBuffer p3, int p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderItemInFrameEvent.<init>", "<init>(net.minecraft.entity.item.ItemFrameEntity,net.minecraft.client.renderer.entity.ItemFrameRenderer,com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,int)");
     }
 
     public RenderItemInFrameEvent() {
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderItemInFrameEvent.<init>", "<init>()");
     }
 }

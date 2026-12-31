@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2232 {
 
     public net.minecraft.class_5341 method_23727(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_23727", "method_23727(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5341.class);
     }
 
     public net.minecraft.class_1320 method_27575(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_27575", "method_27575(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1320.class);
     }
 
     public net.minecraft.class_161 method_9439(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_9439", "method_9439(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_161.class);
     }
 
     public net.minecraft.class_2232 method_9441() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_9441", "method_9441()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2232.class);
     }
 
     public net.minecraft.class_1860 method_9442(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_9442", "method_9442(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1860.class);
     }
 
     public net.minecraft.class_2960 method_9443(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2232.method_9443", "method_9443(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2960.class);
     }
 }

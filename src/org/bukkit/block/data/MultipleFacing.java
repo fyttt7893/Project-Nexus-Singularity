@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultipleFacing {
 
     public java.util.Set getFaces() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.MultipleFacing.getFaces", "getFaces()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 }

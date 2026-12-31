@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPig {
 
     public void func_70014_b(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityPig.func_70014_b", "func_70014_b(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public void func_70037_a(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityPig.func_70037_a", "func_70037_a(net.minecraft.nbt.NBTTagCompound)");
     }
 }

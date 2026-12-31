@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRabbit {
 
     public float func_175521_o(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityRabbit.func_175521_o", "func_175521_o(float)");
         return 0.0f;
     }
 
     public void func_184770_cZ() {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityRabbit.func_184770_cZ", "func_184770_cZ()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.packs;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PackSelectionConfig {
 
     public PackSelectionConfig(boolean p0, net.minecraft.server.packs.repository.Pack$Position p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.packs.PackSelectionConfig.<init>", "<init>(boolean,net.minecraft.server.packs.repository.Pack$Position,boolean)");
     }
 
     public PackSelectionConfig() {
+        BehaviorProbe.record("net.minecraft.server.packs.PackSelectionConfig.<init>", "<init>()");
     }
 }

@@ -2,33 +2,43 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3244 {
 
     public class_3244(net.minecraft.server.MinecraftServer p0, net.minecraft.class_2535 p1, net.minecraft.class_3222 p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3244.<init>", "<init>(net.minecraft.server.MinecraftServer,net.minecraft.class_2535,net.minecraft.class_3222)");
     }
 
     public class_3244() {
+        BehaviorProbe.record("net.minecraft.class_3244.<init>", "<init>()");
     }
 
     public void method_10839(net.minecraft.class_2561 p0) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_10839", "method_10839(net.minecraft.class_2561)");
     }
 
     public void method_12068(net.minecraft.class_2799 p0) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_12068", "method_12068(net.minecraft.class_2799)");
     }
 
     public void method_14360(double p0, double p1, double p2, float p3, float p4, java.util.Set p5) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_14360", "method_14360(double,double,double,float,float,java.util.Set)");
     }
 
     public void method_14363(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_14363", "method_14363(double,double,double,float,float)");
     }
 
     public void method_14364(net.minecraft.class_2596 p0) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_14364", "method_14364(net.minecraft.class_2596)");
     }
 
     public void method_14367(net.minecraft.class_2561 p0) {
+        BehaviorProbe.record("net.minecraft.class_3244.method_14367", "method_14367(net.minecraft.class_2561)");
     }
 
     public void method_14372() {
+        BehaviorProbe.record("net.minecraft.class_3244.method_14372", "method_14372()");
     }
 }

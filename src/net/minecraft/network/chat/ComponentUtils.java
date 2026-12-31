@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=1)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ComponentUtils {
 
     public static net.minecraft.network.chat.Component DEFAULT_NO_STYLE_SEPARATOR = null;
 
     public net.minecraft.network.chat.Component formatList(java.util.Collection p0, net.minecraft.network.chat.Component p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ComponentUtils.formatList", "formatList(java.util.Collection,net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public net.minecraft.network.chat.MutableComponent m_130731_(net.minecraft.commands.CommandSourceStack p0, net.minecraft.network.chat.Component p1, net.minecraft.world.entity.Entity p2, int p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ComponentUtils.m_130731_", "m_130731_(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component,net.minecraft.world.entity.Entity,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.MutableComponent.class);
     }
 
     public net.minecraft.network.chat.MutableComponent m_130748_(net.minecraft.network.chat.Component p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ComponentUtils.m_130748_", "m_130748_(net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.MutableComponent.class);
     }
 
     public net.minecraft.network.chat.MutableComponent updateForEntity(net.minecraft.commands.CommandSourceStack p0, net.minecraft.network.chat.Component p1, net.minecraft.world.entity.Entity p2, int p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ComponentUtils.updateForEntity", "updateForEntity(net.minecraft.commands.CommandSourceStack,net.minecraft.network.chat.Component,net.minecraft.world.entity.Entity,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.MutableComponent.class);
     }
 
     public net.minecraft.network.chat.MutableComponent wrapInSquareBrackets(net.minecraft.network.chat.Component p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ComponentUtils.wrapInSquareBrackets", "wrapInSquareBrackets(net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.MutableComponent.class);
     }
 }

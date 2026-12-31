@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.enchantment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnchantItemEvent {
 
     public org.bukkit.entity.Player getEnchanter() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.enchantment.EnchantItemEvent.getEnchanter", "getEnchanter()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public java.util.Map getEnchantsToAdd() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.enchantment.EnchantItemEvent.getEnchantsToAdd", "getEnchantsToAdd()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public org.bukkit.inventory.ItemStack getItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.enchantment.EnchantItemEvent.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 }

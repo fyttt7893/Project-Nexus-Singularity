@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Biome$BiomeProperties {
 
     public Biome$BiomeProperties(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.<init>", "<init>(java.lang.String)");
     }
 
     public Biome$BiomeProperties() {
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.<init>", "<init>()");
     }
 
     public net.minecraft.world.biome.Biome$BiomeProperties func_185396_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.func_185396_a", "func_185396_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.Biome$BiomeProperties.class);
     }
 
     public net.minecraft.world.biome.Biome$BiomeProperties func_185398_c(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.func_185398_c", "func_185398_c(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.Biome$BiomeProperties.class);
     }
 
     public net.minecraft.world.biome.Biome$BiomeProperties func_185400_d(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.func_185400_d", "func_185400_d(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.Biome$BiomeProperties.class);
     }
 
     public net.minecraft.world.biome.Biome$BiomeProperties func_185402_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.biome.Biome$BiomeProperties.func_185402_a", "func_185402_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.Biome$BiomeProperties.class);
     }
 }

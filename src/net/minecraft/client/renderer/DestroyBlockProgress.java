@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DestroyBlockProgress {
 
     public net.minecraft.util.math.BlockPos func_180246_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.DestroyBlockProgress.func_180246_b", "func_180246_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public int func_73106_e() {
+        BehaviorProbe.record("net.minecraft.client.renderer.DestroyBlockProgress.func_73106_e", "func_73106_e()");
         return 0;
     }
 }

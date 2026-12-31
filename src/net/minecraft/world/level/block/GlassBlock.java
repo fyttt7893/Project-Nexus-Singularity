@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlassBlock {
 
     public GlassBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.GlassBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public GlassBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.GlassBlock.<init>", "<init>()");
     }
 
     public boolean m_6104_(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.core.Direction p2) {
+        BehaviorProbe.record("net.minecraft.world.level.block.GlassBlock.m_6104_", "m_6104_(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.Direction)");
         return false;
     }
 }

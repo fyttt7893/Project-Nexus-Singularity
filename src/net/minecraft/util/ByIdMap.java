@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ByIdMap {
 
     public java.util.function.IntFunction continuous(java.util.function.ToIntFunction p0, java.lang.Object[] p1, net.minecraft.util.ByIdMap$OutOfBoundsStrategy p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ByIdMap.continuous", "continuous(java.util.function.ToIntFunction,java.lang.Object[],net.minecraft.util.ByIdMap$OutOfBoundsStrategy)");
+        return BehaviorProbe.typedDefault(java.util.function.IntFunction.class);
     }
 
     public java.util.function.IntFunction m_262839_(java.util.function.ToIntFunction p0, java.lang.Object[] p1, net.minecraft.util.ByIdMap$OutOfBoundsStrategy p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ByIdMap.m_262839_", "m_262839_(java.util.function.ToIntFunction,java.lang.Object[],net.minecraft.util.ByIdMap$OutOfBoundsStrategy)");
+        return BehaviorProbe.typedDefault(java.util.function.IntFunction.class);
     }
 }

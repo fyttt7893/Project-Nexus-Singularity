@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryReadOps {
 
     public net.minecraft.resources.RegistryReadOps a(com.mojang.serialization.DynamicOps p0, net.minecraft.server.packs.resources.IResourceManager p1, net.minecraft.core.IRegistryCustom p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.resources.RegistryReadOps.a", "a(com.mojang.serialization.DynamicOps,net.minecraft.server.packs.resources.IResourceManager,net.minecraft.core.IRegistryCustom)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.RegistryReadOps.class);
     }
 }

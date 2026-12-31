@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.food;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FoodProperties$PossibleEffect {
 
     public net.minecraft.world.effect.MobEffectInstance effect() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$PossibleEffect.effect", "effect()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.effect.MobEffectInstance.class);
     }
 
     public float probability() {
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$PossibleEffect.probability", "probability()");
         return 0.0f;
     }
 }

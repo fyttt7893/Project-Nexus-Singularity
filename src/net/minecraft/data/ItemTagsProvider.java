@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemTagsProvider {
 
     public ItemTagsProvider(net.minecraft.data.DataGenerator p0, net.minecraft.data.BlockTagsProvider p1, java.lang.String p2, net.minecraftforge.common.data.ExistingFileHelper p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.ItemTagsProvider.<init>", "<init>(net.minecraft.data.DataGenerator,net.minecraft.data.BlockTagsProvider,java.lang.String,net.minecraftforge.common.data.ExistingFileHelper)");
     }
 
     public ItemTagsProvider() {
+        BehaviorProbe.record("net.minecraft.data.ItemTagsProvider.<init>", "<init>()");
     }
 }

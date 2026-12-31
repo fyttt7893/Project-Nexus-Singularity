@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTypeTagsProvider {
 
     public EntityTypeTagsProvider(net.minecraft.data.DataGenerator p0, java.lang.String p1, net.minecraftforge.common.data.ExistingFileHelper p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.EntityTypeTagsProvider.<init>", "<init>(net.minecraft.data.DataGenerator,java.lang.String,net.minecraftforge.common.data.ExistingFileHelper)");
     }
 
     public EntityTypeTagsProvider() {
+        BehaviorProbe.record("net.minecraft.data.EntityTypeTagsProvider.<init>", "<init>()");
     }
 }

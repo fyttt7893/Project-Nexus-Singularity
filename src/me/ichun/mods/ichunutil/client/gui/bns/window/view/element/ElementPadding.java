@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementPadding {
 
     public ElementPadding(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementPadding.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment,int,int)");
     }
 
     public ElementPadding() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementPadding.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementPadding.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 }

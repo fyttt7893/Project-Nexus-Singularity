@@ -2,38 +2,49 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityAreaEffectCloud {
 
     public EntityAreaEffectCloud(net.minecraft.world.World p0, double p1, double p2, double p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.<init>", "<init>(net.minecraft.world.World,double,double,double)");
     }
 
     public EntityAreaEffectCloud() {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.<init>", "<init>()");
     }
 
     public void func_184483_a(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184483_a", "func_184483_a(float)");
     }
 
     public void func_184485_d(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184485_d", "func_184485_d(int)");
     }
 
     public void func_184486_b(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184486_b", "func_184486_b(int)");
     }
 
     public void func_184487_c(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184487_c", "func_184487_c(float)");
     }
 
     public int func_184489_o() {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184489_o", "func_184489_o()");
         return 0;
     }
 
     public float func_184490_j() {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184490_j", "func_184490_j()");
         return 0.0f;
     }
 
     public void func_184495_b(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184495_b", "func_184495_b(float)");
     }
 
     public void func_184496_a(net.minecraft.potion.PotionEffect p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityAreaEffectCloud.func_184496_a", "func_184496_a(net.minecraft.potion.PotionEffect)");
     }
 }

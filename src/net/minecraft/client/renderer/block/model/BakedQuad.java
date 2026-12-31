@@ -2,60 +2,74 @@
 // 判定: class (kind=2, ctors=2, methods=11, fields=0)
 package net.minecraft.client.renderer.block.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BakedQuad {
 
     public BakedQuad(int[] p0, int p1, net.minecraft.core.Direction p2, net.minecraft.client.renderer.texture.TextureAtlasSprite p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.<init>", "<init>(int[],int,net.minecraft.core.Direction,net.minecraft.client.renderer.texture.TextureAtlasSprite,boolean)");
     }
 
     public BakedQuad(int[] p0, int p1, net.minecraft.core.Direction p2, net.minecraft.client.renderer.texture.TextureAtlasSprite p3, boolean p4, boolean p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.<init>", "<init>(int[],int,net.minecraft.core.Direction,net.minecraft.client.renderer.texture.TextureAtlasSprite,boolean,boolean)");
     }
 
     public BakedQuad() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.<init>", "<init>()");
     }
 
     public net.minecraft.core.Direction getDirection() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.getDirection", "getDirection()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.getSprite", "getSprite()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlasSprite.class);
     }
 
     public int getTintIndex() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.getTintIndex", "getTintIndex()");
         return 0;
     }
 
     public int[] getVertices() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.getVertices", "getVertices()");
+        return BehaviorProbe.typedDefault(int[].class);
     }
 
     public boolean hasAmbientOcclusion() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.hasAmbientOcclusion", "hasAmbientOcclusion()");
         return false;
     }
 
     public boolean isShade() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.isShade", "isShade()");
         return false;
     }
 
     public int[] m_111303_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.m_111303_", "m_111303_()");
+        return BehaviorProbe.typedDefault(int[].class);
     }
 
     public int m_111305_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.m_111305_", "m_111305_()");
         return 0;
     }
 
     public net.minecraft.core.Direction m_111306_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.m_111306_", "m_111306_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 
     public boolean m_111307_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.m_111307_", "m_111307_()");
         return false;
     }
 
     public net.minecraft.client.renderer.texture.TextureAtlasSprite m_173410_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BakedQuad.m_173410_", "m_173410_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.TextureAtlasSprite.class);
     }
 }

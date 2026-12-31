@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.data.recipes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpecialRecipeBuilder {
 
     public void m_126359_(java.util.function.Consumer p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.data.recipes.SpecialRecipeBuilder.m_126359_", "m_126359_(java.util.function.Consumer,java.lang.String)");
     }
 
     public net.minecraft.data.recipes.SpecialRecipeBuilder m_245676_(net.minecraft.world.item.crafting.RecipeSerializer p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.recipes.SpecialRecipeBuilder.m_245676_", "m_245676_(net.minecraft.world.item.crafting.RecipeSerializer)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.recipes.SpecialRecipeBuilder.class);
     }
 
     public void save(net.minecraft.data.recipes.RecipeOutput p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.data.recipes.SpecialRecipeBuilder.save", "save(net.minecraft.data.recipes.RecipeOutput,java.lang.String)");
     }
 
     public net.minecraft.data.recipes.SpecialRecipeBuilder special(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.recipes.SpecialRecipeBuilder.special", "special(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.recipes.SpecialRecipeBuilder.class);
     }
 }

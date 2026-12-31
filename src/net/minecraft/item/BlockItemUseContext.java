@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockItemUseContext {
 
     public BlockItemUseContext(net.minecraft.world.World p0, net.minecraft.entity.player.PlayerEntity p1, net.minecraft.util.Hand p2, net.minecraft.item.ItemStack p3, net.minecraft.util.math.BlockRayTraceResult p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.<init>", "<init>(net.minecraft.world.World,net.minecraft.entity.player.PlayerEntity,net.minecraft.util.Hand,net.minecraft.item.ItemStack,net.minecraft.util.math.BlockRayTraceResult)");
     }
 
     public BlockItemUseContext() {
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.<init>", "<init>()");
     }
 
     public net.minecraft.world.World func_195991_k() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_195991_k", "func_195991_k()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public net.minecraft.util.Direction func_195992_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_195992_f", "func_195992_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public net.minecraft.util.math.BlockPos func_195995_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_195995_a", "func_195995_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.entity.player.PlayerEntity func_195999_j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_195999_j", "func_195999_j()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.PlayerEntity.class);
     }
 
     public net.minecraft.util.Direction func_196000_l() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_196000_l", "func_196000_l()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 
     public net.minecraft.util.Direction[] func_196009_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItemUseContext.func_196009_e", "func_196009_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction[].class);
     }
 }

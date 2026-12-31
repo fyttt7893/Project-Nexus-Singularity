@@ -2,161 +2,215 @@
 // 判定: class (kind=2, ctors=0, methods=52, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlStateManager {
 
     public void func_179084_k() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179084_k", "func_179084_k()");
     }
 
     public void func_179086_m(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179086_m", "func_179086_m(int)");
     }
 
     public void func_179089_o() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179089_o", "func_179089_o()");
     }
 
     public void func_179090_x() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179090_x", "func_179090_x()");
     }
 
     public void func_179091_B() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179091_B", "func_179091_B()");
     }
 
     public void func_179092_a(int p0, float p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179092_a", "func_179092_a(int,float)");
     }
 
     public void func_179094_E() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179094_E", "func_179094_E()");
     }
 
     public void func_179096_D() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179096_D", "func_179096_D()");
     }
 
     public void func_179097_i() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179097_i", "func_179097_i()");
     }
 
     public void func_179098_w() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179098_w", "func_179098_w()");
     }
 
     public void func_179101_C() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179101_C", "func_179101_C()");
     }
 
     public void func_179103_j(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179103_j", "func_179103_j(int)");
     }
 
     public void func_179108_z() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179108_z", "func_179108_z()");
     }
 
     public void func_179109_b(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179109_b", "func_179109_b(float,float,float)");
     }
 
     public void func_179111_a(int p0, java.nio.FloatBuffer p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179111_a", "func_179111_a(int,java.nio.FloatBuffer)");
     }
 
     public void func_179112_b(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179112_b", "func_179112_b(int,int)");
     }
 
     public void func_179114_b(float p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179114_b", "func_179114_b(float,float,float,float)");
     }
 
     public void func_179118_c() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179118_c", "func_179118_c()");
     }
 
     public void func_179119_h() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179119_h", "func_179119_h()");
     }
 
     public void func_179120_a(int p0, int p1, int p2, int p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179120_a", "func_179120_a(int,int,int,int)");
     }
 
     public void func_179121_F() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179121_F", "func_179121_F()");
     }
 
     public void func_179124_c(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179124_c", "func_179124_c(float,float,float)");
     }
 
     public void func_179126_j() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179126_j", "func_179126_j()");
     }
 
     public void func_179128_n(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179128_n", "func_179128_n(int)");
     }
 
     public void func_179129_p() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179129_p", "func_179129_p()");
     }
 
     public void func_179131_c(float p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179131_c", "func_179131_c(float,float,float,float)");
     }
 
     public void func_179132_a(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179132_a", "func_179132_a(boolean)");
     }
 
     public void func_179133_A() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179133_A", "func_179133_A()");
     }
 
     public void func_179135_a(boolean p0, boolean p1, boolean p2, boolean p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179135_a", "func_179135_a(boolean,boolean,boolean,boolean)");
     }
 
     public void func_179137_b(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179137_b", "func_179137_b(double,double,double)");
     }
 
     public void func_179138_g(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179138_g", "func_179138_g(int)");
     }
 
     public void func_179139_a(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179139_a", "func_179139_a(double,double,double)");
     }
 
     public void func_179140_f() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179140_f", "func_179140_f()");
     }
 
     public void func_179141_d() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179141_d", "func_179141_d()");
     }
 
     public void func_179142_g() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179142_g", "func_179142_g()");
     }
 
     public void func_179144_i(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179144_i", "func_179144_i(int)");
     }
 
     public void func_179145_e() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179145_e", "func_179145_e()");
     }
 
     public void func_179147_l() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179147_l", "func_179147_l()");
     }
 
     public void func_179152_a(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_179152_a", "func_179152_a(float,float,float)");
     }
 
     public void func_187399_a(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187399_a", "func_187399_a(int,int,int)");
     }
 
     public void func_187401_a(net.minecraft.client.renderer.GlStateManager$SourceFactor p0, net.minecraft.client.renderer.GlStateManager$DestFactor p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187401_a", "func_187401_a(net.minecraft.client.renderer.GlStateManager$SourceFactor,net.minecraft.client.renderer.GlStateManager$DestFactor)");
     }
 
     public void func_187408_a(net.minecraft.client.renderer.GlStateManager$Profile p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187408_a", "func_187408_a(net.minecraft.client.renderer.GlStateManager$Profile)");
     }
 
     public void func_187417_n() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187417_n", "func_187417_n()");
     }
 
     public void func_187421_b(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187421_b", "func_187421_b(int,int,int)");
     }
 
     public void func_187428_a(net.minecraft.client.renderer.GlStateManager$SourceFactor p0, net.minecraft.client.renderer.GlStateManager$DestFactor p1, net.minecraft.client.renderer.GlStateManager$SourceFactor p2, net.minecraft.client.renderer.GlStateManager$DestFactor p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187428_a", "func_187428_a(net.minecraft.client.renderer.GlStateManager$SourceFactor,net.minecraft.client.renderer.GlStateManager$DestFactor,net.minecraft.client.renderer.GlStateManager$SourceFactor,net.minecraft.client.renderer.GlStateManager$DestFactor)");
     }
 
     public void func_187430_a(net.minecraft.client.renderer.GlStateManager$FogMode p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187430_a", "func_187430_a(net.minecraft.client.renderer.GlStateManager$FogMode)");
     }
 
     public void func_187431_e(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187431_e", "func_187431_e(int)");
     }
 
     public void func_187435_e(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187435_e", "func_187435_e(float,float,float)");
     }
 
     public void func_187437_J() {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187437_J", "func_187437_J()");
     }
 
     public void func_187440_b(net.minecraft.client.renderer.GlStateManager$Profile p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187440_b", "func_187440_b(net.minecraft.client.renderer.GlStateManager$Profile)");
     }
 
     public void func_187447_r(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187447_r", "func_187447_r(int)");
     }
 
     public void func_187448_b(int p0, int p1, java.nio.FloatBuffer p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.GlStateManager.func_187448_b", "func_187448_b(int,int,java.nio.FloatBuffer)");
     }
 }

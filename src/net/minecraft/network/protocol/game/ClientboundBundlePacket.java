@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundBundlePacket {
 
     public ClientboundBundlePacket(java.lang.Iterable p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundBundlePacket.<init>", "<init>(java.lang.Iterable)");
     }
 
     public ClientboundBundlePacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundBundlePacket.<init>", "<init>()");
     }
 }

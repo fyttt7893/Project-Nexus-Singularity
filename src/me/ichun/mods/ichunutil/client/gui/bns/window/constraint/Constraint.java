@@ -2,43 +2,54 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.constraint;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Constraint {
 
     public Constraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained)");
     }
 
     public Constraint() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.<init>", "<init>()");
     }
 
     public void apply() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.apply", "apply()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint bottom(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.bottom", "bottom(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint left(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.left", "left(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint matchParent(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.matchParent", "matchParent(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint right(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.right", "right(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint sizeOnly(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.sizeOnly", "sizeOnly(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrained)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint top(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.top", "top(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint width(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable p0, me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.width", "width(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.IConstrainable,me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint$Property$Type,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 }

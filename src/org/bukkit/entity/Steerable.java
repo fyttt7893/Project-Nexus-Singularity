@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Steerable {
 
     public boolean hasSaddle() {
+        BehaviorProbe.record("org.bukkit.entity.Steerable.hasSaddle", "hasSaddle()");
         return false;
     }
 }

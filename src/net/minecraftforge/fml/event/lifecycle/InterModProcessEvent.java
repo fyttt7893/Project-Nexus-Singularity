@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.event.lifecycle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InterModProcessEvent {
 
     public java.util.stream.Stream getIMCStream(java.util.function.Predicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.event.lifecycle.InterModProcessEvent.getIMCStream", "getIMCStream(java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

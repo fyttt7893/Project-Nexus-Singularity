@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CarpetBlock {
 
     public net.minecraft.item.DyeColor func_196547_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.CarpetBlock.func_196547_d", "func_196547_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.DyeColor.class);
     }
 }

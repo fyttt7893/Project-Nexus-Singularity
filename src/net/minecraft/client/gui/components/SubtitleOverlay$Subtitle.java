@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SubtitleOverlay$Subtitle {
 
     public net.minecraft.network.chat.Component getText() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.SubtitleOverlay$Subtitle.getText", "getText()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 }

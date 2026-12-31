@@ -2,41 +2,48 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=1)
 package net.minecraft.world.item.trading;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MerchantOffers {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static net.minecraft.network.codec.StreamCodec STREAM_CODEC = null;
 
     public MerchantOffers(net.minecraft.nbt.CompoundTag p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffers.<init>", "<init>(net.minecraft.nbt.CompoundTag)");
     }
 
     public MerchantOffers() {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffers.<init>", "<init>()");
     }
 
     public java.lang.Object get(int p0) {
-        return null;
+        return (java.lang.Object) __nexus_items.get(p0);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public net.minecraft.nbt.CompoundTag m_45388_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffers.m_45388_", "m_45388_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public void m_45393_(net.minecraft.network.FriendlyByteBuf p0) {
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffers.m_45393_", "m_45393_(net.minecraft.network.FriendlyByteBuf)");
     }
 
     public net.minecraft.world.item.trading.MerchantOffers m_45395_(net.minecraft.network.FriendlyByteBuf p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.trading.MerchantOffers.m_45395_", "m_45395_(net.minecraft.network.FriendlyByteBuf)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.trading.MerchantOffers.class);
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 }

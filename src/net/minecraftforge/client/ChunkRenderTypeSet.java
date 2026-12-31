@@ -2,25 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkRenderTypeSet {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public boolean contains(net.minecraft.client.renderer.RenderType p0) {
-        return false;
+        return __nexus_items.contains(p0);
     }
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public net.minecraftforge.client.ChunkRenderTypeSet of(java.util.Collection p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.ChunkRenderTypeSet.of", "of(java.util.Collection)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.ChunkRenderTypeSet.class);
     }
 
     public net.minecraftforge.client.ChunkRenderTypeSet of(net.minecraft.client.renderer.RenderType[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.ChunkRenderTypeSet.of", "of(net.minecraft.client.renderer.RenderType[])");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.ChunkRenderTypeSet.class);
     }
 
     public net.minecraftforge.client.ChunkRenderTypeSet union(java.util.Collection p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.ChunkRenderTypeSet.union", "union(java.util.Collection)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.ChunkRenderTypeSet.class);
     }
 }

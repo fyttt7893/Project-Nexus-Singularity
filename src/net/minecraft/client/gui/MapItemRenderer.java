@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapItemRenderer {
 
     public void func_228086_a_(com.mojang.blaze3d.matrix.MatrixStack p0, net.minecraft.client.renderer.IRenderTypeBuffer p1, net.minecraft.world.storage.MapData p2, boolean p3, int p4) {
+        BehaviorProbe.record("net.minecraft.client.gui.MapItemRenderer.func_228086_a_", "func_228086_a_(com.mojang.blaze3d.matrix.MatrixStack,net.minecraft.client.renderer.IRenderTypeBuffer,net.minecraft.world.storage.MapData,boolean,int)");
     }
 }

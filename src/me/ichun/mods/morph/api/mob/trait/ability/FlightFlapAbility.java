@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package me.ichun.mods.morph.api.mob.trait.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FlightFlapAbility {
 
     public FlightFlapAbility() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.<init>", "<init>()");
     }
 
     public void clientTick(float p0, double p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.clientTick", "clientTick(float,double)");
     }
 
     public void combinedTick(float p0, double p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.combinedTick", "combinedTick(float,double)");
     }
 
     public me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.class);
     }
 
     public float getJumpFactor() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.getJumpFactor", "getJumpFactor()");
         return 0.0f;
     }
 
     public void jump(float p0, double p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.jump", "jump(float,double)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.FlightFlapAbility,float)");
     }
 }

@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraftforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryManager {
 
     public static net.minecraftforge.registries.RegistryManager ACTIVE = null;
 
-    public net.minecraftforge.registries.ForgeRegistry getRegistry(net.minecraft.resources.ResourceKey p0) {
-        return null;
+    public net.minecraftforge.registries.IForgeRegistry getRegistry(java.lang.Class p0) {
+        BehaviorProbe.record("net.minecraftforge.registries.RegistryManager.getRegistry", "getRegistry(java.lang.Class)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.registries.IForgeRegistry.class);
     }
 
-    public net.minecraftforge.registries.ForgeRegistry getRegistry(net.minecraft.resources.ResourceLocation p0) {
-        return null;
+    public net.minecraftforge.registries.ForgeRegistry getRegistry(net.minecraft.resources.ResourceKey p0) {
+        BehaviorProbe.record("net.minecraftforge.registries.RegistryManager.getRegistry", "getRegistry(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.registries.ForgeRegistry.class);
     }
 }

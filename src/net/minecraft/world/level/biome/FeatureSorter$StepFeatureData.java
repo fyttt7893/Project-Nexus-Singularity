@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FeatureSorter$StepFeatureData {
 
     public java.util.function.ToIntFunction f_220625_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.FeatureSorter$StepFeatureData.f_220625_", "f_220625_()");
+        return BehaviorProbe.typedDefault(java.util.function.ToIntFunction.class);
     }
 
     public java.util.function.ToIntFunction indexMapping() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.FeatureSorter$StepFeatureData.indexMapping", "indexMapping()");
+        return BehaviorProbe.typedDefault(java.util.function.ToIntFunction.class);
     }
 }

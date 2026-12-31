@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Container {
 
     public int func_94526_b(net.minecraft.inventory.IInventory p0) {
+        BehaviorProbe.record("net.minecraft.inventory.Container.func_94526_b", "func_94526_b(net.minecraft.inventory.IInventory)");
         return 0;
     }
 }

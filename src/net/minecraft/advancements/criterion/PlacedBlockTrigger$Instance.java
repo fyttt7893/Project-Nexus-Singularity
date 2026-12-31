@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlacedBlockTrigger$Instance {
 
     public net.minecraft.advancements.criterion.PlacedBlockTrigger$Instance func_203934_a(net.minecraft.block.Block p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.PlacedBlockTrigger$Instance.func_203934_a", "func_203934_a(net.minecraft.block.Block)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.PlacedBlockTrigger$Instance.class);
     }
 }

@@ -2,22 +2,27 @@
 // 判定: class (kind=2, ctors=2, methods=2, fields=0)
 package net.minecraft.client.gui.screens;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfirmScreen {
 
     public ConfirmScreen(it.unimi.dsi.fastutil.booleans.BooleanConsumer p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmScreen.<init>", "<init>(it.unimi.dsi.fastutil.booleans.BooleanConsumer,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component)");
     }
 
     public ConfirmScreen(it.unimi.dsi.fastutil.booleans.BooleanConsumer p0, net.minecraft.network.chat.Component p1, net.minecraft.network.chat.Component p2, net.minecraft.network.chat.Component p3, net.minecraft.network.chat.Component p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmScreen.<init>", "<init>(it.unimi.dsi.fastutil.booleans.BooleanConsumer,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component,net.minecraft.network.chat.Component)");
     }
 
     public ConfirmScreen() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmScreen.<init>", "<init>()");
     }
 
     public void m_88315_(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmScreen.m_88315_", "m_88315_(net.minecraft.client.gui.GuiGraphics,int,int,float)");
     }
 
     public void render(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.ConfirmScreen.render", "render(net.minecraft.client.gui.GuiGraphics,int,int,float)");
     }
 }

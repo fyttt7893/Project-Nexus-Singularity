@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpawnEggItem {
 
     public net.minecraft.entity.EntityType func_208076_b(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.SpawnEggItem.func_208076_b", "func_208076_b(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.EntityType.class);
     }
 }

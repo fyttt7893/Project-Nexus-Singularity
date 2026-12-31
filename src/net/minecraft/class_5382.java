@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_5382 {
 
     public net.minecraft.class_5382 method_29753(com.mojang.serialization.DynamicOps p0, net.minecraft.class_3300 p1, net.minecraft.class_5455$class_5457 p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5382.method_29753", "method_29753(com.mojang.serialization.DynamicOps,net.minecraft.class_3300,net.minecraft.class_5455$class_5457)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5382.class);
     }
 }

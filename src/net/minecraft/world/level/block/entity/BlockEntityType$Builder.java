@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEntityType$Builder {
 
     public net.minecraft.world.level.block.entity.BlockEntityType build(com.mojang.datafixers.types.Type p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType$Builder.build", "build(com.mojang.datafixers.types.Type)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntityType.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntityType$Builder m_155273_(net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier p0, net.minecraft.world.level.block.Block[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType$Builder.m_155273_", "m_155273_(net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier,net.minecraft.world.level.block.Block[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntityType$Builder.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntityType m_58966_(com.mojang.datafixers.types.Type p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType$Builder.m_58966_", "m_58966_(com.mojang.datafixers.types.Type)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntityType.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntityType$Builder of(net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier p0, net.minecraft.world.level.block.Block[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BlockEntityType$Builder.of", "of(net.minecraft.world.level.block.entity.BlockEntityType$BlockEntitySupplier,net.minecraft.world.level.block.Block[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntityType$Builder.class);
     }
 }

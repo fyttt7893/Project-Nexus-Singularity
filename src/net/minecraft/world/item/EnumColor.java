@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumColor {
 
     public static net.minecraft.world.item.EnumColor o = null;
 
     public int a() {
+        BehaviorProbe.record("net.minecraft.world.item.EnumColor.a", "a()");
         return 0;
     }
 
     public int getColorIndex() {
+        BehaviorProbe.record("net.minecraft.world.item.EnumColor.getColorIndex", "getColorIndex()");
         return 0;
     }
 }

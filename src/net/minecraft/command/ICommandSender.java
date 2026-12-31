@@ -2,24 +2,31 @@
 // 判定: interface (kind=1, ctors=0, methods=5, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface ICommandSender {
 
     default net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.ICommandSender.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     default void func_145747_a(net.minecraft.util.text.ITextComponent p0) {
+        BehaviorProbe.record("net.minecraft.command.ICommandSender.func_145747_a", "func_145747_a(net.minecraft.util.text.ITextComponent)");
     }
 
     default net.minecraft.entity.Entity func_174793_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.ICommandSender.func_174793_f", "func_174793_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     default net.minecraft.util.math.BlockPos func_180425_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.ICommandSender.func_180425_c", "func_180425_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     default boolean func_70003_b(int p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.command.ICommandSender.func_70003_b", "func_70003_b(int,java.lang.String)");
         return false;
     }
 }

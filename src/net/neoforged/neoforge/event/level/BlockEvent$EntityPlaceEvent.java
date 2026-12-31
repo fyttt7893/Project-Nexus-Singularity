@@ -2,28 +2,36 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.event.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockEvent$EntityPlaceEvent {
 
     public net.minecraft.world.entity.Entity getEntity() {
-        return null;
-    }
-
-    public net.minecraft.world.level.LevelAccessor getLevel() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getPlacedAgainst() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.getPlacedAgainst", "getPlacedAgainst()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getPlacedBlock() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.getPlacedBlock", "getPlacedBlock()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.core.BlockPos getPos() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
+    }
+
+    public net.minecraft.world.level.block.state.BlockState getState() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.getState", "getState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Checkbox {
 
     public Checkbox(int p0, int p1, int p2, int p3, net.minecraft.network.chat.Component p4, boolean p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.<init>", "<init>(int,int,int,int,net.minecraft.network.chat.Component,boolean)");
     }
 
     public Checkbox() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.<init>", "<init>()");
     }
 
     public net.minecraft.client.gui.components.Checkbox$Builder builder(net.minecraft.network.chat.Component p0, net.minecraft.client.gui.Font p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.builder", "builder(net.minecraft.network.chat.Component,net.minecraft.client.gui.Font)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.Checkbox$Builder.class);
     }
 
     public void m_5691_() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.m_5691_", "m_5691_()");
     }
 
     public boolean m_93840_() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.m_93840_", "m_93840_()");
         return false;
     }
 
     public boolean selected() {
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox.selected", "selected()");
         return false;
     }
 }

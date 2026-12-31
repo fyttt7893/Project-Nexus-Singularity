@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AxeItem {
 
-    public static java.util.Map f_150683_ = null;
+    public static java.util.Map STRIPPABLES = null;
 
     public net.minecraft.world.item.component.ItemAttributeModifiers createAttributes(net.minecraft.world.item.Tier p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.AxeItem.createAttributes", "createAttributes(net.minecraft.world.item.Tier,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.component.ItemAttributeModifiers.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getAxeStrippingState(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.AxeItem.getAxeStrippingState", "getAxeStrippingState(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.storage.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CopyNbtFunction {
 
     public net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder m_165180_(net.minecraft.world.level.storage.loot.providers.nbt.NbtProvider p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.CopyNbtFunction.m_165180_", "m_165180_(net.minecraft.world.level.storage.loot.providers.nbt.NbtProvider)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder.class);
     }
 }

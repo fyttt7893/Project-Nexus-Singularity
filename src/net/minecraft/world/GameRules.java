@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameRules {
 
     public static net.minecraft.world.GameRules$RuleKey field_223600_c = null;
 
     public int func_180263_c(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.world.GameRules.func_180263_c", "func_180263_c(java.lang.String)");
         return 0;
     }
 
     public boolean func_223586_b(net.minecraft.world.GameRules$RuleKey p0) {
+        BehaviorProbe.record("net.minecraft.world.GameRules.func_223586_b", "func_223586_b(net.minecraft.world.GameRules$RuleKey)");
         return false;
     }
 
     public boolean func_82766_b(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.world.GameRules.func_82766_b", "func_82766_b(java.lang.String)");
         return false;
     }
 }

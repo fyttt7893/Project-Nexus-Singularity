@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.lighting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LightEngine {
 
     public int func_215613_a(net.minecraft.world.IBlockReader p0, net.minecraft.block.BlockState p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.BlockState p3, net.minecraft.util.math.BlockPos p4, net.minecraft.util.Direction p5, int p6) {
+        BehaviorProbe.record("net.minecraft.world.lighting.LightEngine.func_215613_a", "func_215613_a(net.minecraft.world.IBlockReader,net.minecraft.block.BlockState,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,net.minecraft.util.math.BlockPos,net.minecraft.util.Direction,int)");
         return 0;
     }
 }

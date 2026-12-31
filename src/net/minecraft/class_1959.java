@@ -2,49 +2,62 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1959 {
 
     public int method_24376() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_24376", "method_24376()");
         return 0;
     }
 
     public net.minecraft.class_4763 method_24377() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1959.method_24377", "method_24377()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4763.class);
     }
 
     public net.minecraft.class_5485 method_30970() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1959.method_30970", "method_30970()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5485.class);
     }
 
     public net.minecraft.class_1959$class_1963 method_48162(net.minecraft.class_2338 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1959.method_48162", "method_48162(net.minecraft.class_2338)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1959$class_1963.class);
     }
 
     public float method_8686() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_8686", "method_8686()");
         return 0.0f;
     }
 
     public net.minecraft.class_1959$class_1961 method_8688() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1959.method_8688", "method_8688()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1959$class_1961.class);
     }
 
     public net.minecraft.class_1959$class_1963 method_8694() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1959.method_8694", "method_8694()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1959$class_1963.class);
     }
 
     public float method_8695() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_8695", "method_8695()");
         return 0.0f;
     }
 
     public int method_8697() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_8697", "method_8697()");
         return 0;
     }
 
     public float method_8712() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_8712", "method_8712()");
         return 0.0f;
     }
 
     public float method_8715() {
+        BehaviorProbe.record("net.minecraft.class_1959.method_8715", "method_8715()");
         return 0.0f;
     }
 }

@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WrappedGoal {
 
     public net.minecraft.world.entity.ai.goal.Goal getGoal() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.WrappedGoal.getGoal", "getGoal()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.goal.Goal.class);
     }
 
     public boolean isRunning() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.WrappedGoal.isRunning", "isRunning()");
         return false;
     }
 
     public net.minecraft.world.entity.ai.goal.Goal m_26015_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.WrappedGoal.m_26015_", "m_26015_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.goal.Goal.class);
     }
 }

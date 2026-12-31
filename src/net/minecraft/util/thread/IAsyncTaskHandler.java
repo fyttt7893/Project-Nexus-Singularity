@@ -2,14 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.util.thread;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IAsyncTaskHandler {
 
     public void awaitTasks(java.util.function.BooleanSupplier p0) {
+        BehaviorProbe.record("net.minecraft.util.thread.IAsyncTaskHandler.awaitTasks", "awaitTasks(java.util.function.BooleanSupplier)");
     }
 
     public void b(java.util.function.BooleanSupplier p0) {
+        BehaviorProbe.record("net.minecraft.util.thread.IAsyncTaskHandler.b", "b(java.util.function.BooleanSupplier)");
     }
 
     public void c(java.util.function.BooleanSupplier p0) {
+        BehaviorProbe.record("net.minecraft.util.thread.IAsyncTaskHandler.c", "c(java.util.function.BooleanSupplier)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DispenserMenu {
 
     public DispenserMenu(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.Container p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.DispenserMenu.<init>", "<init>(int,net.minecraft.world.entity.player.Inventory,net.minecraft.world.Container)");
     }
 
     public DispenserMenu() {
+        BehaviorProbe.record("net.minecraft.world.inventory.DispenserMenu.<init>", "<init>()");
     }
 }

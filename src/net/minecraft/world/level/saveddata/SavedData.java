@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.level.saveddata;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SavedData {
 
     public SavedData() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData.<init>", "<init>()");
     }
 
     public net.minecraft.nbt.CompoundTag m_7176_(net.minecraft.nbt.CompoundTag p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData.m_7176_", "m_7176_(net.minecraft.nbt.CompoundTag)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public void m_77757_(java.io.File p0) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData.m_77757_", "m_77757_(java.io.File)");
     }
 
     public void m_77760_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData.m_77760_", "m_77760_(boolean)");
     }
 
     public boolean m_77764_() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData.m_77764_", "m_77764_()");
         return false;
     }
 }

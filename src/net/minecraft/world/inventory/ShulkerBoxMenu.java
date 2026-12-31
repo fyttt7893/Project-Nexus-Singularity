@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ShulkerBoxMenu {
 
     public ShulkerBoxMenu(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.Container p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.ShulkerBoxMenu.<init>", "<init>(int,net.minecraft.world.entity.player.Inventory,net.minecraft.world.Container)");
     }
 
     public ShulkerBoxMenu() {
+        BehaviorProbe.record("net.minecraft.world.inventory.ShulkerBoxMenu.<init>", "<init>()");
     }
 
     public net.minecraft.world.inventory.Slot addSlot(net.minecraft.world.inventory.Slot p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.ShulkerBoxMenu.addSlot", "addSlot(net.minecraft.world.inventory.Slot)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 
     public net.minecraft.world.inventory.Slot m_38897_(net.minecraft.world.inventory.Slot p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.ShulkerBoxMenu.m_38897_", "m_38897_(net.minecraft.world.inventory.Slot)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 }

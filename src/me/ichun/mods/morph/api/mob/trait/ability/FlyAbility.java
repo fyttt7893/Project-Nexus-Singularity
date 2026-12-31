@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.api.mob.trait.ability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FlyAbility {
 
     public FlyAbility() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlyAbility.<init>", "<init>()");
     }
 
     public boolean canPlayerFly() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlyAbility.canPlayerFly", "canPlayerFly()");
         return false;
     }
 
     public me.ichun.mods.morph.api.mob.trait.ability.FlyAbility copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlyAbility.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.ability.FlyAbility.class);
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.FlyAbility p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.ability.FlyAbility.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.ability.FlyAbility,float)");
     }
 }

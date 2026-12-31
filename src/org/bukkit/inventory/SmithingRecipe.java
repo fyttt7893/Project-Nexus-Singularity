@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SmithingRecipe {
 
     public org.bukkit.inventory.RecipeChoice getAddition() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.SmithingRecipe.getAddition", "getAddition()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.RecipeChoice.class);
     }
 
     public org.bukkit.inventory.RecipeChoice getBase() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.SmithingRecipe.getBase", "getBase()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.RecipeChoice.class);
     }
 }

@@ -2,38 +2,49 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class World {
 
     public void a(net.minecraft.server.v1_14_R1.BlockPosition p0, net.minecraft.server.v1_14_R1.IBlockData p1, net.minecraft.server.v1_14_R1.IBlockData p2) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.a", "a(net.minecraft.server.v1_14_R1.BlockPosition,net.minecraft.server.v1_14_R1.IBlockData,net.minecraft.server.v1_14_R1.IBlockData)");
     }
 
     public net.minecraft.server.v1_14_R1.Chunk getChunkAt(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getChunkAt", "getChunkAt(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.Chunk.class);
     }
 
     public net.minecraft.server.v1_14_R1.IChunkProvider getChunkProvider() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getChunkProvider", "getChunkProvider()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.IChunkProvider.class);
     }
 
     public org.bukkit.craftbukkit.v1_14_R1.CraftServer getServer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_14_R1.CraftServer.class);
     }
 
     public net.minecraft.server.v1_14_R1.TileEntity getTileEntity(net.minecraft.server.v1_14_R1.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getTileEntity", "getTileEntity(net.minecraft.server.v1_14_R1.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.TileEntity.class);
     }
 
     public net.minecraft.server.v1_14_R1.IBlockData getType(net.minecraft.server.v1_14_R1.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getType", "getType(net.minecraft.server.v1_14_R1.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.IBlockData.class);
     }
 
     public org.bukkit.craftbukkit.v1_14_R1.CraftWorld getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_14_R1.CraftWorld.class);
     }
 
     public void update(net.minecraft.server.v1_14_R1.BlockPosition p0, net.minecraft.server.v1_14_R1.Block p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.update", "update(net.minecraft.server.v1_14_R1.BlockPosition,net.minecraft.server.v1_14_R1.Block)");
     }
 
     public void updateAdjacentComparators(net.minecraft.server.v1_14_R1.BlockPosition p0, net.minecraft.server.v1_14_R1.Block p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.World.updateAdjacentComparators", "updateAdjacentComparators(net.minecraft.server.v1_14_R1.BlockPosition,net.minecraft.server.v1_14_R1.Block)");
     }
 }

@@ -2,65 +2,81 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.world.food;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FoodProperties$Builder {
 
     public FoodProperties$Builder() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.<init>", "<init>()");
     }
 
     public net.minecraft.world.food.FoodProperties$Builder alwaysEdible() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.alwaysEdible", "alwaysEdible()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder effect(java.util.function.Supplier p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.effect", "effect(java.util.function.Supplier,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder effect(net.minecraft.world.effect.MobEffectInstance p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.effect", "effect(net.minecraft.world.effect.MobEffectInstance,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder fast() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.fast", "fast()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38757_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38757_", "m_38757_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38758_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38758_", "m_38758_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38760_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38760_", "m_38760_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38762_(net.minecraft.world.effect.MobEffectInstance p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38762_", "m_38762_(net.minecraft.world.effect.MobEffectInstance,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38765_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38765_", "m_38765_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder m_38766_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38766_", "m_38766_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties m_38767_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.m_38767_", "m_38767_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder nutrition(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.nutrition", "nutrition(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 
     public net.minecraft.world.food.FoodProperties$Builder saturationModifier(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.food.FoodProperties$Builder.saturationModifier", "saturationModifier(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.food.FoodProperties$Builder.class);
     }
 }

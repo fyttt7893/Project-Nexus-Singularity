@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.storage;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionSavedDataManager {
 
     public net.minecraft.world.storage.WorldSavedData func_215752_a(java.util.function.Supplier p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.storage.DimensionSavedDataManager.func_215752_a", "func_215752_a(java.util.function.Supplier,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.storage.WorldSavedData.class);
     }
 }

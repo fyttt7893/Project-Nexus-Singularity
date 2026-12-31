@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeSupplier$Builder {
 
     public net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder add(net.minecraft.core.Holder p0, double p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.add", "add(net.minecraft.core.Holder,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.class);
     }
 
     public net.minecraft.world.entity.ai.attributes.AttributeSupplier build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeSupplier.class);
     }
 
     public net.minecraft.world.entity.ai.attributes.AttributeSupplier m_22265_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.m_22265_", "m_22265_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeSupplier.class);
     }
 
     public net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder m_22268_(net.minecraft.world.entity.ai.attributes.Attribute p0, double p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.m_22268_", "m_22268_(net.minecraft.world.entity.ai.attributes.Attribute,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.class);
     }
 }

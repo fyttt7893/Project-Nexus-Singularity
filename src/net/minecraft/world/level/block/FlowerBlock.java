@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FlowerBlock {
 
     public net.minecraft.world.effect.MobEffect m_53521_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.FlowerBlock.m_53521_", "m_53521_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.effect.MobEffect.class);
     }
 
     public int m_53522_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.FlowerBlock.m_53522_", "m_53522_()");
         return 0;
     }
 
     public net.minecraft.world.item.Item m_5456_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.FlowerBlock.m_5456_", "m_5456_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item.class);
     }
 
     public java.lang.String m_7705_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.FlowerBlock.m_7705_", "m_7705_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityItem {
 
     public EntityItem(net.minecraft.world.World p0, double p1, double p2, double p3, net.minecraft.item.ItemStack p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.EntityItem.<init>", "<init>(net.minecraft.world.World,double,double,double,net.minecraft.item.ItemStack)");
     }
 
     public EntityItem() {
+        BehaviorProbe.record("net.minecraft.entity.item.EntityItem.<init>", "<init>()");
     }
 
     public void func_174869_p() {
+        BehaviorProbe.record("net.minecraft.entity.item.EntityItem.func_174869_p", "func_174869_p()");
     }
 }

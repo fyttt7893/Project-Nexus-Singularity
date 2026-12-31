@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.entity.ai.goal.target;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HurtByTargetGoal {
 
     public HurtByTargetGoal(net.minecraft.world.entity.PathfinderMob p0, java.lang.Class[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,java.lang.Class[])");
     }
 
     public HurtByTargetGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal.<init>", "<init>()");
     }
 
     public net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal setAlertOthers(java.lang.Class[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal.setAlertOthers", "setAlertOthers(java.lang.Class[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal.class);
     }
 }

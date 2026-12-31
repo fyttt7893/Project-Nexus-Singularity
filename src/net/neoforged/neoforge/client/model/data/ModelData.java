@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=1)
 package net.neoforged.neoforge.client.model.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelData {
 
     public static net.neoforged.neoforge.client.model.data.ModelData EMPTY = null;
 
     public net.neoforged.neoforge.client.model.data.ModelData$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.data.ModelData$Builder.class);
     }
 
     public java.lang.Object get(net.neoforged.neoforge.client.model.data.ModelProperty p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData.get", "get(net.neoforged.neoforge.client.model.data.ModelProperty)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.util.Set getProperties() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData.getProperties", "getProperties()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public boolean has(net.neoforged.neoforge.client.model.data.ModelProperty p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData.has", "has(net.neoforged.neoforge.client.model.data.ModelProperty)");
         return false;
     }
 
     public net.neoforged.neoforge.client.model.data.ModelData of(net.neoforged.neoforge.client.model.data.ModelProperty p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData.of", "of(net.neoforged.neoforge.client.model.data.ModelProperty,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.data.ModelData.class);
     }
 }

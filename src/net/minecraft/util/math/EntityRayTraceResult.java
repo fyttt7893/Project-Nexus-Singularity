@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRayTraceResult {
 
     public net.minecraft.entity.Entity func_216348_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.EntityRayTraceResult.func_216348_a", "func_216348_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 }

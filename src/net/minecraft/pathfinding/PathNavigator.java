@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.pathfinding;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathNavigator {
 
     public net.minecraft.util.math.BlockPos func_208485_j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigator.func_208485_j", "func_208485_j()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.pathfinding.Path func_225466_a(double p0, double p1, double p2, int p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigator.func_225466_a", "func_225466_a(double,double,double,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.pathfinding.Path.class);
     }
 
     public boolean func_75484_a(net.minecraft.pathfinding.Path p0, double p1) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigator.func_75484_a", "func_75484_a(net.minecraft.pathfinding.Path,double)");
         return false;
     }
 
     public void func_75489_a(double p0) {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigator.func_75489_a", "func_75489_a(double)");
     }
 
     public boolean func_75500_f() {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathNavigator.func_75500_f", "func_75500_f()");
         return false;
     }
 }

@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeFlowingFluid$Flowing {
 
     public ForgeFlowingFluid$Flowing(net.minecraftforge.fluids.ForgeFlowingFluid$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Flowing.<init>", "<init>(net.minecraftforge.fluids.ForgeFlowingFluid$Properties)");
     }
 
     public ForgeFlowingFluid$Flowing() {
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Flowing.<init>", "<init>()");
     }
 
     public net.minecraftforge.fluids.FluidType getFluidType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Flowing.getFluidType", "getFluidType()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidType.class);
     }
 
     public net.minecraft.world.level.material.Fluid m_5613_() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Flowing.m_5613_", "m_5613_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.Fluid.class);
     }
 
     public net.minecraft.world.item.Item m_6859_() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.ForgeFlowingFluid$Flowing.m_6859_", "m_6859_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.Item.class);
     }
 }

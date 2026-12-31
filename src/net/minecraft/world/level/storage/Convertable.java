@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.storage;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Convertable {
 
     public net.minecraft.world.level.storage.Convertable a(java.nio.file.Path p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.Convertable.a", "a(java.nio.file.Path)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.Convertable.class);
     }
 
     public net.minecraft.world.level.storage.Convertable b(java.nio.file.Path p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.Convertable.b", "b(java.nio.file.Path)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.Convertable.class);
     }
 
     public net.minecraft.world.level.storage.Convertable$ConversionSession c(java.lang.String p0, net.minecraft.resources.ResourceKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.Convertable.c", "c(java.lang.String,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.Convertable$ConversionSession.class);
     }
 
     public net.minecraft.world.level.storage.Convertable$ConversionSession createAccess(java.lang.String p0, net.minecraft.resources.ResourceKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.Convertable.createAccess", "createAccess(java.lang.String,net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.Convertable$ConversionSession.class);
     }
 }

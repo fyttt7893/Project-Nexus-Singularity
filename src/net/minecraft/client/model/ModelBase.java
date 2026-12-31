@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBase {
 
     public ModelBase() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.ModelBase.<init>", "<init>()");
     }
 
     public void func_78087_a(float p0, float p1, float p2, float p3, float p4, float p5, net.minecraft.entity.Entity p6) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelBase.func_78087_a", "func_78087_a(float,float,float,float,float,float,net.minecraft.entity.Entity)");
     }
 
     public void func_78088_a(net.minecraft.entity.Entity p0, float p1, float p2, float p3, float p4, float p5, float p6) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelBase.func_78088_a", "func_78088_a(net.minecraft.entity.Entity,float,float,float,float,float,float)");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.conditions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WithConditions {
 
     public WithConditions(java.lang.Object p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.WithConditions.<init>", "<init>(java.lang.Object)");
     }
 
     public WithConditions() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.conditions.WithConditions.<init>", "<init>()");
     }
 }

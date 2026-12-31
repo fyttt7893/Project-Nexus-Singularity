@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=3)
 package net.minecraftforge.client.settings;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyConflictContext {
 
     public static net.minecraftforge.client.settings.KeyConflictContext GUI = null;
@@ -9,6 +11,7 @@ public class KeyConflictContext {
     public static net.minecraftforge.client.settings.KeyConflictContext UNIVERSAL = null;
 
     public boolean isActive() {
+        BehaviorProbe.record("net.minecraftforge.client.settings.KeyConflictContext.isActive", "isActive()");
         return false;
     }
 }

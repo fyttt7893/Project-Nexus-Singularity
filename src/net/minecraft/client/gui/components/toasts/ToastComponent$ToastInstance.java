@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.components.toasts;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ToastComponent$ToastInstance {
 
     public net.minecraft.client.gui.components.toasts.Toast m_94942_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.toasts.ToastComponent$ToastInstance.m_94942_", "m_94942_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.toasts.Toast.class);
     }
 }

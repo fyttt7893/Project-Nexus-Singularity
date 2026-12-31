@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraftforge.fml.common.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NetworkRegistry {
 
     public static net.minecraftforge.fml.common.network.NetworkRegistry INSTANCE = null;
 
     public net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper newSimpleChannel(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.NetworkRegistry.newSimpleChannel", "newSimpleChannel(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.class);
     }
 }

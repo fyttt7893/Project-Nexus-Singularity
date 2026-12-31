@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=3, fields=5)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum class_3419 {
     field_15245,
     field_15247,
@@ -11,6 +13,7 @@ public enum class_3419 {
 
 
     public java.lang.String method_14840() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3419.method_14840", "method_14840()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

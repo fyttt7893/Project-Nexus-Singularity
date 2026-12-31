@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=31)
 package net.minecraft.block.material;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Material {
 
     public static net.minecraft.block.material.Material field_151567_E = null;
@@ -37,14 +39,17 @@ public class Material {
     public static net.minecraft.block.material.Material field_242934_h = null;
 
     public boolean func_76222_j() {
+        BehaviorProbe.record("net.minecraft.block.material.Material.func_76222_j", "func_76222_j()");
         return false;
     }
 
     public boolean func_76224_d() {
+        BehaviorProbe.record("net.minecraft.block.material.Material.func_76224_d", "func_76224_d()");
         return false;
     }
 
     public boolean func_76230_c() {
+        BehaviorProbe.record("net.minecraft.block.material.Material.func_76230_c", "func_76230_c()");
         return false;
     }
 }

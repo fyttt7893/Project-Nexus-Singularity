@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=2)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundGameEventPacket {
 
     public static net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type ARROW_HIT_PLAYER = null;
     public static net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type f_132159_ = null;
 
     public ClientboundGameEventPacket(net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundGameEventPacket.<init>", "<init>(net.minecraft.network.protocol.game.ClientboundGameEventPacket$Type,float)");
     }
 
     public ClientboundGameEventPacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundGameEventPacket.<init>", "<init>()");
     }
 }

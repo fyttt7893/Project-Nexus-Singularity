@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidInteractionRegistry$InteractionInformation {
 
     public FluidInteractionRegistry$InteractionInformation(net.minecraftforge.fluids.FluidType p0, java.util.function.Function p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation.<init>", "<init>(net.minecraftforge.fluids.FluidType,java.util.function.Function)");
     }
 
     public FluidInteractionRegistry$InteractionInformation() {
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation.<init>", "<init>()");
     }
 
     public net.minecraftforge.fluids.FluidInteractionRegistry$FluidInteraction interaction() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation.interaction", "interaction()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidInteractionRegistry$FluidInteraction.class);
     }
 
     public net.minecraftforge.fluids.FluidInteractionRegistry$HasFluidInteraction predicate() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidInteractionRegistry$InteractionInformation.predicate", "predicate()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidInteractionRegistry$HasFluidInteraction.class);
     }
 }

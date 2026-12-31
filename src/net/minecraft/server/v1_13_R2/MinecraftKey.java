@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MinecraftKey {
 
     public MinecraftKey(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.MinecraftKey.<init>", "<init>(java.lang.String)");
     }
 
     public MinecraftKey() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.MinecraftKey.<init>", "<init>()");
     }
 
     public net.minecraft.server.v1_13_R2.MinecraftKey a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.MinecraftKey.a", "a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.MinecraftKey.class);
     }
 
     public java.lang.String toString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.MinecraftKey.toString", "toString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

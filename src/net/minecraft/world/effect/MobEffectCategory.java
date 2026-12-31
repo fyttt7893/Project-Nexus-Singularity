@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=3)
 package net.minecraft.world.effect;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum MobEffectCategory {
     BENEFICIAL,
     HARMFUL,
@@ -9,10 +11,12 @@ public enum MobEffectCategory {
 
 
     public net.minecraft.ChatFormatting getTooltipFormatting() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.effect.MobEffectCategory.getTooltipFormatting", "getTooltipFormatting()");
+        return BehaviorProbe.typedDefault(net.minecraft.ChatFormatting.class);
     }
 
     public net.minecraft.ChatFormatting m_19497_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.effect.MobEffectCategory.m_19497_", "m_19497_()");
+        return BehaviorProbe.typedDefault(net.minecraft.ChatFormatting.class);
     }
 }

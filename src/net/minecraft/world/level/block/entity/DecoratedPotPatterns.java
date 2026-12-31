@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DecoratedPotPatterns {
 
     public net.minecraft.resources.ResourceKey getPatternFromItem(net.minecraft.world.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.DecoratedPotPatterns.getPatternFromItem", "getPatternFromItem(net.minecraft.world.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
     }
 
     public net.minecraft.resources.ResourceKey m_271696_(net.minecraft.world.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.DecoratedPotPatterns.m_271696_", "m_271696_(net.minecraft.world.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
     }
 }

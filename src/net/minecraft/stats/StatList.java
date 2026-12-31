@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.stats;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StatList {
 
     public static net.minecraft.stats.StatBase field_188063_ac = null;
     public static net.minecraft.stats.StatBase field_188111_y = null;
 
     public net.minecraft.stats.StatBase func_188057_b(net.minecraft.item.Item p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.stats.StatList.func_188057_b", "func_188057_b(net.minecraft.item.Item)");
+        return BehaviorProbe.typedDefault(net.minecraft.stats.StatBase.class);
     }
 }

@@ -2,42 +2,53 @@
 // 判定: class (kind=2, ctors=2, methods=8, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelRenderer {
 
     public ModelRenderer(net.minecraft.client.model.ModelBase p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.<init>", "<init>(net.minecraft.client.model.ModelBase)");
     }
 
     public ModelRenderer(net.minecraft.client.model.ModelBase p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.<init>", "<init>(net.minecraft.client.model.ModelBase,int,int)");
     }
 
     public ModelRenderer() {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.<init>", "<init>()");
     }
 
     public net.minecraft.client.model.ModelRenderer func_78784_a(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78784_a", "func_78784_a(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.ModelRenderer.class);
     }
 
     public void func_78785_a(float p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78785_a", "func_78785_a(float)");
     }
 
     public net.minecraft.client.model.ModelRenderer func_78789_a(float p0, float p1, float p2, int p3, int p4, int p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78789_a", "func_78789_a(float,float,float,int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.model.ModelRenderer.class);
     }
 
     public void func_78790_a(float p0, float p1, float p2, int p3, int p4, int p5, float p6) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78790_a", "func_78790_a(float,float,float,int,int,int,float)");
     }
 
     public void func_78791_b(float p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78791_b", "func_78791_b(float)");
     }
 
     public void func_78792_a(net.minecraft.client.model.ModelRenderer p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78792_a", "func_78792_a(net.minecraft.client.model.ModelRenderer)");
     }
 
     public void func_78793_a(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78793_a", "func_78793_a(float,float,float)");
     }
 
     public void func_78794_c(float p0) {
+        BehaviorProbe.record("net.minecraft.client.model.ModelRenderer.func_78794_c", "func_78794_c(float)");
     }
 }

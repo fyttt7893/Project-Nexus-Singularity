@@ -2,12 +2,16 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IAngerable {
 
     public void func_230260_a__(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.IAngerable.func_230260_a__", "func_230260_a__(int)");
     }
 
     public boolean func_233678_J__() {
+        BehaviorProbe.record("net.minecraft.entity.IAngerable.func_233678_J__", "func_233678_J__()");
         return false;
     }
 }

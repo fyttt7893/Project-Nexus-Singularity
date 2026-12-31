@@ -2,43 +2,56 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LevelRenderer {
 
     public void allChanged() {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.allChanged", "allChanged()");
     }
 
     public int getLightColor(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.getLightColor", "getLightColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public int getLightColor(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.core.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.getLightColor", "getLightColor(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public int getTicks() {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.getTicks", "getTicks()");
         return 0;
     }
 
     public int m_109537_(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.core.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.m_109537_", "m_109537_(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public int m_109541_(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.core.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.m_109541_", "m_109541_(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.core.BlockPos)");
         return 0;
     }
 
     public void m_109637_(com.mojang.blaze3d.vertex.PoseStack p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.entity.Entity p2, double p3, double p4, double p5, net.minecraft.core.BlockPos p6, net.minecraft.world.level.block.state.BlockState p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.m_109637_", "m_109637_(com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.entity.Entity,double,double,double,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public void m_109646_(com.mojang.blaze3d.vertex.PoseStack p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.phys.AABB p2, float p3, float p4, float p5, float p6) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.m_109646_", "m_109646_(com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.phys.AABB,float,float,float,float)");
     }
 
     public void m_109818_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.m_109818_", "m_109818_()");
     }
 
     public void renderHitOutline(com.mojang.blaze3d.vertex.PoseStack p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.entity.Entity p2, double p3, double p4, double p5, net.minecraft.core.BlockPos p6, net.minecraft.world.level.block.state.BlockState p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.renderHitOutline", "renderHitOutline(com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.entity.Entity,double,double,double,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public void renderLineBox(com.mojang.blaze3d.vertex.PoseStack p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.phys.AABB p2, float p3, float p4, float p5, float p6) {
+        BehaviorProbe.record("net.minecraft.client.renderer.LevelRenderer.renderLineBox", "renderLineBox(com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.phys.AABB,float,float,float,float)");
     }
 }

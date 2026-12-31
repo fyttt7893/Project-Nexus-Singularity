@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IAttribute {
 
     public java.lang.String func_111108_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.IAttribute.func_111108_a", "func_111108_a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

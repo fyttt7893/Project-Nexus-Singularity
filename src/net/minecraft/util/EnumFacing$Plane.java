@@ -3,10 +3,11 @@
 package net.minecraft.util;
 
 public class EnumFacing$Plane {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static net.minecraft.util.EnumFacing$Plane HORIZONTAL = null;
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 }

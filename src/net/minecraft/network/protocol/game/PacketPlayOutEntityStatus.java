@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketPlayOutEntityStatus {
 
     public PacketPlayOutEntityStatus(net.minecraft.world.entity.Entity p0, byte p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutEntityStatus.<init>", "<init>(net.minecraft.world.entity.Entity,byte)");
     }
 
     public PacketPlayOutEntityStatus() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.PacketPlayOutEntityStatus.<init>", "<init>()");
     }
 }

@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1646 {
 
     public net.minecraft.class_1277 method_18011() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1646.method_18011", "method_18011()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1277.class);
     }
 
     public net.minecraft.class_4095 method_18868() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1646.method_18868", "method_18868()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4095.class);
     }
 
     public net.minecraft.class_1408 method_5942() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1646.method_5942", "method_5942()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1408.class);
     }
 
     public net.minecraft.class_3850 method_7231() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1646.method_7231", "method_7231()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_3850.class);
     }
 }

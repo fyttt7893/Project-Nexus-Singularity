@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=7)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArmorMaterials {
 
     public static net.minecraft.world.item.ArmorMaterials CHAIN = null;
@@ -13,18 +15,22 @@ public class ArmorMaterials {
     public static net.minecraft.world.item.ArmorMaterials TURTLE = null;
 
     public net.minecraft.world.item.crafting.Ingredient m_6230_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ArmorMaterials.m_6230_", "m_6230_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 
     public float m_6649_() {
+        BehaviorProbe.record("net.minecraft.world.item.ArmorMaterials.m_6649_", "m_6649_()");
         return 0.0f;
     }
 
     public float m_6651_() {
+        BehaviorProbe.record("net.minecraft.world.item.ArmorMaterials.m_6651_", "m_6651_()");
         return 0.0f;
     }
 
     public int m_7366_(net.minecraft.world.item.ArmorItem$Type p0) {
+        BehaviorProbe.record("net.minecraft.world.item.ArmorMaterials.m_7366_", "m_7366_(net.minecraft.world.item.ArmorItem$Type)");
         return 0;
     }
 }

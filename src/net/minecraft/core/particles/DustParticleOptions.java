@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=4)
 package net.minecraft.core.particles;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DustParticleOptions {
 
     public static net.minecraft.core.particles.DustParticleOptions REDSTONE = null;
@@ -10,9 +12,10 @@ public class DustParticleOptions {
     public static org.joml.Vector3f f_175788_ = null;
 
     public DustParticleOptions(org.joml.Vector3f p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.particles.DustParticleOptions.<init>", "<init>(org.joml.Vector3f,float)");
     }
 
     public DustParticleOptions() {
+        BehaviorProbe.record("net.minecraft.core.particles.DustParticleOptions.<init>", "<init>()");
     }
 }

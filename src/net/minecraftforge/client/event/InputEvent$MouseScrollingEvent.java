@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputEvent$MouseScrollingEvent {
 
     public double getScrollDelta() {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$MouseScrollingEvent.getScrollDelta", "getScrollDelta()");
         return 0.0d;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$MouseScrollingEvent.setCanceled", "setCanceled(boolean)");
     }
 }

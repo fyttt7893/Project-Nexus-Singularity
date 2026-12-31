@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.model.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelDataManager {
 
     public net.minecraftforge.client.model.data.ModelData getAt(net.minecraft.core.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.data.ModelDataManager.getAt", "getAt(net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.model.data.ModelData.class);
     }
 }

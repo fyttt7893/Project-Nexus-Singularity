@@ -1,5 +1,7 @@
 package nexus.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
@@ -140,6 +142,7 @@ public final class NexusScheduler implements BukkitScheduler {
 
     @Override
     public boolean isCurrentlyRunning(int taskId) {
+        BehaviorProbe.record("nexus.bukkit.NexusScheduler.isCurrentlyRunning", "isCurrentlyRunning(int)");
         return false;
     }
 

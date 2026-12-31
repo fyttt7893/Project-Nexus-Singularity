@@ -2,22 +2,27 @@
 // 判定: class (kind=2, ctors=2, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.structure.structures;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MineshaftPieces$MineShaftPiece {
 
     public MineshaftPieces$MineShaftPiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, int p1, net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type p2, net.minecraft.world.level.levelgen.structure.BoundingBox p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.<init>", "<init>(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,int,net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type,net.minecraft.world.level.levelgen.structure.BoundingBox)");
     }
 
     public MineshaftPieces$MineShaftPiece(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType p0, net.minecraft.nbt.CompoundTag p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.<init>", "<init>(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType,net.minecraft.nbt.CompoundTag)");
     }
 
     public MineshaftPieces$MineShaftPiece() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.<init>", "<init>()");
     }
 
     public void addAdditionalSaveData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext p0, net.minecraft.nbt.CompoundTag p1) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.addAdditionalSaveData", "addAdditionalSaveData(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext,net.minecraft.nbt.CompoundTag)");
     }
 
     public void m_183620_(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext p0, net.minecraft.nbt.CompoundTag p1) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.m_183620_", "m_183620_(net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext,net.minecraft.nbt.CompoundTag)");
     }
 }

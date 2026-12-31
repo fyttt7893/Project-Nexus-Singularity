@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockSnapshot {
 
-    public net.minecraftforge.common.util.BlockSnapshot create(net.minecraft.resources.ResourceKey p0, net.minecraft.world.level.LevelAccessor p1, net.minecraft.core.BlockPos p2) {
-        return null;
+    public net.minecraftforge.common.util.BlockSnapshot create(net.minecraft.util.RegistryKey p0, net.minecraft.world.IWorld p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraftforge.common.util.BlockSnapshot.create", "create(net.minecraft.util.RegistryKey,net.minecraft.world.IWorld,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.util.BlockSnapshot.class);
     }
 
     public boolean restore(boolean p0, boolean p1) {
+        BehaviorProbe.record("net.minecraftforge.common.util.BlockSnapshot.restore", "restore(boolean,boolean)");
         return false;
     }
 }

@@ -2,36 +2,43 @@
 // 判定: class (kind=2, ctors=3, methods=5, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeModifier {
 
     public AttributeModifier(java.lang.String p0, double p1, net.minecraft.entity.ai.attributes.AttributeModifier$Operation p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.<init>", "<init>(java.lang.String,double,net.minecraft.entity.ai.attributes.AttributeModifier$Operation)");
     }
 
     public AttributeModifier(java.util.UUID p0, java.lang.String p1, double p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.<init>", "<init>(java.util.UUID,java.lang.String,double,int)");
     }
 
     public AttributeModifier(java.util.UUID p0, java.lang.String p1, double p2, net.minecraft.entity.ai.attributes.AttributeModifier$Operation p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.<init>", "<init>(java.util.UUID,java.lang.String,double,net.minecraft.entity.ai.attributes.AttributeModifier$Operation)");
     }
 
     public AttributeModifier() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.<init>", "<init>()");
     }
 
     public double func_111164_d() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.func_111164_d", "func_111164_d()");
         return 0.0d;
     }
 
     public java.util.UUID func_111167_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.func_111167_a", "func_111167_a()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public net.minecraft.entity.ai.attributes.AttributeModifier func_111168_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.func_111168_a", "func_111168_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifier.class);
     }
 
     public net.minecraft.entity.ai.attributes.AttributeModifier$Operation func_220375_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.AttributeModifier.func_220375_c", "func_220375_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifier$Operation.class);
     }
 }

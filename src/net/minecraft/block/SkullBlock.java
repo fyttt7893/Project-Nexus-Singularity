@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SkullBlock {
 
     public SkullBlock(net.minecraft.block.SkullBlock$ISkullType p0, net.minecraft.block.AbstractBlock$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.SkullBlock.<init>", "<init>(net.minecraft.block.SkullBlock$ISkullType,net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public SkullBlock() {
+        BehaviorProbe.record("net.minecraft.block.SkullBlock.<init>", "<init>()");
     }
 
     public net.minecraft.item.Item func_199767_j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.SkullBlock.func_199767_j", "func_199767_j()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 }

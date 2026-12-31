@@ -2,54 +2,69 @@
 // 判定: class (kind=2, ctors=1, methods=12, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MerchantContainer {
 
     public MerchantContainer(net.minecraft.world.item.trading.Merchant p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.<init>", "<init>(net.minecraft.world.item.trading.Merchant)");
     }
 
     public MerchantContainer() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.<init>", "<init>()");
     }
 
     public int getFutureXp() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.getFutureXp", "getFutureXp()");
         return 0;
     }
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void m_40020_(int p0) {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_40020_", "m_40020_(int)");
     }
 
     public void m_40024_() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_40024_", "m_40024_()");
     }
 
     public int m_40026_() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_40026_", "m_40026_()");
         return 0;
     }
 
     public void m_6836_(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_6836_", "m_6836_(int,net.minecraft.world.item.ItemStack)");
     }
 
     public net.minecraft.world.item.ItemStack m_8016_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_8016_", "m_8016_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_8020_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.m_8020_", "m_8020_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack removeItemNoUpdate(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.removeItemNoUpdate", "removeItemNoUpdate(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void setItem(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.setItem", "setItem(int,net.minecraft.world.item.ItemStack)");
     }
 
     public void setSelectionHint(int p0) {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.setSelectionHint", "setSelectionHint(int)");
     }
 
     public void updateSellItem() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantContainer.updateSellItem", "updateSellItem()");
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityOtherPlayerMP {
 
     public EntityOtherPlayerMP(net.minecraft.world.World p0, com.mojang.authlib.GameProfile p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.entity.EntityOtherPlayerMP.<init>", "<init>(net.minecraft.world.World,com.mojang.authlib.GameProfile)");
     }
 
     public EntityOtherPlayerMP() {
+        BehaviorProbe.record("net.minecraft.client.entity.EntityOtherPlayerMP.<init>", "<init>()");
     }
 
     public com.mojang.authlib.GameProfile func_146103_bH() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.EntityOtherPlayerMP.func_146103_bH", "func_146103_bH()");
+        return BehaviorProbe.typedDefault(com.mojang.authlib.GameProfile.class);
     }
 }

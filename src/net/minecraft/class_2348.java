@@ -2,32 +2,41 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2348 {
 
     public void forEach(java.util.function.Consumer p0) {
+        BehaviorProbe.record("net.minecraft.class_2348.forEach", "forEach(java.util.function.Consumer)");
     }
 
     public int method_10206(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.class_2348.method_10206", "method_10206(java.lang.Object)");
         return 0;
     }
 
     public java.util.stream.Stream method_10220() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2348.method_10220", "method_10220()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public net.minecraft.class_2960 method_10221(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2348.method_10221", "method_10221(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2960.class);
     }
 
     public java.lang.Object method_10223(net.minecraft.class_2960 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2348.method_10223", "method_10223(net.minecraft.class_2960)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.util.Set method_10235() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2348.method_10235", "method_10235()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public java.util.Optional method_17966(net.minecraft.class_2960 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2348.method_17966", "method_17966(net.minecraft.class_2960)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

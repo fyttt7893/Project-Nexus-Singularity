@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemDespawnEvent {
 
     public org.bukkit.entity.Item getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.ItemDespawnEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Item.class);
     }
 
     public void setCancelled(boolean p0) {
+        BehaviorProbe.record("org.bukkit.event.entity.ItemDespawnEvent.setCancelled", "setCancelled(boolean)");
     }
 }

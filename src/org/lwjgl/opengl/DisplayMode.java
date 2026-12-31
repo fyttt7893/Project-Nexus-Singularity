@@ -1,5 +1,7 @@
 package org.lwjgl.opengl;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * F12: LWJGL2 DisplayMode 影子垫片（宿主零修改）。
  * 语义与 LWJGL2 org.lwjgl.opengl.DisplayMode 一致；窗口真实尺寸由
@@ -40,6 +42,7 @@ public final class DisplayMode {
     }
 
     public boolean isFullscreenCapable() {
+        BehaviorProbe.record("org.lwjgl.opengl.DisplayMode.isFullscreenCapable", "isFullscreenCapable()");
         return true;
     }
 

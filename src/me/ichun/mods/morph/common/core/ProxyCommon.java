@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProxyCommon {
 
     public ProxyCommon() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.core.ProxyCommon.<init>", "<init>()");
     }
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.core.ProxyCommon.init", "init()");
     }
 
     public void postInit() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.core.ProxyCommon.postInit", "postInit()");
     }
 
     public void preInit() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.core.ProxyCommon.preInit", "preInit()");
     }
 }

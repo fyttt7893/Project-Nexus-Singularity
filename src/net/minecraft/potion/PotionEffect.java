@@ -2,48 +2,58 @@
 // 判定: class (kind=2, ctors=3, methods=7, fields=0)
 package net.minecraft.potion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PotionEffect {
 
     public PotionEffect(net.minecraft.potion.Potion p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.<init>", "<init>(net.minecraft.potion.Potion,int)");
     }
 
     public PotionEffect(net.minecraft.potion.Potion p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.<init>", "<init>(net.minecraft.potion.Potion,int,int)");
     }
 
     public PotionEffect(net.minecraft.potion.Potion p0, int p1, int p2, boolean p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.<init>", "<init>(net.minecraft.potion.Potion,int,int,boolean,boolean)");
     }
 
     public PotionEffect() {
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.<init>", "<init>()");
     }
 
     public boolean func_188418_e() {
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_188418_e", "func_188418_e()");
         return false;
     }
 
     public net.minecraft.potion.Potion func_188419_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_188419_a", "func_188419_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.Potion.class);
     }
 
     public int func_76458_c() {
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_76458_c", "func_76458_c()");
         return 0;
     }
 
     public int func_76459_b() {
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_76459_b", "func_76459_b()");
         return 0;
     }
 
     public net.minecraft.nbt.NBTTagCompound func_82719_a(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_82719_a", "func_82719_a(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 
     public boolean func_82720_e() {
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_82720_e", "func_82720_e()");
         return false;
     }
 
     public net.minecraft.potion.PotionEffect func_82722_b(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.potion.PotionEffect.func_82722_b", "func_82722_b(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.PotionEffect.class);
     }
 }

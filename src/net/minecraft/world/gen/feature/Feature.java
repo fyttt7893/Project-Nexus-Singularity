@@ -2,18 +2,22 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=1)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Feature {
 
     public static net.minecraft.world.gen.feature.Feature field_202290_aj = null;
 
     public Feature(com.mojang.serialization.Codec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.Feature.<init>", "<init>(com.mojang.serialization.Codec)");
     }
 
     public Feature() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.Feature.<init>", "<init>()");
     }
 
     public net.minecraft.world.gen.feature.ConfiguredFeature func_225566_b_(net.minecraft.world.gen.feature.IFeatureConfig p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.feature.Feature.func_225566_b_", "func_225566_b_(net.minecraft.world.gen.feature.IFeatureConfig)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.feature.ConfiguredFeature.class);
     }
 }

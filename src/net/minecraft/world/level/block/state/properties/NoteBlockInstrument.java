@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=7, fields=7)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum NoteBlockInstrument {
     BANJO,
     BASEDRUM,
@@ -13,26 +15,32 @@ public enum NoteBlockInstrument {
 
 
     public java.lang.String getSerializedName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.getSerializedName", "getSerializedName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.core.Holder getSoundEvent() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.getSoundEvent", "getSoundEvent()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public boolean isTunable() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.isTunable", "isTunable()");
         return false;
     }
 
     public boolean m_262503_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.m_262503_", "m_262503_()");
         return false;
     }
 
     public net.minecraft.core.Holder m_263188_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.m_263188_", "m_263188_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder.class);
     }
 
     public java.lang.String m_7912_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.NoteBlockInstrument.m_7912_", "m_7912_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_6413 {
 
     public void method_37331(com.mojang.brigadier.CommandDispatcher p0) {
+        BehaviorProbe.record("net.minecraft.class_6413.method_37331", "method_37331(com.mojang.brigadier.CommandDispatcher)");
     }
 }

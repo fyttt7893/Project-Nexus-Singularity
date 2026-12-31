@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.resources.language;
 
+import nexus.runtime.BehaviorProbe;
+
 public class I18n {
 
     public boolean exists(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.resources.language.I18n.exists", "exists(java.lang.String)");
         return false;
     }
 
     public java.lang.String get(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.language.I18n.get", "get(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean m_118936_(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.resources.language.I18n.m_118936_", "m_118936_(java.lang.String)");
         return false;
     }
 
     public java.lang.String m_118938_(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.language.I18n.m_118938_", "m_118938_(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

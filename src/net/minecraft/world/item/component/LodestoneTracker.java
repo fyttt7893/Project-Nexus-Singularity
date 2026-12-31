@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LodestoneTracker {
 
     public java.util.Optional target() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.component.LodestoneTracker.target", "target()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

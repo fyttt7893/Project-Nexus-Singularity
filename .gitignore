@@ -2,16 +2,16 @@
 # —— 测试产物中的日志/报告/清单全部提交（证据链），仅排除可重建的大型二进制。
 
 # 构建中间产物（可重建；dist 产物 jar 作为证据提交）
-build/
+/build/
 
 # 宿主与组件二进制（可由 prepare_assets / fetch_round_v4 重建 + SHA1 复核）
-versions/
-data/components/
-data/version_details/
+/versions/
+/data/components/
+/data/version_details/
 data/version_manifest_v2.json
-data/mappings/
-nexus-remapped/
-content-injected/
+/data/mappings/
+/nexus-remapped/
+/content-injected/
 
 # 运行时残留（根目录作用域；results/ 证据不受影响）
 /logs/
@@ -36,15 +36,15 @@ content-injected/
 tool-results/
 
 # v8: 提取的 jarinjar 内嵌依赖（派生缓存，可重建）
-nexus-embedded/
+/nexus-embedded/
 
 # v8: 整合包二进制（mrpack + 内层 mods 可由 manifest 经 Modrinth 重取）
 modpacks/*/
 !modpacks/manifest.json
 
 # v9.1: 语料重建产物（recon 脚本可重建）与瞬态文件
-data/version_manifest.json
-data/plugin_recon/
+/data/version_manifest.json
+/data/plugin_recon/
 data/fetch.lock
 data/fetch.pid
 data/fetch_plugins.pid

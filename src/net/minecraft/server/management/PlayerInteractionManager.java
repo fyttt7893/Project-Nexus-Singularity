@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.management;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerInteractionManager {
 
     public PlayerInteractionManager(net.minecraft.world.World p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.management.PlayerInteractionManager.<init>", "<init>(net.minecraft.world.World)");
     }
 
     public PlayerInteractionManager() {
+        BehaviorProbe.record("net.minecraft.server.management.PlayerInteractionManager.<init>", "<init>()");
     }
 
     public net.minecraft.world.GameType func_73081_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.management.PlayerInteractionManager.func_73081_b", "func_73081_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.GameType.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.model.geometry;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockGeometryBakingContext {
 
     public net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry getCustomGeometry() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.geometry.BlockGeometryBakingContext.getCustomGeometry", "getCustomGeometry()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry.class);
     }
 }

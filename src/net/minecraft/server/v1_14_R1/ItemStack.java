@@ -2,31 +2,39 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStack {
+    private net.minecraft.server.v1_14_R1.NBTTagCompound __nexus_tag;
 
     public ItemStack(net.minecraft.server.v1_14_R1.IMaterial p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.ItemStack.<init>", "<init>(net.minecraft.server.v1_14_R1.IMaterial,int)");
     }
 
     public ItemStack() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.ItemStack.<init>", "<init>()");
     }
 
     public net.minecraft.server.v1_14_R1.Item getItem() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.ItemStack.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.Item.class);
     }
 
     public net.minecraft.server.v1_14_R1.NBTTagCompound getTag() {
-        return null;
+        return __nexus_tag;
     }
 
     public java.lang.String j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.ItemStack.j", "j()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.server.v1_14_R1.EnumInteractionResult placeItem(net.minecraft.server.v1_14_R1.ItemActionContext p0, net.minecraft.server.v1_14_R1.EnumHand p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.ItemStack.placeItem", "placeItem(net.minecraft.server.v1_14_R1.ItemActionContext,net.minecraft.server.v1_14_R1.EnumHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.EnumInteractionResult.class);
     }
 
     public void setTag(net.minecraft.server.v1_14_R1.NBTTagCompound p0) {
+        __nexus_tag = p0;
     }
 }

@@ -2,34 +2,43 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2841 {
 
     public class_2841(net.minecraft.class_2359 p0, java.lang.Object p1, net.minecraft.class_2841$class_6563 p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2841.<init>", "<init>(net.minecraft.class_2359,java.lang.Object,net.minecraft.class_2841$class_6563)");
     }
 
     public class_2841() {
+        BehaviorProbe.record("net.minecraft.class_2841.<init>", "<init>()");
     }
 
     public java.lang.Object method_12321(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2841.method_12321", "method_12321(int,int,int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object method_12331(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2841.method_12331", "method_12331(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object method_16678(int p0, int p1, int p2, java.lang.Object p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2841.method_16678", "method_16678(int,int,int,java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public boolean method_19526(java.util.function.Predicate p0) {
+        BehaviorProbe.record("net.minecraft.class_2841.method_19526", "method_19526(java.util.function.Predicate)");
         return false;
     }
 
     public void method_21732(net.minecraft.class_2841$class_4464 p0) {
+        BehaviorProbe.record("net.minecraft.class_2841.method_21732", "method_21732(net.minecraft.class_2841$class_4464)");
     }
 
     public void method_35321(int p0, int p1, int p2, java.lang.Object p3) {
+        BehaviorProbe.record("net.minecraft.class_2841.method_35321", "method_35321(int,int,int,java.lang.Object)");
     }
 }

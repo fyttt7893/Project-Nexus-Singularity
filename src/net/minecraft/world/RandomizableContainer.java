@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomizableContainer {
 
     public net.minecraft.resources.ResourceKey getLootTable() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.RandomizableContainer.getLootTable", "getLootTable()");
+        return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
     }
 }

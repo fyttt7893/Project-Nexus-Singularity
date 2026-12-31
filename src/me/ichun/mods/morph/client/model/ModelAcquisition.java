@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.morph.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelAcquisition {
 
     public ModelAcquisition() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelAcquisition.<init>", "<init>()");
     }
 
     public void render(me.ichun.mods.morph.client.entity.EntityAcquisition p0, float p1, com.mojang.blaze3d.matrix.MatrixStack p2, com.mojang.blaze3d.vertex.IVertexBuilder p3, int p4, int p5) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelAcquisition.render", "render(me.ichun.mods.morph.client.entity.EntityAcquisition,float,com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,int,int)");
     }
 
     public void setRotationAngles(me.ichun.mods.morph.client.entity.EntityAcquisition p0, float p1, float p2, float p3, float p4, float p5) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.model.ModelAcquisition.setRotationAngles", "setRotationAngles(me.ichun.mods.morph.client.entity.EntityAcquisition,float,float,float,float,float)");
     }
 }

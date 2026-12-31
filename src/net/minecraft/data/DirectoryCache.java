@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DirectoryCache {
 
     public void func_208316_a(java.nio.file.Path p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.data.DirectoryCache.func_208316_a", "func_208316_a(java.nio.file.Path,java.lang.String)");
     }
 
     public java.lang.String func_208323_a(java.nio.file.Path p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.DirectoryCache.func_208323_a", "func_208323_a(java.nio.file.Path)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

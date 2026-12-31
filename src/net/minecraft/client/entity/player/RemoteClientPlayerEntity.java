@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RemoteClientPlayerEntity {
 
     public RemoteClientPlayerEntity(net.minecraft.client.world.ClientWorld p0, com.mojang.authlib.GameProfile p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.entity.player.RemoteClientPlayerEntity.<init>", "<init>(net.minecraft.client.world.ClientWorld,com.mojang.authlib.GameProfile)");
     }
 
     public RemoteClientPlayerEntity() {
+        BehaviorProbe.record("net.minecraft.client.entity.player.RemoteClientPlayerEntity.<init>", "<init>()");
     }
 
     public net.minecraft.network.datasync.EntityDataManager func_184212_Q() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.player.RemoteClientPlayerEntity.func_184212_Q", "func_184212_Q()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.datasync.EntityDataManager.class);
     }
 
     public boolean func_184833_s() {
+        BehaviorProbe.record("net.minecraft.client.entity.player.RemoteClientPlayerEntity.func_184833_s", "func_184833_s()");
         return false;
     }
 }

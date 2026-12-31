@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=16)
 package me.ichun.mods.portalgun.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundIndex {
 
     public static net.minecraft.util.SoundEvent p_portal_enter = null;
@@ -22,16 +24,20 @@ public class SoundIndex {
     public static net.minecraft.util.SoundEvent pg_wpn_portalgun_activation = null;
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.SoundIndex.init", "init()");
     }
 
     public void init(net.minecraftforge.registries.IForgeRegistry p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.SoundIndex.init", "init(net.minecraftforge.registries.IForgeRegistry)");
     }
 
     public net.minecraft.util.SoundEvent register(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.SoundIndex.register", "register(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public net.minecraft.util.SoundEvent register(net.minecraftforge.registries.IForgeRegistry p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.SoundIndex.register", "register(net.minecraftforge.registries.IForgeRegistry,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 }

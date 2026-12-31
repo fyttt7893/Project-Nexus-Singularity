@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GuiScreen {
 
     public boolean func_146272_n() {
+        BehaviorProbe.record("net.minecraft.client.gui.GuiScreen.func_146272_n", "func_146272_n()");
         return false;
     }
 
     public boolean func_73868_f() {
+        BehaviorProbe.record("net.minecraft.client.gui.GuiScreen.func_73868_f", "func_73868_f()");
         return false;
     }
 }

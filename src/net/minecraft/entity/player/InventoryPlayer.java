@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InventoryPlayer {
 
     public void func_184437_d(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.entity.player.InventoryPlayer.func_184437_d", "func_184437_d(net.minecraft.item.ItemStack)");
     }
 
     public void func_70296_d() {
+        BehaviorProbe.record("net.minecraft.entity.player.InventoryPlayer.func_70296_d", "func_70296_d()");
     }
 
     public net.minecraft.item.ItemStack func_70301_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.player.InventoryPlayer.func_70301_a", "func_70301_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public int func_70302_i_() {
+        BehaviorProbe.record("net.minecraft.entity.player.InventoryPlayer.func_70302_i_", "func_70302_i_()");
         return 0;
     }
 }

@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NbtAccounter {
 
     public NbtAccounter(long p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.nbt.NbtAccounter.<init>", "<init>(long)");
     }
 
     public NbtAccounter() {
+        BehaviorProbe.record("net.minecraft.nbt.NbtAccounter.<init>", "<init>()");
     }
 
     public net.minecraft.nbt.NbtAccounter create(long p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NbtAccounter.create", "create(long)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NbtAccounter.class);
     }
 
     public net.minecraft.nbt.NbtAccounter unlimitedHeap() {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.NbtAccounter.unlimitedHeap", "unlimitedHeap()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NbtAccounter.class);
     }
 }

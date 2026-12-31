@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.widget;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Widget {
 
     public void func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.Widget.func_230430_a_", "func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack,int,int,float)");
     }
 }

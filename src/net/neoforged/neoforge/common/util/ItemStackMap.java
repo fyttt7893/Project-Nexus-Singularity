@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStackMap {
 
     public java.util.Map createTypeAndTagMap() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.ItemStackMap.createTypeAndTagMap", "createTypeAndTagMap()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.command.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class UUIDArgument {
 
     public net.minecraft.command.arguments.UUIDArgument func_239194_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.UUIDArgument.func_239194_a_", "func_239194_a_()");
+        return BehaviorProbe.typedDefault(net.minecraft.command.arguments.UUIDArgument.class);
     }
 
     public java.util.UUID func_239195_a_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.UUIDArgument.func_239195_a_", "func_239195_a_(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

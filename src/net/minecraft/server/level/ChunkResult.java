@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package net.minecraft.server.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkResult {
 
     public java.lang.Object b(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.level.ChunkResult.b", "b(java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.String getError() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.level.ChunkResult.getError", "getError()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isSuccess() {
+        BehaviorProbe.record("net.minecraft.server.level.ChunkResult.isSuccess", "isSuccess()");
         return false;
     }
 
     public java.lang.Object orElse(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.level.ChunkResult.orElse", "orElse(java.lang.Object)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

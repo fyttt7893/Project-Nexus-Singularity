@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.scores;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerScoreEntry {
 
     public java.lang.String owner() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.scores.PlayerScoreEntry.owner", "owner()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int value() {
+        BehaviorProbe.record("net.minecraft.world.scores.PlayerScoreEntry.value", "value()");
         return 0;
     }
 }

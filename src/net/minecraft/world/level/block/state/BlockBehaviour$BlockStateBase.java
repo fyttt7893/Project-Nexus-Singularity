@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockBehaviour$BlockStateBase {
 
     public java.lang.Comparable getValue(net.minecraft.world.level.block.state.properties.Property p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.getValue", "getValue(net.minecraft.world.level.block.state.properties.Property)");
+        return BehaviorProbe.typedDefault(java.lang.Comparable.class);
     }
 
     public java.lang.Comparable m_61143_(net.minecraft.world.level.block.state.properties.Property p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase.m_61143_", "m_61143_(net.minecraft.world.level.block.state.properties.Property)");
+        return BehaviorProbe.typedDefault(java.lang.Comparable.class);
     }
 }

@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1750 {
 
     public class_1750(net.minecraft.class_1937 p0, net.minecraft.class_1657 p1, net.minecraft.class_1268 p2, net.minecraft.class_1799 p3, net.minecraft.class_3965 p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1750.<init>", "<init>(net.minecraft.class_1937,net.minecraft.class_1657,net.minecraft.class_1268,net.minecraft.class_1799,net.minecraft.class_3965)");
     }
 
     public class_1750() {
+        BehaviorProbe.record("net.minecraft.class_1750.<init>", "<init>()");
     }
 
     public net.minecraft.class_1268 method_20287() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_20287", "method_20287()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1268.class);
     }
 
     public net.minecraft.class_1657 method_8036() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_8036", "method_8036()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1657.class);
     }
 
     public net.minecraft.class_2338 method_8037() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_8037", "method_8037()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2338.class);
     }
 
     public net.minecraft.class_2350 method_8038() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_8038", "method_8038()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2350.class);
     }
 
     public net.minecraft.class_1799 method_8041() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_8041", "method_8041()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1799.class);
     }
 
     public net.minecraft.class_1937 method_8045() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1750.method_8045", "method_8045()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_1937.class);
     }
 }

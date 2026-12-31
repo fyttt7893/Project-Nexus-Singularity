@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ITextComponent {
 
     public net.minecraft.util.text.IFormattableTextComponent func_230531_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.ITextComponent.func_230531_f_", "func_230531_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_230532_e_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.ITextComponent.func_230532_e_", "func_230532_e_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.IReorderingProcessor func_241878_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.ITextComponent.func_241878_f", "func_241878_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.IReorderingProcessor.class);
     }
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.ITextComponent.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

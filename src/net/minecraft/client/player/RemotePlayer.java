@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.client.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RemotePlayer {
 
     public net.minecraft.nbt.CompoundTag getPersistentData() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.player.RemotePlayer.getPersistentData", "getPersistentData()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public double getX() {
+        BehaviorProbe.record("net.minecraft.client.player.RemotePlayer.getX", "getX()");
         return 0.0d;
     }
 
     public double getZ() {
+        BehaviorProbe.record("net.minecraft.client.player.RemotePlayer.getZ", "getZ()");
         return 0.0d;
     }
 
     public double m_20185_() {
+        BehaviorProbe.record("net.minecraft.client.player.RemotePlayer.m_20185_", "m_20185_()");
         return 0.0d;
     }
 
     public double m_20189_() {
+        BehaviorProbe.record("net.minecraft.client.player.RemotePlayer.m_20189_", "m_20189_()");
         return 0.0d;
     }
 }

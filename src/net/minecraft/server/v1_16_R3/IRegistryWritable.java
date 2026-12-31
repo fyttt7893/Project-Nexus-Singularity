@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IRegistryWritable {
 
     public net.minecraft.server.v1_16_R3.MinecraftKey getKey(java.lang.Object p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IRegistryWritable.getKey", "getKey(java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.MinecraftKey.class);
     }
 }

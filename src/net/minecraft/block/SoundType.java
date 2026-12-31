@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=18)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundType {
 
     public static net.minecraft.block.SoundType field_185848_a = null;
@@ -24,29 +26,35 @@ public class SoundType {
     public static net.minecraft.block.SoundType field_235602_z_ = null;
 
     public SoundType(float p0, float p1, net.minecraft.util.SoundEvent p2, net.minecraft.util.SoundEvent p3, net.minecraft.util.SoundEvent p4, net.minecraft.util.SoundEvent p5, net.minecraft.util.SoundEvent p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.SoundType.<init>", "<init>(float,float,net.minecraft.util.SoundEvent,net.minecraft.util.SoundEvent,net.minecraft.util.SoundEvent,net.minecraft.util.SoundEvent,net.minecraft.util.SoundEvent)");
     }
 
     public SoundType() {
+        BehaviorProbe.record("net.minecraft.block.SoundType.<init>", "<init>()");
     }
 
     public net.minecraft.util.SoundEvent func_185841_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.SoundType.func_185841_e", "func_185841_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public float func_185843_a() {
+        BehaviorProbe.record("net.minecraft.block.SoundType.func_185843_a", "func_185843_a()");
         return 0.0f;
     }
 
     public net.minecraft.util.SoundEvent func_185844_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.SoundType.func_185844_d", "func_185844_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public net.minecraft.util.SoundEvent func_185845_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.SoundType.func_185845_c", "func_185845_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundEvent.class);
     }
 
     public float func_185847_b() {
+        BehaviorProbe.record("net.minecraft.block.SoundType.func_185847_b", "func_185847_b()");
         return 0.0f;
     }
 }

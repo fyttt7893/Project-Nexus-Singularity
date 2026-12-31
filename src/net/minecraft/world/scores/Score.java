@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.scores;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Score {
 
     public int m_83400_() {
+        BehaviorProbe.record("net.minecraft.world.scores.Score.m_83400_", "m_83400_()");
         return 0;
     }
 
     public void m_83402_(int p0) {
+        BehaviorProbe.record("net.minecraft.world.scores.Score.m_83402_", "m_83402_(int)");
     }
 
     public java.lang.String m_83405_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.scores.Score.m_83405_", "m_83405_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,17 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.ticks;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LevelChunkTicks {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void m_183393_(net.minecraft.world.ticks.ScheduledTick p0) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelChunkTicks.m_183393_", "m_183393_(net.minecraft.world.ticks.ScheduledTick)");
     }
 
     public void m_193183_(java.util.function.Predicate p0) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelChunkTicks.m_193183_", "m_193183_(java.util.function.Predicate)");
     }
 
     public void removeIf(java.util.function.Predicate p0) {
+        __nexus_items.remove(p0);
     }
 
     public void schedule(net.minecraft.world.ticks.ScheduledTick p0) {
+        BehaviorProbe.record("net.minecraft.world.ticks.LevelChunkTicks.schedule", "schedule(net.minecraft.world.ticks.ScheduledTick)");
     }
 }

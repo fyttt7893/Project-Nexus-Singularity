@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.entity.effect;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLightningBolt {
 
     public EntityLightningBolt(net.minecraft.world.World p0, double p1, double p2, double p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.effect.EntityLightningBolt.<init>", "<init>(net.minecraft.world.World,double,double,double,boolean)");
     }
 
     public EntityLightningBolt() {
+        BehaviorProbe.record("net.minecraft.entity.effect.EntityLightningBolt.<init>", "<init>()");
     }
 }

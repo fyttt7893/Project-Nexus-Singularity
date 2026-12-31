@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2972 {
 
     public class_2972(com.mojang.serialization.Codec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2972.<init>", "<init>(com.mojang.serialization.Codec)");
     }
 
     public class_2972() {
+        BehaviorProbe.record("net.minecraft.class_2972.<init>", "<init>()");
     }
 }

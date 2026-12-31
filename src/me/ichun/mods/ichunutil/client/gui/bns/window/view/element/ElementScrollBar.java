@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementScrollBar {
 
     public ElementScrollBar(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0, me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar$Orientation p1, float p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment,me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar$Orientation,float)");
     }
 
     public ElementScrollBar() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 }

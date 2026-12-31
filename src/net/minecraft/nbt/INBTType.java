@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface INBTType {
 
     default java.lang.String func_225648_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.INBTType.func_225648_a_", "func_225648_a_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

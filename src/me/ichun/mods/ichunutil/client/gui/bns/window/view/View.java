@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view;
 
+import nexus.runtime.BehaviorProbe;
+
 public class View {
 
     public View(me.ichun.mods.ichunutil.client.gui.bns.window.Window p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.View.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Window,java.lang.String)");
     }
 
     public View() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.View.<init>", "<init>()");
     }
 
     public void func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.View.func_230430_a_", "func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack,int,int,float)");
     }
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.View.init", "init()");
     }
 }

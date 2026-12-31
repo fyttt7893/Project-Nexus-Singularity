@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StateContainer$Builder {
 
     public net.minecraft.state.StateContainer$Builder func_206894_a(net.minecraft.state.Property[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.StateContainer$Builder.func_206894_a", "func_206894_a(net.minecraft.state.Property[])");
+        return BehaviorProbe.typedDefault(net.minecraft.state.StateContainer$Builder.class);
     }
 }

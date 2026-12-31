@@ -2,37 +2,47 @@
 // 判定: class (kind=3, ctors=0, methods=8, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_5250 {
 
     public java.lang.String getString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.getString", "getString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_5250 method_10852(net.minecraft.class_2561 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_10852", "method_10852(net.minecraft.class_2561)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_10862(net.minecraft.class_2583 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_10862", "method_10862(net.minecraft.class_2583)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_2583 method_10866() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_10866", "method_10866()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2583.class);
     }
 
     public net.minecraft.class_5250 method_27692(net.minecraft.class_124 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_27692", "method_27692(net.minecraft.class_124)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_27693(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_27693", "method_27693(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_27694(java.util.function.UnaryOperator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_27694", "method_27694(java.util.function.UnaryOperator)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 
     public net.minecraft.class_5250 method_54663(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_5250.method_54663", "method_54663(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_5250.class);
     }
 }

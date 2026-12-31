@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=4)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BellBlock {
 
     public static net.minecraft.world.level.block.state.properties.EnumProperty ATTACHMENT = null;
@@ -10,9 +12,10 @@ public class BellBlock {
     public static net.minecraft.world.level.block.state.properties.EnumProperty f_49680_ = null;
 
     public BellBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.BellBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public BellBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.BellBlock.<init>", "<init>()");
     }
 }

@@ -2,19 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.common.world.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TicketHelper {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public java.util.Map getBlockTickets() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.chunk.TicketHelper.getBlockTickets", "getBlockTickets()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public java.util.Map getEntityTickets() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.chunk.TicketHelper.getEntityTickets", "getEntityTickets()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
     public void removeAllTickets(net.minecraft.core.BlockPos p0) {
+        __nexus_items.remove(p0);
     }
 
     public void removeTicket(net.minecraft.core.BlockPos p0, long p1, boolean p2) {
+        BehaviorProbe.record("net.neoforged.neoforge.common.world.chunk.TicketHelper.removeTicket", "removeTicket(net.minecraft.core.BlockPos,long,boolean)");
     }
 }

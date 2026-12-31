@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.command.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityArgument {
 
     public net.minecraft.command.arguments.EntityArgument func_197086_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197086_a", "func_197086_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.command.arguments.EntityArgument.class);
     }
 
     public net.minecraft.entity.Entity func_197088_a(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197088_a", "func_197088_a(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.entity.player.ServerPlayerEntity func_197089_d(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197089_d", "func_197089_d(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.player.ServerPlayerEntity.class);
     }
 
     public net.minecraft.command.arguments.EntityArgument func_197093_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197093_b", "func_197093_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.command.arguments.EntityArgument.class);
     }
 
     public net.minecraft.command.arguments.EntityArgument func_197096_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197096_c", "func_197096_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.command.arguments.EntityArgument.class);
     }
 
     public java.util.Collection func_197097_b(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.arguments.EntityArgument.func_197097_b", "func_197097_b(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

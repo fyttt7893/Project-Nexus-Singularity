@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.screens;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MenuScreens {
 
     public void m_96206_(net.minecraft.world.inventory.MenuType p0, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.MenuScreens.m_96206_", "m_96206_(net.minecraft.world.inventory.MenuType,net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor)");
     }
 }

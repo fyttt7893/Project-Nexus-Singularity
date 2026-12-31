@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelEvent$BakingCompleted {
 
     public net.minecraft.client.resources.model.ModelBakery getModelBakery() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ModelEvent$BakingCompleted.getModelBakery", "getModelBakery()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.ModelBakery.class);
     }
 
     public net.minecraft.client.resources.model.ModelManager getModelManager() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ModelEvent$BakingCompleted.getModelManager", "getModelManager()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.model.ModelManager.class);
     }
 
     public java.util.Map getModels() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ModelEvent$BakingCompleted.getModels", "getModels()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

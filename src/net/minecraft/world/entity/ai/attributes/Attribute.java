@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Attribute {
 
     public Attribute(java.lang.String p0, double p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.<init>", "<init>(java.lang.String,double)");
     }
 
     public Attribute() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.<init>", "<init>()");
     }
 
     public double getDefaultValue() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.getDefaultValue", "getDefaultValue()");
         return 0.0d;
     }
 
     public java.lang.String getDescriptionId() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.getDescriptionId", "getDescriptionId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public double m_22082_() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.m_22082_", "m_22082_()");
         return 0.0d;
     }
 
     public java.lang.String m_22087_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.Attribute.m_22087_", "m_22087_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,37 +2,47 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BrushItem$DustParticlesDelta {
 
     public double f_271284_() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.f_271284_", "f_271284_()");
         return 0.0d;
     }
 
     public double f_271456_() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.f_271456_", "f_271456_()");
         return 0.0d;
     }
 
     public double f_271522_() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.f_271522_", "f_271522_()");
         return 0.0d;
     }
 
     public net.minecraft.world.item.BrushItem$DustParticlesDelta fromDirection(net.minecraft.world.phys.Vec3 p0, net.minecraft.core.Direction p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.fromDirection", "fromDirection(net.minecraft.world.phys.Vec3,net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.BrushItem$DustParticlesDelta.class);
     }
 
     public net.minecraft.world.item.BrushItem$DustParticlesDelta m_271695_(net.minecraft.world.phys.Vec3 p0, net.minecraft.core.Direction p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.m_271695_", "m_271695_(net.minecraft.world.phys.Vec3,net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.BrushItem$DustParticlesDelta.class);
     }
 
     public double xd() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.xd", "xd()");
         return 0.0d;
     }
 
     public double yd() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.yd", "yd()");
         return 0.0d;
     }
 
     public double zd() {
+        BehaviorProbe.record("net.minecraft.world.item.BrushItem$DustParticlesDelta.zd", "zd()");
         return 0.0d;
     }
 }

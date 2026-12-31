@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpecialRecipeSerializer {
 
     public SpecialRecipeSerializer(java.util.function.Function p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.crafting.SpecialRecipeSerializer.<init>", "<init>(java.util.function.Function)");
     }
 
     public SpecialRecipeSerializer() {
+        BehaviorProbe.record("net.minecraft.item.crafting.SpecialRecipeSerializer.<init>", "<init>()");
     }
 }

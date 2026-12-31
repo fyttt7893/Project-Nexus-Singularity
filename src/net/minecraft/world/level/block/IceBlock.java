@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IceBlock {
 
     public net.minecraft.world.level.block.state.BlockState m_278844_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.IceBlock.m_278844_", "m_278844_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState meltsInto() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.IceBlock.meltsInto", "meltsInto()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

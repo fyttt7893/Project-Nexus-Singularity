@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.model.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelData$Builder {
 
     public net.neoforged.neoforge.client.model.data.ModelData build() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.data.ModelData.class);
     }
 
     public net.neoforged.neoforge.client.model.data.ModelData$Builder with(net.neoforged.neoforge.client.model.data.ModelProperty p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.data.ModelData$Builder.with", "with(net.neoforged.neoforge.client.model.data.ModelProperty,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.data.ModelData$Builder.class);
     }
 }

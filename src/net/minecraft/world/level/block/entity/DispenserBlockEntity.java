@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DispenserBlockEntity {
 
     public DispenserBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType p0, net.minecraft.core.BlockPos p1, net.minecraft.world.level.block.state.BlockState p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>", "<init>(net.minecraft.world.level.block.entity.BlockEntityType,net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState)");
     }
 
     public DispenserBlockEntity() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>", "<init>()");
     }
 
     public net.minecraft.world.level.block.state.BlockState getBlockState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.DispenserBlockEntity.getBlockState", "getBlockState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.registries.datamaps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataMapType$Builder {
 
     public net.neoforged.neoforge.registries.datamaps.DataMapType build() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.DataMapType$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.registries.datamaps.DataMapType.class);
     }
 
     public net.neoforged.neoforge.registries.datamaps.DataMapType$Builder synced(com.mojang.serialization.Codec p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.DataMapType$Builder.synced", "synced(com.mojang.serialization.Codec,boolean)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.registries.datamaps.DataMapType$Builder.class);
     }
 }

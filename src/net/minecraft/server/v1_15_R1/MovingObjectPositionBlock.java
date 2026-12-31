@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MovingObjectPositionBlock {
 
     public MovingObjectPositionBlock(net.minecraft.server.v1_15_R1.Vec3D p0, net.minecraft.server.v1_15_R1.EnumDirection p1, net.minecraft.server.v1_15_R1.BlockPosition p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.MovingObjectPositionBlock.<init>", "<init>(net.minecraft.server.v1_15_R1.Vec3D,net.minecraft.server.v1_15_R1.EnumDirection,net.minecraft.server.v1_15_R1.BlockPosition,boolean)");
     }
 
     public MovingObjectPositionBlock() {
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.MovingObjectPositionBlock.<init>", "<init>()");
     }
 }

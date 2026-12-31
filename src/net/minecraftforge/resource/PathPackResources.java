@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.resource;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathPackResources {
 
     public PathPackResources(java.lang.String p0, boolean p1, java.nio.file.Path p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.resource.PathPackResources.<init>", "<init>(java.lang.String,boolean,java.nio.file.Path)");
     }
 
     public PathPackResources() {
+        BehaviorProbe.record("net.minecraftforge.resource.PathPackResources.<init>", "<init>()");
     }
 }

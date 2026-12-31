@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.loot;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RandomValueRange {
 
     public RandomValueRange(float p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.loot.RandomValueRange.<init>", "<init>(float,float)");
     }
 
     public RandomValueRange() {
+        BehaviorProbe.record("net.minecraft.loot.RandomValueRange.<init>", "<init>()");
     }
 
     public net.minecraft.loot.RandomValueRange func_215837_a(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.loot.RandomValueRange.func_215837_a", "func_215837_a(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.loot.RandomValueRange.class);
     }
 }

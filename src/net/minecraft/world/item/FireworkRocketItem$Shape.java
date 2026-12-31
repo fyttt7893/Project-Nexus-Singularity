@@ -2,20 +2,25 @@
 // 判定: enum (kind=2, ctors=0, methods=4, fields=2)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum FireworkRocketItem$Shape {
     CREEPER,
     SMALL_BALL;
 
 
     public int m_41236_() {
+        BehaviorProbe.record("net.minecraft.world.item.FireworkRocketItem$Shape.m_41236_", "m_41236_()");
         return 0;
     }
 
     public net.minecraft.world.item.FireworkRocketItem$Shape m_41237_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.FireworkRocketItem$Shape.m_41237_", "m_41237_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.FireworkRocketItem$Shape.class);
     }
 
     public java.lang.String m_41241_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.FireworkRocketItem$Shape.m_41241_", "m_41241_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,10 +2,13 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=1)
 package net.minecraft.client.particle;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface SingleQuadParticle$FacingCameraMode {
 
     public static net.minecraft.client.particle.SingleQuadParticle$FacingCameraMode LOOKAT_XYZ = null;
 
     default void setRotation(org.joml.Quaternionf p0, net.minecraft.client.Camera p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.particle.SingleQuadParticle$FacingCameraMode.setRotation", "setRotation(org.joml.Quaternionf,net.minecraft.client.Camera,float)");
     }
 }

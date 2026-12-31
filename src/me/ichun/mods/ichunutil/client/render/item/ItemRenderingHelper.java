@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.render.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemRenderingHelper {
 
     public void registerSwingProofItem(me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper.registerSwingProofItem", "registerSwingProofItem(me.ichun.mods.ichunutil.client.render.item.ItemRenderingHelper$SwingProofHandler)");
     }
 }

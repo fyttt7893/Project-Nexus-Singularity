@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryMaterials {
 
     public java.lang.Object a(net.minecraft.server.v1_16_R3.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.RegistryMaterials.a", "a(net.minecraft.server.v1_16_R3.ResourceKey)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

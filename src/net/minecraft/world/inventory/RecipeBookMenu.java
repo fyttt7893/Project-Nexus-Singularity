@@ -2,25 +2,33 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeBookMenu {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public RecipeBookMenu(net.minecraft.world.inventory.MenuType p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.RecipeBookMenu.<init>", "<init>(net.minecraft.world.inventory.MenuType,int)");
     }
 
     public RecipeBookMenu() {
+        BehaviorProbe.record("net.minecraft.world.inventory.RecipeBookMenu.<init>", "<init>()");
     }
 
     public void clicked(int p0, int p1, net.minecraft.world.inventory.ClickType p2, net.minecraft.world.entity.player.Player p3) {
+        BehaviorProbe.record("net.minecraft.world.inventory.RecipeBookMenu.clicked", "clicked(int,int,net.minecraft.world.inventory.ClickType,net.minecraft.world.entity.player.Player)");
     }
 
     public net.minecraft.world.inventory.Slot getSlot(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.RecipeBookMenu.getSlot", "getSlot(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.Slot.class);
     }
 
     public void removed(net.minecraft.world.entity.player.Player p0) {
+        __nexus_items.remove(p0);
     }
 
     public void setItem(int p0, int p1, net.minecraft.world.item.ItemStack p2) {
+        BehaviorProbe.record("net.minecraft.world.inventory.RecipeBookMenu.setItem", "setItem(int,int,net.minecraft.world.item.ItemStack)");
     }
 }

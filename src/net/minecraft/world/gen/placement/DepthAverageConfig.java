@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DepthAverageConfig {
 
     public DepthAverageConfig(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.placement.DepthAverageConfig.<init>", "<init>(int,int)");
     }
 
     public DepthAverageConfig() {
+        BehaviorProbe.record("net.minecraft.world.gen.placement.DepthAverageConfig.<init>", "<init>()");
     }
 }

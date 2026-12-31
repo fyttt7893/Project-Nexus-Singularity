@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ForgeChunkManager$Ticket {
 
     public void bindEntity(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraftforge.common.ForgeChunkManager$Ticket.bindEntity", "bindEntity(net.minecraft.entity.Entity)");
     }
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.ForgeChunkManager$Ticket.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 }

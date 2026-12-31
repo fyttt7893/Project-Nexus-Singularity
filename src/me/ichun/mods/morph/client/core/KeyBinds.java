@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=5)
 package me.ichun.mods.morph.client.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyBinds {
 
     public static me.ichun.mods.ichunutil.client.key.KeyBind keyFavourite = null;
@@ -11,5 +13,6 @@ public class KeyBinds {
     public static me.ichun.mods.ichunutil.client.key.KeyBind keySelectorUp = null;
 
     public void init() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.core.KeyBinds.init", "init()");
     }
 }

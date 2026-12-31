@@ -2,34 +2,44 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Creeper {
 
     public boolean canDropMobsSkull() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.canDropMobsSkull", "canDropMobsSkull()");
         return false;
     }
 
     public void increaseDroppedSkulls() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.increaseDroppedSkulls", "increaseDroppedSkulls()");
     }
 
     public boolean isIgnited() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.isIgnited", "isIgnited()");
         return false;
     }
 
     public boolean isPowered() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.isPowered", "isPowered()");
         return false;
     }
 
     public boolean m_32311_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.m_32311_", "m_32311_()");
         return false;
     }
 
     public void m_32312_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.m_32312_", "m_32312_()");
     }
 
     public boolean m_32313_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.m_32313_", "m_32313_()");
         return false;
     }
 
     public void m_32314_() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Creeper.m_32314_", "m_32314_()");
     }
 }

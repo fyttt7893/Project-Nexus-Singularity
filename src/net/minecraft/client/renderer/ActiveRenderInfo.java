@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ActiveRenderInfo {
 
     public net.minecraft.fluid.FluidState func_216771_k() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.ActiveRenderInfo.func_216771_k", "func_216771_k()");
+        return BehaviorProbe.typedDefault(net.minecraft.fluid.FluidState.class);
     }
 
     public net.minecraft.entity.Entity func_216773_g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.ActiveRenderInfo.func_216773_g", "func_216773_g()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public net.minecraft.util.math.vector.Vector3d func_216785_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.ActiveRenderInfo.func_216785_c", "func_216785_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 }

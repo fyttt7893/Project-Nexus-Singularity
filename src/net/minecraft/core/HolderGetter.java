@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HolderGetter {
 
     public net.minecraft.core.Holder$Reference getOrThrow(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderGetter.getOrThrow", "getOrThrow(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 
     public net.minecraft.core.HolderSet$Named getOrThrow(net.minecraft.tags.TagKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderGetter.getOrThrow", "getOrThrow(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.HolderSet$Named.class);
     }
 
     public net.minecraft.core.HolderSet$Named m_254956_(net.minecraft.tags.TagKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderGetter.m_254956_", "m_254956_(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.HolderSet$Named.class);
     }
 
     public net.minecraft.core.Holder$Reference m_255043_(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderGetter.m_255043_", "m_255043_(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
     }
 }

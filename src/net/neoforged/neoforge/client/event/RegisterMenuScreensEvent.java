@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterMenuScreensEvent {
 
     public void register(net.minecraft.world.inventory.MenuType p0, net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RegisterMenuScreensEvent.register", "register(net.minecraft.world.inventory.MenuType,net.minecraft.client.gui.screens.MenuScreens$ScreenConstructor)");
     }
 }

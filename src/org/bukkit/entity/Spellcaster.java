@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Spellcaster {
+    private org.bukkit.entity.Spellcaster$Spell __nexus_spell;
 
     public org.bukkit.entity.Spellcaster$Spell getSpell() {
-        return null;
+        return __nexus_spell;
     }
 
     public void setSpell(org.bukkit.entity.Spellcaster$Spell p0) {
+        __nexus_spell = p0;
     }
 }

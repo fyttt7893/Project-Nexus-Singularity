@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResultContainer {
 
     public ResultContainer() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.ResultContainer.<init>", "<init>()");
     }
 
     public void clearContent() {
+        BehaviorProbe.record("net.minecraft.world.inventory.ResultContainer.clearContent", "clearContent()");
+    }
+
+    public net.minecraft.world.item.ItemStack getItem(int p0) {
+        BehaviorProbe.record("net.minecraft.world.inventory.ResultContainer.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void m_6836_(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.inventory.ResultContainer.m_6836_", "m_6836_(int,net.minecraft.world.item.ItemStack)");
     }
 
     public void setItem(int p0, net.minecraft.world.item.ItemStack p1) {
-    }
-
-    public boolean setRecipeUsed(net.minecraft.world.level.Level p0, net.minecraft.server.level.ServerPlayer p1, net.minecraft.world.item.crafting.RecipeHolder p2) {
-        return false;
+        BehaviorProbe.record("net.minecraft.world.inventory.ResultContainer.setItem", "setItem(int,net.minecraft.world.item.ItemStack)");
     }
 }

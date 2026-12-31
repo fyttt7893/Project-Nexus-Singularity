@@ -2,8 +2,11 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Nameable {
 
     public void setCustomName(java.lang.String p0) {
+        BehaviorProbe.record("org.bukkit.Nameable.setCustomName", "setCustomName(java.lang.String)");
     }
 }

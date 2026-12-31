@@ -2,25 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package org.bukkit.event.block;
 
-public class BlockExplodeEvent {
+import nexus.runtime.BehaviorProbe;
 
-    public java.util.List blockList() {
-        return null;
-    }
+public class BlockExplodeEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.BlockExplodeEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.block.BlockState getExplodedBlockState() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.BlockExplodeEvent.getExplodedBlockState", "getExplodedBlockState()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.BlockState.class);
     }
 
     public org.bukkit.ExplosionResult getExplosionResult() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.block.BlockExplodeEvent.getExplosionResult", "getExplosionResult()");
+        return BehaviorProbe.typedDefault(org.bukkit.ExplosionResult.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
+    }
+
+    public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

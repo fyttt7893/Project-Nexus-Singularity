@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.play.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SChangeBlockPacket {
 
     public SChangeBlockPacket(net.minecraft.world.IBlockReader p0, net.minecraft.util.math.BlockPos p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.play.server.SChangeBlockPacket.<init>", "<init>(net.minecraft.world.IBlockReader,net.minecraft.util.math.BlockPos)");
     }
 
     public SChangeBlockPacket() {
+        BehaviorProbe.record("net.minecraft.network.play.server.SChangeBlockPacket.<init>", "<init>()");
     }
 }

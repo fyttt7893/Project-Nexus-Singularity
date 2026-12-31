@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=15, fields=4)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Direction$Axis {
     X,
     Y,
@@ -9,42 +11,52 @@ public enum Direction$Axis {
 
 
     public double choose(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.choose", "choose(double,double,double)");
         return 0.0d;
     }
 
     public int choose(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.choose", "choose(int,int,int)");
         return 0;
     }
 
     public java.lang.String getSerializedName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.getSerializedName", "getSerializedName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isHorizontal() {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.isHorizontal", "isHorizontal()");
         return false;
     }
 
     public boolean isVertical() {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.isVertical", "isVertical()");
         return false;
     }
 
     public boolean m_122478_() {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.m_122478_", "m_122478_()");
         return false;
     }
 
     public boolean m_122479_() {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.m_122479_", "m_122479_()");
         return false;
     }
 
     public double m_6150_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.m_6150_", "m_6150_(double,double,double)");
         return 0.0d;
     }
 
     public int m_7863_(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.m_7863_", "m_7863_(int,int,int)");
         return 0;
     }
 
     public java.lang.String m_7912_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Direction$Axis.m_7912_", "m_7912_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

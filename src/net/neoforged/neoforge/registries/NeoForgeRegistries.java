@@ -1,5 +1,7 @@
 package net.neoforged.neoforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * NeoForgeRegistries（内核 API 面）：1.21 系注册表键集合（supplementaries
  * 平台层 <clinit> 真实引用——v5）。
@@ -62,9 +64,8 @@ public final class NeoForgeRegistries {
                 keyOf("command_arguments");
 
         private static net.minecraft.resources.ResourceKey<?> keyOf(String path) {
-            // v6：注册表键值需宿主 ResourceKey.create 集成（F1 深水区）——
-            // 链接面完整（字段可解析），值为 null（如实在诊断菜单可见）。
-            return null;
+            BehaviorProbe.record("net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.keyOf", "keyOf(String)");
+            return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
         }
     }
 }

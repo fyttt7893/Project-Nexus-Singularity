@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Checkbox$Builder {
 
     public net.minecraft.client.gui.components.Checkbox build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.Checkbox.class);
     }
 
     public net.minecraft.client.gui.components.Checkbox$Builder maxWidth(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox$Builder.maxWidth", "maxWidth(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.Checkbox$Builder.class);
     }
 
     public net.minecraft.client.gui.components.Checkbox$Builder pos(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox$Builder.pos", "pos(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.Checkbox$Builder.class);
     }
 
     public net.minecraft.client.gui.components.Checkbox$Builder selected(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.components.Checkbox$Builder.selected", "selected(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.Checkbox$Builder.class);
     }
 }

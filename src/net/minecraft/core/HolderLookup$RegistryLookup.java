@@ -2,29 +2,37 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HolderLookup$RegistryLookup {
 
-    public net.minecraft.core.HolderLookup$RegistryLookup filterElements(java.util.function.Predicate p0) {
-        return null;
+    public java.util.Optional get(net.minecraft.resources.ResourceKey p0) {
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.get", "get(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
-    public java.util.Optional get(net.minecraft.resources.ResourceKey p0) {
-        return null;
+    public java.util.Optional get(net.minecraft.tags.TagKey p0) {
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.get", "get(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.core.Holder$Reference getOrThrow(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.getOrThrow", "getOrThrow(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Holder$Reference.class);
+    }
+
+    public java.util.stream.Stream listElementIds() {
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.listElementIds", "listElementIds()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public java.util.stream.Stream listElements() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.listElements", "listElements()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public java.util.stream.Stream m_214062_() {
-        return null;
-    }
-
-    public net.minecraft.core.HolderLookup m_245140_(net.minecraft.world.flag.FeatureFlagSet p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.HolderLookup$RegistryLookup.m_214062_", "m_214062_()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

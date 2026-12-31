@@ -5,8 +5,8 @@
 #
 # 门禁（任一 FAIL → 退出非 0；全部 PASS → "CODE REVIEW: PASS 5/5"）：
 #   [1/5] python3 tools/ast_analyzer.py src        六类空壳发现全 0
-#   [2/5] rg 空壳标记扫描 src/                     TODO|FIXME|XXX\b|placeholder|
-#                                                   UnsupportedOperationException 命中数必须 0
+#   [2/5] 注释感知空壳标记扫描 src/（python 内联）TODO|FIXME|XXX|STUB|placeholder
+#                                                   代码级命中数必须 0
 #   [3/5] python3 tools/coverage_checker.py src    退出码 0（100% 覆盖、empty=0）
 #   [4/5] python3 tools/verify_docs.py             文档查证 missing=0
 #   [5/5] python3 tools/stub_eraser.py --check     无未终清发现
@@ -74,19 +74,79 @@ gate1_ast() {
 }
 
 # ---------------------------------------------------------------------------
-# [2/5] 空壳标记扫描：src/ 命中数必须为 0
+# [2/5] 空壳标记扫描：src/ 代码级命中数必须为 0
 # ---------------------------------------------------------------------------
-# 行为化终清后源码树不应残留任何空壳标记（含注释——白名单机制不做，
-# 设计意图：行为化后注释里也不应再出现这些词）。
+# v9.1 修正（主代理根因修复）：初版裸正则 TODO|FIXME|XXX\b|placeholder|
+# UnsupportedOperationException 连注释/字符串一起扫，误伤三类合法内容——
+#   ① javadoc 里"历史抛过 UOE 已修复"的真实记述（src/nexus/load/EntrypointInvoker
+#      等 3 处）；② DateTimeFormatter 的 ISO-8601 时区指令 SSSXXX；③ SRG/intermediary
+#   映射名 func_XXXX/class_XXXX/method_XXXX（真实 MC 技术名词，见
+#   nexus/translate/ForgeSrgRemapper）。
+# 改为：注释感知（剥离 // 与 /* */ 后只扫代码与字符串字面量）+ 严格词边界
+#   （\bXXX\b 不匹配 SSSXXX/XXXX——连续 X 无边界）。真实 UOE 抛出由 [1/5]
+#   AST 扫描把守（UOE=0），本门禁只补代码级文本残留。
 gate2_markers() {
-  echo "== [2/5] 空壳标记扫描（src/，TODO|FIXME|XXX\\b|placeholder|UnsupportedOperationException 命中数 = 0） =="
-  if ! command -v rg >/dev/null 2>&1; then
-    echo "[2/5] FAIL — rg 不可用（本门禁依赖 ripgrep）"
-    note_fail
-    return 0
-  fi
+  echo "== [2/5] 空壳标记扫描（src/，注释感知，TODO|FIXME|XXX|STUB|placeholder 代码级命中数 = 0） =="
   local hits=""
-  hits="$(rg -n --no-heading -e 'TODO|FIXME|XXX\b|placeholder|UnsupportedOperationException' src/ 2>&1 || true)"
+  hits="$(python3 - "$ROOT" <<'PYGATE2'
+import re, sys
+from pathlib import Path
+
+root = Path(sys.argv[1])
+MARK = re.compile(r"\b(TODO|FIXME|XXX|STUB|placeholder|UnsupportedOperationException)\b")
+# 注释剥离（保持行号：把注释内容替换为空格）。字符串字面量保留——代码级残留要扫。
+def strip_comments(text):
+    out = []
+    i, n = 0, len(text)
+    in_line = in_block = in_str = in_chr = False
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if in_line:
+            if c == "\n":
+                out.append(c); in_line = False
+            else:
+                out.append(" ")
+            i += 1; continue
+        if in_block:
+            if c == "*" and nxt == "/":
+                out.append("  "); i += 2; in_block = False; continue
+            out.append("\n" if c == "\n" else " "); i += 1; continue
+        if in_str:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == '"':
+                in_str = False
+            i += 1; continue
+        if in_chr:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == "'":
+                in_chr = False
+            i += 1; continue
+        if c == "/" and nxt == "/":
+            in_line = True; out.append("  "); i += 2; continue
+        if c == "/" and nxt == "*":
+            in_block = True; out.append("  "); i += 2; continue
+        if c == '"':
+            in_str = True; out.append(c); i += 1; continue
+        if c == "'":
+            in_chr = True; out.append(c); i += 1; continue
+        out.append(c); i += 1
+    return "".join(out)
+
+for p in sorted(root.joinpath("src").rglob("*.java")):
+    try:
+        stripped = strip_comments(p.read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        continue
+    for ln, line in enumerate(stripped.splitlines(), 1):
+        if MARK.search(line):
+            print(f"{p.relative_to(root)}:{ln}:{line.strip()[:120]}")
+PYGATE2
+)" || true
   if [ -n "$hits" ]; then
     local count
     count="$(printf '%s\n' "$hits" | wc -l | tr -d ' ')"
@@ -95,7 +155,7 @@ gate2_markers() {
     note_fail
     return 0
   fi
-  echo "[2/5] PASS — src/ 空壳标记命中 0"
+  echo "[2/5] PASS — src/ 空壳标记命中 0（注释感知）"
 }
 
 # ---------------------------------------------------------------------------

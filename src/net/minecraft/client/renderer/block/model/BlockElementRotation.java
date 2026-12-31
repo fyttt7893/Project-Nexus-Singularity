@@ -2,44 +2,55 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package net.minecraft.client.renderer.block.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockElementRotation {
 
     public BlockElementRotation(org.joml.Vector3f p0, net.minecraft.core.Direction$Axis p1, float p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.<init>", "<init>(org.joml.Vector3f,net.minecraft.core.Direction$Axis,float,boolean)");
     }
 
     public BlockElementRotation() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.<init>", "<init>()");
     }
 
     public float angle() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.angle", "angle()");
         return 0.0f;
     }
 
     public net.minecraft.core.Direction$Axis axis() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.axis", "axis()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction$Axis.class);
     }
 
     public org.joml.Vector3f f_111378_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.f_111378_", "f_111378_()");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 
     public net.minecraft.core.Direction$Axis f_111379_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.f_111379_", "f_111379_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction$Axis.class);
     }
 
     public float f_111380_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.f_111380_", "f_111380_()");
         return 0.0f;
     }
 
     public boolean f_111381_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.f_111381_", "f_111381_()");
         return false;
     }
 
     public org.joml.Vector3f origin() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.origin", "origin()");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 
     public boolean rescale() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockElementRotation.rescale", "rescale()");
         return false;
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer.culling;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Frustum {
 
     public boolean isVisible(net.minecraft.world.phys.AABB p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.culling.Frustum.isVisible", "isVisible(net.minecraft.world.phys.AABB)");
         return false;
     }
 
     public boolean m_113029_(net.minecraft.world.phys.AABB p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.culling.Frustum.m_113029_", "m_113029_(net.minecraft.world.phys.AABB)");
         return false;
     }
 }

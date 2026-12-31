@@ -2,23 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=2)
 package me.ichun.mods.portalgun.common.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockPortal {
 
     public static net.minecraft.util.math.AxisAlignedBB AABB = null;
     public static net.minecraft.block.properties.PropertyBool MASTER = null;
 
     public BlockPortal() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.block.BlockPortal.<init>", "<init>()");
     }
 
     public net.minecraft.block.state.IBlockState func_176223_P() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.block.BlockPortal.func_176223_P", "func_176223_P()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 
     public void func_180632_j(net.minecraft.block.state.IBlockState p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.block.BlockPortal.func_180632_j", "func_180632_j(net.minecraft.block.state.IBlockState)");
     }
 
     public net.minecraftforge.fml.common.registry.IForgeRegistryEntry setRegistryName(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.block.BlockPortal.setRegistryName", "setRegistryName(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fml.common.registry.IForgeRegistryEntry.class);
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3195$class_7149 {
 
     public class_3195$class_7149(net.minecraft.class_5455 p0, net.minecraft.class_2794 p1, net.minecraft.class_1966 p2, net.minecraft.class_7138 p3, net.minecraft.class_3485 p4, long p5, net.minecraft.class_1923 p6, net.minecraft.class_5539 p7, java.util.function.Predicate p8) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3195$class_7149.<init>", "<init>(net.minecraft.class_5455,net.minecraft.class_2794,net.minecraft.class_1966,net.minecraft.class_7138,net.minecraft.class_3485,long,net.minecraft.class_1923,net.minecraft.class_5539,java.util.function.Predicate)");
     }
 
     public class_3195$class_7149() {
+        BehaviorProbe.record("net.minecraft.class_3195$class_7149.<init>", "<init>()");
     }
 }

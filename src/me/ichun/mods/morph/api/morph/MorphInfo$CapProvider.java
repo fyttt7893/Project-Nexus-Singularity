@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.morph.api.morph;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphInfo$CapProvider {
 
     public MorphInfo$CapProvider(me.ichun.mods.morph.api.morph.MorphInfo p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphInfo$CapProvider.<init>", "<init>(me.ichun.mods.morph.api.morph.MorphInfo)");
     }
 
     public MorphInfo$CapProvider() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphInfo$CapProvider.<init>", "<init>()");
     }
 
     public void deserializeNBT(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphInfo$CapProvider.deserializeNBT", "deserializeNBT(net.minecraft.nbt.CompoundNBT)");
     }
 
     public net.minecraft.nbt.CompoundNBT serializeNBT() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphInfo$CapProvider.serializeNBT", "serializeNBT()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 }

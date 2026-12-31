@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.gui.map;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterMapDecorationRenderersEvent {
 
     public void register(net.minecraft.world.level.saveddata.maps.MapDecorationType p0, net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent.register", "register(net.minecraft.world.level.saveddata.maps.MapDecorationType,net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer)");
     }
 }

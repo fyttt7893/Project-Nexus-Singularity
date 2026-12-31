@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.entity.ai.goal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AvoidEntityGoal {
 
     public AvoidEntityGoal(net.minecraft.world.entity.PathfinderMob p0, java.lang.Class p1, float p2, double p3, double p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.AvoidEntityGoal.<init>", "<init>(net.minecraft.world.entity.PathfinderMob,java.lang.Class,float,double,double)");
     }
 
     public AvoidEntityGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.AvoidEntityGoal.<init>", "<init>()");
     }
 }

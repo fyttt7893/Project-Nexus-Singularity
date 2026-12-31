@@ -1,5 +1,7 @@
 package nexus.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * GUI 控件基类：几何（x/y/w/h）、可见性、标签与命中测试。
  *
@@ -64,6 +66,7 @@ public abstract class Widget {
      * @param my 命中点 y
      */
     public void onMouseClick(int mx, int my) {
+        BehaviorProbe.record("nexus.gui.Widget.onMouseClick", "onMouseClick(int,int)");
     }
 
     /**
@@ -73,5 +76,6 @@ public abstract class Widget {
      * @param dy 滚轮增量（行数语义，正=下滚）
      */
     public void onMouseScroll(int dy) {
+        BehaviorProbe.record("nexus.gui.Widget.onMouseScroll", "onMouseScroll(int)");
     }
 }

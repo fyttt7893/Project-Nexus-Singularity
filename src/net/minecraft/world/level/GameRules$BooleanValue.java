@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameRules$BooleanValue {
 
     public void m_46246_(boolean p0, net.minecraft.server.MinecraftServer p1) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules$BooleanValue.m_46246_", "m_46246_(boolean,net.minecraft.server.MinecraftServer)");
     }
 
     public void set(boolean p0, net.minecraft.server.MinecraftServer p1) {
+        BehaviorProbe.record("net.minecraft.world.level.GameRules$BooleanValue.set", "set(boolean,net.minecraft.server.MinecraftServer)");
     }
 }

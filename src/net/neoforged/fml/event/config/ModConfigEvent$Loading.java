@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.fml.event.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModConfigEvent$Loading {
 
     public net.neoforged.fml.config.ModConfig getConfig() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.event.config.ModConfigEvent$Loading.getConfig", "getConfig()");
+        return BehaviorProbe.typedDefault(net.neoforged.fml.config.ModConfig.class);
     }
 }

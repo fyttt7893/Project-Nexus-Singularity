@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityDropItemEvent {
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityDropItemEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public org.bukkit.entity.Item getItemDrop() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityDropItemEvent.getItemDrop", "getItemDrop()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Item.class);
     }
 }

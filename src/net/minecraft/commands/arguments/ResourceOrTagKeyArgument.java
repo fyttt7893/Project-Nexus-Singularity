@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.commands.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResourceOrTagKeyArgument {
 
     public net.minecraft.commands.arguments.ResourceOrTagKeyArgument$Result getResourceOrTagKey(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1, net.minecraft.resources.ResourceKey p2, com.mojang.brigadier.exceptions.DynamicCommandExceptionType p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceOrTagKeyArgument.getResourceOrTagKey", "getResourceOrTagKey(com.mojang.brigadier.context.CommandContext,java.lang.String,net.minecraft.resources.ResourceKey,com.mojang.brigadier.exceptions.DynamicCommandExceptionType)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceOrTagKeyArgument$Result.class);
     }
 
     public net.minecraft.commands.arguments.ResourceOrTagKeyArgument$Result m_246379_(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1, net.minecraft.resources.ResourceKey p2, com.mojang.brigadier.exceptions.DynamicCommandExceptionType p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceOrTagKeyArgument.m_246379_", "m_246379_(com.mojang.brigadier.context.CommandContext,java.lang.String,net.minecraft.resources.ResourceKey,com.mojang.brigadier.exceptions.DynamicCommandExceptionType)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceOrTagKeyArgument$Result.class);
     }
 
     public net.minecraft.commands.arguments.ResourceOrTagKeyArgument m_247494_(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceOrTagKeyArgument.m_247494_", "m_247494_(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceOrTagKeyArgument.class);
     }
 
     public net.minecraft.commands.arguments.ResourceOrTagKeyArgument resourceOrTagKey(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.ResourceOrTagKeyArgument.resourceOrTagKey", "resourceOrTagKey(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.ResourceOrTagKeyArgument.class);
     }
 }

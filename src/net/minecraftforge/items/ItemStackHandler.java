@@ -1,5 +1,7 @@
 package net.minecraftforge.items;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -71,11 +73,13 @@ public class ItemStackHandler implements IItemHandlerModifiable {
 
     @Override
     public int getSlotLimit(int slot) {
+        BehaviorProbe.record("net.minecraftforge.items.ItemStackHandler.getSlotLimit", "getSlotLimit(int)");
         return 64;
     }
 
     @Override
     public boolean isItemValid(int slot, Object stack) {
+        BehaviorProbe.record("net.minecraftforge.items.ItemStackHandler.isItemValid", "isItemValid(int,Object)");
         return true;
     }
 

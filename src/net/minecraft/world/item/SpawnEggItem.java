@@ -2,22 +2,27 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=1)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpawnEggItem {
 
-    public static java.util.Map f_43201_ = null;
+    public static java.util.Map BY_ID = null;
 
     public SpawnEggItem(net.minecraft.world.entity.EntityType p0, int p1, int p2, net.minecraft.world.item.Item$Properties p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.SpawnEggItem.<init>", "<init>(net.minecraft.world.entity.EntityType,int,int,net.minecraft.world.item.Item$Properties)");
     }
 
     public SpawnEggItem() {
+        BehaviorProbe.record("net.minecraft.world.item.SpawnEggItem.<init>", "<init>()");
     }
 
     public net.minecraft.world.entity.EntityType getType(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.SpawnEggItem.getType", "getType(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.EntityType.class);
     }
 
     public net.minecraft.world.entity.EntityType m_43228_(net.minecraft.nbt.CompoundTag p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.SpawnEggItem.m_43228_", "m_43228_(net.minecraft.nbt.CompoundTag)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.EntityType.class);
     }
 }

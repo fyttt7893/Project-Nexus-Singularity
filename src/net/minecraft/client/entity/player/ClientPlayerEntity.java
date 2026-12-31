@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.client.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientPlayerEntity {
 
     public com.mojang.authlib.GameProfile func_146103_bH() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.player.ClientPlayerEntity.func_146103_bH", "func_146103_bH()");
+        return BehaviorProbe.typedDefault(com.mojang.authlib.GameProfile.class);
     }
 
     public void func_146105_b(net.minecraft.util.text.ITextComponent p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.entity.player.ClientPlayerEntity.func_146105_b", "func_146105_b(net.minecraft.util.text.ITextComponent,boolean)");
     }
 
     public boolean func_175149_v() {
+        BehaviorProbe.record("net.minecraft.client.entity.player.ClientPlayerEntity.func_175149_v", "func_175149_v()");
         return false;
     }
 
     public float func_203719_J() {
+        BehaviorProbe.record("net.minecraft.client.entity.player.ClientPlayerEntity.func_203719_J", "func_203719_J()");
         return 0.0f;
     }
 
     public net.minecraft.util.math.BlockPos func_233580_cy_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.player.ClientPlayerEntity.func_233580_cy_", "func_233580_cy_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 }

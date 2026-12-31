@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBox {
 
     public ModelBox(net.minecraft.client.model.ModelRenderer p0, int p1, int p2, float p3, float p4, float p5, int p6, int p7, int p8, float p9) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.ModelBox.<init>", "<init>(net.minecraft.client.model.ModelRenderer,int,int,float,float,float,int,int,int,float)");
     }
 
     public ModelBox() {
+        BehaviorProbe.record("net.minecraft.client.model.ModelBox.<init>", "<init>()");
     }
 }

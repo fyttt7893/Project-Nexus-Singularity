@@ -1,5 +1,7 @@
 package net.neoforged.neoforge.items;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -67,11 +69,13 @@ public class ItemStackHandler implements IItemHandlerModifiable {
 
     @Override
     public int getSlotLimit(int slot) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemStackHandler.getSlotLimit", "getSlotLimit(int)");
         return 64;
     }
 
     @Override
     public boolean isItemValid(int slot, Object stack) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemStackHandler.isItemValid", "isItemValid(int,Object)");
         return true;
     }
 }

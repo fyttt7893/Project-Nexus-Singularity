@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.core.particles;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ColorParticleOption {
 
     public net.minecraft.core.particles.ColorParticleOption create(net.minecraft.core.particles.ParticleType p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.particles.ColorParticleOption.create", "create(net.minecraft.core.particles.ParticleType,float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.particles.ColorParticleOption.class);
     }
 
     public net.minecraft.core.particles.ColorParticleOption create(net.minecraft.core.particles.ParticleType p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.particles.ColorParticleOption.create", "create(net.minecraft.core.particles.ParticleType,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.particles.ColorParticleOption.class);
     }
 
     public float getBlue() {
+        BehaviorProbe.record("net.minecraft.core.particles.ColorParticleOption.getBlue", "getBlue()");
         return 0.0f;
     }
 
     public float getGreen() {
+        BehaviorProbe.record("net.minecraft.core.particles.ColorParticleOption.getGreen", "getGreen()");
         return 0.0f;
     }
 
     public float getRed() {
+        BehaviorProbe.record("net.minecraft.core.particles.ColorParticleOption.getRed", "getRed()");
         return 0.0f;
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.feature.structure;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureStart {
 
     public StructureStart(net.minecraft.world.gen.feature.structure.Structure p0, int p1, int p2, net.minecraft.util.math.MutableBoundingBox p3, int p4, long p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.StructureStart.<init>", "<init>(net.minecraft.world.gen.feature.structure.Structure,int,int,net.minecraft.util.math.MutableBoundingBox,int,long)");
     }
 
     public StructureStart() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.structure.StructureStart.<init>", "<init>()");
     }
 }

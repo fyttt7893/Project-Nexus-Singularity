@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.registries.datamaps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataMapsUpdatedEvent {
 
     public void ifRegistry(net.minecraft.resources.ResourceKey p0, java.util.function.Consumer p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent.ifRegistry", "ifRegistry(net.minecraft.resources.ResourceKey,java.util.function.Consumer)");
     }
 }

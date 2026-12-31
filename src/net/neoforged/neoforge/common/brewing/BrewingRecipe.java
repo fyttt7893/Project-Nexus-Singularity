@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.common.brewing;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BrewingRecipe {
 
     public net.minecraft.world.item.crafting.Ingredient getIngredient() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.brewing.BrewingRecipe.getIngredient", "getIngredient()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 
     public net.minecraft.world.item.crafting.Ingredient getInput() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.brewing.BrewingRecipe.getInput", "getInput()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 
     public net.minecraft.world.item.ItemStack getOutput() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.brewing.BrewingRecipe.getOutput", "getOutput()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

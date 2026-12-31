@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterClientTooltipComponentFactoriesEvent {
 
     public void register(java.lang.Class p0, java.util.function.Function p1) {
+        BehaviorProbe.record("net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent.register", "register(java.lang.Class,java.util.function.Function)");
     }
 }

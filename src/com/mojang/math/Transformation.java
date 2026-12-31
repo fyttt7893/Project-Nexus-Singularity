@@ -2,48 +2,59 @@
 // 判定: class (kind=2, ctors=2, methods=8, fields=0)
 package com.mojang.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Transformation {
 
     public Transformation(org.joml.Matrix4f p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("com.mojang.math.Transformation.<init>", "<init>(org.joml.Matrix4f)");
     }
 
     public Transformation(org.joml.Vector3f p0, org.joml.Quaternionf p1, org.joml.Vector3f p2, org.joml.Quaternionf p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("com.mojang.math.Transformation.<init>", "<init>(org.joml.Vector3f,org.joml.Quaternionf,org.joml.Vector3f,org.joml.Quaternionf)");
     }
 
     public Transformation() {
+        BehaviorProbe.record("com.mojang.math.Transformation.<init>", "<init>()");
     }
 
     public com.mojang.math.Transformation compose(com.mojang.math.Transformation p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.compose", "compose(com.mojang.math.Transformation)");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 
     public org.joml.Matrix4f getMatrix() {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.getMatrix", "getMatrix()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix4f.class);
     }
 
     public com.mojang.math.Transformation identity() {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.identity", "identity()");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 
     public boolean isIdentity() {
+        BehaviorProbe.record("com.mojang.math.Transformation.isIdentity", "isIdentity()");
         return false;
     }
 
     public com.mojang.math.Transformation m_121093_() {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.m_121093_", "m_121093_()");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 
     public com.mojang.math.Transformation m_121096_(com.mojang.math.Transformation p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.m_121096_", "m_121096_(com.mojang.math.Transformation)");
+        return BehaviorProbe.typedDefault(com.mojang.math.Transformation.class);
     }
 
     public org.joml.Matrix4f m_252783_() {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.m_252783_", "m_252783_()");
+        return BehaviorProbe.typedDefault(org.joml.Matrix4f.class);
     }
 
     public net.minecraft.core.Direction rotateTransform(net.minecraft.core.Direction p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.Transformation.rotateTransform", "rotateTransform(net.minecraft.core.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction.class);
     }
 }

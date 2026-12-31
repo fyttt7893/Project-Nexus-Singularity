@@ -2,24 +2,29 @@
 // 判定: class (kind=2, ctors=2, methods=3, fields=0)
 package me.ichun.mods.ichunutil.client.keybind;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyBind {
 
     public KeyBind(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.keybind.KeyBind.<init>", "<init>(int)");
     }
 
     public KeyBind(int p0, boolean p1, boolean p2, boolean p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.keybind.KeyBind.<init>", "<init>(int,boolean,boolean,boolean,boolean)");
     }
 
     public KeyBind() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.keybind.KeyBind.<init>", "<init>()");
     }
 
     public boolean isMinecraftBind() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.keybind.KeyBind.isMinecraftBind", "isMinecraftBind()");
         return false;
     }
 
     public boolean isPressed() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.keybind.KeyBind.isPressed", "isPressed()");
         return false;
     }
 }

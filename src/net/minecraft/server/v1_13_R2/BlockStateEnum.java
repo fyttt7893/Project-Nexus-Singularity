@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStateEnum {
 
     public java.util.Optional b(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.BlockStateEnum.b", "b(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

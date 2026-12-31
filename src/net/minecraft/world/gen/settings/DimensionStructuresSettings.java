@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.world.gen.settings;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionStructuresSettings {
 
     public static com.google.common.collect.ImmutableMap field_236191_b_ = null;
 
     public java.util.Map func_236195_a_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.settings.DimensionStructuresSettings.func_236195_a_", "func_236195_a_()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceSmeltEvent {
+    private org.bukkit.inventory.ItemStack __nexus_result;
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.FurnaceSmeltEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public org.bukkit.inventory.ItemStack getResult() {
-        return null;
+        return __nexus_result;
     }
 
     public void setResult(org.bukkit.inventory.ItemStack p0) {
+        __nexus_result = p0;
     }
 }

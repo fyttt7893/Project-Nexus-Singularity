@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldGenBigTree {
 
     public WorldGenBigTree(boolean p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenBigTree.<init>", "<init>(boolean)");
     }
 
     public WorldGenBigTree() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.WorldGenBigTree.<init>", "<init>()");
     }
 }

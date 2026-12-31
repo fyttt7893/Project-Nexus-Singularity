@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.data.models;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemModelGenerators$TrimModelData {
 
     public float f_265849_() {
+        BehaviorProbe.record("net.minecraft.data.models.ItemModelGenerators$TrimModelData.f_265849_", "f_265849_()");
         return 0.0f;
     }
 
     public float itemModelIndex() {
+        BehaviorProbe.record("net.minecraft.data.models.ItemModelGenerators$TrimModelData.itemModelIndex", "itemModelIndex()");
         return 0.0f;
     }
 
     public java.lang.String m_267684_(net.minecraft.world.item.ArmorMaterial p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.models.ItemModelGenerators$TrimModelData.m_267684_", "m_267684_(net.minecraft.world.item.ArmorMaterial)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

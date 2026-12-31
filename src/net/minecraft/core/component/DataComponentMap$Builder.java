@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentMap$Builder {
 
     public net.minecraft.core.component.DataComponentMap$Builder addAll(net.minecraft.core.component.DataComponentMap p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap$Builder.addAll", "addAll(net.minecraft.core.component.DataComponentMap)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap$Builder.class);
     }
 
     public net.minecraft.core.component.DataComponentMap build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap.class);
     }
 
     public net.minecraft.core.component.DataComponentMap$Builder set(java.util.function.Supplier p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap$Builder.set", "set(java.util.function.Supplier,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap$Builder.class);
     }
 
     public net.minecraft.core.component.DataComponentMap$Builder set(net.minecraft.core.component.DataComponentType p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentMap$Builder.set", "set(net.minecraft.core.component.DataComponentType,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentMap$Builder.class);
     }
 }

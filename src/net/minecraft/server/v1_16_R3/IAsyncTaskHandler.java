@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IAsyncTaskHandler {
 
     public void awaitTasks(java.util.function.BooleanSupplier p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IAsyncTaskHandler.awaitTasks", "awaitTasks(java.util.function.BooleanSupplier)");
     }
 }

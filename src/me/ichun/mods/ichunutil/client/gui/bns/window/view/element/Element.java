@@ -2,55 +2,69 @@
 // 判定: class (kind=2, ctors=1, methods=11, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Element {
 
     public Element(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment)");
     }
 
     public Element() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.<init>", "<init>()");
     }
 
     public void func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1, int p2, float p3) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.func_230430_a_", "func_230430_a_(com.mojang.blaze3d.matrix.MatrixStack,int,int,float)");
     }
 
     public boolean func_231044_a_(double p0, double p1, int p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.func_231044_a_", "func_231044_a_(double,double,int)");
         return false;
     }
 
     public boolean func_231048_c_(double p0, double p1, int p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.func_231048_c_", "func_231048_c_(double,double,int)");
         return false;
     }
 
     public int getBottom() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getBottom", "getBottom()");
         return 0;
     }
 
     public int getHeight() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getHeight", "getHeight()");
         return 0;
     }
 
     public int getLeft() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getLeft", "getLeft()");
         return 0;
     }
 
     public int getMaxHeight() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getMaxHeight", "getMaxHeight()");
         return 0;
     }
 
     public int getRight() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getRight", "getRight()");
         return 0;
     }
 
     public int getTop() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getTop", "getTop()");
         return 0;
     }
 
     public int getWidth() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.getWidth", "getWidth()");
         return 0;
     }
 
     public java.lang.String tooltip(double p0, double p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.tooltip", "tooltip(double,double)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

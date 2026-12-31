@@ -2,40 +2,50 @@
 // 判定: class (kind=2, ctors=2, methods=8, fields=0)
 package me.ichun.mods.portalgun.common.portal.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalsInWorldSavedData {
 
     public PortalsInWorldSavedData() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.<init>", "<init>()");
     }
 
     public PortalsInWorldSavedData(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.<init>", "<init>(java.lang.String)");
     }
 
     public void addChannel(java.lang.String p0, me.ichun.mods.portalgun.common.portal.info.ChannelInfo p1) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.addChannel", "addChannel(java.lang.String,me.ichun.mods.portalgun.common.portal.info.ChannelInfo)");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo findPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.findPair", "findPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.PortalInfo.class);
     }
 
     public void func_76185_a() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.func_76185_a", "func_76185_a()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelInfo getChannel(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.getChannel", "getChannel(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelInfo.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelIndicator getChannelIndicator(java.lang.String p0, java.lang.String p1, int p2, me.ichun.mods.portalgun.common.portal.info.ChannelInfo p3) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.getChannelIndicator", "getChannelIndicator(java.lang.String,java.lang.String,int,me.ichun.mods.portalgun.common.portal.info.ChannelInfo)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.class);
     }
 
     public void initialize(net.minecraft.world.World p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.initialize", "initialize(net.minecraft.world.World)");
     }
 
     public void removePortal(net.minecraft.world.World p0, me.ichun.mods.portalgun.common.portal.info.PortalInfo p1) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.removePortal", "removePortal(net.minecraft.world.World,me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
     }
 
     public void updatePortalInfo(net.minecraft.world.World p0, me.ichun.mods.portalgun.common.portal.info.PortalInfo p1, boolean p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.updatePortalInfo", "updatePortalInfo(net.minecraft.world.World,me.ichun.mods.portalgun.common.portal.info.PortalInfo,boolean)");
     }
 }

@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BucketItem {
 
     public void func_203792_a(net.minecraft.world.World p0, net.minecraft.item.ItemStack p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.item.BucketItem.func_203792_a", "func_203792_a(net.minecraft.world.World,net.minecraft.item.ItemStack,net.minecraft.util.math.BlockPos)");
     }
 
     public net.minecraft.fluid.Fluid getFluid() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BucketItem.getFluid", "getFluid()");
+        return BehaviorProbe.typedDefault(net.minecraft.fluid.Fluid.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LightEngineThreaded {
 
     public void a(net.minecraft.core.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.server.level.LightEngineThreaded.a", "a(net.minecraft.core.BlockPosition)");
     }
 }

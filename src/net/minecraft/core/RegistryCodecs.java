@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryCodecs {
 
     public com.mojang.serialization.Codec homogeneousList(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.homogeneousList", "homogeneousList(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public com.mojang.serialization.Codec homogeneousList(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.homogeneousList", "homogeneousList(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public com.mojang.serialization.Codec homogeneousList(net.minecraft.resources.ResourceKey p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.homogeneousList", "homogeneousList(net.minecraft.resources.ResourceKey,boolean)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public com.mojang.serialization.Codec m_206277_(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.m_206277_", "m_206277_(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public com.mojang.serialization.Codec m_206279_(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.m_206279_", "m_206279_(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public com.mojang.serialization.Codec m_206310_(net.minecraft.resources.ResourceKey p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryCodecs.m_206310_", "m_206310_(net.minecraft.resources.ResourceKey,boolean)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 }

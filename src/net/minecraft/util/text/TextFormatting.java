@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=17)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TextFormatting {
 
     public static net.minecraft.util.text.TextFormatting AQUA = null;
@@ -23,10 +25,12 @@ public class TextFormatting {
     public static net.minecraft.util.text.TextFormatting YELLOW = null;
 
     public java.lang.String func_110646_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TextFormatting.func_110646_a", "func_110646_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.Integer func_211163_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TextFormatting.func_211163_e", "func_211163_e()");
+        return BehaviorProbe.typedDefault(java.lang.Integer.class);
     }
 }

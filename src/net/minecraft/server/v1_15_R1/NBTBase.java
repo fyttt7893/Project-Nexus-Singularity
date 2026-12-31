@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTBase {
 
     public java.lang.String asString() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTBase.asString", "asString()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

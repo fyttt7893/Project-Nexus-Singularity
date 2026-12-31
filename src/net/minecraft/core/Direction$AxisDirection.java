@@ -2,24 +2,30 @@
 // 判定: enum (kind=2, ctors=0, methods=6, fields=2)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Direction$AxisDirection {
     NEGATIVE,
     POSITIVE;
 
 
     public int getStep() {
+        BehaviorProbe.record("net.minecraft.core.Direction$AxisDirection.getStep", "getStep()");
         return 0;
     }
 
     public int m_122540_() {
+        BehaviorProbe.record("net.minecraft.core.Direction$AxisDirection.m_122540_", "m_122540_()");
         return 0;
     }
 
     public net.minecraft.core.Direction$AxisDirection m_122541_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Direction$AxisDirection.m_122541_", "m_122541_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction$AxisDirection.class);
     }
 
     public net.minecraft.core.Direction$AxisDirection opposite() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Direction$AxisDirection.opposite", "opposite()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Direction$AxisDirection.class);
     }
 }

@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataPackRegistryEvent$NewRegistry {
 
     public void dataPackRegistry(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1, com.mojang.serialization.Codec p2) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DataPackRegistryEvent$NewRegistry.dataPackRegistry", "dataPackRegistry(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec,com.mojang.serialization.Codec)");
     }
 
     public void dataPackRegistry(net.minecraft.resources.ResourceKey p0, com.mojang.serialization.Codec p1, com.mojang.serialization.Codec p2, java.util.function.Consumer p3) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DataPackRegistryEvent$NewRegistry.dataPackRegistry", "dataPackRegistry(net.minecraft.resources.ResourceKey,com.mojang.serialization.Codec,com.mojang.serialization.Codec,java.util.function.Consumer)");
     }
 }

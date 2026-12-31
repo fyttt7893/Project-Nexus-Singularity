@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.storage.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CopyNbtFunction$Builder {
 
     public net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder m_80279_(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder.m_80279_", "m_80279_(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder.class);
     }
 
     public net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder m_80282_(java.lang.String p0, java.lang.String p1, net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$MergeStrategy p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder.m_80282_", "m_80282_(java.lang.String,java.lang.String,net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$MergeStrategy)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.functions.CopyNbtFunction$Builder.class);
     }
 }

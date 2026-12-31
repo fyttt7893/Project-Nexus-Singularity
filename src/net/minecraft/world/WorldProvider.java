@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldProvider {
 
     public boolean func_76569_d() {
+        BehaviorProbe.record("net.minecraft.world.WorldProvider.func_76569_d", "func_76569_d()");
         return false;
     }
 
     public net.minecraft.world.biome.Biome getBiomeForCoords(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.WorldProvider.getBiomeForCoords", "getBiomeForCoords(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.biome.Biome.class);
     }
 
     public int getDimension() {
+        BehaviorProbe.record("net.minecraft.world.WorldProvider.getDimension", "getDimension()");
         return 0;
     }
 }

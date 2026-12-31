@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IronGolem {
 
     public java.util.UUID getUUID() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.IronGolem.getUUID", "getUUID()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public java.util.UUID m_20148_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.IronGolem.m_20148_", "m_20148_()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SpawnData {
 
     public net.minecraft.nbt.CompoundTag entityToSpawn() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.SpawnData.entityToSpawn", "entityToSpawn()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public net.minecraft.nbt.CompoundTag f_186561_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.SpawnData.f_186561_", "f_186561_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 }

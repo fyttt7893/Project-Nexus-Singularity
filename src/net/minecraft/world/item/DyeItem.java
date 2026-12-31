@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DyeItem {
 
     public net.minecraft.world.item.DyeItem byColor(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.DyeItem.byColor", "byColor(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeItem.class);
     }
 
     public net.minecraft.world.item.DyeColor getDyeColor() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.DyeItem.getDyeColor", "getDyeColor()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public net.minecraft.world.item.DyeItem m_41082_(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.DyeItem.m_41082_", "m_41082_(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeItem.class);
     }
 
     public net.minecraft.world.item.DyeColor m_41089_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.DyeItem.m_41089_", "m_41089_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 }

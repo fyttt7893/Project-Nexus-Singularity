@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.world.item.enchantment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnchantmentInstance {
 
     public EnchantmentInstance(net.minecraft.core.Holder p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.EnchantmentInstance.<init>", "<init>(net.minecraft.core.Holder,int)");
     }
 
     public EnchantmentInstance(net.minecraft.world.item.enchantment.Enchantment p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.EnchantmentInstance.<init>", "<init>(net.minecraft.world.item.enchantment.Enchantment,int)");
     }
 
     public EnchantmentInstance() {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.EnchantmentInstance.<init>", "<init>()");
     }
 }

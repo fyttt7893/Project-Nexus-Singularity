@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.craftbukkit.v1_14_R1.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CraftBlockData {
 
     public org.bukkit.craftbukkit.v1_14_R1.block.data.CraftBlockData fromData(net.minecraft.server.v1_14_R1.IBlockData p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_14_R1.block.data.CraftBlockData.fromData", "fromData(net.minecraft.server.v1_14_R1.IBlockData)");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_14_R1.block.data.CraftBlockData.class);
     }
 
     public net.minecraft.server.v1_14_R1.IBlockData getState() {
-        return null;
+        BehaviorProbe.record("org.bukkit.craftbukkit.v1_14_R1.block.data.CraftBlockData.getState", "getState()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.IBlockData.class);
     }
 }

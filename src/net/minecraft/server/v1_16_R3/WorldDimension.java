@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=3)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldDimension {
 
     public static net.minecraft.server.v1_16_R3.ResourceKey OVERWORLD = null;
@@ -9,6 +11,7 @@ public class WorldDimension {
     public static net.minecraft.server.v1_16_R3.ResourceKey THE_NETHER = null;
 
     public net.minecraft.server.v1_16_R3.ChunkGenerator c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldDimension.c", "c()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.ChunkGenerator.class);
     }
 }

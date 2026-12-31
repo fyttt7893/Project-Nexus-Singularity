@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.synchronization;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SingletonArgumentInfo {
 
     public net.minecraft.commands.synchronization.SingletonArgumentInfo contextFree(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.synchronization.SingletonArgumentInfo.contextFree", "contextFree(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.synchronization.SingletonArgumentInfo.class);
     }
 }

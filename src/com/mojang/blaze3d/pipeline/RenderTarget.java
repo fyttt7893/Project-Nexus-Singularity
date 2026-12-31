@@ -2,43 +2,57 @@
 // 判定: class (kind=2, ctors=0, methods=12, fields=0)
 package com.mojang.blaze3d.pipeline;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderTarget {
 
     public void bindWrite(boolean p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.bindWrite", "bindWrite(boolean)");
     }
 
     public void clear(boolean p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.clear", "clear(boolean)");
     }
 
     public void destroyBuffers() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.destroyBuffers", "destroyBuffers()");
     }
 
     public int getColorTextureId() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.getColorTextureId", "getColorTextureId()");
         return 0;
     }
 
     public void m_83930_() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83930_", "m_83930_()");
     }
 
     public void m_83931_(float p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83931_", "m_83931_(float,float,float,float)");
     }
 
     public void m_83947_(boolean p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83947_", "m_83947_(boolean)");
     }
 
     public void m_83954_(boolean p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83954_", "m_83954_(boolean)");
     }
 
     public void m_83970_() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83970_", "m_83970_()");
     }
 
     public int m_83975_() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.m_83975_", "m_83975_()");
         return 0;
     }
 
     public void setClearColor(float p0, float p1, float p2, float p3) {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.setClearColor", "setClearColor(float,float,float,float)");
     }
 
     public void unbindWrite() {
+        BehaviorProbe.record("com.mojang.blaze3d.pipeline.RenderTarget.unbindWrite", "unbindWrite()");
     }
 }

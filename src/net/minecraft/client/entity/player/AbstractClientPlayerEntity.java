@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractClientPlayerEntity {
 
     public com.mojang.authlib.GameProfile func_146103_bH() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.entity.player.AbstractClientPlayerEntity.func_146103_bH", "func_146103_bH()");
+        return BehaviorProbe.typedDefault(com.mojang.authlib.GameProfile.class);
     }
 }

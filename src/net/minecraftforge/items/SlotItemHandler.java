@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraftforge.items;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlotItemHandler {
 
     public SlotItemHandler(net.minecraftforge.items.IItemHandler p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.items.SlotItemHandler.<init>", "<init>(net.minecraftforge.items.IItemHandler,int,int,int)");
     }
 
     public SlotItemHandler() {
+        BehaviorProbe.record("net.minecraftforge.items.SlotItemHandler.<init>", "<init>()");
     }
 
     public boolean m_5857_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraftforge.items.SlotItemHandler.m_5857_", "m_5857_(net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public void m_6654_() {
+        BehaviorProbe.record("net.minecraftforge.items.SlotItemHandler.m_6654_", "m_6654_()");
     }
 
     public boolean m_6659_() {
+        BehaviorProbe.record("net.minecraftforge.items.SlotItemHandler.m_6659_", "m_6659_()");
         return false;
     }
 }

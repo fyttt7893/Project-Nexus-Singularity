@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package org.bukkit.event.hanging;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HangingBreakByEntityEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.entity.Hanging getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.hanging.HangingBreakByEntityEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Hanging.class);
     }
 
     public org.bukkit.entity.Entity getRemover() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.hanging.HangingBreakByEntityEvent.getRemover", "getRemover()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
     }
 
     public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

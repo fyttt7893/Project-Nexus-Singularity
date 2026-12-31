@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OptionInstance {
 
     public java.lang.Object get() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.OptionInstance.get", "get()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object m_231551_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.OptionInstance.m_231551_", "m_231551_()");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.items;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemHandlerHelper {
 
     public int calcRedstoneFromInventory(net.neoforged.neoforge.items.IItemHandler p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemHandlerHelper.calcRedstoneFromInventory", "calcRedstoneFromInventory(net.neoforged.neoforge.items.IItemHandler)");
         return 0;
     }
 
     public void giveItemToPlayer(net.minecraft.world.entity.player.Player p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemHandlerHelper.giveItemToPlayer", "giveItemToPlayer(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack)");
     }
 
     public net.minecraft.world.item.ItemStack insertItem(net.neoforged.neoforge.items.IItemHandler p0, net.minecraft.world.item.ItemStack p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemHandlerHelper.insertItem", "insertItem(net.neoforged.neoforge.items.IItemHandler,net.minecraft.world.item.ItemStack,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack insertItemStacked(net.neoforged.neoforge.items.IItemHandler p0, net.minecraft.world.item.ItemStack p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked", "insertItemStacked(net.neoforged.neoforge.items.IItemHandler,net.minecraft.world.item.ItemStack,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.block.data.type;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Scaffolding {
 
     public int getDistance() {
+        BehaviorProbe.record("org.bukkit.block.data.type.Scaffolding.getDistance", "getDistance()");
         return 0;
     }
 
     public int getMaximumDistance() {
+        BehaviorProbe.record("org.bukkit.block.data.type.Scaffolding.getMaximumDistance", "getMaximumDistance()");
         return 0;
     }
 }

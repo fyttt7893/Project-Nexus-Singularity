@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package com.mojang.blaze3d.vertex;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BufferUploader {
 
     public void drawWithShader(com.mojang.blaze3d.vertex.MeshData p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferUploader.drawWithShader", "drawWithShader(com.mojang.blaze3d.vertex.MeshData)");
     }
 
     public void m_231202_(com.mojang.blaze3d.vertex.BufferBuilder$RenderedBuffer p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.BufferUploader.m_231202_", "m_231202_(com.mojang.blaze3d.vertex.BufferBuilder$RenderedBuffer)");
     }
 }

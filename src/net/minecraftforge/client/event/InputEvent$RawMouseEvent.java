@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputEvent$RawMouseEvent {
 
     public int getAction() {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$RawMouseEvent.getAction", "getAction()");
         return 0;
     }
 
     public int getButton() {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$RawMouseEvent.getButton", "getButton()");
         return 0;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.InputEvent$RawMouseEvent.setCanceled", "setCanceled(boolean)");
     }
 }

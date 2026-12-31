@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChiseledBookShelfBlockEntity {
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.nbt.CompoundTag m_187482_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity.m_187482_", "m_187482_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public int m_6643_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity.m_6643_", "m_6643_()");
         return 0;
     }
 
     public boolean m_7983_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ChiseledBookShelfBlockEntity.m_7983_", "m_7983_()");
         return false;
     }
 }

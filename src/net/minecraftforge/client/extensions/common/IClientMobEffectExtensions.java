@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.extensions.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IClientMobEffectExtensions {
 
     public boolean isVisibleInInventory(net.minecraft.world.effect.MobEffectInstance p0) {
+        BehaviorProbe.record("net.minecraftforge.client.extensions.common.IClientMobEffectExtensions.isVisibleInInventory", "isVisibleInInventory(net.minecraft.world.effect.MobEffectInstance)");
         return false;
     }
 
     public net.minecraftforge.client.extensions.common.IClientMobEffectExtensions of(net.minecraft.world.effect.MobEffectInstance p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.extensions.common.IClientMobEffectExtensions.of", "of(net.minecraft.world.effect.MobEffectInstance)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.extensions.common.IClientMobEffectExtensions.class);
     }
 }

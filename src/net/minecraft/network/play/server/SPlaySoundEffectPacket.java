@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.play.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SPlaySoundEffectPacket {
 
     public SPlaySoundEffectPacket(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundCategory p1, double p2, double p3, double p4, float p5, float p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.play.server.SPlaySoundEffectPacket.<init>", "<init>(net.minecraft.util.SoundEvent,net.minecraft.util.SoundCategory,double,double,double,float,float)");
     }
 
     public SPlaySoundEffectPacket() {
+        BehaviorProbe.record("net.minecraft.network.play.server.SPlaySoundEffectPacket.<init>", "<init>()");
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.thread;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ThreadGetResources$2 {
 
     public ThreadGetResources$2(me.ichun.mods.morph.common.thread.ThreadGetResources p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources$2.<init>", "<init>(me.ichun.mods.morph.common.thread.ThreadGetResources)");
     }
 
     public ThreadGetResources$2() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources$2.<init>", "<init>()");
     }
 
     public java.lang.reflect.Type getType() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources$2.getType", "getType()");
+        return BehaviorProbe.typedDefault(java.lang.reflect.Type.class);
     }
 }

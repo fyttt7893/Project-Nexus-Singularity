@@ -2,29 +2,38 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ViewportEvent$RenderFog {
+    private float __nexus_farPlaneDistance;
 
     public net.minecraft.client.Camera getCamera() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$RenderFog.getCamera", "getCamera()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.Camera.class);
     }
 
     public float getFarPlaneDistance() {
-        return 0.0f;
+        return __nexus_farPlaneDistance;
     }
 
     public net.minecraft.world.level.material.FogType getType() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$RenderFog.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FogType.class);
     }
 
     public void scaleFarPlaneDistance(float p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$RenderFog.scaleFarPlaneDistance", "scaleFarPlaneDistance(float)");
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$RenderFog.setCanceled", "setCanceled(boolean)");
     }
 
     public void setFarPlaneDistance(float p0) {
+        __nexus_farPlaneDistance = p0;
     }
 
     public void setNearPlaneDistance(float p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$RenderFog.setNearPlaneDistance", "setNearPlaneDistance(float)");
     }
 }

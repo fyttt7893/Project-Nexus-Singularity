@@ -2,33 +2,43 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft.world.entity.ai.control;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LookControl {
 
     public LookControl(net.minecraft.world.entity.Mob p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.<init>", "<init>(net.minecraft.world.entity.Mob)");
     }
 
     public LookControl() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.<init>", "<init>()");
     }
 
     public void m_24946_(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.m_24946_", "m_24946_(double,double,double)");
     }
 
     public void m_24960_(net.minecraft.world.entity.Entity p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.m_24960_", "m_24960_(net.minecraft.world.entity.Entity,float,float)");
     }
 
     public void setLookAt(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.setLookAt", "setLookAt(double,double,double)");
     }
 
     public void setLookAt(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.setLookAt", "setLookAt(double,double,double,float,float)");
     }
 
     public void setLookAt(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.setLookAt", "setLookAt(net.minecraft.world.entity.Entity)");
     }
 
     public void setLookAt(net.minecraft.world.entity.Entity p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.setLookAt", "setLookAt(net.minecraft.world.entity.Entity,float,float)");
     }
 
     public void tick() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.control.LookControl.tick", "tick()");
     }
 }

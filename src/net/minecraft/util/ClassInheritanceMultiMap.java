@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClassInheritanceMultiMap {
 
     public java.lang.Object[] toArray() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ClassInheritanceMultiMap.toArray", "toArray()");
+        return BehaviorProbe.typedDefault(java.lang.Object[].class);
     }
 }

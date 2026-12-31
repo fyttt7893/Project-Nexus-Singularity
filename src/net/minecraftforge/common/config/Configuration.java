@@ -2,49 +2,62 @@
 // 判定: class (kind=2, ctors=1, methods=10, fields=0)
 package net.minecraftforge.common.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Configuration {
 
     public Configuration(java.io.File p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.<init>", "<init>(java.io.File)");
     }
 
     public Configuration() {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.<init>", "<init>()");
     }
 
     public void addCustomCategoryComment(java.lang.String p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.addCustomCategoryComment", "addCustomCategoryComment(java.lang.String,java.lang.String)");
     }
 
     public net.minecraftforge.common.config.Property get(java.lang.String p0, java.lang.String p1, int[] p2, java.lang.String p3) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.get", "get(java.lang.String,java.lang.String,int[],java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.common.config.Property.class);
     }
 
     public boolean getBoolean(java.lang.String p0, java.lang.String p1, boolean p2, java.lang.String p3) {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.getBoolean", "getBoolean(java.lang.String,java.lang.String,boolean,java.lang.String)");
         return false;
     }
 
     public float getFloat(java.lang.String p0, java.lang.String p1, float p2, float p3, float p4, java.lang.String p5) {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.getFloat", "getFloat(java.lang.String,java.lang.String,float,float,float,java.lang.String)");
         return 0.0f;
     }
 
     public int getInt(java.lang.String p0, java.lang.String p1, int p2, int p3, int p4, java.lang.String p5) {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.getInt", "getInt(java.lang.String,java.lang.String,int,int,int,java.lang.String)");
         return 0;
     }
 
     public java.lang.String getString(java.lang.String p0, java.lang.String p1, java.lang.String p2, java.lang.String p3) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.getString", "getString(java.lang.String,java.lang.String,java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String[] getStringList(java.lang.String p0, java.lang.String p1, java.lang.String[] p2, java.lang.String p3) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.getStringList", "getStringList(java.lang.String,java.lang.String,java.lang.String[],java.lang.String)");
+        return BehaviorProbe.typedDefault(java.lang.String[].class);
     }
 
     public boolean hasChanged() {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.hasChanged", "hasChanged()");
         return false;
     }
 
     public void load() {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.load", "load()");
     }
 
     public void save() {
+        BehaviorProbe.record("net.minecraftforge.common.config.Configuration.save", "save()");
     }
 }

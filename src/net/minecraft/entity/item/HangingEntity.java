@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HangingEntity {
 
     public void func_184523_o() {
+        BehaviorProbe.record("net.minecraft.entity.item.HangingEntity.func_184523_o", "func_184523_o()");
     }
 
     public boolean func_70518_d() {
+        BehaviorProbe.record("net.minecraft.entity.item.HangingEntity.func_70518_d", "func_70518_d()");
         return false;
     }
 }

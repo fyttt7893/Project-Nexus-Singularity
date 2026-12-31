@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.client.renderer.entity.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GenericHeadModel {
 
     public GenericHeadModel(int p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.GenericHeadModel.<init>", "<init>(int,int,int,int)");
     }
 
     public GenericHeadModel() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.GenericHeadModel.<init>", "<init>()");
     }
 
     public void accept(net.minecraft.client.renderer.model.ModelRenderer p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.GenericHeadModel.accept", "accept(net.minecraft.client.renderer.model.ModelRenderer)");
     }
 
     public void func_225598_a_(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, int p2, int p3, float p4, float p5, float p6, float p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.GenericHeadModel.func_225598_a_", "func_225598_a_(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,int,int,float,float,float,float)");
     }
 
     public void func_225603_a_(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.GenericHeadModel.func_225603_a_", "func_225603_a_(float,float,float)");
     }
 }

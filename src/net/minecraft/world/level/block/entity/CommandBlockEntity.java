@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandBlockEntity {
 
     public net.minecraft.world.level.BaseCommandBlock getCommandBlock() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.CommandBlockEntity.getCommandBlock", "getCommandBlock()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.BaseCommandBlock.class);
     }
 
     public net.minecraft.world.level.BaseCommandBlock m_59141_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.CommandBlockEntity.m_59141_", "m_59141_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.BaseCommandBlock.class);
     }
 
     public void m_6596_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.CommandBlockEntity.m_6596_", "m_6596_()");
     }
 
     public void setChanged() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.CommandBlockEntity.setChanged", "setChanged()");
     }
 }

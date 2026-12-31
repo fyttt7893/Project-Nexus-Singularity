@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.event.terraingen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DecorateBiomeEvent$Pre {
 
     public DecorateBiomeEvent$Pre(net.minecraft.world.World p0, java.util.Random p1, net.minecraft.util.math.ChunkPos p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.DecorateBiomeEvent$Pre.<init>", "<init>(net.minecraft.world.World,java.util.Random,net.minecraft.util.math.ChunkPos)");
     }
 
     public DecorateBiomeEvent$Pre() {
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.DecorateBiomeEvent$Pre.<init>", "<init>()");
     }
 }

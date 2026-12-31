@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerTrigger {
 
     public void m_222618_(net.minecraft.server.level.ServerPlayer p0) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.PlayerTrigger.m_222618_", "m_222618_(net.minecraft.server.level.ServerPlayer)");
     }
 
     public void trigger(net.minecraft.server.level.ServerPlayer p0) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.PlayerTrigger.trigger", "trigger(net.minecraft.server.level.ServerPlayer)");
     }
 }

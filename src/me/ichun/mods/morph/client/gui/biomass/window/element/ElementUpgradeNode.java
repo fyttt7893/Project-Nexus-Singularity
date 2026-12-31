@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=13, fields=4)
 package me.ichun.mods.morph.client.gui.biomass.window.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementUpgradeNode {
 
     public static net.minecraft.client.renderer.RenderType MORPH_LINES = null;
@@ -10,57 +12,71 @@ public class ElementUpgradeNode {
     public static int TOLERANCE_MIN = 0;
 
     public ElementUpgradeNode(me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassUpgrades p0, me.ichun.mods.morph.api.biomass.BiomassUpgradeInfo p1, me.ichun.mods.morph.api.biomass.BiomassUpgrade p2, java.util.function.Consumer p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.<init>", "<init>(me.ichun.mods.morph.client.gui.biomass.window.element.ElementBiomassUpgrades,me.ichun.mods.morph.api.biomass.BiomassUpgradeInfo,me.ichun.mods.morph.api.biomass.BiomassUpgrade,java.util.function.Consumer)");
     }
 
     public ElementUpgradeNode() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.<init>", "<init>()");
     }
 
     public void allocateChildPlacements(java.util.Random p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.allocateChildPlacements", "allocateChildPlacements(java.util.Random)");
     }
 
     public net.minecraft.util.math.vector.Vector3d getAsVector() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.getAsVector", "getAsVector()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public int getCenterX() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.getCenterX", "getCenterX()");
         return 0;
     }
 
     public int getCenterY() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.getCenterY", "getCenterY()");
         return 0;
     }
 
     public int getLeft() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.getLeft", "getLeft()");
         return 0;
     }
 
     public int getTop() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.getTop", "getTop()");
         return 0;
     }
 
     public boolean isActive() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.isActive", "isActive()");
         return false;
     }
 
     public void pushAwayFromOthers() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.pushAwayFromOthers", "pushAwayFromOthers()");
     }
 
     public void renderLines(com.mojang.blaze3d.matrix.MatrixStack p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.renderLines", "renderLines(com.mojang.blaze3d.matrix.MatrixStack,float)");
     }
 
     public void setParentNode(me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.setParentNode", "setParentNode(me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode)");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setPos(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.setPos", "setPos(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementToggleTextured setWarping() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.setWarping", "setWarping()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementToggleTextured.class);
     }
 
     public boolean shouldShow() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.biomass.window.element.ElementUpgradeNode.shouldShow", "shouldShow()");
         return false;
     }
 }

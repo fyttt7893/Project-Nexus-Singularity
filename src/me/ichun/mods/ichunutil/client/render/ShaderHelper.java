@@ -2,19 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package me.ichun.mods.ichunutil.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ShaderHelper {
 
     public int createProgram(java.lang.String p0, java.lang.String p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.ShaderHelper.createProgram", "createProgram(java.lang.String,java.lang.String)");
         return 0;
     }
 
     public void releaseShader() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.ShaderHelper.releaseShader", "releaseShader()");
     }
 
     public boolean supportsShaders() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.ShaderHelper.supportsShaders", "supportsShaders()");
         return false;
     }
 
     public void useShader(int p0, me.ichun.mods.ichunutil.client.render.ShaderHelper$IShaderCallback p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.render.ShaderHelper.useShader", "useShader(int,me.ichun.mods.ichunutil.client.render.ShaderHelper$IShaderCallback)");
     }
 }

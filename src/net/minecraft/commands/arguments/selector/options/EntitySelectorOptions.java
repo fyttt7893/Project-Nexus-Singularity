@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.arguments.selector.options;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySelectorOptions {
 
     public void register(java.lang.String p0, net.minecraft.commands.arguments.selector.options.EntitySelectorOptions$Modifier p1, java.util.function.Predicate p2, net.minecraft.network.chat.Component p3) {
+        BehaviorProbe.record("net.minecraft.commands.arguments.selector.options.EntitySelectorOptions.register", "register(java.lang.String,net.minecraft.commands.arguments.selector.options.EntitySelectorOptions$Modifier,java.util.function.Predicate,net.minecraft.network.chat.Component)");
     }
 }

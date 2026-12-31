@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.data.recipes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeProvider {
 
     public RecipeProvider(net.minecraft.data.PackOutput p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.recipes.RecipeProvider.<init>", "<init>(net.minecraft.data.PackOutput)");
     }
 
     public RecipeProvider(net.minecraft.data.PackOutput p0, java.util.concurrent.CompletableFuture p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.recipes.RecipeProvider.<init>", "<init>(net.minecraft.data.PackOutput,java.util.concurrent.CompletableFuture)");
     }
 
     public RecipeProvider() {
+        BehaviorProbe.record("net.minecraft.data.recipes.RecipeProvider.<init>", "<init>()");
     }
 }

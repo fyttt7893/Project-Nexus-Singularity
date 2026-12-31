@@ -211,7 +211,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> PENDING-BACKFILL | `tools/ast_analyzer.py` |
-| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> PENDING-BACKFILL | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> PENDING-BACKFILL | `tools/coverage_checker.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7433 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28642 |

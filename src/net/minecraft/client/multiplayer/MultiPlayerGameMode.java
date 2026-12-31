@@ -2,36 +2,46 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.client.multiplayer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultiPlayerGameMode {
 
     public boolean canHurtPlayer() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.canHurtPlayer", "canHurtPlayer()");
         return false;
     }
 
     public net.minecraft.world.level.GameType getPlayerMode() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.getPlayerMode", "getPlayerMode()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.GameType.class);
     }
 
     public boolean isDestroying() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.isDestroying", "isDestroying()");
         return false;
     }
 
     public boolean m_105205_() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.m_105205_", "m_105205_()");
         return false;
     }
 
     public void m_105241_(net.minecraft.world.item.ItemStack p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.m_105241_", "m_105241_(net.minecraft.world.item.ItemStack,int)");
     }
 
     public float m_105286_() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.m_105286_", "m_105286_()");
         return 0.0f;
     }
 
     public net.minecraft.world.level.GameType m_105295_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.m_105295_", "m_105295_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.GameType.class);
     }
 
     public boolean m_105296_() {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.MultiPlayerGameMode.m_105296_", "m_105296_()");
         return false;
     }
 }

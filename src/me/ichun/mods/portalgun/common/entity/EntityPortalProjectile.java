@@ -2,7 +2,10 @@
 // 判定: class (kind=2, ctors=2, methods=16, fields=5)
 package me.ichun.mods.portalgun.common.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPortalProjectile {
+    private int __nexus_colour;
 
     public static net.minecraft.network.datasync.DataParameter COLOUR = null;
     public static net.minecraft.network.datasync.DataParameter DISTANCE = null;
@@ -11,71 +14,87 @@ public class EntityPortalProjectile {
     public static net.minecraft.network.datasync.DataParameter VELOCITY = null;
 
     public EntityPortalProjectile(net.minecraft.world.World p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.<init>", "<init>(net.minecraft.world.World)");
     }
 
     public EntityPortalProjectile(net.minecraft.world.World p0, net.minecraft.entity.Entity p1, int p2, int p3, me.ichun.mods.portalgun.common.portal.info.PortalInfo p4, int p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.<init>", "<init>(net.minecraft.world.World,net.minecraft.entity.Entity,int,int,me.ichun.mods.portalgun.common.portal.info.PortalInfo,int)");
     }
 
     public EntityPortalProjectile() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.<init>", "<init>()");
     }
 
     public net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void func_145775_I() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_145775_I", "func_145775_I()");
     }
 
     public net.minecraft.util.math.AxisAlignedBB func_174813_aQ() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_174813_aQ", "func_174813_aQ()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     public net.minecraft.util.math.BlockPos func_180425_c() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_180425_c", "func_180425_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public double func_184183_bd() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_184183_bd", "func_184183_bd()");
         return 0.0d;
     }
 
     public net.minecraft.network.datasync.EntityDataManager func_184212_Q() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_184212_Q", "func_184212_Q()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.datasync.EntityDataManager.class);
     }
 
     public double func_70011_f(double p0, double p1, double p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70011_f", "func_70011_f(double,double,double)");
         return 0.0d;
     }
 
     public void func_70012_b(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70012_b", "func_70012_b(double,double,double,float,float)");
     }
 
     public int func_70070_b() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70070_b", "func_70070_b()");
         return 0;
     }
 
     public int func_70070_b(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70070_b", "func_70070_b(float)");
         return 0;
     }
 
     public boolean func_70090_H() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70090_H", "func_70090_H()");
         return false;
     }
 
     public void func_70105_a(float p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70105_a", "func_70105_a(float,float)");
     }
 
     public void func_70106_y() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70106_y", "func_70106_y()");
     }
 
     public void func_70107_b(double p0, double p1, double p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.entity.EntityPortalProjectile.func_70107_b", "func_70107_b(double,double,double)");
     }
 
     public int getColour() {
-        return 0;
+        return __nexus_colour;
     }
 
     public void setColour(int p0) {
+        __nexus_colour = p0;
     }
 }

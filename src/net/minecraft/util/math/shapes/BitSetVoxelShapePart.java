@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.util.math.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BitSetVoxelShapePart {
 
     public BitSetVoxelShapePart(int p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.math.shapes.BitSetVoxelShapePart.<init>", "<init>(int,int,int)");
     }
 
     public BitSetVoxelShapePart() {
+        BehaviorProbe.record("net.minecraft.util.math.shapes.BitSetVoxelShapePart.<init>", "<init>()");
     }
 }

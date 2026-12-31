@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=1)
 package net.minecraft.world.gen.blockstateprovider;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStateProvider {
 
     public static com.mojang.serialization.Codec field_236796_a_ = null;
 
     public BlockStateProvider() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.blockstateprovider.BlockStateProvider.<init>", "<init>()");
     }
 
     public net.minecraft.block.BlockState func_225574_a_(java.util.Random p0, net.minecraft.util.math.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.blockstateprovider.BlockStateProvider.func_225574_a_", "func_225574_a_(java.util.Random,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 }

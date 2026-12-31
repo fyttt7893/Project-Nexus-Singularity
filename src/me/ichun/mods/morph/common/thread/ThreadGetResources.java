@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.morph.common.thread;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ThreadGetResources {
 
     public ThreadGetResources(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.<init>", "<init>(java.lang.String)");
     }
 
     public ThreadGetResources() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.<init>", "<init>()");
     }
 
     public java.lang.Object getResource(java.lang.String p0, java.lang.reflect.Type p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.getResource", "getResource(java.lang.String,java.lang.reflect.Type)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public void setDaemon(boolean p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.setDaemon", "setDaemon(boolean)");
     }
 
     public void setName(java.lang.String p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.setName", "setName(java.lang.String)");
     }
 
     public void start() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.thread.ThreadGetResources.start", "start()");
     }
 }

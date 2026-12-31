@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.audio;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundHandler {
 
     public void func_147682_a(net.minecraft.client.audio.ISound p0) {
+        BehaviorProbe.record("net.minecraft.client.audio.SoundHandler.func_147682_a", "func_147682_a(net.minecraft.client.audio.ISound)");
     }
 
     public void func_147683_b(net.minecraft.client.audio.ISound p0) {
+        BehaviorProbe.record("net.minecraft.client.audio.SoundHandler.func_147683_b", "func_147683_b(net.minecraft.client.audio.ISound)");
     }
 }

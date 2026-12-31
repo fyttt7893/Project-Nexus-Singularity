@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PistonType {
 
     public static net.minecraft.world.level.block.state.properties.PistonType DEFAULT = null;
     public static net.minecraft.world.level.block.state.properties.PistonType STICKY = null;
 
     public java.lang.String getSerializedName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.PistonType.getSerializedName", "getSerializedName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_7912_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.PistonType.m_7912_", "m_7912_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

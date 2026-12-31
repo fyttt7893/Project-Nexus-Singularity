@@ -1,5 +1,7 @@
 package nexus.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -21,6 +23,7 @@ public class Screen {
 
     /** 构造空屏幕。 */
     public Screen() {
+        BehaviorProbe.record("nexus.gui.Screen.<init>", "<init>()");
     }
 
     /** 控件只读快照。 */

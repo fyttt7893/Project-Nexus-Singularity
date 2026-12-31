@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_340 {
 
     public boolean method_53536() {
+        BehaviorProbe.record("net.minecraft.class_340.method_53536", "method_53536()");
         return false;
     }
 }

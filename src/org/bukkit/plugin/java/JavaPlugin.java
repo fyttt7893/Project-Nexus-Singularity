@@ -1,5 +1,7 @@
 package org.bukkit.plugin.java;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.io.File;
 import java.io.InputStream;
 import java.util.List;
@@ -18,6 +20,7 @@ import org.bukkit.plugin.PluginDescriptionFile;
 public abstract class JavaPlugin extends PluginBase {
 
     protected JavaPlugin() {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.<init>", "<init>()");
     }
 
     public static JavaPlugin getPlugin(Class<? extends JavaPlugin> clazz) {
@@ -52,15 +55,18 @@ public abstract class JavaPlugin extends PluginBase {
 
     @Override
     public boolean isNaggable() {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.isNaggable", "isNaggable()");
         return true;
     }
 
     @Override
     public void setNaggable(boolean canNag) {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.setNaggable", "setNaggable(boolean)");
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.onTabComplete", "onTabComplete(CommandSender,Command,String,String[])");
         return null;
     }
 }

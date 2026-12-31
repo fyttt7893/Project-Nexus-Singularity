@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.loading.moddiscovery;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModAnnotation$EnumHolder {
 
     public java.lang.String getValue() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.loading.moddiscovery.ModAnnotation$EnumHolder.getValue", "getValue()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

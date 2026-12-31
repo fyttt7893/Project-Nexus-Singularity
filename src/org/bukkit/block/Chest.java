@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Chest {
 
+    public org.bukkit.block.Block getBlock() {
+        BehaviorProbe.record("org.bukkit.block.Chest.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
+    }
+
     public org.bukkit.inventory.Inventory getBlockInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.Chest.getBlockInventory", "getBlockInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.Inventory.class);
     }
 
     public org.bukkit.inventory.Inventory getInventory() {
-        return null;
-    }
-
-    public org.bukkit.Location getLocation() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.Chest.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.Inventory.class);
     }
 }

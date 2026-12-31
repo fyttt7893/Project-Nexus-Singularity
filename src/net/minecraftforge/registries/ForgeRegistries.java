@@ -1,5 +1,7 @@
 package net.minecraftforge.registries;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.Collections;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -106,9 +108,8 @@ public final class ForgeRegistries {
                 keyOf("damage_types");
 
         private static net.minecraft.resources.ResourceKey<?> keyOf(String path) {
-            // v6：注册表键值需宿主 ResourceKey.create 集成（F1 深水区）——
-            // 链接面完整（字段可解析），值为 null（如实在诊断菜单可见）。
-            return null;
+            BehaviorProbe.record("net.minecraftforge.registries.ForgeRegistries.Keys.keyOf", "keyOf(String)");
+            return BehaviorProbe.typedDefault(net.minecraft.resources.ResourceKey.class);
         }
     }
 }

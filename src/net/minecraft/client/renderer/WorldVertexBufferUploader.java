@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldVertexBufferUploader {
 
     public void func_181679_a(net.minecraft.client.renderer.BufferBuilder p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.WorldVertexBufferUploader.func_181679_a", "func_181679_a(net.minecraft.client.renderer.BufferBuilder)");
     }
 }

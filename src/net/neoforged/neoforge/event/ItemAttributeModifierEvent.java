@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemAttributeModifierEvent {
 
     public boolean addModifier(net.minecraft.core.Holder p0, net.minecraft.world.entity.ai.attributes.AttributeModifier p1, net.minecraft.world.entity.EquipmentSlotGroup p2) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.ItemAttributeModifierEvent.addModifier", "addModifier(net.minecraft.core.Holder,net.minecraft.world.entity.ai.attributes.AttributeModifier,net.minecraft.world.entity.EquipmentSlotGroup)");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack getItemStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.ItemAttributeModifierEvent.getItemStack", "getItemStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void replaceModifier(net.minecraft.core.Holder p0, net.minecraft.world.entity.ai.attributes.AttributeModifier p1, net.minecraft.world.entity.EquipmentSlotGroup p2) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.ItemAttributeModifierEvent.replaceModifier", "replaceModifier(net.minecraft.core.Holder,net.minecraft.world.entity.ai.attributes.AttributeModifier,net.minecraft.world.entity.EquipmentSlotGroup)");
     }
 }

@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityPlaceEvent {
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPlaceEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPlaceEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public void setCancelled(boolean p0) {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityPlaceEvent.setCancelled", "setCancelled(boolean)");
     }
 }

@@ -1,5 +1,7 @@
 package net.minecraftforge.fml.config;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * IConfigSpec（内核 API 面，与真实 Forge fml.config 契约一致）。
  * 真实 ForgeConfigSpec / ModConfigSpec 实现本接口。
@@ -14,5 +16,6 @@ public interface IConfigSpec {
 
     /** 重载后的钩子（真实 Forge 带默认实现）。 */
     default void afterReload() {
+        BehaviorProbe.record("net.minecraftforge.fml.config.IConfigSpec.afterReload", "afterReload()");
     }
 }

@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Zoglin {
+    private boolean __nexus_baby;
 
     public boolean isBaby() {
-        return false;
+        return __nexus_baby;
     }
 
     public void setBaby(boolean p0) {
+        __nexus_baby = p0;
     }
 }

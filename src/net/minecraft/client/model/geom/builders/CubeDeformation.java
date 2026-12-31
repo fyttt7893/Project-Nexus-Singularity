@@ -2,19 +2,22 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=2)
 package net.minecraft.client.model.geom.builders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CubeDeformation {
 
     public static net.minecraft.client.model.geom.builders.CubeDeformation NONE = null;
     public static net.minecraft.client.model.geom.builders.CubeDeformation f_171458_ = null;
 
     public CubeDeformation(float p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.CubeDeformation.<init>", "<init>(float)");
     }
 
     public CubeDeformation(float p0, float p1, float p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.CubeDeformation.<init>", "<init>(float,float,float)");
     }
 
     public CubeDeformation() {
+        BehaviorProbe.record("net.minecraft.client.model.geom.builders.CubeDeformation.<init>", "<init>()");
     }
 }

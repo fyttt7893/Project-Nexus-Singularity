@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModLoader {
 
     public void postEventWrapContainerInModOrder(net.neoforged.bus.api.Event p0) {
+        BehaviorProbe.record("net.neoforged.fml.ModLoader.postEventWrapContainerInModOrder", "postEventWrapContainerInModOrder(net.neoforged.bus.api.Event)");
     }
 }

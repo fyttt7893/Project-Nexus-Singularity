@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InputEvent$Key {
 
     public int getAction() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$Key.getAction", "getAction()");
         return 0;
     }
 
     public int getKey() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$Key.getKey", "getKey()");
         return 0;
     }
 
     public int getModifiers() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$Key.getModifiers", "getModifiers()");
         return 0;
     }
 
     public int getScanCode() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.InputEvent$Key.getScanCode", "getScanCode()");
         return 0;
     }
 }

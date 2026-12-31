@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.commands.arguments.coordinates;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldCoordinates {
 
     public net.minecraft.commands.arguments.coordinates.WorldCoordinates m_120898_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.commands.arguments.coordinates.WorldCoordinates.m_120898_", "m_120898_()");
+        return BehaviorProbe.typedDefault(net.minecraft.commands.arguments.coordinates.WorldCoordinates.class);
     }
 }

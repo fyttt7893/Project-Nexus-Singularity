@@ -2,24 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.entity.projectile;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityArrow {
 
     public void func_184547_a(net.minecraft.entity.Entity p0, float p1, float p2, float p3, float p4, float p5) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_184547_a", "func_184547_a(net.minecraft.entity.Entity,float,float,float,float,float)");
     }
 
     public void func_70015_d(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_70015_d", "func_70015_d(int)");
     }
 
     public void func_70239_b(double p0) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_70239_b", "func_70239_b(double)");
     }
 
     public void func_70240_a(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_70240_a", "func_70240_a(int)");
     }
 
     public double func_70242_d() {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_70242_d", "func_70242_d()");
         return 0.0d;
     }
 
     public void func_70243_d(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.projectile.EntityArrow.func_70243_d", "func_70243_d(boolean)");
     }
 }

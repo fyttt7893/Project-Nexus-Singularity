@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelEvent$ModifyBakingResult {
 
     public java.util.Map getModels() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ModelEvent$ModifyBakingResult.getModels", "getModels()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

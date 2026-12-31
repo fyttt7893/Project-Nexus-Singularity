@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package me.ichun.mods.portalgun.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProxyCommon {
 
     public ProxyCommon() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.ProxyCommon.<init>", "<init>()");
     }
 
     public void postInit() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.ProxyCommon.postInit", "postInit()");
     }
 
     public void preInit() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.ProxyCommon.preInit", "preInit()");
     }
 }

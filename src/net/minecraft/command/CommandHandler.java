@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandHandler {
 
     public net.minecraft.command.ICommand func_71560_a(net.minecraft.command.ICommand p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.command.CommandHandler.func_71560_a", "func_71560_a(net.minecraft.command.ICommand)");
+        return BehaviorProbe.typedDefault(net.minecraft.command.ICommand.class);
     }
 }

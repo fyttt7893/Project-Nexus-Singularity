@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeItemHelper {
 
     public void func_195932_a(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.item.crafting.RecipeItemHelper.func_195932_a", "func_195932_a(net.minecraft.item.ItemStack)");
     }
 }

@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementButton {
 
     public ElementButton(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0, java.lang.String p1, java.util.function.Consumer p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment,java.lang.String,java.util.function.Consumer)");
     }
 
     public ElementButton() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setSize(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.setSize", "setSize(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setTooltip(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementButton.setTooltip", "setTooltip(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 }

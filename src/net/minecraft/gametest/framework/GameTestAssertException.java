@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameTestAssertException {
 
     public GameTestAssertException(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestAssertException.<init>", "<init>(java.lang.String)");
     }
 
     public GameTestAssertException() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTestAssertException.<init>", "<init>()");
     }
 }

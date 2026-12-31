@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.permissions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PermissionAttachmentInfo {
 
     public java.lang.String getPermission() {
-        return null;
+        BehaviorProbe.record("org.bukkit.permissions.PermissionAttachmentInfo.getPermission", "getPermission()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean getValue() {
+        BehaviorProbe.record("org.bukkit.permissions.PermissionAttachmentInfo.getValue", "getValue()");
         return false;
     }
 }

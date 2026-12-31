@@ -2,33 +2,41 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Style {
 
     public Style() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.text.Style.<init>", "<init>()");
     }
 
     public net.minecraft.util.text.Style func_150238_a(net.minecraft.util.text.TextFormatting p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.func_150238_a", "func_150238_a(net.minecraft.util.text.TextFormatting)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     public net.minecraft.util.text.Style func_240712_a_(net.minecraft.util.text.TextFormatting p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.func_240712_a_", "func_240712_a_(net.minecraft.util.text.TextFormatting)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     public net.minecraft.util.text.Style func_240715_a_(net.minecraft.util.text.event.ClickEvent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.func_240715_a_", "func_240715_a_(net.minecraft.util.text.event.ClickEvent)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     public net.minecraft.util.text.Style func_240718_a_(net.minecraft.util.text.Color p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.func_240718_a_", "func_240718_a_(net.minecraft.util.text.Color)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     public net.minecraft.util.text.Style func_240722_b_(java.lang.Boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.func_240722_b_", "func_240722_b_(java.lang.Boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 
     public net.minecraft.util.text.Style setUnderlined(java.lang.Boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.Style.setUnderlined", "setUnderlined(java.lang.Boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.Style.class);
     }
 }

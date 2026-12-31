@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientWorld {
 
     public net.minecraft.tileentity.TileEntity func_175625_s(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.world.ClientWorld.func_175625_s", "func_175625_s(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.tileentity.TileEntity.class);
     }
 
     public net.minecraft.item.crafting.RecipeManager func_199532_z() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.world.ClientWorld.func_199532_z", "func_199532_z()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.crafting.RecipeManager.class);
     }
 
     public void func_217411_a(int p0, net.minecraft.entity.Entity p1) {
+        BehaviorProbe.record("net.minecraft.client.world.ClientWorld.func_217411_a", "func_217411_a(int,net.minecraft.entity.Entity)");
     }
 
     public net.minecraft.entity.Entity func_73045_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.world.ClientWorld.func_73045_a", "func_73045_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 }

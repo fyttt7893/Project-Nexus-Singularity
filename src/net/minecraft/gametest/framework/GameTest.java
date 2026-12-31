@@ -2,69 +2,87 @@
 // 判定: class (kind=3, ctors=0, methods=16, fields=0)
 package net.minecraft.gametest.framework;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameTest {
 
     public int attempts() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.attempts", "attempts()");
         return 0;
     }
 
     public java.lang.String batch() {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.batch", "batch()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int m_177042_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177042_", "m_177042_()");
         return 0;
     }
 
     public java.lang.String m_177043_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177043_", "m_177043_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int m_177044_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177044_", "m_177044_()");
         return 0;
     }
 
     public boolean m_177045_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177045_", "m_177045_()");
         return false;
     }
 
     public java.lang.String m_177046_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177046_", "m_177046_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public long m_177047_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177047_", "m_177047_()");
         return 0L;
     }
 
     public int m_177048_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177048_", "m_177048_()");
         return 0;
     }
 
     public int m_177049_() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.m_177049_", "m_177049_()");
         return 0;
     }
 
     public boolean required() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.required", "required()");
         return false;
     }
 
     public int requiredSuccesses() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.requiredSuccesses", "requiredSuccesses()");
         return 0;
     }
 
     public int rotationSteps() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.rotationSteps", "rotationSteps()");
         return 0;
     }
 
     public long setupTicks() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.setupTicks", "setupTicks()");
         return 0L;
     }
 
     public java.lang.String template() {
-        return null;
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.template", "template()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int timeoutTicks() {
+        BehaviorProbe.record("net.minecraft.gametest.framework.GameTest.timeoutTicks", "timeoutTicks()");
         return 0;
     }
 }

@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CrashReportCategory {
 
     public CrashReportCategory(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.CrashReportCategory.<init>", "<init>(java.lang.String)");
     }
 
     public CrashReportCategory() {
+        BehaviorProbe.record("net.minecraft.CrashReportCategory.<init>", "<init>()");
     }
 
     public net.minecraft.CrashReportCategory m_128159_(java.lang.String p0, java.lang.Object p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.CrashReportCategory.m_128159_", "m_128159_(java.lang.String,java.lang.Object)");
+        return BehaviorProbe.typedDefault(net.minecraft.CrashReportCategory.class);
     }
 
     public net.minecraft.CrashReportCategory m_128165_(java.lang.String p0, net.minecraft.CrashReportDetail p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.CrashReportCategory.m_128165_", "m_128165_(java.lang.String,net.minecraft.CrashReportDetail)");
+        return BehaviorProbe.typedDefault(net.minecraft.CrashReportCategory.class);
     }
 
     public void m_128168_(java.lang.StringBuilder p0) {
+        BehaviorProbe.record("net.minecraft.CrashReportCategory.m_128168_", "m_128168_(java.lang.StringBuilder)");
     }
 }

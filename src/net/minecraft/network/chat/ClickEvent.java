@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClickEvent {
 
     public ClickEvent(net.minecraft.network.chat.ClickEvent$Action p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.<init>", "<init>(net.minecraft.network.chat.ClickEvent$Action,java.lang.String)");
     }
 
     public ClickEvent() {
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.<init>", "<init>()");
     }
 
     public net.minecraft.network.chat.ClickEvent$Action getAction() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.getAction", "getAction()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.ClickEvent$Action.class);
     }
 
     public java.lang.String getValue() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.getValue", "getValue()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.network.chat.ClickEvent$Action m_130622_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.m_130622_", "m_130622_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.ClickEvent$Action.class);
     }
 
     public java.lang.String m_130623_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.ClickEvent.m_130623_", "m_130623_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

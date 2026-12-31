@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyboardListener {
 
     public void func_197967_a(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.KeyboardListener.func_197967_a", "func_197967_a(boolean)");
     }
 }

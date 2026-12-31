@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=5, fields=4)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum Rotation {
     CLOCKWISE_180,
     CLOCKWISE_90,
@@ -10,6 +12,7 @@ public enum Rotation {
 
 
     public net.minecraft.util.Direction func_185831_a(net.minecraft.util.Direction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Rotation.func_185831_a", "func_185831_a(net.minecraft.util.Direction)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.Direction.class);
     }
 }

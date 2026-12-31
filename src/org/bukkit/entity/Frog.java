@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Frog {
+    private org.bukkit.entity.Frog$Variant __nexus_variant;
 
     public org.bukkit.entity.Frog$Variant getVariant() {
-        return null;
+        return __nexus_variant;
     }
 
     public void setVariant(org.bukkit.entity.Frog$Variant p0) {
+        __nexus_variant = p0;
     }
 }

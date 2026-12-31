@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HeightRangePlacement {
 
     public net.minecraft.world.level.levelgen.placement.HeightRangePlacement m_191680_(net.minecraft.world.level.levelgen.VerticalAnchor p0, net.minecraft.world.level.levelgen.VerticalAnchor p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.HeightRangePlacement.m_191680_", "m_191680_(net.minecraft.world.level.levelgen.VerticalAnchor,net.minecraft.world.level.levelgen.VerticalAnchor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.HeightRangePlacement.class);
     }
 
     public net.minecraft.world.level.levelgen.placement.HeightRangePlacement uniform(net.minecraft.world.level.levelgen.VerticalAnchor p0, net.minecraft.world.level.levelgen.VerticalAnchor p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.HeightRangePlacement.uniform", "uniform(net.minecraft.world.level.levelgen.VerticalAnchor,net.minecraft.world.level.levelgen.VerticalAnchor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.HeightRangePlacement.class);
     }
 }

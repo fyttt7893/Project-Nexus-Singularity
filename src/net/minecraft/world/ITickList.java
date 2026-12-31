@@ -2,8 +2,11 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface ITickList {
 
     default void func_205360_a(net.minecraft.util.math.BlockPos p0, java.lang.Object p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.ITickList.func_205360_a", "func_205360_a(net.minecraft.util.math.BlockPos,java.lang.Object,int)");
     }
 }

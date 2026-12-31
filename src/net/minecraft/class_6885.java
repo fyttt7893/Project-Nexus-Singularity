@@ -2,25 +2,32 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_6885 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public java.util.stream.Stream method_40239() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6885.method_40239", "method_40239()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 
     public boolean method_40241(net.minecraft.class_6880 p0) {
+        BehaviorProbe.record("net.minecraft.class_6885.method_40241", "method_40241(net.minecraft.class_6880)");
         return false;
     }
 
     public net.minecraft.class_6885$class_6886 method_40246(net.minecraft.class_6880[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6885.method_40246", "method_40246(net.minecraft.class_6880[])");
+        return BehaviorProbe.typedDefault(net.minecraft.class_6885$class_6886.class);
     }
 
     public com.mojang.datafixers.util.Either method_40248() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_6885.method_40248", "method_40248()");
+        return BehaviorProbe.typedDefault(com.mojang.datafixers.util.Either.class);
     }
 }

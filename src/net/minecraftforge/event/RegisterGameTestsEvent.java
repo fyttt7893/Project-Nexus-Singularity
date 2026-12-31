@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterGameTestsEvent {
 
     public void register(java.lang.Class p0) {
+        BehaviorProbe.record("net.minecraftforge.event.RegisterGameTestsEvent.register", "register(java.lang.Class)");
     }
 }

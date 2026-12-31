@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.network.codec;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NeoForgeStreamCodecs {
 
     public net.minecraft.network.codec.StreamCodec composite(net.minecraft.network.codec.StreamCodec p0, java.util.function.Function p1, net.minecraft.network.codec.StreamCodec p2, java.util.function.Function p3, net.minecraft.network.codec.StreamCodec p4, java.util.function.Function p5, net.minecraft.network.codec.StreamCodec p6, java.util.function.Function p7, net.minecraft.network.codec.StreamCodec p8, java.util.function.Function p9, net.minecraft.network.codec.StreamCodec p10, java.util.function.Function p11, net.minecraft.network.codec.StreamCodec p12, java.util.function.Function p13, com.mojang.datafixers.util.Function7 p14) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs.composite", "composite(net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,net.minecraft.network.codec.StreamCodec,java.util.function.Function,com.mojang.datafixers.util.Function7)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec enumCodec(java.lang.Class p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs.enumCodec", "enumCodec(java.lang.Class)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec lazy(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs.lazy", "lazy(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 }

@@ -2,28 +2,32 @@
 // 判定: class (kind=2, ctors=4, methods=1, fields=0)
 package net.minecraft.world.entity.ai.goal.target;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NearestAttackableTargetGoal {
 
     public NearestAttackableTargetGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, int p2, boolean p3, boolean p4, java.util.function.Predicate p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,int,boolean,boolean,java.util.function.Predicate)");
     }
 
     public NearestAttackableTargetGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,boolean)");
     }
 
     public NearestAttackableTargetGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, boolean p2, java.util.function.Predicate p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,boolean,java.util.function.Predicate)");
     }
 
     public NearestAttackableTargetGoal(net.minecraft.world.entity.Mob p0, java.lang.Class p1, boolean p2, boolean p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.<init>", "<init>(net.minecraft.world.entity.Mob,java.lang.Class,boolean,boolean)");
     }
 
     public NearestAttackableTargetGoal() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.<init>", "<init>()");
     }
 
     public double getFollowDistance() {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal.getFollowDistance", "getFollowDistance()");
         return 0.0d;
     }
 }

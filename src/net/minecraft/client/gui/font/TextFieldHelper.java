@@ -2,154 +2,200 @@
 // 判定: class (kind=2, ctors=1, methods=42, fields=0)
 package net.minecraft.client.gui.font;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TextFieldHelper {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public TextFieldHelper(java.util.function.Supplier p0, java.util.function.Consumer p1, java.util.function.Supplier p2, java.util.function.Consumer p3, java.util.function.Predicate p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.<init>", "<init>(java.util.function.Supplier,java.util.function.Consumer,java.util.function.Supplier,java.util.function.Consumer,java.util.function.Predicate)");
     }
 
     public TextFieldHelper() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.<init>", "<init>()");
     }
 
     public boolean charTyped(char p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.charTyped", "charTyped(char)");
         return false;
     }
 
     public void copy() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.copy", "copy()");
     }
 
     public java.util.function.Supplier createClipboardGetter(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.createClipboardGetter", "createClipboardGetter(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.util.function.Supplier.class);
     }
 
     public java.util.function.Consumer createClipboardSetter(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.createClipboardSetter", "createClipboardSetter(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.util.function.Consumer.class);
     }
 
     public void cut() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.cut", "cut()");
     }
 
     public java.lang.String getClipboardContents(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.getClipboardContents", "getClipboardContents(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int getCursorPos() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.getCursorPos", "getCursorPos()");
         return 0;
     }
 
     public int getSelectionPos() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.getSelectionPos", "getSelectionPos()");
         return 0;
     }
 
     public void insertText(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.insertText", "insertText(java.lang.String)");
     }
 
     public boolean isSelecting() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.isSelecting", "isSelecting()");
         return false;
     }
 
     public boolean keyPressed(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.keyPressed", "keyPressed(int)");
         return false;
     }
 
     public void m_169095_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_169095_", "m_169095_(int)");
     }
 
     public void m_95142_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95142_", "m_95142_()");
     }
 
     public boolean m_95143_(char p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95143_", "m_95143_(char)");
         return false;
     }
 
     public boolean m_95145_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95145_", "m_95145_(int)");
         return false;
     }
 
     public void m_95147_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95147_", "m_95147_(int,int)");
     }
 
     public void m_95150_(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95150_", "m_95150_(int,boolean)");
     }
 
     public java.util.function.Supplier m_95153_(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95153_", "m_95153_(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.util.function.Supplier.class);
     }
 
     public void m_95155_(net.minecraft.client.Minecraft p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95155_", "m_95155_(net.minecraft.client.Minecraft,java.lang.String)");
     }
 
     public void m_95158_(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95158_", "m_95158_(java.lang.String)");
     }
 
     public void m_95165_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95165_", "m_95165_()");
     }
 
     public void m_95166_(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95166_", "m_95166_(int,boolean)");
     }
 
     public java.lang.String m_95169_(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95169_", "m_95169_(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void m_95178_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95178_", "m_95178_()");
     }
 
     public void m_95179_(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95179_", "m_95179_(int,boolean)");
     }
 
     public java.util.function.Consumer m_95182_(net.minecraft.client.Minecraft p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95182_", "m_95182_(net.minecraft.client.Minecraft)");
+        return BehaviorProbe.typedDefault(java.util.function.Consumer.class);
     }
 
     public void m_95188_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95188_", "m_95188_()");
     }
 
     public void m_95189_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95189_", "m_95189_(int)");
     }
 
     public void m_95193_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95193_", "m_95193_()");
     }
 
     public int m_95194_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95194_", "m_95194_()");
         return 0;
     }
 
     public int m_95197_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95197_", "m_95197_()");
         return 0;
     }
 
     public boolean m_95198_() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.m_95198_", "m_95198_()");
         return false;
     }
 
     public void moveByChars(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.moveByChars", "moveByChars(int,boolean)");
     }
 
     public void moveByWords(int p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.moveByWords", "moveByWords(int)");
     }
 
     public void moveByWords(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.moveByWords", "moveByWords(int,boolean)");
     }
 
     public void paste() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.paste", "paste()");
     }
 
     public void removeCharsFromCursor(int p0) {
+        __nexus_items.remove(p0);
     }
 
     public void selectAll() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.selectAll", "selectAll()");
     }
 
     public void setClipboardContents(net.minecraft.client.Minecraft p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.setClipboardContents", "setClipboardContents(net.minecraft.client.Minecraft,java.lang.String)");
     }
 
     public void setCursorPos(int p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.setCursorPos", "setCursorPos(int,boolean)");
     }
 
     public void setCursorToEnd() {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.setCursorToEnd", "setCursorToEnd()");
     }
 
     public void setSelectionRange(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.font.TextFieldHelper.setSelectionRange", "setSelectionRange(int,int)");
     }
 }

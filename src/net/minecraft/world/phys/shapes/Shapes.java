@@ -2,77 +2,97 @@
 // 判定: class (kind=2, ctors=0, methods=18, fields=0)
 package net.minecraft.world.phys.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Shapes {
 
     public net.minecraft.world.phys.shapes.VoxelShape block() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.block", "block()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape box(double p0, double p1, double p2, double p3, double p4, double p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.box", "box(double,double,double,double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape create(net.minecraft.world.phys.AABB p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.create", "create(net.minecraft.world.phys.AABB)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape empty() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.empty", "empty()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape join(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.join", "join(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public boolean joinIsNotEmpty(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty", "joinIsNotEmpty(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
         return false;
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape joinUnoptimized(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.joinUnoptimized", "joinUnoptimized(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83040_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83040_", "m_83040_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83048_(double p0, double p1, double p2, double p3, double p4, double p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83048_", "m_83048_(double,double,double,double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83064_(net.minecraft.world.phys.AABB p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83064_", "m_83064_(net.minecraft.world.phys.AABB)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83110_(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83110_", "m_83110_(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83113_(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83113_", "m_83113_(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83124_(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83124_", "m_83124_(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83144_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83144_", "m_83144_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape m_83148_(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83148_", "m_83148_(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public boolean m_83157_(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1, net.minecraft.world.phys.shapes.BooleanOp p2) {
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.m_83157_", "m_83157_(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.BooleanOp)");
         return false;
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape or(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.or", "or(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 
     public net.minecraft.world.phys.shapes.VoxelShape or(net.minecraft.world.phys.shapes.VoxelShape p0, net.minecraft.world.phys.shapes.VoxelShape[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.shapes.Shapes.or", "or(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.world.phys.shapes.VoxelShape[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.shapes.VoxelShape.class);
     }
 }

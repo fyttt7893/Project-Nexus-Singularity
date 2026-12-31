@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=20)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_124 {
 
     public static net.minecraft.class_124 field_1051 = null;
@@ -26,18 +28,22 @@ public class class_124 {
     public static net.minecraft.class_124 field_1080 = null;
 
     public java.lang.Integer method_532() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_124.method_532", "method_532()");
+        return BehaviorProbe.typedDefault(java.lang.Integer.class);
     }
 
     public net.minecraft.class_124 method_533(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_124.method_533", "method_533(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_124.class);
     }
 
     public java.lang.String method_537() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_124.method_537", "method_537()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean method_543() {
+        BehaviorProbe.record("net.minecraft.class_124.method_543", "method_543()");
         return false;
     }
 }

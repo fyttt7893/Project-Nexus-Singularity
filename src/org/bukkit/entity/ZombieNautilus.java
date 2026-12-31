@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class ZombieNautilus {
+    private org.bukkit.entity.ZombieNautilus$Variant __nexus_variant;
 
     public org.bukkit.entity.ZombieNautilus$Variant getVariant() {
-        return null;
+        return __nexus_variant;
     }
 
     public void setVariant(org.bukkit.entity.ZombieNautilus$Variant p0) {
+        __nexus_variant = p0;
     }
 }

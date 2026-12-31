@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.registries.datamaps;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterDataMapTypesEvent {
 
     public void register(net.neoforged.neoforge.registries.datamaps.DataMapType p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent.register", "register(net.neoforged.neoforge.registries.datamaps.DataMapType)");
     }
 }

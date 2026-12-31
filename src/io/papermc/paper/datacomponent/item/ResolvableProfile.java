@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=0)
 package io.papermc.paper.datacomponent.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ResolvableProfile {
 
     public java.util.Collection properties() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.datacomponent.item.ResolvableProfile.properties", "properties()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public io.papermc.paper.datacomponent.item.ResolvableProfile$Builder resolvableProfile() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.datacomponent.item.ResolvableProfile.resolvableProfile", "resolvableProfile()");
+        return BehaviorProbe.typedDefault(io.papermc.paper.datacomponent.item.ResolvableProfile$Builder.class);
     }
 
     public io.papermc.paper.datacomponent.item.ResolvableProfile$SkinPatch skinPatch() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.datacomponent.item.ResolvableProfile.skinPatch", "skinPatch()");
+        return BehaviorProbe.typedDefault(io.papermc.paper.datacomponent.item.ResolvableProfile$SkinPatch.class);
     }
 
     public java.util.UUID uuid() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.datacomponent.item.ResolvableProfile.uuid", "uuid()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

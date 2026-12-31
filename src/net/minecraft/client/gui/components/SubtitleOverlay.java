@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui.components;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SubtitleOverlay {
 
     public void m_6985_(net.minecraft.client.resources.sounds.SoundInstance p0, net.minecraft.client.sounds.WeighedSoundEvents p1) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.SubtitleOverlay.m_6985_", "m_6985_(net.minecraft.client.resources.sounds.SoundInstance,net.minecraft.client.sounds.WeighedSoundEvents)");
     }
 
     public void onPlaySound(net.minecraft.client.resources.sounds.SoundInstance p0, net.minecraft.client.sounds.WeighedSoundEvents p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.components.SubtitleOverlay.onPlaySound", "onPlaySound(net.minecraft.client.resources.sounds.SoundInstance,net.minecraft.client.sounds.WeighedSoundEvents,float)");
     }
 }

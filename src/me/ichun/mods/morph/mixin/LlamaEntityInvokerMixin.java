@@ -2,8 +2,11 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package me.ichun.mods.morph.mixin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LlamaEntityInvokerMixin {
 
     public void callSetColor(net.minecraft.item.DyeColor p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.mixin.LlamaEntityInvokerMixin.callSetColor", "callSetColor(net.minecraft.item.DyeColor)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRemoveEvent {
 
     public org.bukkit.event.entity.EntityRemoveEvent$Cause getCause() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityRemoveEvent.getCause", "getCause()");
+        return BehaviorProbe.typedDefault(org.bukkit.event.entity.EntityRemoveEvent$Cause.class);
     }
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntityRemoveEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 }

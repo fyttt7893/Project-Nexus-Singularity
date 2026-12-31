@@ -1,5 +1,7 @@
 package nexus.load;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.file.Path;
@@ -248,11 +250,13 @@ public final class FabricModRegistry {
 
         @Override
         public boolean containsCustomValue(String key) {
+            BehaviorProbe.record("nexus.load.FabricModRegistry.NexusModMetadata.containsCustomValue", "containsCustomValue(String)");
             return false;
         }
 
         @Override
         public CustomValue getCustomValue(String key) {
+            BehaviorProbe.record("nexus.load.FabricModRegistry.NexusModMetadata.getCustomValue", "getCustomValue(String)");
             return null;
         }
 
@@ -263,11 +267,13 @@ public final class FabricModRegistry {
 
         @Override
         public boolean containsCustomElement(String key) {
+            BehaviorProbe.record("nexus.load.FabricModRegistry.NexusModMetadata.containsCustomElement", "containsCustomElement(String)");
             return false;
         }
 
         @Override
         public boolean loadsInEnvironment(EnvType type) {
+            BehaviorProbe.record("nexus.load.FabricModRegistry.NexusModMetadata.loadsInEnvironment", "loadsInEnvironment(EnvType)");
             return true;
         }
 

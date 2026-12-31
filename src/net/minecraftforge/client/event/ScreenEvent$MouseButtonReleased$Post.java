@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$MouseButtonReleased$Post {
 
     public int getButton() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonReleased$Post.getButton", "getButton()");
         return 0;
     }
 
     public double getMouseX() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonReleased$Post.getMouseX", "getMouseX()");
         return 0.0d;
     }
 
     public double getMouseY() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonReleased$Post.getMouseY", "getMouseY()");
         return 0.0d;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonReleased$Post.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonReleased$Post.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStack$TooltipPart {
 
     public static net.minecraft.world.item.ItemStack$TooltipPart MODIFIERS = null;
 
     public int m_41809_() {
+        BehaviorProbe.record("net.minecraft.world.item.ItemStack$TooltipPart.m_41809_", "m_41809_()");
         return 0;
     }
 }

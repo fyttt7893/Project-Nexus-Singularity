@@ -2,29 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlabBlock {
 
     public static net.minecraft.world.level.block.state.properties.EnumProperty TYPE = null;
     public static net.minecraft.world.level.block.state.properties.EnumProperty f_56353_ = null;
 
     public SlabBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public SlabBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.<init>", "<init>()");
     }
 
     public void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.createBlockStateDefinition", "createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 
     public net.minecraft.world.level.block.state.BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.getStateForPlacement", "getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_5573_(net.minecraft.world.item.context.BlockPlaceContext p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.m_5573_", "m_5573_(net.minecraft.world.item.context.BlockPlaceContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public void m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.SlabBlock.m_7926_", "m_7926_(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 }

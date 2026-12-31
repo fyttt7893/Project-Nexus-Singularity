@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.common.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FMLServerStartingEvent {
 
     public void registerServerCommand(net.minecraft.command.ICommand p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.event.FMLServerStartingEvent.registerServerCommand", "registerServerCommand(net.minecraft.command.ICommand)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MobEffectsPredicate {
 
     public net.minecraft.advancements.criterion.MobEffectsPredicate func_204014_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.MobEffectsPredicate.func_204014_a", "func_204014_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.MobEffectsPredicate.class);
     }
 
     public net.minecraft.advancements.criterion.MobEffectsPredicate func_204015_a(net.minecraft.potion.Effect p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.MobEffectsPredicate.func_204015_a", "func_204015_a(net.minecraft.potion.Effect)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.MobEffectsPredicate.class);
     }
 }

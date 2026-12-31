@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketPlayOutTileEntityData {
 
     public PacketPlayOutTileEntityData(net.minecraft.server.v1_14_R1.BlockPosition p0, int p1, net.minecraft.server.v1_14_R1.NBTTagCompound p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.PacketPlayOutTileEntityData.<init>", "<init>(net.minecraft.server.v1_14_R1.BlockPosition,int,net.minecraft.server.v1_14_R1.NBTTagCompound)");
     }
 
     public PacketPlayOutTileEntityData() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.PacketPlayOutTileEntityData.<init>", "<init>()");
     }
 }

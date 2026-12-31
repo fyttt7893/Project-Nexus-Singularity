@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.datafix;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataFixer {
 
     public void func_188258_a(net.minecraft.util.datafix.FixTypes p0, net.minecraft.util.datafix.IDataWalker p1) {
+        BehaviorProbe.record("net.minecraft.util.datafix.DataFixer.func_188258_a", "func_188258_a(net.minecraft.util.datafix.FixTypes,net.minecraft.util.datafix.IDataWalker)");
     }
 }

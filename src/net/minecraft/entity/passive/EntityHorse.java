@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityHorse {
 
     public int func_110202_bQ() {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityHorse.func_110202_bQ", "func_110202_bQ()");
         return 0;
     }
 
     public void func_110235_q(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.passive.EntityHorse.func_110235_q", "func_110235_q(int)");
     }
 }

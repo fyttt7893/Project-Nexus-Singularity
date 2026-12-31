@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MinMaxBounds$IntBound {
 
     public static net.minecraft.advancements.criterion.MinMaxBounds$IntBound field_211347_e = null;
 
     public net.minecraft.advancements.criterion.MinMaxBounds$IntBound func_211340_b(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.MinMaxBounds$IntBound.func_211340_b", "func_211340_b(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.MinMaxBounds$IntBound.class);
     }
 
     public net.minecraft.advancements.criterion.MinMaxBounds$IntBound func_211344_a(com.google.gson.JsonElement p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.MinMaxBounds$IntBound.func_211344_a", "func_211344_a(com.google.gson.JsonElement)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.MinMaxBounds$IntBound.class);
     }
 }

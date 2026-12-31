@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockRotatedPillar {
 
     public BlockRotatedPillar(net.minecraft.block.material.Material p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockRotatedPillar.<init>", "<init>(net.minecraft.block.material.Material)");
     }
 
     public BlockRotatedPillar() {
+        BehaviorProbe.record("net.minecraft.block.BlockRotatedPillar.<init>", "<init>()");
     }
 
     public net.minecraft.item.ItemStack func_180643_i(net.minecraft.block.state.IBlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.BlockRotatedPillar.func_180643_i", "func_180643_i(net.minecraft.block.state.IBlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public boolean removedByPlayer(net.minecraft.block.state.IBlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, net.minecraft.entity.player.EntityPlayer p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.block.BlockRotatedPillar.removedByPlayer", "removedByPlayer(net.minecraft.block.state.IBlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.entity.player.EntityPlayer,boolean)");
         return false;
     }
 }

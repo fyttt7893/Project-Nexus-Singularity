@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WrongUsageException {
 
     public WrongUsageException(java.lang.String p0, java.lang.Object[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.command.WrongUsageException.<init>", "<init>(java.lang.String,java.lang.Object[])");
     }
 
     public WrongUsageException() {
+        BehaviorProbe.record("net.minecraft.command.WrongUsageException.<init>", "<init>()");
     }
 }

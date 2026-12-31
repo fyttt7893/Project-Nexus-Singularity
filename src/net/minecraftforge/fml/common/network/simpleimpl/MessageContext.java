@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.common.network.simpleimpl;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MessageContext {
 
     public net.minecraft.network.NetHandlerPlayServer getServerHandler() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.MessageContext.getServerHandler", "getServerHandler()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.NetHandlerPlayServer.class);
     }
 }

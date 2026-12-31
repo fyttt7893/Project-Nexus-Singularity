@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConsumeItemTrigger {
 
     public void m_23682_(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ConsumeItemTrigger.m_23682_", "m_23682_(net.minecraft.server.level.ServerPlayer,net.minecraft.world.item.ItemStack)");
     }
 
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ConsumeItemTrigger.trigger", "trigger(net.minecraft.server.level.ServerPlayer,net.minecraft.world.item.ItemStack)");
     }
 }

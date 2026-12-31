@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.server.permission;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PermissionAPI {
 
     public java.lang.Object getOfflinePermission(java.util.UUID p0, net.neoforged.neoforge.server.permission.nodes.PermissionNode p1, net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext[] p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.server.permission.PermissionAPI.getOfflinePermission", "getOfflinePermission(java.util.UUID,net.neoforged.neoforge.server.permission.nodes.PermissionNode,net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext[])");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public java.lang.Object getPermission(net.minecraft.server.level.ServerPlayer p0, net.neoforged.neoforge.server.permission.nodes.PermissionNode p1, net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext[] p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.server.permission.PermissionAPI.getPermission", "getPermission(net.minecraft.server.level.ServerPlayer,net.neoforged.neoforge.server.permission.nodes.PermissionNode,net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext[])");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

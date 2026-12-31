@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=20)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OpenGlHelper {
 
     public static int field_176076_D = 0;
@@ -26,5 +28,6 @@ public class OpenGlHelper {
     public static int field_77478_a = 0;
 
     public void func_77475_a(int p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.OpenGlHelper.func_77475_a", "func_77475_a(int,float,float)");
     }
 }

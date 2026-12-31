@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.javafmlmod;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FMLModContainer {
 
     public net.minecraftforge.eventbus.api.IEventBus getEventBus() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.javafmlmod.FMLModContainer.getEventBus", "getEventBus()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.eventbus.api.IEventBus.class);
     }
 }

@@ -2,33 +2,43 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.world.item.enchantment;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemEnchantments$Mutable {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public ItemEnchantments$Mutable(net.minecraft.world.item.enchantment.ItemEnchantments p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.<init>", "<init>(net.minecraft.world.item.enchantment.ItemEnchantments)");
     }
 
     public ItemEnchantments$Mutable() {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.<init>", "<init>()");
     }
 
     public int getLevel(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.getLevel", "getLevel(net.minecraft.core.Holder)");
         return 0;
     }
 
     public java.util.Set keySet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.keySet", "keySet()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public void removeIf(java.util.function.Predicate p0) {
+        __nexus_items.remove(p0);
     }
 
     public void set(net.minecraft.core.Holder p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.set", "set(net.minecraft.core.Holder,int)");
     }
 
     public net.minecraft.world.item.enchantment.ItemEnchantments toImmutable() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.toImmutable", "toImmutable()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.enchantment.ItemEnchantments.class);
     }
 
     public void upgrade(net.minecraft.core.Holder p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.item.enchantment.ItemEnchantments$Mutable.upgrade", "upgrade(net.minecraft.core.Holder,int)");
     }
 }

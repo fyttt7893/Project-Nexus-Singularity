@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemFishedEvent {
 
     public net.minecraft.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.ItemFishedEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.ItemFishedEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3215$class_4212 {
 
     public void method_18857(java.util.function.BooleanSupplier p0) {
+        BehaviorProbe.record("net.minecraft.class_3215$class_4212.method_18857", "method_18857(java.util.function.BooleanSupplier)");
     }
 }

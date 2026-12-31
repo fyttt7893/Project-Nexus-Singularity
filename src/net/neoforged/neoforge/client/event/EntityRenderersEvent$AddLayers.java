@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRenderersEvent$AddLayers {
 
     public net.minecraft.client.renderer.entity.EntityRendererProvider$Context getContext() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers.getContext", "getContext()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRendererProvider$Context.class);
     }
 
     public java.util.Set getEntityTypes() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers.getEntityTypes", "getEntityTypes()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public net.minecraft.client.renderer.entity.EntityRenderer getRenderer(net.minecraft.world.entity.EntityType p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers.getRenderer", "getRenderer(net.minecraft.world.entity.EntityType)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRenderer.class);
     }
 
     public net.minecraft.client.renderer.entity.EntityRenderer getSkin(net.minecraft.client.resources.PlayerSkin$Model p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers.getSkin", "getSkin(net.minecraft.client.resources.PlayerSkin$Model)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.entity.EntityRenderer.class);
     }
 
     public java.util.Set getSkins() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$AddLayers.getSkins", "getSkins()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 }

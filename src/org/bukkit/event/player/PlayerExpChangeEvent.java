@@ -3,11 +3,13 @@
 package org.bukkit.event.player;
 
 public class PlayerExpChangeEvent {
+    private int __nexus_amount;
 
     public int getAmount() {
-        return 0;
+        return __nexus_amount;
     }
 
     public void setAmount(int p0) {
+        __nexus_amount = p0;
     }
 }

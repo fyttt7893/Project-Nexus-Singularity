@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraftforge.event.entity.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityItemPickupEvent {
+    private net.minecraftforge.eventbus.api.Event.Result __nexus_result;
+    private boolean __nexus_canceled;
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.EntityItemPickupEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public net.minecraft.world.entity.item.ItemEntity getItem() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.player.EntityItemPickupEvent.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.item.ItemEntity.class);
     }
 
     public net.minecraftforge.eventbus.api.Event.Result getResult() {
-        return null;
+        return __nexus_result;
     }
 
     public boolean isCanceled() {
-        return false;
+        return __nexus_canceled;
     }
 
     public void setCanceled(boolean p0) {
+        __nexus_canceled = p0;
     }
 
     public void setResult(net.minecraftforge.eventbus.api.Event.Result p0) {
+        __nexus_result = p0;
     }
 }

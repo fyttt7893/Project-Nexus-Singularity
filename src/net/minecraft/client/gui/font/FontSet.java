@@ -2,37 +2,47 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.client.gui.font;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FontSet {
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph getGlyph(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.getGlyph", "getGlyph(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 
     public com.mojang.blaze3d.font.GlyphInfo getGlyphInfo(int p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.getGlyphInfo", "getGlyphInfo(int,boolean)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.font.GlyphInfo.class);
     }
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph getRandomGlyph(com.mojang.blaze3d.font.GlyphInfo p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.getRandomGlyph", "getRandomGlyph(com.mojang.blaze3d.font.GlyphInfo)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 
     public com.mojang.blaze3d.font.GlyphInfo m_243128_(int p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.m_243128_", "m_243128_(int,boolean)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.font.GlyphInfo.class);
     }
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph m_95064_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.m_95064_", "m_95064_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph m_95067_(com.mojang.blaze3d.font.GlyphInfo p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.m_95067_", "m_95067_(com.mojang.blaze3d.font.GlyphInfo)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph m_95078_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.m_95078_", "m_95078_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 
     public net.minecraft.client.gui.font.glyphs.BakedGlyph whiteGlyph() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.font.FontSet.whiteGlyph", "whiteGlyph()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.font.glyphs.BakedGlyph.class);
     }
 }

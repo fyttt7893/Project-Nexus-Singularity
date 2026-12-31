@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=5, fields=5)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum ArmorItem$Type {
     BODY,
     BOOTS,
@@ -11,14 +13,17 @@ public enum ArmorItem$Type {
 
 
     public int getDurability(int p0) {
+        BehaviorProbe.record("net.minecraft.world.item.ArmorItem$Type.getDurability", "getDurability(int)");
         return 0;
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ArmorItem$Type.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_266355_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ArmorItem$Type.m_266355_", "m_266355_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

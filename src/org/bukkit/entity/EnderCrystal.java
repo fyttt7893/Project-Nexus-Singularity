@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class EnderCrystal {
+    private boolean __nexus_showingBottom;
 
     public boolean isShowingBottom() {
-        return false;
+        return __nexus_showingBottom;
     }
 
     public void setShowingBottom(boolean p0) {
+        __nexus_showingBottom = p0;
     }
 }

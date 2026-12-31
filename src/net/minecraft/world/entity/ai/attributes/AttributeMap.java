@@ -2,29 +2,39 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft.world.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeMap {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addTransientAttributeModifiers(com.google.common.collect.Multimap p0) {
+        __nexus_items.add(p0);
     }
 
     public net.minecraft.world.entity.ai.attributes.AttributeInstance getInstance(net.minecraft.core.Holder p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeMap.getInstance", "getInstance(net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeInstance.class);
+    }
+
+    public double getValue(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeMap.getValue", "getValue(net.minecraft.core.Holder)");
+        return 0.0d;
     }
 
     public boolean hasAttribute(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeMap.hasAttribute", "hasAttribute(net.minecraft.core.Holder)");
         return false;
     }
 
     public void m_22161_(com.google.common.collect.Multimap p0) {
-    }
-
-    public boolean m_22171_(net.minecraft.world.entity.ai.attributes.Attribute p0) {
-        return false;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeMap.m_22161_", "m_22161_(com.google.common.collect.Multimap)");
     }
 
     public void m_22178_(com.google.common.collect.Multimap p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeMap.m_22178_", "m_22178_(com.google.common.collect.Multimap)");
     }
 
     public void removeAttributeModifiers(com.google.common.collect.Multimap p0) {
+        __nexus_items.remove(p0);
     }
 }

@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=2, methods=5, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockBush {
 
     public BlockBush() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockBush.<init>", "<init>()");
     }
 
     public BlockBush(net.minecraft.block.material.Material p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockBush.<init>", "<init>(net.minecraft.block.material.Material)");
     }
 
     public void func_176199_a(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.entity.Entity p2) {
+        BehaviorProbe.record("net.minecraft.block.BlockBush.func_176199_a", "func_176199_a(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.entity.Entity)");
     }
 
     public void func_180634_a(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.state.IBlockState p2, net.minecraft.entity.Entity p3) {
+        BehaviorProbe.record("net.minecraft.block.BlockBush.func_180634_a", "func_180634_a(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.state.IBlockState,net.minecraft.entity.Entity)");
     }
 
     public void func_180650_b(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.state.IBlockState p2, java.util.Random p3) {
+        BehaviorProbe.record("net.minecraft.block.BlockBush.func_180650_b", "func_180650_b(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.state.IBlockState,java.util.Random)");
     }
 
     public void func_180657_a(net.minecraft.world.World p0, net.minecraft.entity.player.EntityPlayer p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.state.IBlockState p3, net.minecraft.tileentity.TileEntity p4, net.minecraft.item.ItemStack p5) {
+        BehaviorProbe.record("net.minecraft.block.BlockBush.func_180657_a", "func_180657_a(net.minecraft.world.World,net.minecraft.entity.player.EntityPlayer,net.minecraft.util.math.BlockPos,net.minecraft.block.state.IBlockState,net.minecraft.tileentity.TileEntity,net.minecraft.item.ItemStack)");
     }
 
     public void func_189540_a(net.minecraft.block.state.IBlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.Block p3, net.minecraft.util.math.BlockPos p4) {
+        BehaviorProbe.record("net.minecraft.block.BlockBush.func_189540_a", "func_189540_a(net.minecraft.block.state.IBlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.Block,net.minecraft.util.math.BlockPos)");
     }
 }

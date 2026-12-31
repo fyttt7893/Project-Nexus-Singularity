@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.world.level.levelgen.feature.stateproviders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStateProvider {
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static com.mojang.serialization.Codec f_68747_ = null;
 
     public net.minecraft.world.level.block.state.BlockState getState(net.minecraft.util.RandomSource p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.getState", "getState(net.minecraft.util.RandomSource,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_213972_(net.minecraft.util.RandomSource p0, net.minecraft.core.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider.m_213972_", "m_213972_(net.minecraft.util.RandomSource,net.minecraft.core.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WitherSkeleton {
 
     public net.minecraft.world.entity.Mob convertTo(net.minecraft.world.entity.EntityType p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.WitherSkeleton.convertTo", "convertTo(net.minecraft.world.entity.EntityType,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Mob.class);
     }
 }

@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package org.bukkit.scheduler;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BukkitRunnable {
 
     public BukkitRunnable() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.scheduler.BukkitRunnable.<init>", "<init>()");
     }
 }

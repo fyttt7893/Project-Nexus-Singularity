@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.resources.language;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LanguageManager {
 
     public java.lang.String getSelected() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.language.LanguageManager.getSelected", "getSelected()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String m_264236_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.language.LanguageManager.m_264236_", "m_264236_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.event.tick;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerTickEvent$Post {
 
     public net.minecraft.world.entity.player.Player getEntity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.tick.PlayerTickEvent$Post.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagInt {
 
     public net.minecraft.server.v1_16_R3.NBTTagInt a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.NBTTagInt.a", "a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.NBTTagInt.class);
     }
 
     public int asInt() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.NBTTagInt.asInt", "asInt()");
         return 0;
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FriendlyByteBufUtil {
 
     public byte[] writeCustomData(java.util.function.Consumer p0, net.minecraft.core.RegistryAccess p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.FriendlyByteBufUtil.writeCustomData", "writeCustomData(java.util.function.Consumer,net.minecraft.core.RegistryAccess)");
+        return BehaviorProbe.typedDefault(byte[].class);
     }
 }

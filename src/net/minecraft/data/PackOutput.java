@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PackOutput {
 
     public net.minecraft.data.PackOutput$PathProvider createPathProvider(net.minecraft.data.PackOutput$Target p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.PackOutput.createPathProvider", "createPathProvider(net.minecraft.data.PackOutput$Target,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.PackOutput$PathProvider.class);
     }
 
     public java.nio.file.Path getOutputFolder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.PackOutput.getOutputFolder", "getOutputFolder()");
+        return BehaviorProbe.typedDefault(java.nio.file.Path.class);
     }
 
     public java.nio.file.Path m_245114_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.PackOutput.m_245114_", "m_245114_()");
+        return BehaviorProbe.typedDefault(java.nio.file.Path.class);
     }
 
     public net.minecraft.data.PackOutput$PathProvider m_245269_(net.minecraft.data.PackOutput$Target p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.data.PackOutput.m_245269_", "m_245269_(net.minecraft.data.PackOutput$Target,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.data.PackOutput$PathProvider.class);
     }
 }

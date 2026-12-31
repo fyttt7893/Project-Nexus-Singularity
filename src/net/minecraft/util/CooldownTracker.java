@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CooldownTracker {
 
     public boolean func_185141_a(net.minecraft.item.Item p0) {
+        BehaviorProbe.record("net.minecraft.util.CooldownTracker.func_185141_a", "func_185141_a(net.minecraft.item.Item)");
         return false;
     }
 
     public float func_185143_a(net.minecraft.item.Item p0, float p1) {
+        BehaviorProbe.record("net.minecraft.util.CooldownTracker.func_185143_a", "func_185143_a(net.minecraft.item.Item,float)");
         return 0.0f;
     }
 
     public void func_185145_a(net.minecraft.item.Item p0, int p1) {
+        BehaviorProbe.record("net.minecraft.util.CooldownTracker.func_185145_a", "func_185145_a(net.minecraft.item.Item,int)");
     }
 }

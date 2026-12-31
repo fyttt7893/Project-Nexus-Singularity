@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GraphicsStatus {
 
     public static net.minecraft.client.GraphicsStatus FABULOUS = null;
 
     public int getId() {
+        BehaviorProbe.record("net.minecraft.client.GraphicsStatus.getId", "getId()");
         return 0;
     }
 
     public int m_35965_() {
+        BehaviorProbe.record("net.minecraft.client.GraphicsStatus.m_35965_", "m_35965_()");
         return 0;
     }
 }

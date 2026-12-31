@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentType$Builder {
 
     public net.minecraft.core.component.DataComponentType build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentType$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentType.class);
     }
 
     public net.minecraft.core.component.DataComponentType$Builder cacheEncoding() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentType$Builder.cacheEncoding", "cacheEncoding()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentType$Builder.class);
     }
 
     public net.minecraft.core.component.DataComponentType$Builder networkSynchronized(net.minecraft.network.codec.StreamCodec p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentType$Builder.networkSynchronized", "networkSynchronized(net.minecraft.network.codec.StreamCodec)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentType$Builder.class);
     }
 
     public net.minecraft.core.component.DataComponentType$Builder persistent(com.mojang.serialization.Codec p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentType$Builder.persistent", "persistent(com.mojang.serialization.Codec)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentType$Builder.class);
     }
 }

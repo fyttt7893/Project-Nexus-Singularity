@@ -2,44 +2,55 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=2)
 package net.neoforged.neoforge.fluids.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidIngredient {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static com.mojang.serialization.MapCodec MAP_CODEC_NONEMPTY = null;
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient empty() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.empty", "empty()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.FluidStack[] getStacks() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.getStacks", "getStacks()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.FluidStack[].class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredientType getType() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredientType.class);
     }
 
     public boolean hasNoFluids() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.hasNoFluids", "hasNoFluids()");
         return false;
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public boolean isSimple() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.isSimple", "isSimple()");
         return false;
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient of(net.minecraft.world.level.material.Fluid[] p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.of", "of(net.minecraft.world.level.material.Fluid[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient single(net.minecraft.core.Holder p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.single", "single(net.minecraft.core.Holder)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public boolean test(net.neoforged.neoforge.fluids.FluidStack p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.FluidIngredient.test", "test(net.neoforged.neoforge.fluids.FluidStack)");
         return false;
     }
 }

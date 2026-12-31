@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Session {
 
     public java.lang.String func_111285_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Session.func_111285_a", "func_111285_a()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String func_148255_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.Session.func_148255_b", "func_148255_b()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

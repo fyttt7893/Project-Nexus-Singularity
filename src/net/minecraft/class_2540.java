@@ -2,64 +2,80 @@
 // 判定: class (kind=2, ctors=1, methods=13, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2540 {
 
     public class_2540(io.netty.buffer.ByteBuf p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2540.<init>", "<init>(io.netty.buffer.ByteBuf)");
     }
 
     public class_2540() {
+        BehaviorProbe.record("net.minecraft.class_2540.<init>", "<init>()");
     }
 
     public io.netty.buffer.ByteBuf copy() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.copy", "copy()");
+        return BehaviorProbe.typedDefault(io.netty.buffer.ByteBuf.class);
     }
 
     public net.minecraft.class_2540 method_10794(net.minecraft.class_2487 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.method_10794", "method_10794(net.minecraft.class_2487)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2540.class);
     }
 
     public net.minecraft.class_2487 method_10798() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.method_10798", "method_10798()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2487.class);
     }
 
     public java.lang.String method_10800(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.method_10800", "method_10800(int)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.class_2540 method_10804(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.method_10804", "method_10804(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2540.class);
     }
 
     public net.minecraft.class_2540 method_10814(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.method_10814", "method_10814(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2540.class);
     }
 
     public int method_10815(int p0) {
+        BehaviorProbe.record("net.minecraft.class_2540.method_10815", "method_10815(int)");
         return 0;
     }
 
     public int method_10816() {
+        BehaviorProbe.record("net.minecraft.class_2540.method_10816", "method_10816()");
         return 0;
     }
 
     public io.netty.buffer.ByteBuf readBytes(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.readBytes", "readBytes(int)");
+        return BehaviorProbe.typedDefault(io.netty.buffer.ByteBuf.class);
     }
 
     public int readInt() {
+        BehaviorProbe.record("net.minecraft.class_2540.readInt", "readInt()");
         return 0;
     }
 
     public io.netty.buffer.ByteBuf readSlice(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.readSlice", "readSlice(int)");
+        return BehaviorProbe.typedDefault(io.netty.buffer.ByteBuf.class);
     }
 
     public int readableBytes() {
+        BehaviorProbe.record("net.minecraft.class_2540.readableBytes", "readableBytes()");
         return 0;
     }
 
     public io.netty.buffer.ByteBuf writeInt(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2540.writeInt", "writeInt(int)");
+        return BehaviorProbe.typedDefault(io.netty.buffer.ByteBuf.class);
     }
 }

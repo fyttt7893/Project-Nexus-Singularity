@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.storage;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldInfo {
 
     public net.minecraft.world.WorldType func_76067_t() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.storage.WorldInfo.func_76067_t", "func_76067_t()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.WorldType.class);
     }
 
     public java.lang.String func_82571_y() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.storage.WorldInfo.func_82571_y", "func_82571_y()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public long func_82573_f() {
+        BehaviorProbe.record("net.minecraft.world.storage.WorldInfo.func_82573_f", "func_82573_f()");
         return 0L;
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterKeyMappingsEvent {
 
     public void register(net.minecraft.client.KeyMapping p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent.register", "register(net.minecraft.client.KeyMapping)");
     }
 }

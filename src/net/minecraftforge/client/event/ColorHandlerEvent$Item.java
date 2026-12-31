@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ColorHandlerEvent$Item {
 
     public net.minecraft.client.renderer.color.BlockColors getBlockColors() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ColorHandlerEvent$Item.getBlockColors", "getBlockColors()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.color.BlockColors.class);
     }
 
     public net.minecraft.client.renderer.color.ItemColors getItemColors() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ColorHandlerEvent$Item.getItemColors", "getItemColors()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.color.ItemColors.class);
     }
 }

@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRenderersEvent$RegisterRenderers {
 
     public void registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType p0, net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterRenderers.registerBlockEntityRenderer", "registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType,net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider)");
     }
 
     public void registerEntityRenderer(net.minecraft.world.entity.EntityType p0, net.minecraft.client.renderer.entity.EntityRendererProvider p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.EntityRenderersEvent$RegisterRenderers.registerEntityRenderer", "registerEntityRenderer(net.minecraft.world.entity.EntityType,net.minecraft.client.renderer.entity.EntityRendererProvider)");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySenses {
 
     public boolean func_75522_a(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntitySenses.func_75522_a", "func_75522_a(net.minecraft.entity.Entity)");
         return false;
     }
 }

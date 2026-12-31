@@ -1,5 +1,7 @@
 package net.neoforged.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.function.Supplier;
 
 /** NeoForge ModLoadingContext（内核 API 面）。 */
@@ -16,6 +18,6 @@ public final class ModLoadingContext {
 
     public void registerExtensionPoint(Class<? extends IExtensionPoint> point,
             Supplier<?> extension) {
-        // 扩展点注册记录
+        BehaviorProbe.record("net.neoforged.fml.ModLoadingContext.registerExtensionPoint", "registerExtensionPoint(Class,Supplier)");
     }
 }

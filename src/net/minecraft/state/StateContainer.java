@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StateContainer {
 
     public net.minecraft.state.StateHolder func_177621_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.StateContainer.func_177621_b", "func_177621_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.state.StateHolder.class);
     }
 }

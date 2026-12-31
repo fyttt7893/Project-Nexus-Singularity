@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.inventory.container;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Container {
 
     public Container(net.minecraft.inventory.container.ContainerType p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.inventory.container.Container.<init>", "<init>(net.minecraft.inventory.container.ContainerType,int)");
     }
 
     public Container() {
+        BehaviorProbe.record("net.minecraft.inventory.container.Container.<init>", "<init>()");
     }
 }

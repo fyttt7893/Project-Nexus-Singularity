@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CropsBlock {
 
     public boolean func_185525_y(net.minecraft.block.BlockState p0) {
+        BehaviorProbe.record("net.minecraft.block.CropsBlock.func_185525_y", "func_185525_y(net.minecraft.block.BlockState)");
         return false;
     }
 
     public net.minecraft.block.BlockState func_185528_e(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.CropsBlock.func_185528_e", "func_185528_e(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 }

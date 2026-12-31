@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.event.entity.living;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingIncomingDamageEvent {
 
-    public net.neoforged.neoforge.common.damagesource.DamageContainer getContainer() {
-        return null;
+    public float getAmount() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.getAmount", "getAmount()");
+        return 0.0f;
     }
 
-    public net.minecraft.world.entity.LivingEntity getEntity() {
-        return null;
+    public net.neoforged.neoforge.common.damagesource.DamageContainer getContainer() {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.getContainer", "getContainer()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.damagesource.DamageContainer.class);
     }
 
     public net.minecraft.world.damagesource.DamageSource getSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.getSource", "getSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.damagesource.DamageSource.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.setCanceled", "setCanceled(boolean)");
     }
 }

@@ -2,17 +2,22 @@
 // 判定: interface (kind=1, ctors=0, methods=3, fields=0)
 package org.bukkit.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface AnvilInventory {
 
     default org.bukkit.inventory.ItemStack[] getContents() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.AnvilInventory.getContents", "getContents()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack[].class);
     }
 
     default int getSize() {
+        BehaviorProbe.record("org.bukkit.inventory.AnvilInventory.getSize", "getSize()");
         return 0;
     }
 
     default org.bukkit.event.inventory.InventoryType getType() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.AnvilInventory.getType", "getType()");
+        return BehaviorProbe.typedDefault(org.bukkit.event.inventory.InventoryType.class);
     }
 }

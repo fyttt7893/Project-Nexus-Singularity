@@ -2,46 +2,57 @@
 // 判定: class (kind=2, ctors=3, methods=8, fields=0)
 package net.minecraft.client.renderer.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelRenderer {
 
     public ModelRenderer(int p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.<init>", "<init>(int,int,int,int)");
     }
 
     public ModelRenderer(net.minecraft.client.renderer.model.Model p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.<init>", "<init>(net.minecraft.client.renderer.model.Model)");
     }
 
     public ModelRenderer(net.minecraft.client.renderer.model.Model p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.<init>", "<init>(net.minecraft.client.renderer.model.Model,int,int)");
     }
 
     public ModelRenderer() {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.<init>", "<init>()");
     }
 
     public net.minecraft.client.renderer.model.ModelRenderer func_228300_a_(float p0, float p1, float p2, float p3, float p4, float p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_228300_a_", "func_228300_a_(float,float,float,float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.ModelRenderer.class);
     }
 
     public void func_228301_a_(float p0, float p1, float p2, float p3, float p4, float p5, float p6) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_228301_a_", "func_228301_a_(float,float,float,float,float,float,float)");
     }
 
     public void func_228306_a_(com.mojang.blaze3d.matrix.MatrixStack$Entry p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, int p2, int p3, float p4, float p5, float p6, float p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_228306_a_", "func_228306_a_(com.mojang.blaze3d.matrix.MatrixStack$Entry,com.mojang.blaze3d.vertex.IVertexBuilder,int,int,float,float,float,float)");
     }
 
     public void func_228307_a_(com.mojang.blaze3d.matrix.MatrixStack p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_228307_a_", "func_228307_a_(com.mojang.blaze3d.matrix.MatrixStack)");
     }
 
     public void func_228309_a_(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, int p2, int p3, float p4, float p5, float p6, float p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_228309_a_", "func_228309_a_(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,int,int,float,float,float,float)");
     }
 
     public net.minecraft.client.renderer.model.ModelRenderer func_78784_a(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_78784_a", "func_78784_a(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.ModelRenderer.class);
     }
 
     public void func_78792_a(net.minecraft.client.renderer.model.ModelRenderer p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_78792_a", "func_78792_a(net.minecraft.client.renderer.model.ModelRenderer)");
     }
 
     public void func_78793_a(float p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.model.ModelRenderer.func_78793_a", "func_78793_a(float,float,float)");
     }
 }

@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraftforge.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayMessages$SpawnEntity {
 
     public double getPosX() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getPosX", "getPosX()");
         return 0.0d;
     }
 
     public double getPosY() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getPosY", "getPosY()");
         return 0.0d;
     }
 
     public double getPosZ() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getPosZ", "getPosZ()");
         return 0.0d;
     }
 
     public int getVelX() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getVelX", "getVelX()");
         return 0;
     }
 
     public int getVelY() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getVelY", "getVelY()");
         return 0;
     }
 
     public int getVelZ() {
+        BehaviorProbe.record("net.minecraftforge.network.PlayMessages$SpawnEntity.getVelZ", "getVelZ()");
         return 0;
     }
 }

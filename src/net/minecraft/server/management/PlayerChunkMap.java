@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.management;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerChunkMap {
 
     public net.minecraft.server.management.PlayerChunkMapEntry func_187301_b(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.management.PlayerChunkMap.func_187301_b", "func_187301_b(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.management.PlayerChunkMapEntry.class);
     }
 }

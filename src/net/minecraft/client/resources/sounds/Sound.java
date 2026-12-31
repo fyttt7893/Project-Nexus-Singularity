@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.resources.sounds;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Sound {
 
     public int getAttenuationDistance() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.Sound.getAttenuationDistance", "getAttenuationDistance()");
         return 0;
     }
 
     public int m_119798_() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.Sound.m_119798_", "m_119798_()");
         return 0;
     }
 }

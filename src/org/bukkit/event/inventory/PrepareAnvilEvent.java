@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PrepareAnvilEvent {
 
     public org.bukkit.inventory.AnvilInventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.PrepareAnvilEvent.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.AnvilInventory.class);
     }
 
     public void setResult(org.bukkit.inventory.ItemStack p0) {
+        BehaviorProbe.record("org.bukkit.event.inventory.PrepareAnvilEvent.setResult", "setResult(org.bukkit.inventory.ItemStack)");
     }
 }

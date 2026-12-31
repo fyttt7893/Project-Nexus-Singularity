@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SheepEntity {
 
     public net.minecraft.item.DyeColor func_175509_cj() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.passive.SheepEntity.func_175509_cj", "func_175509_cj()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.DyeColor.class);
     }
 
     public boolean func_70631_g_() {
+        BehaviorProbe.record("net.minecraft.entity.passive.SheepEntity.func_70631_g_", "func_70631_g_()");
         return false;
     }
 
     public boolean func_70892_o() {
+        BehaviorProbe.record("net.minecraft.entity.passive.SheepEntity.func_70892_o", "func_70892_o()");
         return false;
     }
 }

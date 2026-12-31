@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MouseHelper {
 
     public void func_198032_j() {
+        BehaviorProbe.record("net.minecraft.client.MouseHelper.func_198032_j", "func_198032_j()");
     }
 
     public void func_198034_i() {
+        BehaviorProbe.record("net.minecraft.client.MouseHelper.func_198034_i", "func_198034_i()");
     }
 }

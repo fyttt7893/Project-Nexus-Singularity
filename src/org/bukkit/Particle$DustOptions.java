@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package org.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Particle$DustOptions {
 
     public Particle$DustOptions(org.bukkit.Color p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.Particle$DustOptions.<init>", "<init>(org.bukkit.Color,float)");
     }
 
     public Particle$DustOptions() {
+        BehaviorProbe.record("org.bukkit.Particle$DustOptions.<init>", "<init>()");
     }
 }

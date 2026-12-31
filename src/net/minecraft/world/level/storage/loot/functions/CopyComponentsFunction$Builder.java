@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.storage.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CopyComponentsFunction$Builder {
 
     public net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$Builder include(net.minecraft.core.component.DataComponentType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$Builder.include", "include(net.minecraft.core.component.DataComponentType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction$Builder.class);
     }
 }

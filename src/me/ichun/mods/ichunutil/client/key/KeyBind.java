@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.key;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyBind {
 
     public KeyBind(net.minecraft.client.settings.KeyBinding p0, java.util.function.Consumer p1, java.util.function.Consumer p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.key.KeyBind.<init>", "<init>(net.minecraft.client.settings.KeyBinding,java.util.function.Consumer,java.util.function.Consumer)");
     }
 
     public KeyBind() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.key.KeyBind.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.key.KeyBind setHoldable() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.key.KeyBind.setHoldable", "setHoldable()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.key.KeyBind.class);
     }
 }

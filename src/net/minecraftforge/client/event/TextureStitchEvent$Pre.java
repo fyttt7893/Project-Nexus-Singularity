@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TextureStitchEvent$Pre {
 
     public net.minecraft.client.renderer.texture.AtlasTexture getMap() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.TextureStitchEvent$Pre.getMap", "getMap()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.AtlasTexture.class);
     }
 }

@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraftforge.items.wrapper;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RecipeWrapper {
 
     public RecipeWrapper(net.minecraftforge.items.IItemHandlerModifiable p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RecipeWrapper.<init>", "<init>(net.minecraftforge.items.IItemHandlerModifiable)");
     }
 
     public RecipeWrapper() {
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RecipeWrapper.<init>", "<init>()");
     }
 
     public void m_6836_(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RecipeWrapper.m_6836_", "m_6836_(int,net.minecraft.world.item.ItemStack)");
     }
 
     public boolean m_7983_() {
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RecipeWrapper.m_7983_", "m_7983_()");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack m_8020_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.items.wrapper.RecipeWrapper.m_8020_", "m_8020_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

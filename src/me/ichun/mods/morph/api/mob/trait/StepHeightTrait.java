@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.api.mob.trait;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StepHeightTrait {
 
     public StepHeightTrait() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.StepHeightTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.morph.api.mob.trait.StepHeightTrait copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.StepHeightTrait.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.StepHeightTrait.class);
     }
 
     public void setStepHeight(double p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.StepHeightTrait.setStepHeight", "setStepHeight(double)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.StepHeightTrait p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.StepHeightTrait.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.StepHeightTrait,float)");
     }
 }

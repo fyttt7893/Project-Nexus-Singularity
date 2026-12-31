@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_15_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagString {
 
     public net.minecraft.server.v1_15_R1.NBTTagString a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_15_R1.NBTTagString.a", "a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_15_R1.NBTTagString.class);
     }
 }

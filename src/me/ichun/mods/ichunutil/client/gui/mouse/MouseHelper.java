@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package me.ichun.mods.ichunutil.client.gui.mouse;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MouseHelper {
 
     public double getMouseDistanceFromCenter(net.minecraft.client.MainWindow p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.mouse.MouseHelper.getMouseDistanceFromCenter", "getMouseDistanceFromCenter(net.minecraft.client.MainWindow)");
         return 0.0d;
     }
 
     public int getSelectedIndex(int p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.mouse.MouseHelper.getSelectedIndex", "getSelectedIndex(int)");
         return 0;
     }
 }

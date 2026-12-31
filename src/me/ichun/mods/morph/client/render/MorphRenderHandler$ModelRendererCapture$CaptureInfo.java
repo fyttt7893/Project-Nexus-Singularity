@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.client.render;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphRenderHandler$ModelRendererCapture$CaptureInfo {
 
     public MorphRenderHandler$ModelRendererCapture$CaptureInfo(com.mojang.blaze3d.matrix.MatrixStack$Entry p0, me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo.<init>", "<init>(com.mojang.blaze3d.matrix.MatrixStack$Entry,me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo$ModelPart)");
     }
 
     public MorphRenderHandler$ModelRendererCapture$CaptureInfo() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo.<init>", "<init>()");
     }
 
     public void createAndRender(com.mojang.blaze3d.matrix.MatrixStack p0, com.mojang.blaze3d.vertex.IVertexBuilder p1, int p2, int p3, float p4, float p5, float p6, float p7) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.render.MorphRenderHandler$ModelRendererCapture$CaptureInfo.createAndRender", "createAndRender(com.mojang.blaze3d.matrix.MatrixStack,com.mojang.blaze3d.vertex.IVertexBuilder,int,int,float,float,float,float)");
     }
 }

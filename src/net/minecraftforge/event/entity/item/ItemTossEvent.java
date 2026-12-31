@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemTossEvent {
 
     public net.minecraft.world.entity.item.ItemEntity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.item.ItemTossEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.item.ItemEntity.class);
     }
 
     public net.minecraft.world.entity.player.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.item.ItemTossEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.item.ItemTossEvent.setCanceled", "setCanceled(boolean)");
     }
 }

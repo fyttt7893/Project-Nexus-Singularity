@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.neoforged.neoforge.fluids.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentFluidIngredient {
 
     public boolean isStrict() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient.isStrict", "isStrict()");
         return false;
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient of(boolean p0, net.minecraft.core.component.DataComponentMap p1, net.minecraft.core.Holder[] p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient.of", "of(boolean,net.minecraft.core.component.DataComponentMap,net.minecraft.core.Holder[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient of(boolean p0, net.minecraft.core.component.DataComponentPredicate p1, net.minecraft.core.Holder[] p2) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient.of", "of(boolean,net.minecraft.core.component.DataComponentPredicate,net.minecraft.core.Holder[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 
     public net.neoforged.neoforge.fluids.crafting.FluidIngredient of(boolean p0, net.neoforged.neoforge.fluids.FluidStack p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.crafting.DataComponentFluidIngredient.of", "of(boolean,net.neoforged.neoforge.fluids.FluidStack)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.fluids.crafting.FluidIngredient.class);
     }
 }

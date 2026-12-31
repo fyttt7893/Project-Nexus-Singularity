@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.storage.loot.providers.number;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConstantValue {
 
     public net.minecraft.world.level.storage.loot.providers.number.ConstantValue exactly(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly", "exactly(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.class);
     }
 
     public net.minecraft.world.level.storage.loot.providers.number.ConstantValue m_165692_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.storage.loot.providers.number.ConstantValue.m_165692_", "m_165692_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.class);
     }
 }

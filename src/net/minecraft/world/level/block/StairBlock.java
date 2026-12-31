@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=6)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StairBlock {
 
     public static net.minecraft.world.level.block.state.properties.DirectionProperty FACING = null;
@@ -12,13 +14,14 @@ public class StairBlock {
     public static net.minecraft.world.level.block.state.properties.EnumProperty f_56843_ = null;
 
     public StairBlock(java.util.function.Supplier p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.StairBlock.<init>", "<init>(java.util.function.Supplier,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public StairBlock(net.minecraft.world.level.block.state.BlockState p0, net.minecraft.world.level.block.state.BlockBehaviour$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.StairBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public StairBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.StairBlock.<init>", "<init>()");
     }
 }

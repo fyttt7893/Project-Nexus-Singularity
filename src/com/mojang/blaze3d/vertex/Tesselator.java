@@ -2,24 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package com.mojang.blaze3d.vertex;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tesselator {
 
     public com.mojang.blaze3d.vertex.BufferBuilder begin(com.mojang.blaze3d.vertex.VertexFormat$Mode p0, com.mojang.blaze3d.vertex.VertexFormat p1) {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.Tesselator.begin", "begin(com.mojang.blaze3d.vertex.VertexFormat$Mode,com.mojang.blaze3d.vertex.VertexFormat)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.BufferBuilder.class);
     }
 
     public com.mojang.blaze3d.vertex.Tesselator getInstance() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.Tesselator.getInstance", "getInstance()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.Tesselator.class);
     }
 
     public com.mojang.blaze3d.vertex.Tesselator m_85913_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.Tesselator.m_85913_", "m_85913_()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.Tesselator.class);
     }
 
     public void m_85914_() {
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.Tesselator.m_85914_", "m_85914_()");
     }
 
     public com.mojang.blaze3d.vertex.BufferBuilder m_85915_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.vertex.Tesselator.m_85915_", "m_85915_()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.BufferBuilder.class);
     }
 }

@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LivingEntity$Fallsounds {
 
     public LivingEntity$Fallsounds(net.minecraft.sounds.SoundEvent p0, net.minecraft.sounds.SoundEvent p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.LivingEntity$Fallsounds.<init>", "<init>(net.minecraft.sounds.SoundEvent,net.minecraft.sounds.SoundEvent)");
     }
 
     public LivingEntity$Fallsounds() {
+        BehaviorProbe.record("net.minecraft.world.entity.LivingEntity$Fallsounds.<init>", "<init>()");
     }
 
     public net.minecraft.sounds.SoundEvent big() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.LivingEntity$Fallsounds.big", "big()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 
     public net.minecraft.sounds.SoundEvent small() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.LivingEntity$Fallsounds.small", "small()");
+        return BehaviorProbe.typedDefault(net.minecraft.sounds.SoundEvent.class);
     }
 }

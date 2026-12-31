@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.math.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VoxelShape {
 
     public net.minecraft.util.math.shapes.VoxelShape func_197753_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.VoxelShape.func_197753_c", "func_197753_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.VoxelShape.class);
     }
 }

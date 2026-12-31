@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ComparatorBlockEntity {
 
     public int getOutputSignal() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ComparatorBlockEntity.getOutputSignal", "getOutputSignal()");
         return 0;
     }
 
     public int m_59182_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.ComparatorBlockEntity.m_59182_", "m_59182_()");
         return 0;
     }
 }

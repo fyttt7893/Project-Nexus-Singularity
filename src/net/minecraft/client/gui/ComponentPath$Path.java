@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ComponentPath$Path {
 
     public net.minecraft.client.gui.ComponentPath childPath() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.ComponentPath$Path.childPath", "childPath()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.ComponentPath.class);
     }
 
     public net.minecraft.client.gui.components.events.ContainerEventHandler component() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.gui.ComponentPath$Path.component", "component()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.components.events.ContainerEventHandler.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomeDictionary {
 
     public void addTypes(net.minecraft.world.biome.Biome p0, net.minecraftforge.common.BiomeDictionary$Type[] p1) {
+        BehaviorProbe.record("net.minecraftforge.common.BiomeDictionary.addTypes", "addTypes(net.minecraft.world.biome.Biome,net.minecraftforge.common.BiomeDictionary$Type[])");
     }
 }

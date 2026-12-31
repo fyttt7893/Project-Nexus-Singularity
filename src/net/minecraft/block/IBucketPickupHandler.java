@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IBucketPickupHandler {
 
     public net.minecraft.fluid.Fluid func_204508_a(net.minecraft.world.IWorld p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.BlockState p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.IBucketPickupHandler.func_204508_a", "func_204508_a(net.minecraft.world.IWorld,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.fluid.Fluid.class);
     }
 }

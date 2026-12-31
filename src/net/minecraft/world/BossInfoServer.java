@@ -2,28 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BossInfoServer {
 
     public BossInfoServer(net.minecraft.util.text.ITextComponent p0, net.minecraft.world.BossInfo$Color p1, net.minecraft.world.BossInfo$Overlay p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.<init>", "<init>(net.minecraft.util.text.ITextComponent,net.minecraft.world.BossInfo$Color,net.minecraft.world.BossInfo$Overlay)");
     }
 
     public BossInfoServer() {
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.<init>", "<init>()");
     }
 
     public void func_186735_a(float p0) {
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.func_186735_a", "func_186735_a(float)");
     }
 
     public void func_186739_a(net.minecraft.util.text.ITextComponent p0) {
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.func_186739_a", "func_186739_a(net.minecraft.util.text.ITextComponent)");
     }
 
     public net.minecraft.world.BossInfo func_186741_a(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.func_186741_a", "func_186741_a(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.BossInfo.class);
     }
 
     public void func_186760_a(net.minecraft.entity.player.EntityPlayerMP p0) {
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.func_186760_a", "func_186760_a(net.minecraft.entity.player.EntityPlayerMP)");
     }
 
     public void func_186761_b(net.minecraft.entity.player.EntityPlayerMP p0) {
+        BehaviorProbe.record("net.minecraft.world.BossInfoServer.func_186761_b", "func_186761_b(net.minecraft.entity.player.EntityPlayerMP)");
     }
 }

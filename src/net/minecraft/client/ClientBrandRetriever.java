@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientBrandRetriever {
 
     public java.lang.String getClientModName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.ClientBrandRetriever.getClientModName", "getClientModName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

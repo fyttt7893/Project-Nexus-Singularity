@@ -2,41 +2,53 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModifiableAttributeInstance {
 
     public net.minecraft.entity.ai.attributes.Attribute func_111123_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_111123_a", "func_111123_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.Attribute.class);
     }
 
     public void func_111124_b(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_111124_b", "func_111124_b(net.minecraft.entity.ai.attributes.AttributeModifier)");
     }
 
     public double func_111125_b() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_111125_b", "func_111125_b()");
         return 0.0d;
     }
 
     public double func_111126_e() {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_111126_e", "func_111126_e()");
         return 0.0d;
     }
 
     public net.minecraft.entity.ai.attributes.AttributeModifier func_111127_a(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_111127_a", "func_111127_a(java.util.UUID)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.AttributeModifier.class);
     }
 
     public boolean func_180374_a(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_180374_a", "func_180374_a(net.minecraft.entity.ai.attributes.AttributeModifier)");
         return false;
     }
 
     public void func_188479_b(java.util.UUID p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_188479_b", "func_188479_b(java.util.UUID)");
     }
 
     public void func_233767_b_(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_233767_b_", "func_233767_b_(net.minecraft.entity.ai.attributes.AttributeModifier)");
     }
 
     public void func_233769_c_(net.minecraft.entity.ai.attributes.AttributeModifier p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_233769_c_", "func_233769_c_(net.minecraft.entity.ai.attributes.AttributeModifier)");
     }
 
     public boolean func_233770_c_(java.util.UUID p0) {
+        BehaviorProbe.record("net.minecraft.entity.ai.attributes.ModifiableAttributeInstance.func_233770_c_", "func_233770_c_(java.util.UUID)");
         return false;
     }
 }

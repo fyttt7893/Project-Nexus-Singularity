@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LootTableProvider {
 
     public LootTableProvider(net.minecraft.data.DataGenerator p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.LootTableProvider.<init>", "<init>(net.minecraft.data.DataGenerator)");
     }
 
     public LootTableProvider() {
+        BehaviorProbe.record("net.minecraft.data.LootTableProvider.<init>", "<init>()");
     }
 }

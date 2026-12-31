@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package com.mojang.math;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OctahedralGroup {
 
     public net.minecraft.core.FrontAndTop rotate(net.minecraft.core.FrontAndTop p0) {
-        return null;
+        BehaviorProbe.record("com.mojang.math.OctahedralGroup.rotate", "rotate(net.minecraft.core.FrontAndTop)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.FrontAndTop.class);
     }
 }

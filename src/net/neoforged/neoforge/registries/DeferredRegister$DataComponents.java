@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.registries;
 
-public class DeferredRegister$DataComponents extends net.neoforged.neoforge.registries.DeferredRegister {
+import nexus.runtime.BehaviorProbe;
+
+public class DeferredRegister$DataComponents {
 
     public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String p0, java.util.function.Supplier p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister$DataComponents.register", "register(java.lang.String,java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.registries.DeferredHolder.class);
     }
 
     public void register(net.neoforged.bus.api.IEventBus p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister$DataComponents.register", "register(net.neoforged.bus.api.IEventBus)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BundleItem {
 
     public int m_150763_(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.item.BundleItem.m_150763_", "m_150763_(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack)");
         return 0;
     }
 
     public java.util.Optional m_150780_(net.minecraft.world.item.ItemStack p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.BundleItem.m_150780_", "m_150780_(net.minecraft.world.item.ItemStack)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

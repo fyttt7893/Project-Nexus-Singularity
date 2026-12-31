@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.client.gui.screens.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PageButton {
 
     public PageButton(int p0, int p1, boolean p2, net.minecraft.client.gui.components.Button$OnPress p3, boolean p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.PageButton.<init>", "<init>(int,int,boolean,net.minecraft.client.gui.components.Button$OnPress,boolean)");
     }
 
     public PageButton() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.PageButton.<init>", "<init>()");
     }
 
     public void m_5691_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.PageButton.m_5691_", "m_5691_()");
     }
 
     public void onPress() {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.PageButton.onPress", "onPress()");
     }
 }

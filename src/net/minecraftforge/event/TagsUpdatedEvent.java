@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TagsUpdatedEvent {
 
     public net.minecraft.core.RegistryAccess getRegistryAccess() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.TagsUpdatedEvent.getRegistryAccess", "getRegistryAccess()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.RegistryAccess.class);
     }
 
     public net.minecraftforge.event.TagsUpdatedEvent$UpdateCause getUpdateCause() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.TagsUpdatedEvent.getUpdateCause", "getUpdateCause()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.event.TagsUpdatedEvent$UpdateCause.class);
     }
 
     public boolean shouldUpdateStaticData() {
+        BehaviorProbe.record("net.minecraftforge.event.TagsUpdatedEvent.shouldUpdateStaticData", "shouldUpdateStaticData()");
         return false;
     }
 }

@@ -2,51 +2,65 @@
 // 判定: class (kind=2, ctors=1, methods=13, fields=0)
 package me.ichun.mods.morph.api.mob.trait;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Trait {
 
     public Trait() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.<init>", "<init>()");
     }
 
     public void addHooks() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.addHooks", "addHooks()");
     }
 
     public boolean canTransitionTo(me.ichun.mods.morph.api.mob.trait.Trait p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.canTransitionTo", "canTransitionTo(me.ichun.mods.morph.api.mob.trait.Trait)");
         return false;
     }
 
     public int compareTranslatedName(me.ichun.mods.morph.api.mob.trait.Trait p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.compareTranslatedName", "compareTranslatedName(me.ichun.mods.morph.api.mob.trait.Trait)");
         return 0;
     }
 
     public me.ichun.mods.morph.api.mob.trait.Trait copy() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.copy", "copy()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.mob.trait.Trait.class);
     }
 
     public void doTick(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.doTick", "doTick(float)");
     }
 
     public void doTransitionalTick(me.ichun.mods.morph.api.mob.trait.Trait p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.doTransitionalTick", "doTransitionalTick(me.ichun.mods.morph.api.mob.trait.Trait,float)");
     }
 
     public java.lang.String getTranslationKeyRoot() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.getTranslationKeyRoot", "getTranslationKeyRoot()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isAbility() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.isAbility", "isAbility()");
         return false;
     }
 
     public void removeHooks() {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.removeHooks", "removeHooks()");
     }
 
     public void tick(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.tick", "tick(float)");
     }
 
     public void transitionalTick(me.ichun.mods.morph.api.mob.trait.Trait p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.transitionalTick", "transitionalTick(me.ichun.mods.morph.api.mob.trait.Trait,float)");
     }
 
     public java.lang.String translationKeyRootOverride() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.mob.trait.Trait.translationKeyRootOverride", "translationKeyRootOverride()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

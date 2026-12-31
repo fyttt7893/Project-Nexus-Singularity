@@ -2,10 +2,13 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package me.ichun.mods.morph.common.biomass;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BiomassUpgradeHandler {
 
     public static java.util.HashMap BIOMASS_UPGRADES = null;
 
     public void loadBiomassUpgrades() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.biomass.BiomassUpgradeHandler.loadBiomassUpgrades", "loadBiomassUpgrades()");
     }
 }

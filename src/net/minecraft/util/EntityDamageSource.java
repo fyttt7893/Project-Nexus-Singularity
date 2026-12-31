@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityDamageSource {
 
     public EntityDamageSource(java.lang.String p0, net.minecraft.entity.Entity p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.EntityDamageSource.<init>", "<init>(java.lang.String,net.minecraft.entity.Entity)");
     }
 
     public EntityDamageSource() {
+        BehaviorProbe.record("net.minecraft.util.EntityDamageSource.<init>", "<init>()");
     }
 
     public boolean func_180139_w() {
+        BehaviorProbe.record("net.minecraft.util.EntityDamageSource.func_180139_w", "func_180139_w()");
         return false;
     }
 }

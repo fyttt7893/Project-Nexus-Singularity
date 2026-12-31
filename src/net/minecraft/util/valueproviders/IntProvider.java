@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=2)
 package net.minecraft.util.valueproviders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IntProvider {
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static com.mojang.serialization.Codec f_146531_ = null;
 
     public IntProvider() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.valueproviders.IntProvider.<init>", "<init>()");
     }
 
     public int sample(net.minecraft.util.RandomSource p0) {
+        BehaviorProbe.record("net.minecraft.util.valueproviders.IntProvider.sample", "sample(net.minecraft.util.RandomSource)");
         return 0;
     }
 }

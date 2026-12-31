@@ -2,69 +2,87 @@
 // 判定: interface (kind=1, ctors=0, methods=16, fields=0)
 package net.minecraft.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IBlockState {
 
     default net.minecraft.block.state.IBlockState func_177226_a(net.minecraft.block.properties.IProperty p0, java.lang.Comparable p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_177226_a", "func_177226_a(net.minecraft.block.properties.IProperty,java.lang.Comparable)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 
     default java.lang.Comparable func_177229_b(net.minecraft.block.properties.IProperty p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_177229_b", "func_177229_b(net.minecraft.block.properties.IProperty)");
+        return BehaviorProbe.typedDefault(java.lang.Comparable.class);
     }
 
     default net.minecraft.block.Block func_177230_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_177230_c", "func_177230_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.Block.class);
     }
 
     default net.minecraft.block.state.IBlockState func_177231_a(net.minecraft.block.properties.IProperty p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_177231_a", "func_177231_a(net.minecraft.block.properties.IProperty)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 
     default float func_185887_b(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185887_b", "func_185887_b(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
         return 0.0f;
     }
 
     default net.minecraft.util.math.AxisAlignedBB func_185890_d(net.minecraft.world.IBlockAccess p0, net.minecraft.util.math.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185890_d", "func_185890_d(net.minecraft.world.IBlockAccess,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     default net.minecraft.util.math.AxisAlignedBB func_185890_d(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185890_d", "func_185890_d(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     default net.minecraft.block.state.IBlockState func_185899_b(net.minecraft.world.IBlockAccess p0, net.minecraft.util.math.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185899_b", "func_185899_b(net.minecraft.world.IBlockAccess,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 
     default net.minecraft.util.EnumBlockRenderType func_185901_i() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185901_i", "func_185901_i()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumBlockRenderType.class);
     }
 
     default net.minecraft.block.material.Material func_185904_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185904_a", "func_185904_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material.class);
     }
 
     default int func_185906_d() {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185906_d", "func_185906_d()");
         return 0;
     }
 
     default boolean func_185913_b() {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185913_b", "func_185913_b()");
         return false;
     }
 
     default boolean func_185915_l() {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185915_l", "func_185915_l()");
         return false;
     }
 
     default boolean func_185917_h() {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_185917_h", "func_185917_h()");
         return false;
     }
 
     default boolean func_189884_a(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_189884_a", "func_189884_a(net.minecraft.entity.Entity)");
         return false;
     }
 
     default net.minecraft.block.state.BlockFaceShape func_193401_d(net.minecraft.world.IBlockAccess p0, net.minecraft.util.math.BlockPos p1, net.minecraft.util.EnumFacing p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.IBlockState.func_193401_d", "func_193401_d(net.minecraft.world.IBlockAccess,net.minecraft.util.math.BlockPos,net.minecraft.util.EnumFacing)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.BlockFaceShape.class);
     }
 }

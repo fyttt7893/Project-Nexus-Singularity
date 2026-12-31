@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MobSpawnSettings$MobSpawnCost {
 
-    public double f_48385_() {
+    public double charge() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.MobSpawnSettings$MobSpawnCost.charge", "charge()");
         return 0.0d;
     }
 
-    public double f_48386_() {
+    public double energyBudget() {
+        BehaviorProbe.record("net.minecraft.world.level.biome.MobSpawnSettings$MobSpawnCost.energyBudget", "energyBudget()");
         return 0.0d;
     }
 }

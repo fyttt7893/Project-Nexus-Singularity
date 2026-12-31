@@ -2,27 +2,36 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CrudeIncrementalIntIdentityHashBiMap {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public int add(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.add", "add(java.lang.Object)");
         return 0;
     }
 
     public java.lang.Object byId(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.byId", "byId(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 
     public void clear() {
+        __nexus_items.clear();
     }
 
     public void m_13554_() {
+        BehaviorProbe.record("net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.m_13554_", "m_13554_()");
     }
 
     public int m_13569_(java.lang.Object p0) {
+        BehaviorProbe.record("net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.m_13569_", "m_13569_(java.lang.Object)");
         return 0;
     }
 
     public java.lang.Object m_7942_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.CrudeIncrementalIntIdentityHashBiMap.m_7942_", "m_7942_(int)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Atlases {
 
     public net.minecraft.client.renderer.RenderType func_228783_h_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.Atlases.func_228783_h_", "func_228783_h_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType.class);
     }
 }

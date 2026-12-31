@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.world.gen;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IWorldGenerationBaseReader {
 
     default boolean func_217375_a(net.minecraft.util.math.BlockPos p0, java.util.function.Predicate p1) {
+        BehaviorProbe.record("net.minecraft.world.gen.IWorldGenerationBaseReader.func_217375_a", "func_217375_a(net.minecraft.util.math.BlockPos,java.util.function.Predicate)");
         return false;
     }
 }

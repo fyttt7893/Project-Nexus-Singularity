@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStateContainer {
 
     public BlockStateContainer(net.minecraft.block.Block p0, net.minecraft.block.properties.IProperty[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.state.BlockStateContainer.<init>", "<init>(net.minecraft.block.Block,net.minecraft.block.properties.IProperty[])");
     }
 
     public BlockStateContainer() {
+        BehaviorProbe.record("net.minecraft.block.state.BlockStateContainer.<init>", "<init>()");
     }
 
     public net.minecraft.block.state.IBlockState func_177621_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.state.BlockStateContainer.func_177621_b", "func_177621_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.state.IBlockState.class);
     }
 }

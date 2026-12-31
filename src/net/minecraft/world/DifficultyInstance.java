@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DifficultyInstance {
 
     public DifficultyInstance(net.minecraft.world.Difficulty p0, long p1, long p2, float p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.<init>", "<init>(net.minecraft.world.Difficulty,long,long,float)");
     }
 
     public DifficultyInstance() {
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.<init>", "<init>()");
     }
 
     public float getEffectiveDifficulty() {
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.getEffectiveDifficulty", "getEffectiveDifficulty()");
         return 0.0f;
     }
 
     public float getSpecialMultiplier() {
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.getSpecialMultiplier", "getSpecialMultiplier()");
         return 0.0f;
     }
 
     public float m_19056_() {
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.m_19056_", "m_19056_()");
         return 0.0f;
     }
 
     public float m_19057_() {
+        BehaviorProbe.record("net.minecraft.world.DifficultyInstance.m_19057_", "m_19057_()");
         return 0.0f;
     }
 }

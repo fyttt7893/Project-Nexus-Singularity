@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MerchantResultSlot {
 
     public MerchantResultSlot(net.minecraft.world.entity.player.Player p0, net.minecraft.world.item.trading.Merchant p1, net.minecraft.world.inventory.MerchantContainer p2, int p3, int p4, int p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantResultSlot.<init>", "<init>(net.minecraft.world.entity.player.Player,net.minecraft.world.item.trading.Merchant,net.minecraft.world.inventory.MerchantContainer,int,int,int)");
     }
 
     public MerchantResultSlot() {
+        BehaviorProbe.record("net.minecraft.world.inventory.MerchantResultSlot.<init>", "<init>()");
     }
 }

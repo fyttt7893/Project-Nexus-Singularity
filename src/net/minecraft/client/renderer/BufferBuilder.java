@@ -2,38 +2,49 @@
 // 判定: class (kind=2, ctors=0, methods=9, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BufferBuilder {
 
     public void func_178977_d() {
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_178977_d", "func_178977_d()");
     }
 
     public net.minecraft.client.renderer.BufferBuilder func_181662_b(double p0, double p1, double p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181662_b", "func_181662_b(double,double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public net.minecraft.client.renderer.BufferBuilder func_181663_c(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181663_c", "func_181663_c(float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public net.minecraft.client.renderer.BufferBuilder func_181666_a(float p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181666_a", "func_181666_a(float,float,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public void func_181668_a(int p0, net.minecraft.client.renderer.vertex.VertexFormat p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181668_a", "func_181668_a(int,net.minecraft.client.renderer.vertex.VertexFormat)");
     }
 
     public net.minecraft.client.renderer.BufferBuilder func_181669_b(int p0, int p1, int p2, int p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181669_b", "func_181669_b(int,int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public void func_181675_d() {
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_181675_d", "func_181675_d()");
     }
 
     public net.minecraft.client.renderer.BufferBuilder func_187315_a(double p0, double p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_187315_a", "func_187315_a(double,double)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.BufferBuilder.class);
     }
 
     public com.mojang.blaze3d.vertex.IVertexBuilder func_227888_a_(net.minecraft.util.math.vector.Matrix4f p0, float p1, float p2, float p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.BufferBuilder.func_227888_a_", "func_227888_a_(net.minecraft.util.math.vector.Matrix4f,float,float,float)");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.IVertexBuilder.class);
     }
 }

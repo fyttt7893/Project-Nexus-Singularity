@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer.color;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockColors {
 
     public void func_186722_a(net.minecraft.client.renderer.color.IBlockColor p0, net.minecraft.block.Block[] p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.color.BlockColors.func_186722_a", "func_186722_a(net.minecraft.client.renderer.color.IBlockColor,net.minecraft.block.Block[])");
     }
 
     public int func_228054_a_(net.minecraft.block.BlockState p0, net.minecraft.world.IBlockDisplayReader p1, net.minecraft.util.math.BlockPos p2, int p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.color.BlockColors.func_228054_a_", "func_228054_a_(net.minecraft.block.BlockState,net.minecraft.world.IBlockDisplayReader,net.minecraft.util.math.BlockPos,int)");
         return 0;
     }
 }

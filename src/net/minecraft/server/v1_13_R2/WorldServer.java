@@ -2,43 +2,54 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldServer {
 
     public WorldServer(net.minecraft.server.v1_13_R2.MinecraftServer p0, net.minecraft.server.v1_13_R2.IDataManager p1, net.minecraft.server.v1_13_R2.PersistentCollection p2, net.minecraft.server.v1_13_R2.WorldData p3, net.minecraft.server.v1_13_R2.DimensionManager p4, net.minecraft.server.v1_13_R2.MethodProfiler p5, org.bukkit.World.Environment p6, org.bukkit.generator.ChunkGenerator p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.<init>", "<init>(net.minecraft.server.v1_13_R2.MinecraftServer,net.minecraft.server.v1_13_R2.IDataManager,net.minecraft.server.v1_13_R2.PersistentCollection,net.minecraft.server.v1_13_R2.WorldData,net.minecraft.server.v1_13_R2.DimensionManager,net.minecraft.server.v1_13_R2.MethodProfiler,org.bukkit.World.Environment,org.bukkit.generator.ChunkGenerator)");
     }
 
     public WorldServer() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.<init>", "<init>()");
     }
 
     public boolean addEntity(net.minecraft.server.v1_13_R2.Entity p0, org.bukkit.event.entity.CreatureSpawnEvent$SpawnReason p1) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.addEntity", "addEntity(net.minecraft.server.v1_13_R2.Entity,org.bukkit.event.entity.CreatureSpawnEvent$SpawnReason)");
         return false;
     }
 
     public void close() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.close", "close()");
     }
 
     public net.minecraft.server.v1_13_R2.Chunk getChunkAt(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getChunkAt", "getChunkAt(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.Chunk.class);
     }
 
     public net.minecraft.server.v1_13_R2.IDataManager getDataManager() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getDataManager", "getDataManager()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.IDataManager.class);
     }
 
     public net.minecraft.server.v1_13_R2.PlayerChunkMap getPlayerChunkMap() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getPlayerChunkMap", "getPlayerChunkMap()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.PlayerChunkMap.class);
     }
 
     public org.bukkit.craftbukkit.v1_13_R2.CraftServer getServer() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_13_R2.CraftServer.class);
     }
 
     public net.minecraft.server.v1_13_R2.TileEntity getTileEntity(net.minecraft.server.v1_13_R2.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getTileEntity", "getTileEntity(net.minecraft.server.v1_13_R2.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.TileEntity.class);
     }
 
     public org.bukkit.craftbukkit.v1_13_R2.CraftWorld getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.WorldServer.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.craftbukkit.v1_13_R2.CraftWorld.class);
     }
 }

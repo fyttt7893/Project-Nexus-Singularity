@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.level.levelgen.structure.structures;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MineshaftStructure$Type {
 
     public net.minecraft.world.level.block.state.BlockState getFenceState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.getFenceState", "getFenceState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getPlanksState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.getPlanksState", "getPlanksState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState getWoodState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.getWoodState", "getWoodState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_227992_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.m_227992_", "m_227992_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_227994_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.m_227994_", "m_227994_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_227995_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftStructure$Type.m_227995_", "m_227995_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

@@ -2,19 +2,26 @@
 // 判定: class (kind=3, ctors=0, methods=5, fields=0)
 package org.bukkit.inventory.meta;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BannerMeta {
+    private org.bukkit.DyeColor __nexus_baseColor;
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addPattern(org.bukkit.block.banner.Pattern p0) {
+        __nexus_items.add(p0);
     }
 
-    public java.util.List getPatterns() {
-        return null;
+    public org.bukkit.DyeColor getBaseColor() {
+        return __nexus_baseColor;
     }
 
     public java.util.Map serialize() {
-        return null;
+        BehaviorProbe.record("org.bukkit.inventory.meta.BannerMeta.serialize", "serialize()");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 
-    public void setPatterns(java.util.List p0) {
+    public void setBaseColor(org.bukkit.DyeColor p0) {
+        __nexus_baseColor = p0;
     }
 }

@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package me.ichun.mods.portalgun.common.portal.info;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChannelInfo {
 
     public ChannelInfo(java.lang.String p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelInfo.<init>", "<init>(java.lang.String,java.lang.String)");
     }
 
     public ChannelInfo() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelInfo.<init>", "<init>()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelInfo readFromNBT(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelInfo.readFromNBT", "readFromNBT(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelInfo.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelInfo setColour(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelInfo.setColour", "setColour(int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelInfo.class);
     }
 
     public net.minecraft.nbt.NBTTagCompound writeToNBT(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.info.ChannelInfo.writeToNBT", "writeToNBT(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

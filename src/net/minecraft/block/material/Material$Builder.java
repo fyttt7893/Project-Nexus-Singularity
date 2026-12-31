@@ -2,40 +2,50 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft.block.material;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Material$Builder {
 
     public Material$Builder(net.minecraft.block.material.MaterialColor p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.<init>", "<init>(net.minecraft.block.material.MaterialColor)");
     }
 
     public Material$Builder() {
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.<init>", "<init>()");
     }
 
     public net.minecraft.block.material.Material$Builder func_200502_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200502_b", "func_200502_b()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 
     public net.minecraft.block.material.Material$Builder func_200504_e() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200504_e", "func_200504_e()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 
     public net.minecraft.block.material.Material$Builder func_200505_j() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200505_j", "func_200505_j()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 
     public net.minecraft.block.material.Material func_200506_i() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200506_i", "func_200506_i()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material.class);
     }
 
     public net.minecraft.block.material.Material$Builder func_200508_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200508_c", "func_200508_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 
     public net.minecraft.block.material.Material$Builder func_200509_f() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200509_f", "func_200509_f()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 
     public net.minecraft.block.material.Material$Builder func_200511_g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.material.Material$Builder.func_200511_g", "func_200511_g()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.material.Material$Builder.class);
     }
 }

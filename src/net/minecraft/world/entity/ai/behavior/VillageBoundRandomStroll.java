@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.behavior;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VillageBoundRandomStroll {
 
     public net.minecraft.world.entity.ai.behavior.OneShot create(float p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.VillageBoundRandomStroll.create", "create(float,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.OneShot m_258010_(float p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.VillageBoundRandomStroll.m_258010_", "m_258010_(float,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.OneShot.class);
     }
 }

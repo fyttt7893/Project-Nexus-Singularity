@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerToggleSprintEvent {
 
     public boolean isSprinting() {
+        BehaviorProbe.record("org.bukkit.event.player.PlayerToggleSprintEvent.isSprinting", "isSprinting()");
         return false;
     }
 }

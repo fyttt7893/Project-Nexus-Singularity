@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractFireBlock {
 
     public net.minecraft.block.BlockState func_235326_a_(net.minecraft.world.IBlockReader p0, net.minecraft.util.math.BlockPos p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.AbstractFireBlock.func_235326_a_", "func_235326_a_(net.minecraft.world.IBlockReader,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 
     public boolean func_241465_a_(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.util.Direction p2) {
+        BehaviorProbe.record("net.minecraft.block.AbstractFireBlock.func_241465_a_", "func_241465_a_(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.util.Direction)");
         return false;
     }
 }

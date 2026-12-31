@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GuiSpriteManager {
 
-    public net.minecraft.client.renderer.texture.TextureAtlasSprite getSprite(net.minecraft.resources.ResourceLocation p0) {
-        return null;
+    public net.minecraft.client.resources.metadata.gui.GuiSpriteScaling getSpriteScaling(net.minecraft.client.renderer.texture.TextureAtlasSprite p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.GuiSpriteManager.getSpriteScaling", "getSpriteScaling(net.minecraft.client.renderer.texture.TextureAtlasSprite)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.class);
     }
 
-    public net.minecraft.client.resources.metadata.gui.GuiSpriteScaling getSpriteScaling(net.minecraft.client.renderer.texture.TextureAtlasSprite p0) {
-        return null;
+    public net.minecraft.client.resources.metadata.gui.GuiSpriteScaling m_292877_(net.minecraft.client.renderer.texture.TextureAtlasSprite p0) {
+        BehaviorProbe.record("net.minecraft.client.gui.GuiSpriteManager.m_292877_", "m_292877_(net.minecraft.client.renderer.texture.TextureAtlasSprite)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.class);
     }
 }

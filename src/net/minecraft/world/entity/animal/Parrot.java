@@ -2,86 +2,107 @@
 // 判定: class (kind=2, ctors=0, methods=22, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Parrot {
+    private float __nexus_yRot;
 
     public void aiStep() {
-    }
-
-    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor p0, net.minecraft.world.DifficultyInstance p1, net.minecraft.world.entity.MobSpawnType p2, net.minecraft.world.entity.SpawnGroupData p3) {
-        return null;
-    }
-
-    public net.minecraft.sounds.SoundEvent getAmbient(net.minecraft.world.level.Level p0, net.minecraft.util.RandomSource p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.aiStep", "aiStep()");
     }
 
     public net.minecraft.nbt.CompoundTag getPersistentData() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.getPersistentData", "getPersistentData()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public float getPitch(net.minecraft.util.RandomSource p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.getPitch", "getPitch(net.minecraft.util.RandomSource)");
         return 0.0f;
     }
 
     public double getX() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.getX", "getX()");
         return 0.0d;
     }
 
     public double getY() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.getY", "getY()");
         return 0.0d;
     }
 
     public float getYRot() {
-        return 0.0f;
+        return __nexus_yRot;
     }
 
     public double getZ() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.getZ", "getZ()");
         return 0.0d;
     }
 
-    public boolean imitateNearbyMobs(net.minecraft.world.level.Level p0, net.minecraft.world.entity.Entity p1) {
-        return false;
-    }
-
     public boolean isPartyParrot() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.isPartyParrot", "isPartyParrot()");
         return false;
     }
 
     public float m_146908_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_146908_", "m_146908_()");
         return 0.0f;
     }
 
     public void m_146922_(float p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_146922_", "m_146922_(float)");
     }
 
     public double m_20185_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_20185_", "m_20185_()");
         return 0.0d;
     }
 
     public double m_20186_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_20186_", "m_20186_()");
         return 0.0d;
     }
 
     public double m_20189_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_20189_", "m_20189_()");
         return 0.0d;
     }
 
     public boolean m_29439_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_29439_", "m_29439_()");
         return false;
     }
 
     public void m_6853_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_6853_", "m_6853_(boolean)");
     }
 
     public void m_8107_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.m_8107_", "m_8107_()");
     }
 
     public void moveTo(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.moveTo", "moveTo(double,double,double,float,float)");
+    }
+
+    public void setInSittingPose(boolean p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.setInSittingPose", "setInSittingPose(boolean,boolean)");
     }
 
     public void setOnGround(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.setOnGround", "setOnGround(boolean)");
+    }
+
+    public void setOrderedToSit(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.setOrderedToSit", "setOrderedToSit(boolean)");
+    }
+
+    public void setVariant(net.minecraft.world.entity.animal.Parrot$Variant p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Parrot.setVariant", "setVariant(net.minecraft.world.entity.animal.Parrot$Variant)");
     }
 
     public void setYRot(float p0) {
+        __nexus_yRot = p0;
     }
 }

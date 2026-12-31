@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=3)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2841$class_6563 {
 
     public static net.minecraft.class_2837$class_6559 field_34566 = null;
@@ -9,21 +11,25 @@ public class class_2841$class_6563 {
     public static net.minecraft.class_2841$class_6563 field_34569 = null;
 
     public class_2841$class_6563(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2841$class_6563.<init>", "<init>(int)");
     }
 
     public class_2841$class_6563() {
+        BehaviorProbe.record("net.minecraft.class_2841$class_6563.<init>", "<init>()");
     }
 
     public int method_38312() {
+        BehaviorProbe.record("net.minecraft.class_2841$class_6563.method_38312", "method_38312()");
         return 0;
     }
 
     public int method_38313(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.class_2841$class_6563.method_38313", "method_38313(int,int,int)");
         return 0;
     }
 
     public int method_38315(net.minecraft.class_2359 p0, int p1) {
+        BehaviorProbe.record("net.minecraft.class_2841$class_6563.method_38315", "method_38315(net.minecraft.class_2359,int)");
         return 0;
     }
 }

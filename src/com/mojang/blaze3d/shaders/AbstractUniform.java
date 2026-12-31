@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package com.mojang.blaze3d.shaders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractUniform {
 
     public void set(int p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.shaders.AbstractUniform.set", "set(int)");
     }
 }

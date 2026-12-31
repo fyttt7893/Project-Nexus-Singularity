@@ -2,22 +2,29 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ViewportEvent$ComputeCameraAngles {
+    private float __nexus_roll;
 
     public double getPartialTick() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles.getPartialTick", "getPartialTick()");
         return 0.0d;
     }
 
     public float getRoll() {
-        return 0.0f;
+        return __nexus_roll;
     }
 
     public void setPitch(float p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles.setPitch", "setPitch(float)");
     }
 
     public void setRoll(float p0) {
+        __nexus_roll = p0;
     }
 
     public void setYaw(float p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ViewportEvent$ComputeCameraAngles.setYaw", "setYaw(float)");
     }
 }

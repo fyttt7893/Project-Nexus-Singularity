@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AgeableEntity {
 
     public void func_70873_a(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.AgeableEntity.func_70873_a", "func_70873_a(int)");
     }
 }

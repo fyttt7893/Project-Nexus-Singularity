@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ShoulderRidingEntity {
 
     public boolean canSitOnShoulder() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.ShoulderRidingEntity.canSitOnShoulder", "canSitOnShoulder()");
         return false;
     }
 
     public net.minecraft.world.phys.AABB getBoundingBox() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.animal.ShoulderRidingEntity.getBoundingBox", "getBoundingBox()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.AABB.class);
     }
 
     public boolean isInSittingPose() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.ShoulderRidingEntity.isInSittingPose", "isInSittingPose()");
         return false;
     }
 
     public boolean isLeashed() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.ShoulderRidingEntity.isLeashed", "isLeashed()");
         return false;
     }
 
     public boolean isOrderedToSit() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.ShoulderRidingEntity.isOrderedToSit", "isOrderedToSit()");
         return false;
     }
 }

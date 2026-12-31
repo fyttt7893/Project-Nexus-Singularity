@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=1)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PotDecorations {
 
     public static net.minecraft.world.level.block.entity.PotDecorations EMPTY = null;
 
     public java.util.Optional back() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.PotDecorations.back", "back()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional front() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.PotDecorations.front", "front()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional left() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.PotDecorations.left", "left()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.world.level.block.entity.PotDecorations load(net.minecraft.nbt.CompoundTag p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.PotDecorations.load", "load(net.minecraft.nbt.CompoundTag)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.PotDecorations.class);
     }
 
     public java.util.Optional right() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.PotDecorations.right", "right()");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

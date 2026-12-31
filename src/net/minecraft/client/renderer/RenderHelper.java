@@ -2,17 +2,23 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderHelper {
 
     public void func_227781_a_(net.minecraft.util.math.vector.Matrix4f p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderHelper.func_227781_a_", "func_227781_a_(net.minecraft.util.math.vector.Matrix4f)");
     }
 
     public void func_227784_d_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderHelper.func_227784_d_", "func_227784_d_()");
     }
 
     public void func_74518_a() {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderHelper.func_74518_a", "func_74518_a()");
     }
 
     public void func_74519_b() {
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderHelper.func_74519_b", "func_74519_b()");
     }
 }

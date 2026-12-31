@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementScrollView {
 
     public ElementScrollView(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment)");
     }
 
     public ElementScrollView() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element addElement(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.addElement", "addElement(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView setScrollVertical(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.setScrollVertical", "setScrollVertical(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollBar)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementScrollView.class);
     }
 }

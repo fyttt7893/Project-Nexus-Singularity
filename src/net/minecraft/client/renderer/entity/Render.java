@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.renderer.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Render {
 
     public Render(net.minecraft.client.renderer.entity.RenderManager p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.Render.<init>", "<init>(net.minecraft.client.renderer.entity.RenderManager)");
     }
 
     public Render() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.Render.<init>", "<init>()");
     }
 
     public void func_76986_a(net.minecraft.entity.Entity p0, double p1, double p2, double p3, float p4, float p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.Render.func_76986_a", "func_76986_a(net.minecraft.entity.Entity,double,double,double,float,float)");
     }
 }

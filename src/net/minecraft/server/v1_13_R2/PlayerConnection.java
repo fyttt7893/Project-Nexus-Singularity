@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerConnection {
 
     public void sendPacket(net.minecraft.server.v1_13_R2.Packet p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.PlayerConnection.sendPacket", "sendPacket(net.minecraft.server.v1_13_R2.Packet)");
     }
 }

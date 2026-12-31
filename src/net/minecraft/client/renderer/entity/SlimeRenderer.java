@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SlimeRenderer {
 
     public SlimeRenderer(net.minecraft.client.renderer.entity.EntityRendererManager p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.SlimeRenderer.<init>", "<init>(net.minecraft.client.renderer.entity.EntityRendererManager)");
     }
 
     public SlimeRenderer() {
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.SlimeRenderer.<init>", "<init>()");
     }
 }

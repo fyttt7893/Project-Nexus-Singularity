@@ -2,41 +2,52 @@
 // 判定: class (kind=2, ctors=1, methods=8, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ExperienceOrbEntity {
 
     public ExperienceOrbEntity(net.minecraft.entity.EntityType p0, net.minecraft.world.World p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.<init>", "<init>(net.minecraft.entity.EntityType,net.minecraft.world.World)");
     }
 
     public ExperienceOrbEntity() {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.<init>", "<init>()");
     }
 
     public net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void func_213281_b(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_213281_b", "func_213281_b(net.minecraft.nbt.CompoundNBT)");
     }
 
     public net.minecraft.util.math.vector.Vector3d func_213322_ci() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_213322_ci", "func_213322_ci()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public double func_226277_ct_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_226277_ct_", "func_226277_ct_()");
         return 0.0d;
     }
 
     public double func_226278_cu_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_226278_cu_", "func_226278_cu_()");
         return 0.0d;
     }
 
     public double func_226281_cx_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_226281_cx_", "func_226281_cx_()");
         return 0.0d;
     }
 
     public void func_70037_a(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_70037_a", "func_70037_a(net.minecraft.nbt.CompoundNBT)");
     }
 
     public void func_70106_y() {
+        BehaviorProbe.record("net.minecraft.entity.item.ExperienceOrbEntity.func_70106_y", "func_70106_y()");
     }
 }

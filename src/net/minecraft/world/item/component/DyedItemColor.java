@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=1)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DyedItemColor {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public int getOrDefault(net.minecraft.world.item.ItemStack p0, int p1) {
+        BehaviorProbe.record("net.minecraft.world.item.component.DyedItemColor.getOrDefault", "getOrDefault(net.minecraft.world.item.ItemStack,int)");
         return 0;
     }
 
     public int rgb() {
+        BehaviorProbe.record("net.minecraft.world.item.component.DyedItemColor.rgb", "rgb()");
         return 0;
     }
 }

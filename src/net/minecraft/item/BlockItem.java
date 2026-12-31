@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockItem {
 
     public BlockItem(net.minecraft.block.Block p0, net.minecraft.item.Item$Properties p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.BlockItem.<init>", "<init>(net.minecraft.block.Block,net.minecraft.item.Item$Properties)");
     }
 
     public BlockItem() {
+        BehaviorProbe.record("net.minecraft.item.BlockItem.<init>", "<init>()");
     }
 
     public net.minecraft.block.Block func_179223_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItem.func_179223_d", "func_179223_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.Block.class);
     }
 
     public net.minecraft.util.ActionResultType func_195942_a(net.minecraft.item.BlockItemUseContext p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.BlockItem.func_195942_a", "func_195942_a(net.minecraft.item.BlockItemUseContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ActionResultType.class);
     }
 
     public boolean func_195943_a(net.minecraft.util.math.BlockPos p0, net.minecraft.world.World p1, net.minecraft.entity.player.PlayerEntity p2, net.minecraft.item.ItemStack p3, net.minecraft.block.BlockState p4) {
+        BehaviorProbe.record("net.minecraft.item.BlockItem.func_195943_a", "func_195943_a(net.minecraft.util.math.BlockPos,net.minecraft.world.World,net.minecraft.entity.player.PlayerEntity,net.minecraft.item.ItemStack,net.minecraft.block.BlockState)");
         return false;
     }
 }

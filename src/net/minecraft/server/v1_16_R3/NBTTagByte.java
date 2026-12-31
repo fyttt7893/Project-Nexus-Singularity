@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagByte {
 
     public net.minecraft.server.v1_16_R3.NBTTagByte a(byte p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.NBTTagByte.a", "a(byte)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.NBTTagByte.class);
     }
 
     public byte asByte() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.NBTTagByte.asByte", "asByte()");
         return 0;
     }
 }

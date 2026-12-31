@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ThrowableProjectile {
 
     public org.bukkit.inventory.ItemStack getItem() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.ThrowableProjectile.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.ItemStack.class);
     }
 }

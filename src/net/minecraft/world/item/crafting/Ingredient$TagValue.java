@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Ingredient$TagValue {
 
     public Ingredient$TagValue(net.minecraft.tags.TagKey p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$TagValue.<init>", "<init>(net.minecraft.tags.TagKey)");
     }
 
     public Ingredient$TagValue() {
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$TagValue.<init>", "<init>()");
     }
 
     public net.minecraft.tags.TagKey tag() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.Ingredient$TagValue.tag", "tag()");
+        return BehaviorProbe.typedDefault(net.minecraft.tags.TagKey.class);
     }
 }

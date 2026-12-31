@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StringDecomposer {
 
     public boolean iterateFormatted(java.lang.String p0, net.minecraft.network.chat.Style p1, net.minecraft.util.FormattedCharSink p2) {
+        BehaviorProbe.record("net.minecraft.util.StringDecomposer.iterateFormatted", "iterateFormatted(java.lang.String,net.minecraft.network.chat.Style,net.minecraft.util.FormattedCharSink)");
         return false;
     }
 
     public boolean m_14346_(java.lang.String p0, net.minecraft.network.chat.Style p1, net.minecraft.util.FormattedCharSink p2) {
+        BehaviorProbe.record("net.minecraft.util.StringDecomposer.m_14346_", "m_14346_(java.lang.String,net.minecraft.network.chat.Style,net.minecraft.util.FormattedCharSink)");
         return false;
     }
 }

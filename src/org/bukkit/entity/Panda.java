@@ -3,18 +3,22 @@
 package org.bukkit.entity;
 
 public class Panda {
+    private org.bukkit.entity.Panda$Gene __nexus_hiddenGene;
+    private org.bukkit.entity.Panda$Gene __nexus_mainGene;
 
     public org.bukkit.entity.Panda$Gene getHiddenGene() {
-        return null;
+        return __nexus_hiddenGene;
     }
 
     public org.bukkit.entity.Panda$Gene getMainGene() {
-        return null;
+        return __nexus_mainGene;
     }
 
     public void setHiddenGene(org.bukkit.entity.Panda$Gene p0) {
+        __nexus_hiddenGene = p0;
     }
 
     public void setMainGene(org.bukkit.entity.Panda$Gene p0) {
+        __nexus_mainGene = p0;
     }
 }

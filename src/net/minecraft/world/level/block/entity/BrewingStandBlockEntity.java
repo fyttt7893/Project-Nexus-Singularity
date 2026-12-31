@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BrewingStandBlockEntity {
 
     public boolean canPlaceItem(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.canPlaceItem", "canPlaceItem(int,net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack getItem(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.getItem", "getItem(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void m_6836_(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.m_6836_", "m_6836_(int,net.minecraft.world.item.ItemStack)");
     }
 
     public boolean m_7013_(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.m_7013_", "m_7013_(int,net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.world.item.ItemStack m_8020_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.m_8020_", "m_8020_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void setItem(int p0, net.minecraft.world.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BrewingStandBlockEntity.setItem", "setItem(int,net.minecraft.world.item.ItemStack)");
     }
 }

@@ -2,28 +2,34 @@
 // 判定: class (kind=2, ctors=2, methods=3, fields=0)
 package com.destroystokyo.paper.profile;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProfileProperty {
 
     public ProfileProperty(java.lang.String p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.<init>", "<init>(java.lang.String,java.lang.String)");
     }
 
     public ProfileProperty(java.lang.String p0, java.lang.String p1, java.lang.String p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.<init>", "<init>(java.lang.String,java.lang.String,java.lang.String)");
     }
 
     public ProfileProperty() {
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.<init>", "<init>()");
     }
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String getSignature() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.getSignature", "getSignature()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String getValue() {
-        return null;
+        BehaviorProbe.record("com.destroystokyo.paper.profile.ProfileProperty.getValue", "getValue()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

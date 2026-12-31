@@ -2,35 +2,47 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.client.renderer.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ModelBlockRenderer {
 
     public void clearCache() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.clearCache", "clearCache()");
     }
 
     public void enableCaching() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.enableCaching", "enableCaching()");
     }
 
     public void m_111000_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.m_111000_", "m_111000_()");
     }
 
     public void m_111067_(com.mojang.blaze3d.vertex.PoseStack$Pose p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.client.resources.model.BakedModel p3, float p4, float p5, float p6, int p7, int p8) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.m_111067_", "m_111067_(com.mojang.blaze3d.vertex.PoseStack$Pose,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.level.block.state.BlockState,net.minecraft.client.resources.model.BakedModel,float,float,float,int,int)");
     }
 
     public void m_111077_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.m_111077_", "m_111077_()");
     }
 
     public void m_234379_(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.client.resources.model.BakedModel p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.core.BlockPos p3, com.mojang.blaze3d.vertex.PoseStack p4, com.mojang.blaze3d.vertex.VertexConsumer p5, boolean p6, net.minecraft.util.RandomSource p7, long p8, int p9) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.m_234379_", "m_234379_(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.client.resources.model.BakedModel,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,boolean,net.minecraft.util.RandomSource,long,int)");
     }
 
     public void renderModel(com.mojang.blaze3d.vertex.PoseStack$Pose p0, com.mojang.blaze3d.vertex.VertexConsumer p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.client.resources.model.BakedModel p3, float p4, float p5, float p6, int p7, int p8) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.renderModel", "renderModel(com.mojang.blaze3d.vertex.PoseStack$Pose,com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.world.level.block.state.BlockState,net.minecraft.client.resources.model.BakedModel,float,float,float,int,int)");
     }
 
     public void tesselateBlock(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.client.resources.model.BakedModel p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.core.BlockPos p3, com.mojang.blaze3d.vertex.PoseStack p4, com.mojang.blaze3d.vertex.VertexConsumer p5, boolean p6, net.minecraft.util.RandomSource p7, long p8, int p9) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.tesselateBlock", "tesselateBlock(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.client.resources.model.BakedModel,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,boolean,net.minecraft.util.RandomSource,long,int)");
     }
 
     public void tesselateBlock(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.client.resources.model.BakedModel p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.core.BlockPos p3, com.mojang.blaze3d.vertex.PoseStack p4, com.mojang.blaze3d.vertex.VertexConsumer p5, boolean p6, net.minecraft.util.RandomSource p7, long p8, int p9, net.minecraftforge.client.model.data.ModelData p10, net.minecraft.client.renderer.RenderType p11) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.tesselateBlock", "tesselateBlock(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.client.resources.model.BakedModel,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,boolean,net.minecraft.util.RandomSource,long,int,net.minecraftforge.client.model.data.ModelData,net.minecraft.client.renderer.RenderType)");
     }
 
     public void tesselateBlock(net.minecraft.world.level.BlockAndTintGetter p0, net.minecraft.client.resources.model.BakedModel p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.core.BlockPos p3, com.mojang.blaze3d.vertex.PoseStack p4, com.mojang.blaze3d.vertex.VertexConsumer p5, boolean p6, net.minecraft.util.RandomSource p7, long p8, int p9, net.neoforged.neoforge.client.model.data.ModelData p10, net.minecraft.client.renderer.RenderType p11) {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.ModelBlockRenderer.tesselateBlock", "tesselateBlock(net.minecraft.world.level.BlockAndTintGetter,net.minecraft.client.resources.model.BakedModel,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.BlockPos,com.mojang.blaze3d.vertex.PoseStack,com.mojang.blaze3d.vertex.VertexConsumer,boolean,net.minecraft.util.RandomSource,long,int,net.neoforged.neoforge.client.model.data.ModelData,net.minecraft.client.renderer.RenderType)");
     }
 }

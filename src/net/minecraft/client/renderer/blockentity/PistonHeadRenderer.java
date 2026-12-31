@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.renderer.blockentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PistonHeadRenderer {
 
     public PistonHeadRenderer(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.PistonHeadRenderer.<init>", "<init>(net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider$Context)");
     }
 
     public PistonHeadRenderer() {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.PistonHeadRenderer.<init>", "<init>()");
     }
 
     public void render(net.minecraft.world.level.block.piston.PistonMovingBlockEntity p0, float p1, com.mojang.blaze3d.vertex.PoseStack p2, net.minecraft.client.renderer.MultiBufferSource p3, int p4, int p5) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.PistonHeadRenderer.render", "render(net.minecraft.world.level.block.piston.PistonMovingBlockEntity,float,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,int)");
     }
 }

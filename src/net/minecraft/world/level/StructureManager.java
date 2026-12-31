@@ -2,27 +2,36 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureManager {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addReference(net.minecraft.world.level.levelgen.structure.StructureStart p0) {
+        __nexus_items.add(p0);
     }
 
     public net.minecraft.world.level.levelgen.structure.StructureCheckResult checkStructurePresence(net.minecraft.world.level.ChunkPos p0, net.minecraft.world.level.levelgen.structure.Structure p1, net.minecraft.world.level.levelgen.structure.placement.StructurePlacement p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.StructureManager.checkStructurePresence", "checkStructurePresence(net.minecraft.world.level.ChunkPos,net.minecraft.world.level.levelgen.structure.Structure,net.minecraft.world.level.levelgen.structure.placement.StructurePlacement,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.StructureCheckResult.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.StructureStart getStartForStructure(net.minecraft.core.SectionPos p0, net.minecraft.world.level.levelgen.structure.Structure p1, net.minecraft.world.level.chunk.StructureAccess p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.StructureManager.getStartForStructure", "getStartForStructure(net.minecraft.core.SectionPos,net.minecraft.world.level.levelgen.structure.Structure,net.minecraft.world.level.chunk.StructureAccess)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.StructureStart.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.StructureCheckResult m_220473_(net.minecraft.world.level.ChunkPos p0, net.minecraft.world.level.levelgen.structure.Structure p1, boolean p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.StructureManager.m_220473_", "m_220473_(net.minecraft.world.level.ChunkPos,net.minecraft.world.level.levelgen.structure.Structure,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.StructureCheckResult.class);
     }
 
     public void m_220484_(net.minecraft.world.level.levelgen.structure.StructureStart p0) {
+        BehaviorProbe.record("net.minecraft.world.level.StructureManager.m_220484_", "m_220484_(net.minecraft.world.level.levelgen.structure.StructureStart)");
     }
 
     public net.minecraft.world.level.levelgen.structure.StructureStart m_220512_(net.minecraft.core.SectionPos p0, net.minecraft.world.level.levelgen.structure.Structure p1, net.minecraft.world.level.chunk.StructureAccess p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.StructureManager.m_220512_", "m_220512_(net.minecraft.core.SectionPos,net.minecraft.world.level.levelgen.structure.Structure,net.minecraft.world.level.chunk.StructureAccess)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.StructureStart.class);
     }
 }

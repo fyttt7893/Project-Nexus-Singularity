@@ -2,31 +2,41 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.client.sounds;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SoundManager {
 
     public boolean isActive(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.isActive", "isActive(net.minecraft.client.resources.sounds.SoundInstance)");
         return false;
     }
 
     public void m_120367_(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.m_120367_", "m_120367_(net.minecraft.client.resources.sounds.SoundInstance)");
     }
 
     public void m_120372_(net.minecraft.client.resources.sounds.TickableSoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.m_120372_", "m_120372_(net.minecraft.client.resources.sounds.TickableSoundInstance)");
     }
 
     public void m_120399_(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.m_120399_", "m_120399_(net.minecraft.client.resources.sounds.SoundInstance)");
     }
 
     public boolean m_120403_(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.m_120403_", "m_120403_(net.minecraft.client.resources.sounds.SoundInstance)");
         return false;
     }
 
     public void play(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.play", "play(net.minecraft.client.resources.sounds.SoundInstance)");
     }
 
     public void queueTickingSound(net.minecraft.client.resources.sounds.TickableSoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.queueTickingSound", "queueTickingSound(net.minecraft.client.resources.sounds.TickableSoundInstance)");
     }
 
     public void stop(net.minecraft.client.resources.sounds.SoundInstance p0) {
+        BehaviorProbe.record("net.minecraft.client.sounds.SoundManager.stop", "stop(net.minecraft.client.resources.sounds.SoundInstance)");
     }
 }

@@ -2,12 +2,16 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PigZombie {
 
-    public org.bukkit.Location getLocation() {
-        return null;
+    public org.bukkit.inventory.EntityEquipment getEquipment() {
+        BehaviorProbe.record("org.bukkit.entity.PigZombie.getEquipment", "getEquipment()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.EntityEquipment.class);
     }
 
     public void remove() {
+        BehaviorProbe.record("org.bukkit.entity.PigZombie.remove", "remove()");
     }
 }

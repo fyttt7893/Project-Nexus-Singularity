@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderType$CompositeState {
 
     public net.minecraft.client.renderer.RenderType$CompositeState$CompositeStateBuilder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderType$CompositeState.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType$CompositeState$CompositeStateBuilder.class);
     }
 
     public net.minecraft.client.renderer.RenderType$CompositeState$CompositeStateBuilder m_110628_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.RenderType$CompositeState.m_110628_", "m_110628_()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.RenderType$CompositeState$CompositeStateBuilder.class);
     }
 }

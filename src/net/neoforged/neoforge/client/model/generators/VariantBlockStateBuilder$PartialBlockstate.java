@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VariantBlockStateBuilder$PartialBlockstate {
 
     public net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder setModels(net.neoforged.neoforge.client.model.generators.ConfiguredModel[] p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder$PartialBlockstate.setModels", "setModels(net.neoforged.neoforge.client.model.generators.ConfiguredModel[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.class);
     }
 }

@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.server.packs.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleJsonResourceReloadListener {
 
     public SimpleJsonResourceReloadListener(com.google.gson.Gson p0, java.lang.String p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener.<init>", "<init>(com.google.gson.Gson,java.lang.String)");
     }
 
     public SimpleJsonResourceReloadListener() {
+        BehaviorProbe.record("net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener.<init>", "<init>()");
     }
 
     public void m_278771_(net.minecraft.server.packs.resources.ResourceManager p0, java.lang.String p1, com.google.gson.Gson p2, java.util.Map p3) {
+        BehaviorProbe.record("net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener.m_278771_", "m_278771_(net.minecraft.server.packs.resources.ResourceManager,java.lang.String,com.google.gson.Gson,java.util.Map)");
     }
 
     public java.util.Map m_5944_(net.minecraft.server.packs.resources.ResourceManager p0, net.minecraft.util.profiling.ProfilerFiller p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener.m_5944_", "m_5944_(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.util.profiling.ProfilerFiller)");
+        return BehaviorProbe.typedDefault(java.util.Map.class);
     }
 }

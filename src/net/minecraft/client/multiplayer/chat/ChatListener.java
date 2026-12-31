@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.multiplayer.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChatListener {
 
-    public void handleSystemMessage(net.minecraft.network.chat.Component p0, boolean p1) {
+    public void handleDisguisedChatMessage(net.minecraft.network.chat.Component p0, net.minecraft.network.chat.ChatType$Bound p1) {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.chat.ChatListener.handleDisguisedChatMessage", "handleDisguisedChatMessage(net.minecraft.network.chat.Component,net.minecraft.network.chat.ChatType$Bound)");
     }
 
-    public void m_240494_(net.minecraft.network.chat.Component p0, boolean p1) {
+    public void handleSystemMessage(net.minecraft.network.chat.Component p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.client.multiplayer.chat.ChatListener.handleSystemMessage", "handleSystemMessage(net.minecraft.network.chat.Component,boolean)");
     }
 }

@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$CharacterTyped$Pre {
 
     public char getCodePoint() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre.getCodePoint", "getCodePoint()");
         return (char) 0;
     }
 
     public int getModifiers() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre.getModifiers", "getModifiers()");
         return 0;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$CharacterTyped$Pre.setCanceled", "setCanceled(boolean)");
     }
 }

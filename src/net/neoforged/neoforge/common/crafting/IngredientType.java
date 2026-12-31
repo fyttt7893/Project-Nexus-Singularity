@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.common.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IngredientType {
 
     public IngredientType(com.mojang.serialization.MapCodec p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.IngredientType.<init>", "<init>(com.mojang.serialization.MapCodec)");
     }
 
     public IngredientType() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.crafting.IngredientType.<init>", "<init>()");
     }
 }

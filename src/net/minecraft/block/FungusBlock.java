@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FungusBlock {
 
     public FungusBlock(net.minecraft.block.AbstractBlock$Properties p0, java.util.function.Supplier p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.FungusBlock.<init>", "<init>(net.minecraft.block.AbstractBlock$Properties,java.util.function.Supplier)");
     }
 
     public FungusBlock() {
+        BehaviorProbe.record("net.minecraft.block.FungusBlock.<init>", "<init>()");
     }
 }

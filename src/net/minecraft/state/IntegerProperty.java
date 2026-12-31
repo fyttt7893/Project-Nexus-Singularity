@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IntegerProperty {
 
     public java.util.Collection func_177700_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.IntegerProperty.func_177700_c", "func_177700_c()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

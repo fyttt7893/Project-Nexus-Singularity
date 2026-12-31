@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.phys;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HitResult {
 
     public double distanceTo(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.phys.HitResult.distanceTo", "distanceTo(net.minecraft.world.entity.Entity)");
         return 0.0d;
     }
 
     public net.minecraft.world.phys.Vec3 getLocation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.HitResult.getLocation", "getLocation()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public net.minecraft.world.phys.HitResult$Type getType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.HitResult.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult$Type.class);
     }
 
     public net.minecraft.world.phys.HitResult$Type m_6662_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.HitResult.m_6662_", "m_6662_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult$Type.class);
     }
 
     public net.minecraft.world.phys.Vec3 m_82450_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.HitResult.m_82450_", "m_82450_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 }

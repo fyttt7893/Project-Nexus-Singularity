@@ -2,307 +2,384 @@
 // 判定: class (kind=2, ctors=0, methods=75, fields=1)
 package net.minecraft.world.level.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockBehaviour$Properties {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties air() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.air", "air()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties destroyTime(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.destroyTime", "destroyTime(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties dropsLike(net.minecraft.world.level.block.Block p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.dropsLike", "dropsLike(net.minecraft.world.level.block.Block)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties dynamicShape() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.dynamicShape", "dynamicShape()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties emissiveRendering(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.emissiveRendering", "emissiveRendering(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties explosionResistance(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.explosionResistance", "explosionResistance(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties forceSolidOff() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.forceSolidOff", "forceSolidOff()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties forceSolidOn() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.forceSolidOn", "forceSolidOn()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties friction(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.friction", "friction(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties hasPostProcess(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.hasPostProcess", "hasPostProcess(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties ignitedByLava() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.ignitedByLava", "ignitedByLava()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties instabreak() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.instabreak", "instabreak()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.instrument", "instrument(net.minecraft.world.level.block.state.properties.NoteBlockInstrument)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties isRedstoneConductor(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.isRedstoneConductor", "isRedstoneConductor(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties isSuffocating(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.isSuffocating", "isSuffocating(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties isValidSpawn(net.minecraft.world.level.block.state.BlockBehaviour$StateArgumentPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.isValidSpawn", "isValidSpawn(net.minecraft.world.level.block.state.BlockBehaviour$StateArgumentPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties isViewBlocking(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.isViewBlocking", "isViewBlocking(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties jumpFactor(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.jumpFactor", "jumpFactor(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties lightLevel(java.util.function.ToIntFunction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.lightLevel", "lightLevel(java.util.function.ToIntFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties liquid() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.liquid", "liquid()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_155954_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_155954_", "m_155954_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_155956_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_155956_", "m_155956_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_222979_(net.minecraft.world.level.block.state.BlockBehaviour$OffsetType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_222979_", "m_222979_(net.minecraft.world.level.block.state.BlockBehaviour$OffsetType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_222994_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_222994_", "m_222994_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_246721_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_246721_", "m_246721_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_278166_(net.minecraft.world.level.material.PushReaction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_278166_", "m_278166_(net.minecraft.world.level.material.PushReaction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_278183_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_278183_", "m_278183_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_278788_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_278788_", "m_278788_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_280170_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_280170_", "m_280170_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_280574_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_280574_", "m_280574_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_280606_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_280606_", "m_280606_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_280658_(net.minecraft.world.level.block.state.properties.NoteBlockInstrument p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_280658_", "m_280658_(net.minecraft.world.level.block.state.properties.NoteBlockInstrument)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_284180_(net.minecraft.world.level.material.MapColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_284180_", "m_284180_(net.minecraft.world.level.material.MapColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_284268_(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_284268_", "m_284268_(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_284310_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_284310_", "m_284310_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60910_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60910_", "m_60910_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60911_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60911_", "m_60911_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60913_(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60913_", "m_60913_(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60916_(net.minecraft.world.level.block.Block p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60916_", "m_60916_(net.minecraft.world.level.block.Block)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60918_(net.minecraft.world.level.block.SoundType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60918_", "m_60918_(net.minecraft.world.level.block.SoundType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60922_(net.minecraft.world.level.block.state.BlockBehaviour$StateArgumentPredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60922_", "m_60922_(net.minecraft.world.level.block.state.BlockBehaviour$StateArgumentPredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60924_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60924_", "m_60924_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60926_(net.minecraft.world.level.block.state.BlockBehaviour p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60926_", "m_60926_(net.minecraft.world.level.block.state.BlockBehaviour)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60953_(java.util.function.ToIntFunction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60953_", "m_60953_(java.util.function.ToIntFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60955_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60955_", "m_60955_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60956_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60956_", "m_60956_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60960_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60960_", "m_60960_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60966_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60966_", "m_60966_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60967_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60967_", "m_60967_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60971_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60971_", "m_60971_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60977_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60977_", "m_60977_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60978_(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60978_", "m_60978_(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60982_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60982_", "m_60982_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60988_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60988_", "m_60988_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60991_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60991_", "m_60991_(net.minecraft.world.level.block.state.BlockBehaviour$StatePredicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60996_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60996_", "m_60996_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties m_60999_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.m_60999_", "m_60999_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties mapColor(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.mapColor", "mapColor(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties mapColor(net.minecraft.world.level.material.MapColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.mapColor", "mapColor(net.minecraft.world.level.material.MapColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties noCollission() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.noCollission", "noCollission()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties noLootTable() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.noLootTable", "noLootTable()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties noOcclusion() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.noOcclusion", "noOcclusion()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties noTerrainParticles() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.noTerrainParticles", "noTerrainParticles()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties of() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.of", "of()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties ofFullCopy(net.minecraft.world.level.block.state.BlockBehaviour p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.ofFullCopy", "ofFullCopy(net.minecraft.world.level.block.state.BlockBehaviour)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties ofLegacyCopy(net.minecraft.world.level.block.state.BlockBehaviour p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.ofLegacyCopy", "ofLegacyCopy(net.minecraft.world.level.block.state.BlockBehaviour)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties offsetType(net.minecraft.world.level.block.state.BlockBehaviour$OffsetType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.offsetType", "offsetType(net.minecraft.world.level.block.state.BlockBehaviour$OffsetType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties pushReaction(net.minecraft.world.level.material.PushReaction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.pushReaction", "pushReaction(net.minecraft.world.level.material.PushReaction)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties randomTicks() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.randomTicks", "randomTicks()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties replaceable() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.replaceable", "replaceable()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties requiresCorrectToolForDrops() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.requiresCorrectToolForDrops", "requiresCorrectToolForDrops()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties sound(net.minecraft.world.level.block.SoundType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.sound", "sound(net.minecraft.world.level.block.SoundType)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties speedFactor(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.speedFactor", "speedFactor(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties strength(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.strength", "strength(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 
     public net.minecraft.world.level.block.state.BlockBehaviour$Properties strength(float p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour$Properties.strength", "strength(float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockBehaviour$Properties.class);
     }
 }

@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.chunk;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Chunk {
 
     public net.minecraft.util.ClassInheritanceMultiMap[] func_177429_s() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.chunk.Chunk.func_177429_s", "func_177429_s()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ClassInheritanceMultiMap[].class);
     }
 
     public int func_177433_f(net.minecraft.util.math.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.chunk.Chunk.func_177433_f", "func_177433_f(net.minecraft.util.math.BlockPos)");
         return 0;
     }
 
     public byte[] func_76605_m() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.chunk.Chunk.func_76605_m", "func_76605_m()");
+        return BehaviorProbe.typedDefault(byte[].class);
     }
 
     public int func_76625_h() {
+        BehaviorProbe.record("net.minecraft.world.chunk.Chunk.func_76625_h", "func_76625_h()");
         return 0;
     }
 }

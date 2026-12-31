@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceRecipes {
 
     public void func_151396_a(net.minecraft.item.Item p0, net.minecraft.item.ItemStack p1, float p2) {
+        BehaviorProbe.record("net.minecraft.item.crafting.FurnaceRecipes.func_151396_a", "func_151396_a(net.minecraft.item.Item,net.minecraft.item.ItemStack,float)");
     }
 
     public net.minecraft.item.crafting.FurnaceRecipes func_77602_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.crafting.FurnaceRecipes.func_77602_a", "func_77602_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.crafting.FurnaceRecipes.class);
     }
 }

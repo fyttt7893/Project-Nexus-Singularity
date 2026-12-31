@@ -2,19 +2,24 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityTypePredicate {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public boolean matches(net.minecraft.world.entity.EntityType p0) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.EntityTypePredicate.matches", "matches(net.minecraft.world.entity.EntityType)");
         return false;
     }
 
     public net.minecraft.advancements.critereon.EntityTypePredicate of(net.minecraft.tags.TagKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.EntityTypePredicate.of", "of(net.minecraft.tags.TagKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.EntityTypePredicate.class);
     }
 
     public net.minecraft.advancements.critereon.EntityTypePredicate of(net.minecraft.world.entity.EntityType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.critereon.EntityTypePredicate.of", "of(net.minecraft.world.entity.EntityType)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.critereon.EntityTypePredicate.class);
     }
 }

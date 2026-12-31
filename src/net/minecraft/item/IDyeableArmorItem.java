@@ -2,12 +2,16 @@
 // 判定: interface (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IDyeableArmorItem {
 
     default void func_200885_a(net.minecraft.item.ItemStack p0, int p1) {
+        BehaviorProbe.record("net.minecraft.item.IDyeableArmorItem.func_200885_a", "func_200885_a(net.minecraft.item.ItemStack,int)");
     }
 
     default int func_200886_f(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.item.IDyeableArmorItem.func_200886_f", "func_200886_f(net.minecraft.item.ItemStack)");
         return 0;
     }
 }

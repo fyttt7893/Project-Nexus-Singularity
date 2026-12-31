@@ -2,33 +2,42 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ZombieVillager {
 
     public net.minecraft.world.entity.npc.VillagerData getVillagerData() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.getVillagerData", "getVillagerData()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.npc.VillagerData.class);
     }
 
     public boolean hasEffect(net.minecraft.core.Holder p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.hasEffect", "hasEffect(net.minecraft.core.Holder)");
         return false;
     }
 
     public boolean isConverting() {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.isConverting", "isConverting()");
         return false;
     }
 
     public boolean m_21023_(net.minecraft.world.effect.MobEffect p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.m_21023_", "m_21023_(net.minecraft.world.effect.MobEffect)");
         return false;
     }
 
     public net.minecraft.world.InteractionResult m_6071_(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.m_6071_", "m_6071_(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResult.class);
     }
 
     public net.minecraft.world.entity.npc.VillagerData m_7141_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.m_7141_", "m_7141_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.npc.VillagerData.class);
     }
 
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player p0, net.minecraft.world.InteractionHand p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.monster.ZombieVillager.mobInteract", "mobInteract(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResult.class);
     }
 }

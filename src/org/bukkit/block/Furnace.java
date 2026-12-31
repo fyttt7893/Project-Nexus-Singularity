@@ -2,20 +2,26 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Furnace {
+    private short __nexus_cookTime;
 
     public short getCookTime() {
-        return 0;
+        return __nexus_cookTime;
     }
 
     public int getCookTimeTotal() {
+        BehaviorProbe.record("org.bukkit.block.Furnace.getCookTimeTotal", "getCookTimeTotal()");
         return 0;
     }
 
     public org.bukkit.inventory.FurnaceInventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.Furnace.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.FurnaceInventory.class);
     }
 
     public void setCookTime(short p0) {
+        __nexus_cookTime = p0;
     }
 }

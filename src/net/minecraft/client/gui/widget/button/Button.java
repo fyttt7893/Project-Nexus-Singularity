@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.gui.widget.button;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Button {
 
     public Button(int p0, int p1, int p2, int p3, net.minecraft.util.text.ITextComponent p4, net.minecraft.client.gui.widget.button.Button$IPressable p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.<init>", "<init>(int,int,int,int,net.minecraft.util.text.ITextComponent,net.minecraft.client.gui.widget.button.Button$IPressable)");
     }
 
     public Button() {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.<init>", "<init>()");
     }
 
     public int func_230998_h_() {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.func_230998_h_", "func_230998_h_()");
         return 0;
     }
 
     public boolean func_231044_a_(double p0, double p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.func_231044_a_", "func_231044_a_(double,double,int)");
         return false;
     }
 
     public boolean func_231048_c_(double p0, double p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.func_231048_c_", "func_231048_c_(double,double,int)");
         return false;
     }
 
     public int func_238483_d_() {
+        BehaviorProbe.record("net.minecraft.client.gui.widget.button.Button.func_238483_d_", "func_238483_d_()");
         return 0;
     }
 }

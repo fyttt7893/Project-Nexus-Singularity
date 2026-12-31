@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common.capabilities;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegisterCapabilitiesEvent {
 
     public void register(java.lang.Class p0) {
+        BehaviorProbe.record("net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent.register", "register(java.lang.Class)");
     }
 }

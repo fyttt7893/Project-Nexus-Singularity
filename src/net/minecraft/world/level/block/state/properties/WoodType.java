@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=22)
 package net.minecraft.world.level.block.state.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WoodType {
 
     public static net.minecraft.world.level.block.state.properties.WoodType ACACIA = null;
@@ -28,6 +30,7 @@ public class WoodType {
     public static net.minecraft.world.level.block.state.properties.WoodType f_61837_ = null;
 
     public java.lang.String f_61839_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.properties.WoodType.f_61839_", "f_61839_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

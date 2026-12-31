@@ -2,16 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AddAttributeTooltipsEvent {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public void addTooltipLines(net.minecraft.network.chat.Component[] p0) {
+        __nexus_items.add(p0);
     }
 
     public net.neoforged.neoforge.common.util.AttributeTooltipContext getContext() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent.getContext", "getContext()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.util.AttributeTooltipContext.class);
     }
 
     public net.minecraft.world.item.ItemStack getStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.AddAttributeTooltipsEvent.getStack", "getStack()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

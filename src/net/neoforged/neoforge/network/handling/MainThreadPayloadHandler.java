@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.network.handling;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MainThreadPayloadHandler {
 
     public MainThreadPayloadHandler(net.neoforged.neoforge.network.handling.IPayloadHandler p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.<init>", "<init>(net.neoforged.neoforge.network.handling.IPayloadHandler)");
     }
 
     public MainThreadPayloadHandler() {
+        BehaviorProbe.record("net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.<init>", "<init>()");
     }
 }

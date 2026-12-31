@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.projectile;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemSupplier {
 
     public net.minecraft.world.item.ItemStack getItem() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.projectile.ItemSupplier.getItem", "getItem()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public net.minecraft.world.item.ItemStack m_7846_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.projectile.ItemSupplier.m_7846_", "m_7846_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

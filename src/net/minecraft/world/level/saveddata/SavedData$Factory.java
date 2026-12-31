@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.world.level.saveddata;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SavedData$Factory {
 
     public SavedData$Factory(java.util.function.Supplier p0, java.util.function.BiFunction p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData$Factory.<init>", "<init>(java.util.function.Supplier,java.util.function.BiFunction)");
     }
 
     public SavedData$Factory(java.util.function.Supplier p0, java.util.function.BiFunction p1, net.minecraft.util.datafix.DataFixTypes p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData$Factory.<init>", "<init>(java.util.function.Supplier,java.util.function.BiFunction,net.minecraft.util.datafix.DataFixTypes)");
     }
 
     public SavedData$Factory() {
+        BehaviorProbe.record("net.minecraft.world.level.saveddata.SavedData$Factory.<init>", "<init>()");
     }
 }

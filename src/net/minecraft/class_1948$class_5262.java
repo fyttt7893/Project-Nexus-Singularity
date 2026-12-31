@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1948$class_5262 {
 
     public int method_27823() {
+        BehaviorProbe.record("net.minecraft.class_1948$class_5262.method_27823", "method_27823()");
         return 0;
     }
 
     public it.unimi.dsi.fastutil.objects.Object2IntMap method_27830() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1948$class_5262.method_27830", "method_27830()");
+        return BehaviorProbe.typedDefault(it.unimi.dsi.fastutil.objects.Object2IntMap.class);
     }
 }

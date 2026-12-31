@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.levelgen.structure.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructurePlacement {
 
     public net.minecraft.core.BlockPos m_227039_(net.minecraft.world.level.ChunkPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.placement.StructurePlacement.m_227039_", "m_227039_(net.minecraft.world.level.ChunkPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 }

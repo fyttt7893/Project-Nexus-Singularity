@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PerspectiveMapWrapper {
 
     public com.google.common.collect.ImmutableMap getTransforms(net.minecraft.client.renderer.model.IModelTransform p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.PerspectiveMapWrapper.getTransforms", "getTransforms(net.minecraft.client.renderer.model.IModelTransform)");
+        return BehaviorProbe.typedDefault(com.google.common.collect.ImmutableMap.class);
     }
 
     public net.minecraft.client.renderer.model.IBakedModel handlePerspective(net.minecraft.client.renderer.model.IBakedModel p0, com.google.common.collect.ImmutableMap p1, net.minecraft.client.renderer.model.ItemCameraTransforms$TransformType p2, com.mojang.blaze3d.matrix.MatrixStack p3) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.PerspectiveMapWrapper.handlePerspective", "handlePerspective(net.minecraft.client.renderer.model.IBakedModel,com.google.common.collect.ImmutableMap,net.minecraft.client.renderer.model.ItemCameraTransforms$TransformType,com.mojang.blaze3d.matrix.MatrixStack)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.model.IBakedModel.class);
     }
 }

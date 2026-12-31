@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.fml.common.registry;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityEntry {
 
     public java.lang.Class getEntityClass() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.registry.EntityEntry.getEntityClass", "getEntityClass()");
+        return BehaviorProbe.typedDefault(java.lang.Class.class);
     }
 
     public net.minecraft.entity.Entity newInstance(net.minecraft.world.World p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.registry.EntityEntry.newInstance", "newInstance(net.minecraft.world.World)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.Entity.class);
     }
 }

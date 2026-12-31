@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_5225 {
 
     public void method_29971(net.minecraft.class_5348 p0, int p1, net.minecraft.class_2583 p2, java.util.function.BiConsumer p3) {
+        BehaviorProbe.record("net.minecraft.class_5225.method_29971", "method_29971(net.minecraft.class_5348,int,net.minecraft.class_2583,java.util.function.BiConsumer)");
     }
 }

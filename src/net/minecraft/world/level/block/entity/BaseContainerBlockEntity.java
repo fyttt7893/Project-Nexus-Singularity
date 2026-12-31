@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseContainerBlockEntity {
 
     public boolean m_7525_(net.minecraft.world.entity.player.Player p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BaseContainerBlockEntity.m_7525_", "m_7525_(net.minecraft.world.entity.player.Player)");
         return false;
     }
 }

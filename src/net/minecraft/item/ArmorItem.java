@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArmorItem {
 
     public ArmorItem(net.minecraft.item.IArmorMaterial p0, net.minecraft.inventory.EquipmentSlotType p1, net.minecraft.item.Item$Properties p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.<init>", "<init>(net.minecraft.item.IArmorMaterial,net.minecraft.inventory.EquipmentSlotType,net.minecraft.item.Item$Properties)");
     }
 
     public ArmorItem() {
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.<init>", "<init>()");
     }
 
     public boolean canApplyAtEnchantingTable(net.minecraft.item.ItemStack p0, net.minecraft.enchantment.Enchantment p1) {
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.canApplyAtEnchantingTable", "canApplyAtEnchantingTable(net.minecraft.item.ItemStack,net.minecraft.enchantment.Enchantment)");
         return false;
     }
 
     public boolean func_226626_a_(net.minecraft.dispenser.IBlockSource p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.func_226626_a_", "func_226626_a_(net.minecraft.dispenser.IBlockSource,net.minecraft.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.util.ActionResult func_77659_a(net.minecraft.world.World p0, net.minecraft.entity.player.PlayerEntity p1, net.minecraft.util.Hand p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.func_77659_a", "func_77659_a(net.minecraft.world.World,net.minecraft.entity.player.PlayerEntity,net.minecraft.util.Hand)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ActionResult.class);
     }
 
     public void func_77663_a(net.minecraft.item.ItemStack p0, net.minecraft.world.World p1, net.minecraft.entity.Entity p2, int p3, boolean p4) {
+        BehaviorProbe.record("net.minecraft.item.ArmorItem.func_77663_a", "func_77663_a(net.minecraft.item.ItemStack,net.minecraft.world.World,net.minecraft.entity.Entity,int,boolean)");
     }
 }

@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.world.level.pathfinder;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Path {
 
     public void advance() {
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.Path.advance", "advance()");
     }
 
     public net.minecraft.world.phys.Vec3 getEntityPosAtNode(net.minecraft.world.entity.Entity p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.Path.getEntityPosAtNode", "getEntityPosAtNode(net.minecraft.world.entity.Entity,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public net.minecraft.world.level.pathfinder.Node getNextNode() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.Path.getNextNode", "getNextNode()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.pathfinder.Node.class);
     }
 
     public int getNextNodeIndex() {
+        BehaviorProbe.record("net.minecraft.world.level.pathfinder.Path.getNextNodeIndex", "getNextNodeIndex()");
         return 0;
     }
 }

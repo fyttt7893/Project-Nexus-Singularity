@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity.ai.attributes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AttributeSupplier {
 
     public net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.attributes.AttributeSupplier.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.attributes.AttributeSupplier$Builder.class);
     }
 }

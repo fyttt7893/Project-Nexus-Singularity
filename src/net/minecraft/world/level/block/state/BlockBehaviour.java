@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockBehaviour {
 
     public com.mojang.serialization.codecs.RecordCodecBuilder propertiesCodec() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.BlockBehaviour.propertiesCodec", "propertiesCodec()");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.codecs.RecordCodecBuilder.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RightClickBlockWithItemTrigger {
 
     public void func_226695_a_(net.minecraft.entity.player.ServerPlayerEntity p0, net.minecraft.util.math.BlockPos p1, net.minecraft.item.ItemStack p2) {
+        BehaviorProbe.record("net.minecraft.advancements.criterion.RightClickBlockWithItemTrigger.func_226695_a_", "func_226695_a_(net.minecraft.entity.player.ServerPlayerEntity,net.minecraft.util.math.BlockPos,net.minecraft.item.ItemStack)");
     }
 }

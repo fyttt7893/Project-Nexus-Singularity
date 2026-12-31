@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BooleanProperty {
 
     public net.minecraft.state.BooleanProperty func_177716_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.state.BooleanProperty.func_177716_a", "func_177716_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.state.BooleanProperty.class);
     }
 }

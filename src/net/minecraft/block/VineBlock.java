@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=6)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VineBlock {
 
     public static net.minecraft.state.BooleanProperty field_176273_b = null;
@@ -12,16 +14,19 @@ public class VineBlock {
     public static java.util.Map field_196546_A = null;
 
     public VineBlock(net.minecraft.block.AbstractBlock$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.VineBlock.<init>", "<init>(net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public VineBlock() {
+        BehaviorProbe.record("net.minecraft.block.VineBlock.<init>", "<init>()");
     }
 
     public net.minecraft.block.BlockState func_196271_a(net.minecraft.block.BlockState p0, net.minecraft.util.Direction p1, net.minecraft.block.BlockState p2, net.minecraft.world.IWorld p3, net.minecraft.util.math.BlockPos p4, net.minecraft.util.math.BlockPos p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.VineBlock.func_196271_a", "func_196271_a(net.minecraft.block.BlockState,net.minecraft.util.Direction,net.minecraft.block.BlockState,net.minecraft.world.IWorld,net.minecraft.util.math.BlockPos,net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 
     public void func_206840_a(net.minecraft.state.StateContainer$Builder p0) {
+        BehaviorProbe.record("net.minecraft.block.VineBlock.func_206840_a", "func_206840_a(net.minecraft.state.StateContainer$Builder)");
     }
 }

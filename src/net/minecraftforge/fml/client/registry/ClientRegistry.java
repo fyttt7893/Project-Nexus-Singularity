@@ -2,14 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.fml.client.registry;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientRegistry {
 
     public void bindTileEntityRenderer(net.minecraft.tileentity.TileEntityType p0, java.util.function.Function p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntityRenderer", "bindTileEntityRenderer(net.minecraft.tileentity.TileEntityType,java.util.function.Function)");
     }
 
     public void bindTileEntitySpecialRenderer(java.lang.Class p0, net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer", "bindTileEntitySpecialRenderer(java.lang.Class,net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer)");
     }
 
     public void registerKeyBinding(net.minecraft.client.settings.KeyBinding p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.client.registry.ClientRegistry.registerKeyBinding", "registerKeyBinding(net.minecraft.client.settings.KeyBinding)");
     }
 }

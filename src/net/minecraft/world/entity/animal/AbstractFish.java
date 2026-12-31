@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractFish {
 
     public void m_27497_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.AbstractFish.m_27497_", "m_27497_(boolean)");
     }
 
     public void setFromBucket(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.AbstractFish.setFromBucket", "setFromBucket(boolean)");
     }
 }

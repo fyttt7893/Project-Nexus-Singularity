@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ISeedReader {
 
     public boolean func_175623_d(net.minecraft.util.math.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.ISeedReader.func_175623_d", "func_175623_d(net.minecraft.util.math.BlockPos)");
         return false;
     }
 
     public net.minecraft.block.BlockState func_180495_p(net.minecraft.util.math.BlockPos p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ISeedReader.func_180495_p", "func_180495_p(net.minecraft.util.math.BlockPos)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 
     public boolean func_180501_a(net.minecraft.util.math.BlockPos p0, net.minecraft.block.BlockState p1, int p2) {
+        BehaviorProbe.record("net.minecraft.world.ISeedReader.func_180501_a", "func_180501_a(net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState,int)");
         return false;
     }
 }

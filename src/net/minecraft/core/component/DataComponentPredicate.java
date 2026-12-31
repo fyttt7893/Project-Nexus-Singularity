@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentPredicate {
 
     public net.minecraft.core.component.DataComponentPredicate$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPredicate.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentPredicate$Builder.class);
     }
 }

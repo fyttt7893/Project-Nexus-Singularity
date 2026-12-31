@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HoverEvent {
 
     public HoverEvent(net.minecraft.network.chat.HoverEvent$Action p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent.<init>", "<init>(net.minecraft.network.chat.HoverEvent$Action,java.lang.Object)");
     }
 
     public HoverEvent() {
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent.<init>", "<init>()");
     }
 
     public java.lang.Object m_130823_(net.minecraft.network.chat.HoverEvent$Action p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent.m_130823_", "m_130823_(net.minecraft.network.chat.HoverEvent$Action)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

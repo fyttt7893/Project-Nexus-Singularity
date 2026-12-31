@@ -2,20 +2,26 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=1)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BeehiveBlock {
 
     public static net.minecraft.state.IntegerProperty field_226873_c_ = null;
 
     public void func_226876_a_(net.minecraft.world.World p0, net.minecraft.block.BlockState p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.block.BeehiveBlock.func_226876_a_", "func_226876_a_(net.minecraft.world.World,net.minecraft.block.BlockState,net.minecraft.util.math.BlockPos)");
     }
 
     public void func_226877_a_(net.minecraft.world.World p0, net.minecraft.block.BlockState p1, net.minecraft.util.math.BlockPos p2, net.minecraft.entity.player.PlayerEntity p3, net.minecraft.tileentity.BeehiveTileEntity$State p4) {
+        BehaviorProbe.record("net.minecraft.block.BeehiveBlock.func_226877_a_", "func_226877_a_(net.minecraft.world.World,net.minecraft.block.BlockState,net.minecraft.util.math.BlockPos,net.minecraft.entity.player.PlayerEntity,net.minecraft.tileentity.BeehiveTileEntity$State)");
     }
 
     public void func_226881_b_(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.block.BeehiveBlock.func_226881_b_", "func_226881_b_(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
     }
 
     public boolean func_226882_d_(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.block.BeehiveBlock.func_226882_d_", "func_226882_d_(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

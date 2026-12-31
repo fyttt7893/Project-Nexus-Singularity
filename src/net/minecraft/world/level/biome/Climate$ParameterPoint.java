@@ -2,31 +2,39 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=1)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Climate$ParameterPoint {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public net.minecraft.world.level.biome.Climate$Parameter continentalness() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.continentalness", "continentalness()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 
     public net.minecraft.world.level.biome.Climate$Parameter depth() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.depth", "depth()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 
     public net.minecraft.world.level.biome.Climate$Parameter erosion() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.erosion", "erosion()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 
     public net.minecraft.world.level.biome.Climate$Parameter humidity() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.humidity", "humidity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 
     public net.minecraft.world.level.biome.Climate$Parameter temperature() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.temperature", "temperature()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 
     public net.minecraft.world.level.biome.Climate$Parameter weirdness() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$ParameterPoint.weirdness", "weirdness()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$Parameter.class);
     }
 }

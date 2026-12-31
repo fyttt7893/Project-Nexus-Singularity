@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChunkProviderServer {
 
     public void close(boolean p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.ChunkProviderServer.close", "close(boolean)");
     }
 
     public void flagDirty(net.minecraft.server.v1_16_R3.BlockPosition p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.ChunkProviderServer.flagDirty", "flagDirty(net.minecraft.server.v1_16_R3.BlockPosition)");
     }
 }

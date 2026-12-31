@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.server.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ColumnPos {
 
     public ColumnPos(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.<init>", "<init>(int,int)");
     }
 
     public ColumnPos() {
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.<init>", "<init>()");
     }
 
     public int f_140723_() {
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.f_140723_", "f_140723_()");
         return 0;
     }
 
     public int f_140724_() {
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.f_140724_", "f_140724_()");
         return 0;
     }
 
     public net.minecraft.world.level.ChunkPos m_143196_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.m_143196_", "m_143196_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.ChunkPos.class);
     }
 
     public net.minecraft.world.level.ChunkPos toChunkPos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.toChunkPos", "toChunkPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.ChunkPos.class);
     }
 
     public int x() {
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.x", "x()");
         return 0;
     }
 
     public int z() {
+        BehaviorProbe.record("net.minecraft.server.level.ColumnPos.z", "z()");
         return 0;
     }
 }

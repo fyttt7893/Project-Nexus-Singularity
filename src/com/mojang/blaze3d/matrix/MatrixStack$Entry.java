@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package com.mojang.blaze3d.matrix;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MatrixStack$Entry {
 
     public net.minecraft.util.math.vector.Matrix4f func_227870_a_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.matrix.MatrixStack$Entry.func_227870_a_", "func_227870_a_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Matrix4f.class);
     }
 
     public net.minecraft.util.math.vector.Matrix3f func_227872_b_() {
-        return null;
+        BehaviorProbe.record("com.mojang.blaze3d.matrix.MatrixStack$Entry.func_227872_b_", "func_227872_b_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Matrix3f.class);
     }
 }

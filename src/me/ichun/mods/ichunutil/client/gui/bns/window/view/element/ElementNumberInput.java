@@ -2,32 +2,40 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementNumberInput {
 
     public ElementNumberInput(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0, boolean p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment,boolean)");
     }
 
     public ElementNumberInput() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.<init>", "<init>()");
     }
 
     public double getDouble() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.getDouble", "getDouble()");
         return 0.0d;
     }
 
     public int getInt() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.getInt", "getInt()");
         return 0;
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField setDefaultText(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.setDefaultText", "setDefaultText(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput setMaxDec(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.setMaxDec", "setMaxDec(int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementNumberInput.class);
     }
 }

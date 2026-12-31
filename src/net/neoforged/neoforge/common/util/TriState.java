@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=3)
 package net.neoforged.neoforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TriState {
 
     public static net.neoforged.neoforge.common.util.TriState DEFAULT = null;
@@ -9,6 +11,7 @@ public class TriState {
     public static net.neoforged.neoforge.common.util.TriState TRUE = null;
 
     public boolean isFalse() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.util.TriState.isFalse", "isFalse()");
         return false;
     }
 }

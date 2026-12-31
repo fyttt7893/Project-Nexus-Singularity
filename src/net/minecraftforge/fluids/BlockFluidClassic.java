@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockFluidClassic {
 
     public BlockFluidClassic(net.minecraftforge.fluids.Fluid p0, net.minecraft.block.material.Material p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fluids.BlockFluidClassic.<init>", "<init>(net.minecraftforge.fluids.Fluid,net.minecraft.block.material.Material)");
     }
 
     public BlockFluidClassic() {
+        BehaviorProbe.record("net.minecraftforge.fluids.BlockFluidClassic.<init>", "<init>()");
     }
 }

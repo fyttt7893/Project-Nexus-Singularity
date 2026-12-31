@@ -3,11 +3,13 @@
 package org.bukkit.material;
 
 public class Colorable {
+    private org.bukkit.DyeColor __nexus_color;
 
     public org.bukkit.DyeColor getColor() {
-        return null;
+        return __nexus_color;
     }
 
     public void setColor(org.bukkit.DyeColor p0) {
+        __nexus_color = p0;
     }
 }

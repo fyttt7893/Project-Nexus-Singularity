@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Skeleton {
 
     public void absRotateTo(float p0, float p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.Skeleton.absRotateTo", "absRotateTo(float,float)");
     }
 }

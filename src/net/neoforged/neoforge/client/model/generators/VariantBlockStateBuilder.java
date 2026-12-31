@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.neoforged.neoforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VariantBlockStateBuilder {
 
     public net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder forAllStates(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.forAllStates", "forAllStates(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder forAllStatesExcept(java.util.function.Function p0, net.minecraft.world.level.block.state.properties.Property[] p1) {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.forAllStatesExcept", "forAllStatesExcept(java.util.function.Function,net.minecraft.world.level.block.state.properties.Property[])");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.class);
     }
 
     public net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder$PartialBlockstate partialState() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder.partialState", "partialState()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder$PartialBlockstate.class);
     }
 }

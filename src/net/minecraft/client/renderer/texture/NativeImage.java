@@ -2,64 +2,81 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=0)
 package net.minecraft.client.renderer.texture;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NativeImage {
 
     public NativeImage(int p0, int p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.<init>", "<init>(int,int,boolean)");
     }
 
     public NativeImage() {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.<init>", "<init>()");
     }
 
     public void close() {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.close", "close()");
     }
 
     public void func_195700_a(int p0, int p1, int p2) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195700_a", "func_195700_a(int,int,int)");
     }
 
     public int func_195702_a() {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195702_a", "func_195702_a()");
         return 0;
     }
 
     public void func_195703_a(net.minecraft.client.renderer.texture.NativeImage p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195703_a", "func_195703_a(net.minecraft.client.renderer.texture.NativeImage)");
     }
 
     public int func_195709_a(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195709_a", "func_195709_a(int,int)");
         return 0;
     }
 
     public net.minecraft.client.renderer.texture.NativeImage func_195713_a(java.io.InputStream p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195713_a", "func_195713_a(java.io.InputStream)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.texture.NativeImage.class);
     }
 
     public int func_195714_b() {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_195714_b", "func_195714_b()");
         return 0;
     }
 
     public void func_209270_a(java.nio.file.Path p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_209270_a", "func_209270_a(java.nio.file.Path)");
     }
 
     public int func_227786_a_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227786_a_", "func_227786_a_(int)");
         return 0;
     }
 
     public int func_227787_a_(int p0, int p1, int p2, int p3) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227787_a_", "func_227787_a_(int,int,int,int)");
         return 0;
     }
 
     public int func_227791_b_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227791_b_", "func_227791_b_(int)");
         return 0;
     }
 
     public int func_227793_c_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227793_c_", "func_227793_c_(int)");
         return 0;
     }
 
     public int func_227795_d_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227795_d_", "func_227795_d_(int)");
         return 0;
     }
 
     public byte[] func_227796_e_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.texture.NativeImage.func_227796_e_", "func_227796_e_()");
+        return BehaviorProbe.typedDefault(byte[].class);
     }
 }

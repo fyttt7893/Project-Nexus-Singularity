@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.portalgun.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EventHandlerServer$1 {
 
     public EventHandlerServer$1(me.ichun.mods.portalgun.common.core.EventHandlerServer p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer$1.<init>", "<init>(me.ichun.mods.portalgun.common.core.EventHandlerServer)");
     }
 
     public EventHandlerServer$1() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer$1.<init>", "<init>()");
     }
 
     public net.minecraft.item.Item func_77625_d(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer$1.func_77625_d", "func_77625_d(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item.class);
     }
 }

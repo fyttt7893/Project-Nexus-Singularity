@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderWorldLastEvent {
 
     public net.minecraft.client.renderer.WorldRenderer getContext() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderWorldLastEvent.getContext", "getContext()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.WorldRenderer.class);
     }
 
     public com.mojang.blaze3d.matrix.MatrixStack getMatrixStack() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.RenderWorldLastEvent.getMatrixStack", "getMatrixStack()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.matrix.MatrixStack.class);
     }
 }

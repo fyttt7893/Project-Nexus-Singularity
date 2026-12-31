@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=14, fields=14)
 package net.minecraft.network.codec;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ByteBufCodecs {
 
     public static net.minecraft.network.codec.StreamCodec BOOL = null;
@@ -20,58 +22,72 @@ public class ByteBufCodecs {
     public static net.minecraft.network.codec.StreamCodec VECTOR3F = null;
 
     public net.minecraft.network.codec.StreamCodec byteArray(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.byteArray", "byteArray(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec$CodecOperation collection(java.util.function.IntFunction p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.collection", "collection(java.util.function.IntFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec$CodecOperation.class);
     }
 
     public net.minecraft.network.codec.StreamCodec collection(java.util.function.IntFunction p0, net.minecraft.network.codec.StreamCodec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.collection", "collection(java.util.function.IntFunction,net.minecraft.network.codec.StreamCodec)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec either(net.minecraft.network.codec.StreamCodec p0, net.minecraft.network.codec.StreamCodec p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.either", "either(net.minecraft.network.codec.StreamCodec,net.minecraft.network.codec.StreamCodec)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec holderRegistry(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.holderRegistry", "holderRegistry(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec holderSet(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.holderSet", "holderSet(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec idMapper(java.util.function.IntFunction p0, java.util.function.ToIntFunction p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.idMapper", "idMapper(java.util.function.IntFunction,java.util.function.ToIntFunction)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec idMapper(net.minecraft.core.IdMap p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.idMapper", "idMapper(net.minecraft.core.IdMap)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec$CodecOperation list() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.list", "list()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec$CodecOperation.class);
     }
 
     public net.minecraft.network.codec.StreamCodec$CodecOperation list(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.list", "list(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec$CodecOperation.class);
     }
 
     public net.minecraft.network.codec.StreamCodec map(java.util.function.IntFunction p0, net.minecraft.network.codec.StreamCodec p1, net.minecraft.network.codec.StreamCodec p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.map", "map(java.util.function.IntFunction,net.minecraft.network.codec.StreamCodec,net.minecraft.network.codec.StreamCodec)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec optional(net.minecraft.network.codec.StreamCodec p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.optional", "optional(net.minecraft.network.codec.StreamCodec)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec registry(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.registry", "registry(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 
     public net.minecraft.network.codec.StreamCodec stringUtf8(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.codec.ByteBufCodecs.stringUtf8", "stringUtf8(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.codec.StreamCodec.class);
     }
 }

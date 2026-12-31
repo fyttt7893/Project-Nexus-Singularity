@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTPredicate {
 
     public NBTPredicate(net.minecraft.nbt.CompoundNBT p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.advancements.criterion.NBTPredicate.<init>", "<init>(net.minecraft.nbt.CompoundNBT)");
     }
 
     public NBTPredicate() {
+        BehaviorProbe.record("net.minecraft.advancements.criterion.NBTPredicate.<init>", "<init>()");
     }
 }

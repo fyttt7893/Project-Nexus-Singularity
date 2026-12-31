@@ -2,26 +2,34 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Goat {
+    private boolean __nexus_screaming;
 
     public boolean hasLeftHorn() {
+        BehaviorProbe.record("org.bukkit.entity.Goat.hasLeftHorn", "hasLeftHorn()");
         return false;
     }
 
     public boolean hasRightHorn() {
+        BehaviorProbe.record("org.bukkit.entity.Goat.hasRightHorn", "hasRightHorn()");
         return false;
     }
 
     public boolean isScreaming() {
-        return false;
+        return __nexus_screaming;
     }
 
     public void setLeftHorn(boolean p0) {
+        BehaviorProbe.record("org.bukkit.entity.Goat.setLeftHorn", "setLeftHorn(boolean)");
     }
 
     public void setRightHorn(boolean p0) {
+        BehaviorProbe.record("org.bukkit.entity.Goat.setRightHorn", "setRightHorn(boolean)");
     }
 
     public void setScreaming(boolean p0) {
+        __nexus_screaming = p0;
     }
 }

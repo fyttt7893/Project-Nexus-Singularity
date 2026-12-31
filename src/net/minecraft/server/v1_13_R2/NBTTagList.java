@@ -2,45 +2,53 @@
 // 判定: class (kind=2, ctors=1, methods=9, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagList {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public NBTTagList() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.<init>", "<init>()");
     }
 
     public boolean add(net.minecraft.server.v1_13_R2.NBTBase p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public int d() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.d", "d()");
         return 0;
     }
 
     public short g(int p0) {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.g", "g(int)");
         return 0;
     }
 
     public net.minecraft.server.v1_13_R2.NBTBase get(int p0) {
-        return null;
+        return (net.minecraft.server.v1_13_R2.NBTBase) __nexus_items.get(p0);
     }
 
     public net.minecraft.server.v1_13_R2.NBTTagCompound getCompound(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.getCompound", "getCompound(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.NBTTagCompound.class);
     }
 
     public java.lang.String getString(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.getString", "getString(int)");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public net.minecraft.server.v1_13_R2.NBTBase set(int p0, net.minecraft.server.v1_13_R2.NBTBase p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.NBTTagList.set", "set(int,net.minecraft.server.v1_13_R2.NBTBase)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_13_R2.NBTBase.class);
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 }

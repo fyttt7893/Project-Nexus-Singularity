@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class QuartPos {
 
     public int fromBlock(int p0) {
+        BehaviorProbe.record("net.minecraft.core.QuartPos.fromBlock", "fromBlock(int)");
         return 0;
     }
 }

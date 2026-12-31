@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerChangedWorldEvent {
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerChangedWorldEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 }

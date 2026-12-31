@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.network.chat;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HoverEvent$ItemStackInfo {
 
     public HoverEvent$ItemStackInfo(net.minecraft.world.item.ItemStack p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent$ItemStackInfo.<init>", "<init>(net.minecraft.world.item.ItemStack)");
     }
 
     public HoverEvent$ItemStackInfo() {
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent$ItemStackInfo.<init>", "<init>()");
     }
 
     public net.minecraft.world.item.ItemStack m_130898_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.chat.HoverEvent$ItemStackInfo.m_130898_", "m_130898_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 }

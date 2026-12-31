@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.monster.piglin;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PiglinAi {
 
     public void angerNearbyPiglins(net.minecraft.world.entity.player.Player p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.piglin.PiglinAi.angerNearbyPiglins", "angerNearbyPiglins(net.minecraft.world.entity.player.Player,boolean)");
     }
 
     public void m_34873_(net.minecraft.world.entity.player.Player p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.world.entity.monster.piglin.PiglinAi.m_34873_", "m_34873_(net.minecraft.world.entity.player.Player,boolean)");
     }
 }

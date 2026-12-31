@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldProvider {
 
     public net.minecraft.server.v1_14_R1.DimensionManager getDimensionManager() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.WorldProvider.getDimensionManager", "getDimensionManager()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.DimensionManager.class);
     }
 }

@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=2)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FormattedCharSequence {
 
     public static net.minecraft.util.FormattedCharSequence EMPTY = null;
     public static net.minecraft.util.FormattedCharSequence f_13691_ = null;
 
+    public net.minecraft.util.FormattedCharSequence composite(net.minecraft.util.FormattedCharSequence[] p0) {
+        BehaviorProbe.record("net.minecraft.util.FormattedCharSequence.composite", "composite(net.minecraft.util.FormattedCharSequence[])");
+        return BehaviorProbe.typedDefault(net.minecraft.util.FormattedCharSequence.class);
+    }
+
     public net.minecraft.util.FormattedCharSequence forward(java.lang.String p0, net.minecraft.network.chat.Style p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.FormattedCharSequence.forward", "forward(java.lang.String,net.minecraft.network.chat.Style)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.FormattedCharSequence.class);
     }
 
     public net.minecraft.util.FormattedCharSequence m_13714_(java.lang.String p0, net.minecraft.network.chat.Style p1) {
-        return null;
-    }
-
-    public net.minecraft.util.FormattedCharSequence m_13722_(java.util.List p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.FormattedCharSequence.m_13714_", "m_13714_(java.lang.String,net.minecraft.network.chat.Style)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.FormattedCharSequence.class);
     }
 }

@@ -2,59 +2,74 @@
 // 判定: class (kind=2, ctors=1, methods=12, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns.window.view.element;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ElementTextField {
+    private java.lang.String __nexus_text;
 
     public ElementTextField(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.<init>", "<init>(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment)");
     }
 
     public ElementTextField() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint constraints() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.constraints", "constraints()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint.class);
     }
 
     public boolean func_231044_a_(double p0, double p1, int p2) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.func_231044_a_", "func_231044_a_(double,double,int)");
         return false;
     }
 
     public int getRight() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.getRight", "getRight()");
         return 0;
     }
 
     public java.lang.String getText() {
-        return null;
+        return __nexus_text;
     }
 
     public int getTop() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.getTop", "getTop()");
         return 0;
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setConstraint", "setConstraint(me.ichun.mods.ichunutil.client.gui.bns.window.constraint.Constraint)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField setDefaultText(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setDefaultText", "setDefaultText(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField setEnterResponder(java.util.function.Consumer p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setEnterResponder", "setEnterResponder(java.util.function.Consumer)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.Fragment setId(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setId", "setId(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.Fragment.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField setResponder(java.util.function.Consumer p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setResponder", "setResponder(java.util.function.Consumer)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.class);
     }
 
     public void setText(java.lang.String p0) {
+        __nexus_text = p0;
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element setTooltip(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.window.view.element.ElementTextField.setTooltip", "setTooltip(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.window.view.element.Element.class);
     }
 }

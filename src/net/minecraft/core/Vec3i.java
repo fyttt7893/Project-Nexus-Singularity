@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=1, methods=14, fields=3)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Vec3i {
 
     public static com.mojang.serialization.Codec CODEC = null;
@@ -9,61 +11,75 @@ public class Vec3i {
     public static net.minecraft.core.Vec3i f_123288_ = null;
 
     public Vec3i(int p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.core.Vec3i.<init>", "<init>(int,int,int)");
     }
 
     public Vec3i() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.<init>", "<init>()");
     }
 
     public net.minecraft.core.Vec3i below() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Vec3i.below", "below()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 
     public int get(net.minecraft.core.Direction$Axis p0) {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.get", "get(net.minecraft.core.Direction$Axis)");
         return 0;
     }
 
     public int getX() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.getX", "getX()");
         return 0;
     }
 
     public int getY() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.getY", "getY()");
         return 0;
     }
 
     public int getZ() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.getZ", "getZ()");
         return 0;
     }
 
     public net.minecraft.core.Vec3i m_121996_(net.minecraft.core.Vec3i p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_121996_", "m_121996_(net.minecraft.core.Vec3i)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 
     public int m_123304_(net.minecraft.core.Direction$Axis p0) {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_123304_", "m_123304_(net.minecraft.core.Direction$Axis)");
         return 0;
     }
 
     public int m_123341_() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_123341_", "m_123341_()");
         return 0;
     }
 
     public int m_123342_() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_123342_", "m_123342_()");
         return 0;
     }
 
     public int m_123343_() {
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_123343_", "m_123343_()");
         return 0;
     }
 
     public net.minecraft.core.Vec3i m_7495_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Vec3i.m_7495_", "m_7495_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 
     public com.mojang.serialization.Codec offsetCodec(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Vec3i.offsetCodec", "offsetCodec(int)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.Codec.class);
     }
 
     public net.minecraft.core.Vec3i subtract(net.minecraft.core.Vec3i p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.Vec3i.subtract", "subtract(net.minecraft.core.Vec3i)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 }

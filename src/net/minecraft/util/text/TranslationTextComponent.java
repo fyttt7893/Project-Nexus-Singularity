@@ -2,40 +2,49 @@
 // 判定: class (kind=2, ctors=2, methods=6, fields=0)
 package net.minecraft.util.text;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TranslationTextComponent {
 
     public TranslationTextComponent(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.<init>", "<init>(java.lang.String)");
     }
 
     public TranslationTextComponent(java.lang.String p0, java.lang.Object[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.<init>", "<init>(java.lang.String,java.lang.Object[])");
     }
 
     public TranslationTextComponent() {
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.<init>", "<init>()");
     }
 
     public java.lang.String func_150268_i() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_150268_i", "func_150268_i()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_230529_a_(net.minecraft.util.text.ITextComponent p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_230529_a_", "func_230529_a_(net.minecraft.util.text.ITextComponent)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240699_a_(net.minecraft.util.text.TextFormatting p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_240699_a_", "func_240699_a_(net.minecraft.util.text.TextFormatting)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240700_a_(java.util.function.UnaryOperator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_240700_a_", "func_240700_a_(java.util.function.UnaryOperator)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240701_a_(net.minecraft.util.text.TextFormatting[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_240701_a_", "func_240701_a_(net.minecraft.util.text.TextFormatting[])");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 
     public net.minecraft.util.text.IFormattableTextComponent func_240702_b_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.text.TranslationTextComponent.func_240702_b_", "func_240702_b_(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.text.IFormattableTextComponent.class);
     }
 }

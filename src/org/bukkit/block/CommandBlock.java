@@ -2,16 +2,21 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CommandBlock {
+    private java.lang.String __nexus_command;
 
     public java.lang.String getCommand() {
-        return null;
+        return __nexus_command;
     }
 
     public void setCommand(java.lang.String p0) {
+        __nexus_command = p0;
     }
 
     public boolean update() {
+        BehaviorProbe.record("org.bukkit.block.CommandBlock.update", "update()");
         return false;
     }
 }

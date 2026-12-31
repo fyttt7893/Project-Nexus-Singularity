@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package me.ichun.mods.morph.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketUpdateActiveMorphs {
 
     public PacketUpdateActiveMorphs(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketUpdateActiveMorphs.<init>", "<init>(java.lang.String)");
     }
 
     public PacketUpdateActiveMorphs() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketUpdateActiveMorphs.<init>", "<init>()");
     }
 
     public void handleClient() {
+        BehaviorProbe.record("me.ichun.mods.morph.common.packet.PacketUpdateActiveMorphs.handleClient", "handleClient()");
     }
 }

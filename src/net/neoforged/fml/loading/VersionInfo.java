@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.fml.loading;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VersionInfo {
 
     public java.lang.String mcVersion() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.loading.VersionInfo.mcVersion", "mcVersion()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public java.lang.String neoForgeVersion() {
-        return null;
+        BehaviorProbe.record("net.neoforged.fml.loading.VersionInfo.neoForgeVersion", "neoForgeVersion()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

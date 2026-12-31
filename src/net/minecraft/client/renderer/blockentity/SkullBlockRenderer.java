@@ -2,14 +2,18 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraft.client.renderer.blockentity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SkullBlockRenderer {
 
     public static java.util.Map SKIN_BY_TYPE = null;
     public static java.util.Map f_112519_ = null;
 
     public void m_173663_(net.minecraft.core.Direction p0, float p1, float p2, com.mojang.blaze3d.vertex.PoseStack p3, net.minecraft.client.renderer.MultiBufferSource p4, int p5, net.minecraft.client.model.SkullModelBase p6, net.minecraft.client.renderer.RenderType p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.m_173663_", "m_173663_(net.minecraft.core.Direction,float,float,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.model.SkullModelBase,net.minecraft.client.renderer.RenderType)");
     }
 
     public void renderSkull(net.minecraft.core.Direction p0, float p1, float p2, com.mojang.blaze3d.vertex.PoseStack p3, net.minecraft.client.renderer.MultiBufferSource p4, int p5, net.minecraft.client.model.SkullModelBase p6, net.minecraft.client.renderer.RenderType p7) {
+        BehaviorProbe.record("net.minecraft.client.renderer.blockentity.SkullBlockRenderer.renderSkull", "renderSkull(net.minecraft.core.Direction,float,float,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.MultiBufferSource,int,net.minecraft.client.model.SkullModelBase,net.minecraft.client.renderer.RenderType)");
     }
 }

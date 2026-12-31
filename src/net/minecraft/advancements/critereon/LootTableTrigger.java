@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.critereon;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LootTableTrigger {
 
     public void trigger(net.minecraft.server.level.ServerPlayer p0, net.minecraft.resources.ResourceKey p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.LootTableTrigger.trigger", "trigger(net.minecraft.server.level.ServerPlayer,net.minecraft.resources.ResourceKey)");
     }
 }

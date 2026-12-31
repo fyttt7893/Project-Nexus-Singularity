@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CachedBlockInfo {
 
     public CachedBlockInfo(net.minecraft.world.IWorldReader p0, net.minecraft.util.math.BlockPos p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.CachedBlockInfo.<init>", "<init>(net.minecraft.world.IWorldReader,net.minecraft.util.math.BlockPos,boolean)");
     }
 
     public CachedBlockInfo() {
+        BehaviorProbe.record("net.minecraft.util.CachedBlockInfo.<init>", "<init>()");
     }
 }

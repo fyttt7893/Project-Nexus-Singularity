@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AnimationUtils {
 
     public void bobModelPart(net.minecraft.client.model.geom.ModelPart p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.model.AnimationUtils.bobModelPart", "bobModelPart(net.minecraft.client.model.geom.ModelPart,float,float)");
     }
 
     public void m_170341_(net.minecraft.client.model.geom.ModelPart p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.client.model.AnimationUtils.m_170341_", "m_170341_(net.minecraft.client.model.geom.ModelPart,float,float)");
     }
 }

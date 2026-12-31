@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.world.entity.decoration;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PaintingVariant {
 
     public PaintingVariant(int p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.<init>", "<init>(int,int)");
     }
 
     public PaintingVariant() {
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.<init>", "<init>()");
     }
 
     public int height() {
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.height", "height()");
         return 0;
     }
 
     public int m_218908_() {
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.m_218908_", "m_218908_()");
         return 0;
     }
 
     public int m_218909_() {
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.m_218909_", "m_218909_()");
         return 0;
     }
 
     public int width() {
+        BehaviorProbe.record("net.minecraft.world.entity.decoration.PaintingVariant.width", "width()");
         return 0;
     }
 }

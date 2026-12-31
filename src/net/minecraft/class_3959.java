@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3959 {
 
     public class_3959(net.minecraft.class_243 p0, net.minecraft.class_243 p1, net.minecraft.class_3959$class_3960 p2, net.minecraft.class_3959$class_242 p3, net.minecraft.class_1297 p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_3959.<init>", "<init>(net.minecraft.class_243,net.minecraft.class_243,net.minecraft.class_3959$class_3960,net.minecraft.class_3959$class_242,net.minecraft.class_1297)");
     }
 
     public class_3959() {
+        BehaviorProbe.record("net.minecraft.class_3959.<init>", "<init>()");
     }
 
     public net.minecraft.class_243 method_17747() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3959.method_17747", "method_17747()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_243.class);
     }
 
     public net.minecraft.class_265 method_17748(net.minecraft.class_2680 p0, net.minecraft.class_1922 p1, net.minecraft.class_2338 p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3959.method_17748", "method_17748(net.minecraft.class_2680,net.minecraft.class_1922,net.minecraft.class_2338)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_265.class);
     }
 
     public net.minecraft.class_265 method_17749(net.minecraft.class_3610 p0, net.minecraft.class_1922 p1, net.minecraft.class_2338 p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3959.method_17749", "method_17749(net.minecraft.class_3610,net.minecraft.class_1922,net.minecraft.class_2338)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_265.class);
     }
 
     public net.minecraft.class_243 method_17750() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3959.method_17750", "method_17750()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_243.class);
     }
 }

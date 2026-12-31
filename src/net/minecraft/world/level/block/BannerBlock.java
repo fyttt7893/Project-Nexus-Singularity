@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BannerBlock {
 
     public net.minecraft.world.level.block.Block byColor(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.BannerBlock.byColor", "byColor(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 
     public net.minecraft.world.level.block.Block m_49014_(net.minecraft.world.item.DyeColor p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.BannerBlock.m_49014_", "m_49014_(net.minecraft.world.item.DyeColor)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.Block.class);
     }
 }

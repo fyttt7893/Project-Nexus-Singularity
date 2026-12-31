@@ -2,41 +2,54 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=0)
 package me.ichun.mods.morph.client.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityBiomassAbility {
 
     public void func_145769_d(int p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_145769_d", "func_145769_d(int)");
     }
 
     public int func_145782_y() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_145782_y", "func_145782_y()");
         return 0;
     }
 
     public void func_184224_h(boolean p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_184224_h", "func_184224_h(boolean)");
     }
 
     public void func_70012_b(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_70012_b", "func_70012_b(double,double,double,float,float)");
     }
 
     public void func_70101_b(float p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_70101_b", "func_70101_b(float,float)");
     }
 
     public void func_70106_y() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_70106_y", "func_70106_y()");
     }
 
     public void func_70107_b(double p0, double p1, double p2) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_70107_b", "func_70107_b(double,double,double)");
     }
 
     public void func_82142_c(boolean p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.func_82142_c", "func_82142_c(boolean)");
     }
 
     public float getSkinAlpha(float p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.getSkinAlpha", "getSkinAlpha(float)");
         return 0.0f;
     }
 
     public me.ichun.mods.morph.client.entity.EntityBiomassAbility setInfo(net.minecraft.entity.player.PlayerEntity p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.setInfo", "setInfo(net.minecraft.entity.player.PlayerEntity,int,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.client.entity.EntityBiomassAbility.class);
     }
 
     public void syncWithOriginPosition() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.entity.EntityBiomassAbility.syncWithOriginPosition", "syncWithOriginPosition()");
     }
 }

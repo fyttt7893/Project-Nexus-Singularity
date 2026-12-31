@@ -2,11 +2,15 @@
 // 判定: interface (kind=1, ctors=0, methods=2, fields=0)
 package net.minecraft.profiler;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IProfiler {
 
     default void func_76319_b() {
+        BehaviorProbe.record("net.minecraft.profiler.IProfiler.func_76319_b", "func_76319_b()");
     }
 
     default void func_76320_a(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.profiler.IProfiler.func_76320_a", "func_76320_a(java.lang.String)");
     }
 }

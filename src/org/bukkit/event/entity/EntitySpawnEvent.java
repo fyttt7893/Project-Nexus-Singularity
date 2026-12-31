@@ -2,25 +2,31 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package org.bukkit.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySpawnEvent {
+    private boolean __nexus_cancelled;
 
     public org.bukkit.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntitySpawnEvent.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public org.bukkit.entity.EntityType getEntityType() {
-        return null;
-    }
-
-    public org.bukkit.Location getLocation() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.entity.EntitySpawnEvent.getEntityType", "getEntityType()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.EntityType.class);
     }
 
     public boolean isAsynchronous() {
+        BehaviorProbe.record("org.bukkit.event.entity.EntitySpawnEvent.isAsynchronous", "isAsynchronous()");
         return false;
     }
 
     public boolean isCancelled() {
-        return false;
+        return __nexus_cancelled;
+    }
+
+    public void setCancelled(boolean p0) {
+        __nexus_cancelled = p0;
     }
 }

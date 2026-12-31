@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.pathfinding;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PathPoint {
 
     public PathPoint(int p0, int p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.pathfinding.PathPoint.<init>", "<init>(int,int,int)");
     }
 
     public PathPoint() {
+        BehaviorProbe.record("net.minecraft.pathfinding.PathPoint.<init>", "<init>()");
     }
 }

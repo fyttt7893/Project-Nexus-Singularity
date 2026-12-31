@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.client.gui.screen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Screen {
 
     public boolean func_231172_r_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screen.Screen.func_231172_r_", "func_231172_r_()");
         return false;
     }
 
     public boolean func_231173_s_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screen.Screen.func_231173_s_", "func_231173_s_()");
         return false;
     }
 
     public boolean func_231174_t_() {
+        BehaviorProbe.record("net.minecraft.client.gui.screen.Screen.func_231174_t_", "func_231174_t_()");
         return false;
     }
 
     public void func_238463_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1, int p2, float p3, float p4, int p5, int p6, int p7, int p8) {
+        BehaviorProbe.record("net.minecraft.client.gui.screen.Screen.func_238463_a_", "func_238463_a_(com.mojang.blaze3d.matrix.MatrixStack,int,int,float,float,int,int,int,int)");
     }
 
     public void func_238470_a_(com.mojang.blaze3d.matrix.MatrixStack p0, int p1, int p2, int p3, int p4, int p5, net.minecraft.client.renderer.texture.TextureAtlasSprite p6) {
+        BehaviorProbe.record("net.minecraft.client.gui.screen.Screen.func_238470_a_", "func_238470_a_(com.mojang.blaze3d.matrix.MatrixStack,int,int,int,int,int,net.minecraft.client.renderer.texture.TextureAtlasSprite)");
     }
 }

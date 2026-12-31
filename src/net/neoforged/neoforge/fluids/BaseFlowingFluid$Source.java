@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.neoforged.neoforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BaseFlowingFluid$Source {
 
     public BaseFlowingFluid$Source(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Source.<init>", "<init>(net.neoforged.neoforge.fluids.BaseFlowingFluid$Properties)");
     }
 
     public BaseFlowingFluid$Source() {
+        BehaviorProbe.record("net.neoforged.neoforge.fluids.BaseFlowingFluid$Source.<init>", "<init>()");
     }
 }

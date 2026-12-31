@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemLead {
 
     public boolean func_180618_a(net.minecraft.entity.player.EntityPlayer p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.item.ItemLead.func_180618_a", "func_180618_a(net.minecraft.entity.player.EntityPlayer,net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
         return false;
     }
 }

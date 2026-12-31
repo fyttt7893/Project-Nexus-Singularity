@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.command;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Commands {
 
-    public com.mojang.brigadier.builder.RequiredArgumentBuilder func_197056_a(java.lang.String p0, com.mojang.brigadier.arguments.ArgumentType p1) {
-        return null;
+    public com.mojang.brigadier.CommandDispatcher func_197054_a() {
+        BehaviorProbe.record("net.minecraft.command.Commands.func_197054_a", "func_197054_a()");
+        return BehaviorProbe.typedDefault(com.mojang.brigadier.CommandDispatcher.class);
     }
 
-    public com.mojang.brigadier.builder.LiteralArgumentBuilder func_197057_a(java.lang.String p0) {
-        return null;
+    public com.mojang.brigadier.builder.RequiredArgumentBuilder func_197056_a(java.lang.String p0, com.mojang.brigadier.arguments.ArgumentType p1) {
+        BehaviorProbe.record("net.minecraft.command.Commands.func_197056_a", "func_197056_a(java.lang.String,com.mojang.brigadier.arguments.ArgumentType)");
+        return BehaviorProbe.typedDefault(com.mojang.brigadier.builder.RequiredArgumentBuilder.class);
     }
 }

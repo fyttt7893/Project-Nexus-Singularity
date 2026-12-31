@@ -2,23 +2,30 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.util.datafix.fixes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStackComponentizationFix$ItemStackData {
 
     public boolean is(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData.is", "is(java.lang.String)");
         return false;
     }
 
     public boolean is(java.util.Set p0) {
+        BehaviorProbe.record("net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData.is", "is(java.util.Set)");
         return false;
     }
 
     public void moveTagToComponent(java.lang.String p0, java.lang.String p1) {
+        BehaviorProbe.record("net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData.moveTagToComponent", "moveTagToComponent(java.lang.String,java.lang.String)");
     }
 
     public com.mojang.serialization.OptionalDynamic removeTag(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData.removeTag", "removeTag(java.lang.String)");
+        return BehaviorProbe.typedDefault(com.mojang.serialization.OptionalDynamic.class);
     }
 
     public void setComponent(java.lang.String p0, com.mojang.serialization.Dynamic p1) {
+        BehaviorProbe.record("net.minecraft.util.datafix.fixes.ItemStackComponentizationFix$ItemStackData.setComponent", "setComponent(java.lang.String,com.mojang.serialization.Dynamic)");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.biome;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Climate$Sampler {
 
     public net.minecraft.world.level.biome.Climate$TargetPoint sample(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.biome.Climate$Sampler.sample", "sample(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.biome.Climate$TargetPoint.class);
     }
 }

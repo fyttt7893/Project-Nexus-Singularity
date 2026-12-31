@@ -1,5 +1,7 @@
 package net.minecraftforge.fml;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,12 +23,13 @@ public final class ModLoadingContext {
     }
 
     public Object getActiveContainer() {
-        return null; // 真实语义：无容器环境（内核侧诊断用）
+        BehaviorProbe.record("net.minecraftforge.fml.ModLoadingContext.getActiveContainer", "getActiveContainer()");
+        return BehaviorProbe.typedDefault(Object.class);
     }
 
     public void registerExtensionPoint(Class<? extends IExtensionPoint> point,
             java.util.function.Supplier<?> extension) {
-        // 扩展点注册记录（真实 Forge 在 DistExecutor/网络层消费——本内核无消费者）
+        BehaviorProbe.record("net.minecraftforge.fml.ModLoadingContext.registerExtensionPoint", "registerExtensionPoint(Class,java.util.function.Supplier)");
     }
 
     /** 真实语义：注册 mod 配置（Type + spec）。内核记录 + 触发首载（真实行为）。 */

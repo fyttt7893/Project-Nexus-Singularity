@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.client.gui.screens.inventory.tooltip;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TooltipRenderUtil {
 
     public void renderTooltipBackground(net.minecraft.client.gui.GuiGraphics p0, int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
+        BehaviorProbe.record("net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil.renderTooltipBackground", "renderTooltipBackground(net.minecraft.client.gui.GuiGraphics,int,int,int,int,int,int,int,int,int)");
     }
 }

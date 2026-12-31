@@ -2,32 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4706 {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public class_4706(int p0, java.util.Comparator p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_4706.<init>", "<init>(int,java.util.Comparator)");
     }
 
     public class_4706() {
+        BehaviorProbe.record("net.minecraft.class_4706.<init>", "<init>()");
     }
 
     public boolean add(java.lang.Object p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 
     public boolean remove(java.lang.Object p0) {
-        return false;
+        return __nexus_items.remove((Object) p0);
     }
 
     public boolean removeIf(java.util.function.Predicate p0) {
-        return false;
+        return __nexus_items.remove((Object) p0);
     }
 }

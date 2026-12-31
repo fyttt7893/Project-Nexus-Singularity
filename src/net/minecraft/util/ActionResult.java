@@ -2,20 +2,24 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ActionResult {
 
     public ActionResult(net.minecraft.util.ActionResultType p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.ActionResult.<init>", "<init>(net.minecraft.util.ActionResultType,java.lang.Object)");
     }
 
     public ActionResult(net.minecraft.util.EnumActionResult p0, java.lang.Object p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.ActionResult.<init>", "<init>(net.minecraft.util.EnumActionResult,java.lang.Object)");
     }
 
     public ActionResult() {
+        BehaviorProbe.record("net.minecraft.util.ActionResult.<init>", "<init>()");
     }
 
     public net.minecraft.util.ActionResult func_233538_a_(java.lang.Object p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.ActionResult.func_233538_a_", "func_233538_a_(java.lang.Object,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ActionResult.class);
     }
 }

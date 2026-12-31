@@ -2,7 +2,10 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=5)
 package net.minecraft.core.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataComponentPatch {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static com.mojang.serialization.Codec CODEC = null;
     public static net.minecraft.core.component.DataComponentPatch EMPTY = null;
@@ -11,22 +14,26 @@ public class DataComponentPatch {
     public static com.mojang.serialization.Codec b = null;
 
     public java.util.Set entrySet() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPatch.entrySet", "entrySet()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public net.minecraft.core.component.DataComponentPatch forget(java.util.function.Predicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPatch.forget", "forget(java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentPatch.class);
     }
 
     public java.util.Optional get(net.minecraft.core.component.DataComponentType p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPatch.get", "get(net.minecraft.core.component.DataComponentType)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public net.minecraft.core.component.DataComponentPatch$SplitResult split() {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.component.DataComponentPatch.split", "split()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.component.DataComponentPatch$SplitResult.class);
     }
 }

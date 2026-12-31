@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.client.renderer.block.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockModel$Deserializer {
 
     public BlockModel$Deserializer() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockModel$Deserializer.<init>", "<init>()");
     }
 
     public net.minecraft.client.renderer.block.model.BlockModel deserialize(com.google.gson.JsonElement p0, java.lang.reflect.Type p1, com.google.gson.JsonDeserializationContext p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.BlockModel$Deserializer.deserialize", "deserialize(com.google.gson.JsonElement,java.lang.reflect.Type,com.google.gson.JsonDeserializationContext)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.block.model.BlockModel.class);
     }
 }

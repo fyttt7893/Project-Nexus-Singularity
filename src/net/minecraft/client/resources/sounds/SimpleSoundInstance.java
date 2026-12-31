@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.client.resources.sounds;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleSoundInstance {
 
     public SimpleSoundInstance(net.minecraft.sounds.SoundEvent p0, net.minecraft.sounds.SoundSource p1, float p2, float p3, net.minecraft.util.RandomSource p4, net.minecraft.core.BlockPos p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.<init>", "<init>(net.minecraft.sounds.SoundEvent,net.minecraft.sounds.SoundSource,float,float,net.minecraft.util.RandomSource,net.minecraft.core.BlockPos)");
     }
 
     public SimpleSoundInstance() {
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.<init>", "<init>()");
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance forUI(net.minecraft.core.Holder p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI", "forUI(net.minecraft.core.Holder,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance forUI(net.minecraft.sounds.SoundEvent p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI", "forUI(net.minecraft.sounds.SoundEvent,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance forUI(net.minecraft.sounds.SoundEvent p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI", "forUI(net.minecraft.sounds.SoundEvent,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance m_119752_(net.minecraft.sounds.SoundEvent p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.m_119752_", "m_119752_(net.minecraft.sounds.SoundEvent,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance m_119755_(net.minecraft.sounds.SoundEvent p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.m_119755_", "m_119755_(net.minecraft.sounds.SoundEvent,float,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 
     public net.minecraft.client.resources.sounds.SimpleSoundInstance m_263171_(net.minecraft.core.Holder p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.sounds.SimpleSoundInstance.m_263171_", "m_263171_(net.minecraft.core.Holder,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SimpleSoundInstance.class);
     }
 }

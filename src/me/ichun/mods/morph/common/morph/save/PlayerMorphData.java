@@ -2,36 +2,44 @@
 // 判定: class (kind=2, ctors=2, methods=6, fields=0)
 package me.ichun.mods.morph.common.morph.save;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerMorphData {
 
     public PlayerMorphData() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.<init>", "<init>()");
     }
 
     public PlayerMorphData(java.util.UUID p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.<init>", "<init>(java.util.UUID)");
     }
 
     public me.ichun.mods.morph.api.morph.MorphVariant addVariant(me.ichun.mods.morph.api.morph.MorphVariant p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.addVariant", "addVariant(me.ichun.mods.morph.api.morph.MorphVariant)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.morph.MorphVariant.class);
     }
 
     public boolean containsVariant(me.ichun.mods.morph.api.morph.MorphVariant p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.containsVariant", "containsVariant(me.ichun.mods.morph.api.morph.MorphVariant)");
         return false;
     }
 
     public me.ichun.mods.morph.api.biomass.BiomassUpgrade getBiomassUpgrade(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.getBiomassUpgrade", "getBiomassUpgrade(java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.morph.api.biomass.BiomassUpgrade.class);
     }
 
     public double getBiomassUpgradeValue(java.lang.String p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.getBiomassUpgradeValue", "getBiomassUpgradeValue(java.lang.String)");
         return 0.0d;
     }
 
     public void read(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.read", "read(net.minecraft.nbt.CompoundNBT)");
     }
 
     public net.minecraft.nbt.CompoundNBT write(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.common.morph.save.PlayerMorphData.write", "write(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 }

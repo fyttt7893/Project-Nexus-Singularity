@@ -2,22 +2,28 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockContainer {
 
     public BlockContainer(net.minecraft.block.material.Material p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockContainer.<init>", "<init>(net.minecraft.block.material.Material)");
     }
 
     public BlockContainer() {
+        BehaviorProbe.record("net.minecraft.block.BlockContainer.<init>", "<init>()");
     }
 
     public void func_180663_b(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.state.IBlockState p2) {
+        BehaviorProbe.record("net.minecraft.block.BlockContainer.func_180663_b", "func_180663_b(net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.state.IBlockState)");
     }
 
     public void func_189540_a(net.minecraft.block.state.IBlockState p0, net.minecraft.world.World p1, net.minecraft.util.math.BlockPos p2, net.minecraft.block.Block p3, net.minecraft.util.math.BlockPos p4) {
+        BehaviorProbe.record("net.minecraft.block.BlockContainer.func_189540_a", "func_189540_a(net.minecraft.block.state.IBlockState,net.minecraft.world.World,net.minecraft.util.math.BlockPos,net.minecraft.block.Block,net.minecraft.util.math.BlockPos)");
     }
 
     public int getLightValue(net.minecraft.block.state.IBlockState p0, net.minecraft.world.IBlockAccess p1, net.minecraft.util.math.BlockPos p2) {
+        BehaviorProbe.record("net.minecraft.block.BlockContainer.getLightValue", "getLightValue(net.minecraft.block.state.IBlockState,net.minecraft.world.IBlockAccess,net.minecraft.util.math.BlockPos)");
         return 0;
     }
 }

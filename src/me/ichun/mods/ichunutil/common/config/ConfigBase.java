@@ -2,17 +2,20 @@
 // 判定: class (kind=2, ctors=2, methods=1, fields=0)
 package me.ichun.mods.ichunutil.common.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigBase {
 
     public ConfigBase() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.config.ConfigBase.<init>", "<init>()");
     }
 
     public ConfigBase(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.config.ConfigBase.<init>", "<init>(java.lang.String)");
     }
 
     public me.ichun.mods.ichunutil.common.config.ConfigBase init() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.config.ConfigBase.init", "init()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.config.ConfigBase.class);
     }
 }

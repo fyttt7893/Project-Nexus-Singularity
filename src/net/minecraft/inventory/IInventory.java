@@ -2,38 +2,49 @@
 // 判定: interface (kind=3, ctors=0, methods=9, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IInventory {
 
     default void func_174888_l() {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_174888_l", "func_174888_l()");
     }
 
     default boolean func_191420_l() {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_191420_l", "func_191420_l()");
         return false;
     }
 
     default void func_70296_d() {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70296_d", "func_70296_d()");
     }
 
     default net.minecraft.item.ItemStack func_70298_a(int p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70298_a", "func_70298_a(int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     default void func_70299_a(int p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70299_a", "func_70299_a(int,net.minecraft.item.ItemStack)");
     }
 
     default boolean func_70300_a(net.minecraft.entity.player.PlayerEntity p0) {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70300_a", "func_70300_a(net.minecraft.entity.player.PlayerEntity)");
         return false;
     }
 
     default net.minecraft.item.ItemStack func_70301_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70301_a", "func_70301_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     default int func_70302_i_() {
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70302_i_", "func_70302_i_()");
         return 0;
     }
 
     default net.minecraft.item.ItemStack func_70304_b(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.IInventory.func_70304_b", "func_70304_b(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

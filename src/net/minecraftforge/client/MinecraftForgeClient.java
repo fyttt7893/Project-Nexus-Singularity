@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MinecraftForgeClient {
 
     public int getRenderPass() {
+        BehaviorProbe.record("net.minecraftforge.client.MinecraftForgeClient.getRenderPass", "getRenderPass()");
         return 0;
     }
 
     public void releaseStencilBit(int p0) {
+        BehaviorProbe.record("net.minecraftforge.client.MinecraftForgeClient.releaseStencilBit", "releaseStencilBit(int)");
     }
 
     public int reserveStencilBit() {
+        BehaviorProbe.record("net.minecraftforge.client.MinecraftForgeClient.reserveStencilBit", "reserveStencilBit()");
         return 0;
     }
 }

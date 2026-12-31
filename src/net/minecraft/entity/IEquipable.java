@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IEquipable {
 
     public boolean func_110257_ck() {
+        BehaviorProbe.record("net.minecraft.entity.IEquipable.func_110257_ck", "func_110257_ck()");
         return false;
     }
 }

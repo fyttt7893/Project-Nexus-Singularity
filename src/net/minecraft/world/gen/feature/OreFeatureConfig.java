@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world.gen.feature;
 
+import nexus.runtime.BehaviorProbe;
+
 public class OreFeatureConfig {
 
     public OreFeatureConfig(net.minecraft.world.gen.feature.template.RuleTest p0, net.minecraft.block.BlockState p1, int p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.gen.feature.OreFeatureConfig.<init>", "<init>(net.minecraft.world.gen.feature.template.RuleTest,net.minecraft.block.BlockState,int)");
     }
 
     public OreFeatureConfig() {
+        BehaviorProbe.record("net.minecraft.world.gen.feature.OreFeatureConfig.<init>", "<init>()");
     }
 }

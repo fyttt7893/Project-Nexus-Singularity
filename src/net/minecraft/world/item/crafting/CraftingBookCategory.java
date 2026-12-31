@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=2, fields=6)
 package net.minecraft.world.item.crafting;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum CraftingBookCategory {
     BUILDING,
     EQUIPMENT,
@@ -9,6 +11,7 @@ public enum CraftingBookCategory {
 
 
     public java.lang.String m_7912_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.crafting.CraftingBookCategory.m_7912_", "m_7912_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

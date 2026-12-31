@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoweredRailBlock {
 
     public boolean isActivatorRail() {
+        BehaviorProbe.record("net.minecraft.world.level.block.PoweredRailBlock.isActivatorRail", "isActivatorRail()");
         return false;
     }
 }

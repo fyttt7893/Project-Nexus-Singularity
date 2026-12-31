@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package org.bukkit.persistence;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface PersistentDataHolder {
 
     default org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.persistence.PersistentDataHolder.getPersistentDataContainer", "getPersistentDataContainer()");
+        return BehaviorProbe.typedDefault(org.bukkit.persistence.PersistentDataContainer.class);
     }
 }

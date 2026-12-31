@@ -2,147 +2,187 @@
 // 判定: class (kind=2, ctors=2, methods=37, fields=0)
 package me.ichun.mods.portalgun.common.portal.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PortalPlacement {
+    private me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal __nexus_pair;
+    private me.ichun.mods.portalgun.common.portal.info.PortalInfo __nexus_portal;
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public PortalPlacement(net.minecraft.world.World p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.<init>", "<init>(net.minecraft.world.World)");
     }
 
     public PortalPlacement(net.minecraft.world.World p0, net.minecraft.util.math.Vec3d p1, net.minecraft.util.EnumFacing p2, net.minecraft.util.EnumFacing p3, float p4, float p5, me.ichun.mods.portalgun.common.portal.info.PortalInfo p6, net.minecraft.util.math.BlockPos[] p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.<init>", "<init>(net.minecraft.world.World,net.minecraft.util.math.Vec3d,net.minecraft.util.EnumFacing,net.minecraft.util.EnumFacing,float,float,me.ichun.mods.portalgun.common.portal.info.PortalInfo,net.minecraft.util.math.BlockPos[])");
     }
 
     public PortalPlacement() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.<init>", "<init>()");
     }
 
     public void addCompensationIfRequired(net.minecraft.util.math.BlockPos p0) {
+        __nexus_items.add(p0);
     }
 
     public boolean create() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.create", "create()");
         return false;
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalPlacement createFakeInstance(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.createFakeInstance", "createFakeInstance(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalPlacement.class);
     }
 
     public void drawPlane(float p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.drawPlane", "drawPlane(float)");
     }
 
     public void firstUpdateClient() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.firstUpdateClient", "firstUpdateClient()");
     }
 
     public void forceFirstUpdate() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.forceFirstUpdate", "forceFirstUpdate()");
     }
 
     public java.util.HashSet getCollisionBoundaries() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getCollisionBoundaries", "getCollisionBoundaries()");
+        return BehaviorProbe.typedDefault(java.util.HashSet.class);
     }
 
     public net.minecraft.util.EnumFacing getFaceOn() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getFaceOn", "getFaceOn()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public net.minecraft.util.math.AxisAlignedBB getFlatPlane() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getFlatPlane", "getFlatPlane()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     public float getHeight() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getHeight", "getHeight()");
         return 0.0f;
     }
 
     public me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal getPair() {
-        return null;
+        return __nexus_pair;
     }
 
     public net.minecraft.util.math.AxisAlignedBB getPlane() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getPlane", "getPlane()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.PortalInfo getPortal() {
-        return null;
+        return __nexus_portal;
     }
 
     public net.minecraft.util.math.BlockPos getPos() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.util.math.Vec3d getPosition() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getPosition", "getPosition()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public me.ichun.mods.ichunutil.common.module.worldportals.common.portal.QuaternionFormula getQuaternionFormula() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getQuaternionFormula", "getQuaternionFormula()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.common.module.worldportals.common.portal.QuaternionFormula.class);
     }
 
     public net.minecraft.util.EnumFacing getUpDir() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getUpDir", "getUpDir()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumFacing.class);
     }
 
     public float getWidth() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.getWidth", "getWidth()");
         return 0.0f;
     }
 
     public boolean hasPair() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.hasPair", "hasPair()");
         return false;
     }
 
     public boolean isFirstUpdate() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.isFirstUpdate", "isFirstUpdate()");
         return false;
     }
 
     public boolean isValid() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.isValid", "isValid()");
         return false;
     }
 
     public boolean onLoad() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.onLoad", "onLoad()");
         return false;
     }
 
     public void read(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.read", "read(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalPlacement readFromNBT(net.minecraft.nbt.NBTTagCompound p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.readFromNBT", "readFromNBT(net.minecraft.nbt.NBTTagCompound,boolean)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalPlacement.class);
     }
 
     public void readSelf(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.readSelf", "readSelf(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public void remove(net.minecraft.util.math.BlockPos p0) {
+        __nexus_items.remove(p0);
     }
 
     public void setPair(me.ichun.mods.ichunutil.common.module.worldportals.common.portal.WorldPortal p0) {
+        __nexus_pair = p0;
     }
 
     public void setPortal(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
+        __nexus_portal = p0;
     }
 
     public void setPortalPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.setPortalPair", "setPortalPair(me.ichun.mods.portalgun.common.portal.info.PortalInfo)");
     }
 
     public void setWorld(net.minecraft.world.World p0) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.setWorld", "setWorld(net.minecraft.world.World)");
     }
 
     public boolean shouldRenderFront(net.minecraft.entity.Entity p0, float p1) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.shouldRenderFront", "shouldRenderFront(net.minecraft.entity.Entity,float)");
         return false;
     }
 
     public void terminate() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.terminate", "terminate()");
     }
 
     public boolean tick() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.tick", "tick()");
         return false;
     }
 
     public void updateWorldPortal() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.updateWorldPortal", "updateWorldPortal()");
     }
 
     public net.minecraft.nbt.NBTTagCompound write(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.write", "write(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 
     public net.minecraft.nbt.NBTTagCompound writeToNBT(net.minecraft.nbt.NBTTagCompound p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.portal.world.PortalPlacement.writeToNBT", "writeToNBT(net.minecraft.nbt.NBTTagCompound)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

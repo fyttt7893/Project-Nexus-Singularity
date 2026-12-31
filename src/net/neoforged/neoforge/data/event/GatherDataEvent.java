@@ -2,29 +2,37 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.data.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GatherDataEvent {
 
     public net.neoforged.neoforge.common.data.ExistingFileHelper getExistingFileHelper() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.getExistingFileHelper", "getExistingFileHelper()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.common.data.ExistingFileHelper.class);
     }
 
     public net.minecraft.data.DataGenerator getGenerator() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.getGenerator", "getGenerator()");
+        return BehaviorProbe.typedDefault(net.minecraft.data.DataGenerator.class);
     }
 
     public java.util.concurrent.CompletableFuture getLookupProvider() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.getLookupProvider", "getLookupProvider()");
+        return BehaviorProbe.typedDefault(java.util.concurrent.CompletableFuture.class);
     }
 
     public java.util.Set getMods() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.getMods", "getMods()");
+        return BehaviorProbe.typedDefault(java.util.Set.class);
     }
 
     public boolean includeClient() {
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.includeClient", "includeClient()");
         return false;
     }
 
     public boolean includeServer() {
+        BehaviorProbe.record("net.neoforged.neoforge.data.event.GatherDataEvent.includeServer", "includeServer()");
         return false;
     }
 }

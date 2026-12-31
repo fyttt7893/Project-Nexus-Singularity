@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.common.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumHelper {
 
     public net.minecraft.item.ItemArmor$ArmorMaterial addArmorMaterial(java.lang.String p0, java.lang.String p1, int p2, int[] p3, int p4, net.minecraft.util.SoundEvent p5, float p6) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.util.EnumHelper.addArmorMaterial", "addArmorMaterial(java.lang.String,java.lang.String,int,int[],int,net.minecraft.util.SoundEvent,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemArmor$ArmorMaterial.class);
     }
 
     public net.minecraft.item.Item$ToolMaterial addToolMaterial(java.lang.String p0, int p1, int p2, float p3, float p4, int p5) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.util.EnumHelper.addToolMaterial", "addToolMaterial(java.lang.String,int,int,float,float,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$ToolMaterial.class);
     }
 }

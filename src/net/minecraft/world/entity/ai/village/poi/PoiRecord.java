@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.entity.ai.village.poi;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PoiRecord {
 
     public net.minecraft.core.BlockPos getPos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.village.poi.PoiRecord.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 }

@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraftforge.fml.config;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigFileTypeHandler {
 
     public ConfigFileTypeHandler() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.fml.config.ConfigFileTypeHandler.<init>", "<init>()");
     }
 
     public java.util.function.Function reader(java.nio.file.Path p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.config.ConfigFileTypeHandler.reader", "reader(java.nio.file.Path)");
+        return BehaviorProbe.typedDefault(java.util.function.Function.class);
     }
 
     public void unload(java.nio.file.Path p0, net.minecraftforge.fml.config.ModConfig p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.config.ConfigFileTypeHandler.unload", "unload(java.nio.file.Path,net.minecraftforge.fml.config.ModConfig)");
     }
 }

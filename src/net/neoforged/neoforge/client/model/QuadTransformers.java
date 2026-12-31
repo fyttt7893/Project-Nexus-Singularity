@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class QuadTransformers {
 
     public net.neoforged.neoforge.client.model.IQuadTransformer settingMaxEmissivity() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.model.QuadTransformers.settingMaxEmissivity", "settingMaxEmissivity()");
+        return BehaviorProbe.typedDefault(net.neoforged.neoforge.client.model.IQuadTransformer.class);
     }
 }

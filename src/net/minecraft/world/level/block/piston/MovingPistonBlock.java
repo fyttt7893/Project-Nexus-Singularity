@@ -2,26 +2,32 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=2)
 package net.minecraft.world.level.block.piston;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MovingPistonBlock {
 
     public static net.minecraft.world.level.block.state.properties.DirectionProperty FACING = null;
     public static net.minecraft.world.level.block.state.properties.EnumProperty TYPE = null;
 
     public MovingPistonBlock(net.minecraft.world.level.block.state.BlockBehaviour$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.block.piston.MovingPistonBlock.<init>", "<init>(net.minecraft.world.level.block.state.BlockBehaviour$Properties)");
     }
 
     public MovingPistonBlock() {
+        BehaviorProbe.record("net.minecraft.world.level.block.piston.MovingPistonBlock.<init>", "<init>()");
     }
 
     public void createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.piston.MovingPistonBlock.createBlockStateDefinition", "createBlockStateDefinition(net.minecraft.world.level.block.state.StateDefinition$Builder)");
     }
 
     public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.piston.MovingPistonBlock.getFluidState", "getFluidState(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FluidState.class);
     }
 
     public net.minecraft.world.level.block.entity.BlockEntity newMovingBlockEntity(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.world.level.block.state.BlockState p2, net.minecraft.core.Direction p3, boolean p4, boolean p5) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.piston.MovingPistonBlock.newMovingBlockEntity", "newMovingBlockEntity(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState,net.minecraft.world.level.block.state.BlockState,net.minecraft.core.Direction,boolean,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.BlockEntity.class);
     }
 }

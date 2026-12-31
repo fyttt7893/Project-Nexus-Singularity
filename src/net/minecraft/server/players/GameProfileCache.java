@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.server.players;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameProfileCache {
 
     public java.util.Optional get(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.players.GameProfileCache.get", "get(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional get(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.players.GameProfileCache.get", "get(java.util.UUID)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional m_10996_(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.players.GameProfileCache.m_10996_", "m_10996_(java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public java.util.Optional m_11002_(java.util.UUID p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.players.GameProfileCache.m_11002_", "m_11002_(java.util.UUID)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 }

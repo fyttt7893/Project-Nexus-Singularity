@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=3)
 package net.minecraft.client;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CameraType {
 
     public static net.minecraft.client.CameraType FIRST_PERSON = null;
@@ -9,10 +11,12 @@ public class CameraType {
     public static net.minecraft.client.CameraType THIRD_PERSON_FRONT = null;
 
     public boolean isFirstPerson() {
+        BehaviorProbe.record("net.minecraft.client.CameraType.isFirstPerson", "isFirstPerson()");
         return false;
     }
 
     public boolean m_90612_() {
+        BehaviorProbe.record("net.minecraft.client.CameraType.m_90612_", "m_90612_()");
         return false;
     }
 }

@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProjectileItem$DispenseConfig {
 
     public net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder builder() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig.builder", "builder()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.class);
     }
 
     public java.util.OptionalInt overrideDispenseEvent() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig.overrideDispenseEvent", "overrideDispenseEvent()");
+        return BehaviorProbe.typedDefault(java.util.OptionalInt.class);
     }
 
     public net.minecraft.world.item.ProjectileItem$PositionFunction positionFunction() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig.positionFunction", "positionFunction()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ProjectileItem$PositionFunction.class);
     }
 
     public float power() {
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig.power", "power()");
         return 0.0f;
     }
 
     public float uncertainty() {
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig.uncertainty", "uncertainty()");
         return 0.0f;
     }
 }

@@ -2,29 +2,36 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Item$Properties {
 
     public Item$Properties() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.<init>", "<init>()");
     }
 
     public net.minecraft.item.Item$Properties addToolType(net.minecraftforge.common.ToolType p0, int p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.addToolType", "addToolType(net.minecraftforge.common.ToolType,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$Properties.class);
     }
 
     public net.minecraft.item.Item$Properties func_200916_a(net.minecraft.item.ItemGroup p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.func_200916_a", "func_200916_a(net.minecraft.item.ItemGroup)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$Properties.class);
     }
 
     public net.minecraft.item.Item$Properties func_200917_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.func_200917_a", "func_200917_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$Properties.class);
     }
 
     public net.minecraft.item.Item$Properties func_200918_c(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.func_200918_c", "func_200918_c(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$Properties.class);
     }
 
     public net.minecraft.item.Item$Properties func_208103_a(net.minecraft.item.Rarity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.Item$Properties.func_208103_a", "func_208103_a(net.minecraft.item.Rarity)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.Item$Properties.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FilledMapItem {
 
     public net.minecraft.world.storage.MapData func_195950_a(net.minecraft.item.ItemStack p0, net.minecraft.world.World p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.item.FilledMapItem.func_195950_a", "func_195950_a(net.minecraft.item.ItemStack,net.minecraft.world.World)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.storage.MapData.class);
     }
 }

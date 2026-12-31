@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.client.particle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BreakingParticle {
 
     public BreakingParticle(net.minecraft.client.world.ClientWorld p0, double p1, double p2, double p3, double p4, double p5, double p6, net.minecraft.item.ItemStack p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.particle.BreakingParticle.<init>", "<init>(net.minecraft.client.world.ClientWorld,double,double,double,double,double,double,net.minecraft.item.ItemStack)");
     }
 
     public BreakingParticle(net.minecraft.client.world.ClientWorld p0, double p1, double p2, double p3, net.minecraft.item.ItemStack p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.particle.BreakingParticle.<init>", "<init>(net.minecraft.client.world.ClientWorld,double,double,double,net.minecraft.item.ItemStack)");
     }
 
     public BreakingParticle() {
+        BehaviorProbe.record("net.minecraft.client.particle.BreakingParticle.<init>", "<init>()");
     }
 }

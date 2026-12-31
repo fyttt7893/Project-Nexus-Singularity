@@ -2,11 +2,14 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=1)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumInteractionResult {
 
     public static net.minecraft.world.EnumInteractionResult a = null;
 
     public boolean a() {
+        BehaviorProbe.record("net.minecraft.world.EnumInteractionResult.a", "a()");
         return false;
     }
 }

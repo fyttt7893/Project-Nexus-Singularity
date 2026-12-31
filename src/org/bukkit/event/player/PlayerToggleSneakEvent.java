@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.player;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerToggleSneakEvent {
 
     public org.bukkit.entity.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.player.PlayerToggleSneakEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
     }
 
     public boolean isSneaking() {
+        BehaviorProbe.record("org.bukkit.event.player.PlayerToggleSneakEvent.isSneaking", "isSneaking()");
         return false;
     }
 }

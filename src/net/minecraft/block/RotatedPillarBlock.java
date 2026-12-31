@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RotatedPillarBlock {
 
     public RotatedPillarBlock(net.minecraft.block.AbstractBlock$Properties p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.RotatedPillarBlock.<init>", "<init>(net.minecraft.block.AbstractBlock$Properties)");
     }
 
     public RotatedPillarBlock() {
+        BehaviorProbe.record("net.minecraft.block.RotatedPillarBlock.<init>", "<init>()");
     }
 }

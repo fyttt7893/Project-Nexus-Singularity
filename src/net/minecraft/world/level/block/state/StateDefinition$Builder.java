@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.state;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StateDefinition$Builder {
 
     public net.minecraft.world.level.block.state.StateDefinition$Builder add(net.minecraft.world.level.block.state.properties.Property[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.StateDefinition$Builder.add", "add(net.minecraft.world.level.block.state.properties.Property[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.StateDefinition$Builder.class);
     }
 
     public net.minecraft.world.level.block.state.StateDefinition$Builder m_61104_(net.minecraft.world.level.block.state.properties.Property[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.state.StateDefinition$Builder.m_61104_", "m_61104_(net.minecraft.world.level.block.state.properties.Property[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.StateDefinition$Builder.class);
     }
 }

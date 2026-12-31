@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.morph.client.gui.nbt.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowNbt$ViewNbt$ModifierInfo$Info {
 
     public WindowNbt$ViewNbt$ModifierInfo$Info(java.lang.String p0, me.ichun.mods.morph.api.mob.nbt.NbtModifier$Modifier p1, boolean p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo$Info.<init>", "<init>(java.lang.String,me.ichun.mods.morph.api.mob.nbt.NbtModifier$Modifier,boolean)");
     }
 
     public WindowNbt$ViewNbt$ModifierInfo$Info() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.nbt.window.WindowNbt$ViewNbt$ModifierInfo$Info.<init>", "<init>()");
     }
 }

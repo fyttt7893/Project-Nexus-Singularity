@@ -2,16 +2,19 @@
 // 判定: class (kind=2, ctors=2, methods=0, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClipContext {
 
     public ClipContext(net.minecraft.world.phys.Vec3 p0, net.minecraft.world.phys.Vec3 p1, net.minecraft.world.level.ClipContext$Block p2, net.minecraft.world.level.ClipContext$Fluid p3, net.minecraft.world.entity.Entity p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.ClipContext.<init>", "<init>(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,net.minecraft.world.level.ClipContext$Block,net.minecraft.world.level.ClipContext$Fluid,net.minecraft.world.entity.Entity)");
     }
 
     public ClipContext(net.minecraft.world.phys.Vec3 p0, net.minecraft.world.phys.Vec3 p1, net.minecraft.world.level.ClipContext$Block p2, net.minecraft.world.level.ClipContext$Fluid p3, net.minecraft.world.phys.shapes.CollisionContext p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.ClipContext.<init>", "<init>(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,net.minecraft.world.level.ClipContext$Block,net.minecraft.world.level.ClipContext$Fluid,net.minecraft.world.phys.shapes.CollisionContext)");
     }
 
     public ClipContext() {
+        BehaviorProbe.record("net.minecraft.world.level.ClipContext.<init>", "<init>()");
     }
 }

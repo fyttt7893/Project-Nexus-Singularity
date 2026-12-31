@@ -2,18 +2,23 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CampfireBlock {
 
     public static net.minecraft.state.BooleanProperty field_220101_b = null;
 
     public boolean func_235474_a_(net.minecraft.world.World p0, net.minecraft.util.math.BlockPos p1) {
+        BehaviorProbe.record("net.minecraft.block.CampfireBlock.func_235474_a_", "func_235474_a_(net.minecraft.world.World,net.minecraft.util.math.BlockPos)");
         return false;
     }
 
     public void func_235475_c_(net.minecraft.world.IWorld p0, net.minecraft.util.math.BlockPos p1, net.minecraft.block.BlockState p2) {
+        BehaviorProbe.record("net.minecraft.block.CampfireBlock.func_235475_c_", "func_235475_c_(net.minecraft.world.IWorld,net.minecraft.util.math.BlockPos,net.minecraft.block.BlockState)");
     }
 
     public boolean func_241470_h_(net.minecraft.block.BlockState p0) {
+        BehaviorProbe.record("net.minecraft.block.CampfireBlock.func_241470_h_", "func_241470_h_(net.minecraft.block.BlockState)");
         return false;
     }
 }

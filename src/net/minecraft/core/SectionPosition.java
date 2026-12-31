@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SectionPosition {
 
     public int a(int p0) {
+        BehaviorProbe.record("net.minecraft.core.SectionPosition.a", "a(int)");
         return 0;
     }
 }

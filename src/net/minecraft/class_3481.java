@@ -4,10 +4,10 @@ package net.minecraft;
 
 public class class_3481 {
 
-    public static net.minecraft.class_6862 field_15461 = null;
+    public static net.minecraft.class_3494$class_5123 field_15461 = null;
     public static net.minecraft.class_3494$class_5123 field_15487 = null;
     public static net.minecraft.class_6862 field_15500 = null;
-    public static net.minecraft.class_6862 field_15503 = null;
+    public static net.minecraft.class_3494$class_5123 field_15503 = null;
     public static net.minecraft.class_3494$class_5123 field_15504 = null;
     public static net.minecraft.class_3494$class_5123 field_16584 = null;
     public static net.minecraft.class_6862 field_21490 = null;

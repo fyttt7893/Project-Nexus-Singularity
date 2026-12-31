@@ -3,11 +3,13 @@
 package net.minecraftforge.event.entity.living;
 
 public class LivingKnockBackEvent {
+    private float __nexus_strength;
 
     public float getStrength() {
-        return 0.0f;
+        return __nexus_strength;
     }
 
     public void setStrength(float p0) {
+        __nexus_strength = p0;
     }
 }

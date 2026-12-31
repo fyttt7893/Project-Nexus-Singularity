@@ -3,8 +3,9 @@
 package net.minecraft.util.registry;
 
 public class RegistryNamespaced {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public java.util.Iterator iterator() {
-        return null;
+        return __nexus_items.iterator();
     }
 }

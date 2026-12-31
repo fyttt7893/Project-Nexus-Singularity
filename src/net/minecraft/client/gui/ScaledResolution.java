@@ -2,28 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=4, fields=0)
 package net.minecraft.client.gui;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScaledResolution {
 
     public ScaledResolution(net.minecraft.client.Minecraft p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.<init>", "<init>(net.minecraft.client.Minecraft)");
     }
 
     public ScaledResolution() {
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.<init>", "<init>()");
     }
 
     public double func_78324_d() {
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.func_78324_d", "func_78324_d()");
         return 0.0d;
     }
 
     public int func_78326_a() {
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.func_78326_a", "func_78326_a()");
         return 0;
     }
 
     public double func_78327_c() {
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.func_78327_c", "func_78327_c()");
         return 0.0d;
     }
 
     public int func_78328_b() {
+        BehaviorProbe.record("net.minecraft.client.gui.ScaledResolution.func_78328_b", "func_78328_b()");
         return 0;
     }
 }

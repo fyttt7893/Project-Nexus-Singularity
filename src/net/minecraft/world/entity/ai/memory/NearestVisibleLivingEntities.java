@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.memory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NearestVisibleLivingEntities {
 
     public java.lang.Iterable findAll(java.util.function.Predicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities.findAll", "findAll(java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(java.lang.Iterable.class);
     }
 
     public java.lang.Iterable m_186123_(java.util.function.Predicate p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities.m_186123_", "m_186123_(java.util.function.Predicate)");
+        return BehaviorProbe.typedDefault(java.lang.Iterable.class);
     }
 }

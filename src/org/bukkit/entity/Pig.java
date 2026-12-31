@@ -2,26 +2,34 @@
 // 判定: class (kind=3, ctors=0, methods=6, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Pig {
+    private org.bukkit.entity.Pig$SoundVariant __nexus_soundVariant;
+    private org.bukkit.entity.Pig$Variant __nexus_variant;
 
     public org.bukkit.entity.Pig$SoundVariant getSoundVariant() {
-        return null;
+        return __nexus_soundVariant;
     }
 
     public org.bukkit.entity.Pig$Variant getVariant() {
-        return null;
+        return __nexus_variant;
     }
 
     public boolean hasSaddle() {
+        BehaviorProbe.record("org.bukkit.entity.Pig.hasSaddle", "hasSaddle()");
         return false;
     }
 
     public void setSaddle(boolean p0) {
+        BehaviorProbe.record("org.bukkit.entity.Pig.setSaddle", "setSaddle(boolean)");
     }
 
     public void setSoundVariant(org.bukkit.entity.Pig$SoundVariant p0) {
+        __nexus_soundVariant = p0;
     }
 
     public void setVariant(org.bukkit.entity.Pig$Variant p0) {
+        __nexus_variant = p0;
     }
 }

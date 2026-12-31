@@ -2,15 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package me.ichun.mods.ichunutil.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProxyCommon {
 
     public void nudgeHand(float p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.ProxyCommon.nudgeHand", "nudgeHand(float)");
     }
 
     public me.ichun.mods.ichunutil.client.keybind.KeyBind registerKeyBind(me.ichun.mods.ichunutil.client.keybind.KeyBind p0, me.ichun.mods.ichunutil.client.keybind.KeyBind p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.ProxyCommon.registerKeyBind", "registerKeyBind(me.ichun.mods.ichunutil.client.keybind.KeyBind,me.ichun.mods.ichunutil.client.keybind.KeyBind)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.keybind.KeyBind.class);
     }
 
     public void registerMinecraftKeyBind(net.minecraft.client.settings.KeyBinding p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.ProxyCommon.registerMinecraftKeyBind", "registerMinecraftKeyBind(net.minecraft.client.settings.KeyBinding)");
     }
 }

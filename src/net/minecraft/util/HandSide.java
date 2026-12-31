@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HandSide {
 
     public static net.minecraft.util.HandSide LEFT = null;
     public static net.minecraft.util.HandSide RIGHT = null;
 
     public net.minecraft.util.HandSide func_188468_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.HandSide.func_188468_a", "func_188468_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.HandSide.class);
     }
 }

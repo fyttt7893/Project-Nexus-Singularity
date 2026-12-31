@@ -2,79 +2,101 @@
 // 判定: class (kind=2, ctors=1, methods=19, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Rect2i {
+    private int __nexus_height;
+    private int __nexus_width;
+    private int __nexus_x;
+    private int __nexus_y;
 
     public Rect2i(int p0, int p1, int p2, int p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.<init>", "<init>(int,int,int,int)");
     }
 
     public Rect2i() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.<init>", "<init>()");
     }
 
     public boolean contains(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.contains", "contains(int,int)");
         return false;
     }
 
     public int getHeight() {
-        return 0;
+        return __nexus_height;
     }
 
     public int getWidth() {
-        return 0;
+        return __nexus_width;
     }
 
     public int getX() {
-        return 0;
+        return __nexus_x;
     }
 
     public int getY() {
-        return 0;
+        return __nexus_y;
     }
 
     public int m_110085_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_110085_", "m_110085_()");
         return 0;
     }
 
     public int m_110086_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_110086_", "m_110086_()");
         return 0;
     }
 
     public boolean m_110087_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_110087_", "m_110087_(int,int)");
         return false;
     }
 
     public int m_110090_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_110090_", "m_110090_()");
         return 0;
     }
 
     public int m_110091_() {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_110091_", "m_110091_()");
         return 0;
     }
 
     public void m_173047_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_173047_", "m_173047_(int)");
     }
 
     public void m_173049_(int p0, int p1) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_173049_", "m_173049_(int,int)");
     }
 
     public void m_173054_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_173054_", "m_173054_(int)");
     }
 
     public void m_173056_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_173056_", "m_173056_(int)");
     }
 
     public void m_173058_(int p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.Rect2i.m_173058_", "m_173058_(int)");
     }
 
     public void setHeight(int p0) {
+        __nexus_height = p0;
     }
 
     public void setWidth(int p0) {
+        __nexus_width = p0;
     }
 
     public void setX(int p0) {
+        __nexus_x = p0;
     }
 
     public void setY(int p0) {
+        __nexus_y = p0;
     }
 }

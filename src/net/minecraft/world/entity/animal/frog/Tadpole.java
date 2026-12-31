@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.animal.frog;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tadpole {
 
     public int getTicksLeftUntilAdult() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.frog.Tadpole.getTicksLeftUntilAdult", "getTicksLeftUntilAdult()");
         return 0;
     }
 
     public int m_218723_() {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.frog.Tadpole.m_218723_", "m_218723_()");
         return 0;
     }
 }

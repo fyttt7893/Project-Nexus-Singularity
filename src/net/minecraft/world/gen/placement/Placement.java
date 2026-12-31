@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.world.gen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Placement {
 
     public static net.minecraft.world.gen.placement.Placement field_242907_l = null;
     public static net.minecraft.world.gen.placement.Placement field_242910_o = null;
 
     public net.minecraft.world.gen.placement.ConfiguredPlacement func_227446_a_(net.minecraft.world.gen.placement.IPlacementConfig p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.gen.placement.Placement.func_227446_a_", "func_227446_a_(net.minecraft.world.gen.placement.IPlacementConfig)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.gen.placement.ConfiguredPlacement.class);
     }
 }

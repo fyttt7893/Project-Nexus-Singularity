@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ComputeFovModifierEvent {
 
     public net.minecraft.world.entity.player.Player getPlayer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.event.ComputeFovModifierEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.player.Player.class);
     }
 
     public void setNewFovModifier(float p0) {
+        BehaviorProbe.record("net.minecraftforge.client.event.ComputeFovModifierEvent.setNewFovModifier", "setNewFovModifier(float)");
     }
 }

@@ -2,136 +2,169 @@
 // 判定: class (kind=2, ctors=2, methods=30, fields=0)
 package net.minecraft.world.level.levelgen.structure;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BoundingBox {
 
     public BoundingBox(int p0, int p1, int p2, int p3, int p4, int p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.<init>", "<init>(int,int,int,int,int,int)");
     }
 
     public BoundingBox(net.minecraft.core.BlockPos p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.<init>", "<init>(net.minecraft.core.BlockPos)");
     }
 
     public BoundingBox() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.<init>", "<init>()");
     }
 
     public java.util.Optional encapsulatingPositions(java.lang.Iterable p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.encapsulatingPositions", "encapsulatingPositions(java.lang.Iterable)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox fromCorners(net.minecraft.core.Vec3i p0, net.minecraft.core.Vec3i p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.fromCorners", "fromCorners(net.minecraft.core.Vec3i,net.minecraft.core.Vec3i)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 
     public net.minecraft.core.Vec3i getLength() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.getLength", "getLength()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 
     public int getXSpan() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.getXSpan", "getXSpan()");
         return 0;
     }
 
     public int getYSpan() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.getYSpan", "getYSpan()");
         return 0;
     }
 
     public int getZSpan() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.getZSpan", "getZSpan()");
         return 0;
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox inflatedBy(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.inflatedBy", "inflatedBy(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 
     public boolean isInside(net.minecraft.core.Vec3i p0) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.isInside", "isInside(net.minecraft.core.Vec3i)");
         return false;
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox m_162367_(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162367_", "m_162367_(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox m_162375_(net.minecraft.core.Vec3i p0, net.minecraft.core.Vec3i p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162375_", "m_162375_(net.minecraft.core.Vec3i,net.minecraft.core.Vec3i)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 
     public java.util.Optional m_162378_(java.lang.Iterable p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162378_", "m_162378_(java.lang.Iterable)");
+        return BehaviorProbe.typedDefault(java.util.Optional.class);
     }
 
     public int m_162395_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162395_", "m_162395_()");
         return 0;
     }
 
     public int m_162396_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162396_", "m_162396_()");
         return 0;
     }
 
     public int m_162398_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162398_", "m_162398_()");
         return 0;
     }
 
     public int m_162399_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162399_", "m_162399_()");
         return 0;
     }
 
     public int m_162400_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162400_", "m_162400_()");
         return 0;
     }
 
     public int m_162401_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_162401_", "m_162401_()");
         return 0;
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox m_191961_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_191961_", "m_191961_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 
     public boolean m_71051_(net.minecraft.core.Vec3i p0) {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_71051_", "m_71051_(net.minecraft.core.Vec3i)");
         return false;
     }
 
     public net.minecraft.core.Vec3i m_71053_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_71053_", "m_71053_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.Vec3i.class);
     }
 
     public int m_71056_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_71056_", "m_71056_()");
         return 0;
     }
 
     public int m_71057_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_71057_", "m_71057_()");
         return 0;
     }
 
     public int m_71058_() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.m_71058_", "m_71058_()");
         return 0;
     }
 
     public int maxX() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.maxX", "maxX()");
         return 0;
     }
 
     public int maxY() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.maxY", "maxY()");
         return 0;
     }
 
     public int maxZ() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.maxZ", "maxZ()");
         return 0;
     }
 
     public int minX() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.minX", "minX()");
         return 0;
     }
 
     public int minY() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.minY", "minY()");
         return 0;
     }
 
     public int minZ() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.minZ", "minZ()");
         return 0;
     }
 
     public net.minecraft.world.level.levelgen.structure.BoundingBox move(int p0, int p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.BoundingBox.move", "move(int,int,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.BoundingBox.class);
     }
 }

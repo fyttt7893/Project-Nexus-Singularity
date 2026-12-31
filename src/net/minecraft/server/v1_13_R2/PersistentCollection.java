@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PersistentCollection {
 
     public PersistentCollection(net.minecraft.server.v1_13_R2.IDataManager p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.PersistentCollection.<init>", "<init>(net.minecraft.server.v1_13_R2.IDataManager)");
     }
 
     public PersistentCollection() {
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.PersistentCollection.<init>", "<init>()");
     }
 }

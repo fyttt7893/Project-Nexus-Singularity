@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.minecraftforge.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityMountEvent {
 
     public net.minecraft.world.entity.Entity getEntityBeingMounted() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.getEntityBeingMounted", "getEntityBeingMounted()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.entity.Entity getEntityMounting() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.getEntityMounting", "getEntityMounting()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public boolean isDismounting() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.isDismounting", "isDismounting()");
         return false;
     }
 
     public boolean isMounting() {
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.isMounting", "isMounting()");
         return false;
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.setCanceled", "setCanceled(boolean)");
     }
 
     public void setResult(net.minecraftforge.eventbus.api.Event.Result p0) {
+        BehaviorProbe.record("net.minecraftforge.event.entity.EntityMountEvent.setResult", "setResult(net.minecraftforge.eventbus.api.Event.Result)");
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.neoforged.neoforge.client.settings;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IKeyConflictContext {
 
     public boolean isActive() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.settings.IKeyConflictContext.isActive", "isActive()");
         return false;
     }
 }

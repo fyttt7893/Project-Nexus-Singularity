@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=6)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Tiers {
 
     public static net.minecraft.world.item.Tiers DIAMOND = null;
@@ -12,6 +14,7 @@ public class Tiers {
     public static net.minecraft.world.item.Tiers WOOD = null;
 
     public net.minecraft.world.item.crafting.Ingredient m_6282_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.Tiers.m_6282_", "m_6282_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.crafting.Ingredient.class);
     }
 }

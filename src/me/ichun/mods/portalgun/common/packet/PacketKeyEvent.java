@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.portalgun.common.packet;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketKeyEvent {
 
     public PacketKeyEvent(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketKeyEvent.<init>", "<init>(int)");
     }
 
     public PacketKeyEvent() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.packet.PacketKeyEvent.<init>", "<init>()");
     }
 }

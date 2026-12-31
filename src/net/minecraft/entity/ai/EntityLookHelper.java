@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.ai;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLookHelper {
 
     public void func_75650_a(double p0, double p1, double p2, float p3, float p4) {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityLookHelper.func_75650_a", "func_75650_a(double,double,double,float,float)");
     }
 
     public void func_75651_a(net.minecraft.entity.Entity p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.entity.ai.EntityLookHelper.func_75651_a", "func_75651_a(net.minecraft.entity.Entity,float,float)");
     }
 }

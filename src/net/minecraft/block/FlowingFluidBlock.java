@@ -2,11 +2,14 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=1)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FlowingFluidBlock {
 
     public static net.minecraft.state.IntegerProperty field_176367_b = null;
 
     public net.minecraft.block.BlockState func_176223_P() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.FlowingFluidBlock.func_176223_P", "func_176223_P()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockState.class);
     }
 }

@@ -2,49 +2,62 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreativeModeTab$Builder {
 
     public net.minecraft.world.item.CreativeModeTab build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder displayItems(net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.displayItems", "displayItems(net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder icon(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.icon", "icon(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder m_257501_(net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.m_257501_", "m_257501_(net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab m_257652_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.m_257652_", "m_257652_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder m_257737_(java.util.function.Supplier p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.m_257737_", "m_257737_(java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder m_257941_(net.minecraft.network.chat.Component p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.m_257941_", "m_257941_(net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder title(net.minecraft.network.chat.Component p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.title", "title(net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder withSearchBar() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.withSearchBar", "withSearchBar()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder withTabFactory(java.util.function.Function p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.withTabFactory", "withTabFactory(java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 
     public net.minecraft.world.item.CreativeModeTab$Builder withTabsBefore(net.minecraft.resources.ResourceKey[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.CreativeModeTab$Builder.withTabsBefore", "withTabsBefore(net.minecraft.resources.ResourceKey[])");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.CreativeModeTab$Builder.class);
     }
 }

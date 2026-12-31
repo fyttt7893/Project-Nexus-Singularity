@@ -2,37 +2,44 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft.nbt;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ListNBT {
+    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public ListNBT() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.nbt.ListNBT.<init>", "<init>()");
     }
 
     public boolean add(java.lang.Object p0) {
-        return false;
+        return __nexus_items.add(p0);
     }
 
     public net.minecraft.nbt.CompoundNBT func_150305_b(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.ListNBT.func_150305_b", "func_150305_b(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 
     public byte func_230528_d__() {
+        BehaviorProbe.record("net.minecraft.nbt.ListNBT.func_230528_d__", "func_230528_d__()");
         return 0;
     }
 
     public boolean isEmpty() {
-        return false;
+        return __nexus_items.isEmpty();
     }
 
     public net.minecraft.nbt.INBT remove(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.ListNBT.remove", "remove(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.INBT.class);
     }
 
     public int size() {
-        return 0;
+        return __nexus_items.size();
     }
 
     public java.util.stream.Stream stream() {
-        return null;
+        BehaviorProbe.record("net.minecraft.nbt.ListNBT.stream", "stream()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

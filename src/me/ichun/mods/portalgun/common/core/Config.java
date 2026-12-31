@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package me.ichun.mods.portalgun.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Config {
 
     public Config(java.io.File p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.Config.<init>", "<init>(java.io.File)");
     }
 
     public Config() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.Config.<init>", "<init>()");
     }
 }

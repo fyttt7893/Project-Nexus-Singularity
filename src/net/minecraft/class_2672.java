@@ -2,28 +2,34 @@
 // 判定: class (kind=2, ctors=2, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2672 {
 
     public class_2672(net.minecraft.class_2818 p0, int p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2672.<init>", "<init>(net.minecraft.class_2818,int)");
     }
 
     public class_2672(net.minecraft.class_2818 p0, net.minecraft.class_3568 p1, java.util.BitSet p2, java.util.BitSet p3) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_2672.<init>", "<init>(net.minecraft.class_2818,net.minecraft.class_3568,java.util.BitSet,java.util.BitSet)");
     }
 
     public class_2672() {
+        BehaviorProbe.record("net.minecraft.class_2672.<init>", "<init>()");
     }
 
     public int method_11523() {
+        BehaviorProbe.record("net.minecraft.class_2672.method_11523", "method_11523()");
         return 0;
     }
 
     public int method_11524() {
+        BehaviorProbe.record("net.minecraft.class_2672.method_11524", "method_11524()");
         return 0;
     }
 
     public net.minecraft.class_6606 method_38599() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2672.method_38599", "method_38599()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_6606.class);
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=4)
 package net.minecraft.world.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySelector {
 
     public static java.util.function.Predicate ENTITY_STILL_ALIVE = null;
@@ -10,6 +12,7 @@ public class EntitySelector {
     public static java.util.function.Predicate f_20408_ = null;
 
     public java.util.function.Predicate pushableBy(net.minecraft.world.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.EntitySelector.pushableBy", "pushableBy(net.minecraft.world.entity.Entity)");
+        return BehaviorProbe.typedDefault(java.util.function.Predicate.class);
     }
 }

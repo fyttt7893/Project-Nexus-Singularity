@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InventoryChangeTrigger$Instance {
 
     public net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance func_203923_a(net.minecraft.advancements.criterion.ItemPredicate[] p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance.func_203923_a", "func_203923_a(net.minecraft.advancements.criterion.ItemPredicate[])");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.InventoryChangeTrigger$Instance.class);
     }
 }

@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_284 {
 
     public int method_22096(int p0, java.lang.CharSequence p1) {
+        BehaviorProbe.record("net.minecraft.class_284.method_22096", "method_22096(int,java.lang.CharSequence)");
         return 0;
     }
 }

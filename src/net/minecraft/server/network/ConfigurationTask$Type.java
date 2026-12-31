@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.server.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConfigurationTask$Type {
 
-    public ConfigurationTask$Type(net.minecraft.resources.ResourceLocation p0) {
-        // generated ctor（宿主对象不透明持有）
+    public ConfigurationTask$Type(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.server.network.ConfigurationTask$Type.<init>", "<init>(java.lang.String)");
     }
 
     public ConfigurationTask$Type() {
+        BehaviorProbe.record("net.minecraft.server.network.ConfigurationTask$Type.<init>", "<init>()");
     }
 }

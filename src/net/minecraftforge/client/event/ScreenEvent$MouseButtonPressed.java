@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$MouseButtonPressed {
 
     public int getButton() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonPressed.getButton", "getButton()");
         return 0;
     }
 
     public double getMouseX() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonPressed.getMouseX", "getMouseX()");
         return 0.0d;
     }
 
     public double getMouseY() {
+        BehaviorProbe.record("net.minecraftforge.client.event.ScreenEvent$MouseButtonPressed.getMouseY", "getMouseY()");
         return 0.0d;
     }
 }

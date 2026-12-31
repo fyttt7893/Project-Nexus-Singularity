@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util.math.shapes;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ISelectionContext {
 
     public net.minecraft.util.math.shapes.ISelectionContext func_216377_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.math.shapes.ISelectionContext.func_216377_a", "func_216377_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.shapes.ISelectionContext.class);
     }
 }

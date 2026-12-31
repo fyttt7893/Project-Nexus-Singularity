@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.world.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ChestMenu {
 
     public ChestMenu(net.minecraft.world.inventory.MenuType p0, int p1, net.minecraft.world.entity.player.Inventory p2, net.minecraft.world.Container p3, int p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.inventory.ChestMenu.<init>", "<init>(net.minecraft.world.inventory.MenuType,int,net.minecraft.world.entity.player.Inventory,net.minecraft.world.Container,int)");
     }
 
     public ChestMenu() {
+        BehaviorProbe.record("net.minecraft.world.inventory.ChestMenu.<init>", "<init>()");
     }
 
     public net.minecraft.world.inventory.ChestMenu m_39237_(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.Container p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.ChestMenu.m_39237_", "m_39237_(int,net.minecraft.world.entity.player.Inventory,net.minecraft.world.Container)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.ChestMenu.class);
     }
 
     public net.minecraft.world.inventory.ChestMenu threeRows(int p0, net.minecraft.world.entity.player.Inventory p1, net.minecraft.world.Container p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.inventory.ChestMenu.threeRows", "threeRows(int,net.minecraft.world.entity.player.Inventory,net.minecraft.world.Container)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.inventory.ChestMenu.class);
     }
 }

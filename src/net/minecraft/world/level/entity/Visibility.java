@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Visibility {
 
     public boolean isAccessible() {
+        BehaviorProbe.record("net.minecraft.world.level.entity.Visibility.isAccessible", "isAccessible()");
         return false;
     }
 
     public boolean m_157694_() {
+        BehaviorProbe.record("net.minecraft.world.level.entity.Visibility.m_157694_", "m_157694_()");
         return false;
     }
 }

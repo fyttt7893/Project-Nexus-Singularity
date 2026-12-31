@@ -1,5 +1,7 @@
 package net.neoforged.bus.api;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.util.function.Consumer;
 
 /**
@@ -52,10 +54,11 @@ public interface IEventBus {
     }
 
     default void unregister(Object target) {
-        // 内核面：批次卸载时反注册全舱订阅
+        BehaviorProbe.record("net.neoforged.bus.api.IEventBus.unregister", "unregister(Object)");
     }
 
     default boolean isRegistered(Object target) {
+        BehaviorProbe.record("net.neoforged.bus.api.IEventBus.isRegistered", "isRegistered(Object)");
         return false;
     }
 

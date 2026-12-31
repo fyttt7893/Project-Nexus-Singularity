@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockFlower$EnumFlowerType {
 
     public net.minecraft.block.BlockFlower$EnumFlowerColor func_176964_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.BlockFlower$EnumFlowerType.func_176964_a", "func_176964_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.block.BlockFlower$EnumFlowerColor.class);
     }
 }

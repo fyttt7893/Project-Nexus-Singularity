@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BedBlockEntity {
 
     public net.minecraft.world.item.DyeColor getColor() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BedBlockEntity.getColor", "getColor()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public net.minecraft.world.item.DyeColor m_58731_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.BedBlockEntity.m_58731_", "m_58731_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 }

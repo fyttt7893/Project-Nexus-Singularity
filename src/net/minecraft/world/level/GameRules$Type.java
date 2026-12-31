@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.level;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GameRules$Type {
 
     public net.minecraft.world.level.GameRules$Value createRule() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.GameRules$Type.createRule", "createRule()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.GameRules$Value.class);
     }
 }

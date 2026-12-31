@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3335 {
 
     public java.lang.String[] method_14636() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3335.method_14636", "method_14636()");
+        return BehaviorProbe.typedDefault(java.lang.String[].class);
     }
 
     public boolean method_14650(com.mojang.authlib.GameProfile p0) {
+        BehaviorProbe.record("net.minecraft.class_3335.method_14650", "method_14650(com.mojang.authlib.GameProfile)");
         return false;
     }
 }

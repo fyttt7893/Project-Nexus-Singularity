@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.world.level.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BubbleColumnBlock {
 
     public static net.minecraft.world.level.block.state.properties.BooleanProperty DRAG_DOWN = null;
     public static net.minecraft.world.level.block.state.properties.BooleanProperty f_50956_ = null;
 
     public net.minecraft.world.level.material.FluidState m_5888_(net.minecraft.world.level.block.state.BlockState p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.BubbleColumnBlock.m_5888_", "m_5888_(net.minecraft.world.level.block.state.BlockState)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.material.FluidState.class);
     }
 }

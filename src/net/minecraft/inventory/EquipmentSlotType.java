@@ -2,6 +2,8 @@
 // 判定: enum (kind=2, ctors=0, methods=6, fields=6)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum EquipmentSlotType {
     CHEST,
     FEET,
@@ -12,18 +14,22 @@ public enum EquipmentSlotType {
 
 
     public java.lang.String func_188450_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.EquipmentSlotType.func_188450_d", "func_188450_d()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int func_188452_c() {
+        BehaviorProbe.record("net.minecraft.inventory.EquipmentSlotType.func_188452_c", "func_188452_c()");
         return 0;
     }
 
     public net.minecraft.inventory.EquipmentSlotType$Group func_188453_a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.inventory.EquipmentSlotType.func_188453_a", "func_188453_a()");
+        return BehaviorProbe.typedDefault(net.minecraft.inventory.EquipmentSlotType$Group.class);
     }
 
     public int func_188454_b() {
+        BehaviorProbe.record("net.minecraft.inventory.EquipmentSlotType.func_188454_b", "func_188454_b()");
         return 0;
     }
 }

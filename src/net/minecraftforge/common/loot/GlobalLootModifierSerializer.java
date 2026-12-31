@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraftforge.common.loot;
 
+import nexus.runtime.BehaviorProbe;
+
 public class GlobalLootModifierSerializer {
 
     public GlobalLootModifierSerializer() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraftforge.common.loot.GlobalLootModifierSerializer.<init>", "<init>()");
     }
 }

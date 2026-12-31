@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.network.play.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SPacketUpdateTileEntity {
 
     public SPacketUpdateTileEntity(net.minecraft.util.math.BlockPos p0, int p1, net.minecraft.nbt.NBTTagCompound p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.play.server.SPacketUpdateTileEntity.<init>", "<init>(net.minecraft.util.math.BlockPos,int,net.minecraft.nbt.NBTTagCompound)");
     }
 
     public SPacketUpdateTileEntity() {
+        BehaviorProbe.record("net.minecraft.network.play.server.SPacketUpdateTileEntity.<init>", "<init>()");
     }
 
     public net.minecraft.nbt.NBTTagCompound func_148857_g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.network.play.server.SPacketUpdateTileEntity.func_148857_g", "func_148857_g()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

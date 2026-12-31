@@ -2,20 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.fml.common.network.simpleimpl;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SimpleNetworkWrapper {
 
     public void registerMessage(java.lang.Class p0, java.lang.Class p1, int p2, net.minecraftforge.fml.relauncher.Side p3) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.registerMessage", "registerMessage(java.lang.Class,java.lang.Class,int,net.minecraftforge.fml.relauncher.Side)");
     }
 
     public void sendTo(net.minecraftforge.fml.common.network.simpleimpl.IMessage p0, net.minecraft.entity.player.EntityPlayerMP p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.sendTo", "sendTo(net.minecraftforge.fml.common.network.simpleimpl.IMessage,net.minecraft.entity.player.EntityPlayerMP)");
     }
 
     public void sendToAll(net.minecraftforge.fml.common.network.simpleimpl.IMessage p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.sendToAll", "sendToAll(net.minecraftforge.fml.common.network.simpleimpl.IMessage)");
     }
 
     public void sendToDimension(net.minecraftforge.fml.common.network.simpleimpl.IMessage p0, int p1) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.sendToDimension", "sendToDimension(net.minecraftforge.fml.common.network.simpleimpl.IMessage,int)");
     }
 
     public void sendToServer(net.minecraftforge.fml.common.network.simpleimpl.IMessage p0) {
+        BehaviorProbe.record("net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper.sendToServer", "sendToServer(net.minecraftforge.fml.common.network.simpleimpl.IMessage)");
     }
 }

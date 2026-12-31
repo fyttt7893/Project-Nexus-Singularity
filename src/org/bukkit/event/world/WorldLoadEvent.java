@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldLoadEvent {
 
     public org.bukkit.World getWorld() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.world.WorldLoadEvent.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.World.class);
     }
 }

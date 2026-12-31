@@ -2,14 +2,17 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=1)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ColorRGBA {
 
     public static com.mojang.serialization.Codec CODEC = null;
 
     public ColorRGBA(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.ColorRGBA.<init>", "<init>(int)");
     }
 
     public ColorRGBA() {
+        BehaviorProbe.record("net.minecraft.util.ColorRGBA.<init>", "<init>()");
     }
 }

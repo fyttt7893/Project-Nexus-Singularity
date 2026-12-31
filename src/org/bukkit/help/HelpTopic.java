@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package org.bukkit.help;
 
+import nexus.runtime.BehaviorProbe;
+
 public class HelpTopic {
 
     public HelpTopic() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("org.bukkit.help.HelpTopic.<init>", "<init>()");
     }
 }

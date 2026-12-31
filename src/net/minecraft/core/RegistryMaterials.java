@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RegistryMaterials {
 
     public java.lang.Object a(net.minecraft.resources.ResourceKey p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.core.RegistryMaterials.a", "a(net.minecraft.resources.ResourceKey)");
+        return BehaviorProbe.typedDefault(java.lang.Object.class);
     }
 }

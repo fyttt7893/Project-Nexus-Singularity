@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldSavedData {
 
     public WorldSavedData(java.lang.String p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.WorldSavedData.<init>", "<init>(java.lang.String)");
     }
 
     public WorldSavedData() {
+        BehaviorProbe.record("net.minecraft.world.WorldSavedData.<init>", "<init>()");
     }
 }

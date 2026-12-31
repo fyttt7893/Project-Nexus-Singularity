@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_815 {
 
     public java.util.function.Predicate getPredicate(net.minecraft.class_2689 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_815.getPredicate", "getPredicate(net.minecraft.class_2689)");
+        return BehaviorProbe.typedDefault(java.util.function.Predicate.class);
     }
 }

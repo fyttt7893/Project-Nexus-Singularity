@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DispenserBlock {
 
     public void func_199774_a(net.minecraft.util.IItemProvider p0, net.minecraft.dispenser.IDispenseItemBehavior p1) {
+        BehaviorProbe.record("net.minecraft.block.DispenserBlock.func_199774_a", "func_199774_a(net.minecraft.util.IItemProvider,net.minecraft.dispenser.IDispenseItemBehavior)");
     }
 }

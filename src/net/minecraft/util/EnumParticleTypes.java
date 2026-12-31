@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=15)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EnumParticleTypes {
 
     public static net.minecraft.util.EnumParticleTypes BLOCK_CRACK = null;
@@ -21,22 +23,27 @@ public class EnumParticleTypes {
     public static net.minecraft.util.EnumParticleTypes WATER_BUBBLE = null;
 
     public net.minecraft.util.EnumParticleTypes func_179342_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumParticleTypes.func_179342_a", "func_179342_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumParticleTypes.class);
     }
 
     public int func_179345_d() {
+        BehaviorProbe.record("net.minecraft.util.EnumParticleTypes.func_179345_d", "func_179345_d()");
         return 0;
     }
 
     public java.lang.String func_179346_b() {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumParticleTypes.func_179346_b", "func_179346_b()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public int func_179348_c() {
+        BehaviorProbe.record("net.minecraft.util.EnumParticleTypes.func_179348_c", "func_179348_c()");
         return 0;
     }
 
     public net.minecraft.util.EnumParticleTypes func_186831_a(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EnumParticleTypes.func_186831_a", "func_186831_a(java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumParticleTypes.class);
     }
 }

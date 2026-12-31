@@ -2,21 +2,27 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IChunkAccess {
 
     public net.minecraft.server.v1_16_R3.BiomeStorage getBiomeIndex() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IChunkAccess.getBiomeIndex", "getBiomeIndex()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.BiomeStorage.class);
     }
 
     public net.minecraft.server.v1_16_R3.ChunkCoordIntPair getPos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IChunkAccess.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.ChunkCoordIntPair.class);
     }
 
     public net.minecraft.server.v1_16_R3.TileEntity getTileEntity(net.minecraft.server.v1_16_R3.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IChunkAccess.getTileEntity", "getTileEntity(net.minecraft.server.v1_16_R3.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.TileEntity.class);
     }
 
     public net.minecraft.server.v1_16_R3.IBlockData getType(net.minecraft.server.v1_16_R3.BlockPosition p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.IChunkAccess.getType", "getType(net.minecraft.server.v1_16_R3.BlockPosition)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.IBlockData.class);
     }
 }

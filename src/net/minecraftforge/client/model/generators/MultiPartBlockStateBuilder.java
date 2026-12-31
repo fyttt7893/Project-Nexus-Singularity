@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.client.model.generators;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MultiPartBlockStateBuilder {
 
     public net.minecraftforge.client.model.generators.ConfiguredModel.Builder part() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder.part", "part()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.model.generators.ConfiguredModel.Builder.class);
     }
 }

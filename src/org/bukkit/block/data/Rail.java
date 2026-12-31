@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.block.data;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Rail {
 
     public org.bukkit.block.data.Rail$Shape getShape() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.Rail.getShape", "getShape()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.data.Rail$Shape.class);
     }
 }

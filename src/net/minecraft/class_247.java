@@ -2,6 +2,8 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=3)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface class_247 {
 
     public static net.minecraft.class_247 field_16886 = null;
@@ -9,6 +11,7 @@ public interface class_247 {
     public static net.minecraft.class_247 field_16896 = null;
 
     default boolean apply(boolean p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.class_247.apply", "apply(boolean,boolean)");
         return false;
     }
 }

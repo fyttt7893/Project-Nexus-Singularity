@@ -2,11 +2,14 @@
 // 判定: enum (kind=2, ctors=0, methods=3, fields=2)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public enum class_156$class_158 {
     field_1133,
     field_1135;
 
 
     public void method_670(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.class_156$class_158.method_670", "method_670(java.lang.String)");
     }
 }

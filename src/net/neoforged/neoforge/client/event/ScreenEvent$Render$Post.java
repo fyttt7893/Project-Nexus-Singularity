@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ScreenEvent$Render$Post {
 
     public net.minecraft.client.gui.GuiGraphics getGuiGraphics() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Render$Post.getGuiGraphics", "getGuiGraphics()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.GuiGraphics.class);
     }
 
     public int getMouseX() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Render$Post.getMouseX", "getMouseX()");
         return 0;
     }
 
     public int getMouseY() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Render$Post.getMouseY", "getMouseY()");
         return 0;
     }
 
     public float getPartialTick() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Render$Post.getPartialTick", "getPartialTick()");
         return 0.0f;
     }
 
     public net.minecraft.client.gui.screens.Screen getScreen() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.ScreenEvent$Render$Post.getScreen", "getScreen()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.gui.screens.Screen.class);
     }
 }

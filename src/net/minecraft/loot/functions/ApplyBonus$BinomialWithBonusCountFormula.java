@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ApplyBonus$BinomialWithBonusCountFormula {
 
     public ApplyBonus$BinomialWithBonusCountFormula(int p0, float p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.loot.functions.ApplyBonus$BinomialWithBonusCountFormula.<init>", "<init>(int,float)");
     }
 
     public ApplyBonus$BinomialWithBonusCountFormula() {
+        BehaviorProbe.record("net.minecraft.loot.functions.ApplyBonus$BinomialWithBonusCountFormula.<init>", "<init>()");
     }
 }

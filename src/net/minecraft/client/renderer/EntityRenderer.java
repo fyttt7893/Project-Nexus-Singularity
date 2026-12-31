@@ -2,20 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraft.client.renderer;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityRenderer {
 
     public void func_175072_h() {
+        BehaviorProbe.record("net.minecraft.client.renderer.EntityRenderer.func_175072_h", "func_175072_h()");
     }
 
     public void func_180436_i() {
+        BehaviorProbe.record("net.minecraft.client.renderer.EntityRenderer.func_180436_i", "func_180436_i()");
     }
 
     public void func_189692_a(net.minecraft.client.gui.FontRenderer p0, java.lang.String p1, float p2, float p3, float p4, int p5, float p6, float p7, boolean p8, boolean p9) {
+        BehaviorProbe.record("net.minecraft.client.renderer.EntityRenderer.func_189692_a", "func_189692_a(net.minecraft.client.gui.FontRenderer,java.lang.String,float,float,float,int,float,float,boolean,boolean)");
     }
 
     public void func_191514_d(boolean p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.EntityRenderer.func_191514_d", "func_191514_d(boolean)");
     }
 
     public void func_78466_h(float p0) {
+        BehaviorProbe.record("net.minecraft.client.renderer.EntityRenderer.func_78466_h", "func_78466_h(float)");
     }
 }

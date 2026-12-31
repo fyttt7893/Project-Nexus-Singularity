@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InteractionResultWrapper {
 
     public net.minecraft.server.v1_14_R1.EnumInteractionResult a() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.InteractionResultWrapper.a", "a()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_14_R1.EnumInteractionResult.class);
     }
 }

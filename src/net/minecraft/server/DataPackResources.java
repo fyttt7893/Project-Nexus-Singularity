@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DataPackResources {
 
     public net.minecraft.server.packs.resources.IResourceManager i() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.DataPackResources.i", "i()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.resources.IResourceManager.class);
     }
 }

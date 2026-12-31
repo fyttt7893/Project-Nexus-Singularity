@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.block.data.type;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Bell {
 
     public org.bukkit.block.data.type.Bell$Attachment getAttachment() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.type.Bell.getAttachment", "getAttachment()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.data.type.Bell$Attachment.class);
     }
 
     public org.bukkit.block.BlockFace getFacing() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.data.type.Bell.getFacing", "getFacing()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.BlockFace.class);
     }
 }

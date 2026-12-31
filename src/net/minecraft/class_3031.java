@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=5)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3031 {
 
     public static net.minecraft.class_3031 field_13525 = null;
@@ -11,6 +13,7 @@ public class class_3031 {
     public static net.minecraft.class_3031 field_24134 = null;
 
     public net.minecraft.class_2975 method_23397(net.minecraft.class_3037 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3031.method_23397", "method_23397(net.minecraft.class_3037)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2975.class);
     }
 }

@@ -2,36 +2,44 @@
 // 判定: class (kind=2, ctors=2, methods=5, fields=0)
 package net.minecraft.world.phys;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityHitResult {
 
     public EntityHitResult(net.minecraft.world.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.<init>", "<init>(net.minecraft.world.entity.Entity)");
     }
 
     public EntityHitResult(net.minecraft.world.entity.Entity p0, net.minecraft.world.phys.Vec3 p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.<init>", "<init>(net.minecraft.world.entity.Entity,net.minecraft.world.phys.Vec3)");
     }
 
     public EntityHitResult() {
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.<init>", "<init>()");
     }
 
     public net.minecraft.world.entity.Entity getEntity() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.getEntity", "getEntity()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.phys.Vec3 getLocation() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.getLocation", "getLocation()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 
     public net.minecraft.world.phys.HitResult$Type getType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.getType", "getType()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.HitResult$Type.class);
     }
 
     public net.minecraft.world.entity.Entity m_82443_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.m_82443_", "m_82443_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.Entity.class);
     }
 
     public net.minecraft.world.phys.Vec3 m_82450_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.phys.EntityHitResult.m_82450_", "m_82450_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.phys.Vec3.class);
     }
 }

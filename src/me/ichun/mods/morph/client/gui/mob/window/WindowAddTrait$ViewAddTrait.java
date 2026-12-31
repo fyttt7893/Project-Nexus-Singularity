@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.client.gui.mob.window;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WindowAddTrait$ViewAddTrait {
 
     public WindowAddTrait$ViewAddTrait(me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait p0, java.util.function.Consumer p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait$ViewAddTrait.<init>", "<init>(me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait,java.util.function.Consumer)");
     }
 
     public WindowAddTrait$ViewAddTrait() {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait$ViewAddTrait.<init>", "<init>()");
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.Theme getTheme() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait$ViewAddTrait.getTheme", "getTheme()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.Theme.class);
     }
 
     public me.ichun.mods.ichunutil.client.gui.bns.Workspace getWorkspace() {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait$ViewAddTrait.getWorkspace", "getWorkspace()");
+        return BehaviorProbe.typedDefault(me.ichun.mods.ichunutil.client.gui.bns.Workspace.class);
     }
 
     public void returnTraitInstance(me.ichun.mods.morph.api.mob.trait.Trait p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.client.gui.mob.window.WindowAddTrait$ViewAddTrait.returnTraitInstance", "returnTraitInstance(me.ichun.mods.morph.api.mob.trait.Trait)");
     }
 }

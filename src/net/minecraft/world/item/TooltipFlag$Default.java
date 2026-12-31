@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=4)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class TooltipFlag$Default {
 
     public static net.minecraft.world.item.TooltipFlag$Default ADVANCED = null;
@@ -10,6 +12,7 @@ public class TooltipFlag$Default {
     public static net.minecraft.world.item.TooltipFlag$Default f_256752_ = null;
 
     public net.minecraft.world.item.TooltipFlag$Default m_257777_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.TooltipFlag$Default.m_257777_", "m_257777_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.TooltipFlag$Default.class);
     }
 }

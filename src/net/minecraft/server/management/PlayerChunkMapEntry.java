@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.management;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlayerChunkMapEntry {
 
     public boolean func_187274_e() {
+        BehaviorProbe.record("net.minecraft.server.management.PlayerChunkMapEntry.func_187274_e", "func_187274_e()");
         return false;
     }
 }

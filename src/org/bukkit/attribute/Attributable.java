@@ -2,9 +2,12 @@
 // 判定: class (kind=3, ctors=0, methods=1, fields=0)
 package org.bukkit.attribute;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Attributable {
 
     public org.bukkit.attribute.AttributeInstance getAttribute(org.bukkit.attribute.Attribute p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.attribute.Attributable.getAttribute", "getAttribute(org.bukkit.attribute.Attribute)");
+        return BehaviorProbe.typedDefault(org.bukkit.attribute.AttributeInstance.class);
     }
 }

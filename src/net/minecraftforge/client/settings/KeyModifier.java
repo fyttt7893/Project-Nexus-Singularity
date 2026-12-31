@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=4)
 package net.minecraftforge.client.settings;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyModifier {
 
     public static net.minecraftforge.client.settings.KeyModifier ALT = null;
@@ -10,18 +12,22 @@ public class KeyModifier {
     public static net.minecraftforge.client.settings.KeyModifier SHIFT = null;
 
     public net.minecraftforge.client.settings.KeyModifier getActiveModifier() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.settings.KeyModifier.getActiveModifier", "getActiveModifier()");
+        return BehaviorProbe.typedDefault(net.minecraftforge.client.settings.KeyModifier.class);
     }
 
     public net.minecraft.network.chat.Component getCombinedName(com.mojang.blaze3d.platform.InputConstants$Key p0, java.util.function.Supplier p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.client.settings.KeyModifier.getCombinedName", "getCombinedName(com.mojang.blaze3d.platform.InputConstants$Key,java.util.function.Supplier)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public boolean isActive(net.minecraftforge.client.settings.IKeyConflictContext p0) {
+        BehaviorProbe.record("net.minecraftforge.client.settings.KeyModifier.isActive", "isActive(net.minecraftforge.client.settings.IKeyConflictContext)");
         return false;
     }
 
     public boolean isKeyCodeModifier(com.mojang.blaze3d.platform.InputConstants$Key p0) {
+        BehaviorProbe.record("net.minecraftforge.client.settings.KeyModifier.isKeyCodeModifier", "isKeyCodeModifier(com.mojang.blaze3d.platform.InputConstants$Key)");
         return false;
     }
 }

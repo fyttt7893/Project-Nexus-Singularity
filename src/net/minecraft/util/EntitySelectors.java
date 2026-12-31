@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=2)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntitySelectors {
 
     public static com.google.common.base.Predicate field_180132_d = null;
     public static com.google.common.base.Predicate field_188444_d = null;
 
     public com.google.common.base.Predicate func_188442_a(net.minecraft.entity.Entity p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.util.EntitySelectors.func_188442_a", "func_188442_a(net.minecraft.entity.Entity)");
+        return BehaviorProbe.typedDefault(com.google.common.base.Predicate.class);
     }
 }

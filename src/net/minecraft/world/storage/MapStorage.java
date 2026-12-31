@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.storage;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MapStorage {
 
     public net.minecraft.world.storage.WorldSavedData func_75742_a(java.lang.Class p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.storage.MapStorage.func_75742_a", "func_75742_a(java.lang.Class,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.storage.WorldSavedData.class);
     }
 
     public void func_75745_a(java.lang.String p0, net.minecraft.world.storage.WorldSavedData p1) {
+        BehaviorProbe.record("net.minecraft.world.storage.MapStorage.func_75745_a", "func_75745_a(java.lang.String,net.minecraft.world.storage.WorldSavedData)");
     }
 }

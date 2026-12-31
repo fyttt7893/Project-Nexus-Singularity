@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.loot.functions;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CopyNbt$Builder {
 
     public net.minecraft.loot.functions.CopyNbt$Builder func_216056_a(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.loot.functions.CopyNbt$Builder.func_216056_a", "func_216056_a(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(net.minecraft.loot.functions.CopyNbt$Builder.class);
     }
 }

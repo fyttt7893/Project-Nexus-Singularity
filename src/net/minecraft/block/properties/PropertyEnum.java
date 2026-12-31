@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.block.properties;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PropertyEnum {
 
     public net.minecraft.block.properties.PropertyEnum func_177709_a(java.lang.String p0, java.lang.Class p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.block.properties.PropertyEnum.func_177709_a", "func_177709_a(java.lang.String,java.lang.Class)");
+        return BehaviorProbe.typedDefault(net.minecraft.block.properties.PropertyEnum.class);
     }
 }

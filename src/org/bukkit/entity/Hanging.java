@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Hanging {
 
     public org.bukkit.block.BlockFace getAttachedFace() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.Hanging.getAttachedFace", "getAttachedFace()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.BlockFace.class);
     }
 
     public org.bukkit.block.BlockFace getFacing() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.Hanging.getFacing", "getFacing()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.BlockFace.class);
     }
 
-    public org.bukkit.Location getLocation() {
-        return null;
+    public org.bukkit.World getWorld() {
+        BehaviorProbe.record("org.bukkit.entity.Hanging.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(org.bukkit.World.class);
     }
 }

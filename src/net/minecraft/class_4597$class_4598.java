@@ -2,12 +2,16 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4597$class_4598 {
 
     public net.minecraft.class_4588 getBuffer(net.minecraft.class_1921 p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4597$class_4598.getBuffer", "getBuffer(net.minecraft.class_1921)");
+        return BehaviorProbe.typedDefault(net.minecraft.class_4588.class);
     }
 
     public void method_22993() {
+        BehaviorProbe.record("net.minecraft.class_4597$class_4598.method_22993", "method_22993()");
     }
 }

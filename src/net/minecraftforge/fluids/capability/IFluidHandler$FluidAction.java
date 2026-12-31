@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=2)
 package net.minecraftforge.fluids.capability;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IFluidHandler$FluidAction {
 
     public static net.minecraftforge.fluids.capability.IFluidHandler$FluidAction EXECUTE = null;
     public static net.minecraftforge.fluids.capability.IFluidHandler$FluidAction SIMULATE = null;
 
     public boolean execute() {
+        BehaviorProbe.record("net.minecraftforge.fluids.capability.IFluidHandler$FluidAction.execute", "execute()");
         return false;
     }
 
     public boolean simulate() {
+        BehaviorProbe.record("net.minecraftforge.fluids.capability.IFluidHandler$FluidAction.simulate", "simulate()");
         return false;
     }
 }

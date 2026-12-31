@@ -2,17 +2,22 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CopperGolem {
 
     public org.bukkit.inventory.EntityEquipment getEquipment() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.CopperGolem.getEquipment", "getEquipment()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.EntityEquipment.class);
     }
 
     public org.bukkit.entity.CopperGolem$State getGolemState() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.CopperGolem.getGolemState", "getGolemState()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.CopperGolem$State.class);
     }
 
     public java.util.UUID getUniqueId() {
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.CopperGolem.getUniqueId", "getUniqueId()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 }

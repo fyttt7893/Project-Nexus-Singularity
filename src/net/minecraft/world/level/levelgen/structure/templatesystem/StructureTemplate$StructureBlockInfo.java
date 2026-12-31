@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=7, fields=0)
 package net.minecraft.world.level.levelgen.structure.templatesystem;
 
+import nexus.runtime.BehaviorProbe;
+
 public class StructureTemplate$StructureBlockInfo {
 
     public StructureTemplate$StructureBlockInfo(net.minecraft.core.BlockPos p0, net.minecraft.world.level.block.state.BlockState p1, net.minecraft.nbt.CompoundTag p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.<init>", "<init>(net.minecraft.core.BlockPos,net.minecraft.world.level.block.state.BlockState,net.minecraft.nbt.CompoundTag)");
     }
 
     public StructureTemplate$StructureBlockInfo() {
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.<init>", "<init>()");
     }
 
     public net.minecraft.core.BlockPos f_74675_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.f_74675_", "f_74675_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState f_74676_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.f_74676_", "f_74676_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.nbt.CompoundTag f_74677_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.f_74677_", "f_74677_()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public net.minecraft.nbt.CompoundTag nbt() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.nbt", "nbt()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundTag.class);
     }
 
     public net.minecraft.core.BlockPos pos() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.pos", "pos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState state() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate$StructureBlockInfo.state", "state()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 }

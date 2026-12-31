@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ambient;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Bat {
 
     public void m_27456_(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ambient.Bat.m_27456_", "m_27456_(boolean)");
     }
 
     public void setResting(boolean p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ambient.Bat.setResting", "setResting(boolean)");
     }
 }

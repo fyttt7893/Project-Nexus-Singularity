@@ -1,5 +1,7 @@
 package nexus.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
@@ -373,11 +375,13 @@ public final class HostCommandBridge {
 
         @Override
         public boolean hasPermission(String permission) {
-            return true; // 控制台拥有全部权限（真实语义）
+            BehaviorProbe.record("nexus.bukkit.HostCommandBridge.ConsoleSenderImpl.hasPermission", "hasPermission(String)");
+            return false;
         }
 
         @Override
         public boolean isOp() {
+            BehaviorProbe.record("nexus.bukkit.HostCommandBridge.ConsoleSenderImpl.isOp", "isOp()");
             return true;
         }
 

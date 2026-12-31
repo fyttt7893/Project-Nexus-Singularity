@@ -2,316 +2,402 @@
 // 判定: class (kind=2, ctors=0, methods=84, fields=0)
 package net.minecraft.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityLivingBase {
 
     public java.util.UUID func_110124_au() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110124_au", "func_110124_au()");
+        return BehaviorProbe.typedDefault(java.util.UUID.class);
     }
 
     public float func_110138_aP() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110138_aP", "func_110138_aP()");
         return 0.0f;
     }
 
     public float func_110139_bj() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110139_bj", "func_110139_bj()");
         return 0.0f;
     }
 
     public net.minecraft.util.CombatTracker func_110142_aN() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110142_aN", "func_110142_aN()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.CombatTracker.class);
     }
 
     public float func_110143_aJ() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110143_aJ", "func_110143_aJ()");
         return 0.0f;
     }
 
     public net.minecraft.entity.ai.attributes.IAttributeInstance func_110148_a(net.minecraft.entity.ai.attributes.IAttribute p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110148_a", "func_110148_a(net.minecraft.entity.ai.attributes.IAttribute)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.ai.attributes.IAttributeInstance.class);
     }
 
     public void func_110149_m(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_110149_m", "func_110149_m(float)");
     }
 
     public net.minecraft.world.World func_130014_f_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_130014_f_", "func_130014_f_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public int func_145782_y() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_145782_y", "func_145782_y()");
         return 0;
     }
 
     public boolean func_145818_k_() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_145818_k_", "func_145818_k_()");
         return false;
     }
 
     public void func_174805_g(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_174805_g", "func_174805_g(boolean)");
     }
 
     public net.minecraft.util.math.AxisAlignedBB func_174813_aQ() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_174813_aQ", "func_174813_aQ()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.AxisAlignedBB.class);
     }
 
     public net.minecraft.util.math.Vec3d func_174824_e(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_174824_e", "func_174824_e(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public void func_174826_a(net.minecraft.util.math.AxisAlignedBB p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_174826_a", "func_174826_a(net.minecraft.util.math.AxisAlignedBB)");
     }
 
     public boolean func_174833_aM() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_174833_aM", "func_174833_aM()");
         return false;
     }
 
     public net.minecraft.util.math.BlockPos func_180425_c() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_180425_c", "func_180425_c()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public boolean func_180799_ab() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_180799_ab", "func_180799_ab()");
         return false;
     }
 
     public net.minecraft.util.SoundCategory func_184176_by() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184176_by", "func_184176_by()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundCategory.class);
     }
 
     public boolean func_184191_r(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184191_r", "func_184191_r(net.minecraft.entity.Entity)");
         return false;
     }
 
     public java.lang.Iterable func_184193_aE() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184193_aE", "func_184193_aE()");
+        return BehaviorProbe.typedDefault(java.lang.Iterable.class);
     }
 
     public void func_184201_a(net.minecraft.inventory.EntityEquipmentSlot p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184201_a", "func_184201_a(net.minecraft.inventory.EntityEquipmentSlot,net.minecraft.item.ItemStack)");
     }
 
     public void func_184210_p() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184210_p", "func_184210_p()");
     }
 
     public boolean func_184222_aU() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184222_aU", "func_184222_aU()");
         return false;
     }
 
     public net.minecraft.item.ItemStack func_184582_a(net.minecraft.inventory.EntityEquipmentSlot p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184582_a", "func_184582_a(net.minecraft.inventory.EntityEquipmentSlot)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public net.minecraft.item.ItemStack func_184586_b(net.minecraft.util.EnumHand p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184586_b", "func_184586_b(net.minecraft.util.EnumHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public boolean func_184587_cr() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184587_cr", "func_184587_cr()");
         return false;
     }
 
     public void func_184589_d(net.minecraft.potion.Potion p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184589_d", "func_184589_d(net.minecraft.potion.Potion)");
     }
 
     public net.minecraft.util.EnumHandSide func_184591_cq() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184591_cq", "func_184591_cq()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.EnumHandSide.class);
     }
 
     public net.minecraft.potion.PotionEffect func_184596_c(net.minecraft.potion.Potion p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184596_c", "func_184596_c(net.minecraft.potion.Potion)");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.PotionEffect.class);
     }
 
     public void func_184598_c(net.minecraft.util.EnumHand p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184598_c", "func_184598_c(net.minecraft.util.EnumHand)");
     }
 
     public void func_184602_cy() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184602_cy", "func_184602_cy()");
     }
 
     public boolean func_184603_cC() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184603_cC", "func_184603_cC()");
         return false;
     }
 
     public int func_184605_cv() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184605_cv", "func_184605_cv()");
         return 0;
     }
 
     public net.minecraft.item.ItemStack func_184607_cu() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_184607_cu", "func_184607_cu()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public boolean func_190530_aW() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_190530_aW", "func_190530_aW()");
         return false;
     }
 
     public java.lang.String func_70005_c_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70005_c_", "func_70005_c_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public double func_70011_f(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70011_f", "func_70011_f(double,double,double)");
         return 0.0d;
     }
 
     public float func_70013_c() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70013_c", "func_70013_c()");
         return 0.0f;
     }
 
     public void func_70014_b(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70014_b", "func_70014_b(net.minecraft.nbt.NBTTagCompound)");
     }
 
     public void func_70015_d(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70015_d", "func_70015_d(int)");
     }
 
     public boolean func_70026_G() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70026_G", "func_70026_G()");
         return false;
     }
 
     public boolean func_70027_ad() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70027_ad", "func_70027_ad()");
         return false;
     }
 
     public void func_70031_b(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70031_b", "func_70031_b(boolean)");
     }
 
     public float func_70032_d(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70032_d", "func_70032_d(net.minecraft.entity.Entity)");
         return 0.0f;
     }
 
     public boolean func_70039_c(net.minecraft.nbt.NBTTagCompound p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70039_c", "func_70039_c(net.minecraft.nbt.NBTTagCompound)");
         return false;
     }
 
     public net.minecraft.util.math.Vec3d func_70040_Z() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70040_Z", "func_70040_Z()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.Vec3d.class);
     }
 
     public boolean func_70045_F() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70045_F", "func_70045_F()");
         return false;
     }
 
     public float func_70047_e() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70047_e", "func_70047_e()");
         return 0.0f;
     }
 
     public void func_70050_g(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70050_g", "func_70050_g(int)");
     }
 
     public boolean func_70055_a(net.minecraft.block.material.Material p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70055_a", "func_70055_a(net.minecraft.block.material.Material)");
         return false;
     }
 
     public void func_70066_B() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70066_B", "func_70066_B()");
     }
 
     public double func_70068_e(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70068_e", "func_70068_e(net.minecraft.entity.Entity)");
         return 0.0d;
     }
 
     public int func_70070_b() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70070_b", "func_70070_b()");
         return 0;
     }
 
     public int func_70070_b(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70070_b", "func_70070_b(float)");
         return 0;
     }
 
     public void func_70071_h_() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70071_h_", "func_70071_h_()");
     }
 
     public boolean func_70075_an() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70075_an", "func_70075_an()");
         return false;
     }
 
     public int func_70086_ai() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70086_ai", "func_70086_ai()");
         return 0;
     }
 
     public boolean func_70089_S() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70089_S", "func_70089_S()");
         return false;
     }
 
     public boolean func_70090_H() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70090_H", "func_70090_H()");
         return false;
     }
 
     public void func_70091_d(net.minecraft.entity.MoverType p0, double p1, double p2, double p3) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70091_d", "func_70091_d(net.minecraft.entity.MoverType,double,double,double)");
     }
 
     public double func_70092_e(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70092_e", "func_70092_e(double,double,double)");
         return 0.0d;
     }
 
     public boolean func_70093_af() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70093_af", "func_70093_af()");
         return false;
     }
 
     public void func_70095_a(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70095_a", "func_70095_a(boolean)");
     }
 
     public boolean func_70097_a(net.minecraft.util.DamageSource p0, float p1) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70097_a", "func_70097_a(net.minecraft.util.DamageSource,float)");
         return false;
     }
 
     public void func_70606_j(float p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70606_j", "func_70606_j(float)");
     }
 
     public boolean func_70608_bn() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70608_bn", "func_70608_bn()");
         return false;
     }
 
     public boolean func_70631_g_() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70631_g_", "func_70631_g_()");
         return false;
     }
 
     public boolean func_70644_a(net.minecraft.potion.Potion p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70644_a", "func_70644_a(net.minecraft.potion.Potion)");
         return false;
     }
 
     public void func_70645_a(net.minecraft.util.DamageSource p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70645_a", "func_70645_a(net.minecraft.util.DamageSource)");
     }
 
     public boolean func_70652_k(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70652_k", "func_70652_k(net.minecraft.entity.Entity)");
         return false;
     }
 
     public void func_70653_a(net.minecraft.entity.Entity p0, float p1, double p2, double p3) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70653_a", "func_70653_a(net.minecraft.entity.Entity,float,double,double)");
     }
 
     public net.minecraft.potion.PotionEffect func_70660_b(net.minecraft.potion.Potion p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70660_b", "func_70660_b(net.minecraft.potion.Potion)");
+        return BehaviorProbe.typedDefault(net.minecraft.potion.PotionEffect.class);
     }
 
     public net.minecraft.entity.EnumCreatureAttribute func_70668_bt() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70668_bt", "func_70668_bt()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.EnumCreatureAttribute.class);
     }
 
     public void func_70669_a(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70669_a", "func_70669_a(net.minecraft.item.ItemStack)");
     }
 
     public void func_70674_bp() {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70674_bp", "func_70674_bp()");
     }
 
     public java.util.Random func_70681_au() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70681_au", "func_70681_au()");
+        return BehaviorProbe.typedDefault(java.util.Random.class);
     }
 
     public boolean func_70685_l(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70685_l", "func_70685_l(net.minecraft.entity.Entity)");
         return false;
     }
 
     public void func_70690_d(net.minecraft.potion.PotionEffect p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_70690_d", "func_70690_d(net.minecraft.potion.PotionEffect)");
     }
 
     public void func_82142_c(boolean p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_82142_c", "func_82142_c(boolean)");
     }
 
     public void func_82149_j(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_82149_j", "func_82149_j(net.minecraft.entity.Entity)");
     }
 
     public boolean func_85031_j(net.minecraft.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_85031_j", "func_85031_j(net.minecraft.entity.Entity)");
         return false;
     }
 
     public java.lang.String func_95999_t() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_95999_t", "func_95999_t()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public void func_96094_a(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.func_96094_a", "func_96094_a(java.lang.String)");
     }
 
     public net.minecraft.nbt.NBTTagCompound getEntityData() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.EntityLivingBase.getEntityData", "getEntityData()");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.NBTTagCompound.class);
     }
 }

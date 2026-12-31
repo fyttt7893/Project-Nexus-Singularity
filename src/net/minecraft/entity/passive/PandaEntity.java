@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PandaEntity {
 
     public net.minecraft.entity.passive.PandaEntity$Gene func_213536_eg() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.passive.PandaEntity.func_213536_eg", "func_213536_eg()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.passive.PandaEntity$Gene.class);
     }
 
     public net.minecraft.entity.passive.PandaEntity$Gene func_213549_ef() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.passive.PandaEntity.func_213549_ef", "func_213549_ef()");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.passive.PandaEntity$Gene.class);
     }
 }

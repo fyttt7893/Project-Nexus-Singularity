@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer.block.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemTransformVec3f {
 
     public ItemTransformVec3f(org.lwjgl.util.vector.Vector3f p0, org.lwjgl.util.vector.Vector3f p1, org.lwjgl.util.vector.Vector3f p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.ItemTransformVec3f.<init>", "<init>(org.lwjgl.util.vector.Vector3f,org.lwjgl.util.vector.Vector3f,org.lwjgl.util.vector.Vector3f)");
     }
 
     public ItemTransformVec3f() {
+        BehaviorProbe.record("net.minecraft.client.renderer.block.model.ItemTransformVec3f.<init>", "<init>()");
     }
 }

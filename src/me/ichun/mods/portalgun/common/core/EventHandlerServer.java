@@ -2,27 +2,34 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.portalgun.common.core;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EventHandlerServer {
 
     public EventHandlerServer() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.<init>", "<init>()");
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelIndicator getPortalChannelIndicator(net.minecraft.entity.player.EntityPlayer p0, java.lang.String p1, java.lang.String p2, int p3) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.getPortalChannelIndicator", "getPortalChannelIndicator(net.minecraft.entity.player.EntityPlayer,java.lang.String,java.lang.String,int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelIndicator.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData getWorldSaveData(int p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.getWorldSaveData", "getWorldSaveData(int)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData.class);
     }
 
     public me.ichun.mods.portalgun.common.portal.info.ChannelInfo lookupChannel(java.lang.String p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.lookupChannel", "lookupChannel(java.lang.String,java.lang.String)");
+        return BehaviorProbe.typedDefault(me.ichun.mods.portalgun.common.portal.info.ChannelInfo.class);
     }
 
     public void onServerStopping() {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.onServerStopping", "onServerStopping()");
     }
 
     public void updatePortalInfo(net.minecraft.world.World p0, me.ichun.mods.portalgun.common.portal.info.PortalInfo p1, boolean p2) {
+        BehaviorProbe.record("me.ichun.mods.portalgun.common.core.EventHandlerServer.updatePortalInfo", "updatePortalInfo(net.minecraft.world.World,me.ichun.mods.portalgun.common.portal.info.PortalInfo,boolean)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package org.bukkit.event.vehicle;
 
+import nexus.runtime.BehaviorProbe;
+
 public class VehicleDestroyEvent {
 
     public org.bukkit.entity.Entity getAttacker() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.vehicle.VehicleDestroyEvent.getAttacker", "getAttacker()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 
     public org.bukkit.entity.Vehicle getVehicle() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.vehicle.VehicleDestroyEvent.getVehicle", "getVehicle()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Vehicle.class);
     }
 }

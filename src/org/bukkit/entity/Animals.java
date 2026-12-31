@@ -2,20 +2,26 @@
 // 判定: class (kind=3, ctors=0, methods=4, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Animals {
 
     public boolean canBreed() {
+        BehaviorProbe.record("org.bukkit.entity.Animals.canBreed", "canBreed()");
         return false;
     }
 
     public boolean isAdult() {
+        BehaviorProbe.record("org.bukkit.entity.Animals.isAdult", "isAdult()");
         return false;
     }
 
     public boolean isLoveMode() {
+        BehaviorProbe.record("org.bukkit.entity.Animals.isLoveMode", "isLoveMode()");
         return false;
     }
 
     public void setLoveModeTicks(int p0) {
+        BehaviorProbe.record("org.bukkit.entity.Animals.setLoveModeTicks", "setLoveModeTicks(int)");
     }
 }

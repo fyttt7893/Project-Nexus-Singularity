@@ -2,21 +2,27 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=0)
 package net.minecraft.client.animation;
 
+import nexus.runtime.BehaviorProbe;
+
 public class KeyframeAnimations {
 
     public org.joml.Vector3f degreeVec(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.KeyframeAnimations.degreeVec", "degreeVec(float,float,float)");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 
     public org.joml.Vector3f m_253126_(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.KeyframeAnimations.m_253126_", "m_253126_(float,float,float)");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 
     public org.joml.Vector3f m_253186_(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.KeyframeAnimations.m_253186_", "m_253186_(float,float,float)");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 
     public org.joml.Vector3f posVec(float p0, float p1, float p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.animation.KeyframeAnimations.posVec", "posVec(float,float,float)");
+        return BehaviorProbe.typedDefault(org.joml.Vector3f.class);
     }
 }

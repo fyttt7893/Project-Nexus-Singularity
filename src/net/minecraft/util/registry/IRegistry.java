@@ -2,8 +2,11 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.util.registry;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IRegistry {
 
     default void func_82595_a(java.lang.Object p0, java.lang.Object p1) {
+        BehaviorProbe.record("net.minecraft.util.registry.IRegistry.func_82595_a", "func_82595_a(java.lang.Object,java.lang.Object)");
     }
 }

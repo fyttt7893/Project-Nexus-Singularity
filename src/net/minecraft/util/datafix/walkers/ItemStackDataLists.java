@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.util.datafix.walkers;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemStackDataLists {
 
     public ItemStackDataLists(java.lang.Class p0, java.lang.String[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.util.datafix.walkers.ItemStackDataLists.<init>", "<init>(java.lang.Class,java.lang.String[])");
     }
 
     public ItemStackDataLists() {
+        BehaviorProbe.record("net.minecraft.util.datafix.walkers.ItemStackDataLists.<init>", "<init>()");
     }
 }

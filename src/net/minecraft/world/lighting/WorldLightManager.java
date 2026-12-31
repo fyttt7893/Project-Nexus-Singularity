@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.world.lighting;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldLightManager {
 
     public void func_215568_a(net.minecraft.util.math.BlockPos p0) {
+        BehaviorProbe.record("net.minecraft.world.lighting.WorldLightManager.func_215568_a", "func_215568_a(net.minecraft.util.math.BlockPos)");
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.sensing;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Sensing {
 
     public boolean hasLineOfSight(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.sensing.Sensing.hasLineOfSight", "hasLineOfSight(net.minecraft.world.entity.Entity)");
         return false;
     }
 
     public boolean m_148306_(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.ai.sensing.Sensing.m_148306_", "m_148306_(net.minecraft.world.entity.Entity)");
         return false;
     }
 }

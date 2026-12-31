@@ -2,24 +2,30 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_1293 {
 
     public class_1293(net.minecraft.class_1291 p0, int p1, int p2, boolean p3, boolean p4, boolean p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_1293.<init>", "<init>(net.minecraft.class_1291,int,int,boolean,boolean,boolean)");
     }
 
     public class_1293() {
+        BehaviorProbe.record("net.minecraft.class_1293.<init>", "<init>()");
     }
 
     public int method_5578() {
+        BehaviorProbe.record("net.minecraft.class_1293.method_5578", "method_5578()");
         return 0;
     }
 
     public int method_5584() {
+        BehaviorProbe.record("net.minecraft.class_1293.method_5584", "method_5584()");
         return 0;
     }
 
     public java.lang.String method_5586() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_1293.method_5586", "method_5586()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

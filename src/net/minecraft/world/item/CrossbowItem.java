@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CrossbowItem {
 
     public boolean isCharged(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CrossbowItem.isCharged", "isCharged(net.minecraft.world.item.ItemStack)");
         return false;
     }
 
     public boolean m_40871_(net.minecraft.world.item.ItemStack p0, net.minecraft.world.item.Item p1) {
+        BehaviorProbe.record("net.minecraft.world.item.CrossbowItem.m_40871_", "m_40871_(net.minecraft.world.item.ItemStack,net.minecraft.world.item.Item)");
         return false;
     }
 
     public boolean m_40932_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.item.CrossbowItem.m_40932_", "m_40932_(net.minecraft.world.item.ItemStack)");
         return false;
     }
 }

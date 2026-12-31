@@ -2,20 +2,23 @@
 // 判定: class (kind=2, ctors=3, methods=0, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4180 {
 
     public class_4180(java.io.File p0, java.util.function.Function p1, java.util.function.Function p2, com.mojang.datafixers.DataFixer p3, net.minecraft.class_4284 p4, boolean p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_4180.<init>", "<init>(java.io.File,java.util.function.Function,java.util.function.Function,com.mojang.datafixers.DataFixer,net.minecraft.class_4284,boolean)");
     }
 
     public class_4180(java.nio.file.Path p0, java.util.function.Function p1, java.util.function.Function p2, com.mojang.datafixers.DataFixer p3, net.minecraft.class_4284 p4, boolean p5, net.minecraft.class_5455 p6, net.minecraft.class_5539 p7) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_4180.<init>", "<init>(java.nio.file.Path,java.util.function.Function,java.util.function.Function,com.mojang.datafixers.DataFixer,net.minecraft.class_4284,boolean,net.minecraft.class_5455,net.minecraft.class_5539)");
     }
 
     public class_4180(net.minecraft.class_9172 p0, java.util.function.Function p1, java.util.function.Function p2, net.minecraft.class_5455 p3, net.minecraft.class_9820 p4, net.minecraft.class_5539 p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.class_4180.<init>", "<init>(net.minecraft.class_9172,java.util.function.Function,java.util.function.Function,net.minecraft.class_5455,net.minecraft.class_9820,net.minecraft.class_5539)");
     }
 
     public class_4180() {
+        BehaviorProbe.record("net.minecraft.class_4180.<init>", "<init>()");
     }
 }

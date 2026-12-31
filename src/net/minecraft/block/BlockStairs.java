@@ -2,15 +2,18 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=2)
 package net.minecraft.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockStairs {
 
     public static net.minecraft.block.properties.PropertyEnum field_176308_b = null;
     public static net.minecraft.block.properties.PropertyDirection field_176309_a = null;
 
     public BlockStairs(net.minecraft.block.state.IBlockState p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.block.BlockStairs.<init>", "<init>(net.minecraft.block.state.IBlockState)");
     }
 
     public BlockStairs() {
+        BehaviorProbe.record("net.minecraft.block.BlockStairs.<init>", "<init>()");
     }
 }

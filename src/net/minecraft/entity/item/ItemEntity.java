@@ -2,67 +2,84 @@
 // 判定: class (kind=2, ctors=2, methods=14, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemEntity {
 
     public ItemEntity(net.minecraft.entity.EntityType p0, net.minecraft.world.World p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.<init>", "<init>(net.minecraft.entity.EntityType,net.minecraft.world.World)");
     }
 
     public ItemEntity(net.minecraft.world.World p0, double p1, double p2, double p3, net.minecraft.item.ItemStack p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.<init>", "<init>(net.minecraft.world.World,double,double,double,net.minecraft.item.ItemStack)");
     }
 
     public ItemEntity() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.<init>", "<init>()");
     }
 
     public void func_174869_p() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_174869_p", "func_174869_p()");
     }
 
     public boolean func_189652_ae() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_189652_ae", "func_189652_ae()");
         return false;
     }
 
     public void func_213281_b(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_213281_b", "func_213281_b(net.minecraft.nbt.CompoundNBT)");
     }
 
     public void func_213293_j(double p0, double p1, double p2) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_213293_j", "func_213293_j(double,double,double)");
     }
 
     public void func_213317_d(net.minecraft.util.math.vector.Vector3d p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_213317_d", "func_213317_d(net.minecraft.util.math.vector.Vector3d)");
     }
 
     public net.minecraft.util.math.vector.Vector3d func_213322_ci() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_213322_ci", "func_213322_ci()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.Vector3d.class);
     }
 
     public double func_226277_ct_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_226277_ct_", "func_226277_ct_()");
         return 0.0d;
     }
 
     public double func_226278_cu_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_226278_cu_", "func_226278_cu_()");
         return 0.0d;
     }
 
     public double func_226281_cx_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_226281_cx_", "func_226281_cx_()");
         return 0.0d;
     }
 
     public boolean func_226532_a_(net.minecraft.item.ItemStack p0, net.minecraft.item.ItemStack p1) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_226532_a_", "func_226532_a_(net.minecraft.item.ItemStack,net.minecraft.item.ItemStack)");
         return false;
     }
 
     public net.minecraft.item.ItemStack func_226533_a_(net.minecraft.item.ItemStack p0, net.minecraft.item.ItemStack p1, int p2) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_226533_a_", "func_226533_a_(net.minecraft.item.ItemStack,net.minecraft.item.ItemStack,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public boolean func_70089_S() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_70089_S", "func_70089_S()");
         return false;
     }
 
     public void func_92058_a(net.minecraft.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_92058_a", "func_92058_a(net.minecraft.item.ItemStack)");
     }
 
     public net.minecraft.item.ItemStack func_92059_d() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ItemEntity.func_92059_d", "func_92059_d()");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.placement;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CountPlacement {
 
     public net.minecraft.world.level.levelgen.placement.CountPlacement m_191628_(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.CountPlacement.m_191628_", "m_191628_(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.CountPlacement.class);
     }
 
     public net.minecraft.world.level.levelgen.placement.CountPlacement of(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.placement.CountPlacement.of", "of(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.placement.CountPlacement.class);
     }
 }

@@ -2,9 +2,11 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.client.renderer.entity.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MagmaCubeModel {
 
     public MagmaCubeModel() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.client.renderer.entity.model.MagmaCubeModel.<init>", "<init>()");
     }
 }

@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=3)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_4153$class_4155 {
 
     public static net.minecraft.class_4153$class_4155 field_18487 = null;
@@ -9,6 +11,7 @@ public class class_4153$class_4155 {
     public static net.minecraft.class_4153$class_4155 field_18489 = null;
 
     public java.util.function.Predicate method_19135() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_4153$class_4155.method_19135", "method_19135()");
+        return BehaviorProbe.typedDefault(java.util.function.Predicate.class);
     }
 }

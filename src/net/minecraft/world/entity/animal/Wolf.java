@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.animal;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Wolf {
 
     public void m_30397_(net.minecraft.world.item.DyeColor p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Wolf.m_30397_", "m_30397_(net.minecraft.world.item.DyeColor)");
     }
 
     public void setCollarColor(net.minecraft.world.item.DyeColor p0) {
+        BehaviorProbe.record("net.minecraft.world.entity.animal.Wolf.setCollarColor", "setCollarColor(net.minecraft.world.item.DyeColor)");
     }
 }

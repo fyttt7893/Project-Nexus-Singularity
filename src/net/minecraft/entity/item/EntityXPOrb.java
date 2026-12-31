@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityXPOrb {
 
     public EntityXPOrb(net.minecraft.world.World p0, double p1, double p2, double p3, int p4) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.EntityXPOrb.<init>", "<init>(net.minecraft.world.World,double,double,double,int)");
     }
 
     public EntityXPOrb() {
+        BehaviorProbe.record("net.minecraft.entity.item.EntityXPOrb.<init>", "<init>()");
     }
 
     public int func_70527_a(int p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.EntityXPOrb.func_70527_a", "func_70527_a(int)");
         return 0;
     }
 }

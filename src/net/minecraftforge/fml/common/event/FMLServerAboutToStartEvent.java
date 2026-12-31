@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.fml.common.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FMLServerAboutToStartEvent {
 
     public net.minecraft.server.MinecraftServer getServer() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fml.common.event.FMLServerAboutToStartEvent.getServer", "getServer()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.MinecraftServer.class);
     }
 }

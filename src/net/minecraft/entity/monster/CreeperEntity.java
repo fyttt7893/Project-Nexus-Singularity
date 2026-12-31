@@ -2,31 +2,40 @@
 // 判定: class (kind=2, ctors=0, methods=7, fields=0)
 package net.minecraft.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CreeperEntity {
 
     public void func_146079_cb() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_146079_cb", "func_146079_cb()");
     }
 
     public void func_175493_co() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_175493_co", "func_175493_co()");
     }
 
     public net.minecraft.util.SoundCategory func_184176_by() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_184176_by", "func_184176_by()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.SoundCategory.class);
     }
 
     public double func_226277_ct_() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_226277_ct_", "func_226277_ct_()");
         return 0.0d;
     }
 
     public double func_226278_cu_() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_226278_cu_", "func_226278_cu_()");
         return 0.0d;
     }
 
     public double func_226281_cx_() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_226281_cx_", "func_226281_cx_()");
         return 0.0d;
     }
 
     public boolean func_70650_aV() {
+        BehaviorProbe.record("net.minecraft.entity.monster.CreeperEntity.func_70650_aV", "func_70650_aV()");
         return false;
     }
 }

@@ -2,28 +2,36 @@
 // 判定: class (kind=2, ctors=0, methods=6, fields=0)
 package net.neoforged.neoforge.client.event;
 
+import nexus.runtime.BehaviorProbe;
+
 public class RenderArmEvent {
 
     public net.minecraft.world.entity.HumanoidArm getArm() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.getArm", "getArm()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.HumanoidArm.class);
     }
 
     public net.minecraft.client.renderer.MultiBufferSource getMultiBufferSource() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.getMultiBufferSource", "getMultiBufferSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.renderer.MultiBufferSource.class);
     }
 
     public int getPackedLight() {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.getPackedLight", "getPackedLight()");
         return 0;
     }
 
     public net.minecraft.client.player.AbstractClientPlayer getPlayer() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.getPlayer", "getPlayer()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.player.AbstractClientPlayer.class);
     }
 
     public com.mojang.blaze3d.vertex.PoseStack getPoseStack() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.getPoseStack", "getPoseStack()");
+        return BehaviorProbe.typedDefault(com.mojang.blaze3d.vertex.PoseStack.class);
     }
 
     public void setCanceled(boolean p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.RenderArmEvent.setCanceled", "setCanceled(boolean)");
     }
 }

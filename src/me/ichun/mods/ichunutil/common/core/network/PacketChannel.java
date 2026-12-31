@@ -2,27 +2,35 @@
 // 判定: class (kind=2, ctors=1, methods=5, fields=0)
 package me.ichun.mods.ichunutil.common.core.network;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PacketChannel {
 
     public PacketChannel(java.lang.String p0, java.lang.Class[] p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.<init>", "<init>(java.lang.String,java.lang.Class[])");
     }
 
     public PacketChannel() {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.<init>", "<init>()");
     }
 
     public void sendTo(me.ichun.mods.ichunutil.common.core.network.AbstractPacket p0, net.minecraft.entity.player.EntityPlayer p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.sendTo", "sendTo(me.ichun.mods.ichunutil.common.core.network.AbstractPacket,net.minecraft.entity.player.EntityPlayer)");
     }
 
     public void sendToAll(me.ichun.mods.ichunutil.common.core.network.AbstractPacket p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.sendToAll", "sendToAll(me.ichun.mods.ichunutil.common.core.network.AbstractPacket)");
     }
 
     public void sendToAllAround(me.ichun.mods.ichunutil.common.core.network.AbstractPacket p0, net.minecraftforge.fml.common.network.NetworkRegistry$TargetPoint p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.sendToAllAround", "sendToAllAround(me.ichun.mods.ichunutil.common.core.network.AbstractPacket,net.minecraftforge.fml.common.network.NetworkRegistry$TargetPoint)");
     }
 
     public void sendToAllExcept(me.ichun.mods.ichunutil.common.core.network.AbstractPacket p0, net.minecraft.entity.player.EntityPlayer p1) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.sendToAllExcept", "sendToAllExcept(me.ichun.mods.ichunutil.common.core.network.AbstractPacket,net.minecraft.entity.player.EntityPlayer)");
     }
 
     public void sendToServer(me.ichun.mods.ichunutil.common.core.network.AbstractPacket p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.network.PacketChannel.sendToServer", "sendToServer(me.ichun.mods.ichunutil.common.core.network.AbstractPacket)");
     }
 }

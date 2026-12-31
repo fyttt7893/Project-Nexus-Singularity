@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=3, fields=0)
 package me.ichun.mods.morph.api.morph;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MorphVariant$Variant {
 
     public MorphVariant$Variant() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphVariant$Variant.<init>", "<init>()");
     }
 
     public void read(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphVariant$Variant.read", "read(net.minecraft.nbt.CompoundNBT)");
     }
 
     public net.minecraft.nbt.CompoundNBT write(net.minecraft.nbt.CompoundNBT p0) {
-        return null;
+        BehaviorProbe.record("me.ichun.mods.morph.api.morph.MorphVariant$Variant.write", "write(net.minecraft.nbt.CompoundNBT)");
+        return BehaviorProbe.typedDefault(net.minecraft.nbt.CompoundNBT.class);
     }
 }

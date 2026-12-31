@@ -2,23 +2,29 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=1)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_2233 {
 
     public static com.mojang.brigadier.suggestion.SuggestionProvider field_9951 = null;
 
     public java.util.Collection getExamples() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2233.getExamples", "getExamples()");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 
     public net.minecraft.class_2233 method_9447() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2233.method_9447", "method_9447()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2233.class);
     }
 
     public net.minecraft.class_2233 method_9451() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2233.method_9451", "method_9451()");
+        return BehaviorProbe.typedDefault(net.minecraft.class_2233.class);
     }
 
     public java.util.Collection method_9458(com.mojang.brigadier.context.CommandContext p0, java.lang.String p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_2233.method_9458", "method_9458(com.mojang.brigadier.context.CommandContext,java.lang.String)");
+        return BehaviorProbe.typedDefault(java.util.Collection.class);
     }
 }

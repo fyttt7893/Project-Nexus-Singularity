@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.entity.passive;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SnowGolemEntity {
 
     public boolean func_184748_o() {
+        BehaviorProbe.record("net.minecraft.entity.passive.SnowGolemEntity.func_184748_o", "func_184748_o()");
         return false;
     }
 }

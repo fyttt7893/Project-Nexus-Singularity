@@ -2,16 +2,20 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.server.v1_14_R1;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NBTTagDouble {
 
     public NBTTagDouble(double p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagDouble.<init>", "<init>(double)");
     }
 
     public NBTTagDouble() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagDouble.<init>", "<init>()");
     }
 
     public double asDouble() {
+        BehaviorProbe.record("net.minecraft.server.v1_14_R1.NBTTagDouble.asDouble", "asDouble()");
         return 0.0d;
     }
 }

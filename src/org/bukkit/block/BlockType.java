@@ -2,13 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.block;
 
+import nexus.runtime.BehaviorProbe;
+
 public class BlockType {
 
     public org.bukkit.block.data.BlockData createBlockData() {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.BlockType.createBlockData", "createBlockData()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.data.BlockData.class);
     }
 
     public org.bukkit.block.data.BlockData createBlockData(java.lang.String p0) {
-        return null;
+        BehaviorProbe.record("org.bukkit.block.BlockType.createBlockData", "createBlockData(java.lang.String)");
+        return BehaviorProbe.typedDefault(org.bukkit.block.data.BlockData.class);
     }
 }

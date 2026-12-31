@@ -2,11 +2,15 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package com.mojang.blaze3d.shaders;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Uniform {
 
     public void m_5985_(float p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.shaders.Uniform.m_5985_", "m_5985_(float)");
     }
 
     public void set(float p0) {
+        BehaviorProbe.record("com.mojang.blaze3d.shaders.Uniform.set", "set(float)");
     }
 }

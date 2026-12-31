@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package me.ichun.mods.ichunutil.client.gui.bns;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Theme {
 
     public int getAsHex(int[] p0) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.client.gui.bns.Theme.getAsHex", "getAsHex(int[])");
         return 0;
     }
 }

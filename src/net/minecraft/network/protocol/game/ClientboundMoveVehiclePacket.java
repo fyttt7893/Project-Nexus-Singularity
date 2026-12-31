@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.protocol.game;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ClientboundMoveVehiclePacket {
 
     public ClientboundMoveVehiclePacket(net.minecraft.world.entity.Entity p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket.<init>", "<init>(net.minecraft.world.entity.Entity)");
     }
 
     public ClientboundMoveVehiclePacket() {
+        BehaviorProbe.record("net.minecraft.network.protocol.game.ClientboundMoveVehiclePacket.<init>", "<init>()");
     }
 }

@@ -2,12 +2,15 @@
 // 判定: class (kind=2, ctors=1, methods=0, fields=0)
 package net.minecraft.network.play.server;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SSetSlotPacket {
 
     public SSetSlotPacket(int p0, int p1, net.minecraft.item.ItemStack p2) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.network.play.server.SSetSlotPacket.<init>", "<init>(int,int,net.minecraft.item.ItemStack)");
     }
 
     public SSetSlotPacket() {
+        BehaviorProbe.record("net.minecraft.network.play.server.SSetSlotPacket.<init>", "<init>()");
     }
 }

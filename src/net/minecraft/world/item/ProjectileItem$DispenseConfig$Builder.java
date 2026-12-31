@@ -2,17 +2,22 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraft.world.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ProjectileItem$DispenseConfig$Builder {
 
     public net.minecraft.world.item.ProjectileItem$DispenseConfig build() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.build", "build()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ProjectileItem$DispenseConfig.class);
     }
 
     public net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder power(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.power", "power(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.class);
     }
 
     public net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder uncertainty(float p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.uncertainty", "uncertainty(float)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ProjectileItem$DispenseConfig$Builder.class);
     }
 }

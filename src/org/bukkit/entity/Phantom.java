@@ -3,11 +3,13 @@
 package org.bukkit.entity;
 
 public class Phantom {
+    private int __nexus_size;
 
     public int getSize() {
-        return 0;
+        return __nexus_size;
     }
 
     public void setSize(int p0) {
+        __nexus_size = p0;
     }
 }

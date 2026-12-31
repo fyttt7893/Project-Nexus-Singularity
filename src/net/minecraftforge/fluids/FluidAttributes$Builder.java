@@ -2,25 +2,32 @@
 // 判定: class (kind=2, ctors=0, methods=5, fields=0)
 package net.minecraftforge.fluids;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FluidAttributes$Builder {
 
     public net.minecraftforge.fluids.FluidAttributes build(net.minecraft.fluid.Fluid p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidAttributes$Builder.build", "build(net.minecraft.fluid.Fluid)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidAttributes.class);
     }
 
     public net.minecraftforge.fluids.FluidAttributes$Builder density(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidAttributes$Builder.density", "density(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidAttributes$Builder.class);
     }
 
     public net.minecraftforge.fluids.FluidAttributes$Builder sound(net.minecraft.util.SoundEvent p0, net.minecraft.util.SoundEvent p1) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidAttributes$Builder.sound", "sound(net.minecraft.util.SoundEvent,net.minecraft.util.SoundEvent)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidAttributes$Builder.class);
     }
 
     public net.minecraftforge.fluids.FluidAttributes$Builder temperature(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidAttributes$Builder.temperature", "temperature(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidAttributes$Builder.class);
     }
 
     public net.minecraftforge.fluids.FluidAttributes$Builder viscosity(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.fluids.FluidAttributes$Builder.viscosity", "viscosity(int)");
+        return BehaviorProbe.typedDefault(net.minecraftforge.fluids.FluidAttributes$Builder.class);
     }
 }

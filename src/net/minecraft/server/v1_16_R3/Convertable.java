@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Convertable {
 
     public net.minecraft.server.v1_16_R3.Convertable a(java.nio.file.Path p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.Convertable.a", "a(java.nio.file.Path)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.Convertable.class);
     }
 
     public net.minecraft.server.v1_16_R3.Convertable$ConversionSession c(java.lang.String p0, net.minecraft.server.v1_16_R3.ResourceKey p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.Convertable.c", "c(java.lang.String,net.minecraft.server.v1_16_R3.ResourceKey)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.Convertable$ConversionSession.class);
     }
 }

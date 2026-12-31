@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraftforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class DimensionManager {
 
     public net.minecraft.world.WorldServer getWorld(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.common.DimensionManager.getWorld", "getWorld(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.WorldServer.class);
     }
 }

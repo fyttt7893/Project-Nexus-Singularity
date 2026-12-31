@@ -3,25 +3,31 @@
 package net.minecraftforge.client.event;
 
 public class ViewportEvent$ComputeFogColor {
+    private float __nexus_blue;
+    private float __nexus_green;
+    private float __nexus_red;
 
     public float getBlue() {
-        return 0.0f;
+        return __nexus_blue;
     }
 
     public float getGreen() {
-        return 0.0f;
+        return __nexus_green;
     }
 
     public float getRed() {
-        return 0.0f;
+        return __nexus_red;
     }
 
     public void setBlue(float p0) {
+        __nexus_blue = p0;
     }
 
     public void setGreen(float p0) {
+        __nexus_green = p0;
     }
 
     public void setRed(float p0) {
+        __nexus_red = p0;
     }
 }

@@ -2,20 +2,25 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=0)
 package net.minecraft.entity.monster;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityZombie {
 
     public EntityZombie(net.minecraft.world.World p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.monster.EntityZombie.<init>", "<init>(net.minecraft.world.World)");
     }
 
     public EntityZombie() {
+        BehaviorProbe.record("net.minecraft.entity.monster.EntityZombie.<init>", "<init>()");
     }
 
     public net.minecraft.item.ItemStack func_184586_b(net.minecraft.util.EnumHand p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.monster.EntityZombie.func_184586_b", "func_184586_b(net.minecraft.util.EnumHand)");
+        return BehaviorProbe.typedDefault(net.minecraft.item.ItemStack.class);
     }
 
     public java.util.Random func_70681_au() {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.monster.EntityZombie.func_70681_au", "func_70681_au()");
+        return BehaviorProbe.typedDefault(java.util.Random.class);
     }
 }

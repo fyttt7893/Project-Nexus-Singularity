@@ -2,13 +2,16 @@
 // 判定: class (kind=2, ctors=1, methods=1, fields=0)
 package net.minecraft.advancements.criterion;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractCriterionTrigger {
 
     public AbstractCriterionTrigger() {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.advancements.criterion.AbstractCriterionTrigger.<init>", "<init>()");
     }
 
     public net.minecraft.advancements.criterion.CriterionInstance func_230307_a_(com.google.gson.JsonObject p0, net.minecraft.loot.ConditionArrayParser p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.advancements.criterion.AbstractCriterionTrigger.func_230307_a_", "func_230307_a_(com.google.gson.JsonObject,net.minecraft.loot.ConditionArrayParser)");
+        return BehaviorProbe.typedDefault(net.minecraft.advancements.criterion.CriterionInstance.class);
     }
 }

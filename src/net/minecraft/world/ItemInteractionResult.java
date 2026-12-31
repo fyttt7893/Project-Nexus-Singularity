@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=4, fields=6)
 package net.minecraft.world;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemInteractionResult {
 
     public static net.minecraft.world.ItemInteractionResult CONSUME = null;
@@ -12,18 +14,22 @@ public class ItemInteractionResult {
     public static net.minecraft.world.ItemInteractionResult SUCCESS = null;
 
     public boolean a() {
+        BehaviorProbe.record("net.minecraft.world.ItemInteractionResult.a", "a()");
         return false;
     }
 
     public boolean consumesAction() {
+        BehaviorProbe.record("net.minecraft.world.ItemInteractionResult.consumesAction", "consumesAction()");
         return false;
     }
 
     public net.minecraft.world.InteractionResult result() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ItemInteractionResult.result", "result()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.InteractionResult.class);
     }
 
     public net.minecraft.world.ItemInteractionResult sidedSuccess(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.ItemInteractionResult.sidedSuccess", "sidedSuccess(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.ItemInteractionResult.class);
     }
 }

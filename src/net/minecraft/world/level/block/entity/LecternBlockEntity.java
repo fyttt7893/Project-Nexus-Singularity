@@ -2,35 +2,45 @@
 // 判定: class (kind=2, ctors=0, methods=8, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class LecternBlockEntity {
+    private net.minecraft.world.item.ItemStack __nexus_book;
+
+    public net.minecraft.core.BlockPos getBlockPos() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.getBlockPos", "getBlockPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
+    }
 
     public net.minecraft.world.level.block.state.BlockState getBlockState() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.getBlockState", "getBlockState()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public net.minecraft.world.item.ItemStack getBook() {
-        return null;
+        return __nexus_book;
     }
 
     public net.minecraft.core.BlockPos m_58899_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.m_58899_", "m_58899_()");
+        return BehaviorProbe.typedDefault(net.minecraft.core.BlockPos.class);
     }
 
     public net.minecraft.world.level.block.state.BlockState m_58900_() {
-        return null;
-    }
-
-    public net.minecraft.world.level.Level m_58904_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.m_58900_", "m_58900_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.state.BlockState.class);
     }
 
     public void m_59536_(net.minecraft.world.item.ItemStack p0) {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.m_59536_", "m_59536_(net.minecraft.world.item.ItemStack)");
     }
 
     public net.minecraft.world.item.ItemStack m_59566_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.LecternBlockEntity.m_59566_", "m_59566_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.ItemStack.class);
     }
 
     public void setBook(net.minecraft.world.item.ItemStack p0) {
+        __nexus_book = p0;
     }
 }

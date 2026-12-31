@@ -2,49 +2,62 @@
 // 判定: class (kind=2, ctors=0, methods=11, fields=0)
 package net.minecraft.world.level.block.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SignText {
 
     public net.minecraft.world.item.DyeColor getColor() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.getColor", "getColor()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public net.minecraft.network.chat.Component getMessage(int p0, boolean p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.getMessage", "getMessage(int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public net.minecraft.network.chat.Component[] getMessages(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.getMessages", "getMessages(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component[].class);
     }
 
     public net.minecraft.util.FormattedCharSequence[] getRenderMessages(boolean p0, java.util.function.Function p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.getRenderMessages", "getRenderMessages(boolean,java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.FormattedCharSequence[].class);
     }
 
     public boolean hasGlowingText() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.hasGlowingText", "hasGlowingText()");
         return false;
     }
 
     public net.minecraft.world.item.DyeColor m_276773_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.m_276773_", "m_276773_()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.item.DyeColor.class);
     }
 
     public boolean m_276843_() {
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.m_276843_", "m_276843_()");
         return false;
     }
 
     public net.minecraft.world.level.block.entity.SignText m_276913_(int p0, net.minecraft.network.chat.Component p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.m_276913_", "m_276913_(int,net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.SignText.class);
     }
 
     public net.minecraft.network.chat.Component[] m_276945_(boolean p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.m_276945_", "m_276945_(boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component[].class);
     }
 
     public net.minecraft.util.FormattedCharSequence[] m_277130_(boolean p0, java.util.function.Function p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.m_277130_", "m_277130_(boolean,java.util.function.Function)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.FormattedCharSequence[].class);
     }
 
     public net.minecraft.world.level.block.entity.SignText setMessage(int p0, net.minecraft.network.chat.Component p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.block.entity.SignText.setMessage", "setMessage(int,net.minecraft.network.chat.Component)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.block.entity.SignText.class);
     }
 }

@@ -2,45 +2,57 @@
 // 判定: class (kind=2, ctors=0, methods=10, fields=0)
 package net.minecraft.server.packs.repository;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Pack {
 
     public net.minecraft.network.chat.Component getDescription() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.getDescription", "getDescription()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public java.lang.String getId() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.getId", "getId()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.server.packs.repository.PackSource getPackSource() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.getPackSource", "getPackSource()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.repository.PackSource.class);
     }
 
     public net.minecraft.network.chat.Component getTitle() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.getTitle", "getTitle()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public net.minecraft.network.chat.Component m_10429_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.m_10429_", "m_10429_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public net.minecraft.network.chat.Component m_10442_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.m_10442_", "m_10442_()");
+        return BehaviorProbe.typedDefault(net.minecraft.network.chat.Component.class);
     }
 
     public java.lang.String m_10446_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.m_10446_", "m_10446_()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.server.packs.repository.PackSource m_10453_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.m_10453_", "m_10453_()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.repository.PackSource.class);
     }
 
     public net.minecraft.server.packs.repository.Pack m_245429_(java.lang.String p0, net.minecraft.network.chat.Component p1, boolean p2, net.minecraft.server.packs.repository.Pack$ResourcesSupplier p3, net.minecraft.server.packs.PackType p4, net.minecraft.server.packs.repository.Pack$Position p5, net.minecraft.server.packs.repository.PackSource p6) {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.m_245429_", "m_245429_(java.lang.String,net.minecraft.network.chat.Component,boolean,net.minecraft.server.packs.repository.Pack$ResourcesSupplier,net.minecraft.server.packs.PackType,net.minecraft.server.packs.repository.Pack$Position,net.minecraft.server.packs.repository.PackSource)");
+        return BehaviorProbe.typedDefault(net.minecraft.server.packs.repository.Pack.class);
     }
 
-    public net.minecraft.server.packs.repository.Pack readMetaAndCreate(net.minecraft.server.packs.PackLocationInfo p0, net.minecraft.server.packs.repository.Pack$ResourcesSupplier p1, net.minecraft.server.packs.PackType p2, net.minecraft.server.packs.PackSelectionConfig p3) {
-        return null;
+    public java.util.stream.Stream open() {
+        BehaviorProbe.record("net.minecraft.server.packs.repository.Pack.open", "open()");
+        return BehaviorProbe.typedDefault(java.util.stream.Stream.class);
     }
 }

@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.util;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CombatTracker {
 
     public void func_94547_a(net.minecraft.util.DamageSource p0, float p1, float p2) {
+        BehaviorProbe.record("net.minecraft.util.CombatTracker.func_94547_a", "func_94547_a(net.minecraft.util.DamageSource,float,float)");
     }
 }

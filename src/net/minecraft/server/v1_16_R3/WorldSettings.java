@@ -2,36 +2,45 @@
 // 判定: class (kind=2, ctors=1, methods=6, fields=0)
 package net.minecraft.server.v1_16_R3;
 
+import nexus.runtime.BehaviorProbe;
+
 public class WorldSettings {
 
     public WorldSettings(java.lang.String p0, net.minecraft.server.v1_16_R3.EnumGamemode p1, boolean p2, net.minecraft.server.v1_16_R3.EnumDifficulty p3, boolean p4, net.minecraft.server.v1_16_R3.GameRules p5, net.minecraft.server.v1_16_R3.DataPackConfiguration p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.<init>", "<init>(java.lang.String,net.minecraft.server.v1_16_R3.EnumGamemode,boolean,net.minecraft.server.v1_16_R3.EnumDifficulty,boolean,net.minecraft.server.v1_16_R3.GameRules,net.minecraft.server.v1_16_R3.DataPackConfiguration)");
     }
 
     public WorldSettings() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.<init>", "<init>()");
     }
 
     public boolean e() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.e", "e()");
         return false;
     }
 
     public net.minecraft.server.v1_16_R3.DataPackConfiguration g() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.g", "g()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.DataPackConfiguration.class);
     }
 
     public net.minecraft.server.v1_16_R3.EnumDifficulty getDifficulty() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.getDifficulty", "getDifficulty()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.EnumDifficulty.class);
     }
 
     public net.minecraft.server.v1_16_R3.GameRules getGameRules() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.getGameRules", "getGameRules()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.GameRules.class);
     }
 
     public net.minecraft.server.v1_16_R3.EnumGamemode getGameType() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.getGameType", "getGameType()");
+        return BehaviorProbe.typedDefault(net.minecraft.server.v1_16_R3.EnumGamemode.class);
     }
 
     public boolean isHardcore() {
+        BehaviorProbe.record("net.minecraft.server.v1_16_R3.WorldSettings.isHardcore", "isHardcore()");
         return false;
     }
 }

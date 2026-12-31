@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.loot;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ConstantRange {
 
     public net.minecraft.loot.ConstantRange func_215835_a(int p0) {
-        return null;
+        BehaviorProbe.record("net.minecraft.loot.ConstantRange.func_215835_a", "func_215835_a(int)");
+        return BehaviorProbe.typedDefault(net.minecraft.loot.ConstantRange.class);
     }
 }

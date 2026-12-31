@@ -2,15 +2,19 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=1)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_155 {
 
     public static boolean field_1125 = false;
 
     public com.mojang.bridge.game.GameVersion method_16673() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_155.method_16673", "method_16673()");
+        return BehaviorProbe.typedDefault(com.mojang.bridge.game.GameVersion.class);
     }
 
     public int method_31372() {
+        BehaviorProbe.record("net.minecraft.class_155.method_31372", "method_31372()");
         return 0;
     }
 }

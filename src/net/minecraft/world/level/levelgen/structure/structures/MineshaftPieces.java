@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.level.levelgen.structure.structures;
 
+import nexus.runtime.BehaviorProbe;
+
 public class MineshaftPieces {
 
     public net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece generateAndAddPiece(net.minecraft.world.level.levelgen.structure.StructurePiece p0, net.minecraft.world.level.levelgen.structure.StructurePieceAccessor p1, net.minecraft.util.RandomSource p2, int p3, int p4, int p5, net.minecraft.core.Direction p6, int p7) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces.generateAndAddPiece", "generateAndAddPiece(net.minecraft.world.level.levelgen.structure.StructurePiece,net.minecraft.world.level.levelgen.structure.StructurePieceAccessor,net.minecraft.util.RandomSource,int,int,int,net.minecraft.core.Direction,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.class);
     }
 
     public net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece m_227706_(net.minecraft.world.level.levelgen.structure.StructurePiece p0, net.minecraft.world.level.levelgen.structure.StructurePieceAccessor p1, net.minecraft.util.RandomSource p2, int p3, int p4, int p5, net.minecraft.core.Direction p6, int p7) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces.m_227706_", "m_227706_(net.minecraft.world.level.levelgen.structure.StructurePiece,net.minecraft.world.level.levelgen.structure.StructurePieceAccessor,net.minecraft.util.RandomSource,int,int,int,net.minecraft.core.Direction,int)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.level.levelgen.structure.structures.MineshaftPieces$MineShaftPiece.class);
     }
 }

@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.client.resources;
 
+import nexus.runtime.BehaviorProbe;
+
 public class I18n {
 
     public java.lang.String func_135052_a(java.lang.String p0, java.lang.Object[] p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.resources.I18n.func_135052_a", "func_135052_a(java.lang.String,java.lang.Object[])");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public boolean func_188566_a(java.lang.String p0) {
+        BehaviorProbe.record("net.minecraft.client.resources.I18n.func_188566_a", "func_188566_a(java.lang.String)");
         return false;
     }
 }

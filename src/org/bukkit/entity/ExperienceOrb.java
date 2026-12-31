@@ -2,15 +2,20 @@
 // 判定: class (kind=3, ctors=0, methods=3, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ExperienceOrb {
+    private int __nexus_experience;
 
     public int getExperience() {
-        return 0;
+        return __nexus_experience;
     }
 
     public void remove() {
+        BehaviorProbe.record("org.bukkit.entity.ExperienceOrb.remove", "remove()");
     }
 
     public void setExperience(int p0) {
+        __nexus_experience = p0;
     }
 }

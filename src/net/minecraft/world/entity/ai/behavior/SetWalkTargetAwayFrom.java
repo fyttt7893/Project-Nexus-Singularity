@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.minecraft.world.entity.ai.behavior;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SetWalkTargetAwayFrom {
 
     public net.minecraft.world.entity.ai.behavior.BehaviorControl m_257620_(net.minecraft.world.entity.ai.memory.MemoryModuleType p0, float p1, int p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.SetWalkTargetAwayFrom.m_257620_", "m_257620_(net.minecraft.world.entity.ai.memory.MemoryModuleType,float,int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.BehaviorControl.class);
     }
 
     public net.minecraft.world.entity.ai.behavior.BehaviorControl pos(net.minecraft.world.entity.ai.memory.MemoryModuleType p0, float p1, int p2, boolean p3) {
-        return null;
+        BehaviorProbe.record("net.minecraft.world.entity.ai.behavior.SetWalkTargetAwayFrom.pos", "pos(net.minecraft.world.entity.ai.memory.MemoryModuleType,float,int,boolean)");
+        return BehaviorProbe.typedDefault(net.minecraft.world.entity.ai.behavior.BehaviorControl.class);
     }
 }

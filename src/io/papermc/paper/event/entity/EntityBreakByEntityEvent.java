@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package io.papermc.paper.event.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class EntityBreakByEntityEvent {
 
     public org.bukkit.damage.DamageSource getDamageSource() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.EntityBreakByEntityEvent.getDamageSource", "getDamageSource()");
+        return BehaviorProbe.typedDefault(org.bukkit.damage.DamageSource.class);
     }
 
     public org.bukkit.entity.Entity getRemover() {
-        return null;
+        BehaviorProbe.record("io.papermc.paper.event.entity.EntityBreakByEntityEvent.getRemover", "getRemover()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
     }
 }

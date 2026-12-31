@@ -2,12 +2,17 @@
 // 判定: class (kind=3, ctors=0, methods=2, fields=0)
 package org.bukkit.entity;
 
+import nexus.runtime.BehaviorProbe;
+
 public class AbstractVillager {
 
-    public java.util.List getRecipes() {
-        return null;
+    public org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
+        BehaviorProbe.record("org.bukkit.entity.AbstractVillager.getPersistentDataContainer", "getPersistentDataContainer()");
+        return BehaviorProbe.typedDefault(org.bukkit.persistence.PersistentDataContainer.class);
     }
 
-    public void setRecipes(java.util.List p0) {
+    public org.bukkit.entity.EntityType getType() {
+        BehaviorProbe.record("org.bukkit.entity.AbstractVillager.getType", "getType()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.EntityType.class);
     }
 }

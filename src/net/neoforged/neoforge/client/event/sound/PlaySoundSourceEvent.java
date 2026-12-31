@@ -2,13 +2,17 @@
 // 判定: class (kind=2, ctors=0, methods=2, fields=0)
 package net.neoforged.neoforge.client.event.sound;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PlaySoundSourceEvent {
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 
     public net.minecraft.client.resources.sounds.SoundInstance getSound() {
-        return null;
+        BehaviorProbe.record("net.neoforged.neoforge.client.event.sound.PlaySoundSourceEvent.getSound", "getSound()");
+        return BehaviorProbe.typedDefault(net.minecraft.client.resources.sounds.SoundInstance.class);
     }
 }

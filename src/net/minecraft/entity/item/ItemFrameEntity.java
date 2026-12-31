@@ -2,43 +2,55 @@
 // 判定: class (kind=2, ctors=1, methods=9, fields=0)
 package net.minecraft.entity.item;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ItemFrameEntity {
 
     public ItemFrameEntity(net.minecraft.entity.EntityType p0, net.minecraft.world.World p1) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.<init>", "<init>(net.minecraft.entity.EntityType,net.minecraft.world.World)");
     }
 
     public ItemFrameEntity() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.<init>", "<init>()");
     }
 
     public void func_174864_a(net.minecraft.item.ItemStack p0, boolean p1) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_174864_a", "func_174864_a(net.minecraft.item.ItemStack,boolean)");
     }
 
     public boolean func_180427_aV() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_180427_aV", "func_180427_aV()");
         return false;
     }
 
     public net.minecraft.util.ActionResultType func_184230_a(net.minecraft.entity.player.PlayerEntity p0, net.minecraft.util.Hand p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_184230_a", "func_184230_a(net.minecraft.entity.player.PlayerEntity,net.minecraft.util.Hand)");
+        return BehaviorProbe.typedDefault(net.minecraft.util.ActionResultType.class);
     }
 
     public void func_213281_b(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_213281_b", "func_213281_b(net.minecraft.nbt.CompoundNBT)");
     }
 
     public boolean func_230279_az_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_230279_az_", "func_230279_az_()");
         return false;
     }
 
     public void func_70037_a(net.minecraft.nbt.CompoundNBT p0) {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_70037_a", "func_70037_a(net.minecraft.nbt.CompoundNBT)");
     }
 
     public void func_70071_h_() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_70071_h_", "func_70071_h_()");
     }
 
     public void func_70088_a() {
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_70088_a", "func_70088_a()");
     }
 
     public net.minecraft.entity.item.ItemEntity func_70099_a(net.minecraft.item.ItemStack p0, float p1) {
-        return null;
+        BehaviorProbe.record("net.minecraft.entity.item.ItemFrameEntity.func_70099_a", "func_70099_a(net.minecraft.item.ItemStack,float)");
+        return BehaviorProbe.typedDefault(net.minecraft.entity.item.ItemEntity.class);
     }
 }

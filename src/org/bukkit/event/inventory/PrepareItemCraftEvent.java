@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class PrepareItemCraftEvent {
 
     public org.bukkit.inventory.CraftingInventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.PrepareItemCraftEvent.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.CraftingInventory.class);
     }
 }

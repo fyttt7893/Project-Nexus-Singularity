@@ -3,25 +3,31 @@
 package org.bukkit.entity;
 
 public class TropicalFish {
+    private org.bukkit.DyeColor __nexus_bodyColor;
+    private org.bukkit.entity.TropicalFish$Pattern __nexus_pattern;
+    private org.bukkit.DyeColor __nexus_patternColor;
 
     public org.bukkit.DyeColor getBodyColor() {
-        return null;
+        return __nexus_bodyColor;
     }
 
     public org.bukkit.entity.TropicalFish$Pattern getPattern() {
-        return null;
+        return __nexus_pattern;
     }
 
     public org.bukkit.DyeColor getPatternColor() {
-        return null;
+        return __nexus_patternColor;
     }
 
     public void setBodyColor(org.bukkit.DyeColor p0) {
+        __nexus_bodyColor = p0;
     }
 
     public void setPattern(org.bukkit.entity.TropicalFish$Pattern p0) {
+        __nexus_pattern = p0;
     }
 
     public void setPatternColor(org.bukkit.DyeColor p0) {
+        __nexus_patternColor = p0;
     }
 }

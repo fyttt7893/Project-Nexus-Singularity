@@ -2,24 +2,27 @@
 // 判定: class (kind=2, ctors=4, methods=0, fields=0)
 package net.minecraft.data.tags;
 
+import nexus.runtime.BehaviorProbe;
+
 public class IntrinsicHolderTagsProvider {
 
     public IntrinsicHolderTagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.util.concurrent.CompletableFuture p3, java.util.function.Function p4, java.lang.String p5, net.minecraftforge.common.data.ExistingFileHelper p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.util.concurrent.CompletableFuture,java.util.function.Function,java.lang.String,net.minecraftforge.common.data.ExistingFileHelper)");
     }
 
     public IntrinsicHolderTagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.util.concurrent.CompletableFuture p3, java.util.function.Function p4, java.lang.String p5, net.neoforged.neoforge.common.data.ExistingFileHelper p6) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.util.concurrent.CompletableFuture,java.util.function.Function,java.lang.String,net.neoforged.neoforge.common.data.ExistingFileHelper)");
     }
 
     public IntrinsicHolderTagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.util.function.Function p3, java.lang.String p4, net.minecraftforge.common.data.ExistingFileHelper p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.util.function.Function,java.lang.String,net.minecraftforge.common.data.ExistingFileHelper)");
     }
 
     public IntrinsicHolderTagsProvider(net.minecraft.data.PackOutput p0, net.minecraft.resources.ResourceKey p1, java.util.concurrent.CompletableFuture p2, java.util.function.Function p3, java.lang.String p4, net.neoforged.neoforge.common.data.ExistingFileHelper p5) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider.<init>", "<init>(net.minecraft.data.PackOutput,net.minecraft.resources.ResourceKey,java.util.concurrent.CompletableFuture,java.util.function.Function,java.lang.String,net.neoforged.neoforge.common.data.ExistingFileHelper)");
     }
 
     public IntrinsicHolderTagsProvider() {
+        BehaviorProbe.record("net.minecraft.data.tags.IntrinsicHolderTagsProvider.<init>", "<init>()");
     }
 }

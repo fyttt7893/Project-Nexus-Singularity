@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class FurnaceBurnEvent {
+    private int __nexus_burnTime;
 
     public org.bukkit.block.Block getBlock() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.FurnaceBurnEvent.getBlock", "getBlock()");
+        return BehaviorProbe.typedDefault(org.bukkit.block.Block.class);
     }
 
     public int getBurnTime() {
-        return 0;
+        return __nexus_burnTime;
     }
 
     public void setBurnTime(int p0) {
+        __nexus_burnTime = p0;
     }
 }

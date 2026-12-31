@@ -2,18 +2,22 @@
 // 判定: class (kind=2, ctors=1, methods=2, fields=1)
 package net.minecraft.world.item.component;
 
+import nexus.runtime.BehaviorProbe;
+
 public class CustomModelData {
 
     public static net.minecraft.world.item.component.CustomModelData DEFAULT = null;
 
     public CustomModelData(int p0) {
-        // generated ctor（宿主对象不透明持有）
+        BehaviorProbe.record("net.minecraft.world.item.component.CustomModelData.<init>", "<init>(int)");
     }
 
     public CustomModelData() {
+        BehaviorProbe.record("net.minecraft.world.item.component.CustomModelData.<init>", "<init>()");
     }
 
     public int value() {
+        BehaviorProbe.record("net.minecraft.world.item.component.CustomModelData.value", "value()");
         return 0;
     }
 }

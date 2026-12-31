@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package org.bukkit.event.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SmithItemEvent {
 
     public org.bukkit.inventory.SmithingInventory getInventory() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.SmithItemEvent.getInventory", "getInventory()");
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.SmithingInventory.class);
     }
 
     public org.bukkit.entity.HumanEntity getWhoClicked() {
-        return null;
+        BehaviorProbe.record("org.bukkit.event.inventory.SmithItemEvent.getWhoClicked", "getWhoClicked()");
+        return BehaviorProbe.typedDefault(org.bukkit.entity.HumanEntity.class);
     }
 
     public void setResult(org.bukkit.event.Event.Result p0) {
+        BehaviorProbe.record("org.bukkit.event.inventory.SmithItemEvent.setResult", "setResult(org.bukkit.event.Event.Result)");
     }
 }

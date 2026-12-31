@@ -2,6 +2,8 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=7)
 package net.neoforged.neoforge.common;
 
+import nexus.runtime.BehaviorProbe;
+
 public class NeoForgeMod {
 
     public static net.neoforged.neoforge.registries.DeferredHolder COMPOUND_INGREDIENT_TYPE = null;
@@ -13,5 +15,6 @@ public class NeoForgeMod {
     public static net.minecraft.core.Holder WATER_TYPE = null;
 
     public void enableMilkFluid() {
+        BehaviorProbe.record("net.neoforged.neoforge.common.NeoForgeMod.enableMilkFluid", "enableMilkFluid()");
     }
 }

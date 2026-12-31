@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.server.v1_13_R2;
 
+import nexus.runtime.BehaviorProbe;
+
 public class Item {
 
     public java.lang.String getName() {
-        return null;
+        BehaviorProbe.record("net.minecraft.server.v1_13_R2.Item.getName", "getName()");
+        return BehaviorProbe.typedDefault(java.lang.String.class);
     }
 }

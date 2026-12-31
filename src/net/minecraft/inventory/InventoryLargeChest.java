@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.inventory;
 
+import nexus.runtime.BehaviorProbe;
+
 public class InventoryLargeChest {
 
     public boolean func_90010_a(net.minecraft.inventory.IInventory p0) {
+        BehaviorProbe.record("net.minecraft.inventory.InventoryLargeChest.func_90010_a", "func_90010_a(net.minecraft.inventory.IInventory)");
         return false;
     }
 }

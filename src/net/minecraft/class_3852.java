@@ -2,9 +2,12 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft;
 
+import nexus.runtime.BehaviorProbe;
+
 public class class_3852 {
 
     public com.google.common.collect.ImmutableSet comp_822() {
-        return null;
+        BehaviorProbe.record("net.minecraft.class_3852.comp_822", "comp_822()");
+        return BehaviorProbe.typedDefault(com.google.common.collect.ImmutableSet.class);
     }
 }

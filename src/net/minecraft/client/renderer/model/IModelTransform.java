@@ -2,9 +2,12 @@
 // 判定: interface (kind=1, ctors=0, methods=1, fields=0)
 package net.minecraft.client.renderer.model;
 
+import nexus.runtime.BehaviorProbe;
+
 public interface IModelTransform {
 
     default net.minecraft.util.math.vector.TransformationMatrix func_225615_b_() {
-        return null;
+        BehaviorProbe.record("net.minecraft.client.renderer.model.IModelTransform.func_225615_b_", "func_225615_b_()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.vector.TransformationMatrix.class);
     }
 }

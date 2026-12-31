@@ -2,16 +2,21 @@
 // 判定: class (kind=2, ctors=0, methods=3, fields=0)
 package net.minecraftforge.event.terraingen;
 
+import nexus.runtime.BehaviorProbe;
+
 public class SaplingGrowTreeEvent {
 
     public net.minecraft.util.math.BlockPos getPos() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.SaplingGrowTreeEvent.getPos", "getPos()");
+        return BehaviorProbe.typedDefault(net.minecraft.util.math.BlockPos.class);
     }
 
     public net.minecraft.world.World getWorld() {
-        return null;
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.SaplingGrowTreeEvent.getWorld", "getWorld()");
+        return BehaviorProbe.typedDefault(net.minecraft.world.World.class);
     }
 
     public void setResult(net.minecraftforge.fml.common.eventhandler.Event$Result p0) {
+        BehaviorProbe.record("net.minecraftforge.event.terraingen.SaplingGrowTreeEvent.setResult", "setResult(net.minecraftforge.fml.common.eventhandler.Event$Result)");
     }
 }

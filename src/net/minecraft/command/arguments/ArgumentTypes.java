@@ -2,8 +2,11 @@
 // 判定: class (kind=2, ctors=0, methods=1, fields=0)
 package net.minecraft.command.arguments;
 
+import nexus.runtime.BehaviorProbe;
+
 public class ArgumentTypes {
 
     public void func_218136_a(java.lang.String p0, java.lang.Class p1, net.minecraft.command.arguments.IArgumentSerializer p2) {
+        BehaviorProbe.record("net.minecraft.command.arguments.ArgumentTypes.func_218136_a", "func_218136_a(java.lang.String,java.lang.Class,net.minecraft.command.arguments.IArgumentSerializer)");
     }
 }
