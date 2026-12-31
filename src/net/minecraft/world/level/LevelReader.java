@@ -12,11 +12,6 @@ public class LevelReader extends net.minecraft.world.level.Level implements net.
         return null;
     }
 
-    public int m_46803_(net.minecraft.core.BlockPos p0) {
-        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46803_", "m_46803_(net.minecraft.core.BlockPos)");
-        return 0;
-    }
-
     public net.minecraft.world.level.chunk.ChunkAccess m_46819_(int p0, int p1, net.minecraft.world.level.chunk.ChunkStatus p2) {
         BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_46819_", "m_46819_(int,int,net.minecraft.world.level.chunk.ChunkStatus)");
         return null;
@@ -24,11 +19,6 @@ public class LevelReader extends net.minecraft.world.level.Level implements net.
 
     public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.LevelReader.getFluidState", "getFluidState(net.minecraft.core.BlockPos)");
-        return null;
-    }
-
-    public net.minecraft.server.MinecraftServer m_7654_() {
-        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_7654_", "m_7654_()");
         return null;
     }
 
@@ -42,11 +32,6 @@ public class LevelReader extends net.minecraft.world.level.Level implements net.
         return 0;
     }
 
-    public net.minecraft.server.MinecraftServer getServer() {
-        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getServer", "getServer()");
-        return null;
-    }
-
     public net.minecraft.world.level.material.FluidState m_6425_(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_6425_", "m_6425_(net.minecraft.core.BlockPos)");
         return null;
@@ -57,18 +42,8 @@ public class LevelReader extends net.minecraft.world.level.Level implements net.
         return 0;
     }
 
-    public net.minecraft.util.RandomSource getRandom() {
-        BehaviorProbe.record("net.minecraft.world.level.LevelReader.getRandom", "getRandom()");
-        return null;
-    }
-
     public int getHeight() {
         BehaviorProbe.record("net.minecraft.world.level.LevelReader.getHeight", "getHeight()");
         return 0;
-    }
-
-    public net.minecraft.util.RandomSource m_213780_() {
-        BehaviorProbe.record("net.minecraft.world.level.LevelReader.m_213780_", "m_213780_()");
-        return null;
     }
 }

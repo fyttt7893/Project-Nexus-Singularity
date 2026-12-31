@@ -3,15 +3,5 @@
 // v9.1 inheritance: extends net.minecraft.client.particle.Particle (evidence=4)
 package net.minecraft.client.particle;
 
-import nexus.runtime.BehaviorProbe;
-
 public class SmokeParticle extends net.minecraft.client.particle.Particle {
-
-    public void m_5744_(com.mojang.blaze3d.vertex.VertexConsumer p0, net.minecraft.client.Camera p1, float p2) {
-        BehaviorProbe.record("net.minecraft.client.particle.SmokeParticle.m_5744_", "m_5744_(com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.client.Camera,float)");
-    }
-
-    public void render(com.mojang.blaze3d.vertex.VertexConsumer p0, net.minecraft.client.Camera p1, float p2) {
-        BehaviorProbe.record("net.minecraft.client.particle.SmokeParticle.render", "render(com.mojang.blaze3d.vertex.VertexConsumer,net.minecraft.client.Camera,float)");
-    }
 }

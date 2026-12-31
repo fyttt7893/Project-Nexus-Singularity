@@ -1,44 +1,44 @@
 {
  "generated_by": "tools/StubGenerator v9.1 inheritance face",
- "classes": 2180,
- "extends": 1379,
- "implements": 666,
- "gaps": 2490,
+ "classes": 2196,
+ "extends": 1384,
+ "implements": 671,
+ "gaps": 2584,
  "gap_categories": {
-  "CYCLE": 80,
+  "CYCLE": 82,
   "CYCLE-IFACE": 14,
   "ENUM_SUPER": 2,
-  "ENUM_TARGET": 13,
-  "HANDWRITTEN_IFACE": 46,
-  "HANDWRITTEN_SUPER": 392,
-  "IFACE_CLASH": 234,
-  "IFACE_FORM": 209,
-  "INHERIT_EXCLUDE": 7,
-  "RET_CLASH": 24,
-  "SUPER_CONFLICT": 1469
+  "ENUM_TARGET": 14,
+  "HANDWRITTEN_IFACE": 39,
+  "HANDWRITTEN_SUPER": 391,
+  "IFACE_CLASH": 280,
+  "IFACE_FORM": 215,
+  "INHERIT_EXCLUDE": 47,
+  "RET_CLASH": 14,
+  "SUPER_CONFLICT": 1486
  },
  "evidence": {
-  "class_need_pairs": 3283,
-  "iface_need_pairs": 750,
-  "raw_records": 121693,
-  "raw_distinct_owners": 8911,
-  "drop_no_stub_ancestor": 1543,
-  "drop_trivial": 27209,
-  "drop_enum_x": 61,
-  "valid_class": 66563,
-  "valid_iface": 27860,
+  "class_need_pairs": 3308,
+  "iface_need_pairs": 768,
+  "raw_records": 126814,
+  "raw_distinct_owners": 9331,
+  "drop_no_stub_ancestor": 990,
+  "drop_trivial": 28358,
+  "drop_enum_x": 63,
+  "valid_class": 70352,
+  "valid_iface": 28041,
   "chain_merged": 51,
-  "satisfied_declared": 47,
-  "cycle_dropped": 94
+  "satisfied_declared": 43,
+  "cycle_dropped": 96
  },
  "conflict_resolution": {
-  "drop_methods": 3134,
+  "drop_methods": 3243,
   "drop_fields": 2,
-  "forced_overrides": 674,
+  "forced_overrides": 670,
   "ctor_super": 11
  },
  "emitted": {
-  "extends_edges": 1340,
-  "classes_with_ifaces": 1866
+  "extends_edges": 1345,
+  "classes_with_ifaces": 1886
  }
 }

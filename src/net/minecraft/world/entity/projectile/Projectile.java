@@ -51,10 +51,6 @@ public class Projectile extends net.minecraft.world.entity.Entity {
         __nexus_owner = p0;
     }
 
-    public void setPos(net.minecraft.world.phys.Vec3 p0) {
-        BehaviorProbe.record("net.minecraft.world.entity.projectile.Projectile.setPos", "setPos(net.minecraft.world.phys.Vec3)");
-    }
-
     public void shoot(double p0, double p1, double p2, float p3, float p4) {
         BehaviorProbe.record("net.minecraft.world.entity.projectile.Projectile.shoot", "shoot(double,double,double,float,float)");
     }

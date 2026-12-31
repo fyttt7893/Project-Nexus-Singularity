@@ -59,7 +59,14 @@ public final class StubGenerator {
             // v9.1：Fabric API 是 mod 生态公共 API（fabric mod 的渲染/事件扩展面，
             // 如 class_1087 签名引用 fabric.api.renderer.v1.render）。fabric-loader.jar
             // 只提供 net/fabricmc/{loader,api}（SKIP 保护），fabric/api 由生成面承接
-            "net/fabricmc/fabric/");
+            "net/fabricmc/fabric/",
+            // T3-P v9.1：跨 mod 公共库面（语料引用面生成承接——单槽加载时依赖
+            // jar 不在同批，桩宇宙兜底提供签名闭包；运行时依赖 stage 后由真类
+            // 优先覆盖）。net/mezzdev=JEI 新版 config 库（jei 1.20.1 jarjar 内嵌实证）；
+            // net/blay09（balm）不进白名单：balm/waystones 均为语料 mod，真类由
+            // 依赖 stage（双端槽装载）提供——生成桩会污染自身类面（compat 引用
+            // jei/waila/top/bluemap 的闭包雪崩实证）
+            "net/mezzdev/");
 
     /** MC 桥接面（最后手段兜底；宿主优先解析——见 NexusClassLoader 解析顺序）。 */
     static final List<String> BRIDGE_PREFIXES = List.of(
@@ -191,6 +198,8 @@ public final class StubGenerator {
         addJars(fixtures, jars);
         // v6：Bukkit 插件池（LuckPerms/WorldEdit 等插件的引用面由此补全）
         addJars(Paths.get("data/plugin_recon"), jars);
+        // T3-P v9.1：jarjar 内嵌库提取扫描（jei 的 mezzdev/create 的 Registrate）
+        extractJarjarNested(jars);
         System.out.println("StubGenerator: scanning " + jars.size() + " jars");
 
         for (Path jar : jars) {
@@ -313,6 +322,56 @@ public final class StubGenerator {
             s.filter(p -> p.toString().endsWith(".jar")).forEach(out::add);
         } catch (IOException e) {
             System.err.println("list fail " + dir);
+        }
+    }
+
+    /**
+     * T3-P v9.1：jarjar 内嵌 jar 提取扫描。现代 mod（Forge 1.20.1+ jarjar 机制）
+     * 把依赖库内嵌在 META-INF/jarjar/*.jar（jei 的 mezzdev Configs、create 的
+     * Registrate 实证）——既有扫描面只读顶层条目，内嵌库的引用面全部丢失。
+     * 提取到 build/jarjar-extracted/（幂等：同名跳过）并入扫描列表。
+     */
+    static void extractJarjarNested(List<Path> jars) {
+        Path outDir = Paths.get("build", "jarjar-extracted");
+        int extracted = 0;
+        try {
+            Files.createDirectories(outDir);
+            for (Path jar : jars) {
+                try (JarFile jf = new JarFile(jar.toFile())) {
+                    Enumeration<JarEntry> es = jf.entries();
+                    while (es.hasMoreElements()) {
+                        JarEntry je = es.nextElement();
+                        if (!je.getName().endsWith(".jar")
+                                || !je.getName().startsWith("META-INF/jarjar/")) {
+                            continue;
+                        }
+                        String inner = jar.getFileName() + "!!" +
+                                je.getName().substring(je.getName().lastIndexOf('/') + 1);
+                        Path target = outDir.resolve(inner);
+                        if (Files.isRegularFile(target)) {
+                            continue; // 幂等
+                        }
+                        try (InputStream in = jf.getInputStream(je)) {
+                            Files.copy(in, target, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                            extracted++;
+                        }
+                    }
+                } catch (Exception ignore) {
+                    // 非压缩/坏 jar 跳过
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("jarjar extract fail: " + e);
+            return;
+        }
+        if (extracted > 0) {
+            System.out.println("StubGenerator: jarjar nested jars extracted=" + extracted);
+            try (var s = Files.list(outDir)) {
+                s.filter(p -> p.toString().endsWith(".jar"))
+                        .forEach(jars::add);
+            } catch (IOException ignore) {
+                // 列举失败不影响主流程
+            }
         }
     }
 

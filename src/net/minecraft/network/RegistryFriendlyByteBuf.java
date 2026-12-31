@@ -25,11 +25,6 @@ public class RegistryFriendlyByteBuf extends net.minecraft.network.FriendlyByteB
         return null;
     }
 
-    public java.util.Collection readCollection(java.util.function.IntFunction p0, net.minecraft.network.codec.StreamDecoder p1) {
-        BehaviorProbe.record("net.minecraft.network.RegistryFriendlyByteBuf.readCollection", "readCollection(java.util.function.IntFunction,net.minecraft.network.codec.StreamDecoder)");
-        return null;
-    }
-
     public java.lang.Object readNullable(net.minecraft.network.codec.StreamDecoder p0) {
         BehaviorProbe.record("net.minecraft.network.RegistryFriendlyByteBuf.readNullable", "readNullable(net.minecraft.network.codec.StreamDecoder)");
         return null;
@@ -78,10 +73,6 @@ public class RegistryFriendlyByteBuf extends net.minecraft.network.FriendlyByteB
     public net.minecraft.network.FriendlyByteBuf writeByte(byte p0) {
         BehaviorProbe.record("net.minecraft.network.RegistryFriendlyByteBuf.writeByte", "writeByte(byte)");
         return null;
-    }
-
-    public void writeCollection(java.util.Collection p0, net.minecraft.network.codec.StreamEncoder p1) {
-        BehaviorProbe.record("net.minecraft.network.RegistryFriendlyByteBuf.writeCollection", "writeCollection(java.util.Collection,net.minecraft.network.codec.StreamEncoder)");
     }
 
     public void writeMap(java.util.Map p0, net.minecraft.network.codec.StreamEncoder p1, net.minecraft.network.codec.StreamEncoder p2) {

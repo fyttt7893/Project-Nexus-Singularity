@@ -14,8 +14,4 @@ public class SkeletonHorse extends net.minecraft.world.entity.Entity {
     public void m_146884_(net.minecraft.world.phys.Vec3 p0) {
         BehaviorProbe.record("net.minecraft.world.entity.animal.horse.SkeletonHorse.m_146884_", "m_146884_(net.minecraft.world.phys.Vec3)");
     }
-
-    public void setPos(net.minecraft.world.phys.Vec3 p0) {
-        BehaviorProbe.record("net.minecraft.world.entity.animal.horse.SkeletonHorse.setPos", "setPos(net.minecraft.world.phys.Vec3)");
-    }
 }

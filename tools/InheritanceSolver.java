@@ -1967,6 +1967,22 @@ final class InheritanceSolver {
     // ==================== 产物落盘 ====================
 
     static void writeArtifacts(Path buildDir) throws IOException {
+        // T3-P：正式模式（无 EMIT_ROOT）双写 docs/inheritance/（沙箱对 build/ 有
+        // 异步清理——生成后秒级消失实证；docs/ 入库持久 + 门禁 6 优先读 docs 副本）。
+        // 冒烟（--emit-root）模式只写临时目录。
+        if (StubGenerator.EMIT_ROOT == null) {
+            Path docsDir = Paths.get("docs", "inheritance");
+            try {
+                Files.createDirectories(docsDir);
+                writeArtifactsTo(docsDir);
+            } catch (Exception e) {
+                System.err.println("docs dual-write fail: " + e);
+            }
+        }
+        writeArtifactsTo(buildDir);
+    }
+
+    static void writeArtifactsTo(Path buildDir) throws IOException {
         Files.createDirectories(buildDir);
 
         // ---- map.properties ----

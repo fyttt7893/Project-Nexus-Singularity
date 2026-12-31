@@ -16,11 +16,6 @@ public class EnderMan extends net.minecraft.world.entity.Entity {
         BehaviorProbe.record("net.minecraft.world.entity.monster.EnderMan.lookAt", "lookAt(net.minecraft.world.entity.Entity,float,float)");
     }
 
-    public float m_20192_() {
-        BehaviorProbe.record("net.minecraft.world.entity.monster.EnderMan.m_20192_", "m_20192_()");
-        return 0.0f;
-    }
-
     public void m_21391_(net.minecraft.world.entity.Entity p0, float p1, float p2) {
         BehaviorProbe.record("net.minecraft.world.entity.monster.EnderMan.m_21391_", "m_21391_(net.minecraft.world.entity.Entity,float,float)");
     }
@@ -36,9 +31,5 @@ public class EnderMan extends net.minecraft.world.entity.Entity {
 
     public void setCarriedBlock(net.minecraft.world.level.block.state.BlockState p0) {
         __nexus_carriedBlock = p0;
-    }
-
-    public void setPos(net.minecraft.world.phys.Vec3 p0) {
-        BehaviorProbe.record("net.minecraft.world.entity.monster.EnderMan.setPos", "setPos(net.minecraft.world.phys.Vec3)");
     }
 }

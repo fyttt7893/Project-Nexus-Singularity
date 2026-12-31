@@ -2,13 +2,54 @@
 # 分类：ENUM_TARGET/FINAL_TARGET（X 形态不可为超类型）、ENUM_SUPER/FINAL_SUPER（D 不可 extends）、
 # HANDWRITTEN_SUPER/HANDWRITTEN_IFACE（src 已存在未声明——重放后消除）、IFACE_FORM（接口形态证据不足）、
 # SUPER_CONFLICT（多类超类链上不可达）、CYCLE（版本偏差环丢弃）、JDK_TARGET（JDK 域目标）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.TheOneProbeIntegration$TopInitializer（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.neoforge.items.wrapper.InvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] org.bukkit.entity.Creeper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.compat.hudinfo.NeoForgeJadeModCompat$JadeHudInfoOutput（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.forge.container.BalmInvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.JadeIntegration$WaystoneDataProvider（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.items.wrapper.InvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.server.permission.nodes.PermissionNode（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.common.client.rendering.AbstractCachedDynamicModel（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.forge.client.rendering.ForgeCachedDynamicModel（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraft.class_6575（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.platform.compatibility.recipeviewer.internal.jei.JeiRecipeViewerDisplaySlotBuilder（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.JourneyMapIntegration（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.platform.compatibility.recipeviewer.internal.jei.JeiRecipeTypeRegistration（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.DynmapIntegration（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.client.rendering.NeoForgeCachedDynamicModel（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.compat.hudinfo.NeoForgeJadeModCompat$BalmBlockComponentProvider（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.neoforge.common.ModConfigSpec（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.common.compat.hudinfo.WTHITModCompat$WTHITHudInfoOutput（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.fluids.BlockFluidClassic（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.common.ForgeConfigSpec（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.platform.compatibility.recipeviewer.internal.jei.CommonJeiPlugin（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.items.IItemHandlerModifiable（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.neoforge.items.IItemHandler（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.items.wrapper.CombinedInvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.neoforge.items.wrapper.CombinedInvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.items.wrapper.SidedInvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.bus.api.IEventBus（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.container.BalmInvWrapper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.items.IItemHandler（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.forge.compat.hudinfo.TheOneProbeModCompat$TheOneProbeHudInfoInfoOutput（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.minecraftforge.server.permission.nodes.PermissionDynamicContextKey（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.forge.compat.hudinfo.ForgeJadeModCompat$JadeHudInfoOutput（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.api.config.schema.ConfiguredProperty（javac 冲突回退：该类不注入继承边）
 [INHERIT_EXCLUDE] net.neoforged.neoforge.client.gui.IConfigScreenFactory（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.compat.hudinfo.TheOneProbeModCompat$TheOneProbeHudInfoInfoOutput（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.jei.WarpPlateJeiRecipeCategory（javac 冲突回退：该类不注入继承边）
 [INHERIT_EXCLUDE] net.minecraftforge.client.model.BakedModelWrapper（javac 冲突回退：该类不注入继承边）
 [INHERIT_EXCLUDE] net.neoforged.neoforge.client.model.BakedModelWrapper（javac 冲突回退：该类不注入继承边）
 [INHERIT_EXCLUDE] org.bukkit.entity.Hanging（javac 冲突回退：该类不注入继承边）
-[INHERIT_EXCLUDE] org.bukkit.entity.Creeper（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.BlueMapIntegration$LevelMarkers（javac 冲突回退：该类不注入继承边）
 [INHERIT_EXCLUDE] net.neoforged.neoforge.fluids.capability.templates.FluidTank（javac 冲突回退：该类不注入继承边）
-[INHERIT_EXCLUDE] net.minecraft.class_6575（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.neoforged.neoforge.items.IItemHandlerModifiable（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.neoforge.compat.hudinfo.TheOneProbeModCompat$BalmTheOneProbeInitializer（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.forge.compat.hudinfo.TheOneProbeModCompat$BalmTheOneProbeInitializer（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.balm.platform.compatibility.recipeviewer.internal.jei.CommonJeiRecipeCategory（javac 冲突回退：该类不注入继承边）
+[INHERIT_EXCLUDE] net.blay09.mods.waystones.compat.BlueMapIntegration（javac 冲突回退：该类不注入继承边）
+[ENUM_TARGET] net/minecraft/world/level/block/state/BlockState	->	net/minecraft/core/Direction	ENUM-X-unsatisfiable(evidence=2)
 [ENUM_TARGET] org/bukkit/Keyed	->	org/bukkit/attribute/Attribute	ENUM-X-unsatisfiable(evidence=3)
 [ENUM_TARGET] org/bukkit/Keyed	->	org/bukkit/Material	ENUM-X-unsatisfiable(evidence=10)
 [ENUM_TARGET] org/bukkit/Keyed	->	org/bukkit/block/banner/PatternType	ENUM-X-unsatisfiable(evidence=1)
@@ -24,9 +65,9 @@
 [ENUM_TARGET] net/minecraft/world/InteractionResult$Fail	->	net/minecraft/world/InteractionResult	ENUM-X-unsatisfiable(evidence=2)
 [HANDWRITTEN_SUPER] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 extends net.minecraft.world.level.LevelReader）—— 需重放（删生成态再重生成）或手工补；evidence=11；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
 [HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.client.renderer.block.BlockAndTintGetter）—— 需重放或手工补；evidence=3；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
-[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.BlockAndTintGetter）—— 需重放或手工补；evidence=29；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
-[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.BlockGetter）—— 需重放或手工补；evidence=72；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
-[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.LevelAccessor）—— 需重放或手工补；evidence=56；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
+[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.BlockAndTintGetter）—— 需重放或手工补；evidence=36；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
+[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.BlockGetter）—— 需重放或手工补；evidence=77；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
+[HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.LevelAccessor）—— 需重放或手工补；evidence=82；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
 [HANDWRITTEN_IFACE] net.minecraft.client.multiplayer.ClientLevel（src 已存在，未声明 implements net.minecraft.world.level.LevelHeightAccessor）—— 需重放或手工补；evidence=1；原始约束 W=net/minecraft/client/multiplayer/ClientLevel
 [HANDWRITTEN_SUPER] net.minecraft.client.particle.SpriteSet（src 已存在，未声明 extends net.minecraft.client.particle.ParticleEngine$MutableSpriteSet）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/minecraft/client/particle/SpriteSet
 [HANDWRITTEN_SUPER] net.minecraft.client.resources.model.BakedModel（src 已存在，未声明 extends net.minecraftforge.client.model.SeparateTransformsModel$Baked）—— 需重放（删生成态再重生成）或手工补；evidence=2；原始约束 W=net/minecraft/client/resources/model/BakedModel
@@ -36,20 +77,12 @@
 [HANDWRITTEN_SUPER] net.minecraft.core.Registry（src 已存在，未声明 extends net.minecraft.core.HolderLookup$RegistryLookup）—— 需重放（删生成态再重生成）或手工补；evidence=57；原始约束 W=net/minecraft/core/Registry
 [HANDWRITTEN_SUPER] net.minecraft.core.Registry（src 已存在，未声明 extends net.minecraft.core.MappedRegistry）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/minecraft/core/Registry
 [HANDWRITTEN_SUPER] net.minecraft.core.Registry（src 已存在，未声明 extends net.minecraft.core.WritableRegistry）—— 需重放（删生成态再重生成）或手工补；evidence=10；原始约束 W=net/minecraft/core/Registry
-[HANDWRITTEN_SUPER] net.minecraftforge.client.model.generators.ModelBuilder（src 已存在，未声明 extends net.minecraftforge.client.model.generators.BlockModelBuilder）—— 需重放（删生成态再重生成）或手工补；evidence=80；原始约束 W=net/minecraftforge/client/model/generators/ModelBuilder
-[HANDWRITTEN_SUPER] net.minecraftforge.client.model.generators.ModelBuilder（src 已存在，未声明 extends net.minecraftforge.client.model.generators.ItemModelBuilder）—— 需重放（删生成态再重生成）或手工补；evidence=37；原始约束 W=net/minecraftforge/client/model/generators/ModelBuilder
+[HANDWRITTEN_SUPER] net.minecraftforge.client.model.generators.ModelBuilder（src 已存在，未声明 extends net.minecraftforge.client.model.generators.BlockModelBuilder）—— 需重放（删生成态再重生成）或手工补；evidence=81；原始约束 W=net/minecraftforge/client/model/generators/ModelBuilder
+[HANDWRITTEN_SUPER] net.minecraftforge.client.model.generators.ModelBuilder（src 已存在，未声明 extends net.minecraftforge.client.model.generators.ItemModelBuilder）—— 需重放（删生成态再重生成）或手工补；evidence=44；原始约束 W=net/minecraftforge/client/model/generators/ModelBuilder
 [HANDWRITTEN_IFACE] net.minecraftforge.common.crafting.conditions.IConditionSerializer（src 已存在，未声明 implements net.minecraft.loot.ILootSerializer）—— 需重放或手工补；evidence=1；原始约束 W=slimeknights/tconstruct/common/json/ConfigEnabledCondition$Serializer
 [HANDWRITTEN_SUPER] net.minecraftforge.eventbus.api.Event（src 已存在，未声明 extends net.neoforged.bus.api.Event）—— 需重放（删生成态再重生成）或手工补；evidence=9；原始约束 W=vazkii/patchouli/api/BookDrawScreenEvent
 [HANDWRITTEN_IFACE] net.minecraftforge.fluids.capability.IFluidHandler（src 已存在，未声明 implements net.neoforged.neoforge.fluids.capability.IFluidHandler）—— 需重放或手工补；evidence=15；原始约束 W=com/simibubi/create/foundation/fluid/CombinedTankWrapper
-[HANDWRITTEN_SUPER] net.minecraftforge.fml.config.IConfigSpec（src 已存在，未声明 extends net.minecraftforge.common.ForgeConfigSpec）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/minecraftforge/fml/config/IConfigSpec
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandler（src 已存在，未声明 implements net.minecraftforge.fluids.capability.IFluidHandler）—— 需重放或手工补；evidence=1；原始约束 W=net/minecraftforge/items/IItemHandler
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandler（src 已存在，未声明 implements net.minecraftforge.items.IItemHandlerModifiable）—— 需重放或手工补；evidence=12；原始约束 W=net/minecraftforge/items/IItemHandler
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandler（src 已存在，未声明 implements net.neoforged.neoforge.items.IItemHandler）—— 需重放或手工补；evidence=7；原始约束 W=com/simibubi/create/content/kinetics/belt/transport/ItemHandlerBeltSegment
-[HANDWRITTEN_SUPER] net.minecraftforge.items.IItemHandlerModifiable（src 已存在，未声明 extends net.minecraftforge.items.ItemStackHandler）—— 需重放（删生成态再重生成）或手工补；evidence=4；原始约束 W=net/minecraftforge/items/IItemHandlerModifiable
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandlerModifiable（src 已存在，未声明 implements net.minecraftforge.fluids.capability.IFluidHandler）—— 需重放或手工补；evidence=1；原始约束 W=mekanism/common/lib/multiblock/MultiblockData
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandlerModifiable（src 已存在，未声明 implements net.neoforged.neoforge.fluids.capability.IFluidHandler）—— 需重放或手工补；evidence=2；原始约束 W=mekanism/common/lib/multiblock/MultiblockData
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandlerModifiable（src 已存在，未声明 implements net.neoforged.neoforge.items.IItemHandler）—— 需重放或手工补；evidence=8；原始约束 W=com/simibubi/create/content/logistics/packagePort/PackagePortAutomationInventoryWrapper
-[HANDWRITTEN_IFACE] net.minecraftforge.items.IItemHandlerModifiable（src 已存在，未声明 implements net.neoforged.neoforge.items.IItemHandlerModifiable）—— 需重放或手工补；evidence=6；原始约束 W=com/simibubi/create/content/kinetics/deployer/DeployerItemHandler
+[HANDWRITTEN_SUPER] net.minecraftforge.fml.config.IConfigSpec（src 已存在，未声明 extends net.minecraftforge.common.ForgeConfigSpec）—— 需重放（删生成态再重生成）或手工补；evidence=3；原始约束 W=net/minecraftforge/fml/config/IConfigSpec
 [HANDWRITTEN_IFACE] net.minecraftforge.items.ItemStackHandler（src 已存在，未声明 implements net.minecraftforge.common.capabilities.ICapabilityProvider）—— 需重放或手工补；evidence=2；原始约束 W=net/mehvahdjukaar/supplementaries/common/items/forge/LunchBoxItemImpl$Cap
 [HANDWRITTEN_SUPER] net.minecraftforge.registries.IForgeRegistry（src 已存在，未声明 extends net.minecraftforge.registries.ForgeRegistry）—— 需重放（删生成态再重生成）或手工补；evidence=2；原始约束 W=net/minecraftforge/registries/IForgeRegistry
 [HANDWRITTEN_SUPER] net.minecraftforge.registries.IForgeRegistryEntry（src 已存在，未声明 extends net.minecraft.block.Block）—— 需重放（删生成态再重生成）或手工补；evidence=302；原始约束 W=net/minecraftforge/registries/IForgeRegistryEntry
@@ -72,17 +105,17 @@
 [HANDWRITTEN_SUPER] net.minecraftforge.registries.IForgeRegistryEntry（src 已存在，未声明 extends net.minecraftforge.common.loot.GlobalLootModifierSerializer）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/minecraftforge/registries/IForgeRegistryEntry
 [HANDWRITTEN_IFACE] net.minecraftforge.registries.IForgeRegistryEntry（src 已存在，未声明 implements net.minecraft.particles.IParticleData）—— 需重放或手工补；evidence=6；原始约束 W=net/minecraftforge/registries/IForgeRegistryEntry
 [HANDWRITTEN_IFACE] net.minecraftforge.registries.IForgeRegistryEntry（src 已存在，未声明 implements net.minecraft.util.IItemProvider）—— 需重放或手工补；evidence=181；原始约束 W=net/minecraftforge/registries/IForgeRegistryEntry
-[HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.minecraftforge.eventbus.api.Event）—— 需重放（删生成态再重生成）或手工补；evidence=13；原始约束 W=mekanism/common/content/network/EnergyNetwork$EnergyTransferEvent
+[HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.minecraftforge.eventbus.api.Event）—— 需重放（删生成态再重生成）或手工补；evidence=16；原始约束 W=mekanism/common/content/network/EnergyNetwork$EnergyTransferEvent
 [HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.client.event.GatherSkippedAttributeTooltipsEvent）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/neoforged/bus/api/Event
 [HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.client.event.RenderTooltipEvent$Pre）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/neoforged/bus/api/Event
 [HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.event.entity.player.PlayerXpEvent$PickupXp）—— 需重放（删生成态再重生成）或手工补；evidence=3；原始约束 W=net/neoforged/bus/api/Event
 [HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.event.level.BlockEvent$BreakEvent）—— 需重放（删生成态再重生成）或手工补；evidence=5；原始约束 W=net/neoforged/bus/api/Event
+[HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/neoforged/bus/api/Event
 [HANDWRITTEN_SUPER] net.neoforged.bus.api.Event（src 已存在，未声明 extends net.neoforged.neoforge.event.level.ChunkDataEvent$Load）—— 需重放（删生成态再重生成）或手工补；evidence=2；原始约束 W=net/neoforged/bus/api/Event
 [HANDWRITTEN_IFACE] net.neoforged.bus.api.Event（src 已存在，未声明 implements net.neoforged.bus.api.ICancellableEvent）—— 需重放或手工补；evidence=1；原始约束 W=net/neoforged/bus/api/Event
-[HANDWRITTEN_SUPER] net.neoforged.fml.config.IConfigSpec（src 已存在，未声明 extends net.neoforged.neoforge.common.ModConfigSpec）—— 需重放（删生成态再重生成）或手工补；evidence=1；原始约束 W=net/neoforged/fml/config/IConfigSpec
-[HANDWRITTEN_SUPER] net.neoforged.neoforge.fluids.FluidType（src 已存在，未声明 extends net.minecraftforge.fluids.FluidType）—— 需重放（删生成态再重生成）或手工补；evidence=2；原始约束 W=com/simibubi/create/AllFluids$SolidRenderedPlaceableFluidType
-[HANDWRITTEN_IFACE] net.neoforged.neoforge.items.IItemHandler（src 已存在，未声明 implements net.neoforged.neoforge.items.IItemHandlerModifiable）—— 需重放或手工补；evidence=4；原始约束 W=net/neoforged/neoforge/items/IItemHandler
-[HANDWRITTEN_SUPER] net.neoforged.neoforge.items.IItemHandlerModifiable（src 已存在，未声明 extends net.neoforged.neoforge.items.ItemStackHandler）—— 需重放（删生成态再重生成）或手工补；evidence=4；原始约束 W=net/neoforged/neoforge/items/IItemHandlerModifiable
+[HANDWRITTEN_SUPER] net.neoforged.fml.config.IConfigSpec（src 已存在，未声明 extends net.neoforged.neoforge.common.ModConfigSpec）—— 需重放（删生成态再重生成）或手工补；evidence=3；原始约束 W=net/neoforged/fml/config/IConfigSpec
+[HANDWRITTEN_SUPER] net.neoforged.neoforge.fluids.FluidType（src 已存在，未声明 extends net.minecraftforge.fluids.FluidType）—— 需重放（删生成态再重生成）或手工补；evidence=3；原始约束 W=com/simibubi/create/AllFluids$SolidRenderedPlaceableFluidType
+[HANDWRITTEN_IFACE] net.neoforged.neoforge.fluids.FluidType（src 已存在，未声明 implements net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions）—— 需重放或手工补；evidence=2；原始约束 W=dev/eriksonn/aeronautics/neoforge/content/fluids/AeroFluidType
 [HANDWRITTEN_SUPER] net.neoforged.neoforge.items.ItemStackHandler（src 已存在，未声明 extends net.minecraftforge.items.ItemStackHandler）—— 需重放（删生成态再重生成）或手工补；evidence=20；原始约束 W=com/simibubi/create/content/processing/recipe/ProcessingInventory
 [HANDWRITTEN_IFACE] net.neoforged.neoforge.items.ItemStackHandler（src 已存在，未声明 implements net.minecraftforge.items.IItemHandler）—— 需重放或手工补；evidence=22；原始约束 W=com/simibubi/create/content/processing/recipe/ProcessingInventory
 [HANDWRITTEN_IFACE] net.neoforged.neoforge.items.ItemStackHandler（src 已存在，未声明 implements net.minecraftforge.items.IItemHandlerModifiable）—— 需重放或手工补；evidence=8；原始约束 W=com/simibubi/create/content/processing/recipe/ProcessingInventory
@@ -466,7 +499,6 @@
 [IFACE_FORM] net.md_5.bungee.api.connection.PendingConnection 需 <: net.md_5.bungee.connection.InitialHandler（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.advancements.CriterionTrigger 需 <: net.minecraft.advancements.critereon.PlayerTrigger（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.advancements.critereon.ItemSubPredicate 需 <: net.minecraft.advancements.critereon.ItemPredicate（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
-[IFACE_FORM] net.minecraft.advancements.critereon.SimpleCriterionTrigger$SimpleInstance 需 <: net.minecraft.advancements.CriterionTriggerInstance（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=20）
 [IFACE_FORM] net.minecraft.advancements.critereon.SimpleCriterionTrigger$SimpleInstance 需 <: net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=12）
 [IFACE_FORM] net.minecraft.block.ITileEntityProvider 需 <: net.minecraft.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.block.IWaterLoggable 需 <: net.minecraft.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
@@ -497,8 +529,8 @@
 [IFACE_FORM] net.minecraft.class_7522 需 <: net.minecraft.class_2841（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.client.gui.components.Renderable 需 <: net.minecraft.client.gui.components.ImageButton（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.client.gui.components.events.ContainerEventHandler 需 <: net.minecraft.client.gui.screens.inventory.AbstractContainerScreen（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=10）
-[IFACE_FORM] net.minecraft.client.gui.components.events.GuiEventListener 需 <: net.minecraft.client.gui.components.AbstractWidget（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=63）
-[IFACE_FORM] net.minecraft.client.gui.components.events.GuiEventListener 需 <: net.minecraft.client.gui.components.Button（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=21）
+[IFACE_FORM] net.minecraft.client.gui.components.events.GuiEventListener 需 <: net.minecraft.client.gui.components.AbstractWidget（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=65）
+[IFACE_FORM] net.minecraft.client.gui.components.events.GuiEventListener 需 <: net.minecraft.client.gui.components.Button（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=22）
 [IFACE_FORM] net.minecraft.client.gui.components.events.GuiEventListener 需 <: net.minecraft.client.gui.components.EditBox（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=19）
 [IFACE_FORM] net.minecraft.client.gui.layouts.LayoutElement 需 <: net.minecraft.client.gui.components.Button（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
 [IFACE_FORM] net.minecraft.client.gui.layouts.LayoutElement 需 <: net.minecraft.client.gui.components.StringWidget（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=6）
@@ -508,6 +540,7 @@
 [IFACE_FORM] net.minecraft.client.gui.navigation.FocusNavigationEvent 需 <: net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=14）
 [IFACE_FORM] net.minecraft.client.gui.navigation.FocusNavigationEvent 需 <: net.minecraft.client.gui.navigation.FocusNavigationEvent$InitialFocus（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.client.gui.navigation.FocusNavigationEvent 需 <: net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
+[IFACE_FORM] net.minecraft.client.renderer.MultiBufferSource 需 <: net.minecraft.client.renderer.MultiBufferSource$BufferSource（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=16）
 [IFACE_FORM] net.minecraft.client.renderer.texture.TextureHandle 需 <: net.minecraft.client.renderer.texture.TextureResources（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.client.resources.model.ModelBaker 需 <: net.minecraft.client.renderer.block.model.ItemOverrides（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.client.resources.model.ModelState 需 <: net.minecraft.client.renderer.block.model.Variant（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
@@ -518,6 +551,7 @@
 [IFACE_FORM] net.minecraft.core.HolderLookup 需 <: net.minecraft.core.HolderGetter（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=20）
 [IFACE_FORM] net.minecraft.core.IRegistryCustom$Dimension 需 <: net.minecraft.core.IRegistryCustom（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.core.RegistryAccess$Frozen 需 <: net.minecraft.core.HolderGetter$Provider（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
+[IFACE_FORM] net.minecraft.core.RegistryAccess$Frozen 需 <: net.minecraft.core.HolderLookup$Provider（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=360）
 [IFACE_FORM] net.minecraft.core.RegistryAccess$Frozen 需 <: net.minecraft.core.RegistryAccess（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=33）
 [IFACE_FORM] net.minecraft.core.dispenser.DispenseItemBehavior 需 <: net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.core.dispenser.DispenseItemBehavior 需 <: net.minecraft.core.dispenser.ProjectileDispenseBehavior（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
@@ -530,12 +564,12 @@
 [IFACE_FORM] net.minecraft.inventory.IInventory 需 <: net.minecraft.inventory.CraftingInventory（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=6）
 [IFACE_FORM] net.minecraft.inventory.IInventory 需 <: net.minecraft.inventory.InventoryLargeChest（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.inventory.container.INamedContainerProvider 需 <: net.minecraft.tileentity.TileEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
-[IFACE_FORM] net.minecraft.network.chat.Component 需 <: net.minecraft.network.chat.FormattedText（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=217）
-[IFACE_FORM] net.minecraft.network.chat.Component 需 <: net.minecraft.network.chat.MutableComponent（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=38）
+[IFACE_FORM] net.minecraft.network.chat.Component 需 <: net.minecraft.network.chat.FormattedText（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=223）
+[IFACE_FORM] net.minecraft.network.chat.Component 需 <: net.minecraft.network.chat.MutableComponent（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=46）
 [IFACE_FORM] net.minecraft.particles.IParticleData 需 <: net.minecraft.particles.BasicParticleType（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
 [IFACE_FORM] net.minecraft.resources.IResourceManager 需 <: net.minecraft.resources.IReloadableResourceManager（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.server.packs.resources.ResourceManager 需 <: net.minecraft.server.packs.resources.ReloadableResourceManager（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=6）
-[IFACE_FORM] net.minecraft.server.packs.resources.ResourceManagerReloadListener 需 <: net.minecraft.server.packs.resources.PreparableReloadListener（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=18）
+[IFACE_FORM] net.minecraft.server.packs.resources.ResourceManagerReloadListener 需 <: net.minecraft.server.packs.resources.PreparableReloadListener（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=22）
 [IFACE_FORM] net.minecraft.server.v1_12_R1.IInventory 需 <: net.minecraft.server.v1_12_R1.InventoryCrafting（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.server.v1_12_R1.IInventory 需 <: net.minecraft.server.v1_12_R1.InventoryEnderChest（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.server.v1_12_R1.IPlayerFileData 需 <: net.minecraft.server.v1_12_R1.WorldNBTStorage（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=5）
@@ -547,7 +581,7 @@
 [IFACE_FORM] net.minecraft.util.ProblemReporter$Problem 需 <: net.minecraft.world.level.storage.TagValueInput$UnexpectedNonNumberProblem（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=18）
 [IFACE_FORM] net.minecraft.util.ProblemReporter$g 需 <: net.minecraft.world.level.storage.TagValueInput$h（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=6）
 [IFACE_FORM] net.minecraft.util.text.IFormattableTextComponent 需 <: net.minecraft.util.text.ITextComponent（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=101）
-[IFACE_FORM] net.minecraft.world.Clearable 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=21）
+[IFACE_FORM] net.minecraft.world.Clearable 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=42）
 [IFACE_FORM] net.minecraft.world.Container 需 <: net.minecraft.world.entity.player.Inventory（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
 [IFACE_FORM] net.minecraft.world.Container 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
 [IFACE_FORM] net.minecraft.world.Container 需 <: net.minecraft.world.level.block.entity.ChestBlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
@@ -557,7 +591,7 @@
 [IFACE_FORM] net.minecraft.world.IServerWorld 需 <: net.minecraft.world.ISeedReader（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.world.IServerWorld 需 <: net.minecraft.world.IWorld（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [ENUM_SUPER] net.minecraft.world.InteractionResult -> net.minecraft.world.InteractionResult$Success（D 为 enum 形态，不可 extends；evidence=4）
-[IFACE_FORM] net.minecraft.world.MenuProvider 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=14）
+[IFACE_FORM] net.minecraft.world.MenuProvider 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=16）
 [IFACE_FORM] net.minecraft.world.Nameable 需 <: net.minecraft.world.level.block.entity.BlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=302）
 [IFACE_FORM] net.minecraft.world.Nameable 需 <: net.minecraft.world.level.block.entity.ChestBlockEntity（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.world.gen.IWorldGenerationReader 需 <: net.minecraft.world.IWorld（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
@@ -580,7 +614,7 @@
 [IFACE_FORM] net.minecraft.world.item.crafting.Recipe 需 <: net.minecraft.world.item.crafting.SmeltingRecipe（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=17）
 [IFACE_FORM] net.minecraft.world.item.crafting.Recipe 需 <: net.minecraft.world.item.crafting.SmokingRecipe（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.world.item.crafting.Recipe 需 <: net.minecraft.world.item.crafting.StonecutterRecipe（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=6）
-[IFACE_FORM] net.minecraft.world.item.crafting.RecipeInput 需 <: net.minecraft.world.item.crafting.CraftingInput（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=47）
+[IFACE_FORM] net.minecraft.world.item.crafting.RecipeInput 需 <: net.minecraft.world.item.crafting.CraftingInput（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=49）
 [IFACE_FORM] net.minecraft.world.item.crafting.RecipeInput 需 <: net.minecraft.world.item.crafting.SingleRecipeInput（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=13）
 [IFACE_FORM] net.minecraft.world.item.crafting.RecipeInput 需 <: net.neoforged.neoforge.items.wrapper.RecipeWrapper（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=5）
 [IFACE_FORM] net.minecraft.world.item.crafting.RecipeSerializer 需 <: net.minecraft.world.item.crafting.ShapedRecipe$Serializer（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
@@ -590,19 +624,24 @@
 [IFACE_FORM] net.minecraft.world.level.BlockGetter 需 <: net.minecraft.server.level.ServerLevel（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=16）
 [IFACE_FORM] net.minecraft.world.level.BlockGetter 需 <: net.minecraft.world.level.Level（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=22）
 [IFACE_FORM] net.minecraft.world.level.BlockGetter 需 <: net.minecraft.world.level.LevelReader（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=22）
+[IFACE_FORM] net.minecraft.world.level.ItemLike 需 <: net.minecraft.world.item.BlockItem（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
+[IFACE_FORM] net.minecraft.world.level.ItemLike 需 <: net.minecraft.world.item.Item（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
+[IFACE_FORM] net.minecraft.world.level.ItemLike 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.world.level.ItemLike 需 <: net.neoforged.neoforge.registries.DeferredHolder（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=228）
-[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.client.multiplayer.ClientLevel（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=3）
-[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.server.level.ServerLevel（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=42）
-[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.world.level.Level（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=148）
-[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.world.level.LevelReader（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=153）
+[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.client.multiplayer.ClientLevel（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=7）
+[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.server.level.ServerLevel（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=51）
+[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.world.level.Level（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=154）
+[IFACE_FORM] net.minecraft.world.level.LevelAccessor 需 <: net.minecraft.world.level.LevelReader（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=155）
+[IFACE_FORM] net.minecraft.world.level.ServerLevelAccessor 需 <: net.minecraft.world.level.Level（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=39）
+[IFACE_FORM] net.minecraft.world.level.ServerLevelAccessor 需 <: net.minecraft.world.level.LevelReader（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.world.level.block.BucketPickup 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=36）
-[IFACE_FORM] net.minecraft.world.level.block.EntityBlock 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=137）
+[IFACE_FORM] net.minecraft.world.level.block.EntityBlock 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=140）
 [IFACE_FORM] net.minecraft.world.level.block.SimpleWaterloggedBlock 需 <: net.minecraft.world.item.BlockItem（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=1）
 [IFACE_FORM] net.minecraft.world.level.block.SimpleWaterloggedBlock 需 <: net.minecraft.world.item.Item（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
 [IFACE_FORM] net.minecraft.world.level.block.SimpleWaterloggedBlock 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=58）
 [IFACE_FORM] net.minecraft.world.level.block.WeatheringCopper 需 <: net.minecraft.world.level.block.Block（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
-[IFACE_FORM] net.minecraft.world.level.storage.LevelData 需 <: net.minecraft.world.level.storage.ServerLevelData（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=9）
-[IFACE_FORM] net.minecraft.world.level.storage.LevelData 需 <: net.minecraft.world.level.storage.WritableLevelData（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
+[IFACE_FORM] net.minecraft.world.level.storage.LevelData 需 <: net.minecraft.world.level.storage.ServerLevelData（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=11）
+[IFACE_FORM] net.minecraft.world.level.storage.LevelData 需 <: net.minecraft.world.level.storage.WritableLevelData（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=4）
 [IFACE_FORM] net.minecraft.world.level.storage.ValueInput 需 <: net.minecraft.world.level.storage.TagValueInput（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=11）
 [IFACE_FORM] net.minecraft.world.level.storage.ValueOutput 需 <: net.minecraft.world.level.storage.TagValueOutput（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=12）
 [IFACE_FORM] net.minecraft.world.level.storage.loot.predicates.LootItemCondition 需 <: net.minecraft.world.level.storage.loot.predicates.AnyOfCondition（D=接口形态；X 为 class 形态：接口形态证据不足；evidence=2）
@@ -699,17 +738,19 @@
 [CYCLE] net.minecraft.client.gui.screens.Screen -> net.minecraft.client.gui.screens.inventory.AbstractContainerScreen（版本偏差证据环，按证据数下采样丢弃；evidence=30；环：net.minecraft.client.gui.screens.inventory.AbstractContainerScreen -> net.minecraft.client.gui.screens.Screen）
 [CYCLE] net.minecraft.client.input.InputWithModifiers -> net.minecraft.client.input.KeyEvent（版本偏差证据环，按证据数下采样丢弃；evidence=2；环：net.minecraft.client.input.KeyEvent -> net.minecraft.client.input.InputWithModifiers）
 [CYCLE] net.minecraft.client.model.PlayerModel -> net.minecraft.client.model.EntityModel（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.client.model.PlayerModel -> net.minecraft.client.model.HumanoidModel -> net.minecraft.client.model.EntityModel）
-[CYCLE] net.minecraft.world.level.Level -> net.minecraft.server.level.ServerLevel（版本偏差证据环，按证据数下采样丢弃；evidence=697；环：net.minecraft.server.level.ServerLevel -> net.minecraft.world.level.Level）
+[CYCLE] net.minecraft.world.level.Level -> net.minecraft.server.level.ServerLevel（版本偏差证据环，按证据数下采样丢弃；evidence=771；环：net.minecraft.server.level.ServerLevel -> net.minecraft.world.level.Level）
 [CYCLE] net.minecraft.world.server.ServerWorld -> net.minecraft.world.World（版本偏差证据环，按证据数下采样丢弃；evidence=37；环：net.minecraft.world.server.ServerWorld -> net.minecraft.world.World）
 [CYCLE] net.minecraft.world.entity.LivingEntity -> net.minecraft.world.entity.Entity（版本偏差证据环，按证据数下采样丢弃；evidence=416；环：net.minecraft.world.entity.Entity -> net.minecraft.world.entity.LivingEntity）
-[CYCLE] net.minecraft.world.entity.player.Player -> net.minecraft.server.level.ServerPlayer（版本偏差证据环，按证据数下采样丢弃；evidence=584；环：net.minecraft.server.level.ServerPlayer -> net.minecraft.world.entity.player.Player）
-[CYCLE] net.minecraft.client.renderer.MultiBufferSource -> net.minecraft.client.renderer.MultiBufferSource$BufferSource（版本偏差证据环，按证据数下采样丢弃；evidence=16；环：net.minecraft.client.renderer.MultiBufferSource$BufferSource -> net.minecraft.client.renderer.MultiBufferSource）
+[CYCLE] net.minecraft.world.entity.player.Player -> net.minecraft.server.level.ServerPlayer（版本偏差证据环，按证据数下采样丢弃；evidence=609；环：net.minecraft.server.level.ServerPlayer -> net.minecraft.world.entity.player.Player）
 [CYCLE] net.minecraft.client.renderer.RenderType -> net.minecraft.client.renderer.RenderType$Type（版本偏差证据环，按证据数下采样丢弃；evidence=2；环：net.minecraft.client.renderer.RenderType$Type -> net.minecraft.client.renderer.RenderType）
 [CYCLE] net.minecraft.client.renderer.block.model.BlockModel -> net.minecraft.client.resources.model.UnbakedModel（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.client.resources.model.UnbakedModel -> net.minecraft.client.renderer.block.model.BlockModel）
 [CYCLE] net.minecraft.client.renderer.entity.layers.RenderLayer -> net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer -> net.minecraft.client.renderer.entity.layers.RenderLayer）
+[CYCLE] net.minecraft.commands.synchronization.ArgumentTypeInfo -> net.minecraft.commands.synchronization.SingletonArgumentInfo（版本偏差证据环，按证据数下采样丢弃；evidence=2；环：net.minecraft.commands.synchronization.SingletonArgumentInfo -> net.minecraft.commands.synchronization.ArgumentTypeInfo）
+[CYCLE] net.minecraft.core.Vec3i -> net.minecraft.core.BlockPos（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.core.Vec3i -> net.minecraft.core.BlockPos）
+[CYCLE] net.minecraft.core.Position -> net.minecraft.world.phys.Vec3（版本偏差证据环，按证据数下采样丢弃；evidence=2；环：net.minecraft.world.phys.Vec3 -> net.minecraft.core.Position）
 [CYCLE] net.minecraft.fluid.Fluid -> net.minecraft.fluid.FlowingFluid（版本偏差证据环，按证据数下采样丢弃；evidence=2；环：net.minecraft.fluid.Fluid -> net.minecraft.fluid.FlowingFluid）
 [CYCLE] net.minecraft.inventory.ContainerChest -> net.minecraft.inventory.Container（版本偏差证据环，按证据数下采样丢弃；evidence=1；环：net.minecraft.inventory.ContainerChest -> net.minecraft.inventory.Container）
-[CYCLE] net.minecraft.nbt.Tag -> net.minecraft.nbt.CompoundTag（版本偏差证据环，按证据数下采样丢弃；evidence=544；环：net.minecraft.nbt.CompoundTag -> net.minecraft.nbt.Tag）
+[CYCLE] net.minecraft.nbt.Tag -> net.minecraft.nbt.CompoundTag（版本偏差证据环，按证据数下采样丢弃；evidence=557；环：net.minecraft.nbt.CompoundTag -> net.minecraft.nbt.Tag）
 [CYCLE] net.minecraft.nbt.INBT -> net.minecraft.nbt.CompoundNBT（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.nbt.INBT -> net.minecraft.nbt.CompoundNBT）
 [CYCLE] net.minecraft.nbt.NBTBase -> net.minecraft.nbt.NBTTagCompound（版本偏差证据环，按证据数下采样丢弃；evidence=301；环：net.minecraft.nbt.NBTTagCompound -> net.minecraft.nbt.NBTBase）
 [CYCLE] net.minecraft.network.chat.IChatBaseComponent -> net.minecraft.network.chat.IChatMutableComponent（版本偏差证据环，按证据数下采样丢弃；evidence=16；环：net.minecraft.network.chat.IChatMutableComponent -> net.minecraft.network.chat.IChatBaseComponent）
@@ -738,9 +779,9 @@
 [CYCLE] net.minecraft.world.level.chunk.ChunkAccess -> net.minecraft.world.level.chunk.LevelChunk（版本偏差证据环，按证据数下采样丢弃；evidence=19；环：net.minecraft.world.level.chunk.LevelChunk -> net.minecraft.world.level.chunk.ChunkAccess）
 [CYCLE] net.minecraft.world.level.material.Fluid -> net.minecraft.world.level.material.FlowingFluid（版本偏差证据环，按证据数下采样丢弃；evidence=10；环：net.minecraft.world.level.material.Fluid -> net.minecraft.world.level.material.FlowingFluid）
 [CYCLE] net.minecraft.world.level.storage.WorldDataServer -> net.minecraft.world.level.storage.IWorldDataServer（版本偏差证据环，按证据数下采样丢弃；evidence=3；环：net.minecraft.world.level.storage.WorldDataServer -> net.minecraft.world.level.storage.IWorldDataServer）
-[CYCLE] net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder -> net.minecraft.world.level.storage.loot.LootPool$Builder（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder -> net.minecraft.world.level.storage.loot.LootPool$Builder）
+[CYCLE] net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder -> net.minecraft.world.level.storage.loot.LootPool$Builder（版本偏差证据环，按证据数下采样丢弃；evidence=5；环：net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder -> net.minecraft.world.level.storage.loot.LootPool$Builder）
 [CYCLE] net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer$Builder -> net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder（版本偏差证据环，按证据数下采样丢弃；evidence=4；环：net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder -> net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer$Builder）
-[CYCLE] net.minecraft.world.phys.BlockHitResult -> net.minecraft.world.phys.HitResult（版本偏差证据环，按证据数下采样丢弃；evidence=63；环：net.minecraft.world.phys.HitResult -> net.minecraft.world.phys.BlockHitResult）
+[CYCLE] net.minecraft.world.phys.BlockHitResult -> net.minecraft.world.phys.HitResult（版本偏差证据环，按证据数下采样丢弃；evidence=68；环：net.minecraft.world.phys.HitResult -> net.minecraft.world.phys.BlockHitResult）
 [CYCLE] net.neoforged.neoforge.capabilities.BlockCapability -> net.neoforged.neoforge.capabilities.BaseCapability（版本偏差证据环，按证据数下采样丢弃；evidence=3；环：net.neoforged.neoforge.capabilities.BlockCapability -> net.neoforged.neoforge.capabilities.BaseCapability）
 [CYCLE] net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock -> net.neoforged.neoforge.event.entity.player.PlayerInteractEvent（版本偏差证据环，按证据数下采样丢弃；evidence=1；环：net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock -> net.neoforged.neoforge.event.entity.player.PlayerInteractEvent）
 [CYCLE] org.bukkit.block.data.Waterlogged -> org.bukkit.block.data.BlockData（版本偏差证据环，按证据数下采样丢弃；evidence=27；环：org.bukkit.block.data.Waterlogged -> org.bukkit.block.data.BlockData）
@@ -851,7 +892,6 @@
 [SUPER_CONFLICT] net.md_5.bungee.api.connection.ProxiedPlayer 已选超类 net.md_5.bungee.UserConnection，无法同时满足 extends net.md_5.bungee.api.CommandSender（emit 链上不可达；evidence=1；原始约束 W=net/md_5/bungee/api/connection/ProxiedPlayer）
 [SUPER_CONFLICT] net.minecraft.advancements.CriterionTrigger 已选超类 （无），无法同时满足 extends net.minecraft.advancements.critereon.PlayerTrigger（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/advancements/CriterionTrigger）
 [SUPER_CONFLICT] net.minecraft.advancements.critereon.ItemSubPredicate 已选超类 （无），无法同时满足 extends net.minecraft.advancements.critereon.ItemPredicate（emit 链上不可达；evidence=1；原始约束 W=mekanism/common/item/predicate/FullCanteenItemPredicate）
-[SUPER_CONFLICT] net.minecraft.advancements.critereon.SimpleCriterionTrigger$SimpleInstance 已选超类 （无），无法同时满足 extends net.minecraft.advancements.CriterionTriggerInstance（emit 链上不可达；evidence=20；原始约束 W=mekanism/common/advancements/triggers/UseGaugeDropperTrigger$TriggerInstance）
 [SUPER_CONFLICT] net.minecraft.advancements.critereon.SimpleCriterionTrigger$SimpleInstance 已选超类 （无），无法同时满足 extends net.minecraft.advancements.critereon.AbstractCriterionTriggerInstance（emit 链上不可达；evidence=12；原始约束 W=mekanism/common/advancements/triggers/UseGaugeDropperTrigger$TriggerInstance）
 [SUPER_CONFLICT] net.minecraft.block.Block 已选超类 net.minecraft.block.BlockBush，无法同时满足 extends net.minecraft.block.BeehiveBlock（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/block/Block）
 [SUPER_CONFLICT] net.minecraft.block.Block 已选超类 net.minecraft.block.BlockBush，无法同时满足 extends net.minecraft.block.BlockBreakable（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/block/Block）
@@ -1039,8 +1079,8 @@
 [SUPER_CONFLICT] net.minecraft.client.gui.components.ObjectSelectionList$Entry 已选超类 net.minecraft.client.gui.components.AbstractSelectionList$Entry，无法同时满足 extends net.minecraft.client.gui.Font（emit 链上不可达；evidence=1；原始约束 W=journeymap/client/ui/colorpalette/ColorPaletteItemEditor$ColorItem$Block）
 [SUPER_CONFLICT] net.minecraft.client.gui.components.Renderable 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.ImageButton（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/client/gui/components/Renderable）
 [SUPER_CONFLICT] net.minecraft.client.gui.components.events.ContainerEventHandler 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.screens.inventory.AbstractContainerScreen（emit 链上不可达；evidence=10；原始约束 W=mekanism/client/gui/IGuiWrapper）
-[SUPER_CONFLICT] net.minecraft.client.gui.components.events.GuiEventListener 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.AbstractWidget（emit 链上不可达；evidence=63；原始约束 W=net/minecraft/client/gui/components/events/GuiEventListener）
-[SUPER_CONFLICT] net.minecraft.client.gui.components.events.GuiEventListener 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.Button（emit 链上不可达；evidence=21；原始约束 W=net/minecraft/client/gui/components/events/GuiEventListener）
+[SUPER_CONFLICT] net.minecraft.client.gui.components.events.GuiEventListener 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.AbstractWidget（emit 链上不可达；evidence=65；原始约束 W=net/minecraft/client/gui/components/events/GuiEventListener）
+[SUPER_CONFLICT] net.minecraft.client.gui.components.events.GuiEventListener 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.Button（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/client/gui/components/events/GuiEventListener）
 [SUPER_CONFLICT] net.minecraft.client.gui.components.events.GuiEventListener 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.EditBox（emit 链上不可达；evidence=19；原始约束 W=net/minecraft/client/gui/components/events/GuiEventListener）
 [SUPER_CONFLICT] net.minecraft.client.gui.layouts.LayoutElement 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.Button（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/client/gui/layouts/LayoutElement）
 [SUPER_CONFLICT] net.minecraft.client.gui.layouts.LayoutElement 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.components.StringWidget（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/client/gui/layouts/LayoutElement）
@@ -1050,6 +1090,7 @@
 [SUPER_CONFLICT] net.minecraft.client.gui.navigation.FocusNavigationEvent 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.navigation.FocusNavigationEvent$ArrowNavigation（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/client/gui/navigation/FocusNavigationEvent）
 [SUPER_CONFLICT] net.minecraft.client.gui.navigation.FocusNavigationEvent 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.navigation.FocusNavigationEvent$InitialFocus（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/client/gui/navigation/FocusNavigationEvent）
 [SUPER_CONFLICT] net.minecraft.client.gui.navigation.FocusNavigationEvent 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.navigation.FocusNavigationEvent$TabNavigation（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/client/gui/navigation/FocusNavigationEvent）
+[SUPER_CONFLICT] net.minecraft.client.gui.screens.Screen 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.GuiGraphics（emit 链上不可达；evidence=1；原始约束 W=dev/simulated_team/simulated/content/entities/diagram/screen/DiagramScreen）
 [SUPER_CONFLICT] net.minecraft.client.gui.screens.Screen 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.screens.ChatScreen（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/client/gui/screens/Screen）
 [SUPER_CONFLICT] net.minecraft.client.gui.screens.Screen 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.screens.DeathScreen（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/client/gui/screens/Screen）
 [SUPER_CONFLICT] net.minecraft.client.gui.screens.Screen 已选超类 （无），无法同时满足 extends net.minecraft.client.gui.screens.PauseScreen（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/client/gui/screens/Screen）
@@ -1093,11 +1134,11 @@
 [SUPER_CONFLICT] net.minecraft.client.model.PlayerModel 已选超类 （无），无法同时满足 extends net.minecraft.client.model.EntityModel（emit 链上不可达；evidence=4；原始约束 W=net/mehvahdjukaar/supplementaries/client/renderers/entities/funny/PickleModel）
 [SUPER_CONFLICT] net.minecraft.client.model.PlayerModel 已选超类 （无），无法同时满足 extends net.minecraft.client.model.HumanoidModel（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/model/PlayerModel）
 [SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.client.player.LocalPlayer（emit 链上不可达；evidence=1；原始约束 W=net/mehvahdjukaar/supplementaries/mixins/LocalPlayerMixin）
-[SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/client/player/AbstractClientPlayer）
-[SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.player.Player（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/client/player/AbstractClientPlayer）
+[SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=23；原始约束 W=net/minecraft/client/player/AbstractClientPlayer）
+[SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.player.Player（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/client/player/AbstractClientPlayer）
 [SUPER_CONFLICT] net.minecraft.client.player.AbstractClientPlayer 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.scores.ScoreHolder（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/player/AbstractClientPlayer）
 [SUPER_CONFLICT] net.minecraft.client.player.LocalPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=12；原始约束 W=net/minecraft/client/player/LocalPlayer）
-[SUPER_CONFLICT] net.minecraft.client.player.LocalPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=39；原始约束 W=net/minecraft/client/player/LocalPlayer）
+[SUPER_CONFLICT] net.minecraft.client.player.LocalPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=44；原始约束 W=net/minecraft/client/player/LocalPlayer）
 [SUPER_CONFLICT] net.minecraft.client.player.LocalPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.LivingEntity（emit 链上不可达；evidence=48；原始约束 W=net/minecraft/client/player/LocalPlayer）
 [SUPER_CONFLICT] net.minecraft.client.renderer.MultiBufferSource 已选超类 （无），无法同时满足 extends net.minecraft.client.renderer.MultiBufferSource$BufferSource（emit 链上不可达；evidence=16；原始约束 W=net/minecraft/client/renderer/MultiBufferSource）
 [SUPER_CONFLICT] net.minecraft.client.renderer.RenderType 已选超类 （无），无法同时满足 extends net.minecraft.client.renderer.RenderType$Type（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/renderer/RenderType）
@@ -1112,7 +1153,7 @@
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.EntityRenderer 已选超类 net.minecraft.client.renderer.entity.LivingEntityRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.TropicalFishRenderer（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/client/renderer/entity/EntityRenderer）
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.EntityRenderer 已选超类 net.minecraft.client.renderer.entity.LivingEntityRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.VillagerRenderer（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/client/renderer/entity/EntityRenderer）
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.EntityRenderer 已选超类 net.minecraft.client.renderer.entity.LivingEntityRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.ZombieVillagerRenderer（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/renderer/entity/EntityRenderer）
-[SUPER_CONFLICT] net.minecraft.client.renderer.entity.EntityRenderer 已选超类 net.minecraft.client.renderer.entity.LivingEntityRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.player.PlayerRenderer（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/client/renderer/entity/EntityRenderer）
+[SUPER_CONFLICT] net.minecraft.client.renderer.entity.EntityRenderer 已选超类 net.minecraft.client.renderer.entity.LivingEntityRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.player.PlayerRenderer（emit 链上不可达；evidence=11；原始约束 W=net/minecraft/client/renderer/entity/EntityRenderer）
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.LivingEntityRenderer 已选超类 net.minecraft.client.renderer.entity.NoopRenderer，无法同时满足 extends net.minecraft.client.renderer.entity.player.PlayerRenderer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/client/renderer/entity/LivingEntityRenderer）
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.Render 已选超类 net.minecraft.client.renderer.entity.RenderLivingBase，无法同时满足 extends net.minecraft.client.renderer.entity.RenderPlayer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/client/renderer/entity/Render）
 [SUPER_CONFLICT] net.minecraft.client.renderer.entity.layers.RenderLayer 已选超类 （无），无法同时满足 extends net.minecraft.client.renderer.entity.layers.CustomHeadLayer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/client/renderer/entity/layers/RenderLayer）
@@ -1124,18 +1165,23 @@
 [SUPER_CONFLICT] net.minecraft.client.resources.metadata.gui.GuiSpriteScaling 已选超类 net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$NineSlice，无法同时满足 extends net.minecraft.client.resources.metadata.gui.GuiSpriteScaling$Tile（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/client/resources/metadata/gui/GuiSpriteScaling）
 [SUPER_CONFLICT] net.minecraft.client.resources.model.ModelBaker 已选超类 （无），无法同时满足 extends net.minecraft.client.renderer.block.model.ItemOverrides（emit 链上不可达；evidence=1；原始约束 W=vazkii/patchouli/client/base/BookModel$1）
 [SUPER_CONFLICT] net.minecraft.client.resources.model.ModelState 已选超类 （无），无法同时满足 extends net.minecraft.client.renderer.block.model.Variant（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/resources/model/ModelState）
-[SUPER_CONFLICT] net.minecraft.client.resources.sounds.AbstractTickableSoundInstance 已选超类 net.minecraft.client.resources.sounds.SoundInstance，无法同时满足 extends net.minecraft.client.resources.sounds.TickableSoundInstance（emit 链上不可达；evidence=2；原始约束 W=net/mehvahdjukaar/supplementaries/client/RopeSlideSoundInstance）
+[SUPER_CONFLICT] net.minecraft.client.resources.sounds.AbstractTickableSoundInstance 已选超类 net.minecraft.client.resources.sounds.SoundInstance，无法同时满足 extends net.minecraft.client.resources.sounds.TickableSoundInstance（emit 链上不可达；evidence=8；原始约束 W=dev/eriksonn/aeronautics/content/blocks/propeller/bearing/sound/PropellerBearingSoundInstance）
 [SUPER_CONFLICT] net.minecraft.client.world.ClientWorld 已选超类 net.minecraft.world.World，无法同时满足 extends net.minecraft.world.IWorld（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/client/world/ClientWorld）
 [SUPER_CONFLICT] net.minecraft.commands.CommandSource 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/commands/CommandSource）
 [SUPER_CONFLICT] net.minecraft.commands.CommandSource 已选超类 （无），无法同时满足 extends net.minecraft.world.level.BaseCommandBlock$CloseableCommandBlockSource（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/commands/CommandSource）
 [SUPER_CONFLICT] net.minecraft.commands.SharedSuggestionProvider 已选超类 （无），无法同时满足 extends net.minecraft.commands.CommandSourceStack（emit 链上不可达；evidence=6；原始约束 W=dev/architectury/mixin/forge/client/MixinCommandSourceStack）
+[SUPER_CONFLICT] net.minecraft.commands.synchronization.ArgumentTypeInfo 已选超类 （无），无法同时满足 extends net.minecraft.commands.synchronization.SingletonArgumentInfo（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/commands/synchronization/ArgumentTypeInfo）
 [SUPER_CONFLICT] net.minecraft.core.BlockPos 已选超类 net.minecraft.core.Vec3i，无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/BlockPos）
 [SUPER_CONFLICT] net.minecraft.core.BlockPos 已选超类 net.minecraft.core.Vec3i，无法同时满足 extends net.minecraft.world.level.block.state.BlockState（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/BlockPos）
 [SUPER_CONFLICT] net.minecraft.core.Holder 已选超类 （无），无法同时满足 extends net.minecraft.core.Holder$Reference（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/core/Holder）
 [SUPER_CONFLICT] net.minecraft.core.HolderLookup 已选超类 （无），无法同时满足 extends net.minecraft.core.HolderGetter（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/core/HolderLookup）
 [SUPER_CONFLICT] net.minecraft.core.IRegistryCustom$Dimension 已选超类 （无），无法同时满足 extends net.minecraft.core.IRegistryCustom（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/core/IRegistryCustom$Dimension）
+[SUPER_CONFLICT] net.minecraft.core.Position 已选超类 （无），无法同时满足 extends net.minecraft.world.phys.Vec3（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/Position）
+[SUPER_CONFLICT] net.minecraft.core.RegistryAccess 已选超类 net.minecraft.core.HolderLookup$Provider，无法同时满足 extends net.minecraft.core.HolderGetter$Provider（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/core/RegistryAccess）
 [SUPER_CONFLICT] net.minecraft.core.RegistryAccess$Frozen 已选超类 （无），无法同时满足 extends net.minecraft.core.HolderGetter$Provider（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/core/RegistryAccess$Frozen）
+[SUPER_CONFLICT] net.minecraft.core.RegistryAccess$Frozen 已选超类 （无），无法同时满足 extends net.minecraft.core.HolderLookup$Provider（emit 链上不可达；evidence=360；原始约束 W=net/minecraft/core/RegistryAccess$Frozen）
 [SUPER_CONFLICT] net.minecraft.core.RegistryAccess$Frozen 已选超类 （无），无法同时满足 extends net.minecraft.core.RegistryAccess（emit 链上不可达；evidence=33；原始约束 W=net/minecraft/core/RegistryAccess$Frozen）
+[SUPER_CONFLICT] net.minecraft.core.Vec3i 已选超类 （无），无法同时满足 extends net.minecraft.core.BlockPos（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/core/Vec3i）
 [SUPER_CONFLICT] net.minecraft.core.dispenser.DispenseItemBehavior 已选超类 （无），无法同时满足 extends net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/dispenser/DispenseItemBehavior）
 [SUPER_CONFLICT] net.minecraft.core.dispenser.DispenseItemBehavior 已选超类 （无），无法同时满足 extends net.minecraft.core.dispenser.ProjectileDispenseBehavior（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/dispenser/DispenseItemBehavior）
 [SUPER_CONFLICT] net.minecraft.core.particles.ParticleOptions 已选超类 （无），无法同时满足 extends net.minecraft.core.particles.ColorParticleOption（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/core/particles/ParticleOptions）
@@ -1268,22 +1314,22 @@
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.ByteArrayTag（emit 链上不可达；evidence=41；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.ByteTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.CollectionTag（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/nbt/Tag）
-[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.CompoundTag（emit 链上不可达；evidence=544；原始约束 W=net/minecraft/nbt/Tag）
+[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.CompoundTag（emit 链上不可达；evidence=557；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.DoubleTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.EndTag（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.FloatTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.IntArrayTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.IntTag（emit 链上不可达；evidence=46；原始约束 W=net/minecraft/nbt/Tag）
-[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.ListTag（emit 链上不可达；evidence=58；原始约束 W=net/minecraft/nbt/Tag）
+[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.ListTag（emit 链上不可达；evidence=59；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.LongArrayTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.LongTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.NumericTag（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.ShortTag（emit 链上不可达；evidence=36；原始约束 W=net/minecraft/nbt/Tag）
-[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.StringTag（emit 链上不可达；evidence=62；原始约束 W=net/minecraft/nbt/Tag）
+[SUPER_CONFLICT] net.minecraft.nbt.Tag 已选超类 （无），无法同时满足 extends net.minecraft.nbt.StringTag（emit 链上不可达；evidence=66；原始约束 W=net/minecraft/nbt/Tag）
 [SUPER_CONFLICT] net.minecraft.network.PacketListener 已选超类 net.minecraft.server.network.ServerConfigurationPacketListenerImpl，无法同时满足 extends net.minecraft.server.network.ServerGamePacketListenerImpl（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/network/PacketListener）
 [SUPER_CONFLICT] net.minecraft.network.chat.ChatComponentText 已选超类 net.minecraft.network.chat.IChatBaseComponent，无法同时满足 extends net.minecraft.network.chat.IChatMutableComponent（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/network/chat/ChatComponentText）
-[SUPER_CONFLICT] net.minecraft.network.chat.Component 已选超类 （无），无法同时满足 extends net.minecraft.network.chat.FormattedText（emit 链上不可达；evidence=217；原始约束 W=net/minecraft/network/chat/Component）
-[SUPER_CONFLICT] net.minecraft.network.chat.Component 已选超类 （无），无法同时满足 extends net.minecraft.network.chat.MutableComponent（emit 链上不可达；evidence=38；原始约束 W=net/minecraft/network/chat/Component）
+[SUPER_CONFLICT] net.minecraft.network.chat.Component 已选超类 （无），无法同时满足 extends net.minecraft.network.chat.FormattedText（emit 链上不可达；evidence=223；原始约束 W=net/minecraft/network/chat/Component）
+[SUPER_CONFLICT] net.minecraft.network.chat.Component 已选超类 （无），无法同时满足 extends net.minecraft.network.chat.MutableComponent（emit 链上不可达；evidence=46；原始约束 W=net/minecraft/network/chat/Component）
 [SUPER_CONFLICT] net.minecraft.network.chat.ComponentContents 已选超类 net.minecraft.network.chat.contents.TranslatableContents，无法同时满足 extends net.minecraft.network.chat.contents.LiteralContents（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/network/chat/ComponentContents）
 [SUPER_CONFLICT] net.minecraft.network.chat.ComponentContents 已选超类 net.minecraft.network.chat.contents.TranslatableContents，无法同时满足 extends net.minecraft.network.chat.contents.PlainTextContents（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/network/chat/ComponentContents）
 [SUPER_CONFLICT] net.minecraft.network.chat.ComponentContents 已选超类 net.minecraft.network.chat.contents.TranslatableContents，无法同时满足 extends net.minecraft.network.chat.contents.PlainTextContents$LiteralContents（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/network/chat/ComponentContents）
@@ -1305,15 +1351,16 @@
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.effect.MobEffectInstance（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/server/level/ServerPlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.Avatar（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/server/level/ServerPlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.ContainerUser（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/server/level/ServerPlayer）
-[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=435；原始约束 W=com/janboerman/invsee/spigot/impl_26_4/FakeEntityPlayer）
-[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.LivingEntity（emit 链上不可达；evidence=269；原始约束 W=com/janboerman/invsee/spigot/impl_26_4/FakeEntityPlayer）
+[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=439；原始约束 W=com/janboerman/invsee/spigot/impl_26_4/FakeEntityPlayer）
+[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.LivingEntity（emit 链上不可达；evidence=270；原始约束 W=com/janboerman/invsee/spigot/impl_26_4/FakeEntityPlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.entity.player.EntityHuman（emit 链上不可达；evidence=3；原始约束 W=com/sk89q/worldedit/bukkit/adapter/impl/v1_21_4/PaperweightFakePlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.scores.ScoreHolder（emit 链上不可达；evidence=1；原始约束 W=vexbot/fakeplayer/bot/BotPlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraft.world.waypoints.WaypointTransmitter（emit 链上不可达；evidence=1；原始约束 W=vexbot/fakeplayer/bot/BotPlayer）
-[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraftforge.common.util.FakePlayer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/server/level/ServerPlayer）
+[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.minecraftforge.common.util.FakePlayer（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/server/level/ServerPlayer）
+[SUPER_CONFLICT] net.minecraft.server.level.ServerPlayer 已选超类 net.minecraft.world.entity.player.Player，无法同时满足 extends net.neoforged.neoforge.common.util.FakePlayer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/server/level/ServerPlayer）
 [SUPER_CONFLICT] net.minecraft.server.level.WorldServer 已选超类 net.minecraft.world.level.World，无法同时满足 extends net.minecraft.world.level.IWorldReader（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/server/level/WorldServer）
 [SUPER_CONFLICT] net.minecraft.server.packs.resources.ResourceManager 已选超类 （无），无法同时满足 extends net.minecraft.server.packs.resources.ReloadableResourceManager（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/server/packs/resources/ResourceManager）
-[SUPER_CONFLICT] net.minecraft.server.packs.resources.ResourceManagerReloadListener 已选超类 （无），无法同时满足 extends net.minecraft.server.packs.resources.PreparableReloadListener（emit 链上不可达；evidence=18；原始约束 W=com/simibubi/create/foundation/ClientResourceReloadListener）
+[SUPER_CONFLICT] net.minecraft.server.packs.resources.ResourceManagerReloadListener 已选超类 （无），无法同时满足 extends net.minecraft.server.packs.resources.PreparableReloadListener（emit 链上不可达；evidence=22；原始约束 W=net/createmod/catnip/event/ClientResourceReloadListener）
 [SUPER_CONFLICT] net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener 已选超类 net.minecraft.server.packs.resources.PreparableReloadListener，无法同时满足 extends net.minecraft.server.packs.resources.SimplePreparableReloadListener（emit 链上不可达；evidence=2；原始约束 W=net/mehvahdjukaar/supplementaries/common/misc/songs/SongsManager）
 [SUPER_CONFLICT] net.minecraft.server.v1_12_R1.EntityHuman 已选超类 （无），无法同时满足 extends net.minecraft.server.v1_12_R1.EntityPlayer（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/server/v1_12_R1/EntityHuman）
 [SUPER_CONFLICT] net.minecraft.server.v1_12_R1.EntityPlayer 已选超类 net.minecraft.server.v1_12_R1.EntityHuman，无法同时满足 extends net.minecraft.server.v1_12_R1.Entity（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/server/v1_12_R1/EntityPlayer）
@@ -1428,7 +1475,7 @@
 [SUPER_CONFLICT] net.minecraft.util.math.RayTraceResult 已选超类 net.minecraft.util.math.BlockRayTraceResult，无法同时满足 extends net.minecraft.util.math.EntityRayTraceResult（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/util/math/RayTraceResult）
 [SUPER_CONFLICT] net.minecraft.util.text.IFormattableTextComponent 已选超类 （无），无法同时满足 extends net.minecraft.util.text.ITextComponent（emit 链上不可达；evidence=101；原始约束 W=net/minecraft/util/text/IFormattableTextComponent）
 [SUPER_CONFLICT] net.minecraft.util.text.ITextComponent 已选超类 net.minecraft.util.text.ITextProperties，无法同时满足 extends net.minecraft.util.text.TranslationTextComponent（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/util/text/ITextComponent）
-[SUPER_CONFLICT] net.minecraft.world.Clearable 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=21；原始约束 W=com/simibubi/create/content/trains/observer/TrackObserverBlockEntity）
+[SUPER_CONFLICT] net.minecraft.world.Clearable 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=42；原始约束 W=com/simibubi/create/content/trains/observer/TrackObserverBlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.Container 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.player.Inventory（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/Container）
 [SUPER_CONFLICT] net.minecraft.world.Container 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=3；原始约束 W=net/blay09/mods/waystones/block/entity/WarpPlateBlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.Container 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.ChestBlockEntity（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/Container）
@@ -1438,7 +1485,7 @@
 [SUPER_CONFLICT] net.minecraft.world.IServerWorld 已选超类 （无），无法同时满足 extends net.minecraft.world.ISeedReader（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/IServerWorld）
 [SUPER_CONFLICT] net.minecraft.world.IServerWorld 已选超类 （无），无法同时满足 extends net.minecraft.world.IWorld（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/IServerWorld）
 [SUPER_CONFLICT] net.minecraft.world.InteractionResult 已选超类 （无），无法同时满足 extends net.minecraft.world.InteractionResult$Success（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/InteractionResult）
-[SUPER_CONFLICT] net.minecraft.world.MenuProvider 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=14；原始约束 W=com/simibubi/create/content/logistics/packagePort/PackagePortBlockEntity）
+[SUPER_CONFLICT] net.minecraft.world.MenuProvider 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=16；原始约束 W=com/simibubi/create/content/logistics/packagePort/PackagePortBlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.Nameable 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=302；原始约束 W=mekanism/common/tile/TileEntityFluidTank）
 [SUPER_CONFLICT] net.minecraft.world.Nameable 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.ChestBlockEntity（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/Nameable）
 [SUPER_CONFLICT] net.minecraft.world.World 已选超类 net.minecraft.world.server.ServerWorld，无法同时满足 extends net.minecraft.client.multiplayer.WorldClient（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/World）
@@ -1447,10 +1494,10 @@
 [SUPER_CONFLICT] net.minecraft.world.World 已选超类 net.minecraft.world.server.ServerWorld，无法同时满足 extends net.minecraft.world.IWorld（emit 链上不可达；evidence=32；原始约束 W=net/minecraft/world/World）
 [SUPER_CONFLICT] net.minecraft.world.World 已选超类 net.minecraft.world.server.ServerWorld，无法同时满足 extends net.minecraft.world.WorldServer（emit 链上不可达；evidence=13；原始约束 W=net/minecraft/world/World）
 [SUPER_CONFLICT] net.minecraft.world.WorldSavedData 已选超类 （无），无法同时满足 extends me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/WorldSavedData）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.client.player.LocalPlayer（emit 链上不可达；evidence=23；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.client.player.RemotePlayer（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=404；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=406；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.AgeableMob（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.AreaEffectCloud（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.Avatar（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/entity/Entity）
@@ -1503,14 +1550,14 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.animal.parrot.Parrot（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.boss.enderdragon.EndCrystal（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.boss.wither.WitherBoss（emit 链上不可达；evidence=24；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.ArmorStand（emit 链上不可达；evidence=12；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.HangingEntity（emit 链上不可达；evidence=8；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.ItemFrame（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.ArmorStand（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.HangingEntity（emit 链上不可达；evidence=12；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.ItemFrame（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.LeashFenceKnotEntity（emit 链上不可达；evidence=8；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.Painting（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.decoration.painting.Painting（emit 链上不可达；evidence=30；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.item.FallingBlockEntity（emit 链上不可达；evidence=24；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.item.ItemEntity（emit 链上不可达；evidence=219；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.item.ItemEntity（emit 链上不可达；evidence=223；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.item.PrimedTnt（emit 链上不可达；evidence=16；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.AbstractSkeleton（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Blaze（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
@@ -1520,6 +1567,7 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Enemy（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Evoker（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Monster（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Phantom（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Shulker（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Skeleton（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.monster.Slime（emit 链上不可达；evidence=28；原始约束 W=net/minecraft/world/entity/Entity）
@@ -1535,7 +1583,7 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.npc.VillagerDataHolder（emit 链上不可达；evidence=11；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.npc.villager.Villager（emit 链上不可达；evidence=9；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.npc.villager.VillagerDataHolder（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.player.Player（emit 链上不可达；evidence=483；原始约束 W=net/minecraft/world/entity/Entity）
+[SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.player.Player（emit 链上不可达；evidence=505；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.projectile.AbstractArrow（emit 链上不可达；evidence=13；原始约束 W=net/mehvahdjukaar/supplementaries/mixins/AbstractArrowMixin）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.projectile.Arrow（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.projectile.FireworkRocketEntity（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/Entity）
@@ -1557,7 +1605,7 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.neoforged.neoforge.common.IShearable（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.neoforged.neoforge.common.util.FakePlayer（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/entity/Entity）
 [SUPER_CONFLICT] net.minecraft.world.entity.Entity 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.neoforged.neoforge.entity.PartEntity（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/entity/Entity）
-[SUPER_CONFLICT] net.minecraft.world.entity.LivingEntity 已选超类 （无），无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=32；原始约束 W=net/minecraft/world/entity/LivingEntity）
+[SUPER_CONFLICT] net.minecraft.world.entity.LivingEntity 已选超类 （无），无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=34；原始约束 W=net/minecraft/world/entity/LivingEntity）
 [SUPER_CONFLICT] net.minecraft.world.entity.LivingEntity 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=202；原始约束 W=net/minecraft/world/entity/LivingEntity）
 [SUPER_CONFLICT] net.minecraft.world.entity.LivingEntity 已选超类 （无），无法同时满足 extends net.minecraft.world.effect.MobEffectInstance（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/LivingEntity）
 [SUPER_CONFLICT] net.minecraft.world.entity.LivingEntity 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=416；原始约束 W=com/simibubi/create/content/logistics/box/PackageEntity）
@@ -1607,6 +1655,7 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.animal.horse.AbstractHorse 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=4；原始约束 W=net/mehvahdjukaar/supplementaries/mixins/SkellyHorseMixin）
 [SUPER_CONFLICT] net.minecraft.world.entity.animal.horse.AbstractHorse 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.animal.camel.Camel（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/animal/horse/AbstractHorse）
 [SUPER_CONFLICT] net.minecraft.world.entity.animal.horse.AbstractHorse 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.animal.horse.Llama（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/animal/horse/AbstractHorse）
+[SUPER_CONFLICT] net.minecraft.world.entity.decoration.ArmorStand 已选超类 net.minecraft.world.entity.LivingEntity，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/decoration/ArmorStand）
 [SUPER_CONFLICT] net.minecraft.world.entity.monster.AbstractIllager 已选超类 net.minecraft.world.entity.Mob，无法同时满足 extends net.minecraft.world.entity.PathfinderMob（emit 链上不可达；evidence=4；原始约束 W=net/mehvahdjukaar/supplementaries/common/entities/PlundererEntity）
 [SUPER_CONFLICT] net.minecraft.world.entity.monster.AbstractIllager 已选超类 net.minecraft.world.entity.Mob，无法同时满足 extends net.minecraft.world.entity.raid.Raider（emit 链上不可达；evidence=4；原始约束 W=net/mehvahdjukaar/supplementaries/common/entities/PlundererEntity）
 [SUPER_CONFLICT] net.minecraft.world.entity.npc.AbstractVillager 已选超类 net.minecraft.world.entity.PathfinderMob，无法同时满足 extends net.minecraft.world.entity.Mob（emit 链上不可达；evidence=10；原始约束 W=net/mehvahdjukaar/supplementaries/mixins/WanderingTraderMixin）
@@ -1614,11 +1663,11 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.player.EntityHuman 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=11；原始约束 W=com/janboerman/invsee/spigot/impl_1_20_1_R1/FakeEntityHuman）
 [SUPER_CONFLICT] net.minecraft.world.entity.player.EntityHuman 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.EntityLiving（emit 链上不可达；evidence=11；原始约束 W=com/janboerman/invsee/spigot/impl_1_20_1_R1/FakeEntityHuman）
 [SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.client.player.AbstractClientPlayer（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/entity/player/Player）
-[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.client.player.LocalPlayer（emit 链上不可达；evidence=24；原始约束 W=net/minecraft/world/entity/player/Player）
+[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.client.player.LocalPlayer（emit 链上不可达；evidence=32；原始约束 W=net/minecraft/world/entity/player/Player）
 [SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.client.player.RemotePlayer（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/player/Player）
-[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=584；原始约束 W=net/minecraft/world/entity/player/Player）
-[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=415；原始约束 W=net/minecraft/world/entity/player/Player）
-[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.LivingEntity（emit 链上不可达；evidence=284；原始约束 W=net/minecraft/world/entity/player/Player）
+[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerPlayer（emit 链上不可达；evidence=609；原始约束 W=net/minecraft/world/entity/player/Player）
+[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=426；原始约束 W=net/minecraft/world/entity/player/Player）
+[SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.LivingEntity（emit 链上不可达；evidence=291；原始约束 W=net/minecraft/world/entity/player/Player）
 [SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.minecraftforge.common.util.FakePlayer（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/world/entity/player/Player）
 [SUPER_CONFLICT] net.minecraft.world.entity.player.Player 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.common.util.FakePlayer（emit 链上不可达；evidence=19；原始约束 W=net/minecraft/world/entity/player/Player）
 [SUPER_CONFLICT] net.minecraft.world.entity.projectile.AbstractArrow 已选超类 net.minecraft.world.entity.Entity，无法同时满足 extends net.minecraft.world.entity.projectile.Projectile（emit 链上不可达；evidence=2；原始约束 W=net/mehvahdjukaar/supplementaries/common/entities/RopeArrowEntity）
@@ -1626,7 +1675,7 @@
 [SUPER_CONFLICT] net.minecraft.world.entity.projectile.Projectile 已选超类 net.minecraft.world.entity.Entity，无法同时满足 extends net.minecraft.world.entity.projectile.ThrownEgg（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/projectile/Projectile）
 [SUPER_CONFLICT] net.minecraft.world.entity.projectile.Projectile 已选超类 net.minecraft.world.entity.Entity，无法同时满足 extends net.minecraft.world.entity.projectile.ThrownEnderpearl（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/entity/projectile/Projectile）
 [SUPER_CONFLICT] net.minecraft.world.entity.projectile.Projectile 已选超类 net.minecraft.world.entity.Entity，无法同时满足 extends net.minecraft.world.entity.projectile.ThrownPotion（emit 链上不可达；evidence=9；原始约束 W=net/minecraft/world/entity/projectile/Projectile）
-[SUPER_CONFLICT] net.minecraft.world.entity.vehicle.AbstractMinecart 已选超类 net.minecraft.world.entity.vehicle.MinecartFurnace，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=11；原始约束 W=net/minecraft/world/entity/vehicle/AbstractMinecart）
+[SUPER_CONFLICT] net.minecraft.world.entity.vehicle.AbstractMinecart 已选超类 net.minecraft.world.entity.vehicle.MinecartFurnace，无法同时满足 extends net.minecraft.world.entity.Entity（emit 链上不可达；evidence=13；原始约束 W=net/minecraft/world/entity/vehicle/AbstractMinecart）
 [SUPER_CONFLICT] net.minecraft.world.entity.vehicle.AbstractMinecart 已选超类 net.minecraft.world.entity.vehicle.MinecartFurnace，无法同时满足 extends net.minecraft.world.entity.vehicle.Minecart（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/vehicle/AbstractMinecart）
 [SUPER_CONFLICT] net.minecraft.world.entity.vehicle.AbstractMinecart 已选超类 net.minecraft.world.entity.vehicle.MinecartFurnace，无法同时满足 extends net.minecraft.world.entity.vehicle.MinecartChest（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/entity/vehicle/AbstractMinecart）
 [SUPER_CONFLICT] net.minecraft.world.entity.vehicle.Minecart 已选超类 net.minecraft.world.entity.Entity，无法同时满足 extends net.minecraft.world.entity.vehicle.AbstractMinecart（emit 链上不可达；evidence=7；原始约束 W=net/mehvahdjukaar/supplementaries/common/entities/dispenser_minecart/DispenserMinecartEntity）
@@ -1657,7 +1706,7 @@
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.ComplexItem（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/item/Item）
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.DiggerItem（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/item/Item）
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.DispensibleContainerItem（emit 链上不可达；evidence=18；原始约束 W=net/minecraft/world/item/Item）
-[SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.DyeItem（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/item/Item）
+[SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.DyeItem（emit 链上不可达；evidence=15；原始约束 W=net/minecraft/world/item/Item）
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.ElytraItem（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/item/Item）
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.EndCrystalItem（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/item/Item）
 [SUPER_CONFLICT] net.minecraft.world.item.Item 已选超类 net.minecraft.world.item.BlockItem，无法同时满足 extends net.minecraft.world.item.EnderpearlItem（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/item/Item）
@@ -1708,7 +1757,7 @@
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.Recipe 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.SmeltingRecipe（emit 链上不可达；evidence=17；原始约束 W=net/minecraft/world/item/crafting/Recipe）
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.Recipe 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.SmokingRecipe（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/item/crafting/Recipe）
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.Recipe 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.StonecutterRecipe（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/item/crafting/Recipe）
-[SUPER_CONFLICT] net.minecraft.world.item.crafting.RecipeInput 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.CraftingInput（emit 链上不可达；evidence=47；原始约束 W=net/minecraft/world/item/crafting/RecipeInput）
+[SUPER_CONFLICT] net.minecraft.world.item.crafting.RecipeInput 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.CraftingInput（emit 链上不可达；evidence=49；原始约束 W=net/minecraft/world/item/crafting/RecipeInput）
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.RecipeInput 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.SingleRecipeInput（emit 链上不可达；evidence=13；原始约束 W=net/minecraft/world/item/crafting/RecipeInput）
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.RecipeInput 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.items.wrapper.RecipeWrapper（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/item/crafting/RecipeInput）
 [SUPER_CONFLICT] net.minecraft.world.item.crafting.RecipeSerializer 已选超类 （无），无法同时满足 extends net.minecraft.world.item.crafting.ShapedRecipe$Serializer（emit 链上不可达；evidence=3；原始约束 W=com/simibubi/create/content/kinetics/crafter/MechanicalCraftingRecipe$Serializer）
@@ -1720,28 +1769,34 @@
 [SUPER_CONFLICT] net.minecraft.world.level.BlockGetter 已选超类 （无），无法同时满足 extends net.minecraft.world.level.Level（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/world/level/BlockGetter）
 [SUPER_CONFLICT] net.minecraft.world.level.BlockGetter 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=22；原始约束 W=net/minecraft/world/level/BlockGetter）
 [SUPER_CONFLICT] net.minecraft.world.level.Explosion 已选超类 （无），无法同时满足 extends net.minecraft.world.level.ServerExplosion（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/level/Explosion）
+[SUPER_CONFLICT] net.minecraft.world.level.ItemLike 已选超类 （无），无法同时满足 extends net.minecraft.world.item.BlockItem（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/ItemLike）
+[SUPER_CONFLICT] net.minecraft.world.level.ItemLike 已选超类 （无），无法同时满足 extends net.minecraft.world.item.Item（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/ItemLike）
+[SUPER_CONFLICT] net.minecraft.world.level.ItemLike 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/ItemLike）
 [SUPER_CONFLICT] net.minecraft.world.level.ItemLike 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.registries.DeferredHolder（emit 链上不可达；evidence=228；原始约束 W=mekanism/common/registration/impl/ItemRegistryObject）
-[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.client.multiplayer.ClientLevel（emit 链上不可达；evidence=22；原始约束 W=dev/architectury/mixin/forge/MixinClientLevel）
+[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.client.multiplayer.ClientLevel（emit 链上不可达；evidence=25；原始约束 W=dev/architectury/mixin/forge/MixinClientLevel）
 [SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.core.BlockPos（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/Level）
-[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerLevel（emit 链上不可达；evidence=697；原始约束 W=net/minecraft/world/level/Level）
+[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerLevel（emit 链上不可达；evidence=771；原始约束 W=net/minecraft/world/level/Level）
 [SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.world.entity.player.Player（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/Level）
 [SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.world.level.EntityGetter（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/Level）
-[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=274；原始约束 W=net/minecraft/world/level/Level）
+[SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=295；原始约束 W=net/minecraft/world/level/Level）
 [SUPER_CONFLICT] net.minecraft.world.level.Level 已选超类 （无），无法同时满足 extends net.minecraft.world.level.SignalGetter（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/Level）
-[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.client.multiplayer.ClientLevel（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/level/LevelAccessor）
-[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerLevel（emit 链上不可达；evidence=42；原始约束 W=net/minecraft/world/level/LevelAccessor）
-[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.Level（emit 链上不可达；evidence=148；原始约束 W=net/minecraft/world/level/LevelAccessor）
-[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=153；原始约束 W=net/minecraft/world/level/LevelAccessor）
+[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.client.multiplayer.ClientLevel（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/world/level/LevelAccessor）
+[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.server.level.ServerLevel（emit 链上不可达；evidence=51；原始约束 W=net/minecraft/world/level/LevelAccessor）
+[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.Level（emit 链上不可达；evidence=154；原始约束 W=net/minecraft/world/level/LevelAccessor）
+[SUPER_CONFLICT] net.minecraft.world.level.LevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=155；原始约束 W=net/minecraft/world/level/LevelAccessor）
 [SUPER_CONFLICT] net.minecraft.world.level.LevelReader 已选超类 net.minecraft.world.level.Level，无法同时满足 extends net.minecraft.server.level.ServerLevel（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/LevelReader）
+[SUPER_CONFLICT] net.minecraft.world.level.ServerLevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.Level（emit 链上不可达；evidence=39；原始约束 W=net/createmod/catnip/levelWrappers/SchematicLevel）
+[SUPER_CONFLICT] net.minecraft.world.level.ServerLevelAccessor 已选超类 （无），无法同时满足 extends net.minecraft.world.level.LevelReader（emit 链上不可达；evidence=1；原始约束 W=net/createmod/ponder/api/level/PonderLevel）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AbstractBannerBlock（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AbstractCandleBlock（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AbstractCauldronBlock（emit 链上不可达；evidence=9；原始约束 W=net/minecraft/world/level/block/Block）
+[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AbstractFurnaceBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AirBlock（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.AnvilBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BambooStalkBlock（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BannerBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BarrelBlock（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/level/block/Block）
-[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BaseFireBlock（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/Block）
+[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BaseFireBlock（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BasePressurePlateBlock（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BaseRailBlock（emit 链上不可达；evidence=72；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.BaseTorchBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
@@ -1785,7 +1840,7 @@
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FarmBlock（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FenceBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FenceGateBlock（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/world/level/block/Block）
-[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FireBlock（emit 链上不可达；evidence=14；原始约束 W=net/minecraft/world/level/block/Block）
+[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FireBlock（emit 链上不可达；evidence=15；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FlowerBlock（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.FlowerPotBlock（emit 链上不可达；evidence=16；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.GameMasterBlock（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/level/block/Block）
@@ -1804,7 +1859,7 @@
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.LayeredCauldronBlock（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.LeavesBlock（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.LeverBlock（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/world/level/block/Block）
-[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.LiquidBlock（emit 链上不可达；evidence=51；原始约束 W=net/minecraft/world/level/block/Block）
+[SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.LiquidBlock（emit 链上不可达；evidence=52；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.MagmaBlock（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.MultifaceBlock（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.minecraft.world.level.block.MushroomBlock（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/block/Block）
@@ -1861,7 +1916,7 @@
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.neoforged.neoforge.common.SpecialPlantable（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.Block 已选超类 net.minecraft.world.level.block.state.BlockBehaviour，无法同时满足 extends net.neoforged.neoforge.common.extensions.IBaseRailBlockExtension（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/block/Block）
 [SUPER_CONFLICT] net.minecraft.world.level.block.BucketPickup 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=36；原始约束 W=mekanism/common/block/prefab/BlockTile$BlockTileModel）
-[SUPER_CONFLICT] net.minecraft.world.level.block.EntityBlock 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=137；原始约束 W=mekanism/common/block/BlockPersonalStorage）
+[SUPER_CONFLICT] net.minecraft.world.level.block.EntityBlock 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=140；原始约束 W=mekanism/common/block/BlockPersonalStorage）
 [SUPER_CONFLICT] net.minecraft.world.level.block.FallingBlock 已选超类 net.minecraft.world.level.block.Block，无法同时满足 extends net.minecraft.world.level.block.ColoredFallingBlock（emit 链上不可达；evidence=20；原始约束 W=net/mehvahdjukaar/supplementaries/common/block/blocks/SackBlock）
 [SUPER_CONFLICT] net.minecraft.world.level.block.GravelBlock 已选超类 net.minecraft.world.level.block.ColoredFallingBlock，无法同时满足 extends net.minecraft.world.level.block.Block（emit 链上不可达；evidence=4；原始约束 W=net/mehvahdjukaar/supplementaries/common/block/blocks/RakedGravelBlock）
 [SUPER_CONFLICT] net.minecraft.world.level.block.SimpleWaterloggedBlock 已选超类 （无），无法同时满足 extends net.minecraft.world.item.BlockItem（emit 链上不可达；evidence=1；原始约束 W=net/mehvahdjukaar/supplementaries/common/items/BambooSpikesTippedItem）
@@ -1893,7 +1948,7 @@
 [SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity（emit 链上不可达；evidence=12；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.SignBlockEntity（emit 链上不可达；evidence=34；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.SkullBlockEntity（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
-[SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.SpawnerBlockEntity（emit 链上不可达；evidence=8；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
+[SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.SpawnerBlockEntity（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.StructureBlockEntity（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.level.block.entity.BlockEntity 已选超类 net.minecraft.world.level.block.piston.PistonMovingBlockEntity，无法同时满足 extends net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity（emit 链上不可达；evidence=6；原始约束 W=net/minecraft/world/level/block/entity/BlockEntity）
 [SUPER_CONFLICT] net.minecraft.world.level.block.piston.PistonMovingBlockEntity 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=8；原始约束 W=net/mehvahdjukaar/supplementaries/common/block/tiles/MovingSlidyBlockEntity）
@@ -1910,8 +1965,8 @@
 [SUPER_CONFLICT] net.minecraft.world.level.block.state.properties.Property 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.state.properties.EnumProperty（emit 链上不可达；evidence=74；原始约束 W=net/minecraft/world/level/block/state/properties/Property）
 [SUPER_CONFLICT] net.minecraft.world.level.block.state.properties.Property 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.state.properties.IntegerProperty（emit 链上不可达；evidence=48；原始约束 W=net/minecraft/world/level/block/state/properties/Property）
 [SUPER_CONFLICT] net.minecraft.world.level.chunk.ChunkAccess 已选超类 （无），无法同时满足 extends net.minecraft.world.level.chunk.LevelChunk（emit 链上不可达；evidence=19；原始约束 W=net/minecraft/world/level/chunk/ChunkAccess）
+[SUPER_CONFLICT] net.minecraft.world.level.chunk.ChunkAccess 已选超类 （无），无法同时满足 extends net.minecraft.world.level.chunk.LightChunk（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/chunk/ChunkAccess）
 [SUPER_CONFLICT] net.minecraft.world.level.chunk.ChunkAccess 已选超类 （无），无法同时满足 extends net.minecraft.world.level.chunk.StructureAccess（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/world/level/chunk/ChunkAccess）
-[SUPER_CONFLICT] net.minecraft.world.level.chunk.ChunkSource 已选超类 net.minecraft.server.level.ServerChunkCache，无法同时满足 extends net.minecraft.world.level.chunk.LightChunkGetter（emit 链上不可达；evidence=2；原始约束 W=com/simibubi/create/foundation/virtualWorld/VirtualChunkSource）
 [SUPER_CONFLICT] net.minecraft.world.level.chunk.LevelChunk 已选超类 net.minecraft.world.level.chunk.ChunkAccess，无法同时满足 extends net.minecraft.world.level.chunk.EmptyLevelChunk（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/chunk/LevelChunk）
 [SUPER_CONFLICT] net.minecraft.world.level.chunk.PalettedContainer 已选超类 net.minecraft.world.level.chunk.PaletteResize，无法同时满足 extends net.minecraft.world.level.chunk.PalettedContainerRO（emit 链上不可达；evidence=9；原始约束 W=net/minecraft/world/level/chunk/PalettedContainer）
 [SUPER_CONFLICT] net.minecraft.world.level.levelgen.feature.Feature 已选超类 net.minecraft.world.level.levelgen.feature.TreeFeature，无法同时满足 extends net.minecraft.world.level.levelgen.feature.CoralTreeFeature（emit 链上不可达；evidence=31；原始约束 W=net/minecraft/world/level/levelgen/feature/Feature）
@@ -1920,10 +1975,10 @@
 [SUPER_CONFLICT] net.minecraft.world.level.levelgen.feature.WorldGenerator 已选超类 net.minecraft.world.level.levelgen.feature.WorldGenTrees，无法同时满足 extends net.minecraft.world.level.levelgen.feature.WorldGenFeatureCoralTree（emit 链上不可达；evidence=8；原始约束 W=net/minecraft/world/level/levelgen/feature/WorldGenerator）
 [SUPER_CONFLICT] net.minecraft.world.level.levelgen.structure.placement.StructurePlacement 已选超类 net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement，无法同时满足 extends net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement（emit 链上不可达；evidence=38；原始约束 W=net/minecraft/world/level/levelgen/structure/placement/StructurePlacement）
 [SUPER_CONFLICT] net.minecraft.world.level.material.Fluid 已选超类 （无），无法同时满足 extends net.minecraft.world.level.material.FlowingFluid（emit 链上不可达；evidence=10；原始约束 W=net/minecraft/world/level/material/Fluid）
-[SUPER_CONFLICT] net.minecraft.world.level.material.Fluid 已选超类 （无），无法同时满足 extends net.minecraftforge.fluids.ForgeFlowingFluid（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/material/Fluid）
-[SUPER_CONFLICT] net.minecraft.world.level.material.Fluid 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.fluids.BaseFlowingFluid（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/material/Fluid）
-[SUPER_CONFLICT] net.minecraft.world.level.storage.LevelData 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.ServerLevelData（emit 链上不可达；evidence=9；原始约束 W=net/minecraft/world/level/storage/LevelData）
-[SUPER_CONFLICT] net.minecraft.world.level.storage.LevelData 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.WritableLevelData（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/storage/LevelData）
+[SUPER_CONFLICT] net.minecraft.world.level.material.Fluid 已选超类 （无），无法同时满足 extends net.minecraftforge.fluids.ForgeFlowingFluid（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/material/Fluid）
+[SUPER_CONFLICT] net.minecraft.world.level.material.Fluid 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.fluids.BaseFlowingFluid（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/material/Fluid）
+[SUPER_CONFLICT] net.minecraft.world.level.storage.LevelData 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.ServerLevelData（emit 链上不可达；evidence=11；原始约束 W=net/minecraft/world/level/storage/LevelData）
+[SUPER_CONFLICT] net.minecraft.world.level.storage.LevelData 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.WritableLevelData（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/storage/LevelData）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.ValueInput 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.TagValueInput（emit 链上不可达；evidence=11；原始约束 W=net/minecraft/world/level/storage/ValueInput）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.ValueOutput 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.TagValueOutput（emit 链上不可达；evidence=12；原始约束 W=net/minecraft/world/level/storage/ValueOutput）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.WorldDataServer 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.IWorldDataServer（emit 链上不可达；evidence=3；原始约束 W=net/minecraft/world/level/storage/WorldDataServer）
@@ -1932,12 +1987,12 @@
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder 已选超类 net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer$Builder，无法同时满足 extends net.minecraft.world.level.storage.loot.functions.FunctionUserBuilder（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer$Builder）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder 已选超类 net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer$Builder，无法同时满足 extends net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/storage/loot/entries/LootPoolSingletonContainer$Builder）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction$Builder 已选超类 net.minecraft.world.level.storage.loot.functions.LootItemFunction$Builder，无法同时满足 extends net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/storage/loot/functions/LootItemConditionalFunction$Builder）
-[SUPER_CONFLICT] net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.loot.LootPool$Builder（emit 链上不可达；evidence=4；原始约束 W=net/minecraft/world/level/storage/loot/predicates/ConditionUserBuilder）
+[SUPER_CONFLICT] net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.loot.LootPool$Builder（emit 链上不可达；evidence=5；原始约束 W=net/minecraft/world/level/storage/loot/predicates/ConditionUserBuilder）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.predicates.ConditionUserBuilder 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer$Builder（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/storage/loot/predicates/ConditionUserBuilder）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.predicates.LootItemCondition 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.loot.predicates.AnyOfCondition（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/storage/loot/predicates/LootItemCondition）
 [SUPER_CONFLICT] net.minecraft.world.level.storage.loot.predicates.LootItemCondition 已选超类 （无），无法同时满足 extends net.minecraft.world.level.storage.loot.predicates.MatchTool（emit 链上不可达；evidence=2；原始约束 W=net/minecraft/world/level/storage/loot/predicates/LootItemCondition）
-[SUPER_CONFLICT] net.minecraft.world.phys.BlockHitResult 已选超类 （无），无法同时满足 extends net.minecraft.world.phys.HitResult（emit 链上不可达；evidence=63；原始约束 W=net/minecraft/world/phys/BlockHitResult）
-[SUPER_CONFLICT] net.minecraft.world.phys.HitResult 已选超类 net.minecraft.world.phys.BlockHitResult，无法同时满足 extends net.minecraft.world.phys.EntityHitResult（emit 链上不可达；evidence=27；原始约束 W=net/minecraft/world/phys/HitResult）
+[SUPER_CONFLICT] net.minecraft.world.phys.BlockHitResult 已选超类 （无），无法同时满足 extends net.minecraft.world.phys.HitResult（emit 链上不可达；evidence=68；原始约束 W=net/minecraft/world/phys/BlockHitResult）
+[SUPER_CONFLICT] net.minecraft.world.phys.HitResult 已选超类 net.minecraft.world.phys.BlockHitResult，无法同时满足 extends net.minecraft.world.phys.EntityHitResult（emit 链上不可达；evidence=28；原始约束 W=net/minecraft/world/phys/HitResult）
 [SUPER_CONFLICT] net.minecraft.world.server.ServerWorld 已选超类 （无），无法同时满足 extends net.minecraft.world.ISeedReader（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/server/ServerWorld）
 [SUPER_CONFLICT] net.minecraft.world.server.ServerWorld 已选超类 （无），无法同时满足 extends net.minecraft.world.IWorld（emit 链上不可达；evidence=7；原始约束 W=net/minecraft/world/server/ServerWorld）
 [SUPER_CONFLICT] net.minecraft.world.server.ServerWorld 已选超类 （无），无法同时满足 extends net.minecraft.world.World（emit 链上不可达；evidence=37；原始约束 W=net/minecraft/world/server/ServerWorld）
@@ -1945,6 +2000,7 @@
 [SUPER_CONFLICT] net.minecraft.world.storage.WorldSavedData 已选超类 （无），无法同时满足 extends me.ichun.mods.portalgun.common.portal.world.PortalsInWorldSavedData（emit 链上不可达；evidence=1；原始约束 W=net/minecraft/world/storage/WorldSavedData）
 [SUPER_CONFLICT] net.minecraft.world.ticks.LevelTickAccess 已选超类 （无），无法同时满足 extends net.minecraft.world.ticks.LevelTicks（emit 链上不可达；evidence=20；原始约束 W=net/minecraft/world/ticks/LevelTickAccess）
 [SUPER_CONFLICT] net.minecraftforge.client.event.RegisterColorHandlersEvent 已选超类 net.minecraftforge.client.event.RegisterColorHandlersEvent$Block，无法同时满足 extends net.minecraftforge.client.event.RegisterColorHandlersEvent$Item（emit 链上不可达；evidence=2；原始约束 W=net/minecraftforge/client/event/RegisterColorHandlersEvent）
+[SUPER_CONFLICT] net.minecraftforge.client.model.generators.IGeneratedBlockState 已选超类 net.minecraftforge.client.model.generators.MultiPartBlockStateBuilder，无法同时满足 extends net.minecraftforge.client.model.generators.VariantBlockStateBuilder（emit 链上不可达；evidence=2；原始约束 W=net/minecraftforge/client/model/generators/IGeneratedBlockState）
 [SUPER_CONFLICT] net.minecraftforge.client.model.geometry.IUnbakedGeometry 已选超类 （无），无法同时满足 extends net.minecraftforge.client.model.obj.ObjModel（emit 链上不可达；evidence=1；原始约束 W=net/minecraftforge/client/model/geometry/IUnbakedGeometry）
 [SUPER_CONFLICT] net.minecraftforge.common.Tags$IOptionalNamedTag 已选超类 （无），无法同时满足 extends net.minecraft.tags.ITag（emit 链上不可达；evidence=569；原始约束 W=net/minecraftforge/common/Tags$IOptionalNamedTag）
 [SUPER_CONFLICT] net.minecraftforge.common.Tags$IOptionalNamedTag 已选超类 （无），无法同时满足 extends net.minecraft.tags.ITag$INamedTag（emit 链上不可达；evidence=431；原始约束 W=net/minecraftforge/common/Tags$IOptionalNamedTag）
@@ -1952,14 +2008,16 @@
 [SUPER_CONFLICT] net.minecraftforge.common.capabilities.ICapabilityProvider 已选超类 （无），无法同时满足 extends net.minecraft.world.level.block.entity.BlockEntity（emit 链上不可达；evidence=6；原始约束 W=mekanism/common/tile/machine/TileEntityPigmentMixer）
 [SUPER_CONFLICT] net.minecraftforge.common.extensions.IForgeTileEntity 已选超类 （无），无法同时满足 extends net.minecraft.tileentity.TileEntity（emit 链上不可达；evidence=5；原始约束 W=slimeknights/tconstruct/smeltery/tileentity/LanternTileEntity）
 [SUPER_CONFLICT] net.minecraftforge.common.util.NonNullSupplier 已选超类 （无），无法同时满足 extends net.minecraftforge.common.util.NonNullLazy（emit 链上不可达；evidence=1；原始约束 W=net/minecraftforge/common/util/NonNullSupplier）
+[SUPER_CONFLICT] net.minecraftforge.fluids.ForgeFlowingFluid 已选超类 net.minecraft.fluid.Fluid，无法同时满足 extends net.minecraft.world.level.material.Fluid（emit 链上不可达；evidence=2；原始约束 W=net/minecraftforge/fluids/ForgeFlowingFluid）
 [SUPER_CONFLICT] net.minecraftforge.fluids.capability.IFluidHandlerItem 已选超类 （无），无法同时满足 extends net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper（emit 链上不可达；evidence=2；原始约束 W=net/minecraftforge/fluids/capability/IFluidHandlerItem）
 [SUPER_CONFLICT] net.minecraftforge.fml.common.registry.IForgeRegistryEntry 已选超类 net.minecraft.item.Item，无法同时满足 extends net.minecraft.block.Block（emit 链上不可达；evidence=2；原始约束 W=net/minecraftforge/fml/common/registry/IForgeRegistryEntry）
 [SUPER_CONFLICT] net.minecraftforge.fml.common.registry.IForgeRegistryEntry 已选超类 net.minecraft.item.Item，无法同时满足 extends net.minecraft.util.SoundEvent（emit 链上不可达；evidence=1；原始约束 W=net/minecraftforge/fml/common/registry/IForgeRegistryEntry）
 [SUPER_CONFLICT] net.neoforged.neoforge.capabilities.BaseCapability 已选超类 net.neoforged.neoforge.capabilities.BlockCapability，无法同时满足 extends net.neoforged.neoforge.capabilities.EntityCapability（emit 链上不可达；evidence=2；原始约束 W=net/neoforged/neoforge/capabilities/BaseCapability）
 [SUPER_CONFLICT] net.neoforged.neoforge.capabilities.BlockCapability 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.capabilities.BaseCapability（emit 链上不可达；evidence=3；原始约束 W=net/neoforged/neoforge/capabilities/BlockCapability）
 [SUPER_CONFLICT] net.neoforged.neoforge.client.event.RegisterColorHandlersEvent 已选超类 net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Block，无法同时满足 extends net.neoforged.neoforge.client.event.RegisterColorHandlersEvent$Item（emit 链上不可达；evidence=2；原始约束 W=net/neoforged/neoforge/client/event/RegisterColorHandlersEvent）
-[SUPER_CONFLICT] net.neoforged.neoforge.client.model.generators.ModelBuilder 已选超类 net.neoforged.neoforge.client.model.generators.BlockModelBuilder，无法同时满足 extends net.neoforged.neoforge.client.model.generators.ItemModelBuilder（emit 链上不可达；evidence=37；原始约束 W=net/neoforged/neoforge/client/model/generators/ModelBuilder）
-[SUPER_CONFLICT] net.neoforged.neoforge.client.model.generators.ModelBuilder 已选超类 net.neoforged.neoforge.client.model.generators.BlockModelBuilder，无法同时满足 extends net.neoforged.neoforge.client.model.generators.ModelFile（emit 链上不可达；evidence=52；原始约束 W=net/neoforged/neoforge/client/model/generators/ModelBuilder）
+[SUPER_CONFLICT] net.neoforged.neoforge.client.model.generators.IGeneratedBlockState 已选超类 net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder，无法同时满足 extends net.neoforged.neoforge.client.model.generators.VariantBlockStateBuilder（emit 链上不可达；evidence=2；原始约束 W=net/neoforged/neoforge/client/model/generators/IGeneratedBlockState）
+[SUPER_CONFLICT] net.neoforged.neoforge.client.model.generators.ModelBuilder 已选超类 net.neoforged.neoforge.client.model.generators.BlockModelBuilder，无法同时满足 extends net.neoforged.neoforge.client.model.generators.ItemModelBuilder（emit 链上不可达；evidence=51；原始约束 W=net/neoforged/neoforge/client/model/generators/ModelBuilder）
+[SUPER_CONFLICT] net.neoforged.neoforge.client.model.generators.ModelBuilder 已选超类 net.neoforged.neoforge.client.model.generators.BlockModelBuilder，无法同时满足 extends net.neoforged.neoforge.client.model.generators.ModelFile（emit 链上不可达；evidence=59；原始约束 W=net/neoforged/neoforge/client/model/generators/ModelBuilder）
 [SUPER_CONFLICT] net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.client.model.obj.ObjModel（emit 链上不可达；evidence=1；原始约束 W=net/neoforged/neoforge/client/model/geometry/IUnbakedGeometry）
 [SUPER_CONFLICT] net.neoforged.neoforge.common.crafting.ICustomIngredient 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.common.crafting.CompoundIngredient（emit 链上不可达；evidence=3；原始约束 W=net/neoforged/neoforge/common/crafting/ICustomIngredient）
 [SUPER_CONFLICT] net.neoforged.neoforge.common.crafting.ICustomIngredient 已选超类 （无），无法同时满足 extends net.neoforged.neoforge.common.crafting.DataComponentIngredient（emit 链上不可达；evidence=2；原始约束 W=net/neoforged/neoforge/common/crafting/ICustomIngredient）
@@ -2226,7 +2284,7 @@
 [CYCLE-IFACE] net.minecraft.client.gui.narration.NarratableEntry -| net.minecraft.client.gui.components.events.GuiEventListener（接口域版本偏差对称环，按证据数下采样丢弃；evidence=1；环：net.minecraft.client.gui.components.Renderable <-> net.minecraft.client.gui.narration.NarratableEntry <-> net.minecraft.client.gui.components.events.GuiEventListener）
 [CYCLE-IFACE] net.minecraft.core.Holder -| net.minecraft.world.level.ItemLike（接口域版本偏差对称环，按证据数下采样丢弃；evidence=2；环：net.minecraft.world.level.ItemLike <-> net.minecraft.core.Holder）
 [CYCLE-IFACE] net.minecraft.world.level.BlockGetter -| net.minecraft.world.level.BlockAndTintGetter（接口域版本偏差对称环，按证据数下采样丢弃；evidence=2；环：net.minecraft.world.level.BlockAndTintGetter <-> net.minecraft.world.level.BlockGetter）
-[CYCLE-IFACE] net.minecraft.world.level.ServerLevelAccessor -| net.minecraft.world.level.LevelAccessor（接口域版本偏差对称环，按证据数下采样丢弃；evidence=2；环：net.minecraft.world.level.ServerLevelAccessor <-> net.minecraft.world.level.LevelAccessor）
+[CYCLE-IFACE] net.minecraft.world.level.LevelAccessor -| net.minecraft.world.level.ServerLevelAccessor（接口域版本偏差对称环，按证据数下采样丢弃；evidence=2；环：net.minecraft.world.level.ServerLevelAccessor <-> net.minecraft.world.level.LevelAccessor）
 [CYCLE-IFACE] net.minecraft.world.item.crafting.Recipe -| net.neoforged.neoforge.common.util.TriPredicate（接口域版本偏差对称环，按证据数下采样丢弃；evidence=1；环：net.neoforged.neoforge.common.util.TriPredicate <-> net.minecraft.world.item.crafting.Recipe <-> net.minecraft.world.item.crafting.CraftingRecipe）
 [CYCLE-IFACE] org.bukkit.inventory.InventoryHolder -| org.bukkit.block.BlockState（接口域版本偏差对称环，按证据数下采样丢弃；evidence=30；环：org.bukkit.inventory.InventoryHolder <-> org.bukkit.block.BlockState）
 [CYCLE-IFACE] net.minecraft.world.inventory.CraftingContainer -| net.minecraft.world.Container（接口域版本偏差对称环，按证据数下采样丢弃；evidence=37；环：net.minecraft.world.inventory.CraftingContainer <-> net.minecraft.world.Container）
@@ -2247,7 +2305,9 @@
 [IFACE_CLASH] net.minecraft.world.Container 的接口 net.minecraft.world.WorldlyContainer.clearContent()V 与 net.minecraft.world.inventory.CraftingContainer 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.IServerWorld 的接口 net.minecraft.world.IWorldReader.func_180495_p(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/BlockState; 与 net.minecraft.world.IBlockReader 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.LevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
@@ -2281,10 +2341,7 @@
 [IFACE_CLASH] net.minecraftforge.common.util.INBTSerializable 的接口 net.neoforged.neoforge.items.IItemHandlerModifiable.setStackInSlot(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraftforge.items.IItemHandlerModifiable 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraftforge.fluids.capability.templates.FluidTank 的接口 net.minecraftforge.fluids.IFluidTank.fill(Lnet/minecraftforge/fluids/FluidStack;Lnet/minecraftforge/fluids/capability/IFluidHandler$FluidAction;)I 与 net.minecraftforge.fluids.capability.IFluidHandler 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraftforge.fluids.capability.templates.FluidTank 的接口 net.minecraftforge.fluids.IFluidTank.drain(ILnet/minecraftforge/fluids/capability/IFluidHandler$FluidAction;)Lnet/minecraftforge/fluids/FluidStack; 与 net.minecraftforge.fluids.capability.IFluidHandler 同签名 default（unrelated defaults），丢后到侧
-[RET_CLASH] net.minecraftforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
-[RET_CLASH] net.minecraftforge.items.wrapper.InvWrapper.extractItem(IIZ)Lnet/minecraft/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
 [IFACE_CLASH] net.neoforged.neoforge.client.model.IDynamicBakedModel 的接口 net.minecraftforge.client.model.IDynamicBakedModel.getRenderTypes(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;Lnet/minecraftforge/client/model/data/ModelData;)Lnet/minecraftforge/client/ChunkRenderTypeSet; 与 net.minecraft.client.resources.model.BakedModel 同签名 default（unrelated defaults），丢后到侧
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.InvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.neoforged.neoforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.block.BlockState.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.block.CreatureSpawner.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.Vehicle.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
@@ -2318,8 +2375,16 @@
 [IFACE_CLASH] org.bukkit.permissions.Permissible 的接口 org.bukkit.entity.Player.isOp()Z 与 org.bukkit.command.ConsoleCommandSender 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.permissions.Permissible 的接口 org.bukkit.entity.Player.isPermissionSet(Ljava/lang/String;)Z 与 org.bukkit.command.ConsoleCommandSender 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.permissions.Permissible 的接口 org.bukkit.entity.Player.hasPermission(Lorg/bukkit/permissions/Permission;)Z 与 org.bukkit.command.ConsoleCommandSender 同签名 default（unrelated defaults），丢后到侧
-[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.LevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
-[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.LevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_7702_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141937_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getMinBuildHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.World 的接口 net.minecraft.world.IBlockDisplayReader.func_175625_s(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/tileentity/TileEntity; 与 net.minecraft.world.IBlockReader 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.removeItemNoUpdate(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.m_6643_()I 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
@@ -2333,8 +2398,6 @@
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.m_6836_(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.m_6211_()V 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.m_8020_(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
-[IFACE_CLASH] net.minecraft.world.level.LevelReader 的接口 net.minecraft.world.level.LevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
-[IFACE_CLASH] net.minecraft.world.level.LevelReader 的接口 net.minecraft.world.level.LevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.MenuProvider.removeItemNoUpdate(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.MenuProvider.m_6643_()I 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.MenuProvider.setItem(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
@@ -2380,8 +2443,6 @@
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.m_6211_()V 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.getDisplayName()Lnet/minecraft/network/chat/Component; 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.m_8020_(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.neoforged.neoforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.command.CommandSender.sendActionBar(Lnet/kyori/adventure/text/Component;)V 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.command.CommandSender.sendMessage(Lnet/kyori/adventure/text/Component;)V 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.command.CommandSender.sendMessage([Ljava/lang/String;)V 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
@@ -2413,8 +2474,16 @@
 [RET_CLASH] org.bukkit.entity.HumanEntity.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.LivingEntity.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.Mob.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
-[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.BlockGetter.getHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
-[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.BlockGetter.m_141928_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141937_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getMinBuildHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_7702_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [RET_CLASH] org.bukkit.entity.ThrownPotion.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [IFACE_CLASH] me.ichun.mods.morph.api.morph.MorphInfo$CapProvider 的接口 net.minecraftforge.common.capabilities.ICapabilityProvider.getItem(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilitySerializable 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] me.ichun.mods.morph.api.morph.MorphInfo$CapProvider 的接口 net.minecraftforge.common.capabilities.ICapabilityProvider.clearContent()V 与 net.minecraftforge.common.capabilities.ICapabilitySerializable 同签名 default（unrelated defaults），丢后到侧
@@ -2428,12 +2497,29 @@
 [IFACE_CLASH] me.ichun.mods.morph.api.morph.MorphInfo$CapProvider 的接口 net.minecraftforge.common.capabilities.ICapabilityProvider.setItem(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraftforge.common.capabilities.ICapabilitySerializable 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] me.ichun.mods.morph.api.morph.MorphInfo$CapProvider 的接口 net.minecraftforge.common.capabilities.ICapabilityProvider.removeItem(II)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilitySerializable 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] me.ichun.mods.morph.api.morph.MorphInfo$CapProvider 的接口 net.minecraftforge.common.capabilities.ICapabilityProvider.canPlaceItem(ILnet/minecraft/world/item/ItemStack;)Z 与 net.minecraftforge.common.capabilities.ICapabilitySerializable 同签名 default（unrelated defaults），丢后到侧
-[RET_CLASH] net.minecraftforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
-[RET_CLASH] net.minecraftforge.items.wrapper.InvWrapper.extractItem(IIZ)Lnet/minecraft/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.InvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.neoforged.neoforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.m_7702_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141937_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.Level 的接口 net.minecraft.world.level.ServerLevelAccessor.getMinBuildHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
 [RET_CLASH] org.bukkit.block.BlockState.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.block.CreatureSpawner.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.Vehicle.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_7702_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141937_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.server.level.ServerLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getMinBuildHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.removeItemNoUpdate(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.m_6643_()I 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.entity.Entity 的接口 net.minecraft.world.MenuProvider.setItem(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraftforge.common.capabilities.ICapabilityProvider 同签名 default（unrelated defaults），丢后到侧
@@ -2482,8 +2568,6 @@
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.m_6836_(ILnet/minecraft/world/item/ItemStack;)V 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.m_6211_()V 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] net.minecraft.world.level.block.entity.BlockEntity 的接口 net.minecraft.world.Nameable.m_8020_(I)Lnet/minecraft/world/item/ItemStack; 与 net.minecraft.world.MenuProvider 同签名 default（unrelated defaults），丢后到侧
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.neoforged.neoforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
-[RET_CLASH] net.neoforged.neoforge.items.wrapper.CombinedInvWrapper.extractItem(IIZ)Lnet/minecraft/world/item/ItemStack; vs net.minecraftforge.items.IItemHandler.extractItem(int,int,boolean,)（返回类型冲突 ItemStack/Object，删子类版继承祖先面）
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.inventory.InventoryHolder.getX()D 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.inventory.InventoryHolder.getY()D 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
 [IFACE_CLASH] org.bukkit.entity.HumanEntity 的接口 org.bukkit.inventory.InventoryHolder.getZ()D 与 org.bukkit.entity.Player 同签名 default（unrelated defaults），丢后到侧
@@ -2491,4 +2575,14 @@
 [RET_CLASH] org.bukkit.entity.HumanEntity.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.LivingEntity.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
 [RET_CLASH] org.bukkit.entity.Mob.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141937_()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getMinBuildHeight()I 与 net.minecraft.world.level.LevelAccessor 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_6425_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getFluidState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/material/FluidState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_141928_()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_8055_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.getHeight()I 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
+[IFACE_CLASH] net.minecraft.world.level.WorldGenLevel 的接口 net.minecraft.world.level.ServerLevelAccessor.m_7702_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity; 与 net.minecraft.world.level.BlockGetter 同签名 default（unrelated defaults），丢后到侧
 [RET_CLASH] org.bukkit.entity.ThrownPotion.getWorld()Lorg/bukkit/World; vs org.bukkit.entity.Entity.getWorld()（返回类型冲突 World/Object，删子类版继承祖先面）

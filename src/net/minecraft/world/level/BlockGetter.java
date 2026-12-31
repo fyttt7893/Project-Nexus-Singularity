@@ -21,6 +21,11 @@ public interface BlockGetter {
         return null;
     }
 
+    default int getHeight() {
+        BehaviorProbe.record("net.minecraft.world.level.BlockGetter.getHeight", "getHeight()");
+        return 0;
+    }
+
     default int getMaxLightLevel() {
         BehaviorProbe.record("net.minecraft.world.level.BlockGetter.getMaxLightLevel", "getMaxLightLevel()");
         return 0;
@@ -29,6 +34,11 @@ public interface BlockGetter {
     default boolean isOutsideBuildHeight(int p0) {
         BehaviorProbe.record("net.minecraft.world.level.BlockGetter.isOutsideBuildHeight", "isOutsideBuildHeight(int)");
         return false;
+    }
+
+    default int m_141928_() {
+        BehaviorProbe.record("net.minecraft.world.level.BlockGetter.m_141928_", "m_141928_()");
+        return 0;
     }
 
     default net.minecraft.world.phys.BlockHitResult m_45547_(net.minecraft.world.level.ClipContext p0) {
