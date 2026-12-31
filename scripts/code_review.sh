@@ -238,9 +238,21 @@ gate6_inheritance() {
     note_fail
     return 0
   fi
-  if [ ! -f build/inheritance-map.properties ]; then
+  # T3-A 产物双写：build/（沙箱异步清理风险）+ docs/inheritance/（入库持久）——
+  # 门禁优先读 docs/ 副本，回退 build/
+  local MAP=build/inheritance-map.properties
+  if [ ! -f "$MAP" ] && [ -f docs/inheritance/inheritance-map.properties ]; then
+    MAP=docs/inheritance/inheritance-map.properties
+    # 同步 gaps/stats 路径（checker 默认 build/——传参）
+    if [ ! -f build/inheritance-gaps.txt ] && [ -f docs/inheritance/inheritance-gaps.txt ]; then
+      mkdir -p build
+      cp docs/inheritance/inheritance-gaps.txt docs/inheritance/inheritance-stats.txt build/ 2>/dev/null
+    fi
+    cp "$MAP" build/inheritance-map.properties
+  fi
+  if [ ! -f "$MAP" ]; then
     GATE6_SKIPPED=1
-    echo "[6/6] SKIP — build/inheritance-map.properties 不存在（T3-A 继承链生成未落地/未重生成；落地后本门禁自动生效）"
+    echo "[6/6] SKIP — 继承 map 不存在（build/ 与 docs/inheritance/ 均无；T3-A 继承链未重生成）"
     return 0
   fi
   local out rc=0

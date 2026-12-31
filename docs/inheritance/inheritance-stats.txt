@@ -1,15 +1,21 @@
 {
  "generated_by": "tools/StubGenerator v9.1 inheritance face",
- "classes": 2299,
- "extends": 1464,
- "implements": 581,
- "gaps": 1937,
+ "classes": 2180,
+ "extends": 1379,
+ "implements": 666,
+ "gaps": 2490,
  "gap_categories": {
+  "CYCLE": 80,
+  "CYCLE-IFACE": 14,
+  "ENUM_SUPER": 2,
   "ENUM_TARGET": 13,
-  "HANDWRITTEN_IFACE": 57,
-  "HANDWRITTEN_SUPER": 1859,
+  "HANDWRITTEN_IFACE": 46,
+  "HANDWRITTEN_SUPER": 392,
+  "IFACE_CLASH": 234,
+  "IFACE_FORM": 209,
   "INHERIT_EXCLUDE": 7,
-  "SUPER_CONFLICT": 1
+  "RET_CLASH": 24,
+  "SUPER_CONFLICT": 1469
  },
  "evidence": {
   "class_need_pairs": 3283,
@@ -21,18 +27,18 @@
   "drop_enum_x": 61,
   "valid_class": 66563,
   "valid_iface": 27860,
-  "chain_merged": 0,
-  "satisfied_declared": 2076,
-  "cycle_dropped": 0
+  "chain_merged": 51,
+  "satisfied_declared": 47,
+  "cycle_dropped": 94
  },
  "conflict_resolution": {
-  "drop_methods": 10,
-  "drop_fields": 0,
-  "forced_overrides": 0,
-  "ctor_super": 2
+  "drop_methods": 3134,
+  "drop_fields": 2,
+  "forced_overrides": 674,
+  "ctor_super": 11
  },
  "emitted": {
-  "extends_edges": 15,
-  "classes_with_ifaces": 25
+  "extends_edges": 1340,
+  "classes_with_ifaces": 1866
  }
 }
