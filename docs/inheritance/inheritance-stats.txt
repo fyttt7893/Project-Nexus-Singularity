@@ -1,0 +1,38 @@
+{
+ "generated_by": "tools/StubGenerator v9.1 inheritance face",
+ "classes": 2299,
+ "extends": 1464,
+ "implements": 581,
+ "gaps": 1937,
+ "gap_categories": {
+  "ENUM_TARGET": 13,
+  "HANDWRITTEN_IFACE": 57,
+  "HANDWRITTEN_SUPER": 1859,
+  "INHERIT_EXCLUDE": 7,
+  "SUPER_CONFLICT": 1
+ },
+ "evidence": {
+  "class_need_pairs": 3283,
+  "iface_need_pairs": 750,
+  "raw_records": 121693,
+  "raw_distinct_owners": 8911,
+  "drop_no_stub_ancestor": 1543,
+  "drop_trivial": 27209,
+  "drop_enum_x": 61,
+  "valid_class": 66563,
+  "valid_iface": 27860,
+  "chain_merged": 0,
+  "satisfied_declared": 2076,
+  "cycle_dropped": 0
+ },
+ "conflict_resolution": {
+  "drop_methods": 10,
+  "drop_fields": 0,
+  "forced_overrides": 0,
+  "ctor_super": 2
+ },
+ "emitted": {
+  "extends_edges": 15,
+  "classes_with_ifaces": 25
+ }
+}
