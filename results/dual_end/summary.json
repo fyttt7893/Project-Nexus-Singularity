@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T13:56:31+00:00",
+ "generatedAt": "2026-12-31T16:43:49+00:00",
  "hosts": 5,
  "hostList": [
   "1.16.5",
@@ -10,12 +10,13 @@
  ],
  "slotsPerHost": 16,
  "totalMods": 80,
- "dualOk": 25,
- "serverOnly": 0,
+ "dualOk": 30,
+ "serverOnly": 5,
  "clientFail": 0,
  "jointCounts": {
-  "BOTH_FAIL": 55,
-  "DUAL_OK": 25
+  "BOTH_FAIL": 45,
+  "DUAL_OK": 30,
+  "SERVER_ONLY": 5
  },
  "baseVersionAsserts": {
   "1.16.5": {
@@ -47,10 +48,11 @@
  "perHost": {
   "1.16.5": {
    "jointCounts": {
-    "BOTH_FAIL": 11,
-    "DUAL_OK": 5
+    "BOTH_FAIL": 9,
+    "DUAL_OK": 6,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.3125,
+   "dualOkRate": 0.375,
    "hostVerdict": "HOST_OK",
    "serverDone": true,
    "roundSummary": true,
@@ -58,10 +60,11 @@
   },
   "1.18.2": {
    "jointCounts": {
-    "BOTH_FAIL": 11,
-    "DUAL_OK": 5
+    "BOTH_FAIL": 9,
+    "DUAL_OK": 6,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.3125,
+   "dualOkRate": 0.375,
    "hostVerdict": "HOST_OK",
    "serverDone": true,
    "roundSummary": true,
@@ -69,10 +72,11 @@
   },
   "1.20.4": {
    "jointCounts": {
-    "BOTH_FAIL": 11,
-    "DUAL_OK": 5
+    "BOTH_FAIL": 9,
+    "DUAL_OK": 6,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.3125,
+   "dualOkRate": 0.375,
    "hostVerdict": "HOST_OK",
    "serverDone": true,
    "roundSummary": true,
@@ -80,10 +84,11 @@
   },
   "1.21.1": {
    "jointCounts": {
-    "BOTH_FAIL": 11,
-    "DUAL_OK": 5
+    "BOTH_FAIL": 9,
+    "DUAL_OK": 6,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.3125,
+   "dualOkRate": 0.375,
    "hostVerdict": "HOST_OK",
    "serverDone": true,
    "roundSummary": true,
@@ -91,10 +96,11 @@
   },
   "24w06a": {
    "jointCounts": {
-    "BOTH_FAIL": 11,
-    "DUAL_OK": 5
+    "BOTH_FAIL": 9,
+    "DUAL_OK": 6,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.3125,
+   "dualOkRate": 0.375,
    "hostVerdict": "HOST_OK",
    "serverDone": true,
    "roundSummary": true,
@@ -103,13 +109,13 @@
  },
  "verdictDistribution": {
   "server": {
-   "FAILED_DIAGNOSED": 55,
-   "NEXUS_LOADED": 15,
+   "FAILED_DIAGNOSED": 45,
+   "NEXUS_LOADED": 25,
    "RECOGNIZED_ISOLATED": 10
   },
   "client": {
-   "ISOLATED_PROBED": 55,
-   "NEXUS_LOADED": 15,
+   "ISOLATED_PROBED": 50,
+   "NEXUS_LOADED": 20,
    "RECOGNIZED_ISOLATED": 10
   }
  }

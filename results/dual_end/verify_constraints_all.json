@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31 14:39:39",
+ "generatedAt": "2026-12-31 16:43:54",
  "generator": "scripts/extract_verify_constraints.py",
  "input": {
   "server_glob": "results/dual_end/work/*/nexus-report.json",
@@ -12,131 +12,9 @@
    "24w06a"
   ]
  },
- "row_count": 15,
- "pair_count": 3,
+ "row_count": 8,
+ "pair_count": 4,
  "rows": [
-  {
-   "value_type": "com/blamejared/clumps/entities/EntityXPOrbBig",
-   "expected_type": "net/minecraft/entity/Entity",
-   "mod": "Clumps-6.0.0.28.jar",
-   "host": "1.16.5",
-   "site": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161",
-   "occurrences": 2,
-   "sides": [
-    "client",
-    "server"
-   ],
-   "slots": [
-    "01"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5/client/01/client-harness-report.json",
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5/nexus-report.json"
-   ],
-   "mod_id": "clumps",
-   "frame_kind": "stack",
-   "frame_index": 1,
-   "method": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V",
-   "bci": 161,
-   "form": "Bad type on operand stack",
-   "fallback": false
-  },
-  {
-   "value_type": "com/blamejared/clumps/entities/EntityXPOrbBig",
-   "expected_type": "net/minecraft/entity/Entity",
-   "mod": "Clumps-6.0.0.28.jar",
-   "host": "1.18.2",
-   "site": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "01"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.18.2/client/01/client-harness-report.json"
-   ],
-   "mod_id": "clumps",
-   "frame_kind": "stack",
-   "frame_index": 1,
-   "method": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V",
-   "bci": 161,
-   "form": "Bad type on operand stack",
-   "fallback": false
-  },
-  {
-   "value_type": "com/blamejared/clumps/entities/EntityXPOrbBig",
-   "expected_type": "net/minecraft/entity/Entity",
-   "mod": "Clumps-6.0.0.28.jar",
-   "host": "1.20.4",
-   "site": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "01"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.20.4/client/01/client-harness-report.json"
-   ],
-   "mod_id": "clumps",
-   "frame_kind": "stack",
-   "frame_index": 1,
-   "method": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V",
-   "bci": 161,
-   "form": "Bad type on operand stack",
-   "fallback": false
-  },
-  {
-   "value_type": "com/blamejared/clumps/entities/EntityXPOrbBig",
-   "expected_type": "net/minecraft/entity/Entity",
-   "mod": "Clumps-6.0.0.28.jar",
-   "host": "1.21.1",
-   "site": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "01"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.21.1/client/01/client-harness-report.json"
-   ],
-   "mod_id": "clumps",
-   "frame_kind": "stack",
-   "frame_index": 1,
-   "method": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V",
-   "bci": 161,
-   "form": "Bad type on operand stack",
-   "fallback": false
-  },
-  {
-   "value_type": "com/blamejared/clumps/entities/EntityXPOrbBig",
-   "expected_type": "net/minecraft/entity/Entity",
-   "mod": "Clumps-6.0.0.28.jar",
-   "host": "24w06a",
-   "site": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "01"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/24w06a/client/01/client-harness-report.json"
-   ],
-   "mod_id": "clumps",
-   "frame_kind": "stack",
-   "frame_index": 1,
-   "method": "com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V",
-   "bci": 161,
-   "form": "Bad type on operand stack",
-   "fallback": false
-  },
   {
    "value_type": "mekanism/common/ReloadListener",
    "expected_type": "net/minecraft/server/packs/resources/PreparableReloadListener",
@@ -258,124 +136,68 @@
    "fallback": false
   },
   {
-   "value_type": "net/minecraft/block/FlowingFluidBlock",
-   "expected_type": "net/minecraft/block/Block",
-   "mod": "TConstruct-1.16.5-3.3.4.335.jar",
-   "host": "1.16.5",
-   "site": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862",
-   "occurrences": 2,
+   "value_type": "mekanism/common/item/predicate/FullCanteenItemPredicate",
+   "expected_type": "ca",
+   "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+   "host": "1.20.4",
+   "site": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lca; @3",
+   "occurrences": 1,
    "sides": [
-    "client",
     "server"
    ],
-   "slots": [
-    "13"
-   ],
+   "slots": [],
    "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5/client/13/client-harness-report.json",
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5/nexus-report.json"
+    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.20.4/nexus-report.json"
    ],
-   "mod_id": "tconstruct",
+   "mod_id": "mekanism",
    "frame_kind": "stack",
    "frame_index": 0,
-   "method": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block;",
-   "bci": 862,
+   "method": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lca;",
+   "bci": 3,
    "form": "Bad return type",
    "fallback": false
   },
   {
-   "value_type": "net/minecraft/block/FlowingFluidBlock",
-   "expected_type": "net/minecraft/block/Block",
-   "mod": "TConstruct-1.16.5-3.3.4.335.jar",
-   "host": "1.18.2",
-   "site": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "13"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.18.2/client/13/client-harness-report.json"
-   ],
-   "mod_id": "tconstruct",
-   "frame_kind": "stack",
-   "frame_index": 0,
-   "method": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block;",
-   "bci": 862,
-   "form": "Bad return type",
-   "fallback": false
-  },
-  {
-   "value_type": "net/minecraft/block/FlowingFluidBlock",
-   "expected_type": "net/minecraft/block/Block",
-   "mod": "TConstruct-1.16.5-3.3.4.335.jar",
-   "host": "1.20.4",
-   "site": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "13"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.20.4/client/13/client-harness-report.json"
-   ],
-   "mod_id": "tconstruct",
-   "frame_kind": "stack",
-   "frame_index": 0,
-   "method": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block;",
-   "bci": 862,
-   "form": "Bad return type",
-   "fallback": false
-  },
-  {
-   "value_type": "net/minecraft/block/FlowingFluidBlock",
-   "expected_type": "net/minecraft/block/Block",
-   "mod": "TConstruct-1.16.5-3.3.4.335.jar",
-   "host": "1.21.1",
-   "site": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862",
-   "occurrences": 1,
-   "sides": [
-    "client"
-   ],
-   "slots": [
-    "13"
-   ],
-   "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.21.1/client/13/client-harness-report.json"
-   ],
-   "mod_id": "tconstruct",
-   "frame_kind": "stack",
-   "frame_index": 0,
-   "method": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block;",
-   "bci": 862,
-   "form": "Bad return type",
-   "fallback": false
-  },
-  {
-   "value_type": "net/minecraft/block/FlowingFluidBlock",
-   "expected_type": "net/minecraft/block/Block",
-   "mod": "TConstruct-1.16.5-3.3.4.335.jar",
+   "value_type": "mekanism/common/item/predicate/FullCanteenItemPredicate",
+   "expected_type": "cc",
+   "mod": "Mekanism-1.20.1-10.4.16.80.jar",
    "host": "24w06a",
-   "site": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862",
+   "site": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcc; @3",
    "occurrences": 1,
    "sides": [
-    "client"
+    "server"
    ],
-   "slots": [
-    "13"
-   ],
+   "slots": [],
    "sources": [
-    "/home/z/my-project/nexus-baseline/results/dual_end/work/24w06a/client/13/client-harness-report.json"
+    "/home/z/my-project/nexus-baseline/results/dual_end/work/24w06a/nexus-report.json"
    ],
-   "mod_id": "tconstruct",
+   "mod_id": "mekanism",
    "frame_kind": "stack",
    "frame_index": 0,
-   "method": "slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block;",
-   "bci": 862,
+   "method": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcc;",
+   "bci": 3,
+   "form": "Bad return type",
+   "fallback": false
+  },
+  {
+   "value_type": "mekanism/common/item/predicate/FullCanteenItemPredicate",
+   "expected_type": "cs",
+   "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+   "host": "1.21.1",
+   "site": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcs; @3",
+   "occurrences": 1,
+   "sides": [
+    "server"
+   ],
+   "slots": [],
+   "sources": [
+    "/home/z/my-project/nexus-baseline/results/dual_end/work/1.21.1/nexus-report.json"
+   ],
+   "mod_id": "mekanism",
+   "frame_kind": "stack",
+   "frame_index": 0,
+   "method": "mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcs;",
+   "bci": 3,
    "form": "Bad return type",
    "fallback": false
   }

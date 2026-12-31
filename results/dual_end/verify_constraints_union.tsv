@@ -1,29 +1,46 @@
 value_type	expected_type	mod	host	site	source
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	balm-neoforge-1.21.1-21.0.68.jar	1.16.5		manual_nonforge
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	balm-neoforge-1.21.1-21.0.68.jar	1.18.2		manual_nonforge
+aam	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	24w06a		manual_nonforge
 abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	balm-neoforge-1.21.1-21.0.68.jar	1.21.1		manual_nonforge
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	balm-neoforge-1.21.1-21.0.68.jar	24w06a		manual_nonforge
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.16.5		manual_nonforge
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.18.2		manual_nonforge
 abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.21.1		manual_nonforge
-abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	24w06a		manual_nonforge
-com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.16.5	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161	auto
-com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.18.2	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161	auto
-com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.20.4	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161	auto
-com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.21.1	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161	auto
-com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	24w06a	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161	auto
+com.blamejared.clumps.entities.EntityXPOrbBig	net.minecraft.entity.Entity	Clumps(1.16.5)	1.16.5		manual_forge
+com.blamejared.clumps.entities.EntityXPOrbBig	net.minecraft.entity.Entity	Clumps(1.16.5)	1.18.2		manual_forge
+com.blamejared.clumps.entities.EntityXPOrbBig	net.minecraft.entity.Entity	Clumps(1.16.5)	1.20.4		manual_forge
+com.blamejared.clumps.entities.EntityXPOrbBig	net.minecraft.entity.Entity	Clumps(1.16.5)	1.21.1		manual_forge
+com.blamejared.clumps.entities.EntityXPOrbBig	net.minecraft.entity.Entity	Clumps(1.16.5)	24w06a		manual_forge
+hc$a	net/minecraft/class_7225$class_7874	fabric-carpet-1.20-1.4.112+v230608.jar	1.18.2		manual_nonforge
+mekanism.common.ReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.16.5		manual_forge
+mekanism.common.ReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.18.2		manual_forge
+mekanism.common.ReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.20.4		manual_forge
+mekanism.common.ReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.21.1		manual_forge
+mekanism.common.ReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	24w06a		manual_forge
 mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.16.5	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5	auto
 mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.18.2	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5	auto
 mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.20.4	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5	auto
 mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.21.1	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5	auto
 mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	24w06a	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5	auto
-net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.16.5	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862	auto
-net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.18.2	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862	auto
-net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.20.4	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862	auto
-net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.21.1	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862	auto
-net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	24w06a	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862	auto
+mekanism/common/item/predicate/FullCanteenItemPredicate	ca	Mekanism-1.20.1-10.4.16.80.jar	1.20.4	mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lca; @3	auto
+mekanism/common/item/predicate/FullCanteenItemPredicate	cc	Mekanism-1.20.1-10.4.16.80.jar	24w06a	mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcc; @3	auto
+mekanism/common/item/predicate/FullCanteenItemPredicate	cs	Mekanism-1.20.1-10.4.16.80.jar	1.21.1	mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcs; @3	auto
+net.minecraft.block.FlowingFluidBlock	net.minecraft.block.Block	TinkersConstruct(1.16.5)	1.16.5		manual_forge
+net.minecraft.block.FlowingFluidBlock	net.minecraft.block.Block	TinkersConstruct(1.16.5)	1.18.2		manual_forge
+net.minecraft.block.FlowingFluidBlock	net.minecraft.block.Block	TinkersConstruct(1.16.5)	1.20.4		manual_forge
+net.minecraft.block.FlowingFluidBlock	net.minecraft.block.Block	TinkersConstruct(1.16.5)	1.21.1		manual_forge
+net.minecraft.block.FlowingFluidBlock	net.minecraft.block.Block	TinkersConstruct(1.16.5)	24w06a		manual_forge
+net.minecraft.entity.item.ExperienceOrbEntity	net.minecraft.entity.Entity	Clumps(1.16.5)	1.16.5		manual_forge
+net.minecraft.entity.item.ExperienceOrbEntity	net.minecraft.entity.Entity	Clumps(1.16.5)	1.18.2		manual_forge
+net.minecraft.entity.item.ExperienceOrbEntity	net.minecraft.entity.Entity	Clumps(1.16.5)	1.20.4		manual_forge
+net.minecraft.entity.item.ExperienceOrbEntity	net.minecraft.entity.Entity	Clumps(1.16.5)	1.21.1		manual_forge
+net.minecraft.entity.item.ExperienceOrbEntity	net.minecraft.entity.Entity	Clumps(1.16.5)	24w06a		manual_forge
+net.minecraft.server.packs.resources.ResourceManagerReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.16.5		manual_forge
+net.minecraft.server.packs.resources.ResourceManagerReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.18.2		manual_forge
+net.minecraft.server.packs.resources.ResourceManagerReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.20.4		manual_forge
+net.minecraft.server.packs.resources.ResourceManagerReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	1.21.1		manual_forge
+net.minecraft.server.packs.resources.ResourceManagerReloadListener	net.minecraft.server.packs.resources.PreparableReloadListener	Mekanism(1.20.1)	24w06a		manual_forge
+net/minecraft/class_5455$class_6890	net/minecraft/class_7225$class_7874	fabric-carpet-1.20-1.4.112+v230608.jar	1.16.5		manual_nonforge
 net/minecraft/class_6575	net/minecraft/class_5819	c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar	1.16.5		manual_nonforge
+net/minecraft/core/Holder$Reference	net/minecraft/core/Holder	waystones-neoforge-1.21.1-21.1.48.jar	1.16.5		manual_nonforge
 net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.16.5		manual_nonforge
 net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.18.2		manual_nonforge
 net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.21.1		manual_nonforge
 net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	24w06a		manual_nonforge
+rf	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.18.2		manual_nonforge

@@ -69,3 +69,10 @@ python3 tools/ast_analyzer.py src && python3 tools/stub_eraser.py && python3 too
 - 方案：T3-A（opus）数据流约束提取（ASM Analyzer 传播引用类型）+ 链式求解（classNeeds 上推合并 + SCC 去环）+ 生成面 emit extends/implements + 方法/字段/构造器冲突消解
 - 派发：T3-A..O 共 13 并行子代理（A 核心继承链；B 配置行为化；C/D 生态基线；E Meta 行为化；F GUI 回归；G 版本自测；H 历史加载器；I 审查门禁；L DropIn；M Mixin；N 运行时证据提取器；O TSRG2）
 - 主代理独占：全量重生成 + build + 双端真测 + commit/push
+
+## T3 继承链落地战果（2026-12-31 16:43，f50d582 → 双端重跑）
+- 继承链注入 2180 类（7 类深层个案自动回退）；三真值约束全命中
+- BOTH_FAIL: 55 → 45；DUAL_OK: 25 → 30；五宿主 HOST_OK + BASE-VERSION 全准
+- 家族变化：NCNFE 24→0（根除）；ICCE 1→0；Clumps 全五宿主修复（VE 主靶根除）；SRParasites 全五宿主修复
+- 新暴露：NSME 11→15、NSFE 1→5、ITE 16→22、VE 2→3（继承链通过后 mod 走深撞 SRG 成员映射/跨版本形变层）
+- 下一迭代：T3-P SRG 成员映射运行时生效链路（T3-O 静态修复已入库但运行时 TranslationEngine 集成待查）+ ITE 根因再细分
