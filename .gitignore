@@ -48,3 +48,6 @@ modpacks/*/
 data/fetch.lock
 data/fetch.pid
 data/fetch_plugins.pid
+
+# v9.1: 双端 stage 运行时重建产物（JSON 报告保留为证据）
+results/dual_end/work/

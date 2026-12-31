@@ -1,0 +1,116 @@
+{
+ "generatedAt": "2026-12-31T13:56:31+00:00",
+ "hosts": 5,
+ "hostList": [
+  "1.16.5",
+  "1.18.2",
+  "1.20.4",
+  "1.21.1",
+  "24w06a"
+ ],
+ "slotsPerHost": 16,
+ "totalMods": 80,
+ "dualOk": 25,
+ "serverOnly": 0,
+ "clientFail": 0,
+ "jointCounts": {
+  "BOTH_FAIL": 55,
+  "DUAL_OK": 25
+ },
+ "baseVersionAsserts": {
+  "1.16.5": {
+   "expected": "1.16.5",
+   "detected": "1.16.5",
+   "ok": true
+  },
+  "1.18.2": {
+   "expected": "1.18.2",
+   "detected": "1.18.2",
+   "ok": true
+  },
+  "1.20.4": {
+   "expected": "1.20.4",
+   "detected": "1.20.4",
+   "ok": true
+  },
+  "1.21.1": {
+   "expected": "1.21.1",
+   "detected": "1.21.1",
+   "ok": true
+  },
+  "24w06a": {
+   "expected": "24w06a",
+   "detected": "24w06a",
+   "ok": true
+  }
+ },
+ "perHost": {
+  "1.16.5": {
+   "jointCounts": {
+    "BOTH_FAIL": 11,
+    "DUAL_OK": 5
+   },
+   "dualOkRate": 0.3125,
+   "hostVerdict": "HOST_OK",
+   "serverDone": true,
+   "roundSummary": true,
+   "baseVersion": "1.16.5"
+  },
+  "1.18.2": {
+   "jointCounts": {
+    "BOTH_FAIL": 11,
+    "DUAL_OK": 5
+   },
+   "dualOkRate": 0.3125,
+   "hostVerdict": "HOST_OK",
+   "serverDone": true,
+   "roundSummary": true,
+   "baseVersion": "1.18.2"
+  },
+  "1.20.4": {
+   "jointCounts": {
+    "BOTH_FAIL": 11,
+    "DUAL_OK": 5
+   },
+   "dualOkRate": 0.3125,
+   "hostVerdict": "HOST_OK",
+   "serverDone": true,
+   "roundSummary": true,
+   "baseVersion": "1.20.4"
+  },
+  "1.21.1": {
+   "jointCounts": {
+    "BOTH_FAIL": 11,
+    "DUAL_OK": 5
+   },
+   "dualOkRate": 0.3125,
+   "hostVerdict": "HOST_OK",
+   "serverDone": true,
+   "roundSummary": true,
+   "baseVersion": "1.21.1"
+  },
+  "24w06a": {
+   "jointCounts": {
+    "BOTH_FAIL": 11,
+    "DUAL_OK": 5
+   },
+   "dualOkRate": 0.3125,
+   "hostVerdict": "HOST_OK",
+   "serverDone": true,
+   "roundSummary": true,
+   "baseVersion": "24w06a"
+  }
+ },
+ "verdictDistribution": {
+  "server": {
+   "FAILED_DIAGNOSED": 55,
+   "NEXUS_LOADED": 15,
+   "RECOGNIZED_ISOLATED": 10
+  },
+  "client": {
+   "ISOLATED_PROBED": 55,
+   "NEXUS_LOADED": 15,
+   "RECOGNIZED_ISOLATED": 10
+  }
+ }
+}

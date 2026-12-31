@@ -228,6 +228,17 @@ PY
     && echo "   mappings linked: $MAP_SRC" \
     || echo "   mappings 缺失: $MAP_SRC（跨版本转译降级，继续）"
 
+  # v9.1 根因修复（主代理）：内核在 $nexus.home/dist/lib/nexus-api.jar 定位 API 下沉面
+  # （NexusKernel.resolveHome -> home.resolve("dist").resolve("lib")...）。stage 隔离
+  # 设计（T2-L，为 VersionDetector L5 隔离证据）此前缺 dist/ -> bays 全量 net.minecraft
+  # CNFE（55 槽 BOTH_FAIL 的家族根因，1.16.5 实测：not in own jars, kernel chain, or
+  # host loader）。软链 dist 进 stage：版本检测隔离性保留（version.json 在 stage 根，
+  # dist 符号链接仅补内核基建），装载面完整。
+  if [ ! -e "$STAGE/dist" ]; then
+    ln -sfn "$ROOT/dist" "$STAGE/dist"
+    echo "   dist/ linked into stage (kernel api face + lib jars)"
+  fi
+
   # 启动真实服务端 JVM（参数逐字取自 master_test_runner_v8.sh [4/8]；cwd=stage/server；
   # 注意：-Dnexus.home 必须绝对路径——内核 Paths.get(prop).toAbsolutePath() 以
   # JVM cwd 为基准，相对路径会被错误解析到 cwd 之下）

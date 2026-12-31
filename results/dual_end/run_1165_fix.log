@@ -1,0 +1,98 @@
+===== NEXUS 双端联合测试 RUNNER (T2-L dual_end) =====
+root:   /home/z/my-project/nexus-baseline
+jdk:    /home/z/my-project/tools/jdk21 (openjdk version "21.0.5" 2024-10-15 LTS)
+hosts:  1.16.5 | slots/host=16 | client-host=1.20.4 | dry-run=0
+start:  2026-12-31T13:55:49Z
+-- [0/3] 计划构建 + 资产就位校验（dual_end_plan.py）
+===== NEXUS 双端联合测试计划（T2-L dual_end） =====
+root: /home/z/my-project/nexus-baseline
+hosts(1): 1.16.5
+slots/host: 16 | modset source: quota:round_v4_01.json (前 16 槽) | mods: 16
+client harness host: 1.20.4（真实 client.jar，launcher mainClass 不可混淆）
+
+-- 资产就位（硬性）
+  version-manifest : data/version_manifest.json
+  server jar 1.16.5 : versions/1.16.5/server-1.16.5.jar [OK sha1-OK]
+  loader jar       : dist/nexus-loader.jar
+  client jar       : versions/1.20.4/client-1.20.4.jar
+-- 模组集（16 项，双端同集）
+  [01] Clumps-6.0.0.28.jar                            forge    1.16.5   -> stage/mods    OK sha1-OK
+  [02] spark-1.10.37-forge.jar                        forge    1.19.2   -> stage/mods    OK sha1-OK
+  [03] Clumps-forge-1.20.1-12.0.0.4.jar               forge    1.20.1   -> stage/mods    OK sha1-OK
+  [04] spark-1.10.58-forge.jar                        forge    1.20.4   -> stage/mods    OK sha1-OK
+  [05] create-1.20.1-6.0.8.jar                        forge    1.20.1   -> stage/mods    OK sha1-OK
+  [06] MITE-1.6.4-R196-dropin.jar                     forge    1.6.4    -> stage/mods    OK sha1-OK
+  [07] BTWMod4-B0000003-dropin.jar                    forge    1.5.2    -> stage/mods    OK sha1-OK
+  [08] PortalGun-1.10.2-6.0.1-fix-1.jar               forge    1.10.2   -> stage/mods    OK sha1-OK
+  [09] PortalGun-1.12.2-7.1.0.jar                     forge    1.12.2   -> stage/mods    OK sha1-OK
+  [10] Morph-1.12.2-7.2.1.jar                         forge    1.12.2   -> stage/mods    OK sha1-OK
+  [11] Morph-1.16.5-10.2.1.jar                        forge    1.16.5   -> stage/mods    OK sha1-OK
+  [12] SRParasites-1.12.2v1.9.21.jar                  forge    1.12.2   -> stage/mods    OK sha1-OK
+  [13] TConstruct-1.16.5-3.3.4.335.jar                forge    1.16.5   -> stage/mods    OK sha1-OK
+  [14] Mekanism-1.20.1-10.4.16.80.jar                 forge    1.20.1   -> stage/mods    OK sha1-OK
+  [15] waystones-forge-1.20.1-14.1.21.jar             forge    1.20.1   -> stage/mods    OK sha1-OK
+  [16] jei-1.20.1-forge-15.75.0.244.jar               forge    1.20.1   -> stage/mods    OK sha1-OK
+-- 每宿主槽位计划
+  host 1.16.5 : server=versions/1.16.5/server-1.16.5.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+
+资产齐备：dry-run PASS（未启动任何游戏进程）
+   资产门禁: PASS
+
+===== HOST 1/1: 1.16.5 =====
+   stage: /home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5
+modset staged: 16 files -> /home/z/my-project/nexus-baseline/results/dual_end/work/1.16.5/{mods,plugins}
+   mappings linked: data/mappings/1.16.5_server_mappings.txt
+   dist/ linked into stage (kernel api face + lib jars)
+   服务端 JVM 已启动 (pid 12588)
+   服务端 Done (~36s)，等待 NEXUS-ROUND-SUMMARY ...
+   探测完成标志 NEXUS-ROUND-SUMMARY: 1 (~2s)
+   [2026-12-31 13:55:49.511Z] [RESULT] [NexusLoader] BASE-VERSION: 1.16.5 (from L4)
+   服务端已停止 (clean=1)
+   -- 客户端端（ClientHarness + 真实 client.jar: versions/1.20.4/client-1.20.4.jar）
+     [01] Clumps-6.0.0.28.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [02] spark-1.10.37-forge.jar -> NEXUS_LOADED (exit=0 env=1)
+     [03] Clumps-forge-1.20.1-12.0.0.4.jar -> NEXUS_LOADED (exit=0 env=1)
+     [04] spark-1.10.58-forge.jar -> NEXUS_LOADED (exit=0 env=1)
+     [05] create-1.20.1-6.0.8.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [06] MITE-1.6.4-R196-dropin.jar -> RECOGNIZED_ISOLATED (exit=1 env=1)
+     [07] BTWMod4-B0000003-dropin.jar -> RECOGNIZED_ISOLATED (exit=1 env=1)
+     [08] PortalGun-1.10.2-6.0.1-fix-1.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [09] PortalGun-1.12.2-7.1.0.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [10] Morph-1.12.2-7.2.1.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [11] Morph-1.16.5-10.2.1.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [12] SRParasites-1.12.2v1.9.21.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [13] TConstruct-1.16.5-3.3.4.335.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [14] Mekanism-1.20.1-10.4.16.80.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [15] waystones-forge-1.20.1-14.1.21.jar -> ISOLATED_PROBED (exit=1 env=1)
+     [16] jei-1.20.1-forge-15.75.0.244.jar -> ISOLATED_PROBED (exit=1 env=1)
+   客户端端完成: 16 mods
+host 1.16.5: HOST_OK | BASE-VERSION 1.16.5 (期望 1.16.5) assert=PASS
+  [01] Clumps-6.0.0.28.jar                            server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [02] spark-1.10.37-forge.jar                        server=NEXUS_LOADED       client=NEXUS_LOADED       -> DUAL_OK
+  [03] Clumps-forge-1.20.1-12.0.0.4.jar               server=NEXUS_LOADED       client=NEXUS_LOADED       -> DUAL_OK
+  [04] spark-1.10.58-forge.jar                        server=NEXUS_LOADED       client=NEXUS_LOADED       -> DUAL_OK
+  [05] create-1.20.1-6.0.8.jar                        server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [06] MITE-1.6.4-R196-dropin.jar                     server=RECOGNIZED_ISOLATED client=RECOGNIZED_ISOLATED -> DUAL_OK
+  [07] BTWMod4-B0000003-dropin.jar                    server=RECOGNIZED_ISOLATED client=RECOGNIZED_ISOLATED -> DUAL_OK
+  [08] PortalGun-1.10.2-6.0.1-fix-1.jar               server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [09] PortalGun-1.12.2-7.1.0.jar                     server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [10] Morph-1.12.2-7.2.1.jar                         server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [11] Morph-1.16.5-10.2.1.jar                        server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [12] SRParasites-1.12.2v1.9.21.jar                  server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [13] TConstruct-1.16.5-3.3.4.335.jar                server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [14] Mekanism-1.20.1-10.4.16.80.jar                 server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [15] waystones-forge-1.20.1-14.1.21.jar             server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+  [16] jei-1.20.1-forge-15.75.0.244.jar               server=FAILED_DIAGNOSED   client=ISOLATED_PROBED    -> BOTH_FAIL
+joint: {"BOTH_FAIL": 11, "DUAL_OK": 5}
+   host verdict: HOST_OK
+
+===== 双端联合测试汇总（results/dual_end/summary.json） =====
+hosts=5 totalMods=80 slots/host=16
+joint: {"BOTH_FAIL": 55, "DUAL_OK": 25}
+  1.16.5   HOST_OK                    BASE-VERSION 1.16.5(期望 1.16.5)=PASS dualOkRate=0.3125
+  1.18.2   HOST_OK                    BASE-VERSION 1.18.2(期望 1.18.2)=PASS dualOkRate=0.3125
+  1.20.4   HOST_OK                    BASE-VERSION 1.20.4(期望 1.20.4)=PASS dualOkRate=0.3125
+  1.21.1   HOST_OK                    BASE-VERSION 1.21.1(期望 1.21.1)=PASS dualOkRate=0.3125
+  24w06a   HOST_OK                    BASE-VERSION 24w06a(期望 24w06a)=PASS dualOkRate=0.3125
+end:    2026-12-31T13:56:31Z
+===== DUAL-END RUN COMPLETE: ALL HOSTS OK =====
