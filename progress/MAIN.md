@@ -1,40 +1,62 @@
 # NexusLoader V9.1 主代理进度（MAIN）
 
-## 当前状态（2026-12-31 会话）
-- 沙箱两次回收：V9 的 5 个本地提交全部丢失（未 push 是根因）。
-- 远端 main = b827e9f（RECOVERY_V9.md 已受保护）。
-- 本地树 = b827e9f，干净；工作 = 按 RECOVERY_V9.md §2/§3/§4 全量重放重建。
+## 里程碑战况（本会话，全部已推送 GitHub）
+| 提交 | 内容 |
+|------|------|
+| af659d1 | 波次2：12 并行子代理重建（行为级工具链/F3 GUI/版本检测/V4-07/UOE消灭/门禁/双端Harness/资产1.4GB） |
+| f584ae6 | **全量行为级面重建完成**：7433文件/28642成员/100%覆盖/0空壳/CODE REVIEW 5:5/BUILD OK/SELFTEST ALL PASS |
+| 9e044d6 | **五宿主双端验证**：全部 HOST_OK，BASE-VERSION 五宿主精确命中（1.16.5/1.18.2/1.20.4/1.21.1/24w06a） |
 
-## 波次 2（并行子代理，12 个，原子独占）
-| ID | 任务 | 独占 |
-|----|------|------|
-| T2-A | tools/behavior_upgrader.py 行为级转换器 | tools/behavior_upgrader.py（仅样本验证，不动 src） |
-| T2-B | BehaviorProbe + VersionDetector | src/nexus/runtime/、src/nexus/core/VersionDetector.java |
-| T2-C | F3 GUI 套件 | src/nexus/gui/（10 文件） |
-| T2-D | Ecosystem 历史加载器 + ModScanner | src/nexus/core/Ecosystem.java、src/nexus/scan/ModScanner.java |
-| T2-E | NexusClassLoader V4-07 修复 + EntrypointInvoker | src/nexus/load/NexusClassLoader.java、EntrypointInvoker.java |
-| T2-F | NexusKernel 委托 + nexus gui 命令 + V9SelfTest | src/nexus/core/NexusKernel.java、src/nexus/ui/NexusMenu.java、src/nexus/selftest/ |
-| T2-G | ast_analyzer / stub_eraser / coverage_checker | tools/ast_analyzer.py、stub_eraser.py、coverage_checker.py |
-| T2-H | verify_docs + code_review.sh + 三文档骨架 | tools/verify_docs.py、scripts/code_review.sh、CHANGELOG.md、ANALYSIS_REPORT.md、DOCUMENTATION.md |
-| T2-I | Bukkit/NetworkHooks/SimpleChannel UOE 消灭 | src/org/bukkit/Bukkit.java、src/net/minecraftforge/fml/network/ |
-| T2-J | build.sh [0/8] 门禁 + split me/ichun | scripts/build.sh、scripts/split-kernel-api.py |
-| T2-K | 自动恢复脚本 + 测试资产重拉（执行下载） | scripts/auto_recovery_check.sh、scripts/fetch_deps_and_assets.sh、progress/assets_inventory.json |
-| T2-L | 双端联合测试 Harness | scripts/dual_end_test_runner.sh 及其配套 |
+## 关键根因修复清单（本会话实证）
+1. PREEXISTING 污染（existsInSrc 按外层实际内容判定）→ $伴生类恢复生成
+2. 阴影命名空间过滤（shadow/|shaded/|ca/spottedleaf/）→ skinsrestorer/geyser/moonrise 污染根除
+3. 混淆视图过滤（Laa; 无斜杠类型）
+4. 连字符包名规范化（packetevents-impl）
+5. pass 8→32（深链截断）、嵌套类第三形态（域外外层点分 Map.Entry）
+6. **字面量保留**（isValid 事故：return true 被语义默认值翻转为 false → Mixin 拒启）——268 手写文件按 af659d1 还原后以保留规则重升级
+7. fluent setter（非 void setX → return this）
+8. adventure 真品化（坏 key jar 是 examination 投毒）+ legacy/logger/examination 真依赖
+9. .gitignore 锚定（未锚定 versions/ 吞了 geyser registry/mappings/versions）
+10. dual_end stage 缺 dist/ 软链 → 全量 CNFE 根除
+11. 门禁2注释感知化（SSSXXX/func_XXXX/历史UOE记述）
 
-## 波次 2 后主代理管线（按序）
-1. `python3 tools/behavior_upgrader.py --src src`（全量，幂等）
-2. `ast_analyzer → stub_eraser` 循环至 0 发现
-3. `coverage_checker` 确认 100%/empty=0
-4. 回填三文档终态指标（真实数字）
-5. `bash scripts/code_review.sh` → 5/5 PASS
-6. `JDK=/home/z/my-project/tools/jdk21 bash scripts/build.sh` → BUILD OK
-7. `java -jar dist/nexus-loader.jar --selftest` → ALL PASS
-8. **每步里程碑立即 commit + push**
+## 当前失败面（下一迭代主攻，55/80 BOTH_FAIL）
+家族分布（aggregate_dual_failures.py，报告在 results/dual_end/work/*/nexus-report.json）：
+1. **VerifyError 桥接桩缺继承链**（主攻）：StubGenerator 不 emit extends/implements
+   → mod 子类校验失败（EntityXPOrbBig not assignable to Entity @1.16.5 实证）。
+   修复方向：从宿主 jar 类层次（ClassReader 读 superName）或 legacy-stubs/ProGuard
+   mappings 提取真实 MC 继承链 → 生成面 emit extends/implements（注意接口/类形态
+   一致性：implements 进 forcedInterface，extends 需 superRefs map）。
+2. CNFE-forge旧API：$-伴生未生成（ForgeChunkManager$LoadingValidationCallback）——
+   语料引用面深度不足，同 superRefs 修复可部分覆盖
+3. NoSuchMethodError：语料未覆盖方法（ichunutil Logger.createLogger）——
+   考虑运行时动态兜底或语料扩充
+4. InvocationTargetException：Morph 构造链（待 VerifyError 修复后重评）
 
-## 测试资产状态
-- mods-pool/libs 已空；host jar/版本清单缺失；download/ 残留 16M 待盘点。
-- 目标宿主：1.16.5 / 1.18.2 / 1.20.4 / 1.21.1 / 24w06a（红线 11）。
+## 重放管线（沙箱回收后按序执行）
+```bash
+cd /home/z/my-project/nexus-baseline
+# 1) 基线构建（JDK 已在 tools/jdk21 恢复；若回收，见 scripts/auto_recovery_check.sh）
+JDK=/home/z/my-project/tools/jdk21 bash scripts/build.sh   # 含 [0/8] 审查门禁
+java -jar dist/nexus-loader.jar --selftest                 # 期望 final: ALL PASS
+# 2) 表面再生成（语料变化时）：
+javac -cp lib/asm.jar:lib/asm-tree.jar:lib/asm-commons.jar -d /tmp/sg tools/StubGenerator.java
+java -cp /tmp/sg:lib/asm.jar:lib/asm-tree.jar:lib/asm-commons.jar StubGenerator data/components dist/fixtures
+python3 tools/behavior_upgrader.py --src src
+python3 tools/ast_analyzer.py src && python3 tools/stub_eraser.py && python3 tools/ast_analyzer.py src
+# 3) 资产：bash scripts/fetch_deps_and_assets.sh（幂等）
+# 4) 多宿主双端：bash scripts/dual_end_test_runner.sh --hosts 1.16.5,1.18.2,1.20.4,1.21.1,24w06a
+# 5) 家族聚合：python3 ~/scripts/aggregate_dual_failures.py .
+# 6) 整合包：bash scripts/modpack_test_runner.sh（3/16 可得；13 CurseForge 独占）
+```
 
-## 共享契约（所有子代理一致）
-- `nexus.runtime.BehaviorProbe`：record(String,String) / granted(String) / <T> typedDefault(Class<?>) / <T> instance(Class<?>) / recordedCount() / tail(int)
-- `nexus.core.VersionDetector`：UNRESOLVED="unresolved" / detect() / diagnostics() / detectedFrom()
+## 资产状态
+- 五宿主 server jar SHA1-OK；client-1.20.4.jar OK；75 模组 + 60 插件语料 + mappings 22 件
+- 磁盘警戒：rootfs 91%——work/ 已忽略+清理；/tmp 定期清
+- dropin jar 哈希已随提取漂移校正（16 清单）
+
+## 待办（按优先级）
+1. VerifyError 家族（superRefs 继承链注入 StubGenerator）→ 重生成 + 重跑双端
+2. 每修复一轮：commit+push + 家族聚合对照
+3. modpacks 13 个 CurseForge 独占的替代源探索
+4. 1024/1024 全槽 FUNCTIONAL_VERIFIED 验收（当前 80 槽双端 + 16×64 混沌矩阵待铺）
