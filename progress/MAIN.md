@@ -91,3 +91,15 @@ python3 tools/ast_analyzer.py src && python3 tools/stub_eraser.py && python3 too
 5. **VE 3 新形态**：FullCanteenItemPredicate（Mekanism，Bad return type，跨命名空间 class_5819/RandomSource）——考虑 class_5819 与 RandomSource 的桥接统一
 6. **白名单净空后的 261 kept 面回归**：Clumps/SRParasites 十槽修复不回退（family_delta 哨兵）
 - 每步完成立即 commit+push（红线 4）；T3-A 工具链现状：javac 编译命令在 progress/T3-A.md 重放节
+
+## T3-Q 首战果（2026-12-31 17:25，ba39a46a）
+- mezzdev Configs.forMod NPE 根除：手写静态工厂（共享单例 + RegistrationImpl + SchemaBuilderImpl + proxy() 动态代理链兜底）+ 终清保护
+- jei 槽失败转移：NPE → NoSuchMethodError newEventChannel(ahg,...)（跨命名空间签名层——1.16 混淆视图漏进 forge 桩 winner 签名的疑点：obfuscatedView 过滤在 visitMethodInsn 有，ctorRefs/descTypeRefs 路径待查）
+- BOTH_FAIL 维持 45（逐步走深模式：继承链→NPE→SRG 成员映射）
+- BUILD OK / REVIEW 6:6 / SELFTEST ALL PASS / push=ba39a46a
+
+## T3-Q 剩余（下轮续接，按序）
+1. newEventChannel(ahg) 跨命名空间签名污染：grep methodRefs 收集路径（ctorRefs/descTypeRefs/visitMethodInsn 三处过滤一致性）；ForgeSrgRemapper 运行时链（NexusKernel:704 调用点日志）
+2. 依赖 stage（balm/waystones 槽）
+3. NSME 15+NSFE 5+ITE 22 家族（SRG 运行时链路）
+4. VE 3（Mekanism FullCanteenItemPredicate 跨命名空间 class_5819/RandomSource 桥接）
