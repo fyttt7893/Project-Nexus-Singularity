@@ -119,6 +119,7 @@ public final class ConflictResolver {
         if (persisted != null) {
             persisted.decidedBy = "persisted";
             RESOLVED.add(c);
+            PENDING.remove(c); // v9.1-t3M 修复：持久化命中不清 PENDING → 重启后同一冲突重复报告（幂等缺陷）
             NexusLogger.result("CONFLICT-RESOLVED(auto-applied persisted): " + c.fingerprint()
                     + " -> " + persisted.action + (persisted.winner == null ? ""
                             : " winner=" + persisted.winner));
@@ -223,6 +224,34 @@ public final class ConflictResolver {
         Decision d = PERSISTED.get(Type.MIXIN_TARGET + "|mixin:" + configName + "|"
                 + modId);
         return d != null && "DISABLE_MIXIN".equals(d.action);
+    }
+
+    /**
+     * v9.1-t3M 修复：按目标类的禁用判定。自动仲裁产生的持久化键是
+     * MIXIN_TARGET|mixin:&lt;target&gt;|&lt;parties&gt;（Conflict.fingerprint），
+     * 与 mixinDisabled 的 configName 键永不相交——同一 mod 的同 config 在
+     * 仲裁败诉的目标类上必须真正被禁（否则自动决策不可见）。判定：该 target
+     * 的 MIXIN_TARGET 决策 parties 含 modId 且 action=DISABLE_MIXIN 且
+     * winner != modId（胜诉方不禁自己）。
+     */
+    public static synchronized boolean mixinDisabledByTarget(String modId, String target) {
+        String prefix = Type.MIXIN_TARGET + "|mixin:" + target + "|";
+        for (Map.Entry<String, Decision> e : PERSISTED.entrySet()) {
+            if (!e.getKey().startsWith(prefix)) {
+                continue;
+            }
+            Decision d = e.getValue();
+            if (!"DISABLE_MIXIN".equals(d.action)) {
+                continue;
+            }
+            String parties = e.getKey().substring(prefix.length());
+            for (String p : parties.split(",")) {
+                if (modId.equals(p) && !modId.equals(d.winner)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /** 显式禁用一个 mixin 配置（菜单 / 交互路径），立即持久化。 */

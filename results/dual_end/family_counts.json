@@ -1,0 +1,216 @@
+{
+ "generatedAt": "2026-12-31 14:39:39",
+ "generator": "scripts/extract_verify_constraints.py",
+ "source_glob": "results/dual_end/work/*/nexus-report.json",
+ "hosts": [
+  "1.16.5",
+  "1.18.2",
+  "1.20.4",
+  "1.21.1",
+  "24w06a"
+ ],
+ "artifacts_total": 80,
+ "verdict_tally": {
+  "FAILED_DIAGNOSED": 55,
+  "NEXUS_LOADED": 15,
+  "RECOGNIZED_ISOLATED": 10
+ },
+ "failed_total": 55,
+ "families": {
+  "VERIFY_ERROR": 2,
+  "NCNFE": 24,
+  "CNFE": 0,
+  "NSME": 11,
+  "NSFE": 1,
+  "ICCE": 1,
+  "ITE": 16,
+  "OTHER": 0
+ },
+ "families_by_host": {
+  "1.16.5": {
+   "VERIFY_ERROR": 2,
+   "NCNFE": 0,
+   "CNFE": 0,
+   "NSME": 3,
+   "NSFE": 1,
+   "ICCE": 1,
+   "ITE": 4,
+   "OTHER": 0
+  },
+  "1.18.2": {
+   "VERIFY_ERROR": 0,
+   "NCNFE": 6,
+   "CNFE": 0,
+   "NSME": 2,
+   "NSFE": 0,
+   "ICCE": 0,
+   "ITE": 3,
+   "OTHER": 0
+  },
+  "1.20.4": {
+   "VERIFY_ERROR": 0,
+   "NCNFE": 6,
+   "CNFE": 0,
+   "NSME": 2,
+   "NSFE": 0,
+   "ICCE": 0,
+   "ITE": 3,
+   "OTHER": 0
+  },
+  "1.21.1": {
+   "VERIFY_ERROR": 0,
+   "NCNFE": 6,
+   "CNFE": 0,
+   "NSME": 2,
+   "NSFE": 0,
+   "ICCE": 0,
+   "ITE": 3,
+   "OTHER": 0
+  },
+  "24w06a": {
+   "VERIFY_ERROR": 0,
+   "NCNFE": 6,
+   "CNFE": 0,
+   "NSME": 2,
+   "NSFE": 0,
+   "ICCE": 0,
+   "ITE": 3,
+   "OTHER": 0
+  }
+ },
+ "families_by_mod": {
+  "Clumps-6.0.0.28.jar": {
+   "NCNFE": 4,
+   "VERIFY_ERROR": 1
+  },
+  "Mekanism-1.20.1-10.4.16.80.jar": {
+   "ITE": 1,
+   "NCNFE": 4
+  },
+  "Morph-1.12.2-7.2.1.jar": {
+   "NCNFE": 4,
+   "NSME": 1
+  },
+  "Morph-1.16.5-10.2.1.jar": {
+   "ITE": 5
+  },
+  "PortalGun-1.10.2-6.0.1-fix-1.jar": {
+   "NSME": 5
+  },
+  "PortalGun-1.12.2-7.1.0.jar": {
+   "NSME": 5
+  },
+  "SRParasites-1.12.2v1.9.21.jar": {
+   "ICCE": 1,
+   "NCNFE": 4
+  },
+  "TConstruct-1.16.5-3.3.4.335.jar": {
+   "NCNFE": 4,
+   "VERIFY_ERROR": 1
+  },
+  "create-1.20.1-6.0.8.jar": {
+   "NCNFE": 4,
+   "NSFE": 1
+  },
+  "jei-1.20.1-forge-15.75.0.244.jar": {
+   "ITE": 5
+  },
+  "waystones-forge-1.20.1-14.1.21.jar": {
+   "ITE": 5
+  }
+ },
+ "slots": {
+  "Clumps-6.0.0.28.jar|1.16.5": "VERIFY_ERROR",
+  "Mekanism-1.20.1-10.4.16.80.jar|1.16.5": "ITE",
+  "Morph-1.12.2-7.2.1.jar|1.16.5": "NSME",
+  "Morph-1.16.5-10.2.1.jar|1.16.5": "ITE",
+  "PortalGun-1.10.2-6.0.1-fix-1.jar|1.16.5": "NSME",
+  "PortalGun-1.12.2-7.1.0.jar|1.16.5": "NSME",
+  "SRParasites-1.12.2v1.9.21.jar|1.16.5": "ICCE",
+  "TConstruct-1.16.5-3.3.4.335.jar|1.16.5": "VERIFY_ERROR",
+  "create-1.20.1-6.0.8.jar|1.16.5": "NSFE",
+  "jei-1.20.1-forge-15.75.0.244.jar|1.16.5": "ITE",
+  "waystones-forge-1.20.1-14.1.21.jar|1.16.5": "ITE",
+  "Clumps-6.0.0.28.jar|1.18.2": "NCNFE",
+  "Mekanism-1.20.1-10.4.16.80.jar|1.18.2": "NCNFE",
+  "Morph-1.12.2-7.2.1.jar|1.18.2": "NCNFE",
+  "Morph-1.16.5-10.2.1.jar|1.18.2": "ITE",
+  "PortalGun-1.10.2-6.0.1-fix-1.jar|1.18.2": "NSME",
+  "PortalGun-1.12.2-7.1.0.jar|1.18.2": "NSME",
+  "SRParasites-1.12.2v1.9.21.jar|1.18.2": "NCNFE",
+  "TConstruct-1.16.5-3.3.4.335.jar|1.18.2": "NCNFE",
+  "create-1.20.1-6.0.8.jar|1.18.2": "NCNFE",
+  "jei-1.20.1-forge-15.75.0.244.jar|1.18.2": "ITE",
+  "waystones-forge-1.20.1-14.1.21.jar|1.18.2": "ITE",
+  "Clumps-6.0.0.28.jar|1.20.4": "NCNFE",
+  "Mekanism-1.20.1-10.4.16.80.jar|1.20.4": "NCNFE",
+  "Morph-1.12.2-7.2.1.jar|1.20.4": "NCNFE",
+  "Morph-1.16.5-10.2.1.jar|1.20.4": "ITE",
+  "PortalGun-1.10.2-6.0.1-fix-1.jar|1.20.4": "NSME",
+  "PortalGun-1.12.2-7.1.0.jar|1.20.4": "NSME",
+  "SRParasites-1.12.2v1.9.21.jar|1.20.4": "NCNFE",
+  "TConstruct-1.16.5-3.3.4.335.jar|1.20.4": "NCNFE",
+  "create-1.20.1-6.0.8.jar|1.20.4": "NCNFE",
+  "jei-1.20.1-forge-15.75.0.244.jar|1.20.4": "ITE",
+  "waystones-forge-1.20.1-14.1.21.jar|1.20.4": "ITE",
+  "Clumps-6.0.0.28.jar|1.21.1": "NCNFE",
+  "Mekanism-1.20.1-10.4.16.80.jar|1.21.1": "NCNFE",
+  "Morph-1.12.2-7.2.1.jar|1.21.1": "NCNFE",
+  "Morph-1.16.5-10.2.1.jar|1.21.1": "ITE",
+  "PortalGun-1.10.2-6.0.1-fix-1.jar|1.21.1": "NSME",
+  "PortalGun-1.12.2-7.1.0.jar|1.21.1": "NSME",
+  "SRParasites-1.12.2v1.9.21.jar|1.21.1": "NCNFE",
+  "TConstruct-1.16.5-3.3.4.335.jar|1.21.1": "NCNFE",
+  "create-1.20.1-6.0.8.jar|1.21.1": "NCNFE",
+  "jei-1.20.1-forge-15.75.0.244.jar|1.21.1": "ITE",
+  "waystones-forge-1.20.1-14.1.21.jar|1.21.1": "ITE",
+  "Clumps-6.0.0.28.jar|24w06a": "NCNFE",
+  "Mekanism-1.20.1-10.4.16.80.jar|24w06a": "NCNFE",
+  "Morph-1.12.2-7.2.1.jar|24w06a": "NCNFE",
+  "Morph-1.16.5-10.2.1.jar|24w06a": "ITE",
+  "PortalGun-1.10.2-6.0.1-fix-1.jar|24w06a": "NSME",
+  "PortalGun-1.12.2-7.1.0.jar|24w06a": "NSME",
+  "SRParasites-1.12.2v1.9.21.jar|24w06a": "NCNFE",
+  "TConstruct-1.16.5-3.3.4.335.jar|24w06a": "NCNFE",
+  "create-1.20.1-6.0.8.jar|24w06a": "NCNFE",
+  "jei-1.20.1-forge-15.75.0.244.jar|24w06a": "ITE",
+  "waystones-forge-1.20.1-14.1.21.jar|24w06a": "ITE"
+ },
+ "ite_root_causes": {
+  "CNFE": 10,
+  "ICCE": 5,
+  "NSME": 1
+ },
+ "missing_classes": {
+  "net.mezzdev.config.api.Configs": 5,
+  "net.blay09.mods.balm.api.Balm": 5,
+  "net.minecraft.entity.Entity": 4,
+  "net.minecraftforge.common.world.ForgeChunkManager$LoadingValidationCallback": 4,
+  "net.minecraft.command.ICommand": 4,
+  "com.dhanantry.scapeandrunparasites.util.SRPCreativeTabs": 4,
+  "net.minecraft.creativetab.CreativeTabs": 4,
+  "net.minecraftforge.client.model.generators.ModelFile": 4,
+  "net.minecraft.data.IDataProvider": 2,
+  "net.minecraft.util.IStringSerializable": 2,
+  "slimeknights.tconstruct.shared.block.SlimeType": 1,
+  "slimeknights.tconstruct.smeltery.block.component.SearedTankBlock$TankType": 1
+ },
+ "verify_error_artifacts": 2,
+ "verify_rows": 15,
+ "verify_pairs_unique": 3,
+ "client": {
+  "scanned": true,
+  "families": {
+   "VERIFY_ERROR": 15,
+   "NCNFE": 5,
+   "CNFE": 0,
+   "NSME": 15,
+   "NSFE": 0,
+   "ICCE": 5,
+   "ITE": 15,
+   "OTHER": 0
+  },
+  "failed_total": 55
+ },
+ "notes": "family=顶层异常；ITE 根因见 ite_root_causes；verify_rows/verify_pairs_unique 已含客户端探针（--no-client 可剔除）"
+}

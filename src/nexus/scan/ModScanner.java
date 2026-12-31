@@ -284,21 +284,46 @@ public final class ModScanner {
             return false;
         }
         MiniYaml yml = MiniYaml.parse(new InputStreamReader(jf.getInputStream(e), StandardCharsets.UTF_8));
-        String main = yml.get("main");
+        // v9 T3-H：标量过 sanitizeBukkitScalar（JSON 形态 paper-plugin.yml 的引号/
+        // 行尾逗号残留，见方法注释；普通 YAML 标量为无操作）
+        String main = sanitizeBukkitScalar(yml.get("main"));
         if (main == null || main.isEmpty()) {
             return false;
         }
         b.ecosystem = resolveOverride(Ecosystem.BUKKIT);
         b.source = e.getName().equals("paper-plugin.yml") ? "paper-plugin.yml" : "plugin.yml";
-        b.modId = yml.get("name", jarNameFallback(b));
+        String name = sanitizeBukkitScalar(yml.get("name", jarNameFallback(b)));
+        b.modId = name == null || name.isEmpty() ? jarNameFallback(b) : name;
         b.name = b.modId;
-        b.version = yml.get("version", "");
+        String version = sanitizeBukkitScalar(yml.get("version", ""));
+        b.version = version == null ? "" : version;
         b.entrypoints.add(main);
-        String api = yml.get("api-version");
+        String api = sanitizeBukkitScalar(yml.get("api-version"));
         if (api != null && !api.isEmpty()) {
             b.declaredMcVersions.add(api);
         }
         return true;
+    }
+
+    /**
+     * v9 T3-H：Bukkit 系元数据标量净化（真实语料：armor-stand-arms-v2.7.3-paper /
+     * mob-heads-v5.5.1-paper / no-enderman-grief-v3.1.2-paper 三件 dpshim 桥的
+     * paper-plugin.yml 为 JSON 形态——YAML 是 JSON 超集，MiniYaml 能解析出键值，
+     * 但引号外残留的 JSON 行尾逗号会卡住 unquote，使标量带引号+逗号残留：
+     * "main": "dev.jodek.dpshim.PackPlugin", 的值为 \"dev.jodek.dpshim.PackPlugin\",
+     * ——污染 modId/entrypoints（运行时 CNFE 风险）。仅对这一确切残留形态
+     * （\"x\",）手术式剥离；普通 YAML 标量（含尾部带逗号的引号内文本）不受影响。
+     */
+    private static String sanitizeBukkitScalar(String v) {
+        if (v == null) {
+            return null;
+        }
+        String s = v.trim();
+        // JSON 残留形态：整体以 " 开头、以 ", 结尾（如 "dev.jodek.dpshim.PackPlugin",）
+        if (s.length() >= 3 && s.startsWith("\"") && s.endsWith("\",")) {
+            return s.substring(1, s.length() - 2);
+        }
+        return s;
     }
 
     private static Ecosystem resolveOverride(Ecosystem fallback) {
@@ -359,9 +384,12 @@ public final class ModScanner {
      *      legacy-fabric / legacy-fabric-api    Legacy Fabric 官方 API modid（源码核实）
      *      cursed-fabric-loader / cursed-*      Cursed Legacy loader modid（源码核实）
      *      fishmodloader                       FishModLoader Constants.MOD_ID（源码核实）
-     *   2. minecraft 版本约束（candidate）：版本串含 "beta"（如 "1.0.0-beta.7.3"，
-     *      Cursed Legacy 语料形态）或 b1./a1./c0. 前缀 -> CURSED_FABRIC；
-     *      精确/上界版本 ≤1.12.2（任务保守线；Legacy Fabric 真实上界 1.13.2，
+     *   2. minecraft 版本约束（candidate）：上界/精确值为 Cursed 尾段形态
+     *      （"1.0.0-beta.7.3"，beta 尾段两段式 = Beta 1.7.3；Cursed Legacy 语料
+     *      形态）或 b1./a1./c0. 前缀（fabric semver 旧版编码）-> CURSED_FABRIC；
+     *      预发布下界（">=1.19-beta.1"，现代 fabric semver，PlaceholderAPI
+     *      2.1.4+1.20.1 语料实证）与单段 beta 尾（"1.19-beta.1"）一律不细分；
+     *      精确/上界正式版号 ≤1.12.2（任务保守线；Legacy Fabric 真实上界 1.13.2，
      *      1.13.x 精确约束暂不细分，待语料闭环）-> LEGACY_FABRIC。仅比较以数字
      *      开头的正式版号（"24w06a" 快照码 / "*" 通配一律跳过）；
      *      单独下界（">=x"）不构成信号（保守）。
@@ -382,8 +410,19 @@ public final class ModScanner {
             }
         }
         for (String spec : flattenVersionSpecs(mc)) {
-            String s = spec.trim().toLowerCase(Locale.ROOT);
-            if (s.contains("beta") || s.startsWith("b1.") || s.startsWith("a1.") || s.startsWith("c0.")) {
+            // v9 T3-H（真实语料误报修复）：beta/b1. 判定仅对上界/精确值生效。
+            // 现代预发布下界 ">=1.19-beta.1"（PlaceholderAPI 2.1.4+1.20.1 语料实证，
+            // 现代 Fabric mod 被 contains("beta") 误细分 CURSED）不再构成信号——
+            // Cursed Legacy 的真实形态是精确/上界 "1.0.0-beta.7.3"（beta 尾段两段式
+            // = Beta 1.7.3）；现代 fabric semver 预发布为 "1.19-beta.1"（beta 尾段
+            // 单段），以尾段段数区分，与下方上界比较同一保守口径。
+            String u = upperBoundOf(spec);
+            if (u == null) {
+                continue;
+            }
+            String s = u.trim().toLowerCase(Locale.ROOT);
+            if (CURSED_BETA_TAIL.matcher(s).find()
+                    || s.startsWith("b1.") || s.startsWith("a1.") || s.startsWith("c0.")) {
                 b.ecosystem = Ecosystem.CURSED_FABRIC;
                 return;
             }
@@ -398,6 +437,11 @@ public final class ModScanner {
             }
         }
     }
+
+    /** Cursed Legacy 版本尾段形态："-beta.7.3"（两段式 beta 尾 = Beta 1.7.3）。
+     *  单段尾 "-beta.1" 为现代 MC 预发布（fabric semver 1.19-beta.1），不匹配。 */
+    private static final java.util.regex.Pattern CURSED_BETA_TAIL =
+            java.util.regex.Pattern.compile("-beta\\.\\d+\\.\\d+");
 
     /** depends 键匹配（大小写与连字符归一化后 equals，避免 legacy- 前缀 API 模块交叉误伤）。 */
     private static boolean hasDependsKey(JsonObject depends, String... markers) {

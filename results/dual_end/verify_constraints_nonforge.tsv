@@ -1,0 +1,13 @@
+value_type	expected_type	mod	host	ecosystem
+aam	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	24w06a	neoforge
+abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	balm-neoforge-1.21.1-21.0.68.jar	1.21.1	neoforge
+abu	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.21.1	neoforge
+hc$a	net/minecraft/class_7225$class_7874	fabric-carpet-1.20-1.4.112+v230608.jar	1.18.2	fabric
+net/minecraft/class_5455$class_6890	net/minecraft/class_7225$class_7874	fabric-carpet-1.20-1.4.112+v230608.jar	1.16.5	fabric
+net/minecraft/class_6575	net/minecraft/class_5819	c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar	1.16.5	fabric
+net/minecraft/core/Holder$Reference	net/minecraft/core/Holder	waystones-neoforge-1.21.1-21.1.48.jar	1.16.5	neoforge
+net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.16.5	neoforge
+net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.18.2	neoforge
+net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	1.21.1	neoforge
+net/neoforged/neoforge/client/model/generators/ModelBuilder	net/neoforged/neoforge/client/model/generators/ModelFile	create-1.21.1-6.0.10.jar	24w06a	neoforge
+rf	net/neoforged/neoforge/common/extensions/ICommonPacketListener	waystones-neoforge-1.21.1-21.1.48.jar	1.18.2	neoforge

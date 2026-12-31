@@ -7,18 +7,26 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Enumeration;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.tree.AnnotationNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodNode;
 
 import nexus.conflict.ConflictResolver;
 import nexus.core.ModArtifact;
@@ -34,11 +42,32 @@ import nexus.core.NexusLogger;
  *  2. 事中防护：safeTransform() 包装 MixinSupport.transform —— 应用失败
  *     抛出的任何 Throwable 都被捕获（真实堆栈完整落日志），返回未织入的
  *     原始字节码，加载继续（绝不因单个 mixin 崩溃宿主）。
- *  3. 事后接管：被禁用的配置在下次启动自动跳过（持久化决策自动应用）；
- *     NexusMenu 提供 mixin list/disable/enable 实时控制面。
+ *  3. 事后接管：被禁用的配置（ConflictResolver 持久化决策，菜单/GUI 通道
+ *     disableMixin/enableMixin 写入）在下次启动 analyze() 时自动退出冲突
+ *     当事方集合（不再作为冲突方参与仲裁）；NexusMenu 提供实时控制面。
+ *
+ * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
+ * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
+ *  a. 配置 JSON 的显式 "targets" 数组（非标准声明面，fixtures 使用）；
+ *  b. 标准面："package" + "mixins"/"client"/"server" 类清单 + 包内其他
+ *     class 文件 —— ASM 解析每个 mixin 类的 @Mixin(value/targets) 注解，
+ *     记录真实被织入类（同时提取方法级织入面，见下）；
+ *  c. 兜底：以上全部无果的不透明配置，退回包内类名登记（保持旧登记语义，
+ *     配置不至于从矩阵里消失）。
+ *
+ * 冲突判定优先级（analyze）：
+ *  1. 持久化禁用清单 > 一切（被禁配置不参与仲裁）；
+ *  2. 方法级排他碰撞：overwrite/redirect/modify 家族（ModifyArg/
+ *     ModifyVariable/ModifyConstant/ModifyExpressionValue）同目标同方法
+ *     跨 mod —— sponge 语义下无法共存（Applicator 直接抛 InvalidMixinException
+ *     级冲突），报 MIXIN_TARGET 冲突交 ConflictResolver 仲裁禁用；
+ *  3. 仅可链式织入（@Inject/@Accessor/@Invoker/@WrapOperation）：多份处理
+ *     器顺序注入（sponge HandlerList 链式语义），判定共存、不仲裁；
+ *  4. 无方法级数据的不透明配置（fixture targets 数组 / 读不到注解）：
+ *     保守类级仲裁（沿用旧行为，不能证明安全即报冲突）。
  *
  * mixin JSON 内目标类名（字符串值）在 v3 曾不参与重映射 —— 本类同时把
- * targets 里的 mojmap 类名记录进矩阵，供翻译管线核对（report 中可见）。
+ * 采集到的 mojmap 类名记录进矩阵，供翻译管线核对（report 中可见）。
  */
 public final class MixinConflictGuard {
 
@@ -48,6 +77,12 @@ public final class MixinConflictGuard {
         public final String configName;
         public final int priority;
         public final List<String> targets = new ArrayList<>();
+        /**
+         * 方法级织入面（T3-M：从 mixin 类字节码方法注解提取）：
+         * target -> (被织入方法名 -> 织入种类集合)。
+         * 空映射 = 不透明配置（无法做方法级安全判定）。
+         */
+        public final Map<String, Map<String, Set<String>>> methodWeaves = new LinkedHashMap<>();
 
         MixinConfig(String modId, String configName, int priority) {
             this.modId = modId;
@@ -55,6 +90,29 @@ public final class MixinConflictGuard {
             this.priority = priority;
         }
     }
+
+    /** mixin 类方法注解描述符 -> 织入种类（排他性判定用）。 */
+    private static final Map<String, String> WEAVE_KINDS = Map.ofEntries(
+            Map.entry("Lorg/spongepowered/asm/mixin/injection/Inject;", "inject"),
+            Map.entry("Lorg/spongepowered/asm/mixin/Overwrite;", "overwrite"),
+            Map.entry("Lorg/spongepowered/asm/mixin/injection/Redirect;", "redirect"),
+            Map.entry("Lorg/spongepowered/asm/mixin/injection/ModifyArg;", "modifyarg"),
+            Map.entry("Lorg/spongepowered/asm/mixin/injection/ModifyVariable;", "modifyvariable"),
+            Map.entry("Lorg/spongepowered/asm/mixin/injection/ModifyConstant;", "modifyconstant"),
+            Map.entry("Lorg/spongepowered/asm/mixin/Accessor;", "accessor"),
+            Map.entry("Lorg/spongepowered/asm/mixin/GenAccessor;", "accessor"),
+            Map.entry("Lorg/spongepowered/asm/mixin/Invoker;", "invoker"),
+            Map.entry("Lorg/spongepowered/asm/mixin/GenInvoker;", "invoker"),
+            Map.entry("Lcom/llamalad7/mixinextras/injector/ModifyExpressionValue;", "modifyexpressionvalue"),
+            Map.entry("Lcom/llamalad7/mixinextras/injector/wrapoperation/WrapOperation;", "wrapoperation"));
+
+    /**
+     * 可链式共存（顺序注入即可，无排他）：@Inject 处理器链、@Accessor/@Invoker
+     * 接口面、MixinExtras WrapOperation 显式链式。其余（overwrite/redirect/
+     * modify 家族）为排他织入，同方法跨 mod 即真冲突。
+     */
+    private static final Set<String> CHAINABLE_WEAVES =
+            Set.of("inject", "accessor", "invoker", "wrapoperation");
 
     /** target class -> configs（多租户即冲突候选）。 */
     private static final Map<String, List<MixinConfig>> MATRIX =
@@ -65,6 +123,10 @@ public final class MixinConflictGuard {
     private static final List<String> TRANSFORM_FAILURES = new ArrayList<>();
     private static final Map<String, Boolean> DISABLED_CACHE = new ConcurrentHashMap<>();
     private static volatile boolean matrixBuilt;
+    /** 最近一次 analyze 的分类计数（报告面）。 */
+    private static volatile int lastCoExistTargets;
+    private static volatile int lastMethodLevelConflicts;
+    private static volatile int lastOpaqueConflicts;
 
     private MixinConflictGuard() {
     }
@@ -88,6 +150,9 @@ public final class MixinConflictGuard {
             for (String cfg : configs) {
                 JarEntry e = jf.getJarEntry(cfg);
                 if (e == null) {
+                    NexusLogger.warn("MixinConflictGuard: " + jar.getFileName()
+                            + " references mixin config '" + cfg
+                            + "' not present in jar (skipped, mod load continues)");
                     continue;
                 }
                 parseConfig(jf, e, artifact.modId.isEmpty()
@@ -99,31 +164,73 @@ public final class MixinConflictGuard {
         }
     }
 
+    /**
+     * 解析单个 mixin 配置（sponge MixinConfig JSON）。
+     * 任何格式问题（根非对象 / 字段类型不符 / 单条目类型不符）都按
+     * 条目粒度跳过并 warn，绝不抛出阻断 mod 加载。
+     */
     private static void parseConfig(JarFile jf, JarEntry entry, String modId, String name) {
         try (InputStream in = jf.getInputStream(entry)) {
-            JsonObject o = JsonParser.parseReader(
-                    new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonElement root = JsonParser.parseReader(
+                    new InputStreamReader(in, StandardCharsets.UTF_8));
+            if (root == null || !root.isJsonObject()) {
+                NexusLogger.warn("MixinConflictGuard: cannot parse " + name
+                        + ": root is " + (root == null ? "null" : root.getClass().getSimpleName())
+                        + " (object expected, config skipped)");
+                return;
+            }
+            JsonObject o = root.getAsJsonObject();
             int priority = o.has("priority") && o.get("priority").isJsonPrimitive()
+                    && o.get("priority").getAsJsonPrimitive().isNumber()
                     ? o.get("priority").getAsInt() : 1000;
             MixinConfig cfg = new MixinConfig(modId, name, priority);
+            // (a) 显式 targets 数组（非标准声明面）
             if (o.has("targets") && o.get("targets").isJsonArray()) {
                 JsonArray arr = o.getAsJsonArray("targets");
                 for (int i = 0; i < arr.size(); i++) {
-                    String t = arr.get(i).getAsString();
-                    cfg.targets.add(t);
+                    JsonElement el = arr.get(i);
+                    if (el != null && el.isJsonPrimitive()
+                            && el.getAsJsonPrimitive().isString()) {
+                        cfg.targets.add(el.getAsString());
+                    } else {
+                        NexusLogger.warn("MixinConflictGuard: " + name
+                                + " targets[" + i + "] is not a string (entry skipped)");
+                    }
                 }
             }
-            if (o.has("package")) {
-                String pkg = o.get("package").getAsString().replace('.', '/') + "/";
-                // 包前缀下的 mixin 类在 jar 内存在即视为针对宿主的织入（真实文件勘验）
+            // (b) 标准面：package + mixins/client/server 类清单 -> @Mixin 注解真目标
+            String pkg = o.has("package") && o.get("package").isJsonPrimitive()
+                    && o.get("package").getAsJsonPrimitive().isString()
+                    ? o.get("package").getAsString() : null;
+            List<String> mixinClasses = new ArrayList<>();
+            readStringArray(o, "mixins", name, mixinClasses);
+            readStringArray(o, "client", name, mixinClasses);
+            readStringArray(o, "server", name, mixinClasses);
+            if (pkg != null) {
+                String prefix = pkg.replace('.', '/') + "/";
+                // 包内全部 class（清单遗漏的嵌套类兜底；同时为 (c) 兜底备料）
+                List<String> pkgClasses = new ArrayList<>();
                 Enumeration<JarEntry> entries = jf.entries();
                 while (entries.hasMoreElements()) {
                     JarEntry je = entries.nextElement();
                     String n = je.getName();
-                    if (n.startsWith(pkg) && n.endsWith(".class")) {
-                        String cls = n.substring(0, n.length() - 6);
-                        // mixin 类名约定 <Target>_mixin / Mixin<Target>：矩阵记录原始名
-                        cfg.targets.add(cls);
+                    if (!je.isDirectory() && n.startsWith(prefix) && n.endsWith(".class")) {
+                        String cls = n.substring(prefix.length(), n.length() - 6);
+                        pkgClasses.add(cls);
+                    }
+                }
+                for (String cls : pkgClasses) {
+                    if (!mixinClasses.contains(cls)) {
+                        mixinClasses.add(cls);
+                    }
+                }
+                for (String cls : mixinClasses) {
+                    parseMixinClass(jf, prefix + cls + ".class", cfg);
+                }
+                // (c) 兜底：注解目标全无（不透明配置）—— 退回原始类名登记
+                if (cfg.targets.isEmpty() && !pkgClasses.isEmpty()) {
+                    for (String cls : pkgClasses) {
+                        cfg.targets.add(pkg.replace('.', '/') + "/" + cls);
                     }
                 }
             }
@@ -133,7 +240,12 @@ public final class MixinConflictGuard {
                     MATRIX.computeIfAbsent(t, k -> new ArrayList<>()).add(cfg);
                 }
                 NexusLogger.info("MixinGuard: " + modId + " config=" + name
-                        + " priority=" + priority + " targets=" + cfg.targets.size());
+                        + " priority=" + priority + " targets=" + cfg.targets.size()
+                        + " methodWeaves=" + countWeaves(cfg)
+                        + (cfg.methodWeaves.isEmpty() ? " (opaque)" : ""));
+            } else {
+                NexusLogger.warn("MixinConflictGuard: " + name + " of " + modId
+                        + " yields no targets (not registered to matrix)");
             }
         } catch (Throwable t) {
             NexusLogger.warn("MixinConflictGuard: cannot parse " + name + ": "
@@ -141,43 +253,356 @@ public final class MixinConflictGuard {
         }
     }
 
-    /** 分析冲突矩阵：多租户目标 -> 冲突记录（真实 parties + 优先级证据）。 */
-    public static List<ConflictResolver.Conflict> analyze() {
-        List<ConflictResolver.Conflict> conflicts = new ArrayList<>();
-        for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {
-            List<MixinConfig> tenants = e.getValue();
-            if (tenants.size() < 2) {
+    /** 读字符串数组（mixins/client/server）；非字符串条目逐条跳过 + warn。 */
+    private static void readStringArray(JsonObject o, String member, String name, List<String> out) {
+        if (!o.has(member) || !o.get(member).isJsonArray()) {
+            return;
+        }
+        JsonArray arr = o.getAsJsonArray(member);
+        for (int i = 0; i < arr.size(); i++) {
+            JsonElement el = arr.get(i);
+            if (el != null && el.isJsonPrimitive() && el.getAsJsonPrimitive().isString()) {
+                out.add(el.getAsString());
+            } else {
+                NexusLogger.warn("MixinConflictGuard: " + name
+                        + " " + member + "[" + i + "] is not a string (entry skipped)");
+            }
+        }
+    }
+
+    /**
+     * 解析单个 mixin 类字节码：@Mixin(value/targets) 注解真目标入矩阵，
+     * 方法注解（@Inject/@Overwrite/... ）提取方法级织入面。
+     * sponge 全系注解为 RetentionPolicy.CLASS —— 落在 invisibleAnnotations，
+     * 两个注解面都查。读不到/无注解返回 0（不透明，由调用方兜底），绝不抛出。
+     */
+    private static int parseMixinClass(JarFile jf, String entryName, MixinConfig cfg) {
+        JarEntry e = jf.getJarEntry(entryName);
+        if (e == null) {
+            return 0;
+        }
+        try (InputStream in = jf.getInputStream(e)) {
+            ClassNode cn = new ClassNode();
+            new ClassReader(in.readAllBytes()).accept(cn,
+                    ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            List<AnnotationNode> classAnnotations = annotationsOf(cn.invisibleAnnotations,
+                    cn.visibleAnnotations);
+            List<String> mixinTargets = new ArrayList<>();
+            for (AnnotationNode an : classAnnotations) {
+                if (!"Lorg/spongepowered/asm/mixin/Mixin;".equals(an.desc)
+                        || an.values == null) {
+                    continue;
+                }
+                for (int i = 0; i + 1 < an.values.size(); i += 2) {
+                    String key = (String) an.values.get(i);
+                    Object val = an.values.get(i + 1);
+                    if ("value".equals(key)) {
+                        collectClassRefs(val, mixinTargets);
+                    } else if ("targets".equals(key)) {
+                        collectStringRefs(val, mixinTargets);
+                    }
+                }
+            }
+            if (mixinTargets.isEmpty()) {
+                return 0;
+            }
+            for (String t : mixinTargets) {
+                if (!cfg.targets.contains(t)) {
+                    cfg.targets.add(t);
+                }
+            }
+            if (cn.methods != null) {
+                for (MethodNode m : cn.methods) {
+                    collectMethodWeaves(m, annotationsOf(m.invisibleAnnotations,
+                            m.visibleAnnotations), cfg, mixinTargets);
+                }
+            }
+            return 1;
+        } catch (Throwable t) {
+            NexusLogger.warn("MixinConflictGuard: cannot read mixin class " + entryName
+                    + ": " + t.getClass().getSimpleName() + ": " + t.getMessage());
+            return 0;
+        }
+    }
+
+    /**
+     * 方法级织入面采集：以**目标方法名**为键（不是 mixin 自身方法名）。
+     * 显式选择器（@Inject(method=...)/@Redirect/@ModifyArg/... 的 method 属性）
+     * 支持 "tick" / "tick()V" / "net.example.Host.tick()V" / ';'-多选择器；
+     * 无显式选择器（@Overwrite/@Accessor/@Invoker）时 mixin 方法名即目标名。
+     */
+    private static void collectMethodWeaves(MethodNode m, List<AnnotationNode> annotations,
+            MixinConfig cfg, List<String> mixinTargets) {
+        for (AnnotationNode an : annotations) {
+            String kind = WEAVE_KINDS.get(an.desc);
+            if (kind == null) {
                 continue;
             }
-            Map<String, MixinConfig> byMod = new HashMap<>();
-            for (MixinConfig c : tenants) {
-                byMod.putIfAbsent(c.modId, c);
+            List<String> names = targetMethodNames(annotationValue(an, "method"));
+            if (names.isEmpty()) {
+                names = new ArrayList<>();
+                names.add(m.name);
+            }
+            for (String t : mixinTargets) {
+                Map<String, Set<String>> byMethod =
+                        cfg.methodWeaves.computeIfAbsent(t, k -> new LinkedHashMap<>());
+                for (String mn : names) {
+                    byMethod.computeIfAbsent(mn, k -> new LinkedHashSet<>()).add(kind);
+                }
+            }
+        }
+    }
+
+    /** 注解键值读取（values 为 [k1,v1,k2,v2,...] 交替表）。 */
+    private static Object annotationValue(AnnotationNode an, String key) {
+        if (an.values == null) {
+            return null;
+        }
+        for (int i = 0; i + 1 < an.values.size(); i += 2) {
+            if (key.equals(an.values.get(i))) {
+                return an.values.get(i + 1);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * method 选择器 -> 目标方法名集合。
+     * "tick" -> tick；"tick()V" -> tick；"a.b.Host.tick(Lfoo/Bar;)V" -> tick；
+     * "tick;stop" -> [tick, stop]（多选择器：仅切分括号外的 ';'，
+     * 描述符内的 Lfoo/Bar; 不切）。
+     */
+    private static List<String> targetMethodNames(Object methodValue) {
+        List<String> raw = new ArrayList<>();
+        collectStringRefs(methodValue, raw);
+        List<String> out = new ArrayList<>();
+        for (String sel : raw) {
+            if (sel == null || sel.isEmpty()) {
+                continue;
+            }
+            for (String seg : splitSelectors(sel)) {
+                String s = seg.trim();
+                int paren = s.indexOf('(');
+                if (paren >= 0) {
+                    s = s.substring(0, paren);
+                }
+                int dot = s.lastIndexOf('.');
+                if (dot >= 0) {
+                    s = s.substring(dot + 1);
+                }
+                if (!s.isEmpty() && !out.contains(s)) {
+                    out.add(s);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** 选择器切分：括号外 ';' 才是分隔符（括号内的是描述符 Lfoo/Bar;）。 */
+    private static List<String> splitSelectors(String sel) {
+        List<String> out = new ArrayList<>();
+        StringBuilder cur = new StringBuilder();
+        int depth = 0;
+        for (int i = 0; i < sel.length(); i++) {
+            char c = sel.charAt(i);
+            if (c == '(') {
+                depth++;
+            } else if (c == ')') {
+                depth = Math.max(0, depth - 1);
+            }
+            if (c == ';' && depth == 0) {
+                out.add(cur.toString());
+                cur.setLength(0);
+            } else {
+                cur.append(c);
+            }
+        }
+        if (cur.length() > 0) {
+            out.add(cur.toString());
+        }
+        return out;
+    }
+
+    /** 合并不可见（RetentionPolicy.CLASS，sponge 全系在此）与可见注解面。 */
+    private static List<AnnotationNode> annotationsOf(List<AnnotationNode> invisible,
+            List<AnnotationNode> visible) {
+        List<AnnotationNode> out = new ArrayList<>();
+        if (invisible != null) {
+            out.addAll(invisible);
+        }
+        if (visible != null) {
+            out.addAll(visible);
+        }
+        return out;
+    }
+
+    /** @Mixin(value=...) 类引用（ASM 以 Type 交付，防御性兼容描述符字符串）。 */
+    private static void collectClassRefs(Object val, List<String> out) {
+        if (val instanceof List) {
+            for (Object x : (List<?>) val) {
+                collectClassRefs(x, out);
+            }
+        } else if (val instanceof org.objectweb.asm.Type) {
+            out.add(((org.objectweb.asm.Type) val).getClassName());
+        } else if (val instanceof String) {
+            String s = (String) val;
+            if (s.startsWith("L") && s.endsWith(";")) {
+                s = s.substring(1, s.length() - 1);
+            }
+            out.add(s.replace('/', '.'));
+        }
+    }
+
+    /** @Mixin(targets=...) 字符串引用（混淆名照录，供翻译管线核对）。 */
+    private static void collectStringRefs(Object val, List<String> out) {
+        if (val instanceof List) {
+            for (Object x : (List<?>) val) {
+                collectStringRefs(x, out);
+            }
+        } else if (val instanceof String) {
+            out.add(((String) val).replace('/', '.'));
+        }
+    }
+
+    private static int countWeaves(MixinConfig cfg) {
+        int n = 0;
+        for (Map<String, Set<String>> w : cfg.methodWeaves.values()) {
+            n += w.size();
+        }
+        return n;
+    }
+
+    /**
+     * 分析冲突矩阵（判定优先级见类注释）。
+     * 幂等：已有持久化决策的冲突只返回（内核 resolve() 自动应用并记 RESOLVED），
+     * 不再入 PENDING —— 重启后不重复报告/询问。
+     */
+    public static List<ConflictResolver.Conflict> analyze() {
+        List<ConflictResolver.Conflict> conflicts = new ArrayList<>();
+        int coExist = 0;
+        int methodLevel = 0;
+        int opaque = 0;
+        for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {
+            String target = e.getKey();
+            // 持久化禁用清单自动应用：被禁配置不作为冲突当事方
+            Map<String, List<MixinConfig>> byMod = new TreeMap<>();
+            for (MixinConfig c : e.getValue()) {
+                if (isDisabled(c.modId, c.configName)) {
+                    continue;
+                }
+                byMod.computeIfAbsent(c.modId, k -> new ArrayList<>()).add(c);
             }
             if (byMod.size() < 2) {
-                continue; // 同一 mod 的多配置不算跨组件冲突
+                continue; // 同一 mod 的多配置不算跨组件冲突；仅剩单租户（其余被禁）亦无冲突
             }
             List<String> parties = new ArrayList<>(byMod.keySet());
-            StringBuilder detail = new StringBuilder();
-            detail.append("target=").append(e.getKey());
-            detail.append(" priorities=");
-            for (MixinConfig c : byMod.values()) {
-                detail.append(c.modId).append('(').append(c.priority).append(") ");
+            MethodScan scan = scanWeaves(target, byMod);
+            String evidence;
+            if (scan.evidence != null) {
+                evidence = scan.evidence;
+                methodLevel++;
+            } else if (!scan.anyData) {
+                evidence = "class-level co-tenancy (no method-level weave data; conservative arbitration)";
+                opaque++;
+            } else {
+                // 仅可链式织入：顺序注入共存，不仲裁（@Inject 处理器链语义）
+                coExist++;
+                NexusLogger.info("MIXIN-GUARD: target=" + target + " parties=" + parties
+                        + " -> CO-EXIST (chainable weaves only, handlers chain sequentially)");
+                continue;
             }
-            conflicts.add(new ConflictResolver.Conflict(
+            StringBuilder detail = new StringBuilder();
+            detail.append("target=").append(target);
+            detail.append(" priorities=");
+            for (List<MixinConfig> cs : byMod.values()) {
+                detail.append(cs.get(0).modId).append('(').append(cs.get(0).priority).append(") ");
+            }
+            detail.append("evidence=").append(evidence);
+            ConflictResolver.Conflict c = new ConflictResolver.Conflict(
                     ConflictResolver.Type.MIXIN_TARGET,
-                    "mixin:" + e.getKey(),
+                    "mixin:" + target,
                     parties,
-                    detail.toString()));
+                    detail.toString());
+            if (ConflictResolver.hasPersistedDecision(c)) {
+                NexusLogger.info("MIXIN-GUARD: " + c.fingerprint()
+                        + " already decided (persisted) -> auto-apply, not re-recorded");
+            } else {
+                ConflictResolver.record(c);
+            }
+            conflicts.add(c);
         }
-        for (ConflictResolver.Conflict c : conflicts) {
-            ConflictResolver.record(c);
-        }
+        lastCoExistTargets = coExist;
+        lastMethodLevelConflicts = methodLevel;
+        lastOpaqueConflicts = opaque;
         matrixBuilt = true;
-        if (!conflicts.isEmpty()) {
+        if (!MATRIX.isEmpty()) {
             NexusLogger.result("MIXIN-MATRIX: " + MATRIX.size() + " targets, "
-                    + conflicts.size() + " cross-mod conflicts detected (see CONFLICT-*)");
+                    + conflicts.size() + " cross-mod conflicts detected (" + coExist
+                    + " co-exist injector-only targets, " + methodLevel
+                    + " method-level, " + opaque + " opaque; see CONFLICT-*)");
         }
         return conflicts;
+    }
+
+    /** 方法级排他碰撞扫描结果。evidence 非空 = 真冲突证据；anyData=false = 完全不透明。 */
+    private static final class MethodScan {
+        final boolean anyData;
+        final String evidence;
+
+        MethodScan(boolean anyData, String evidence) {
+            this.anyData = anyData;
+            this.evidence = evidence;
+        }
+    }
+
+    /**
+     * 扫描同一 target 上各配置的方法织入面：
+     *  - 排他织入（overwrite/redirect/modify 家族）同方法上出现 2 个及以上
+     *    不同 mod -> 真冲突（排他织入彼此不能共存，无论种类是否相同）；
+     *  - 全部为可链式织入 -> 共存（anyData=true, evidence=null）；
+     *  - 任一配置无方法级数据 -> 不可证明安全（anyData=false，上层保守仲裁）。
+     */
+    private static MethodScan scanWeaves(String target, Map<String, List<MixinConfig>> byMod) {
+        boolean allHaveData = true;
+        // method -> mod -> 排他织入种类（仅排他织入）
+        Map<String, Map<String, Set<String>>> exclusive = new TreeMap<>();
+        for (Map.Entry<String, List<MixinConfig>> me : byMod.entrySet()) {
+            for (MixinConfig c : me.getValue()) {
+                Map<String, Set<String>> weaves = c.methodWeaves.get(target);
+                if (weaves == null) {
+                    allHaveData = false;
+                    continue;
+                }
+                for (Map.Entry<String, Set<String>> w : weaves.entrySet()) {
+                    for (String kind : w.getValue()) {
+                        if (CHAINABLE_WEAVES.contains(kind)) {
+                            continue;
+                        }
+                        exclusive.computeIfAbsent(w.getKey(), k -> new TreeMap<>())
+                                .computeIfAbsent(me.getKey(), k -> new TreeSet<>()).add(kind);
+                    }
+                }
+            }
+        }
+        if (!allHaveData) {
+            return new MethodScan(false, null);
+        }
+        for (Map.Entry<String, Map<String, Set<String>>> em : exclusive.entrySet()) {
+            Map<String, Set<String>> modKinds = em.getValue();
+            if (modKinds.size() < 2) {
+                continue;
+            }
+            StringBuilder kinds = new StringBuilder();
+            for (Map.Entry<String, Set<String>> mk : modKinds.entrySet()) {
+                if (kinds.length() > 0) {
+                    kinds.append(' ');
+                }
+                kinds.append(mk.getKey()).append(':').append(mk.getValue());
+            }
+            return new MethodScan(true, "exclusive weave collision: method="
+                    + em.getKey() + " " + kinds);
+        }
+        return new MethodScan(true, null);
     }
 
     /** 配置当前是否被禁用（持久化决策自动应用路径）。 */
@@ -188,6 +613,22 @@ public final class MixinConflictGuard {
             return cached;
         }
         boolean disabled = ConflictResolver.mixinDisabled(modId, configName);
+        if (!disabled) {
+            // v9.1-t3M 修复：自动仲裁键按 target 持久化（与 configName 键断裂）——
+            // 该 config 覆盖的任一 target 上本 mod 仲裁败诉即视为禁用
+            for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {
+                for (MixinConfig c : e.getValue()) {
+                    if (configName.equals(c.configName) && modId.equals(c.modId)
+                            && ConflictResolver.mixinDisabledByTarget(modId, e.getKey())) {
+                        disabled = true;
+                        break;
+                    }
+                }
+                if (disabled) {
+                    break;
+                }
+            }
+        }
         DISABLED_CACHE.put(key, disabled);
         return disabled;
     }
@@ -245,6 +686,9 @@ public final class MixinConflictGuard {
         m.put("targetsTracked", MATRIX.size());
         m.put("configs", BY_NAME.size());
         m.put("conflictsFound", ConflictResolver.pending().size());
+        m.put("coExistTargets", lastCoExistTargets);
+        m.put("methodLevelConflicts", lastMethodLevelConflicts);
+        m.put("opaqueConflicts", lastOpaqueConflicts);
         m.put("transformFailures", TRANSFORM_FAILURES);
         List<Map<String, Object>> matrix = new ArrayList<>();
         int shown = 0;
@@ -256,7 +700,8 @@ public final class MixinConflictGuard {
             row.put("target", e.getKey());
             List<String> tenants = new ArrayList<>();
             for (MixinConfig c : e.getValue()) {
-                tenants.add(c.modId + ":" + c.configName + "(" + c.priority + ")");
+                tenants.add(c.modId + ":" + c.configName + "(" + c.priority + ")"
+                        + (isDisabled(c.modId, c.configName) ? "[DISABLED]" : ""));
             }
             row.put("tenants", tenants);
             matrix.add(row);

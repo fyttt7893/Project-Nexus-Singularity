@@ -1,7 +1,16 @@
 package org.bukkit.configuration.file;
 
-/** YamlConfigurationOptions（内核 API 面，热修复 #30：bstats 协变 options() 描述符）。 */
+/**
+ * YamlConfigurationOptions（真实 Bukkit 签名 + 行为级状态）。
+ *
+ * 语料证据：bstats Metrics（YamlConfiguration.options() 协变 ×4、
+ * YamlConfigurationOptions.header(String) ×4 / copyDefaults(Z) ×4）、
+ * FAWE（width(I) ×1，本任务补齐，K11）。
+ */
 public class YamlConfigurationOptions extends FileConfigurationOptions {
+
+    /** 行宽（FAWE width 调用面；序列化不截断，保态）。 */
+    private int width = 80;
 
     protected YamlConfigurationOptions(FileConfiguration configuration) {
         super(configuration);
@@ -30,5 +39,15 @@ public class YamlConfigurationOptions extends FileConfigurationOptions {
     public YamlConfigurationOptions pathSeparator(char value) {
         super.pathSeparator(value);
         return this;
+    }
+
+    /** FAWE 调用面（协变返回；保态不截断）。 */
+    public YamlConfigurationOptions width(int value) {
+        this.width = value;
+        return this;
+    }
+
+    public int width() {
+        return width;
     }
 }

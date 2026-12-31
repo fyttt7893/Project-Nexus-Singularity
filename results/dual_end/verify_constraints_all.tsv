@@ -1,0 +1,16 @@
+value_type	expected_type	mod	host	site
+com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.16.5	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161
+com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.18.2	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161
+com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.20.4	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161
+com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	1.21.1	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161
+com/blamejared/clumps/entities/EntityXPOrbBig	net/minecraft/entity/Entity	Clumps-6.0.0.28.jar	24w06a	com/blamejared/clumps/Clumps.update(Lnet/minecraftforge/event/TickEvent$WorldTickEvent;)V @161
+mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.16.5	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5
+mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.18.2	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5
+mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.20.4	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5
+mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	1.21.1	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5
+mekanism/common/ReloadListener	net/minecraft/server/packs/resources/PreparableReloadListener	Mekanism-1.20.1-10.4.16.80.jar	24w06a	mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5
+net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.16.5	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862
+net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.18.2	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862
+net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.20.4	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862
+net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	1.21.1	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862
+net/minecraft/block/FlowingFluidBlock	net/minecraft/block/Block	TConstruct-1.16.5-3.3.4.335.jar	24w06a	slimeknights/tconstruct/TConstruct.missingBlock(Ljava/lang/String;)Lnet/minecraft/block/Block; @862

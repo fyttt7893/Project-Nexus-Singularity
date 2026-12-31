@@ -77,10 +77,21 @@ public final class ClientHarness {
         report.put("entrypointsClient", artifact.clientEntrypoints);
         report.put("entrypointsServer", artifact.serverEntrypoints);
 
+        // T3-L：客户端端 dropin 沙箱对齐（服务端同语义，NexusKernel 分流口同款判据）。
+        // before：3 参构造 → dropInSandbox 恒 false，MITE/BTW/fixture-dropin 经本入口
+        // 时其 net/minecraft 替换类会以子优先遮蔽舱内 client.jar 真类（modJar URL 在前）。
+        // after：判为 dropin → 4 参构造传沙箱标记 + DROPIN-DETECTED 同款留痕 + 报告证据字段。
+        boolean dropIn = nexus.scan.DropInDetector.isDropIn(artifact);
+        if (dropIn) {
+            nexus.scan.DropInDetector.sandboxPolicyReport(artifact, modJar);
+            artifact.markDropIn();
+        }
+        report.put("dropInSandbox", dropIn);
+
         NexusClassLoader loader = new NexusClassLoader(
                 "client-harness-" + (artifact.modId.isEmpty()
                         ? modJar.getFileName().toString() : artifact.modId),
-                modJar, null, extras.toArray(new Path[0]));
+                modJar, null, dropIn, extras.toArray(new Path[0]));
         NexusContext context = new NexusContext("client-harness", "client-host", NexusKernel.eventBus());
         EntrypointInvoker.ProbeResult r = EntrypointInvoker.probe(
                 artifact, loader, context, 20000L, null);

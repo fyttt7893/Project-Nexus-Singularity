@@ -102,6 +102,15 @@ public final class SelfTestRunner {
             NexusLogger.result("SELFTEST v9-features: FAILURES=" + v9Failures);
         }
 
+        // 6) T3G 版本检测 8 级回退回归固化（VersionDetector 自测，子进程隔离，约 +3.5s）
+        List<String> t3gFailures = SelfTestVersionDetector.run(home);
+        if (t3gFailures.isEmpty()) {
+            NexusLogger.result("SELFTEST t3g-version-detector: PASS (8-level fallback regression matrix)");
+        } else {
+            failures.addAll(t3gFailures);
+            NexusLogger.result("SELFTEST t3g-version-detector: FAILURES=" + t3gFailures);
+        }
+
         NexusLogger.result("SELFTEST final: " + (failures.isEmpty() ? "ALL PASS" : "FAILURES=" + failures));
         return failures.isEmpty() ? 0 : 1;
     }

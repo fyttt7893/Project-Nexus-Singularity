@@ -288,8 +288,15 @@ public final class TinyRemapperIntegration {
             new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
-     * Forge 1.20.1- 生产 mod（obf 类名 + SRG 成员名）的三段链重映射：
-     * srg -> obf(mod版) -> mojmap -> obf(宿主)。
+     * Forge 1.20.1- 生产 mod（SRG 成员名 + 时代对应类命名空间）的三段链重映射：
+     * mod 命名空间 -> obf(宿主)（类：SRG/mojmap -> obf；成员：srg -> obf(宿主)）。
+     *
+     * 引擎（T3-O 修复）：ASM ClassRemapper 平键改名（ForgeSrgRemapper.remapClass）。
+     * 原 tiny-remapper 路径对成员零生效——AsmRemapper.mapMethodName 要求 owner 类
+     * 在其类模型（inputs/classpath）中已知，而 mod 版 MC 类两者皆不在
+     * （classpath 是宿主 obf 命名空间 server.jar），成员映射被全部静默丢弃；
+     * TConstruct/Mekanism 真实 jar 回测坐实（成员引用 0 改写）。类链在原路径上
+     * 之所以生效，是因为类名映射不依赖类模型。
      *
      * @param modVersion mod 的目标 MC 版本（sidecar .nexus-meta 提供）
      */
@@ -303,57 +310,27 @@ public final class TinyRemapperIntegration {
             // 注意：版本匹配的宿主上类名一致，但 SRG 成员名（func_XXXX）依然必须翻译
             // （宿主运行时成员是本版本 obf 名），链照常构建——无早退。
             String pairKey = modVersion + "->" + hostVersion;
-            java.util.function.Supplier<TinyRemapper> freshSrg = () -> {
-                try {
-                    Path tsrg = findTsrg(home, modVersion);
-                    // 热修复 #2（Round 2 分析修正）：Forge 生产 mod 编译目标是 JOINED（client）
-                    // obf 命名空间——mod 版映射必须用 client.txt，与 MCPConfig joined.tsrg 的
-                    // obf 名一致；server.txt 的 obf 名与 joined 不同（会导致类链全空）。
-                    Path modProguard = home.resolve("data").resolve("mappings")
-                            .resolve(modVersion + "_client_mappings.txt");
-                    if (tsrg == null || !Files.isRegularFile(modProguard)) {
-                        NexusLogger.warn("ForgeSrgRemapper: tsrg or mod-version proguard missing "
-                                + "(mod=" + modVersion + " tsrg=" + tsrg + ")");
-                        return null;
-                    }
-                    ForgeSrgRemapper chain = ForgeSrgRemapper.build(tsrg,
-                            ProguardMappings.loadCached(modProguard), engine.hostMappings());
-                    IMappingProvider provider = acceptor -> {
-                        for (Map.Entry<String, String> e : chain.classMap.entrySet()) {
-                            acceptor.acceptClass(e.getKey(), e.getValue());
-                        }
-                        // 结构化成员（Round 4 真实教训：描述符内嵌字符串键导致 substring 越界）
-                        for (ForgeSrgRemapper.SrgMember m : chain.methods) {
-                            acceptor.acceptMethod(new net.fabricmc.tinyremapper.IMappingProvider.Member(
-                                    m.obfOwner, m.srgName, m.obfDesc), m.hostName);
-                        }
-                        for (ForgeSrgRemapper.SrgField f : chain.fields) {
-                            if (f.obfDesc == null) {
-                                continue; // 无描述符：tiny-remapper 需要非 null（Round 3 NPE 教训）
-                            }
-                            acceptor.acceptField(new net.fabricmc.tinyremapper.IMappingProvider.Member(
-                                    f.obfOwner, f.srgName, f.obfDesc), f.hostName);
-                        }
-                    };
-                    TinyRemapper built = TinyRemapper.newRemapper()
-                            .withMappings(provider)
-                            .threads(Math.max(1, Math.min(2, Runtime.getRuntime().availableProcessors())))
-                            .ignoreConflicts(true)
-                            .resolveMissing(true)
-                            .build();
-                    built.readClassPath(home.resolve("server").resolve("server.jar"));
-                    NexusLogger.info("ForgeSrgRemapper chain armed for " + pairKey
-                            + " (" + chain.classMap.size() + " classes, "
-                            + chain.methods.size() + " methods, "
-                            + chain.fields.size() + " fields)");
-                    return built;
-                } catch (Throwable t) {
-                    NexusLogger.error("ForgeSrgRemapper chain build FAILED for " + pairKey, t);
-                    return null;
+            ForgeSrgRemapper chain;
+            try {
+                Path tsrg = findTsrg(home, modVersion);
+                // 热修复 #2（Round 2 分析修正）：Forge 生产 mod 编译目标是 JOINED（client）
+                // obf 命名空间——mod 版映射必须用 client.txt，与 MCPConfig joined.tsrg 的
+                // obf 名一致；server.txt 的 obf 名与 joined 不同（会导致类链全空）。
+                Path modProguard = home.resolve("data").resolve("mappings")
+                        .resolve(modVersion + "_client_mappings.txt");
+                if (tsrg == null || !Files.isRegularFile(modProguard)) {
+                    NexusLogger.warn("ForgeSrgRemapper: tsrg or mod-version proguard missing "
+                            + "(mod=" + modVersion + " tsrg=" + tsrg + ")");
+                    return modJar;
                 }
-            };
-            TinyRemapper tr = freshSrg.get();
-            if (tr == null) {
+                chain = ForgeSrgRemapper.build(tsrg,
+                        ProguardMappings.loadCached(modProguard), engine.hostMappings());
+                NexusLogger.info("ForgeSrgRemapper chain armed for " + pairKey
+                        + " (" + chain.classMap.size() + " classes, "
+                        + chain.methods.size() + " methods, "
+                        + chain.fields.size() + " fields)");
+            } catch (Throwable t) {
+                NexusLogger.error("ForgeSrgRemapper chain build FAILED for " + pairKey, t);
                 return modJar;
             }
             String sha1 = sha1(modJar);
@@ -373,10 +350,29 @@ public final class TinyRemapperIntegration {
                 return out;
             }
             long start = System.nanoTime();
+            // ASM 平键改名（T3-O）：逐 class 重映射，资源原样复制（writeRemappedJar）
             Map<String, byte[]> remappedClasses = new LinkedHashMap<>();
-            tr.readInputs(modJar);
-            tr.apply((internalName, bytes) -> remappedClasses.put(internalName, bytes));
-            tr.finish();
+            try (java.util.jar.JarFile src = new java.util.jar.JarFile(modJar.toFile())) {
+                java.util.Enumeration<java.util.jar.JarEntry> entries = src.entries();
+                while (entries.hasMoreElements()) {
+                    java.util.jar.JarEntry entry = entries.nextElement();
+                    String name = entry.getName();
+                    if (entry.isDirectory() || !name.endsWith(".class")) {
+                        continue;
+                    }
+                    byte[] original = readAll(src.getInputStream(entry));
+                    try {
+                        remappedClasses.put(name.substring(0, name.length() - ".class".length()),
+                                chain.remapClass(original));
+                    } catch (Throwable t) {
+                        // 单 class 失败保留原文（其余照常重映射；失败类在加载期报真实可诊断错误）
+                        remappedClasses.put(
+                                name.substring(0, name.length() - ".class".length()), original);
+                        NexusLogger.error("ForgeSrgRemapper: remap failed on class " + name
+                                + " (kept original, errors will be REAL)", t);
+                    }
+                }
+            }
             writeRemappedJar(modJar, out, remappedClasses);
             FORGE_CACHE.put(sha1, out);
             NexusLogger.info("ForgeSrgRemapper: " + modJar.getFileName() + " remapped srg->obf(host): "

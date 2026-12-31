@@ -6,9 +6,9 @@ verify_docs.py — NexusLoader 三文档查证器（v9.1 重建，T2-H）。
 对 CHANGELOG.md / ANALYSIS_REPORT.md / DOCUMENTATION.md 执行四类查证：
 
 1. 文件引用查证
-   文中提到的 `src/...`、`tools/...`、`scripts/...`、`dist/...` 路径必须存在
-   （URL 内出现的路径子串不计；dist/ 制品按 RUNTIME_ARTIFACTS 白名单放行
-   ——文档可引用、构建后即存在）。
+   文中提到的 `src/...`、`tools/...`、`scripts/...`、`dist/...`、`build/...` 路径必须
+   存在（URL 内出现的路径子串不计；dist/ 制品按 RUNTIME_ARTIFACTS、build/ 重生成
+   产物按 BUILD_ARTIFACTS 白名单放行——文档可引用、构建/重生成后即存在）。
 
 2. 数字声明查证（`<!--VERIFY:metric=KEY-->` 锚点）
    锚点后的同一行（数字段落或表格单元格）中的关键指标值逐项与工具输出
@@ -17,6 +17,11 @@ verify_docs.py — NexusLoader 三文档查证器（v9.1 重建，T2-H）。
        -> python3 tools/coverage_checker.py src 的输出
      - 文件数/六类空壳分类计数
        -> python3 tools/ast_analyzer.py src 的输出
+     - 继承链数（classes/extends 边数/implements 边数/gap 数）
+       -> python3 tools/inheritance_checker.py --no-stats 的输出
+       （数据源 build/inheritance-map.properties + build/inheritance-gaps.txt，
+       由 StubGenerator 继承链重生成产出；锚点键：inheritance.classes /
+       inheritance.extends / inheritance.implements / inheritance.gaps）
    值仍为 `PENDING-BACKFILL` -> missing+1（强制主代理回填真实数字）；
    值无法复算 -> missing+1；复算不一致 -> missing+1。
    锚点与 `PENDING-BACKFILL` 只允许出现在"终态指标"章节（越界 -> missing+1）。
@@ -54,6 +59,15 @@ RUNTIME_ARTIFACTS = {
     "nexus-installer.jar",
 }
 
+# build/ 重生成产物白名单（T3-A 继承链面，v9.1）：文档可引用，全量重生成后即
+# 存在（StubGenerator 产出 map/gaps；inheritance_checker 产出 stats）。未知
+# build/ 路径仍按存在性实查。
+BUILD_ARTIFACTS = {
+    "inheritance-map.properties",
+    "inheritance-gaps.txt",
+    "inheritance-stats.txt",
+}
+
 # 终态指标章节标题必须包含的关键词（PENDING-BACKFILL / metric 锚点仅允许出现在该节）。
 METRIC_SECTION_KEYWORD = "终态指标"
 
@@ -68,11 +82,11 @@ VALUE_RE = re.compile(r"(PENDING-BACKFILL|-?\d[\d,]*(?:\.\d+)?(?:\s*%)?)")
 CORPUS_BEGIN = "<!--VERIFY:corpus-begin-->"
 CORPUS_END = "<!--VERIFY:corpus-end-->"
 
-# 文件引用：src/ tools/ scripts/ dist/ 开头的仓库相对路径。
+# 文件引用：src/ tools/ scripts/ dist/ build/ 开头的仓库相对路径。
 # 字符集允许 $（内部类）、+ -（maven 版本号）等；前置否定环视排除
 # URL/绝对路径的子串（前一个字符为 / 时是路径中段，不是仓库根引用）。
 PATH_TOKEN_RE = re.compile(
-    r"(?<![/\w])((?:src|tools|scripts|dist)/[A-Za-z0-9_.$@+\-]+(?:/[A-Za-z0-9_.$@+\-]+)*)"
+    r"(?<![/\w])((?:src|tools|scripts|dist|build)/[A-Za-z0-9_.$@+\-]+(?:/[A-Za-z0-9_.$@+\-]+)*)"
 )
 URL_RE = re.compile(r"https?://\S+")
 # 引用末尾黏连的标点（中英文）剥掉。
@@ -101,7 +115,18 @@ AST_METRIC_ALIASES = {
     "findings.MARKER": ("MARKER",),
     "findings.EMPTY_CTOR": ("EMPTY_CTOR",),
 }
-KNOWN_METRICS = set(COVERAGE_METRIC_ALIASES) | set(AST_METRIC_ALIASES)
+# v9.1 继承链指标（T3-I）：复算源 tools/inheritance_checker.py（读
+# build/inheritance-map.properties + build/inheritance-gaps.txt）。
+# extends/implements 口径 = map 中声明的边数（非类数）。
+INHERITANCE_METRIC_ALIASES = {
+    "inheritance.classes": ("classes", "class_count", "inheritance_classes"),
+    "inheritance.extends": ("extends", "extends_edges", "inheritance_extends"),
+    "inheritance.implements": ("implements", "implements_edges",
+                               "inheritance_implements"),
+    "inheritance.gaps": ("gaps", "gap_count", "inheritance_gaps"),
+}
+KNOWN_METRICS = (set(COVERAGE_METRIC_ALIASES) | set(AST_METRIC_ALIASES)
+                | set(INHERITANCE_METRIC_ALIASES))
 
 # 工具输出复算（懒执行 + 缓存；全部锚点未回填时不运行工具）。
 _tool_cache = {}
@@ -286,6 +311,54 @@ def _parse_ast_output(text):
     return out
 
 
+def _parse_inheritance_output(text):
+    """inheritance_checker 输出 -> {metric: value}（多策略宽松解析）。
+
+    机器可解析契约行（tools/inheritance_checker.py 固定输出）：
+      inheritance: classes=N, extends=N, implements=N, gaps=N
+      stats: {"classes": N, "extends": N, ...}   <- JSON 字面量
+    """
+    out = {}
+    if not text:
+        return out
+    data = None
+    try:
+        data = json.loads(text.strip())
+    except (ValueError, TypeError):
+        m = re.search(r"\{.*\}", text, re.S)
+        if m:
+            try:
+                data = pyast.literal_eval(m.group(0))
+            except (ValueError, SyntaxError):
+                data = None
+    if isinstance(data, dict):
+        for metric, aliases in INHERITANCE_METRIC_ALIASES.items():
+            v = _lookup_aliases(data, aliases)
+            if isinstance(v, (int, float)):
+                out[metric] = v
+    # 正则兑底：取契约行（末次出现优先，与汇总行语义一致）。
+    regexes = {
+        "inheritance.classes": [r"\bclasses=([\d,]+)"],
+        "inheritance.extends": [r"\bextends=([\d,]+)"],
+        "inheritance.implements": [r"\bimplements=([\d,]+)"],
+        "inheritance.gaps": [r"\bgaps=([\d,]+)"],
+    }
+    for metric, patterns in regexes.items():
+        if metric in out:
+            continue
+        vals = []
+        for pat in patterns:
+            vals = re.findall(pat, text)
+            if vals:
+                break
+        if vals:
+            try:
+                out[metric] = int(vals[-1].replace(",", ""))
+            except ValueError:
+                pass
+    return out
+
+
 AST_REPORT = os.path.join("tools", "ast_report.json")
 
 
@@ -317,6 +390,17 @@ def recompute_metric(metric):
         if metric not in parsed:
             return None, "coverage_checker 输出无法解析出 %s" % metric
         return parsed[metric], "tools/coverage_checker.py"
+    if metric in INHERITANCE_METRIC_ALIASES:
+        # build/inheritance-map.properties 缺失（T3-A 未落地/未重生成）时
+        # 工具 exit 2 且无统计行 -> 无法复算 -> missing+1（正确阻断旧数字）
+        text, err = _run_tool(["python3", "tools/inheritance_checker.py",
+                               "--no-stats"])
+        if err:
+            return None, err
+        parsed = _parse_inheritance_output(text)
+        if metric not in parsed:
+            return None, "inheritance_checker 输出无法解析出 %s（map 未生成？）" % metric
+        return parsed[metric], "tools/inheritance_checker.py"
     if metric in AST_METRIC_ALIASES:
         text, err = _run_tool(["python3", "tools/ast_analyzer.py", "src"])
         if err:
@@ -369,7 +453,7 @@ def extract_path_refs(text):
 
 
 def check_file_reference(path):
-    """dist/ 白名单放行；其余要求 os.path 存在。返回 (ok, detail)。"""
+    """dist/ build/ 白名单放行；其余要求 os.path 存在。返回 (ok, detail)。"""
     if path.startswith("dist/"):
         rest = path[len("dist/"):]
         if rest in RUNTIME_ARTIFACTS:
@@ -378,6 +462,14 @@ def check_file_reference(path):
         if os.path.lexists(target):
             return True, ""
         return False, "dist 制品不在白名单且不存在"
+    if path.startswith("build/"):
+        rest = path[len("build/"):]
+        if rest in BUILD_ARTIFACTS:
+            return True, "BUILD_ARTIFACTS 白名单（重生成后即存在）"
+        target = os.path.join(REPO_ROOT, path)
+        if os.path.lexists(target):
+            return True, ""
+        return False, "build/ 重生成产物不在白名单且不存在"
     target = os.path.join(REPO_ROOT, path)
     if os.path.lexists(target):
         return True, ""

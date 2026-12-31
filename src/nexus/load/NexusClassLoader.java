@@ -168,19 +168,23 @@ public final class NexusClassLoader extends URLClassLoader
             if (c != null) {
                 return resolve ? resolveAndReturn(c) : c;
             }
-            // 引擎生成类（NxAdapters / 旧版 API 面）
-            byte[] generated = generatedClasses.get(name.replace('.', '/'));
+            // 引擎生成类（NxAdapters / 旧版 API 面）。T3-L 防御纵深：dropin 舱内
+            // net.minecraft.* 即便被注册进 generatedClasses 也不得定义（注册入口
+            // defineGenerated 已拒收，此处双重封死——所有 defineClass 调用点检查前置）。
+            byte[] generated = DropInSandbox.isVanillaSlot(dropInSandbox, name)
+                    ? null : generatedClasses.get(name.replace('.', '/'));
             if (generated != null) {
                 Class<?> defined = defineClass(name, generated, 0, generated.length,
                         codeSourceForSelf(name));
                 return resolve ? resolveAndReturn(defined) : defined;
             }
             if (!isParentFirst(name)) {
-                boolean sandboxRedirect = dropInSandbox && name.startsWith("net.minecraft.");
-                if (sandboxRedirect && sandboxRedirectLog.add(name)) {
-                    nexus.core.NexusLogger.result("SANDBOX-REDIRECT: " + name
-                            + " (drop-in replacement class NOT defined in bay; "
-                            + "host original preserved)");
+                // T3-L：沙箱谓词统一收拢至 DropInSandbox（三处定义路径唯一策略源，
+                // 消除重复硬编码的回归面；v4 F6 语义不变）。
+                boolean sandboxRedirect = DropInSandbox.isVanillaSlot(dropInSandbox, name);
+                if (sandboxRedirect) {
+                    DropInSandbox.logRedirect(sandboxRedirectLog, name,
+                            "drop-in replacement class NOT defined in bay");
                 }
                 String resource = sandboxRedirect ? null : name.replace('.', '/') + ".class";
                 // R-05：单次定位（旧版三次 findResource 的修复）；v6：瞬时 IO 失败重试一次
@@ -226,8 +230,9 @@ public final class NexusClassLoader extends URLClassLoader
             // （v4 F6 的 findClass 层封死与第一路径的 SANDBOX-REDIRECT 都拦不住
             // 这里），宿主原版类被舱内副本遮蔽 -> drop-in 场景瞬崩。守卫语义：
             // dropInSandbox 中 net.minecraft.* 不得经第二路径定义（只认宿主/父链）。
+            // T3-L：谓词收拢至 DropInSandbox（V4-07 回归防护唯一策略源，语义不变）。
             if (!isSelfDefined(name)
-                    && !(dropInSandbox && name.startsWith("net.minecraft."))) {
+                    && !DropInSandbox.isVanillaSlot(dropInSandbox, name)) {
                 String resource = name.replace('.', '/') + ".class";
                 byte[] bytes = readResourceWithRetry(resource);
                 if (bytes != null) {
@@ -296,6 +301,16 @@ public final class NexusClassLoader extends URLClassLoader
         try {
             Class<?> defined = defineClass(name, transformed, 0, transformed.length,
                     codeSource(resource));
+            // T3-L（risk 2c）：dropin 舱内同名遮蔽记账（主 jar + jarjar extras 按 URL
+            // 数组序先到先得，>1 提供方时落 SANDBOX-SHADOW；枚举失败不影响装载）。
+            if (dropInSandbox) {
+                try {
+                    DropInSandbox.noteIntraBayShadowing(findResources(resource),
+                            name, getName());
+                } catch (java.io.IOException shadowLedgerFailure) {
+                    // 记账失败静默：装载主路径不受影响
+                }
+            }
             return defined;
         } catch (Throwable defineFailure) {
             // F1 FinalSuperclassBreaker："cannot inherit from final class X" ——
@@ -396,17 +411,27 @@ public final class NexusClassLoader extends URLClassLoader
      */
     @Override
     protected Class<?> findClass(String name) throws ClassNotFoundException {
-        if (dropInSandbox && name.startsWith("net.minecraft.")) {
+        // T3-L：谓词收拢至 DropInSandbox（与 loadClass 两路同源，消除硬编码重复）。
+        if (DropInSandbox.isVanillaSlot(dropInSandbox, name)) {
             throw new ClassNotFoundException(name
                     + " (drop-in sandbox: vanilla replacement slots never defined in bay)");
         }
         return super.findClass(name);
     }
 
-    /** 引擎生成类注册（defineGenerated 首次被请求时定义）。 */
+    /** 引擎生成类注册（defineGenerated 首次被请求时定义）。
+     * T3-L（P4 第 4 定义路径补守卫，V4-07 精神闭环）：dropin 舱内 net.minecraft.*
+     * 引擎垫片（如 LEGACY_MOJMAP 会话预定义的旧版 Material 面）同样不得占用原版槽位
+     * ——1.17+ 宿主有真类，舱内垫片会造成跨界类型分裂（dual_end 日志实证：dropin 舱
+     * 亦挂 LEGACY_MOJMAP 会话）。拒收 = 不注册不定义，留痕一次；非 dropin 舱不受影响。 */
     @Override
     public void defineGenerated(String internalName, byte[] bytes) throws Exception {
         String binary = internalName.replace('/', '.');
+        if (DropInSandbox.isVanillaSlot(dropInSandbox, binary)) {
+            DropInSandbox.logRedirect(sandboxRedirectLog, binary,
+                    "engine shim defineGenerated refused");
+            return;
+        }
         synchronized (getClassLoadingLock(binary)) {
             if (findLoadedClass(binary) != null) {
                 return;

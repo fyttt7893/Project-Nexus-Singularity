@@ -1,18 +1,24 @@
 #!/usr/bin/env bash
-# scripts/code_review.sh — NexusLoader v9.1 审查门禁（5 道，按序）。
+# scripts/code_review.sh — NexusLoader v9.1 审查门禁（5 道 + 1 道条件门禁，按序）。
 #
 # 用法：bash scripts/code_review.sh   （build.sh [0/8] 前置调用；主代理管线第 5 步）
 #
-# 门禁（任一 FAIL → 退出非 0；全部 PASS → "CODE REVIEW: PASS 5/5"）：
+# 门禁（任一 FAIL → 退出非 0；全部 PASS → "CODE REVIEW: PASS 5/5" 或 "6/6"）：
 #   [1/5] python3 tools/ast_analyzer.py src        六类空壳发现全 0
 #   [2/5] 注释感知空壳标记扫描 src/（python 内联）TODO|FIXME|XXX|STUB|placeholder
 #                                                   代码级命中数必须 0
 #   [3/5] python3 tools/coverage_checker.py src    退出码 0（100% 覆盖、empty=0）
 #   [4/5] python3 tools/verify_docs.py             文档查证 missing=0
 #   [5/5] python3 tools/stub_eraser.py --check     无未终清发现
+#   [6/6] python3 tools/inheritance_checker.py --no-stats   继承图自洽（条件门禁：
+#         build/inheritance-map.properties 存在才启用——T3-A 继承链重生成未落地时
+#         SKIP 不阻断，落地后自动生效。无环（extends 链 ≤1000 步终止）/ extends
+#         目标可解析 / implements 目标非 enum 形态；gaps 只统计不判失败）
 #
 # 说明：tools/ast_analyzer.py / coverage_checker.py / stub_eraser.py 由 T2-G 并行
 # 创建；本脚本直接调用，工具尚不存在时对应门禁即 FAIL（留待重试），不跳过。
+# [6/6] 由 T3-I 增设（tools/inheritance_checker.py）：终态行在门禁未启用时
+# 保持 "PASS 5/5" 兼容历史 grep，启用且通过时为 "PASS 6/6"。
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,6 +29,8 @@ FAILED=0
 note_fail() {
   FAILED=1
 }
+
+GATE6_SKIPPED=0
 
 # ---------------------------------------------------------------------------
 # [1/5] AST 空壳扫描：六类发现全 0
@@ -216,14 +224,49 @@ gate5_stub_eraser() {
   echo "[5/5] PASS — 无未终清发现"
 }
 
+# ---------------------------------------------------------------------------
+# [6/6] 继承图自洽（T3-I 条件门禁）：map 存在才启用
+# ---------------------------------------------------------------------------
+# build/inheritance-map.properties 由 T3-A 继承链生成面在全量重生成时产出
+# （主代理执行）；未落地时本门禁 SKIP 不阻断（终态行保持 PASS 5/5 兼容），
+# 落地后自动变为硬门禁。检查：extends 链无环（≤1000 步终止）、extends 目标
+# 可解析（map/src/JDK）、implements 目标非 enum 形态；gap 文件只统计不判失败。
+gate6_inheritance() {
+  echo "== [6/6] 继承图自洽（tools/inheritance_checker.py --no-stats，条件门禁） =="
+  if [ ! -f tools/inheritance_checker.py ]; then
+    echo "[6/6] FAIL — tools/inheritance_checker.py 不存在（T3-I 并行创建中，留待重试）"
+    note_fail
+    return 0
+  fi
+  if [ ! -f build/inheritance-map.properties ]; then
+    GATE6_SKIPPED=1
+    echo "[6/6] SKIP — build/inheritance-map.properties 不存在（T3-A 继承链生成未落地/未重生成；落地后本门禁自动生效）"
+    return 0
+  fi
+  local out rc=0
+  out="$(python3 tools/inheritance_checker.py --no-stats 2>&1)" || rc=$?
+  printf '%s\n' "$out" | tail -n 20
+  if [ "$rc" -ne 0 ]; then
+    echo "[6/6] FAIL — inheritance_checker 退出码 $rc（继承图不自洽：CYCLE/STEP_LIMIT/MISSING_EXTENDS/ENUM_IMPLEMENTS，见上）"
+    note_fail
+    return 0
+  fi
+  echo "[6/6] PASS — 继承图自洽（无环；extends 目标可解析；implements 目标非 enum 形态）"
+}
+
 gate1_ast
 gate2_markers
 gate3_coverage
 gate4_docs
 gate5_stub_eraser
+gate6_inheritance
 
 if [ "$FAILED" -ne 0 ]; then
   echo "CODE REVIEW: FAIL（存在未通过门禁，见上）"
   exit 1
 fi
-echo "CODE REVIEW: PASS 5/5"
+if [ "$GATE6_SKIPPED" -ne 0 ]; then
+  echo "CODE REVIEW: PASS 5/5（[6/6] 继承链门禁未启用：build/inheritance-map.properties 尚未生成）"
+else
+  echo "CODE REVIEW: PASS 6/6"
+fi

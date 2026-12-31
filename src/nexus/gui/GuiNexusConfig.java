@@ -35,7 +35,9 @@ import nexus.runtime.BehaviorProbe;
  *       格式，下次启动生效）。</li>
  *   <li><b>Diagnostics</b> —— {@code nexus.core.VersionDetector} 的
  *       detect/detectedFrom/diagnostics 真实输出 + {@code nexus.runtime.
- *       BehaviorProbe} 的 recordedCount/tail 真实留痕。</li>
+ *       BehaviorProbe} 的 recordedCount/tail 真实留痕 + 本进程真实类加载器树
+ *       （context/GUI 双链 parent 上溯）+ {@code nexus.net.NexusChannels}
+ *       的真实网络通道注册表（通道数/分发计数/监听器状态）。</li>
  *   <li><b>Mixin Conflicts</b> —— {@code nexus.conflict.ConflictResolver}
  *       的 pending/persistedSnapshot 真实冲突与决策 + {@code nexus.mixin.
  *       MixinConflictGuard} 的多租户矩阵；每项启用/禁用复选框接线到
@@ -94,6 +96,14 @@ public class GuiNexusConfig extends Screen {
     static final String CLASS_MIXIN_GUARD = "nexus.mixin.MixinConflictGuard";
     /** ContentInjector 类名（反射桥，见类 javadoc 说明）。 */
     static final String CLASS_CONTENT_INJECTOR = "nexus.translate.ContentInjector";
+    /**
+     * NexusChannels 类名（反射桥）：直接 import 会经其方法体对
+     * {@code nexus.core.NexusKernel.baseVersionSafe()} 的引用级联隐式编译整个内核面
+     * （translate/scan/conflict 均依赖 gson/asm 源外 jar），破坏本包零依赖独立
+     * 编译不变量；snapshot/dispatchCount/listenerOnline/boundPort 四个只读 API
+     * 不触碰 NexusKernel（引用仅在握手路径），反射调用运行时零副作用。
+     */
+    static final String CLASS_NEXUS_CHANNELS = "nexus.net.NexusChannels";
 
     /** 标题文字色（亮蓝强调）。 */
     private static final int COLOR_TITLE = 0x7EC8E3;
@@ -411,7 +421,8 @@ public class GuiNexusConfig extends Screen {
     }
 
     /**
-     * 诊断真实输出：VersionDetector（8 级回退版本检测）+ BehaviorProbe（行为留痕）。
+     * 诊断真实输出：VersionDetector（8 级回退版本检测）+ BehaviorProbe（行为留痕）
+     * + 本进程真实类加载器树 + NexusChannels 网络通道注册表。
      */
     static List<String> diagnosticsLines() {
         List<String> lines = new ArrayList<>();
@@ -435,6 +446,85 @@ public class GuiNexusConfig extends Screen {
         }
         if (tail.isEmpty()) {
             lines.add("  (探针留痕为空: 本进程尚无行为记录 —— 空即真实状态)");
+        }
+        lines.add("");
+        lines.add("— 类加载器树 (runtime real chain) —");
+        lines.addAll(classLoaderTreeLines());
+        lines.add("");
+        lines.add("— 网络通道 nexus.net.NexusChannels —");
+        lines.addAll(channelLines());
+        return lines;
+    }
+
+    /**
+     * 本进程真实类加载器树：context loader 与 GUI 类加载器两条 parent 链。
+     * 每个节点渲染「运行时类名@identityHash」；链尽头的 bootstrap 记为 null。
+     */
+    static List<String> classLoaderTreeLines() {
+        List<String> lines = new ArrayList<>();
+        lines.add("ctx : " + loaderChain(Thread.currentThread().getContextClassLoader()));
+        lines.add("gui : " + loaderChain(GuiNexusConfig.class.getClassLoader()));
+        return lines;
+    }
+
+    /** 单链文本化（parent 上溯，自环/深链防御性截断在 16 层）。 */
+    static String loaderChain(ClassLoader start) {
+        StringBuilder sb = new StringBuilder();
+        ClassLoader cl = start;
+        int depth = 0;
+        while (cl != null && depth++ < 16) {
+            if (sb.length() > 0) {
+                sb.append(" -> ");
+            }
+            sb.append(cl.getClass().getName())
+                    .append('@')
+                    .append(Integer.toHexString(System.identityHashCode(cl)));
+            cl = cl.getParent();
+        }
+        if (sb.length() == 0) {
+            sb.append("(null —— 直接委派 bootstrap)");
+        } else {
+            sb.append(" -> bootstrap(null)");
+        }
+        return sb.toString();
+    }
+
+    /**
+     * 网络通道真实状态：注册数/分发计数/监听器端口 + 逐通道明细（至多 6 行）。
+     * 经反射桥调用 NexusChannels 只读 API（snapshot/dispatchCount/listenerOnline/
+     * boundPort）；类不可用时如实标注，绝不伪造。
+     */
+    static List<String> channelLines() {
+        List<String> lines = new ArrayList<>();
+        ReflectionBridge channels = new ReflectionBridge(CLASS_NEXUS_CHANNELS);
+        Object snapshot = channels.call("snapshot");
+        if (!(snapshot instanceof List)) {
+            lines.add("  (NexusChannels 不可用: " + channels.unavailableReason() + ")");
+            return lines;
+        }
+        List<?> entries = (List<?>) snapshot;
+        Object dispatchCount = channels.call("dispatchCount");
+        Object port = channels.call("boundPort");
+        boolean online = Boolean.TRUE.equals(channels.call("listenerOnline"));
+        lines.add("registered=" + entries.size()
+                + ", dispatchCount=" + (dispatchCount instanceof Number
+                        ? ((Number) dispatchCount).longValue() : "?")
+                + ", listener=" + (online
+                        ? "online @ port " + (port instanceof Number
+                                ? ((Number) port).intValue() : "?")
+                        : "offline"));
+        int shown = 0;
+        for (Object entry : entries) {
+            if (shown++ >= 6) {
+                lines.add("  ...");
+                break;
+            }
+            lines.add("  " + field(entry, "id") + "  side=" + field(entry, "side")
+                    + "  proto=" + field(entry, "protocolVersion")
+                    + "  owner=" + field(entry, "owner"));
+        }
+        if (entries.isEmpty()) {
+            lines.add("  (无注册通道 —— 内核未启动/无 mod 注册，空即真实状态)");
         }
         return lines;
     }
