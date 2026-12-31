@@ -60,3 +60,12 @@ python3 tools/ast_analyzer.py src && python3 tools/stub_eraser.py && python3 too
 2. 每修复一轮：commit+push + 家族聚合对照
 3. modpacks 13 个 CurseForge 独占的替代源探索
 4. 1024/1024 全槽 FUNCTIONAL_VERIFIED 验收（当前 80 槽双端 + 16×64 混沌矩阵待铺）
+
+## T3 迭代（VerifyError 继承链攻坚，2026-12-31）
+- 环境：git 干净 @de0c846，磁盘已清理（/tmp 释放 4.1G），df 报告为 overlayfs 误报
+- 靶谱：80 槽 55 BOTH_FAIL，主因 VerifyError（EntityXPOrbBig not assignable to Entity——ExperienceOrbEntity 桩缺 extends Entity）
+- 根因：StubGenerator.generate() L507 emit "public class X {" 从不带继承链
+- 证据规模：123774 语料类 / 144 jar；64 类直接 extends 桩域 + 32047 extends 语料内类（间接链）+ 1418 BRIDGE iface + 946 GEN iface
+- 方案：T3-A（opus）数据流约束提取（ASM Analyzer 传播引用类型）+ 链式求解（classNeeds 上推合并 + SCC 去环）+ 生成面 emit extends/implements + 方法/字段/构造器冲突消解
+- 派发：T3-A..O 共 13 并行子代理（A 核心继承链；B 配置行为化；C/D 生态基线；E Meta 行为化；F GUI 回归；G 版本自测；H 历史加载器；I 审查门禁；L DropIn；M Mixin；N 运行时证据提取器；O TSRG2）
+- 主代理独占：全量重生成 + build + 双端真测 + commit/push
