@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -125,16 +126,18 @@ public final class InheritanceInference {
                 + (System.currentTimeMillis() - t1) + " ms");
 
         resolve();
-        rawDistinctPairs = rawPairCounts.size();
+        long rawOwners = rawPairCounts.size();
+        rawDistinctPairs = countEntries(rawPairCounts);
         rawPairCounts.clear(); // 释放
         System.out.println("InheritanceInference: resolved classNeeds=" + countEntries(classNeeds)
                 + " ifaceNeeds=" + countEntries(ifaceNeeds)
-                + " rawOwners=" + rawDistinctPairs + " rawRecords=" + rawRecordTotal);
+                + " rawOwners=" + rawOwners + " rawPairs=" + rawDistinctPairs
+                + " rawRecords=" + rawRecordTotal);
     }
 
-    static int countEntries(Map<String, Map<String, long[]>> m) {
+    static int countEntries(Map<String, ? extends Map<String, ?>> m) {
         int n = 0;
-        for (Map<String, long[]> v : m.values()) {
+        for (Map<String, ?> v : m.values()) {
             n += v.size();
         }
         return n;
@@ -1137,6 +1140,21 @@ public final class InheritanceInference {
 
     // ==================== 约束记录（含全部过滤规则）====================
 
+    /** (D, X) -> 首个原始 W（gap 行溯源用；DIRECT 边无）。 */
+    static final Map<String, String> NEED_ORIGIN = new HashMap<>(1 << 16);
+
+    static String needOrigin(String d, String x) {
+        return NEED_ORIGIN.get(d + '\u0001' + x);
+    }
+
+    static final HashMap<String, String> CANON = new HashMap<>(1 << 18);
+
+    /** 字符串规范化去重（语料内同一类名跨调用点重复，避免百万级重复 String）。 */
+    static String canonical(String s) {
+        String c = CANON.putIfAbsent(s, s);
+        return c == null ? s : c;
+    }
+
     static void record(V value, String xInternalRaw) {
         if (value == null || !value.isClassRef()) {
             return; // null/TOP/数组/基本类型值：无可赋值性证据
@@ -1159,6 +1177,14 @@ public final class InheritanceInference {
         if (!StubGenerator.shouldGenerate(w) && !corpusClasses.contains(w)) {
             return; // W 既非桩域也非语料
         }
+        // 下推前置：W 无最近桩域祖先（JDK 封闭链/语料外）→ 约束与桩宇宙无关，即时丢弃
+        //（superEdges/ifaceEdges 在 pass-1 已完整；与 resolve() 的 stubDomainAncestor 同式）
+        if (stubDomainAncestor(w) == null) {
+            statDropNoStubAncestor++;
+            return;
+        }
+        w = canonical(w);
+        x = canonical(x);
         Map<String, int[]> sub = rawPairCounts.computeIfAbsent(w, k -> new HashMap<>(8));
         int[] box = sub.get(x);
         if (box == null) {
@@ -1214,9 +1240,11 @@ public final class InheritanceInference {
                 }
                 if (xs == InheritanceSolver.SHAPE_INTERFACE) {
                     bump(ifaceNeeds, d, x, cnt);
+                    NEED_ORIGIN.putIfAbsent(d + '\u0001' + x, w);
                     statValidIface += cnt;
                 } else {
                     bump(classNeeds, d, x, cnt);
+                    NEED_ORIGIN.putIfAbsent(d + '\u0001' + x, w);
                     statValidClass += cnt;
                 }
             }
@@ -1235,32 +1263,56 @@ public final class InheritanceInference {
         return InheritanceSolver.shapeOf(x) == InheritanceSolver.SHAPE_INTERFACE;
     }
 
-    /** W（语料类）沿 superEdges 上推至首个桩域祖先；null = 不可达（JDK/SKIP/语料外）。 */
+    // 下推备忘录（null 结果以 containsKey 判；"")
+    static final Map<String, String> STUB_ANCESTOR_MEMO = new HashMap<>(1 << 17);
+
+    /**
+     * W（桩域类或语料类）的最近桩域祖先：W∈桩域 → W 自身（直接 (W,X)）；否则 BFS
+     * 祖先闭包（superEdges 优先于 ifaceEdges——超类链在队列前，同层按声明序），
+     * 首个 shouldGenerate(D) 者即 D；纯 JDK 域分支剪枝（不可回桩域）；语料接口的
+     * extends 接口在其 ifaceEdges 中同样可达（mekanism ReloadListener implements
+     * ResourceManagerReloadListener 实证）。null = 不可达（语料外/JDK 封闭链）。
+     */
     static String stubDomainAncestor(String w) {
-        String c = w;
-        for (int i = 0; i < 128 && c != null; i++) {
-            if (StubGenerator.shouldGenerate(c)) {
-                return c;
-            }
-            if (c.startsWith("java/") || c.startsWith("javax/") || c.startsWith("jdk/")
-                    || c.startsWith("sun/") || c.startsWith("com/sun/")) {
-                return null;
-            }
-            if (inSkipDomain(c)) {
-                return null;
-            }
-            c = superEdges.get(c);
+        String memo = STUB_ANCESTOR_MEMO.get(w);
+        if (memo != null) {
+            return memo.isEmpty() ? null : memo;
         }
-        return null;
+        String r = stubDomainAncestor0(w);
+        STUB_ANCESTOR_MEMO.put(w, r == null ? "" : r);
+        return r;
     }
 
-    static boolean inSkipDomain(String c) {
-        for (String p : StubGenerator.SKIP_PREFIXES) {
-            if (c.startsWith(p)) {
-                return true;
+    static String stubDomainAncestor0(String w) {
+        if (StubGenerator.shouldGenerate(w)) {
+            return w;
+        }
+        ArrayDeque<String> q = new ArrayDeque<>();
+        Set<String> visited = new HashSet<>();
+        q.add(w);
+        visited.add(w);
+        int budget = 512;
+        while (!q.isEmpty() && budget-- > 0) {
+            String c = q.poll();
+            if (!c.equals(w) && StubGenerator.shouldGenerate(c)) {
+                return c;
+            }
+            // 纯 JDK 域分支剪枝：其祖先不可能回桩域
+            if (c.startsWith("java/") || c.startsWith("javax/") || c.startsWith("jdk/")
+                    || c.startsWith("sun/") || c.startsWith("com/sun/")) {
+                continue;
+            }
+            String sup = superEdges.get(c);
+            if (sup != null && visited.add(sup)) {
+                q.add(sup);
+            }
+            for (String i : ifaceEdges.getOrDefault(c, Set.of())) {
+                if (visited.add(i)) {
+                    q.add(i);
+                }
             }
         }
-        return false;
+        return null;
     }
 
     static void bump(Map<String, Map<String, long[]>> m, String d, String x, long ev) {

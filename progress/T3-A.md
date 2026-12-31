@@ -38,3 +38,14 @@
 
 ## 阻塞点
 - 无（asm-analysis.jar 缺失已用自研数据流替代，见上）
+
+## 主代理接手（T3-A 两次超时后代管）——2026-12-31 16:10
+- 编译错误修复 3 处（Enumeration import / countEntries 泛型 / Matcher 状态重置）
+- m[2]→m[1] 越界修复（collectIfaceMethods 数组长度 2）
+- 接口域 SCC 去环（ifaceTarjanSCC；Recipe↔CraftingRecipe 对称环 95 CYCLE 记录）
+- 三形态规范化 javaNameForInternal（LoadingValidationCallback $-嵌套 cannot find symbol）
+- 抽象补齐闭包：SrcDecl methodSigs/abstractSigs 解析（MEMBER_METHOD_RE）+ needImpl BFS（含手写声明链上推）+ emitAbstractOverride（@Override+default 修饰+BehaviorProbe.record）+ ancestorTypeMap FQ 化（HandlerList 案例）+ collectAbstractImports 并入
+- 修复链：methodSigs 含抽象致排除失效 → needImpl 排除自身面（drops+返回校验）→ forcedOverride 面排除/让位 → winner 语义 nearestAncestor（InventoryHolder getX 双 desc 案例）→ effectiveMethods 统一面（forcedOverride 可见）→ forcedOverride emit drops 过滤
+- 冒烟 javac：100 错误 → 23（unrelated defaults 6 + 跨命名空间 not abstract ~8 + Hanging/Creeper 个案）
+- 三真值约束对验证：ExperienceOrbEntity extends Entity (evidence=11) ✓ / FlowingFluidBlock extends Block (evidence=2) ✓ / SimpleJsonResourceReloadListener extends PreparableReloadListener (evidence=12) ✓
+- inheritance_checker：cycles=0/missing=0 自洽 ✓
