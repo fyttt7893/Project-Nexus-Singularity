@@ -37,7 +37,7 @@ import org.spongepowered.asm.util.ReEntranceLock;
  * 差异点（面向独立 agent 环境）：
  *  - findClass 走系统 app classloader（agent classpath），而非 Knot
  *  - getClassBytes 从 classpath 资源读取，经 MixinSupport 变换（等价 KnotClassDelegate 挂钩）
- *  - getSideName 固定 SERVER（Nexus 只面向服务端）
+ *  - getSideName 按启动参数/宿主类特征判定 CLIENT/SERVER（V9.3 修复硬编码）
  */
 public class NexusMixinService implements IMixinService, IClassProvider, IClassBytecodeProvider,
         ITransformerProvider, IClassTracker {
@@ -93,7 +93,7 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public Class<?> findClass(String name) throws ClassNotFoundException {
-        return Class.forName(name, false, APP);
+        return findClass(name, false);
     }
 
     @Override
@@ -349,7 +349,8 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     private static byte[] readClassBytes(String name) throws IOException {
         String resource = name.replace('.', '/') + ".class";
-        try (InputStream in = APP.getResourceAsStream(resource)) {
+        // V9.4：Mixin ClassInfo 经此读取宿主目标字节码；必须走带宿主回退的解析器
+        try (InputStream in = new NexusMixinService().getResourceAsStream(resource)) {
             if (in == null) {
                 return null;
             }

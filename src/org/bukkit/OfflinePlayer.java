@@ -8,7 +8,7 @@ import java.util.UUID;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-public class OfflinePlayer extends org.bukkit.permissions.Permissible implements org.bukkit.entity.Player, org.bukkit.entity.AnimalTamer {
+public class OfflinePlayer implements org.bukkit.permissions.Permissible, org.bukkit.entity.Player, org.bukkit.entity.AnimalTamer {
 
     public java.util.UUID getUniqueId() {
         BehaviorProbe.record("org.bukkit.OfflinePlayer.getUniqueId", "getUniqueId()");

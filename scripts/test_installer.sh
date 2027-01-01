@@ -50,7 +50,7 @@ echo "$OUT" | tail -6 | sed 's/^/    /'
 # ---------- [3] version JSON 存在 + 真实结构 ----------
 VJ="$TMC/versions/NexusLoader/NexusLoader.json"
 [ -f "$VJ" ] && ok "生成 versions/NexusLoader/NexusLoader.json" || bad "缺少 $VJ"
-python3 - "$VJ" <<'PY'
+STRUCT=$(python3 - "$VJ" <<'PY'
 import json, os, sys
 p = sys.argv[1]
 v = json.load(open(p))
@@ -65,12 +65,12 @@ if not any(isinstance(a, str) and a.startswith("-javaagent:") for a in jvm):
     errs.append("jvmArguments 缺少 -javaagent 注入")
 if not any(a == "--add-opens" for a in jvm): errs.append("jvmArguments 缺少 --add-opens")
 libs = v.get("libraries") or []
+names = [l.get("name", "?") for l in libs]
 if len(libs) < 1: errs.append("libraries 为空（loader 本体缺失）")
 # V9.3：自包含 fat loader —— version.json 不得声明任何需 HMCL 联网下载的内部依赖
 if len(libs) != 1: errs.append("libraries 应仅含自包含 loader，实得 %d 项: %s" % (len(libs), names))
 elif not names[0].startswith("io.github.nexusloader:nexus-loader:"):
     errs.append("唯一 library 非 nexus-loader: " + names[0])
-names = [l.get("name", "?") for l in libs]
 if not any(n.startswith("io.github.nexusloader:nexus-loader:") for n in names):
     errs.append("缺少 nexus-loader 本体库条目")
 for l in libs:
@@ -85,15 +85,12 @@ for l in libs:
     if got != dl["sha1"]: errs.append("SHA1 不符: " + path); break
 print("STRUCTURE_ERR: " + "; ".join(errs) if errs else "STRUCTURE_OK %d libs verified" % len(libs))
 PY
-if [ -f "$VJ" ]; then
-  RES=$(python3 - "$VJ" <<'PY2'
-import json, sys
-print(json.load(open(sys.argv[1])).get("inheritsFrom"))
-PY2
 )
-  [ "$RES" = "1.21.1" ] && ok "version JSON 结构（id/inheritsFrom/jvmArguments/SHA1 全库校验）" \
-    || bad "version JSON 结构异常"
-fi
+echo "$STRUCT" | sed 's/^/    /'
+case "$STRUCT" in
+  STRUCTURE_OK*) ok "version JSON 结构（id/inheritsFrom/jvmArguments/libraries==1/SHA1 全库校验）";;
+  *) bad "version JSON 结构或依赖声明异常: $STRUCT";;
+esac
 
 # ---------- [4] 依赖真实落位 ----------
 NL="$TMC/libraries/io/github/nexusloader/nexus-loader"
@@ -182,18 +179,18 @@ fi
 "$JAVABIN" -jar "$INSTALLER" --nonsense-flag > "$TMC/bad.out" 2>&1
 [ $? -eq 1 ] && ok "未知选项 -> 退出码 1" || bad "未知选项退出码 != 1"
 
-# ---------- [8] 缺 loader（隔离目录：安装器与其 dist/lib 分离） ----------
+# ---------- [8] 单文件安装器离线自包含（隔离目录：无 dist/lib） ----------
 EMPTY="$(mktemp -d /tmp/nexus-f9-empty-XXXXXX)"
 mkdir -p "$EMPTY/versions/1.21.1"
 cp "$TMC/versions/1.21.1/1.21.1.json" "$EMPTY/versions/1.21.1/"
-cp "$INSTALLER" "$EMPTY/nexus-installer.jar"   # 安装器无同目录 dist/lib：离线必须失败
+cp "$INSTALLER" "$EMPTY/nexus-installer.jar"   # 无 dist/lib：必须从自身内嵌 universal 提取
 "$JAVABIN" -jar "$EMPTY/nexus-installer.jar" --installClient "$EMPTY" --version 1.21.1 \
     --offline > "$EMPTY/out.txt" 2>&1
 RC=$?
-if [ "$RC" -eq 2 ] || [ "$RC" -eq 3 ]; then
-  ok "隔离环境离线缺依赖 -> 环境错误退出码 $RC（不伪造成功）"
+if [ "$RC" -eq 0 ] && ls "$EMPTY"/libraries/io/github/nexusloader/nexus-loader/*/nexus-loader-*.jar >/dev/null 2>&1; then
+  ok "单文件安装器离线自包含成功（内嵌 universal 提取，无联网）"
 else
-  bad "隔离环境离线缺依赖退出码异常（$RC）：$(tail -2 "$EMPTY/out.txt")"
+  bad "单文件安装器离线自包含失败（$RC）：$(tail -3 "$EMPTY/out.txt")"
 fi
 rm -rf "$EMPTY"
 

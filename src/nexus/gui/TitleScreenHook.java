@@ -63,7 +63,7 @@ public final class TitleScreenHook {
             Object narration = null;
             if (narrationClass != null && narrationField != null) {
                 try {
-                    narration = narrationClass.getField(narrationField).get(null);
+                    narration = buttonClass.getField(narrationField).get(null);
                 } catch (NoSuchFieldException ignored) {
                     narration = null;
                 }

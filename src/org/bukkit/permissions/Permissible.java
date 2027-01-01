@@ -8,86 +8,75 @@ import java.util.UUID;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-public class Permissible implements org.bukkit.command.ConsoleCommandSender, org.bukkit.entity.Player {
+public interface Permissible extends ServerOperator {
 
-    public boolean hasPermission(org.bukkit.permissions.Permission p0) {
+    public default boolean hasPermission(org.bukkit.permissions.Permission p0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.hasPermission", "hasPermission(org.bukkit.permissions.Permission)");
         return false;
     }
 
-    public org.bukkit.Server getServer() {
+    public default org.bukkit.Server getServer() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.getServer", "getServer()");
         return null;
     }
 
-    public org.bukkit.permissions.PermissionAttachment addAttachment(org.bukkit.plugin.Plugin p0) {
+    public default org.bukkit.permissions.PermissionAttachment addAttachment(org.bukkit.plugin.Plugin p0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.addAttachment", "addAttachment(org.bukkit.plugin.Plugin)");
         return null;
     }
 
-    public void setOp(boolean p0) {
+    public default void setOp(boolean p0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.setOp", "setOp(boolean)");
     }
 
 
-    @Override
-    public String getDisplayName() {
+    public default String getDisplayName() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.getDisplayName", "getDisplayName()");
         return null;
     }
 
-    @Override
-    public void setDisplayName(String a0) {
+    public default void setDisplayName(String a0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.setDisplayName", "setDisplayName(String)");
     }
 
-    @Override
-    public boolean isOnline() {
+    public default boolean isOnline() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.isOnline", "isOnline()");
         return false;
     }
 
-    @Override
-    public java.util.UUID getUniqueId() {
+    public default java.util.UUID getUniqueId() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.getUniqueId", "getUniqueId()");
         return null;
     }
 
-    @Override
-    public boolean hasPlayedBefore() {
+    public default boolean hasPlayedBefore() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.hasPlayedBefore", "hasPlayedBefore()");
         return false;
     }
 
-    @Override
-    public void sendPluginMessage(org.bukkit.plugin.Plugin a0, String a1, byte[] a2) {
+    public default void sendPluginMessage(org.bukkit.plugin.Plugin a0, String a1, byte[] a2) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.sendPluginMessage", "sendPluginMessage(org.bukkit.plugin.Plugin,String,byte[])");
     }
 
-    @Override
-    public void sendMessage(String a0) {
+    public default void sendMessage(String a0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.sendMessage", "sendMessage(String)");
     }
 
-    @Override
-    public void sendMessage(String[] a0) {
+    public default void sendMessage(String[] a0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.sendMessage", "sendMessage(String[])");
     }
 
-    @Override
-    public boolean hasPermission(String a0) {
+    public default boolean hasPermission(String a0) {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.hasPermission", "hasPermission(String)");
         return false;
     }
 
-    @Override
-    public boolean isOp() {
+    public default boolean isOp() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.isOp", "isOp()");
         return false;
     }
 
-    @Override
-    public String getName() {
+    public default String getName() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.getName", "getName()");
         return null;
     }

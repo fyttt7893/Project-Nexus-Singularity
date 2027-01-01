@@ -109,6 +109,9 @@ public final class InstallerMain {
 
         DependencyGraph graph = DependencyGraph.fromEmbeddedManifest();
         System.out.println("[依赖] 内嵌清单: " + graph.size() + " 项");
+        boolean selfContained = isSelfContained(loaderJar);
+        System.out.println("[依赖] loader 自包含: " + selfContained
+                + (selfContained ? "（跳过 30 项内部库部署，不触发任何联网下载）" : ""));
 
         // ================= [4] 部署 =================
         Deployer.Result result = new Deployer.Result();
@@ -124,10 +127,12 @@ public final class InstallerMain {
         specs.add(new LibrarySpec("io.github.nexusloader", "nexus-loader",
                 loaderVersion, LibrarySpec.sha1Of(loaderJar), Files.size(loaderJar),
                 DependencyGraph.NEXUS_REPO_MAVEN));
-        for (DependencyGraph.Dep dep : graph.all()) {
-            LibrarySpec spec = LibrarySpec.of(dep.coordinate, dep.sha1, dep.size, dep.repo);
-            deployer.deployLibrary(spec, dep.localFile, librariesRoot, result);
-            specs.add(spec);
+        if (!selfContained) {
+            for (DependencyGraph.Dep dep : graph.all()) {
+                LibrarySpec spec = LibrarySpec.of(dep.coordinate, dep.sha1, dep.size, dep.repo);
+                deployer.deployLibrary(spec, dep.localFile, librariesRoot, result);
+                specs.add(spec);
+            }
         }
         System.out.println("[部署] 拷贝=" + result.copied + " 已存在=" + result.skipped
                 + " 下载=" + result.downloaded + " 缺失=" + result.missing);
@@ -206,6 +211,16 @@ public final class InstallerMain {
         System.out.println("[完成] 服务端部署: " + serverLoader);
         System.out.println("[完成] 启动脚本: nexus-server.sh / nexus-server.bat");
         return 0;
+    }
+
+    /** V9.4：loader 是否自包含（内含 asm + gson 即视为 fat/universal，无需外部库）。 */
+    private static boolean isSelfContained(Path loaderJar) {
+        try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(loaderJar.toFile())) {
+            return zf.getEntry("org/objectweb/asm/ClassReader.class") != null
+                    && zf.getEntry("com/google/gson/Gson.class") != null;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
     }
 
     /** 目标目录解析：显式 > 候选中真实存在者。 */

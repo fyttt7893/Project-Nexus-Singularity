@@ -8,7 +8,7 @@ import java.util.UUID;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-public class PermissibleBase extends org.bukkit.permissions.Permissible {
+public class PermissibleBase implements org.bukkit.permissions.Permissible {
     private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public PermissibleBase(org.bukkit.permissions.ServerOperator p0) {
@@ -117,5 +117,9 @@ public class PermissibleBase extends org.bukkit.permissions.Permissible {
     public String getName() {
         BehaviorProbe.record("org.bukkit.permissions.PermissibleBase.getName", "getName()");
         return null;
+    }
+    @Override
+    public void setOp(boolean value) {
+        BehaviorProbe.record("org.bukkit.permissions.PermissibleBase.setOp", "setOp(boolean)");
     }
 }

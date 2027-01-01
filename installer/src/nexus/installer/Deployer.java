@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 部署器：本地优先（安装器同目录 dist/lib + nexus-loader.jar），缺失回退下载。
@@ -56,6 +57,33 @@ public final class Deployer {
         Path candidate = installerDir.resolve("nexus-loader.jar");
         if (Files.isRegularFile(candidate)) {
             return candidate;
+        }
+        // V9.4：HMCL“从本地文件安装”会把安装器单独拷到临时目录，无同级 dist/lib；
+        // 从安装器自身内嵌的 universal 条目提取，保证单文件可安装。
+        try (java.io.InputStream in = Deployer.class
+                .getResourceAsStream("/install_profile.json")) {
+            if (in != null) {
+                Map<String, Object> profile = Json.parseObject(
+                        new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                Object install = profile.get("install");
+                if (install instanceof Map) {
+                    Object fp = ((Map<?, ?>) install).get("filePath");
+                    if (fp != null) {
+                        Path tmp = Files.createTempFile("nexus-loader-universal-", ".jar");
+                        tmp.toFile().deleteOnExit();
+                        try (java.io.InputStream jar = Deployer.class
+                                .getResourceAsStream("/" + fp)) {
+                            if (jar == null) {
+                                return null;
+                            }
+                            Files.copy(jar, tmp, StandardCopyOption.REPLACE_EXISTING);
+                        }
+                        return tmp;
+                    }
+                }
+            }
+        } catch (IOException | RuntimeException e) {
+            System.out.println("  [警告] 内嵌 loader 提取失败: " + e.getMessage());
         }
         return null;
     }

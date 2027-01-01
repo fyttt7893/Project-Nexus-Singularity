@@ -216,6 +216,9 @@ def main():
     elif args.gui_ok == "0":
         # V9.2 红线 1：F3 GUI 注入无行为级证据，不得判 HOST_OK
         host_verdict = "HOST_GUI_INJECTION_MISSING"
+    elif joint_counts.get("CLIENT_FAIL", 0) > 0 or joint_counts.get("BOTH_FAIL", 0) > 0:
+        # V9.4 红线 3：客户端任一模组失败即宿主失败（旧实现仅记录，不影响 verdict）
+        host_verdict = "HOST_CLIENT_FAILURES"
     else:
         host_verdict = "HOST_OK"
 

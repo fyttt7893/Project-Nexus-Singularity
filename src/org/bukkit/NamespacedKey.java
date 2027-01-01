@@ -11,6 +11,20 @@ public final class NamespacedKey {
         this.key = key;
     }
 
+    /** V9.4：SlimeFun CustomItemDataService 真实调用。 */
+    public NamespacedKey(org.bukkit.plugin.Plugin plugin, String key) {
+        this(plugin.getName().toLowerCase(java.util.Locale.ROOT), key);
+    }
+
+    public static NamespacedKey minecraft(String key) {
+        return new NamespacedKey("minecraft", key);
+    }
+
+    public static NamespacedKey fromString(String s) {
+        int i = s.indexOf(':');
+        return i < 0 ? minecraft(s) : new NamespacedKey(s.substring(0, i), s.substring(i + 1));
+    }
+
     public String getNamespace() {
         return namespace;
     }
