@@ -196,8 +196,8 @@ public final class MixinSupport {
      * V9.3：混淆宿主 TitleScreen 直注入（ASM，TAIL 调用 TitleScreenHook.onInit）。
      * Mixin 的 mojmap 目标名在混淆宿主不存在，故绕过 Mixin 直接织入。
      */
-    private static byte[] injectObfuscatedTitleScreen(byte[] bytes) {
-        if (obfTitleScreen == null || obfInit == null) {
+    private static byte[] injectObfuscatedTitleScreen(byte[] bytes, String initName) {
+        if (initName == null) {
             return bytes;
         }
         ClassReader cr = new ClassReader(bytes);
@@ -205,7 +205,7 @@ public final class MixinSupport {
         cr.accept(cn, 0);
         boolean injected = false;
         for (MethodNode mn : cn.methods) {
-            if (!obfInit.equals(mn.name) || !"()V".equals(mn.desc)) {
+            if (!initName.equals(mn.name) || !"()V".equals(mn.desc)) {
                 continue;
             }
             InsnList call = new InsnList();
@@ -223,14 +223,28 @@ public final class MixinSupport {
             break;
         }
         if (!injected) {
-            NexusLogger.warn("F3 GUI obfuscated target " + obfTitleScreen + "." + obfInit
+            NexusLogger.warn("F3 GUI target init " + initName
                     + "() not found; original bytes kept");
             return bytes;
         }
-        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        // V9.4：必须重算 StackMapTable。旧实现仅 COMPUTE_MAXS，向已有
+        // StackMapTable 的方法插入 ALOAD/INVOKESTATIC 后帧失配，真实客户端启动
+        // 即 VerifyError: Expecting a stack map frame（12:05 崩溃根因）。
+        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS) {
+            @Override
+            protected String getCommonSuperClass(String type1, String type2) {
+                try {
+                    return super.getCommonSuperClass(type1, type2);
+                } catch (Throwable t) {
+                    // 混淆宿主类不在 agent 加载器可见范围：退化为 Object（本方法仅
+                    // 引用类型局部变量，Object 作为公共父类足以生成合法帧）
+                    return "java/lang/Object";
+                }
+            }
+        };
         cn.accept(cw);
         NexusLogger.info("F3 GUI obfuscated injection applied: " + obfTitleScreen
-                + "." + obfInit + "() -> TitleScreenHook.onInit");
+                + "." + initName + "() -> TitleScreenHook.onInit");
         return cw.toByteArray();
     }
 
@@ -244,7 +258,12 @@ public final class MixinSupport {
         }
         try {
             if (className.equals(obfTitleScreen)) {
-                return injectObfuscatedTitleScreen(bytes);
+                return injectObfuscatedTitleScreen(bytes, obfInit);
+            }
+            // V9.4：mojmap 宿主同样走 ASM 直注入（不再注册 MixinTitleScreen，
+            // 其目标缺失会在混淆宿主触发 FATAL prepare 并毒化整个 transformer）
+            if ("net.minecraft.client.gui.screens.TitleScreen".equals(className)) {
+                return injectObfuscatedTitleScreen(bytes, "init");
             }
             byte[] out = transformer.transformClassBytes(className, className, bytes);
             byte[] result = out != null ? out : bytes;

@@ -4,8 +4,7 @@
   "package": "nexus.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "SentinelMixin",
-    "client.MixinTitleScreen"
+    "SentinelMixin"
   ],
   "injectors": {
     "defaultRequire": 0
