@@ -1,6 +1,7 @@
 package nexus.translate.nsme;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -17,23 +18,27 @@ import nexus.core.NexusLogger;
  *      @ com.tterrag.registrate.util.nullness.NonNullSupplier.lazy(NonNullSupplier.java:31)
  *      → com.tterrag.registrate.AbstractRegistrate.&lt;init&gt; → CreateRegistrate.create →
  *      com.simibubi.create.Create.&lt;clinit&gt;(Create.java:91)
- *  - 根因：内核桩 Lazy（src/net/minecraftforge/common/util/Lazy.java，既有文件——
- *    禁改）仅生成实例 get()，缺真实 Forge API 静态工厂
- *    {@code public static <T> Lazy<T> of(Supplier<? extends T> supplier)}。
- *    （ICCE "must be Methodref constant" = invokestatic 解析命中非 Methodref 常量——
- *    成员缺失形态的宿主侧表现；同签名 NSME 形态同样可由本检测器解析。）
+ *  - 根因（R9-4 修正定案）：不是缺员——是 CP tag 失配。registrate MC1.20 调用点为
+ *    InterfaceMethodref（javap NonNullSupplier.lazy bci1；全语料 441 引用 100% itf=true），
+ *    class 形态桩下 invokestatic+InterfaceMethodref 即抛 "must be Methodref constant"
+ *    （JVMS §5.4.3.4；/tmp/r94/icce A/B/C 对照实验逐字复现）。
+ *    R9-4 桩面根修：Lazy 桩 class→interface + 静态 of（见
+ *    src/net/minecraftforge/common/util/Lazy.java R9-4 头注）。
  *  - create 其余宿主变体（1.20.4/24w06a NSFE `clf.f_256750_` SRG 字段、client 端
  *    CNFE AbstractRegistrate jarjar 链）不归本桥——见 R4-2 家族表分派。
  *
  * 本桥（互补定位，与 NsmeBridgeForgeNetwork 同哲学）：
  *  1. {@link #isLazyGap(String)} / {@link #lazyGapSymbol(String)}：检测器（ICCE/NSME
  *     双形态——NsmeBridgeRegistry.parse 形态 A 对两种顶层异常均可解析）。
- *  2. {@link #ofBridge(java.util.function.Supplier)}：Object 容忍实现——TCCL 反射
- *     构造 Lazy 实例（真实语义：惰性容器持有 supplier；求值时机由 get() 面决定）。
+ *  2. {@link #ofBridge(java.util.function.Supplier)}：Object 容忍实现——R9-4 起
+ *     静态 of 反射优先（桩已 interface 化，真实工厂直接复用）；静态成员缺失时回退
+ *     旧无参构造器反射路径（legacy class 桩形态）。真实语义：惰性容器持有
+ *     supplier；求值时机由 get() 面决定。
  *  3. {@link #stubSignatureSpec()}：桩签名修正规格（Lazy owner/主代理按此补静态工厂；
- *     R4-2 REQUESTS #2）。
+ *     R4-2 REQUESTS #2；R9-4 已在桩面落地为 interface + 静态 of 根修）。
  *
- * 红线遵守：不修改既有桩（Lazy.java 非本任务领地）；本类只新增。
+ * 红线遵守：R4-2 期不改桩（Lazy.java 非本任务领地）；R9-4 桩面根修已由
+ * SA-9.4 在桩 owner 授权下落地（class→interface + 静态 of），本桥同步适配。
  */
 public final class NsmeBridgeForgeLazy {
 
@@ -80,18 +85,45 @@ public final class NsmeBridgeForgeLazy {
     // ================= Object 容忍桥（registrate 真实调用面） =================
 
     /**
-     * Lazy.of 的命名空间/加载器无关实现：TCCL 反射构造 Lazy 实例并原样持有 supplier
-     * （不预求值——真实 Lazy 语义为惰性；求值面属桩域 get()，本桥不越权代答）。
-     * Lazy 类不可达（桩未编入运行链）时 warn + 返回 null——绝不臆造替代容器。
+     * Lazy.of 的命名空间/加载器无关实现。R9-4 起两段路由：
+     *  1. 静态 of(Supplier) 反射优先——桩 interface 根修后真实工厂即在
+     *     （语义最忠实：不预求值，求值面属桩域 get()）；
+     *  2. legacy class 桩回退：无参构造器反射构造（接口无构造器——仅 class 桩形态
+     *     可达；原 R4-2 路径保留）。
+     * Lazy 类不可达 / 两段均失败时 warn + 返回 null——绝不臆造替代容器。
      */
     public static Object ofBridge(java.util.function.Supplier<?> supplier) {
         if (supplier == null) {
             NexusLogger.warn("NsmeBridgeForgeLazy.ofBridge: null supplier; returning null");
             return null;
         }
+        Class<?> lazy;
         try {
-            Class<?> lazy = Thread.currentThread().getContextClassLoader()
-                    .loadClass(LAZY_OWNER);
+            lazy = Thread.currentThread().getContextClassLoader().loadClass(LAZY_OWNER);
+        } catch (Throwable unreachable) {
+            NexusLogger.warn("NsmeBridgeForgeLazy.ofBridge: " + LAZY_OWNER
+                    + " unreachable; returning null");
+            return null;
+        }
+        // 段 1：静态 of(Supplier) 真实工厂（R9-4 interface 桩根修后常态路径）。
+        try {
+            for (Method m : lazy.getDeclaredMethods()) {
+                if (java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                        && "of".equals(m.getName()) && m.getParameterCount() == 1
+                        && java.util.function.Supplier.class == m.getParameterTypes()[0]) {
+                    m.setAccessible(true);
+                    Object instance = m.invoke(null, supplier);
+                    NexusLogger.info("NsmeBridgeForgeLazy.ofBridge: static " + LAZY_OWNER
+                            + ".of held supplier (" + supplier.getClass().getName() + ")");
+                    return instance;
+                }
+            }
+        } catch (Throwable staticOfFailure) {
+            NexusLogger.warn("NsmeBridgeForgeLazy.ofBridge: static of route failed ("
+                    + staticOfFailure.getClass().getSimpleName() + "); trying ctor fallback");
+        }
+        // 段 2：legacy class 桩无参构造器回退（接口形态不可达即让位于段 1）。
+        try {
             Constructor<?> ctor = lazy.getDeclaredConstructor();
             ctor.setAccessible(true);
             Object instance = ctor.newInstance();

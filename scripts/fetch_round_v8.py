@@ -203,10 +203,64 @@ def jar_has_entry(path, names):
         return {n: False for n in names}
 
 
+def _manifest_fallback(slug, loader, mc):
+    """R9-9：Modrinth API 不可达时的离线兜底——从最近一次成功轮次的槽位清单
+    （data/round_v4_NN.json）按 (slug, loader, mc) 定位同名槽，取其 filename+sha1
+    在 data/components 缓存池内 SHA1 复核后复用（网络瞬断杀整轮的根因修复，
+    chaos2 R02 slot38 c2me Network is unreachable 实证）。找不到/校验不过返回
+    None（调用方保持原语义：下一个候选 slug 或真实失败）。"""
+    data_dir = os.path.join(ROOT, "data")
+    best_no = -1
+    best_name = None
+    try:
+        names = os.listdir(data_dir)
+    except Exception:
+        return None
+    for name in names:
+        if not (name.startswith("round_v4_") and name.endswith(".json")):
+            continue
+        digits = name[len("round_v4_"):-len(".json")]
+        if not digits.isdigit():
+            continue
+        if int(digits) > best_no:
+            best_no = int(digits)
+            best_name = name
+    if best_name is None:
+        return None
+    try:
+        with open(os.path.join(data_dir, best_name)) as f:
+            manifest = json.load(f)
+    except Exception:
+        return None
+    for slot in manifest.get("slots", []):
+        if slot.get("slug") != slug or slot.get("loader") != loader or slot.get("mc") != mc:
+            continue
+        cached = os.path.join(CACHE, slot["file"])
+        if not os.path.isfile(cached):
+            continue
+        real_sha1 = sha1_file(cached)
+        if slot.get("sha1") and real_sha1 == slot["sha1"]:
+            return slot["file"], real_sha1, slot.get("version") or "", "cached+offline-manifest"
+    return None
+
+
 def ensure_component(slug, loader, mc):
     """真实下载（含缓存复用 + API SHA1 双向校验）。"""
-    ver = pick_version(slug, loader, mc)
+    try:
+        ver = pick_version(slug, loader, mc)
+    except Exception as api_unreachable:
+        fb = _manifest_fallback(slug, loader, mc)
+        if fb:
+            print("WARN: Modrinth API unreachable (%s); %s/%s/%s restored from "
+                  "offline manifest cache" % (api_unreachable, slug, loader, mc))
+            return fb
+        raise
     if not ver:
+        fb = _manifest_fallback(slug, loader, mc)
+        if fb:
+            print("WARN: Modrinth API returned no version; %s/%s/%s restored from "
+                  "offline manifest cache" % (slug, loader, mc))
+            return fb
         return None
     cached = os.path.join(CACHE, ver["filename"])
     if os.path.isfile(cached):
@@ -377,13 +431,22 @@ def main():
             if not got:
                 continue
             filename, real_sha1, version_number, source = got
+            eco = "forge" if dep["loader"] == "forge" else "neoforge"
             if filename not in used_files:
                 used_files.add(filename)
-                copy_to(CACHE, mods, filename)
+                dest = copy_to(CACHE, mods, filename)
+                # R9-2（R8-7 REQUEST#1 落地）：依赖槽与普通槽（L352）/重型槽（L315）/
+                # 场景槽（L411）对齐补写 .nexus-meta sidecar。缺 sidecar ->
+                # NexusKernel.readSidecarVersion 返回 null -> modVersion 缺失 ->
+                # remapForgeSrgForHost/attachSrgChain 不挂链（balm 仅走
+                # LEGACY_MOJMAP 会话，D 簇 balm/waystones SRG 桩缺口根因）。
+                with open(dest + ".nexus-meta", "w") as f:
+                    json.dump({"modVersion": dep["mc"], "eco": eco,
+                               "loader": dep["loader"], "sha1": real_sha1}, f)
             idx += 1
             slots.append(dict(
                 idx=idx, slug=dep["slug"], file=filename,
-                eco="forge" if dep["loader"] == "forge" else "neoforge",
+                eco=eco,
                 loader=dep["loader"], mc=dep["mc"], version=version_number,
                 sha1=real_sha1, expect="运行时依赖：@Mod 构造 + 依赖方加载管线可用",
                 cmd=None, tag=dep["tag"], marks=jar_has_entry(os.path.join(mods, filename), [

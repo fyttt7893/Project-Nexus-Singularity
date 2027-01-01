@@ -23,4 +23,20 @@ public abstract class LootModifier extends net.neoforged.neoforge.common.loot.IG
                 "<init>(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[])");
         this.conditions = conditionsIn;
     }
+
+    // v9.6 R9-6 补充：codecStart 真实 API 面（NeoForge 1.21.x LootModifier 原文）。
+    // 语料引用面（javap 精确提取，supplementaries + balm 两 jar 同 Methodref）：
+    //   ReplaceRopeByConfigModifier.lambda$static$0 /
+    //   NeoForgeBalmLootModifier.lambda$static$0 ::
+    //     invokestatic codecStart:(Lcom/mojang/serialization/codecs/RecordCodecBuilder$Instance;)Lcom/mojang/datafixers/Products$P1;
+    // 真实体 = instance.group(LOOT_CONDITIONS_CODEC.fieldOf("conditions").forGetter(lm -> lm.conditions))；
+    // 存根域 LootItemCondition 无 CODEC 面 → unit(null) 恒值 codec 替代（"conditions" 解码面
+    // 存根域外不消费；P1 真实构造保证 mod 侧 memoized CODEC supplier 链真实走通）。
+    protected static com.mojang.datafixers.Products.P1 codecStart(
+            com.mojang.serialization.codecs.RecordCodecBuilder.Instance instance) {
+        BehaviorProbe.record("net.neoforged.neoforge.common.loot.LootModifier.codecStart",
+                "codecStart(com.mojang.serialization.codecs.RecordCodecBuilder$Instance)");
+        return instance.group(com.mojang.serialization.Codec.unit(null)
+                .fieldOf("conditions").forGetter(lm -> null));
+    }
 }

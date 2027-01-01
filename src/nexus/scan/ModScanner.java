@@ -1,5 +1,6 @@
 package nexus.scan;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -111,6 +112,17 @@ public final class ModScanner {
         }
         JarIntrospector.Stats stats = JarIntrospector.introspect(jar);
         JarIntrospector.mergeInto(b, stats);
+        // R9-4（C 簇 aeronautics 二阶）：bundled 内嵌 mod 依赖声明合并。外层壳
+        // toml（lowcodefml）仅声明 neoforge/minecraft，真实跨 mod 依赖
+        // （aeronautics→create 等）仅存内层 jar toml——不合并则 DependencyMount
+        // 永不挂载 create 槽 jar，AeronauticsNeoForge 构造链 NCDFE
+        // com/simibubi/create/*（chaos2 R01 实栈）。仅 Forge 系生态消费（Fabric
+        // 无此链路）；单条解析失败不阻断（内嵌 jar 容错同 scanDeep 主链）。且仅当
+        // 内嵌 toml 存在时介入——常规 mod（无下钻）零扰动。
+        if (!stats.bundledModTomls.isEmpty()
+                && (b.ecosystem == Ecosystem.FORGE || b.ecosystem == Ecosystem.NEOFORGE)) {
+            collectBundledDependencies(stats.bundledModTomls, b);
+        }
         return b.build();
     }
 
@@ -119,6 +131,50 @@ public final class ModScanner {
             return Ecosystem.of(knownEcosystemOverride);
         }
         return Ecosystem.UNKNOWN;
+    }
+
+    /**
+     * R9-4：bundled 内嵌 jar 的 mods.toml 依赖声明解析合并（字节由
+     * JarIntrospector 下钻时捕获）。逐条容错：单个内嵌 toml 畸形仅跳过自身。
+     * 表头双查：dependencies.<modId> 与 dependencies."<modId>"（真实语料两形态
+     * 并存——内层 aeronautics toml 引号/非引号混用实证）；过滤器与 readForgeToml
+     * 同一（minecraft→versionRange 不入依赖；forge/neoforge/java 剔除）。去重追加
+     * （modDependencies 是 List，DependencyMount 逐项消费——重复项会重复挂载）。
+     */
+    private static void collectBundledDependencies(java.util.List<byte[]> bundledTomls,
+            ModArtifact.Builder b) {
+        for (byte[] tomlBytes : bundledTomls) {
+            try {
+                MiniToml toml = MiniToml.parse(new InputStreamReader(
+                        new ByteArrayInputStream(tomlBytes), StandardCharsets.UTF_8));
+                Map<String, String> mods = toml.firstTable("mods");
+                if (mods == null) {
+                    continue;
+                }
+                String modId = mods.getOrDefault("modId", "");
+                if (modId.isEmpty()) {
+                    continue;
+                }
+                collectDepTableInto(toml.tables("dependencies." + modId), b);
+                collectDepTableInto(toml.tables("dependencies.\"" + modId + "\""), b);
+            } catch (IOException | RuntimeException perToml) {
+                // 单个内嵌 toml 损坏：跳过（不阻断其余内嵌 toml 与主链元数据）
+            }
+        }
+    }
+
+    /** R9-4：单个 dependencies 表实例的 modId 级依赖收集（过滤/去重与主链同口径）。 */
+    private static void collectDepTableInto(List<Map<String, String>> depTables,
+            ModArtifact.Builder b) {
+        for (Map<String, String> dep : depTables) {
+            String depMod = dep.get("modId");
+            if (depMod != null && !depMod.isEmpty()
+                    && !"minecraft".equals(depMod) && !"forge".equals(depMod)
+                    && !"neoforge".equals(depMod) && !"java".equals(depMod)
+                    && !b.modDependencies.contains(depMod)) {
+                b.modDependencies.add(depMod);
+            }
+        }
     }
 
     /**

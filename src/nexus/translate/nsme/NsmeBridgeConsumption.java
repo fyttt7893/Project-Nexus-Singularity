@@ -4,6 +4,10 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -20,6 +24,10 @@ import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Label;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 
 import nexus.core.NexusLogger;
 import nexus.translate.TranslationEngine;
@@ -71,6 +79,15 @@ import nexus.translate.TranslationEngine;
  *
  * <p>同舱即时重试（诊断 → 重建舱 + 预定义 → 重探测，对齐 AUTO-CONTENT-INJECTED
  * 重试缝）超出本轮最小可行——见 progress/round_5_agent_3.md ## REQUESTS。
+ *
+ * <p><b>跨 JVM 学习面（R9-10 / SA-9.10）</b>：R5-3 原实现 LEARNED_GAPS 为 JVM 会话内
+ * 静态 Set——chaos 每轮独立 server JVM（master_test_runner 每轮新启 java），学习面
+ * 跨轮/跨 JVM 即失效（实证：GAP-LEARNED forge-lazy-of 在 chaos R01/R03/R09 各自
+ * 重新出现，恰为 create-1.20.1 ICCE 出现轮）。本轮补 {@link #init(Path)}：boot 时从
+ * {@code data/nsme_decisions.json} 幂等恢复（GAP_DEFS 白名单过滤旧引擎决策），
+ * {@link #learnFromDiagnostic} 新学习即落盘（temp + 原子移动）。恢复行
+ * NSME-BRIDGE-GAP-RESTORED；真类优先守卫使过期决策在新引擎上自然让位。
+ * 未 init（selfTest/单元语境）= 会话内模式，行为与 R5-3 完全兼容。
  */
 public final class NsmeBridgeConsumption {
 
@@ -79,8 +96,17 @@ public final class NsmeBridgeConsumption {
     /** 可预定义缺员：bridgeId -> 定义（owner internal + 成员名 + 真实签名 desc）。 */
     private static final Map<String, GapDef> GAP_DEFS = new LinkedHashMap<>();
 
-    /** 已学习缺员（JVM 内跨舱存活；chaos 多轮同 JVM 复跑即时受益）。 */
+    /** 已学习缺员（舱间跨舱存活 + data/nsme_decisions.json 跨 JVM 存活——R9-10）。 */
     private static final Set<String> LEARNED_GAPS = ConcurrentHashMap.newKeySet();
+
+    // ================= 跨 JVM 学习面（R9-10 / SA-9.10 落盘持久化） =================
+
+    /** 学习决策落盘文件（home/data/nsme_decisions.json）；null = 未 init（会话内模式）。 */
+    private static volatile Path decisionsFile;
+
+    /** 落盘 GSON（确定性序列化：禁 HTML 转义 + 排序键，幂等字节面）。 */
+    private static final Gson DISK_GSON = new GsonBuilder().disableHtmlEscaping()
+            .setPrettyPrinting().create();
 
     static final class GapDef {
         final String bridgeId;
@@ -167,6 +193,97 @@ public final class NsmeBridgeConsumption {
     // ================= 消费点 1：诊断 → 学习 =================
 
     /**
+     * 跨 JVM 学习面装配（R9-10）：把已落盘学习决策（data/nsme_decisions.json）
+     * 幂等恢复进 {@link #LEARNED_GAPS}。幂等语义：重复 init 同 home 不重读不重
+     * 复日志；文件缺席 = 冷启动常态（零决策，无行）；损坏 = warn + 空面继续
+     * （绝不阻断 boot）；文件内未知 bridgeId（旧引擎决策）按 GAP_DEFS 白名单
+     * 剔除——不复活本引擎不存在/已改签名的历史缺员。必须在 runProbes 前调
+     * （NexusKernel.boot，ConflictResolver.init 之后同批次），否则首个舱享受不到
+     * 恢复面。init 未调（selfTest/单元语境）= decisionsFile 保持 null，全部行为
+     * 退化为 R5-3 原会话内语义。
+     */
+    public static synchronized void init(Path home) {
+        if (home == null) {
+            return; // 防御：null home 维持会话内模式
+        }
+        Path file = home.resolve("data").resolve("nsme_decisions.json");
+        if (decisionsFile != null) {
+            if (!decisionsFile.equals(file)) {
+                NexusLogger.warn("NsmeBridgeConsumption.init: home changed ("
+                        + decisionsFile + " -> " + file + "); keep first");
+            }
+            return; // 幂等：同 home 重入不重读不重复日志
+        }
+        decisionsFile = file;
+        try {
+            if (!Files.isRegularFile(file)) {
+                return; // 冷启动：零决策，无日志噪声
+            }
+            List<String> persisted = DISK_GSON.fromJson(
+                    new String(Files.readAllBytes(file), StandardCharsets.UTF_8),
+                    new TypeToken<List<String>>() { }.getType());
+            if (persisted == null) {
+                return;
+            }
+            int restored = 0;
+            int dropped = 0;
+            for (String gapId : persisted) {
+                if (gapId == null) {
+                    continue;
+                }
+                if (!GAP_DEFS.containsKey(gapId)) {
+                    dropped++; // 旧引擎决策：白名单剔除，不复活
+                    continue;
+                }
+                if (LEARNED_GAPS.add(gapId)) {
+                    restored++;
+                }
+            }
+            if (dropped > 0) {
+                NexusLogger.warn("NsmeBridgeConsumption.init: " + dropped
+                        + " persisted gap id(s) unknown to this engine (dropped): "
+                        + file.getFileName());
+            }
+            if (restored > 0) {
+                NexusLogger.info("NSME-BRIDGE-GAP-RESTORED: " + restored
+                        + " gap decision(s) restored from " + file
+                        + " (cross-JVM learning surface; " + LEARNED_GAPS + ")");
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("NsmeBridgeConsumption.init: restore failed for "
+                    + file + " (continuing with empty learning surface): " + t);
+        }
+    }
+
+    /**
+     * 学习决策落盘（temp + 原子移动，崩溃安全；全量 LEARNED_GAPS 快照写入——
+     * Set 语义去重使重复写幂等）。decisionsFile==null（未 init）= 会话内模式，
+     * 静默跳过。绝不抛出（调用点处于 kernel 诊断路径）。
+     */
+    private static void persistLearned() {
+        Path file = decisionsFile;
+        if (file == null) {
+            return; // 会话内模式（selfTest/未 init 语境）
+        }
+        try {
+            Files.createDirectories(file.getParent());
+            List<String> snapshot = new ArrayList<>(LEARNED_GAPS);
+            Collections.sort(snapshot); // 确定性序：幂等字节面
+            Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
+            Files.write(tmp, DISK_GSON.toJson(snapshot).getBytes(StandardCharsets.UTF_8));
+            try {
+                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING,
+                        StandardCopyOption.ATOMIC_MOVE);
+            } catch (Throwable atomicUnsupported) {
+                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("NsmeBridgeConsumption: gap decision persist failed for "
+                    + file + " (in-memory learning unaffected): " + t);
+        }
+    }
+
+    /**
      * 学习可桥接缺员：诊断解析（NSME 形态 A/E、NSFE 形态 B、ICCE 引号形态均可
      * parse——R4-2 双形态实证）→ dispatch（空上下文，仅可预定义族可解析）→
      * 命中记入学习集。返回学习到的 bridgeId；非本两族/不可解析返回 null（诊断不吞，
@@ -183,6 +300,7 @@ public final class NsmeBridgeConsumption {
                         NsmeBridgeRegistry.parse(diagnostic);
                 NexusLogger.info("NSME-BRIDGE-GAP-LEARNED: " + gapId + " for " + symbol
                         + " (will be predefined into subsequent cabins at define time)");
+                persistLearned(); // R9-10：新学习即落盘（跨 JVM 复活在下一 boot 的 init）
             }
             return gapId;
         } catch (Throwable t) {
@@ -668,7 +786,9 @@ public final class NsmeBridgeConsumption {
 
     // ================= 自检 =================
 
-    /** 自检：桥注册（dispatch 两族解析/负例）+ 学习解析（真实正例双形态）+ 影子生成。 */
+    /** 自检：桥注册（dispatch 两族解析/负例）+ 学习解析（真实正例双形态）+ 影子生成
+     * + R9-10 持久化往返（落盘→恢复→白名单剔除→幂等，仅未 init 语境下执行，
+     * 生产 boot（已 init）跳过以免污染 LEARNED_GAPS/decisionsFile）。 */
     public static String selfTest() {
         boolean dispatchOk = "configspec-configure".equals(resolvePredefinableGap(
                 "load failed: java.lang.NoSuchMethodError: 'org.apache.commons."
@@ -719,10 +839,61 @@ public final class NsmeBridgeConsumption {
                         : "failed (shadow generation)";
             }
         }
+        // R9-10 持久化往返自检（仅会话内语境；生产 boot 已 init 则跳过）：
+        // 落盘 → 新 init 恢复（未知 id 白名单剔除）→ 重复 init 幂等（不重复恢复）。
+        boolean persistenceOk = true;
+        String persistenceNote = "skipped (init armed: " + decisionsFile + ")";
+        if (decisionsFile == null) {
+            java.nio.file.Path tmpHome = null;
+            Set<String> liveSnapshot = new HashSet<>(LEARNED_GAPS);
+            try {
+                tmpHome = Files.createTempDirectory("nsme-decisions-selftest");
+                Path tmpFile = tmpHome.resolve("data").resolve("nsme_decisions.json");
+                Files.createDirectories(tmpFile.getParent());
+                Files.write(tmpFile, DISK_GSON.toJson(Arrays.asList(
+                        "forge-lazy-of", "bogus-legacy-gap", null))
+                        .getBytes(StandardCharsets.UTF_8));
+                LEARNED_GAPS.clear();
+                init(tmpHome); // 恢复：forge-lazy-of 入集，bogus 被白名单剔除
+                boolean restoredOk = LEARNED_GAPS.contains("forge-lazy-of")
+                        && LEARNED_GAPS.size() == 1;
+                int sizeAfterFirstInit = LEARNED_GAPS.size();
+                init(tmpHome); // 幂等：同 home 重入不重读
+                persistenceOk = restoredOk && LEARNED_GAPS.size() == sizeAfterFirstInit;
+                persistenceNote = persistenceOk
+                        ? "exercised (restore+whitelist+idempotent-reinit)"
+                        : "failed (restore=" + restoredOk + ", learned=" + LEARNED_GAPS + ")";
+            } catch (Throwable t) {
+                persistenceOk = false;
+                persistenceNote = "failed (" + t + ")";
+            } finally {
+                if (tmpHome != null) {
+                    try { // 自清理（尽力而为；失败不判负）
+                        Files.walk(tmpHome)
+                                .sorted(java.util.Comparator.reverseOrder())
+                                .forEach(p -> {
+                                    try {
+                                        java.nio.file.Files.deleteIfExists(p);
+                                    } catch (IOException ignored) {
+                                        // 尽力而为
+                                    }
+                                });
+                    } catch (Throwable ignored) {
+                        // 尽力而为
+                    }
+                }
+                decisionsFile = null; // 还原会话内模式
+                LEARNED_GAPS.clear();
+                LEARNED_GAPS.addAll(liveSnapshot); // 还原活集（零污染退场）
+            }
+        }
         return "NsmeBridgeConsumption self-test: " + (dispatchOk && registered
-                && generationOk ? "PASS" : "FAIL") + " (dispatch=" + dispatchOk
+                && generationOk && persistenceOk ? "PASS" : "FAIL")
+                + " (dispatch=" + dispatchOk
                 + " registered=" + registered + " generation=" + generationOk
-                + "; " + generationNote + "; learned=" + LEARNED_GAPS + ")";
+                + " persistence=" + persistenceOk
+                + "; " + generationNote + "; " + persistenceNote
+                + "; learned=" + LEARNED_GAPS + ")";
     }
 
     private NsmeBridgeConsumption() {

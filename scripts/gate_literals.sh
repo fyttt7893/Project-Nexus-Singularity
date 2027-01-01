@@ -87,6 +87,15 @@ LIT_CLIENT_ENV_LINE='CLIENT-HARNESS env=client'
 # 客户端侧别确认行（SideDetector.java:249 "SIDE-DETECTION-CONFIRMED: env=client …"）
 LIT_SIDE_DETECTION_CLIENT='SIDE-DETECTION-CONFIRMED: env=client'
 
+# ---------- R9-14（SA-9.11）no-done 分级记账侧 ----------
+# R8-11 宿主资源看门狗结果行前缀（NexusKernel.java:844/897 [RESULT] 通道；
+# DIAG-THREAD/DIAG-FRAME 均含 DIAG 前缀子串）。master no-done 段与
+# verify_round.py 分级消费：NEXUS-RESOURCE-* 行在场 + 宿主 JVM 提前死亡
+# （kill -0 失败）→ HOST_OOM_KILL_ABORT；满 600s 进程仍活 → HOST_HANG_ABORT
+# （真卡死）。R8-11 定案：R04 形态 = oom-killer SIGKILL 宿主 JVM。
+LIT_RESOURCE_WARN='NEXUS-RESOURCE-WARN'
+LIT_RESOURCE_DIAG='NEXUS-RESOURCE-DIAG'
+
 # ---------- 组合列表（数组；与 gate_literals.py 的同名元组保持一致） ----------
 # GUI 槽位 4 标记（master_test_runner_v8.sh / dual_end_judge.py 断言顺序同构）
 GUI_PROOF_MARKERS=("$LIT_ENV_CLIENT" "$LIT_F3_GUI_INJECTED" "$LIT_GUI_PROOF" "$LIT_MIXIN_APPLIED")

@@ -8,45 +8,52 @@
 //     access static
 //   消化目标：create-1.20.1 @1.16.5/1.18.2 server 槽 ICCE
 //   "Lazy.of(Supplier) must be Methodref constant"（R4-2 REQUESTS #2 / MODLIB_API）。
-//   兼容约束（勿破坏）：① 无参 <init>()V 必须保留——NsmeBridgeForgeLazy.ofBridge
-//   反射构造 + NsmeBridgeConsumption 影子 sawNoArgCtor 双依赖（不显式声明构造器，
-//   隐式 public 无参 <init> 即在）；② NsmeBridgeConsumption.memberResolvable
-//   命中本真实成员后影子自动让位（真类优先）。
+// v9.6 R9-4（SA-9.4 名下）class→interface 根修：R6-2 的"缺员论"证伪——真实根因是
+//   CP tag 失配：registrate MC1.20 / Mekanism-1.20.1 / TConstruct-1.16.5 全语料
+//   441 引用 100% InterfaceMethodref（javap NonNullSupplier.lazy bci1 实锚 +
+//   LazyRefScan ASM 扫描；零 extends/implements/NEW 形态——shape 扫描安全）。
+//   invokestatic + InterfaceMethodref 常量池条目要求 owner 为接口（JVMS §5.4.3.4；
+//   class 形态即抛 "must be Methodref constant"——/tmp/r94/icce A/B/C 对照实验逐字
+//   复现）。故桩必须为 interface：of 静态工厂返回记忆化匿名实现（R6-2 语义平价：
+//   of 时不预求值，首个 get() 触发求值并恰好记忆化一次，null supplier 容忍），
+//   extends Supplier（registrate lambda 以 REF_invokeInterface Supplier.get 消费、
+//   Mekanism 以 invokeinterface Lazy.get 直呼——两形态均覆盖）。
+//   NsmeBridgeForgeLazy.ofBridge 已同步改静态 of 反射优先（接口无构造器），
+//   NsmeBridgeConsumption.memberResolvable 对接口 getDeclaredMethods 同样命中
+//   （真类优先 gate 语义不变：桩已含 of → 影子让位）。
 package net.minecraftforge.common.util;
 
 import java.util.function.Supplier;
 
 import nexus.runtime.BehaviorProbe;
 
-public class Lazy<T> {
-
-    /** of() 注入的 supplier（null 容忍：null → get() 恒 null，不抛）。 */
-    private Supplier<? extends T> supplier;
-
-    /** 求值完成标志（区分「未求值」与「求值得 null」——null 结果同样记忆化）。 */
-    private boolean resolved;
-
-    /** 记忆化值（supplier 延迟求值后缓存）。 */
-    private T value;
-
-    public java.lang.Object get() {
-        BehaviorProbe.record("net.minecraftforge.common.util.Lazy.get", "get()");
-        if (!resolved) {
-            value = supplier == null ? null : supplier.get();
-            resolved = true;
-        }
-        return value;
-    }
+public interface Lazy<T> extends Supplier<T> {
 
     /**
      * 真实 Forge 静态工厂（MODLIB_API）：惰性容器——of 时不预求值，首个 get() 触发
-     * supplier 求值并记忆化（恰好一次，含 null 结果）。null supplier 容忍不抛。
-     * 签名与 NsmeBridgeForgeLazy.stubSignatureSpec() 逐字一致（擦除 desc 见类头）。
+     * supplier 求值并记忆化（恰好一次，含 null 结果）。null supplier 容忍不抛
+     * （get() 恒 null）。签名与 NsmeBridgeForgeLazy.stubSignatureSpec() 逐字一致
+     * （擦除 desc：(Ljava/util/function/Supplier;)Lnet/minecraftforge/common/util/Lazy;）。
      */
-    public static <T> Lazy<T> of(java.util.function.Supplier<? extends T> supplier) {
+    static <T> Lazy<T> of(java.util.function.Supplier<? extends T> supplier) {
         BehaviorProbe.record("net.minecraftforge.common.util.Lazy.of", "of(Supplier)");
-        Lazy<T> lazy = new Lazy<T>();
-        lazy.supplier = supplier;
-        return lazy;
+        return new Lazy<T>() {
+            /** of() 注入的 supplier（null 容忍：null → get() 恒 null，不抛）。 */
+            private Supplier<? extends T> src = supplier;
+            /** 求值完成标志（区分「未求值」与「求值得 null」——null 结果同样记忆化）。 */
+            private boolean resolved;
+            /** 求值记忆化值。 */
+            private T value;
+
+            @Override
+            public T get() {
+                BehaviorProbe.record("net.minecraftforge.common.util.Lazy.get", "get()");
+                if (!resolved) {
+                    value = src == null ? null : src.get();
+                    resolved = true;
+                }
+                return value;
+            }
+        };
     }
 }

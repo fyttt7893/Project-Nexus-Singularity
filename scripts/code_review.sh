@@ -504,32 +504,42 @@ for base in ('src/nexus', 'src/org'):
                     gen_exempt.append(rel)
 
 # ---------- R2-15 WARN 复核归档：四条 WARN 均已按源码逐条复核为豁免形态 ----------
-# 每条 = (期望 WARN 形态, 复核标记, 复核证据)。输出行注入 "W?-OK" 标记；
+# 每条 = (期望 WARN 形态, 复核标记, 复核代理, 复核证据)。输出行注入 "W?-OK" 标记；
 # 文件若偏离复核形态（如生成面变改写器），标记自动失效回归普通 WARN。
-# 完整证据（类名+输出目标）归档 progress/round_2_agent_15.md 归档表。
+# 证据归档：R2-15 四条见 progress/round_2_agent_15.md 归档表；R9-16 一条见
+# progress/round_9_agent_16.md（[4/7] 复核段）。
 WARN_REVIEWED = {
     'src/nexus/translate/LegacySurface.java': (
-        'W2', 'W2-OK 生成面复核',
+        'W2', 'W2-OK 生成面复核', 'R2-15',
         '纯 ClassWriter(0) 无 ClassReader；生成 1.16.5 Material 旧版桩（44 官方'
         '枚举常量），经 NexusClassLoader.defineGenerated 注入 mod 隔离舱'
         '（NexusKernel.java:732），宿主 MC 字节零接触'),
     'src/nexus/translate/TranslationEngine.java': (
-        'W1', 'W1-OK 改写面复核',
+        'W1', 'W1-OK 改写面复核', 'R2-15',
         'ClassReader+LoaderAwareClassWriter 改写对象 = 隔离舱 mod jar 字节'
         '（NexusClassLoader.java:289 defineClass 前置）；MC 斜杠字面为配方匹配'
         '模式与 LEGACY_PROVIDED 清单（舱内提供的旧版面，不参与重映射），'
         '非宿主字节改写目标'),
     'src/nexus/gui/TitleScreenHook.java': (
-        'W2', 'W2-OK 生成面复核',
+        'W2', 'W2-OK 生成面复核', 'R2-15',
         '纯 ClassWriter(0)；生成自有新类 nexus/gui/NexusOnPressImpl$<hash>'
         '（MethodHandles.defineClass，跨包实现签名接口）；MC 点名字面为 mojmap'
         '反射兜底目标（Class.forName），非字节改写目标'),
     'src/nexus/load/LegacyRedirectTable.java': (
-        'W2', 'W2-OK 生成面复核',
+        'W2', 'W2-OK 生成面复核', 'R2-15',
         '纯 ClassWriter 桩生成（stubBytes 家族）；net.minecraft.src.* 字面仅为'
         '识别记账条目——installInto 对 net/minecraft/ 前缀显式 skip（:629，'
         'net.minecraft.* 永不生成），实际输出目标 = cpw/mods/fml.*、BaseMod 等'
         '旧 mod API 桩'),
+    # R9-16 复核归档（SA-8.12 R8-12 新增自测文件，新形态 W1）：自测合成面。
+    'src/nexus/selftest/ResourceLocationBridgeSelfTest.java': (
+        'W1', 'W1-OK 改写面复核', 'R9-16',
+        '自测合成面：ClassWriter 生成合成 mod 形态 fixture 类（synth/RlPair、'
+        'synth/RlArray，模拟 mod 侧 new ResourceLocation(...) 调用字节），'
+        'engine.rewrite 改写对象 = 该合成 mod 字节（豁免 E2 语义，同 '
+        'TranslationEngine 改写面）；ClassReader（trace()）只读自测改写产物做'
+        '指令断言不发射字节；MC 斜杠字面 = fixture 构造引用（NEW/INVOKESPECIAL '
+        'owner），非宿主 MC 字节改写目标'),
 }
 
 reviewed = 0
@@ -537,10 +547,10 @@ for rel, msg in warns:
     tag = WARN_REVIEWED.get(rel)
     if tag and msg.startswith(tag[0] + ' '):
         reviewed += 1
-        print('  [4/7][WARN] %s: %s → 【%s｜R2-15：%s】' % (rel, msg, tag[1], tag[2]))
+        print('  [4/7][WARN] %s: %s → 【%s｜%s：%s】' % (rel, msg, tag[1], tag[2], tag[3]))
     elif tag:
-        print('  [4/7][WARN] %s: %s（偏离 R2-15 复核形态 %s——回归待人工判定）'
-              % (rel, msg, tag[0]))
+        print('  [4/7][WARN] %s: %s（偏离 %s 复核形态 %s——回归待人工判定）'
+              % (rel, msg, tag[2], tag[0]))
     else:
         print('  [4/7][WARN] %s: %s（未复核——新形态，请人工判定）' % (rel, msg))
 if fails:
@@ -556,7 +566,7 @@ if fails:
         len(remap_exempt), ', '.join(os.path.basename(p) for p in remap_exempt) or '-'))
     sys.exit(1)
 print('[4/7] PASS — 无手写 ASM 改写 MC/混淆类字节（豁免：生成自有新类 %d 个 / 第三方-mod '
-      '改写器 %d 个；WARN %d 条（%d 条 R2-15 复核 OK，%d 条待复核））'
+      '改写器 %d 个；WARN %d 条（%d 条复核 OK 归档（R2-15/R9-16），%d 条待复核））'
       % (len(gen_exempt), len(remap_exempt), len(warns), reviewed, len(warns) - reviewed))
 sys.exit(0)
 PYGATE4

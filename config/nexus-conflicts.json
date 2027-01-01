@@ -3,420 +3,414 @@
     "action": "DISABLE_MIXIN",
     "winner": "sodium",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630048
+    "decidedAt": 1798819251353
   },
   "MIXIN_TARGET|mixin:carpet.mixins.json|carpet": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630059
+    "decidedAt": 1798819251359
   },
   "MIXIN_TARGET|mixin:lithium.mixins.json|lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "lithium",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630047
+    "decidedAt": 1798819251350
   },
   "MIXIN_TARGET|mixin:memoryleakfix.mixins.json|memoryleakfix": {
     "action": "DISABLE_MIXIN",
     "winner": "memoryleakfix",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630041
+    "decidedAt": 1798819251347
   },
   "MIXIN_TARGET|mixin:starlight.mixins.json|starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "starlight",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630047
+    "decidedAt": 1798819251351
   },
   "MIXIN_TARGET|mixin:krypton.mixins.json|krypton": {
     "action": "DISABLE_MIXIN",
     "winner": "krypton",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630047
+    "decidedAt": 1798819251350
   },
   "MIXIN_TARGET|mixin:entityculling.mixins.json|entityculling": {
     "action": "DISABLE_MIXIN",
     "winner": "entityculling",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630049
+    "decidedAt": 1798819251354
   },
   "MIXIN_TARGET|mixin:ferritecore.blockstatecache.mixin.json|ferritecore": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630042
+    "decidedAt": 1798819251347
   },
   "MIXIN_TARGET|mixin:create.mixins.json|create": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630049
+    "decidedAt": 1798819251354
   },
   "MIXIN_TARGET|mixin:supplementaries-common.mixins.json|supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "supplementaries",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630064
+    "decidedAt": 1798819251396
   },
   "MIXIN_TARGET|mixin:balm.mixins.json|balm": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630064
+    "decidedAt": 1798819251396
   },
   "MIXIN_TARGET|mixin:jade.mixins.json|jade": {
     "action": "DISABLE_MIXIN",
     "winner": "jade",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630060
+    "decidedAt": 1798819251364
   },
   "MIXIN_TARGET|mixin:waystones.mixins.json|waystones": {
     "action": "DISABLE_MIXIN",
     "winner": "waystones",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630064
+    "decidedAt": 1798819251394
   },
   "MIXIN_TARGET|mixin:mixina.mixins.json|fixture-mixina": {
     "action": "DISABLE_MIXIN",
     "winner": "fixture-mixina",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630058
+    "decidedAt": 1798819251359
   },
   "MIXIN_TARGET|mixin:alternate-current.mixins.json|alternate-current": {
     "action": "DISABLE_MIXIN",
     "winner": "alternate-current",
     "decidedBy": "reconcile-auto",
-    "decidedAt": 1798814630059
+    "decidedAt": 1798819251359
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630065
+    "decidedAt": 1798819251397
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630067
+    "decidedAt": 1798819251399
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630093
+    "decidedAt": 1798819251399
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630094
+    "decidedAt": 1798819251400
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630094
+    "decidedAt": 1798819251400
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630097
+    "decidedAt": 1798819251400
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630097
+    "decidedAt": 1798819251401
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630098
+    "decidedAt": 1798819251401
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630098
+    "decidedAt": 1798819251401
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630098
+    "decidedAt": 1798819251401
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630098
+    "decidedAt": 1798819251402
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630099
+    "decidedAt": 1798819251402
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630099
+    "decidedAt": 1798819251402
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630099
+    "decidedAt": 1798819251402
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630099
+    "decidedAt": 1798819251402
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630099
+    "decidedAt": 1798819251403
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630100
+    "decidedAt": 1798819251403
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630100
+    "decidedAt": 1798819251403
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630100
+    "decidedAt": 1798819251403
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630100
+    "decidedAt": 1798819251404
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630100
+    "decidedAt": 1798819251404
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "alternate-current",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630101
+    "decidedAt": 1798819251404
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630101
+    "decidedAt": 1798819251404
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630101
+    "decidedAt": 1798819251406
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630102
+    "decidedAt": 1798819251406
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "dynamic_fps",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630103
+    "decidedAt": 1798819251408
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "lithium",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630103
+    "decidedAt": 1798819251408
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630103
+    "decidedAt": 1798819251408
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630104
+    "decidedAt": 1798819251409
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630104
+    "decidedAt": 1798819251409
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630105
+    "decidedAt": 1798819251409
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630105
+    "decidedAt": 1798819251410
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "krypton",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630105
+    "decidedAt": 1798819251411
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "krypton",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630105
+    "decidedAt": 1798819251411
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630106
+    "decidedAt": 1798819251411
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630107
+    "decidedAt": 1798819251415
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630110
+    "decidedAt": 1798819251417
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "lithium",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630110
+    "decidedAt": 1798819251418
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "ferritecore",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630112
+    "decidedAt": 1798819251421
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling": {
     "action": "DISABLE_MIXIN",
     "winner": "carpet",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630112
+    "decidedAt": 1798819251421
   },
   "MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium": {
     "action": "DISABLE_MIXIN",
     "winner": "entityculling",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630113
+    "decidedAt": 1798819251421
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630116
+    "decidedAt": 1798819251422
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630116
+    "decidedAt": 1798819251422
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630120
+    "decidedAt": 1798819251422
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630120
+    "decidedAt": 1798819251423
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630120
+    "decidedAt": 1798819251423
   },
   "MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones": {
     "action": "DISABLE_MIXIN",
     "winner": "supplementaries",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630121
+    "decidedAt": 1798819251423
   },
   "MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixina,fixture-mixinb": {
     "action": "DISABLE_MIXIN",
     "winner": "alternate-current",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630122
+    "decidedAt": 1798819251424
   },
   "MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630124
+    "decidedAt": 1798819251424
   },
   "MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630125
+    "decidedAt": 1798819251424
   },
   "MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630125
+    "decidedAt": 1798819251424
   },
   "MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630127
+    "decidedAt": 1798819251425
   },
   "MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create": {
     "action": "DISABLE_MIXIN",
     "winner": "balm",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630128
+    "decidedAt": 1798819251425
   },
   "MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries": {
     "action": "DISABLE_MIXIN",
     "winner": "create",
     "decidedBy": "auto-mode-default",
-    "decidedAt": 1798814630128
-  },
-  "MIXIN_TARGET|mixin:selftest-target|modA,modB": {
-    "action": "DISABLE_MIXIN",
-    "winner": "modA",
-    "decidedBy": "non-interactive-default",
-    "decidedAt": 1798818952906
+    "decidedAt": 1798819251425
   }
 }

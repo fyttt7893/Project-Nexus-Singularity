@@ -451,6 +451,17 @@ public final class BukkitKernel {
                 sender.sendMessage("Unknown command. Type '/help' for help.");
                 return false;
             }
+            // R9-7：真实 CraftBukkit PluginCommand.execute 契约——
+            // "Cannot execute command 'x' in plugin Y - plugin is disabled."
+            // （伪场景实测证据：slimefun onEnable 内 Paper 环境门自禁后，本桥旧语义
+            // 仍静默执行已禁用插件的真实 onCommand 代码；真实 Bukkit 分发面抛
+            // CommandException 由宿主控制台线程记录，不执行死插件代码）
+            if (!cmd.getPlugin().isEnabled()) {
+                throw new org.bukkit.command.CommandException("Cannot execute command '"
+                        + label + "' in plugin "
+                        + cmd.getPlugin().getDescription().getFullName()
+                        + " - plugin is disabled.");
+            }
             boolean result = cmd.execute(sender, label, args);
             NexusLogger.info("BukkitKernel dispatch: '" + label + "' -> "
                     + cmd.getPlugin().getName() + ".onCommand = " + result);

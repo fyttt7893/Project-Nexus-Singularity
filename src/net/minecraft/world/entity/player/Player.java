@@ -4,7 +4,7 @@ package net.minecraft.world.entity.player;
 
 import nexus.runtime.BehaviorProbe;
 
-public class Player {
+public class Player extends net.minecraft.world.entity.LivingEntity {
     private int __nexus_airSupply;
     private net.minecraft.world.phys.Vec3 __nexus_deltaMovement;
     private int __nexus_id;

@@ -12,6 +12,12 @@ ABSENT_FROM_REPORT 且未获日志回退（status=FAILED）或新分级已标 st
 WIPEOUT 轮：该轮 absent 槽移出失败家族表（failed/唯一失败组件/重型表均
 不计，OTHER 家族污染清除）；对历史污染数据（自灭轮逐槽记 FAILED 的旧
 summary.csv）按同规则回溯分级。<50% absent 槽保持逐槽 FAILED 语义。
+
+R9-14（SA-9.11）HOST_HANG_ABORT 分级同步适配：no-done 轮（宿主未达 Done，
+master 落 host-hang.txt）未探槽 status=HOST_HANG——同构移出失败家族表/active
+组件面/重型表（宿主级整轮事件 ≠ 组件失败），不计 failed；探相已入账 F/L/X
+槽照旧。host_hang_rounds 从 verify.txt 的 HOST_HANG_ABORT 标记行识别（与
+HARNESS-WIPEOUT 轮判定同构）。
 """
 
 import csv
@@ -64,6 +70,12 @@ def main():
             per_round[n]["absent_from_text"] = True
         if "HARNESS-WIPEOUT" in text:
             per_round.setdefault(n, {})["wipeout"] = True
+        # R9-14：host-hang 单列（X host_hang / N total）+ HOST_HANG_ABORT 轮标记
+        mh = re.search(r"HOST_HANG (\d+) / (\d+) total", text)
+        if mh:
+            per_round.setdefault(n, {})["host_hang"] = int(mh.group(1))
+        if "HOST_HANG_ABORT" in text:
+            per_round.setdefault(n, {})["host_hang_round"] = True
         host = ""
         hp = "results/round_%d/host.txt" % n
         if os.path.isfile(hp):
@@ -90,6 +102,17 @@ def main():
         if r["status"] == "ABSENT":        # 新分级数据（verify_round R7-8 已升级）
             return True
         return r["status"] == "FAILED" and r["round"] in wipeout_rounds  # 历史回溯
+
+    # R9-14（SA-9.11）：no-done 轮未探槽 status=HOST_HANG（verify_round R9-14 已
+    # 升级）——宿主级整轮事件，同构移出失败家族表/active 组件面/重型表 failed
+    # 计数。host_hang_rounds 以 verify.txt 的 HOST_HANG_ABORT 标记为准（CSV 无
+    # 标记时间戳，历史 host-hang 轮若只有 CSV 可按 status 直接判，勿入 wipeout）。
+    host_hang_rounds = {n for n, pr in per_round.items()
+                       if pr.get("host_hang_round")}
+
+    def _host_hang(r):
+        """R9-14：该 CSV 行是否为 no-done 轮未探槽（不入失败家族表）。"""
+        return r["status"] == "HOST_HANG"
 
     # 旧格式 verify.txt（无 ABSENT 行）的轮次：absent/ wipeout 从 CSV 回填；
     # 历史污染轮（旧 verify_round 逐槽计 FAILED）的 failed 同步降为降级后口径
@@ -137,6 +160,10 @@ def main():
                   and h["status"] == "FAILED"
                   and str(h["round"]) in wipeout_rounds)):
             u["absent"] += 1
+        # R9-14：no-done 轮未探槽不计 failed（宿主级整轮中止 ≠ 组件失败）
+        elif h["status"] == "HOST_HANG":
+            u.setdefault("host_hang", 0)
+            u["host_hang"] += 1
         else:
             u["failed"] += 1
     for u in unique_heavy.values():
@@ -150,7 +177,9 @@ def main():
     # 唯一失败组件排行（R7-8：absent 槽不入家族表——wipeout 轮的自灭不等于组件失败）
     failed_components = {}
     for f, rs in by_file.items():
-        active = [r for r in rs if not _absent(r)]
+        # R9-14：HOST_HANG 槽同 absent 排除（否则 no-done 轮行膨胀 len(active)，
+        # 掩盖真全失败组件）
+        active = [r for r in rs if not _absent(r) and not _host_hang(r)]
         fails = sum(1 for r in active if r["status"] == "FAILED")
         if fails and fails == len(active):
             failed_components[f] = dict(fails=fails, loader=rs[0]["loader"], mc=rs[0]["mc"])
@@ -182,6 +211,8 @@ def main():
     failed = sum(1 for r in rows if r["status"] == "FAILED" and not _absent(r))
     # R7-8：absent 独立计数（不含被日志回退救回的 LOADED 槽）
     absent = sum(1 for r in rows if _absent(r))
+    # R9-14：host-hang 独立计数（no-done 轮未探槽）
+    host_hang = sum(1 for r in rows if _host_hang(r))
 
     # V9.6 红线 3：负面门禁维度（master_test_runner_v8.sh 摘要行 + failures 记录）
     master_log = ""
@@ -200,7 +231,9 @@ def main():
         rounds=len(per_round), total_slots=total,
         functional=functional, loaded=loaded, failed=failed,
         absent_slots=absent,
+        host_hang_slots=host_hang,
         harness_wipeout_rounds=sorted(int(n) for n in wipeout_rounds),
+        host_hang_rounds=sorted(host_hang_rounds),
         verdict_counts=verdict_count,
         negativeGate=neg_gate,
         negativeGateEvents=neg_gate_failures,
@@ -215,8 +248,11 @@ def main():
     print("=== v8 MASTER AGGREGATE ===")
     print("%s%s (events=%d)" % (gates.NEGATIVE_GATE_LINE_PREFIX, neg_gate, neg_gate_failures))
     print("rounds completed: %d / 16" % len(per_round))
-    print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d ABSENT=%d"
-          % (total, functional, loaded, failed, absent))
+    print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d ABSENT=%d HOST_HANG=%d"
+          % (total, functional, loaded, failed, absent, host_hang))
+    if host_hang_rounds:
+        print("HOST_HANG_ABORT rounds (no-done 整轮中止，独立计数不入失败家族表): %s"
+              % ",".join(str(n) for n in sorted(host_hang_rounds)))
     if wipeout_rounds:
         print("HARNESS-WIPEOUT rounds (absent ≥50%%，独立计数不入失败家族表): %s"
               % ",".join(str(n) for n in sorted(int(x) for x in wipeout_rounds)))
@@ -230,10 +266,11 @@ def main():
     print("--- per round ---")
     for n in sorted(per_round):
         pr = per_round[n]
-        print("  round %2d (%s): FUNCTIONAL %s / FAILED %s / ABSENT %s%s / TOTAL %s"
+        print("  round %2d (%s): FUNCTIONAL %s / FAILED %s / ABSENT %s%s%s / TOTAL %s"
               % (n, pr.get("host", "?"), pr.get("functional", "-"),
                  pr.get("failed", "-"), pr.get("absent", "-"),
                  " [HARNESS-WIPEOUT]" if pr.get("wipeout") else "",
+                 " [HOST_HANG_ABORT]" if pr.get("host_hang_round") else "",
                  pr.get("total", "-")))
     return 0
 

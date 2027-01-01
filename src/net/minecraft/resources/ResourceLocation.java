@@ -33,6 +33,17 @@ public class ResourceLocation {
         return new ResourceLocation(namespace, path);
     }
 
+    /**
+     * v9.6 R9-6 补充：真实 MC 1.21.1 API 面（moonlight ConfigBuilder.inferFeatureIcon
+     * 等真实调用面）。语义：非法分量返回 null；本桥构造器不校验——恒返回实例。
+     */
+    public static ResourceLocation tryBuild(String namespace, String path) {
+        if (namespace == null || path == null) {
+            return null;
+        }
+        return new ResourceLocation(namespace, path);
+    }
+
     public static ResourceLocation parse(String combined) {
         return new ResourceLocation(combined);
     }

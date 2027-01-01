@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6/7 完成，Round 8 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6/7/8 完成，Round 9 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -47,7 +47,9 @@
   （SA-6.1..SA-6.16）完成并集成推送（commit e6901639，15+1/16——SA-6.12
   超时由主代理接管，本轮 0 编译错误），Round 7（SA-7.1..SA-7.16）完成并集成
   推送（commit cbb80828，15+1/16——SA-7.11 P0 permissions 超时零产出，主代理
-  裁定转 Round 8 重派），Round 8（SA-8.1..SA-8.16）进行中。
+  裁定转 Round 8 重派），Round 8（SA-8.1..SA-8.16）完成并集成推送
+  （commit 71069b1a，**16/16 满编全绿零超时**——v9.6 首个无接管/无回滚
+  完整轮），Round 9（SA-9.1..SA-9.16）进行中（混沌第二轮 15:59:59Z 起跑）。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -297,6 +299,66 @@
   （Fabric entrypoint A 簇 11 槽 / VerifyError-ITE 翻译桥 / 跨 loader 访问桥 /
   waystones+balm / LuckPerms adventure / carpet ClassFormatError / R04
   spawn 卡死排查等，派发表 `results/round8_dispatch_plan.md` SA-7.8 产出）。
+- **状态：Round 8 完成（16/16 子代理集成，commit 71069b1a——零超时零接管零回滚；
+  本段由 SA-9.16 入档）**：主攻混沌恒定核心 29 槽八簇全部落地——
+  **A 簇 Fabric mixin-only 装载复活**（`src/nexus/scan/ModScanner.java`
+  entrypoints main/client/server 三键 + mixins 双形态解析收敛、Bukkit 双生态分支；
+  `src/nexus/load/EntrypointInvoker.java` invokeMixinOnlyLoad——在线 mixin 会话
+  配置注册 + 解析验证 + plugin 预载即 NEXUS_LOADED、库 jar 诚实保持
+  RECOGNIZED_ISOLATED；entriesFor 去重保序 + FabricLoaderImpl gameDir/configDir
+  回填 + onLoad 沿类层级查找；静态 29/29 + 裸 JVM 8/8，SA-8.1）；**carpet
+  ClassFormatError 根修**（`src/nexus/translate/TranslationEngine.java`
+  remapNamespace 桥段生成去重 BridgeMemberDedup——5160 桥接 stub 多命名形态
+  塌缩同签名多桥全族普惠，A/B 伪场景 20 组重复签名→0，SA-8.2）；**LuckPerms
+  adventure 注入 + P0 补齐**（E 簇根因 = `src/nexus/agent/NexusAgent.java`
+  KERNEL_LIBS 漏挂 dist/lib adventure 六件；PARENT_FIRST_PREFIXES +=
+  net.kyori.adventure.（Paper 服务器保留前缀同语义）；P0 #11
+  Server.getOperators()——LuckPerms 引用面 59 项 javap 全核 11/11，SA-8.3）；
+  **HostFieldBridge 跨 loader 私有字段桥**（create-1.20.1 registrate
+  `ctb.i` IllegalAccessError——宿主私有字段指令改写 INVOKESTATIC 反射桥，
+  20/20 round-trip，SA-8.4）；**neoforge bundled @Mod 下钻 + ModelBuilder
+  继承归位**（`src/nexus/scan/JarIntrospector.java` scanBundledJarJar
+  META-INF/jarjar 深度 1——aeronautics 6 个 @Mod 类可见；model-generators
+  VE 族 20→0（ModelBuilder extends ModelFile 反读归位，与 SA-8.6 合并态），
+  SA-8.5）；**VerifyError/ITE 翻译桥**（`src/nexus/load/CastShim.java`
+  bridgeLambdaReturns——lambda$* areturn 前插 checkcast 声明返回型，define
+  前主动补桥；capabilities 桩形态定形 BlockCapability extends BaseCapability
+  反转修复 + IConfigScreenFactory interface 化，SA-8.6）；**balm+waystones
+  构造链**（SRG id 定位 m_135827_/m_214686_ + 7/7 链挂载核验；balm-neoforge VE
+  修复；sidecar 缺失实锤——fetch_round_v8.py DEPENDENCIES 不写 `.nexus-meta`
+  转 R9-2，SA-8.7）；**neoforge LootModifier 桩**（nexus-api.jar 146-jar
+  语料缺口，supplementaries/balm NCDFE 差分消除，SA-8.8）；**Morph$1 合成类
+  可见性**（NexusClassLoader SYNTHETIC-DIRECT-READ + SYNTHETIC-PRELOAD——
+  关舱后惰性合成类请求窗口根除，6/6 伪场景，SA-8.9）；**slimefun ITE 根修**
+  （`src/org/bukkit/plugin/java/JavaPlugin.java` 补真实 API getClassLoader() +
+  BukkitKernel 构造段对齐 JavaPluginLoader——真实 jar 主类 CONSTRUCT_OK，
+  SA-8.10）；**R04 定案 HOST_OOM_KILL**（dmesg oom-killer 实证——2C/4G 无
+  swap × 探测相重映射内存峰值 × 并行 javac，Chunky 排除；NexusKernel 资源看门狗
+  NEXUS-RESOURCE-WARN/DIAG + 探测节流，SA-8.11）；**jei@1.21.1 RL 私有构造器
+  工厂桥**（1.20.5+ Mojang 构造器私有化形态门控——NEW RL+INVOKESPECIAL 改写
+  INVOKESTATIC NxAdapters.resourceLocationOf$0/parse$0 + LegacyApiBridge
+  反射策略链；jei 3669 类全扫 PASS，四宿主门控零扰动，SA-8.12）；**Clumps@24w06a
+  hostLoader 遮蔽根修**（`src/nexus/translate/HostBridge.java` dedicatedServer()
+  局部变量遮蔽字段——首捕即写，竞态窗口消除；28/28 静态验证，SA-8.13）；
+  **worldedit@24w06a + fixture 门控 + 1.16.5 RCON legacy**（BukkitKernel
+  快照→发布版翻译 / ConsoleSenderImpl legacy TextComponent 分支 /
+  EntrypointDiagnostics 剥前导换行 / ContentProbe 宿主版本门控 EXPECTED-SKIP +
+  verify_round.py 同门控，SA-8.14/15 合并）；**混沌 16 轮终局盯梢 + Round 9
+  派发表**（`results/round9_dispatch_plan.md`，SA-8.15）；门禁双拍巡检 + 文档
+  Round 7 收尾（SA-8.16——其 REQUESTS #1 门禁 [4/7] RL 点名字面已由集成修为
+  RL_OWNER.replace 形态）。**混沌终局量化（v9.6 十六轮台账，R8-15）**：
+  等效 FUNCTIONAL 643/1095（58.7%）vs v95 基线 610/1168（52.2%）= **+6.5pp**
+  （1.21.1 头对头 F43 vs F39）；FAILED 452 vs 558 = **−106（−19%）**；
+  **三家族 16 轮零命中终局定案**（ichunutil/SOUND_EVENTS/newEventChannel）；
+  R04 ABORT 转记 HOST_OOM_KILL，R15 GUI 6 失败 = dist 重建竞态非代码回归。
+  门禁 7/7+[8][9][10] 全绿、文档指标 Round 8 集成值 30397/1584/25459/3354/7782
+  （`tools/verify_docs.py` checked=215 missing=0 复算一致）。Round 9
+  （SA-9.1..SA-9.16）进行中——混沌第二轮（引擎 71069b1a，15:59:59Z 起跑）
+  首轮 R01 实测 F12/L45/X16/T73（vs 一轮 R01 F8/L35/X30——A 簇 fabric 全绿 +
+  LuckPerms×3 + carpet-1.16.5 + slimefun 翻绿，R8 修复兑现中），主攻 R8 成果
+  净跑复验 + 残余 FAILED（create 族 / balm+waystones / TConstruct·Mekanism
+  / supplementaries 二阶 / qfapi·sharedlib 库位记账 / dist 构建互斥锁等，
+  派发表 `results/round9_dispatch_plan.md` SA-8.15 产出）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

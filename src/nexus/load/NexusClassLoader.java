@@ -315,6 +315,17 @@ public final class NexusClassLoader extends URLClassLoader
             if (engine != null) {
                 transformed = engine.rewrite(name, transformed, session);
             }
+            // R9-3（SA-9.3，#R8-6-1 承接）：Forge 补丁成员调用点桩重定向——真实案例
+            // Mekanism-1.20.1 commonSetup `ItemPredicate.register(RL,Function)`（Forge 对
+            // vanilla 类的补丁成员，宿主 vanilla jar 恒无此成员）经 SRG 预重映射后为
+            // `cs.register(Lakr;Function;)V`，运行期 NSME（R8-6 lambda 返回桥翻过 VE 层
+            // 后的下一残层面）。重定向 bay 桩 Object 容忍重载（装载优先，桩语义 =
+            // BehaviorProbe 观测 + no-op 注册）；无命中返回 null 零改写。
+            byte[] patchMemberBridged = nexus.translate.nsme.ForgePatchMemberBridge.rewrite(
+                    name, transformed, engine);
+            if (patchMemberBridged != null) {
+                transformed = patchMemberBridged;
+            }
             // R8-4（SA-8.4）：跨 loader 非公有字段访问桥——真实案例 create-1.20.1
             // AbstractRegistrate:181 GETSTATIC ctb.i（宿主 obf CreativeModeTabs.SEARCH，
             // vanilla 宿主无 Forge AT，官方映射即 private static final）在 unnamed
@@ -642,11 +653,47 @@ public final class NexusClassLoader extends URLClassLoader
         } catch (Throwable ignored) {
             // EventBus 不可达（极早期卸载）：无可反注册
         }
+        // 1b) R9-8（SA-9.8，R8-9 REQUEST #2 承接）：反注册本加载器在共享单例
+        // FORGE/NEOFORGE 总线（game + MOD 四面）的全部订阅——Morph 构造器
+        // addListener(this::onCommonSetup) 后续行 NCDFE 半途中止、runProbes
+        // finally 卸舱后，泄漏 lambda 仍留共享 MOD 总线；后续 mod postSetup 投递
+        // FMLCommonSetupEvent -> 泄漏 handler 对已关舱惰性装载合成类（Morph$1
+        // CNFE ×9 根因链第 3 段）。与 R-02 同构按加载器归属清理；反射与上方
+        // 同风格（容忍 split 后的类面漂移）。
+        unregisterFromSharedForgeBuses();
         // 2) 释放 jar 句柄
         try {
             close();
         } catch (Exception ignored) {
             // close 失败不阻断卸载
+        }
+    }
+
+    /** R9-8：四面总线（FORGE game/MOD + NEOFORGE game/MOD）按本舱归属清订阅。
+     *  各面经 engine() 解包 nexus.forge.ForgeEventBus 后调 unregisterAll(ClassLoader)；
+     *  单面不可达（生态缺面/极早期卸载）静默跳过，不阻断卸载序。 */
+    private void unregisterFromSharedForgeBuses() {
+        String[][] faces = {
+            {"net.minecraftforge.common.MinecraftForge", "EVENT_BUS", null},
+            {"net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext", null, "MOD"},
+            {"net.neoforged.neoforge.common.NeoForge", "EVENT_BUS", null},
+            {"net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext", null, "MOD"},
+        };
+        for (String[] face : faces) {
+            try {
+                Class<?> holder = Class.forName(face[0], true, getParent());
+                Object bus;
+                if (face[1] != null) {
+                    bus = holder.getField(face[1]).get(null);
+                } else {
+                    bus = holder.getMethod("get").invoke(null);
+                    bus = bus.getClass().getMethod("getModEventBus").invoke(bus);
+                }
+                Object engine = bus.getClass().getMethod("engine").invoke(bus);
+                engine.getClass().getMethod("unregisterAll", ClassLoader.class).invoke(engine, this);
+            } catch (Throwable ignored) {
+                // 该总线面不可达：跳过（其余面继续）
+            }
         }
     }
 

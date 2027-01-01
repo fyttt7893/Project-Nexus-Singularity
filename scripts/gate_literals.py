@@ -111,6 +111,10 @@ CLIENT_VERDICT_PREFIX = _lit("CLIENT_VERDICT_PREFIX")  # CLIENT-HARNESS verdict=
 CLIENT_ENV_LINE = _lit("CLIENT_ENV_LINE")          # CLIENT-HARNESS env=client
 SIDE_DETECTION_CLIENT = _lit("SIDE_DETECTION_CLIENT")  # SIDE-DETECTION-CONFIRMED: env=client
 
+# ---------- R9-14（SA-9.11）no-done 分级记账侧（master no-done 段 / verify_round.py） ----------
+RESOURCE_WARN = _lit("RESOURCE_WARN")              # NEXUS-RESOURCE-WARN（R8-11 看门狗）
+RESOURCE_DIAG = _lit("RESOURCE_DIAG")              # NEXUS-RESOURCE-DIAG（R8-11 全线程栈 dump）
+
 # ---------- 组合列表（与 gate_literals.sh 同名数组一致） ----------
 # GUI 槽位 4 标记（顺序与 master_test_runner_v8.sh / dual_end_judge.py 同构）
 GUI_PROOF_MARKERS = (ENV_CLIENT, F3_GUI_INJECTED, GUI_PROOF, MIXIN_APPLIED)

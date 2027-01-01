@@ -1,14 +1,16 @@
-[2027-01-01 14:44:37.907Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
+[2027-01-01 16:01:46.042Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
 CLIENT-HARNESS env=client evidence=forced by -Dnexus.side=client
-[2027-01-01 14:44:38.047Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'minecraft' v1.20.4 into fabric-loader
-[2027-01-01 14:44:38.050Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('minecraft') = PRESENT
-[2027-01-01 14:44:38.050Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'java' v21.0.13.1 into fabric-loader
-[2027-01-01 14:44:38.050Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('java') = PRESENT
-[2027-01-01 14:44:38.051Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fabricloader' v0.15.11 into fabric-loader
-[2027-01-01 14:44:38.051Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fabricloader') = PRESENT
-[2027-01-01 14:44:38.051Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fixture-sideclient' v1.0.0 into fabric-loader
-[2027-01-01 14:44:38.051Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fixture-sideclient') = PRESENT
-[2027-01-01 14:44:38.107Z] [INFO] [NexusLoader] FabricModRegistry pre-invoke: 'fixture-sideclient' via mod-loader=jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48 -> PRESENT
+[2027-01-01 16:01:46.214Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'minecraft' v1.20.4 into fabric-loader
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('minecraft') = PRESENT
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'java' v21.0.13.1 into fabric-loader
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('java') = PRESENT
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fabricloader' v0.15.11 into fabric-loader
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fabricloader') = PRESENT
+[2027-01-01 16:01:46.218Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fixture-sideclient' v1.0.0 into fabric-loader
+[2027-01-01 16:01:46.219Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fixture-sideclient') = PRESENT
+[2027-01-01 16:01:46.220Z] [INFO] [NexusLoader] FabricLoaderImpl dirs backfilled: gameDir=/home/z/my-project/nexus-main, configDir=/home/z/my-project/nexus-main/config
+[2027-01-01 16:01:46.266Z] [INFO] [NexusLoader] FabricModRegistry pre-invoke: 'fixture-sideclient' via mod-loader=jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48 -> PRESENT
+[2027-01-01 16:01:46.657Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of net.minecraft.client.main.Main defined eagerly in bay client-harness-fixture-sideclient [net.minecraft.client.main.Main$1, net.minecraft.client.main.Main$2, net.minecraft.client.main.Main$3]
 CLIENT-HARNESS verdict=NEXUS_LOADED
-CLIENT-HARNESS diagnostic=net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=client clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-main/versions/1.20.4/client-1.20.4.jar!/net/minecraft/client/main/Main.class; net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=client clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-main/versions/1.20.4/client-1.20.4.jar!/net/minecraft/client/main/Main.class
+CLIENT-HARNESS diagnostic=net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=client clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-main/versions/1.20.4/client-1.20.4.jar!/net/minecraft/client/main/Main.class
 CLIENT-HARNESS report written: /home/z/my-project/nexus-main/results/round_1/client/client-harness-report.json

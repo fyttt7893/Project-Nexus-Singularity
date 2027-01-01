@@ -75,6 +75,14 @@
         "ecosystem": "NEOFORGE",
         "source": "META-INF/neoforge.mods.toml"
       }
+    ],
+    "moonlight": [
+      {
+        "file": "moonlight-1.21.1-3.9.14-neoforge.jar",
+        "version": "1.21.1-3.9.14",
+        "ecosystem": "NEOFORGE",
+        "source": "META-INF/neoforge.mods.toml"
+      }
     ]
   },
   "nonModLibraries": [

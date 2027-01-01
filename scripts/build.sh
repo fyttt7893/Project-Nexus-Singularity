@@ -26,6 +26,53 @@ ASMFMT="https://repo.maven.apache.org/maven2/org/ow2/asm/%s/%s/%s-%s.jar"
 GSON_URL="https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar"
 FABRIC_MAVEN="https://maven.fabricmc.net"
 
+# ---------- R9-12 / R9-15：dist 混沌互斥锁（排他锁，触碰 dist/ 前获取） ----------
+# 根因：R15 GUI CNFE + R16 数据有效性均系 mid-run dist 重建竞态——混沌运行中重建
+# dist/ 导致引擎漂移。约定（对端：scripts/master_test_runner_v8.sh 锁段）：
+#   混沌主控运行期对 /tmp/nexus-dist.lock 持共享锁（fd 9，启动获取/结束释放）；
+#   构建在此取排他锁：默认非阻塞，被持即明确拒绝（exit 7，打印
+#   「混沌运行中，--force 跳过」）；NEXUS_DIST_LOCK_WAIT>0 改为有界等待秒数；
+#   --force 参数跳过锁（操作者自担 mid-run 漂移风险）。
+# 已知限制：早于本修复启动的混沌实例无锁态（锁感知不到）——辅以 results/master.pid
+# 存活探测兜底（master_test_runner_v8 单实例守卫产物），老实例同样拒绝重建。
+DIST_LOCK="${NEXUS_DIST_LOCK:-/tmp/nexus-dist.lock}"
+DIST_LOCK_WAIT="${NEXUS_DIST_LOCK_WAIT:-0}"
+FORCE_BUILD=0
+for __arg in "$@"; do
+  case "$__arg" in
+    --force) FORCE_BUILD=1 ;;
+    *) echo "build.sh: 未知参数：$__arg（仅支持 --force）" >&2; exit 2 ;;
+  esac
+done
+if [ "$FORCE_BUILD" = "1" ]; then
+  echo "WARN: --force 跳过 dist 互斥锁——若混沌运行中，dist 将 mid-run 漂移（后果自担）"
+else
+  # 兜底 1：master.pid 存活探测（覆盖无锁态老混沌实例）
+  MASTER_PID="$(cat "$ROOT/results/master.pid" 2>/dev/null || true)"
+  if [ -n "$MASTER_PID" ] && kill -0 "$MASTER_PID" 2>/dev/null; then
+    echo "混沌运行中，--force 跳过（master_test_runner pid $MASTER_PID 存活，dist 重建拒绝）" >&2
+    exit 7
+  fi
+  # 兜底 2：flock 文件锁（新混沌实例共享锁 / 并发构建排他锁）
+  command -v flock >/dev/null 2>&1 \
+    || { echo "FATAL: flock 不可用（装 util-linux，或 --force 跳过）" >&2; exit 7; }
+  exec 9>>"$DIST_LOCK" || { echo "FATAL: 无法打开锁文件 $DIST_LOCK" >&2; exit 7; }
+  LOCK_OK=0
+  if [ "$DIST_LOCK_WAIT" -gt 0 ] 2>/dev/null && flock -w "$DIST_LOCK_WAIT" 9; then
+    LOCK_OK=1
+    echo "dist-lock: 排他锁已持有（$DIST_LOCK，有界等待模式 ${DIST_LOCK_WAIT}s）"
+  elif flock -n 9; then
+    LOCK_OK=1
+    echo "dist-lock: 排他锁已持有（$DIST_LOCK fd 9）——dist 重建受互斥保护"
+  fi
+  if [ "$LOCK_OK" != "1" ]; then
+    echo "混沌运行中，--force 跳过（$DIST_LOCK 被混沌/其他构建持有，dist 重建拒绝）" >&2
+    exec 9>&- || true
+    exit 7
+  fi
+fi
+# 排他锁经 fd 9 持有至脚本退出（含 exit 6 门禁等全部退出路径；进程退出内核自动释放兜底）。
+
 ASM_VER="9.11.1"   # 9.11.1：支持解析 class file V69+（Java 25 mod 的 ExitGuard 必需，Round 7 真实案例）
 mkdir -p "$LIB" "$DIST/lib" "$BUILD/classes"
 

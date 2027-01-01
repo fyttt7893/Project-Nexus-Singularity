@@ -339,10 +339,10 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7782 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7787 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30397 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30429 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1584 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25459 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3354 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25469 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3376 | `tools/coverage_checker.py` |

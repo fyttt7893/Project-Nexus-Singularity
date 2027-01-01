@@ -65,6 +65,27 @@ if [ -f results/master.pid ] && kill -0 "$(cat results/master.pid 2>/dev/null)" 
 fi
 echo $$ > results/master.pid
 
+# R9-12 / R9-15：dist 混沌互斥锁（共享锁，运行期持有）。
+# 启动时获取 /tmp/nexus-dist.lock 共享锁（对端：scripts/build.sh 排他锁——被本锁
+# 持有期间构建默认明确拒绝并打印「混沌运行中，--force 跳过」，或按
+# NEXUS_DIST_LOCK_WAIT 有界等待）。杜绝 mid-run dist 重建（R15 GUI CNFE +
+# R16 数据有效性根因）。EXIT trap 显式释放 + 进程退出内核兜底（覆盖 neg_trip
+# exit 1 / exit 2/3/5 / pkill -9 全部退出路径）。fd 9 会被子进程继承，
+# 异常残留子进程可能延长持锁——构建侧 --force 为逃生口。
+# 已知限制：早于本修复启动的混沌实例无锁态（构建侧 master.pid 存活探测兜底）。
+DIST_LOCK="${NEXUS_DIST_LOCK:-/tmp/nexus-dist.lock}"
+if ! command -v flock >/dev/null 2>&1; then
+  echo "FATAL: flock 不可用，无法持有 dist 共享锁（R9-12；装 util-linux 后重试）" >&2
+  exit 3
+fi
+exec 9>>"$DIST_LOCK"
+if ! flock -s -w "${NEXUS_DIST_LOCK_WAIT:-600}" 9; then
+  echo "FATAL: dist 共享锁获取失败（构建持排他锁且等待超时）：$DIST_LOCK" >&2
+  exit 3
+fi
+trap 'flock -u 9 2>/dev/null; exec 9>&- 2>/dev/null' EXIT
+echo "dist-lock: 共享锁已持有（$DIST_LOCK fd 9；构建将被拒绝或等待）"
+
 echo "===== NEXUS MASTER TEST RUNNER v8 (16x64 SINGULARITY CHAOS + HEAVY ANCIENT MODS) ====="
 echo "engine: $(git log --oneline -1 2>/dev/null || echo no-git) / loader=$(sha1sum dist/nexus-loader.jar | cut -c1-12)"
 echo "start:  $(date -u +%FT%TZ)"

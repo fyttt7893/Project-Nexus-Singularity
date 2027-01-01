@@ -10,6 +10,6 @@
   "entrypointsServer": [],
   "dropInSandbox": false,
   "verdict": "RECOGNIZED_ISOLATED",
-  "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+  "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar)",
   "sideSelectionNote": "client entrypoints invoked on CLIENT env; server entrypoints skipped (see EntrypointInvoker SIDE log lines)"
 }

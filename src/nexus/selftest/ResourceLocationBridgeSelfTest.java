@@ -27,7 +27,10 @@ import nexus.translate.TranslationEngine;
  *     resourceLocationOf$0 / resourceLocationParse$0（desc 已 [B] 译为宿主 obf RL）；
  *  3. armed 宿主不可桥形态（new RL(String[])）：类保持原样（保守门——INVOKESPECIAL
  *     原构造器调用仍在，无 NxAdapters 注入）；
- *  4. 旧形态宿主：构造器调用原样保留（仅 [B] obf 译名），无 NxAdapters 注入。
+ *  4. 旧形态宿主：构造器调用原样保留（仅 [B] obf 译名），无 NxAdapters 注入；
+ *  5. R9-9 obf 形态（srgEra 预重映射产物）：armed 宿主上 `new <host-obf-RL>` 同样桥化
+ *     （chaos2 R01 jei@1.21.1 复发根因：预重映射产物 RL 已是宿主 obf 名，
+ *     R8-12 mojmap 形态桥零命中）；旧形态宿主原样保留。
  *
  * 参数：<mappingsFile> <hostVersion> <expectArmed:true|false>
  * 退出码 0=PASS / 1=FAIL（逐项日志经 stdout）。
@@ -78,6 +81,34 @@ public final class ResourceLocationBridgeSelfTest {
         List<String> opsArr = trace(arr);
         failures += expectConstructorKept(opsArr);
 
+        // 4) R9-9 obf 形态（srgEra 预重映射产物：`new <host-obf-RL>`，无 mojmap 引用）
+        String obfRl = engine.hostMappings().obfInternal(
+                "net.minecraft.resources.ResourceLocation");
+        if (obfRl == null) {
+            System.out.println("OBF-GATE: SKIP (host obf RL name unresolvable)");
+        } else {
+            byte[] obfPair = engine.rewrite("synth/RlObfPair",
+                    synthRlObfPairClass(obfRl), session);
+            List<String> opsObfPair = trace(obfPair);
+            if (armed) {
+                int bad = expectBridged(opsObfPair);
+                if (bad == 0) {
+                    System.out.println("OBF-BRIDGE: PASS (pre-remapped obf-form 'new " + obfRl
+                            + "(...)' rewritten to factory bridge)");
+                } else {
+                    System.out.println("OBF-BRIDGE: FAIL (" + bad
+                            + " assertion(s) — chaos2 R01 jei@1.21.1 root cause NOT fixed)");
+                }
+                failures += bad;
+            } else {
+                int bad = expectConstructorKept(opsObfPair);
+                System.out.println(bad == 0
+                        ? "OBF-KEPT: PASS (legacy host keeps obf-form ctor call as-is)"
+                        : "OBF-KEPT: FAIL");
+                failures += bad;
+            }
+        }
+
         String verdict = failures == 0 ? "PASS" : "FAIL";
         System.out.println("== RL-BRIDGE SELFTEST SUMMARY (" + hostVersion + "): "
                 + verdict + " (failures=" + failures + ") ==");
@@ -110,6 +141,42 @@ public final class ResourceLocationBridgeSelfTest {
         mv.visitInsn(Opcodes.DUP);
         mv.visitLdcInsn("jei:thing");
         mv.visitMethodInsn(Opcodes.INVOKESPECIAL, RL, "<init>", "(Ljava/lang/String;)V", false);
+        mv.visitInsn(Opcodes.ARETURN);
+        mv.visitMaxs(3, 0);
+        mv.visitEnd();
+        cw.visitEnd();
+        return cw.toByteArray();
+    }
+
+    /**
+     * R9-9：`obfPair()` = `new <obfRl>("jei","thing")`——srgEra 预重映射产物形态
+     * （remapForgeSrgForHost 后 RL 已是宿主 obf 名，类内零 mojmap RL 引用；
+     * jei 预重映射产物 RecipeType/Constants 的真实形态）。
+     */
+    private static byte[] synthRlObfPairClass(String obfRl) {
+        ClassWriter cw = new ClassWriter(0);
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_SUPER,
+                "synth/RlObfPair", null, "java/lang/Object", null);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                "obfPair", "()L" + obfRl + ";", null, null);
+        mv.visitCode();
+        mv.visitTypeInsn(Opcodes.NEW, obfRl);
+        mv.visitInsn(Opcodes.DUP);
+        mv.visitLdcInsn("jei");
+        mv.visitLdcInsn("thing");
+        mv.visitMethodInsn(Opcodes.INVOKESPECIAL, obfRl, "<init>",
+                "(Ljava/lang/String;Ljava/lang/String;)V", false);
+        mv.visitInsn(Opcodes.ARETURN);
+        mv.visitMaxs(4, 0);
+        mv.visitEnd();
+        mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                "obfSingle", "()L" + obfRl + ";", null, null);
+        mv.visitCode();
+        mv.visitTypeInsn(Opcodes.NEW, obfRl);
+        mv.visitInsn(Opcodes.DUP);
+        mv.visitLdcInsn("jei:thing");
+        mv.visitMethodInsn(Opcodes.INVOKESPECIAL, obfRl, "<init>",
+                "(Ljava/lang/String;)V", false);
         mv.visitInsn(Opcodes.ARETURN);
         mv.visitMaxs(3, 0);
         mv.visitEnd();

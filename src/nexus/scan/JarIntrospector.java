@@ -38,6 +38,13 @@ import nexus.core.ModArtifact;
  * “no @Mod annotated class found (mods.toml parsed, but no entry class)” 根因）。
  * 本类在外层扫描 0 个 @Mod 时下钻一级 jarjar 内嵌 jar（真实 FML jar-in-jar 语义：
  * 内嵌 jar 即独立 mod）；外层已有 @Mod 的常规 mod 不受影响（外层优先、行为不变）。
+ * <p><b>R9-4（C 簇 aeronautics 二阶）：内嵌 mod 依赖声明可见性。</b>
+ * 外层壳 toml 仅声明 neoforge/minecraft（lowcodefml 壳不重复内嵌 mod 的依赖），
+ * 真实依赖（create/sable/simulated/jei）仅存于内层 jar 的 META-INF/
+ * {neoforge.,}mods.toml（chaos2 R01 实栈：AeronauticsNeoForge 构造链
+ * NCDFE com/simibubi/create/... —— modDependencies 只读外层 → create 永不挂舱）。
+ * 故下钻时同步捕获内层 mods.toml 原始字节（{@link Stats#bundledModTomls}），
+ * 由 ModScanner 统一解析合并（本类只读不改——ASM 层不解析 TOML）。
  */
 public final class JarIntrospector {
 
@@ -58,6 +65,10 @@ public final class JarIntrospector {
         public final Set<String> minecraftRefs = new LinkedHashSet<>();
         public final List<String> modAnnotatedClasses = new ArrayList<>();
         public final List<String> eventBusSubscriberClasses = new ArrayList<>();
+        /** R9-4：内嵌 jar 的 META-INF/{neoforge.,}mods.toml 原始字节（下钻时捕获，
+         * 顺序=内嵌 jar 外层条目序；由 ModScanner 解析 dependencies 并入
+         * modDependencies——DependencyMount 按此挂载跨槽依赖 jar）。 */
+        public final List<byte[]> bundledModTomls = new ArrayList<>();
 
         void addRef(String internalName) {
             if (internalName != null
@@ -138,7 +149,19 @@ public final class JarIntrospector {
                     new java.util.jar.JarInputStream(jf.getInputStream(entry))) {
                 java.util.jar.JarEntry innerEntry;
                 while ((innerEntry = inner.getNextJarEntry()) != null) {
-                    if (innerEntry.isDirectory() || !innerEntry.getName().endsWith(".class")) {
+                    if (innerEntry.isDirectory()) {
+                        continue;
+                    }
+                    // R9-4：内嵌 mod 依赖声明捕获（字节原样——解析归 ModScanner）。
+                    if ("META-INF/neoforge.mods.toml".equals(innerEntry.getName())
+                            || "META-INF/mods.toml".equals(innerEntry.getName())) {
+                        byte[] toml = readAll(inner);
+                        if (toml != null) {
+                            stats.bundledModTomls.add(toml);
+                        }
+                        continue;
+                    }
+                    if (!innerEntry.getName().endsWith(".class")) {
                         continue;
                     }
                     byte[] bytes = readAll(inner);

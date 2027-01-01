@@ -1,6 +1,2 @@
-04 no-done host=1.18.2
-15 gui-harness-rc=1 host=1.20.4
-15 gui-marker-missing:'Env=CLIENT' host=1.20.4
-15 gui-marker-missing:'F3 GUI: TitleScreen init() injected successfully' host=1.20.4
-15 gui-marker-missing:'[NEXUS-GUI-PROOF]' host=1.20.4
-15 gui-marker-missing:'Mixin applied to' host=1.20.4
+02 fetch-failed
+03 fetch-failed

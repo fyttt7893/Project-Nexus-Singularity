@@ -1,0 +1,113 @@
+{
+  "generatedAt": "2027-01-01T16:00:02.231Z",
+  "nexusLoaderVersion": "2.0.0",
+  "baseGameVersion": "1.21.1",
+  "hostMode": "vanilla",
+  "mixinPipeline": "ONLINE",
+  "javaVersion": "21.0.13.1",
+  "sideDetection": "server-dedicated (launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui); mixin=null; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
+  "channels": {
+    "listenerOnline": true,
+    "boundPort": 25999,
+    "dispatchCount": 0,
+    "channels": [
+      {
+        "id": "nexus:main",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:mod-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:registry-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      }
+    ],
+    "handshakesServed": []
+  },
+  "registrySync": {
+    "hostBlockKeyCount": 0,
+    "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sample": []
+  },
+  "conflicts": {
+    "autoMode": false,
+    "interactive": false,
+    "persistedDecisions": 0,
+    "pending": 0,
+    "resolved": 0,
+    "pendingConflicts": []
+  },
+  "mixinMatrix": {
+    "targetsTracked": 0,
+    "configs": 0,
+    "conflictsFound": 0,
+    "coExistTargets": 0,
+    "methodLevelConflicts": 0,
+    "opaqueConflicts": 0,
+    "transformFailures": [],
+    "conflictPolicy": "AUTO",
+    "pipelineDegraded": false,
+    "transformFailureClasses": 0,
+    "staleDisabledPruned": 15,
+    "staleTargetDecisions": 55,
+    "staleTargetDecisionsRemoved": 55,
+    "registrationSkipped": [],
+    "reconciler": {
+      "policy": "AUTO",
+      "collisions": 0,
+      "collisionDetail": [],
+      "arbitrations": [],
+      "sessionDisabled": [],
+      "decisionRecords": [],
+      "fingerprintRemovals": 55
+    },
+    "conflictMatrix": []
+  },
+  "autoContent": {
+    "injectedKeys": [],
+    "assetsPorted": []
+  },
+  "dropInSandboxed": [
+    "fixture-dropin.jar"
+  ],
+  "summary": {
+    "total": 1,
+    "hostDelegated": 0,
+    "nexusLoaded": 0,
+    "isolatedProbed": 0,
+    "recognizedIsolated": 1,
+    "timeout": 0,
+    "unreadable": 0,
+    "nsmeFamilyCounts": {}
+  },
+  "artifacts": [
+    {
+      "file": "fixture-dropin.jar",
+      "ecosystem": "unknown",
+      "source": "ASM heuristic (no ecosystem metadata)",
+      "modId": "",
+      "name": "",
+      "version": "",
+      "declaredMcVersions": [],
+      "versionRanges": [],
+      "entrypoints": [],
+      "mixinConfigs": [],
+      "classCount": 2,
+      "minecraftRefCount": 0,
+      "minecraftRefSample": [],
+      "modAnnotatedClasses": [],
+      "eventBusSubscriberClasses": [],
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar)",
+      "quarantined": true
+    }
+  ]
+}

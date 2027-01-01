@@ -98,6 +98,12 @@ public final class NexusKernel {
         nexus.render.opengl.OpenGLRendererBridge.install(home);
         // ---- v4 F2：冲突持久化 + F3 菜单初始化 ----
         nexus.conflict.ConflictResolver.init(home);
+        // R9-10 / SA-9.10 派生（R9-13 勘验）：NSME 桥学习决策跨 JVM 持久化——
+        // data/nsme_decisions.json 幂等恢复进 LEARNED_GAPS（GAP_DEFS 白名单过滤
+        // 旧引擎决策），使 GAP-LEARNED 自愈面跨轮/跨 boot 存活（chaos 每轮独立
+        // JVM，此前每轮重学）。必须在 runProbes 前，首个舱即享恢复面；内部全量
+        // 容错（缺文件=冷启动常态零行，损坏=warn 空面继续，绝不阻断 boot）。
+        nexus.translate.nsme.NsmeBridgeConsumption.init(home);
         nexus.ui.NexusMenu.init(home);
         nexus.ui.NexusMenu.startInteractive();
         // ---- v4 F8：网络通道面（真实 TCP 监听，loopback） ----
@@ -1091,6 +1097,9 @@ public final class NexusKernel {
         // v6 F5：声明的同生态 mod 依赖 jar 挂载（waystones->balm v5 16 轮真实 NCDFE 家族：
         // balm 作为独立 DEPENDENCY 槽存在，但从未挂到依赖方舱内 -> net.blay09.mods.balm.api.* 永远不可见）。
         // 同生态优先；未找到仅记录日志（不伪造依赖存在）。
+        // R9-4：depJarSeen——同一物理依赖 jar（不同 depId 解析到同一槽，或路径变体）
+        // 只挂载/收集一次，防 extras 重复项。
+        java.util.Set<Path> depJarSeen = new java.util.HashSet<>();
         for (String depId : a.modDependencies) {
             java.util.List<ModArtifact> candidates;
             synchronized (ModArtifact.BY_MODID) {
@@ -1114,6 +1123,16 @@ public final class NexusKernel {
                         : chosen.file;
                 if (java.nio.file.Files.isRegularFile(depJar)) {
                     extras.add(depJar);
+                    // R9-4（C 簇 aeronautics）：挂载依赖 jar 后补提其自身 jarjar 内嵌
+                    // 链（真实 Forge 语义：任一已装载 mod 的 jar-in-jar 均展开可见）。
+                    // 不补则依赖方舱内 create 类可达而 registrate/flywheel 不可达——
+                    // aeronautics 构造链 AeroRegistrate→CreateRegistrate→
+                    // AbstractRegistrate NCDFE（chaos2 R01 实栈形态预判）。提取幂等
+                    // （JarJarExtractor SHA-256 去重 + 共享 nexus-remapped/jarjar
+                    // 目录）；同一物理依赖 jar 仅收集一次（depJarSeen 判重）。
+                    if (depJarSeen.add(depJar.toAbsolutePath().normalize())) {
+                        collectJarJar(depJar, home, extras, new java.util.HashSet<>());
+                    }
                     NexusLogger.info("DependencyMount: " + a.modId + " bay += "
                             + depJar.getFileName() + " (declared dep '" + depId + "', "
                             + chosen.ecosystem + ")");

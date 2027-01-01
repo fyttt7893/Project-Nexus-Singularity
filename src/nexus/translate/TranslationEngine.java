@@ -180,6 +180,15 @@ public final class TranslationEngine {
      */
     private volatile Boolean rlCtorBridgeArmed;
 
+    /**
+     * R9-9：宿主运行期 RL obf internal 名（如 1.21.1 "akr"）。srgEra（<1.20.2 Forge）
+     * mod 经 remapForgeSrgForHost 预重映射后，bay 内字节码的 RL 引用已是宿主 obf
+     * 形态（chaos2 R01 实证：jei 预重映射产物 `new akr`+`INVOKESPECIAL akr.<init>`，
+     * R8-12 mojmap 形态桥零命中 → IAE 复发）。armed 时与 mojmap RL_OWNER 双形态匹配。
+     */
+    private volatile String rlHostObfOwner;
+    private volatile byte[] rlHostObfOwnerBytes;
+
     /** 宿主是否为 RL 构造器私有形态（1.20.5+ 工厂化；懒判定一次性缓存；自验证面公开）。 */
     public boolean rlCtorBridgeNeeded() {
         Boolean armed = rlCtorBridgeArmed;
@@ -188,15 +197,39 @@ public final class TranslationEngine {
                     RL_OWNER.replace('/', '.'), "fromNamespaceAndPath",
                     "(Ljava/lang/String;Ljava/lang/String;)"));
             armed = factory != null;
-            rlCtorBridgeArmed = armed;
             if (armed) {
+                // R9-9：同步解析宿主 obf RL 名（先写字段再放行 armed，避免半初始化可见）
+                rlHostObfOwner = hostMappings.obfInternal(RL_OWNER.replace('/', '.'));
+                rlHostObfOwnerBytes = rlHostObfOwner == null ? null
+                        : rlHostObfOwner.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
                 NexusLogger.info("RL-CTOR-BRIDGE armed: host ResourceLocation is 1.20.5+ "
                         + "private-ctor/factory form (fromNamespaceAndPath -> " + factory
-                        + "); mod-side 'new ResourceLocation(...)' calls rewritten to "
-                        + "NxAdapters factory bridge (R8-12 jei@1.21.1 ITE root cause)");
+                        + "; host obf RL=" + rlHostObfOwner + "); mod-side 'new "
+                        + "ResourceLocation(...)' calls (mojmap form + srg-pre-remapped "
+                        + "host-obf form) rewritten to NxAdapters factory bridge "
+                        + "(R8-12 jei@1.21.1 ITE root cause; R9-9 obf-form gap)");
             }
+            rlCtorBridgeArmed = armed;
         }
         return armed;
+    }
+
+    /** RL owner 双形态判定：mod mojmap 形态或（armed 宿主）srg 预重映射产物 obf 形态。 */
+    private boolean isRlOwner(String owner) {
+        if (RL_OWNER.equals(owner)) {
+            return true;
+        }
+        String obf = rlHostObfOwner;
+        return obf != null && obf.equals(owner);
+    }
+
+    /** R9-9：RL 引用快扫双形态门（mojmap 或宿主 obf 形态字节命中才付 ASM 预扫开销）。 */
+    private boolean classMightUseRl(byte[] bytes) {
+        if (referencesResourceLocation(bytes)) {
+            return true;
+        }
+        byte[] obfBytes = rlHostObfOwnerBytes;
+        return obfBytes != null && indexOf(bytes, obfBytes) >= 0;
     }
 
     /** 可桥的 RL 构造器形态 → NxAdapters 适配方法（仅 NEW 型构造调用可桥；super() 调用点不可桥，保持原样）。 */
@@ -228,7 +261,7 @@ public final class TranslationEngine {
      * 恒定形态；非该形态 → 本类保守不桥，报真实可诊断错误）。仅当全部形态可桥
      * 且 NEW/DUP 配对成立时才返回可桥标记。
      */
-    private static boolean scanRlCtorCallsBridgeable(byte[] bytes) {
+    private boolean scanRlCtorCallsBridgeable(byte[] bytes) {
         boolean[] bridgeable = {true};
         try {
             new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
@@ -249,7 +282,7 @@ public final class TranslationEngine {
                         @Override
                         public void visitTypeInsn(int opcode, String type) {
                             sawCodeInstruction();
-                            if (opcode == Opcodes.NEW && RL_OWNER.equals(type)) {
+                            if (opcode == Opcodes.NEW && isRlOwner(type)) {
                                 expectDupAfterNewRl = true;
                             }
                         }
@@ -284,7 +317,7 @@ public final class TranslationEngine {
                         public void visitMethodInsn(int opcode, String owner, String name,
                                 String desc, boolean isInterface) {
                             sawCodeInstruction();
-                            if (RL_OWNER.equals(owner) && "<init>".equals(name)
+                            if (isRlOwner(owner) && "<init>".equals(name)
                                     && rlCtorBridgeFor(desc) == null) {
                                 bridgeable[0] = false; // 不支持的构造器形态（如 (String[])）
                             }
@@ -337,7 +370,7 @@ public final class TranslationEngine {
             // 可桥且 NEW/DUP 配对成立才启用（否则本类保持原样，真实报错可诊断）。
             // 无 RL 引用的类字节级快扫直跳（零改写零 ASM 预扫开销）。
             boolean rlBridge = false;
-            if (rlCtorBridgeNeeded() && referencesResourceLocation(bytes)) {
+            if (rlCtorBridgeNeeded() && classMightUseRl(bytes)) {
                 rlBridge = scanRlCtorCallsBridgeable(bytes);
             }
             ClassReader reader = new ClassReader(bytes);
@@ -358,7 +391,7 @@ public final class TranslationEngine {
 
                         @Override
                         public void visitTypeInsn(int opcode, String type) {
-                            if (rlBridgeActive && opcode == Opcodes.NEW && RL_OWNER.equals(type)) {
+                            if (rlBridgeActive && opcode == Opcodes.NEW && isRlOwner(type)) {
                                 // 吞 NEW：引用由工厂 INVOKESTATIC 产出（INVOKESPECIAL 处配对改写）
                                 rlPendingNew++;
                                 rlJustNew = true;
@@ -383,7 +416,7 @@ public final class TranslationEngine {
                         public void visitMethodInsn(int opcode, String owner, String iname,
                                 String idesc, boolean isInterface) {
                             if (rlBridgeActive && opcode == Opcodes.INVOKESPECIAL
-                                    && rlPendingNew > 0 && RL_OWNER.equals(owner)
+                                    && rlPendingNew > 0 && isRlOwner(owner)
                                     && "<init>".equals(iname)) {
                                 RlCtorBridge rlBridgeMethod = rlCtorBridgeFor(idesc);
                                 if (rlBridgeMethod != null) {
