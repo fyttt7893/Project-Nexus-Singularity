@@ -18,6 +18,7 @@ public final class PluginDescriptionFile {
     private final Map<String, Map<String, Object>> commands = new LinkedHashMap<>();
     private final List<String> depend = new ArrayList<>();
     private final List<String> softDepend = new ArrayList<>();
+    private final List<String> provides = new ArrayList<>();
     private String description = "";
 
     public PluginDescriptionFile(String name, String main, String version) {
@@ -36,6 +37,15 @@ public final class PluginDescriptionFile {
 
     public String getVersion() {
         return version;
+    }
+
+    /** R7-11（P0 #10）：LuckPermsPermissible 真实引用面
+     * （// Method org/bukkit/plugin/PluginDescriptionFile.getFullName:()Ljava/lang/String;
+     * —— addAttachment 前置校验 IAE 消息链）。真实 Bukkit 语义：
+     * name + " version " + version（null 安全）。 */
+    public String getFullName() {
+        return (name == null ? "Unknown" : name) + " version "
+                + (version == null ? "null" : version);
     }
 
     public String getAPIVersion() {
@@ -61,6 +71,12 @@ public final class PluginDescriptionFile {
 
     public List<String> getSoftDepend() {
         return softDepend;
+    }
+
+    /** R7-12：真实 Bukkit 面——plugin.yml provides 段（bukkit_gap_report.md
+     *  §4-26，BukkitPlatformListener 引用面；默认空列表）。 */
+    public List<String> getProvides() {
+        return provides;
     }
 
     // ---------- 由 BukkitKernel 解析器回填 ----------
@@ -97,5 +113,12 @@ public final class PluginDescriptionFile {
 
     public void addDependency(String dep, boolean soft) {
         (soft ? softDepend : depend).add(dep);
+    }
+
+    /** R7-12：provides 段解析器回填（逐项）。 */
+    public void addProvide(String provide) {
+        if (provide != null && !provide.isEmpty()) {
+            provides.add(provide);
+        }
     }
 }

@@ -35,6 +35,14 @@ public interface World {
         return false;
     }
 
+    /** R7-12：真实 Bukkit 面——世界维度环境（bukkit_gap_report.md §4-28，
+     *  BukkitPlayerCalculator；Environment 枚举常量已在树）。 */
+    default World.Environment getEnvironment() {
+        BehaviorProbe.record("org.bukkit.World.getEnvironment", "getEnvironment()");
+        // 隔离桩无维度注册表：默认主世界
+        return Environment.NORMAL;
+    }
+
     /** R3-7：稳定世界标识（每世界单例 UUID，WeakHashMap 登记——真实 World 契约）。 */
     final class __NexusIds {
         private static final java.util.Map<World, UUID> IDS =

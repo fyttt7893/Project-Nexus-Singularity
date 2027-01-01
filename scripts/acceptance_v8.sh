@@ -5,6 +5,10 @@
 #        并全部改为固定字符串匹配（grep -qF，防正则误匹配）。
 # R3-1（R2-14 REQUEST 落地）：F12 段新增 OpenGLRendererBridge 自检 main 真实
 #        运行 + [F12-GL-MATRIX] 证据断言（java 缺失/类缺失 => FAILED，不 SKIP）。
+# R7-2（R6-13 REQUEST 落地）：新增 [5c] 第 13 门 kernel-scan 端到端——验收场景
+#        mods/ 预置 1 个轻量 fixture，断言 NEXUS-MOD 行 ≥1 且 nexus-report.json
+#        存在+可解析。premain 崩溃时该门必 FAIL（R6-13 实证：旧 12 门全不触
+#        mod 扫描路径，premain 崩了照样 12/12 全过——验收面盲区）。
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,6 +30,14 @@ if [ ! -x "$JDK_GL/bin/java" ]; then
 fi
 JAVABIN_GL="$JDK_GL/bin/java"
 F12_GL_MATRIX_OUT="logs/f12_gl_matrix.out"
+# R7-2：第 13 门（kernel-scan）字面量——本文件内单点定义。按 R2-11 契约精神
+# 应晋升 scripts/gate_literals.sh（本代理名下文件仅 acceptance_v8.sh，晋升
+# REQUEST 见 progress/round_7_agent_2.md）；断言一律 grep -F 固定字符串匹配。
+LIT_NEXUS_MOD_PREFIX='NEXUS-MOD ' # 注意保留尾随空格（NexusKernel.java:192/277/444/487）
+LIT_PREMAIN_FAILED='premain failed' # premain 崩溃行（NexusAgent.java:52）
+# 第 13 门等待预算：nexus-probes 为 daemon 线程在宿主 Done 后收尾（单个
+# fixture 实测秒级完成）；30×2s=60s 防慢环境，可用环境变量放大。
+KERNEL_SCAN_WAIT_ITERS="${KERNEL_SCAN_WAIT_ITERS:-30}"
 HOST="${1:-1.21.1}"
 cd "$ROOT"
 mkdir -p server versions results logs
@@ -78,6 +90,19 @@ rm -rf server/world server/world_nether server/world_the_end server/libraries \
 rm -rf nexus-quarantine
 rm -f nexus-report.json nexus-loader.log logs/acceptance_run.out "$F12_GL_MATRIX_OUT" \
     logs/f10_gateway.out logs/f10_gateway.pid logs/f10_e2e.out
+# R7-2：第 13 门预置（kernel 扫描端到端盲区补齐）——nexus.home=$ROOT，故 kernel
+# 扫描 mods/ = $ROOT/mods、plugins/ = $ROOT/plugins。清残留 jar（与 run_round.sh
+# 每轮清场同构、对混沌轮次状态幂等），再放恰好 1 个轻量 fixture：
+# fixture-dropin.jar——历史 NEXUS-MOD 行产出稳定（RECOGNIZED_ISOLATED，无
+# entrypoint/mixin 噪音）。内核探测后会把 jar 移入 nexus-quarantine/（每次
+# 运行前重新放置；上方 rm -rf nexus-quarantine 已清上一轮残留）。
+if [ ! -f dist/fixtures/fixture-dropin.jar ]; then
+  echo "FATAL: kernel-scan fixture missing: dist/fixtures/fixture-dropin.jar"
+  exit 1
+fi
+mkdir -p mods plugins
+rm -f mods/*.jar plugins/*.jar
+cp dist/fixtures/fixture-dropin.jar mods/
 
 # ---------- [3] 启动真实服务端（不设 -Dnexus.side：检验启动参数通道） ----------
 echo "-- launching real server (no -Dnexus.side: launch-arg channel under test)"
@@ -275,13 +300,67 @@ PY
 if [ $? -eq 0 ]; then echo "PASS F10: spoof gateway E2E (1.21.1/767 -> presented 1.16.5/753)"; A=$((A+1)); else echo "FAIL F10: spoof gateway E2E"; B=$((B+1)); cat logs/f10_e2e.out; echo "  diag: tail -20 logs/f10_gateway.out (gateway JVM output; pid file logs/f10_gateway.pid)"; fi
 pkill -f "spoof-run" 2>/dev/null || true
 
+# ---------- [5c] R7-2 第 13 门：kernel 扫描端到端（R6-13 验收盲区补齐） ----------
+# R6-13 事故：premain 崩溃（NCDFE nexus/core/Ecosystem）时旧 12 门照样全过——
+# 全都不触 mod 扫描路径。本门断言 kernel 真实扫描+探测 [2] 预置的 fixture：
+#   (a) NEXUS-MOD 行 ≥1（探测结果行——扫描/探测链存活的唯一特征）
+#   (b) nexus-report.json 生成（文件存在 + JSON 可解析）
+# premain 崩溃 => (a)(b) 双双 FAIL（盲区闭合）。必须排在 [6] 停服之前：
+# nexus-probes 是宿主 JVM 的 daemon 线程，宿主被 pkill 后报告不再落盘。
+KS_NEXUSMOD_COUNT=0
+KS_I=0
+while [ "$KS_I" -lt "$KERNEL_SCAN_WAIT_ITERS" ]; do
+  KS_NEXUSMOD_COUNT=$(grep -ahF "$LIT_NEXUS_MOD_PREFIX" logs/acceptance_run.out nexus-loader.log 2>/dev/null | wc -l)
+  if [ "$KS_NEXUSMOD_COUNT" -ge 1 ] && [ -f nexus-report.json ]; then break; fi
+  if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
+  sleep 2
+  KS_I=$((KS_I+1))
+done
+KS_A_OK=0; KS_B_OK=0
+KS_REPORT_DIAG="ABSENT nexus-report.json not found"
+if [ "$KS_NEXUSMOD_COUNT" -ge 1 ]; then KS_A_OK=1; fi
+if [ -f nexus-report.json ]; then
+  KS_REPORT_DIAG=$(python3 - <<'PY' 2>&1
+import json
+try:
+    d = json.load(open("nexus-report.json"))
+    arts = d.get("artifacts")
+    print("JSON-OK artifacts=%s" % (len(arts) if isinstance(arts, list) else "no-list"))
+except Exception as e:
+    print("JSON-FAIL %s: %s" % (type(e).__name__, e))
+PY
+)
+  case "$KS_REPORT_DIAG" in JSON-OK*) KS_B_OK=1 ;; esac
+fi
+if [ "$KS_A_OK" = "1" ] && [ "$KS_B_OK" = "1" ]; then
+  KS_FIXTURE_LINE=$(grep -ahF -m1 "NEXUS-MOD fixture-dropin.jar" logs/acceptance_run.out nexus-loader.log 2>/dev/null | head -1 | cut -c1-140)
+  echo "PASS 13th-gate kernel-scan E2E: NEXUS-MOD lines=$KS_NEXUSMOD_COUNT | nexus-report.json: $KS_REPORT_DIAG"
+  echo "    fixture evidence: ${KS_FIXTURE_LINE:-<no fixture-dropin.jar NEXUS-MOD line (other jar(s) produced the lines — check mods/ hygiene)>}"
+  A=$((A+1))
+else
+  echo "FAIL 13th-gate kernel-scan E2E (R7-2 gate; R6-13 blind-spot)"
+  B=$((B+1))
+  if [ "$KS_A_OK" != "1" ]; then
+    echo "  expect(grep -qF): '$LIT_NEXUS_MOD_PREFIX<file> -> …' count>=1  |  actual count: $KS_NEXUSMOD_COUNT"
+    echo "  premain-crash hint (R6-13 lesson: stack buried in stderr mix — incident was at run.out:110):"
+    grep -nF -m3 "$LIT_PREMAIN_FAILED" logs/acceptance_run.out 2>/dev/null | sed 's/^/    /'
+    grep -nF -m5 "Caused by:" logs/acceptance_run.out 2>/dev/null | sed 's/^/    /'
+    echo "  diag: grep -nF 'premain failed' logs/acceptance_run.out; tail -60 logs/acceptance_run.out"
+    tail -40 logs/acceptance_run.out 2>/dev/null | sed 's/^/    /'
+  fi
+  if [ "$KS_B_OK" != "1" ]; then
+    echo "  expect: nexus-report.json exists + parses as JSON  |  actual: $KS_REPORT_DIAG"
+    echo "  diag: ls -l nexus-report.json; tail -40 logs/acceptance_run.out nexus-loader.log"
+  fi
+fi
+
 # ---------- [6] 停止 + 汇总 ----------
 echo "stop" > /dev/null
 pkill -f "server.jar" 2>/dev/null || true
 sleep 2
 pkill -9 -f "server.jar" 2>/dev/null || true
 mkdir -p results/acceptance_v8
-cp logs/acceptance_run.out logs/f10_gateway.out logs/f10_e2e.out "$F12_GL_MATRIX_OUT" nexus-loader.log \
+cp logs/acceptance_run.out logs/f10_gateway.out logs/f10_e2e.out "$F12_GL_MATRIX_OUT" nexus-loader.log nexus-report.json \
     results/acceptance_v8/ 2>/dev/null || true
 echo ""
 echo "=== ACCEPTANCE SUMMARY: PASS=$A FAIL=$B ==="

@@ -1,6 +1,6 @@
 package nexus.mixin.client;
 
-import nexus.gui.TitleScreenHook;
+import nexus.hooks.NexusHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -38,6 +38,6 @@ public abstract class MixinTitleScreen {
     private void nexus$onInit(CallbackInfo ci) {
         // R2-1 任务 A：与 V* 混淆版等价路由（mojmap/obf 宿主行为一致，
         // [NEXUS-GUI-PROOF] 特征日志统一由 TitleScreenHook 双路径输出）
-        TitleScreenHook.onInit(this);
+        NexusHooks.onTitleScreenInit(this);
     }
 }

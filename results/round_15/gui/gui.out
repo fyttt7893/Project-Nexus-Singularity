@@ -1,0 +1,2 @@
+Error: Could not find or load main class nexus.load.ClientHarness
+Caused by: java.lang.ClassNotFoundException: nexus.load.ClientHarness

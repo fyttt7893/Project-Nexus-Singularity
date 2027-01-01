@@ -348,6 +348,27 @@ public interface Player extends HumanEntity, CommandSender {
         return new Player.Spigot();
     }
 
+    /** R7-12：真实 Bukkit 面——客户端语言标记（bukkit_gap_report.md §4-29，
+     *  PlayerLocaleUtil 语言上下文解析）。 */
+    default String getLocale() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getLocale", "getLocale()");
+        // 隔离桩无客户端会话：Bukkit 默认语言标记
+        return "en_us";
+    }
+
+    /** R7-12 回归新发现（LP PlayerLocaleUtil + multiverse 引用面）：真实
+     *  Paper API——Locale 形客户端语言（与 getLocale() 字符串形并存）。 */
+    default java.util.Locale locale() {
+        BehaviorProbe.record("org.bukkit.entity.Player.locale", "locale()");
+        return java.util.Locale.forLanguageTag(getLocale().replace('_', '-'));
+    }
+
+    /** R7-12 回归新发现（LP BukkitCommandListUpdater 引用面）：真实 Bukkit
+     *  API——命令树重发（权限/命令变更后客户端刷新）。 */
+    default void updateCommands() {
+        BehaviorProbe.record("org.bukkit.entity.Player.updateCommands", "updateCommands()");
+    }
+
     /** Spigot 扩展门面（R3-7：public 化 + bungeecord 组件消息面——SlimeFun 引用）。 */
     public class Spigot extends org.bukkit.command.CommandSender$Spigot {
         public void sendMessage(net.md_5.bungee.api.chat.BaseComponent... components) {

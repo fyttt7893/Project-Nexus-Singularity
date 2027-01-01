@@ -47,6 +47,17 @@ source "$ROOT/scripts/gate_literals.sh"
 mkdir -p logs server mods plugins data results
 export JDK
 
+# R7-3: harness 自毁早停特征字面量（round7_plan R7-4 / R6-13 事故）。名下文件纪律
+# 暂内联于此（上移 gate_literals.sh 需同步 R3-1 契约清单，留待后续轮）。
+# NexusAgent.java:52 premain 兜底 System.err 固定子串——premain 失败点 NexusLogger
+# 尚未初始化，该栈只进 run.out，不进 nexus-loader.log（判定必须 grep run.out）。
+LIT_PREMAIN_FAILED='premain failed'
+# NexusKernel.java:192/277/444/487 逐槽 verdict 行前缀（含尾随空格；NexusLogger
+# 双写 stdout(run.out) + nexus-loader.log，两侧合计 >0 即视为探测链存活）。
+LIT_NEXUS_MOD='NEXUS-MOD '
+# 连续自毁追踪：最近一个 HARNESS-WIPEOUT 轮号（0=尚无）。
+LAST_WIPEOUT_ROUND=0
+
 # 单实例守卫（真实事故驱动：双主控竞态会产生交叉污染的轮次产物，2026-12-25 16:05 复盘）
 if [ -f results/master.pid ] && kill -0 "$(cat results/master.pid 2>/dev/null)" 2>/dev/null; then
   echo "FATAL: another master already running (pid $(cat results/master.pid))"
@@ -297,13 +308,62 @@ EOF
       || true
 
 
+  # R7-3: harness 自毁早停（R6-13/R01/R02 形态固化，round7_dispatch_plan §1）。
+  # premain 兜底吞栈 → 宿主健康（Done/BASE-VERSION/F3-GUI 全 PASS）但 kernel boot
+  # 后半段未执行：nexus-probes 线程从未产出 → NEXUS-MOD 逐槽 verdict=0 行 +
+  # NEXUS-ROUND-SUMMARY 永不出现 → 旧逻辑等满 900s 且 F8/RCON/双端全白跑
+  # （R03-R16 每轮 ~20min 纯烧算力）。两个触发器，语义保守——SUMMARY 出现即
+  # 下方首判 break；NEXUS-MOD>0 即不早停；正常路径零影响：
+  #   T1: run.out 出现 premain 兜底栈特征 且 NEXUS-MOD=0（立即触发，不等 300s）
+  #   T2: NEXUS-MOD 行数=0 且已等待 >300s（无 premain 栈的静默自灭兜底）
   SUMMARY=0
+  WIPEOUT=0
+  PREMAIN_HIT=0
   for j in $(seq 1 450); do
     if grep -qF "$LIT_ROUND_SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi
+    # 自毁判定采样：前 3 拍逐拍（premain 栈 JVM 启动即已落 run.out）+ 之后每 15 拍（~30s）
+    if [ $(( j % 15 )) -eq 0 ] || [ "$j" -le 3 ]; then
+      NEXUSMOD_LINES=$(grep -hcF "$LIT_NEXUS_MOD" nexus-loader.log logs/round_${RND}_run.out 2>/dev/null | awk '{s+=$1} END {print s+0}')
+      if [ "${NEXUSMOD_LINES:-0}" -eq 0 ]; then
+        if grep -qF "$LIT_PREMAIN_FAILED" logs/round_${RND}_run.out 2>/dev/null; then PREMAIN_HIT=1; WIPEOUT=1; break; fi
+        if [ $(( j * 2 )) -gt 300 ]; then WIPEOUT=1; break; fi
+      fi
+    fi
     if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
     sleep 2
   done
   echo "   probes summary: $SUMMARY (waited ~$((j*2))s)"
+
+  # HARNESS-WIPEOUT 失败处理：F8/RCON/双端段在自灭下无意义 → 跳过（continue），
+  # 证据归档 + 双层 failures.txt（轮级含根因摘要行 + 全局计数行供末尾退出码判定）。
+  # 连续 2 轮自毁（上一自毁轮号 == 本轮-1）→ 整个主控 abort（止损剩余轮次）。
+  if [ "$WIPEOUT" = "1" ]; then
+    WAITED_S=$(( j * 2 ))
+    ROOT_CAUSE="kernel boot chain aborted before nexus-probes thread (NEXUS-MOD lines=0, NEXUS-ROUND-SUMMARY absent after ${WAITED_S}s)"
+    if [ "$PREMAIN_HIT" = "1" ]; then
+      PREMAIN_LINE=$(grep -hF -m1 "$LIT_PREMAIN_FAILED" logs/round_${RND}_run.out 2>/dev/null || true)
+      CAUSED_BY=$(grep -A2 -m1 -F "$LIT_PREMAIN_FAILED" logs/round_${RND}_run.out 2>/dev/null | grep -m1 -F 'Caused by:' || true)
+      ROOT_CAUSE="agent premain failed, host JVM survived without Nexus protection: ${PREMAIN_LINE:-<line uncaught>} | ${CAUSED_BY:-<no Caused-by>}"
+    fi
+    echo "HARNESS-WIPEOUT: round $RND self-destruct (probes summary=0 + NEXUS-MOD lines=0, waited ~${WAITED_S}s, premain_failed=$PREMAIN_HIT) — skip F8/RCON/dual-end" | tee -a results/master_v8.log
+    pkill -9 -f "server.jar" 2>/dev/null || true
+    { echo "$RND HARNESS-WIPEOUT host=$HOST waited=${WAITED_S}s nexusmod_lines=0 summary=0 premain_failed=$PREMAIN_HIT"
+      echo "root-cause: $ROOT_CAUSE"
+      echo "hint: 查 nexus-boot-failed.txt（R7-6 落点）/ 白名单闭包门禁（R6-13 形态：bootstrap 白名单缺 nexus/core/Ecosystem → NCDFE；R7-2 闭包自检）"
+    } > "$RDIR/failures.txt"
+    cp logs/round_${RND}_run.out "$RDIR/run.out" 2>/dev/null || true
+    cp nexus-loader.log "$RDIR/nexus-loader.log" 2>/dev/null || true
+    cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || true
+    echo "$RND harness-wipeout host=$HOST premain_failed=$PREMAIN_HIT" >> results/failures.txt
+    if [ "$LAST_WIPEOUT_ROUND" -eq $(( ROUND - 1 )) ]; then
+      echo "FATAL: HARNESS-WIPEOUT 2 consecutive rounds ($(( ROUND - 1 )) + $RND) — master aborted（R6-13 自灭形态；放行则剩余轮次 ~20min/轮 白烧）" | tee -a results/master_v8.log
+      echo "   hint: 查 nexus-boot-failed.txt / 白名单闭包门禁（nexus/core/Ecosystem 类闭包，R7-2）" | tee -a results/master_v8.log
+      echo "$RND wipeout-consecutive-2 master-aborted" >> results/failures.txt
+      exit 6
+    fi
+    LAST_WIPEOUT_ROUND=$ROUND
+    continue
+  fi
 
   echo "-- [6/8] F8 网络验证（服务端存活，真实 socket）"
   # a) 真实 MC 协议 status + ping + login 探测

@@ -70,16 +70,39 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 （`scripts/dual_end_test_runner.sh`，截图面 `tools/ScreenCapture.java`），
 `VerifyError|APPLICATION_ERROR` 即 FAILED，摘要含 `NEGATIVE-GATE` 行。
 
-**bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
+**bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d；bootstrap 白名单
+v2 为 Round 6 集成，commit e6901639）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
 jar `META-INF/versions/<ver>/server-<ver>.jar`，类加载器链 `getResource` 恒 null——曾是 `hostResourceVisible` 门控恒
 skip（混沌二度 FATAL `FAIL F7` 与 `NEXUS-ROUND-SUMMARY total=0` 共同根因）。闭环四件套：（1）**内层 jar 查找**——
 `NexusMixinService.lookupResourceAnywhere`（加载器链 → classpath jar 直读 → 内层条目，提取+句柄缓存），
-`hostResourceVisible` 接入后 obf 门控恒 skip → `target=apn -> APPLY`；（2）**bootstrap hooks 通道**——bundler
-ServerMain 跑在 parent=Platform 的 URLClassLoader，注入代码解析不到 AppClassLoader 的 nexus 类：
-`NexusAgent.appendBootstrapHooks` 按 JDK-only 类单（NexusHooks/SideDetector/NexusLogger/ModArtifact +
-dedicatedserver.properties）提取最小 hooks jar 追加 bootstrap search（整包 agent 会 NCDFE）；（3）
+`hostResourceVisible` 接入后 obf 门控恒 skip → `target=apn -> APPLY`；（2）**bootstrap hooks 通道（白名单
+v2）**——bundler ServerMain 跑在 parent=Platform 的 URLClassLoader，注入代码解析不到 AppClassLoader 的 nexus
+类：`NexusAgent.appendBootstrapHooks` 按 **JDK-only 闭包白名单 v2**（NexusHooks/SideDetector/NexusLogger +
+dedicatedserver.properties）提取最小 hooks jar 追加 bootstrap search（整包 agent 会 NCDFE）。v1 白名单曾含
+ModArtifact——其 Builder 字段初始化引用 `nexus/core/Ecosystem`，bootstrap 副本解析不可达 → parent-first
+命中 bootstrap 副本 NCDFE → premain 兜底吞异常 → kernel 扫描链整链未执行（混沌 R01/R02 73 槽
+HARNESS-WIPEOUT 全灭，R6-13 归因）；Round 6 集成裁定**剔除 ModArtifact**（改由内核加载器自副本解析，
+SideDetector 引用仅 filterForEnv 懒路径永不触发）——v1（加 Ecosystem）vs v2（剔除）方案对比与 v2 闭包
+完备性勘验由 SA-7.13（R7-13）专门归档，本段不重复；防再犯白名单闭包门禁（Round 7 R7-1 在途）固化后
+接入 `scripts/code_review.sh` 附加门禁；（3）
 **setVerifierLoader 门控**（仅 isVerifier 可设，R5-14 修正）；（4）**presence 语义门**（obf 宿主 server-obf 分片等价捕获）。
-诊断面 `HostBridge.captureDiagnostics()` 六层自检（L1 hooks 加载器/L2 静态捕获/L3 分片/L4 DS target/L5 侧别/L6 apn 可见性，/nexus diag）。实测 1.21.1 bundler 服务端捕获 + `Done`，acceptance 12/12。
+诊断面 `HostBridge.captureDiagnostics()` 六层自检（L1 hooks 加载器/L2 静态捕获/L3 分片/L4 DS target/L5 侧别/L6 apn 可见性，/nexus diag）。实测 1.21.1 bundler 服务端捕获 + `Done`，acceptance 12/12（Round 6 集成复验仍 12/12）。
+
+**白名单 v1 vs v2 对比归档（SA-7.13/R7-13，javap 静态勘验，v2 为准）**：
+（a）**v1（加 Ecosystem）**——1 行正则即修 NCDFE，但 bootstrap 类图膨胀为
+ModArtifact+Ecosystem 双副本驻留，传递闭包开放（ModArtifact 后续任何新增字段引用
+重演同类事故），且双副本跨加载器 instanceof 恒假（对象回传注入路径即 CCE 面）；
+（b）**v2（剔除 ModArtifact）**——注入路径类图最小化（NexusHooks+SideDetector+
+NexusLogger+properties=6 条目），数据类仅存 kernel 域，闭包封闭。三类非 JDK 引用
+勘验矩阵全 PASS：NexusHooks/NexusLogger/Env/Side 仅自引用+JDK；SideDetector 的
+ModArtifact（filterForEnv `artifact.file`）同名恒等验证期零装载、TranslationEngine/
+HostBridge 全部 4 调用点实证落在 try→catch(Throwable) 区间（NCDFE 必兜）；clinit
+零 foreign。运行期旁证：v2 dist 混沌轮 `premain failed`=0 且
+SIDE-DETECTION-CONFIRMED 正常输出。**残留缺口（R7-13 CRITICAL）**：title mixins
+注入的 `nexus/gui/TitleScreenHook.onInit` 不在白名单——真实 bundler 客户端
+TitleScreen 解析 NCDFE（混沌桩客户端不可见，v1 同有，非 v2 回归），修法=JDK-only
+trampoline（勿直接加白名单——其 ASM/TitleScreenMappings 引用会静默降级）。
+详细矩阵：progress/round_7_agent_13.md。
 
 **GL 垫片架构（F12，v9.6 Round 1 已集成）**：跨版本渲染系 mod 断点分两层——
 （1）GL 固定管线面：`nexus.render.opengl` 的 `GL11Bridge`/`GL13Bridge`/
@@ -242,6 +265,12 @@ COMPLETE: ALL HOSTS OK`，产物 `results/dual_end/summary.json`）。GUI 段按
 混沌主线另有同语义 `NEGATIVE-GATE` 摘要行（`scripts/master_test_runner_v8.sh`，
 与 dual_end 同一契约字面量）。
 
+**验收面语义边界（R7-15 标注，R6-13 R01/R02 全灭实证）**：F3-GUI / F8 / RCON
+门通过只证明宿主进程本体健康（Done / 握手 / RCON 会话），**不证明 kernel 扫描链健康**（premain →
+NexusKernel.boot → mods 扫描 → nexus-probes → nexus-report.json 路径不在现行验收覆盖内，曾与混沌
+73 槽全灭并存）——kernel 扫描健康以**第 13 门 kernel-scan** 端到端断言为准（R7-2 在建）；
+同语义边界已落注 `scripts/code_review.sh` 头注释（SA-7.14）。
+
 ## 6. 审查门禁与文档查证用法
 
 ### 6.1 五道门禁：`bash scripts/code_review.sh`
@@ -293,12 +322,21 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **Round 5 集成值**（commit 3204734d + a59cd6b6，2027-01-01
-> 集成批回填）。**Round 6 在途漂移注记**（R6-16 记，14:06 UTC 快照）：R6 子代理
-> 并行落码中（桩成员补齐、Bukkit 重做、双池挂载等），复算将现 total/handwritten
-> 漂移——锚点值不在轮中预改，**成员计数 Round 6 集成时重算回填**
-> （verify_docs 会如实报 missing，属预期在途态；文件引用面不受影响）。
+> **锚点口径**：下表为 **Round 6 集成值**（commit e6901639，2027-01-01
+> 集成批回填，含白名单 v2 根修后全量重算）。**Round 7 在途漂移注记**
+> （R7-15 记）：R7 子代理并行落码中（ClientHarness jarjar 装配、premain 失败
+> 可见化、bukkit P0/P1、验收第 13 门等），复算持续漂移（收工时点观测
+> total=30262 / stateful=1585 / recorded=25415 / handwritten=3262 /
+> files=7778，多代理在途叠加）——锚点值不在轮中预改，**成员计数
+> Round 7 集成时重算回填**（verify_docs 会如实报 missing，属预期在途态；
+> 文件引用面不受影响）。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7777 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 30221 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7778 | `tools/ast_analyzer.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
+| 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30288 | `tools/coverage_checker.py` |
+| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1584 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25435 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3269 | `tools/coverage_checker.py` |

@@ -5,6 +5,13 @@ aggregate_v8.py — 16x64 混沌矩阵终态聚合（v8：重型远古模组维�
 
 输入：results/round_N/verify.txt（16 轮）+ results/summary.csv + results/acceptance_v8/
 输出：results/master_v8_summary.json + 控制台报告
+
+R7-8（SA-7.6）ABSENT×N 分级同步适配：absent 槽 = report_verdict=
+ABSENT_FROM_REPORT 且未获日志回退（status=FAILED）或新分级已标 status=ABSENT。
+单轮占比 ≥50%（整数式 absent*2>=total，与 verify_round.py 同规则）→ HARNESS-
+WIPEOUT 轮：该轮 absent 槽移出失败家族表（failed/唯一失败组件/重型表均
+不计，OTHER 家族污染清除）；对历史污染数据（自灭轮逐槽记 FAILED 的旧
+summary.csv）按同规则回溯分级。<50% absent 槽保持逐槽 FAILED 语义。
 """
 
 import csv
@@ -50,11 +57,51 @@ def main():
         if m:
             per_round[n] = dict(functional=int(m.group(1)), loaded=int(m.group(2)),
                                 failed=int(m.group(3)), total=int(m.group(4)))
+        # R7-8：absent 单列（X absent / N total）+ HARNESS-WIPEOUT 轮标记
+        ma = re.search(r"ABSENT (\d+) / (\d+) total", text)
+        if ma:
+            per_round.setdefault(n, {})["absent"] = int(ma.group(1))
+            per_round[n]["absent_from_text"] = True
+        if "HARNESS-WIPEOUT" in text:
+            per_round.setdefault(n, {})["wipeout"] = True
         host = ""
         hp = "results/round_%d/host.txt" % n
         if os.path.isfile(hp):
             host = open(hp).read().strip()
         per_round.setdefault(n, {})["host"] = host
+
+    # R7-8（SA-7.6）：absent 分级记账（与 verify_round.py 同规则；CSV 为准）。
+    # 历史污染数据（自灭轮 status=FAILED）按轮占比回溯升级 HARNESS-WIPEOUT。
+    total_by_round = {}
+    absent_raw = {}
+    for r in rows:
+        total_by_round[r["round"]] = total_by_round.get(r["round"], 0) + 1
+        if (r["report_verdict"] == "ABSENT_FROM_REPORT"
+                and r["status"] in ("FAILED", "ABSENT")):
+            absent_raw[r["round"]] = absent_raw.get(r["round"], 0) + 1
+    wipeout_rounds = {n for n, a in absent_raw.items()
+                      if total_by_round.get(n)
+                      and a * 2 >= total_by_round[n]}
+
+    def _absent(r):
+        """R7-8：该 CSV 行是否为 absent 槽（不入失败家族表）。"""
+        if r["report_verdict"] != "ABSENT_FROM_REPORT":
+            return False
+        if r["status"] == "ABSENT":        # 新分级数据（verify_round R7-8 已升级）
+            return True
+        return r["status"] == "FAILED" and r["round"] in wipeout_rounds  # 历史回溯
+
+    # 旧格式 verify.txt（无 ABSENT 行）的轮次：absent/ wipeout 从 CSV 回填；
+    # 历史污染轮（旧 verify_round 逐槽计 FAILED）的 failed 同步降为降级后口径
+    for n in range(1, 17):
+        if n in per_round:
+            from_text = per_round[n].pop("absent_from_text", None)
+            per_round[n].setdefault("absent", absent_raw.get(str(n), 0))
+            per_round[n]["wipeout"] = bool(per_round[n].get("wipeout")
+                                            or str(n) in wipeout_rounds)
+            if str(n) in wipeout_rounds and not from_text:
+                per_round[n]["failed"] = max(
+                    0, per_round[n].get("failed", 0) - absent_raw.get(str(n), 0))
 
     # 全量唯一组件判定（across rounds）
     by_file = {}
@@ -78,22 +125,34 @@ def main():
     for h in heavy_rows:
         unique_heavy.setdefault(h["file"], dict(
             file=h["file"], loader=h["loader"], mc=h["mc"],
-            rounds=0, functional=0, failed=0, best="FAILED"))
+            rounds=0, functional=0, failed=0, absent=0, best="FAILED"))
     for h in heavy_rows:
         u = unique_heavy[h["file"]]
         u["rounds"] += 1
         if h["status"] == "FUNCTIONAL":
             u["functional"] += 1
-            if u["best"] != "FUNCTIONAL":
-                u["best"] = "FUNCTIONAL"
+        # R7-8：absent 轮（缺报告，含历史回溯）不计 failed（OTHER 污染清除）
+        elif (h["status"] == "ABSENT"
+              or (h["verdict"] == "ABSENT_FROM_REPORT"
+                  and h["status"] == "FAILED"
+                  and str(h["round"]) in wipeout_rounds)):
+            u["absent"] += 1
         else:
             u["failed"] += 1
+    for u in unique_heavy.values():
+        if u["functional"]:
+            u["best"] = "FUNCTIONAL"
+        elif u["failed"]:
+            u["best"] = "FAILED"
+        elif u["absent"]:
+            u["best"] = "ABSENT"
 
-    # 唯一失败组件排行
+    # 唯一失败组件排行（R7-8：absent 槽不入家族表——wipeout 轮的自灭不等于组件失败）
     failed_components = {}
     for f, rs in by_file.items():
-        fails = sum(1 for r in rs if r["status"] == "FAILED")
-        if fails and fails == len(rs):
+        active = [r for r in rs if not _absent(r)]
+        fails = sum(1 for r in active if r["status"] == "FAILED")
+        if fails and fails == len(active):
             failed_components[f] = dict(fails=fails, loader=rs[0]["loader"], mc=rs[0]["mc"])
 
     # 验收门禁
@@ -120,7 +179,9 @@ def main():
     total = len(rows)
     functional = sum(1 for r in rows if r["status"] == "FUNCTIONAL")
     loaded = sum(1 for r in rows if r["status"] == "LOADED")
-    failed = sum(1 for r in rows if r["status"] == "FAILED")
+    failed = sum(1 for r in rows if r["status"] == "FAILED" and not _absent(r))
+    # R7-8：absent 独立计数（不含被日志回退救回的 LOADED 槽）
+    absent = sum(1 for r in rows if _absent(r))
 
     # V9.6 红线 3：负面门禁维度（master_test_runner_v8.sh 摘要行 + failures 记录）
     master_log = ""
@@ -138,6 +199,8 @@ def main():
     summary = dict(
         rounds=len(per_round), total_slots=total,
         functional=functional, loaded=loaded, failed=failed,
+        absent_slots=absent,
+        harness_wipeout_rounds=sorted(int(n) for n in wipeout_rounds),
         verdict_counts=verdict_count,
         negativeGate=neg_gate,
         negativeGateEvents=neg_gate_failures,
@@ -152,18 +215,26 @@ def main():
     print("=== v8 MASTER AGGREGATE ===")
     print("%s%s (events=%d)" % (gates.NEGATIVE_GATE_LINE_PREFIX, neg_gate, neg_gate_failures))
     print("rounds completed: %d / 16" % len(per_round))
-    print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d" % (total, functional, loaded, failed))
+    print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d ABSENT=%d"
+          % (total, functional, loaded, failed, absent))
+    if wipeout_rounds:
+        print("HARNESS-WIPEOUT rounds (absent ≥50%%，独立计数不入失败家族表): %s"
+              % ",".join(str(n) for n in sorted(int(x) for x in wipeout_rounds)))
     print("verdict counts: %s" % verdict_count)
     print("--- heavy ancient mods ---")
     for u in sorted(unique_heavy.values(), key=lambda x: x["file"]):
-        print("  %-46s %-8s %-8s rounds=%-3d functional=%-3d best=%s"
-              % (u["file"][:46], u["loader"], u["mc"], u["rounds"], u["functional"], u["best"]))
+        print("  %-46s %-8s %-8s rounds=%-3d functional=%-3d%s best=%s"
+              % (u["file"][:46], u["loader"], u["mc"], u["rounds"], u["functional"],
+                 (" absent=%-3d" % u["absent"]) if u["absent"] else "          ",
+                 u["best"]))
     print("--- per round ---")
     for n in sorted(per_round):
         pr = per_round[n]
-        print("  round %2d (%s): FUNCTIONAL %s / FAILED %s / TOTAL %s"
+        print("  round %2d (%s): FUNCTIONAL %s / FAILED %s / ABSENT %s%s / TOTAL %s"
               % (n, pr.get("host", "?"), pr.get("functional", "-"),
-                 pr.get("failed", "-"), pr.get("total", "-")))
+                 pr.get("failed", "-"), pr.get("absent", "-"),
+                 " [HARNESS-WIPEOUT]" if pr.get("wipeout") else "",
+                 pr.get("total", "-")))
     return 0
 
 

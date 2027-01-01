@@ -42,6 +42,45 @@ public abstract class JavaPlugin extends PluginBase {
         return org.bukkit.Bukkit.getServer().getPluginManager().getPlugin(clazz);
     }
 
+    /** R7-12：真实 Bukkit 面——按类反查所属插件（static；bukkit_gap_report.md
+     *  §4-24，AbstractVaultPermission "getProvidingPlugin(getClass())" 引用面）。
+     *  查找序：声明链上行（本类/外围类为插件主类）→ 类装载器同舱匹配
+     *  （真实 Bukkit 的 PluginClassLoader 语义近似——同一插件舱装载即同插件）；
+     *  均未命中返 null（未绑定 Server / 无登记时无所属可报）。 */
+    public static JavaPlugin getProvidingPlugin(Class<?> clazz) {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin",
+                "getProvidingPlugin(" + (clazz == null ? "null" : clazz.getName()) + ")");
+        if (clazz == null) {
+            throw new IllegalArgumentException("getProvidingPlugin: clazz cannot be null");
+        }
+        for (Class<?> c = clazz; c != null && c != Object.class; c = c.getEnclosingClass()) {
+            if (JavaPlugin.class.isAssignableFrom(c)) {
+                try {
+                    JavaPlugin p = getPlugin(c.asSubclass(JavaPlugin.class));
+                    if (p != null) {
+                        return p;
+                    }
+                } catch (Throwable unbound) {
+                    break; // Server 未绑定：登记表不可查（兜底路径同样无从查）
+                }
+            }
+        }
+        try {
+            ClassLoader loader = clazz.getClassLoader();
+            if (loader != null) {
+                for (org.bukkit.plugin.Plugin p
+                        : org.bukkit.Bukkit.getServer().getPluginManager().getPlugins()) {
+                    if (p instanceof JavaPlugin && p.getClass().getClassLoader() == loader) {
+                        return (JavaPlugin) p;
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // 未绑定 Server：无插件登记面
+        }
+        return null;
+    }
+
     @Override
     public void saveResource(String resourcePath, boolean replace) {
         if (resourcePath == null || resourcePath.isEmpty()) {

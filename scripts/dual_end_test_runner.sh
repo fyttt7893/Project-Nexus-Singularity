@@ -21,6 +21,9 @@
 #       供 VersionDetector L4 classpath 通道真实命中）+ nexus-loader javaagent 启动，
 #       等待 "Done (" + NEXUS-ROUND-SUMMARY，采集 nexus-report.json per-mod 判定
 #       （R6-11：[0b] 依赖 jar 同批并入 stage/mods，内核 BY_MODID 挂载链获得候选）
+#       （R7-10：<jar>.nexus-meta sidecar 同批拷入 stage —— readSidecarVersion
+#       sibling 命中 -> modVersion 就位 -> remapForgeSrgForHost+attachSrgChain 挂链
+#       前置解锁，R6-8 §4 Mekanism NSME 复跑根因修复）
 #   [2] 客户端端：nexus.load.ClientHarness 无头驱动（-Dnexus.side=client + 真实
 #       client.jar 隔离舱类路径），同一模组集逐 mod 采集客户端判定
 #       （R6-11：声明依赖 jar 经 extras 参数传入舱内，双端依赖可见性一致）
@@ -319,6 +322,54 @@ for s in sf:
           % (s['file'], s['for'], s['dep'], s['eco'],
              (s.get('sha1') or 'unverified')[:12]))
 "
+  # R7-10：sidecar 覆盖率对账（只读探测；探测逻辑与 [1] staging 块 find_sidecar
+  # 同构——sibling -> MOD_POOL_DIRS -> nexus-quarantine，sha1 防错配；改动需同步）
+  python3 - "$PLAN_JSON" "$DEPS_JSON" <<'PY'
+import hashlib, json, os, sys
+plan = json.load(open(sys.argv[1]))
+try:
+    deps = json.load(open(sys.argv[2])).get("stageFiles", [])
+except Exception:
+    deps = []
+MOD_POOL_DIRS = ["mods", "plugins", "data/components", "data/component_pool",
+                 "data/heavy_pool", "dist/fixtures"]
+SIDECAR_DIRS = MOD_POOL_DIRS + ["nexus-quarantine"]
+def sha1_of(p):
+    h = hashlib.sha1()
+    with open(p, "rb") as f:
+        for c in iter(lambda: f.read(1 << 20), b""):
+            h.update(c)
+    return h.hexdigest()
+def find_sidecar(jar, fname):
+    cands = []
+    for c in [jar + ".nexus-meta"] + \
+             [os.path.join(d, fname + ".nexus-meta") for d in SIDECAR_DIRS]:
+        c = os.path.normpath(c)
+        if c not in cands:
+            cands.append(c)
+    for c in cands:
+        if os.path.isfile(c):
+            try:
+                m = json.load(open(c))
+                if m.get("sha1") and m["sha1"] != sha1_of(jar):
+                    continue
+                return c
+            except Exception:
+                continue
+    return None
+have, lack = [], []
+for m in plan.get("modset", []):
+    if m.get("path"):
+        (have if find_sidecar(m["path"], m["file"]) else lack).append(m["file"])
+for d in deps:
+    if os.path.isfile(d["path"]):
+        (have if find_sidecar(d["path"], d["file"])
+         else lack).append(d["file"] + " (dep)")
+print('-- dry-run sidecar 覆盖（R7-10）: %d 有 / %d 缺 .nexus-meta'
+      % (len(have), len(lack)))
+for f in lack:
+    print('   SIDECAR-MISS(sim) %s（SRG 链前置缺失，forge 跨宿主槽 NSME 风险）' % f)
+PY
   echo "===== DUAL-END DRY-RUN COMPLETE（资产齐备） ====="
   exit 0
 fi
@@ -437,33 +488,103 @@ EOF
   # （内核 buildLoader BY_MODID 同批挂载链因此获得候选；依赖槽在配额窗口外是
   # NCDFE/CNFE net.blay09.mods.balm.api.Balm ×4 的根因）
   python3 - "$PLAN_JSON" "$STAGE" "$DEPS_JSON" <<'PY'
-import json, os, shutil, sys
+import hashlib, json, os, shutil, sys
 plan = json.load(open(sys.argv[1]))
 stage = sys.argv[2]
 try:
     stage_deps = json.load(open(sys.argv[3])).get("stageFiles", [])
 except Exception:
     stage_deps = []
-staged = 0
+# R7-10（R6-8 REQUEST#1 落地）：.nexus-meta sidecar 同批拷入 stage。
+# 根因：内核 readSidecarVersion 只认 <jar> 同目录 sibling（NexusKernel L1072-1083），
+# 此前 stage 只拷 jar 不拷 sidecar -> modVersion=null -> NexusKernel L971
+# remapForgeSrgForHost + attachSrgChain 从未挂链（Mekanism m_137492_ NSME 复跑
+# 根因，R6-8 §4）。探测顺序：源 jar 同目录 sibling -> MOD_POOL_DIRS（与
+# dual_end_plan.py 同序）-> nexus-quarantine（内核 quarantine 把 sidecar 随 jar
+# 一起搬入，NexusKernel L207-212 热修 #1b；混沌/复跑常态下 ROOT/mods 已被
+# 清空，sidecar 真身随 jar 落在 quarantine）。sidecar 自带 sha1 与源 jar 不符
+# = 描述他版 jar，跳过（防错配 modVersion/tsrg）。
+MOD_POOL_DIRS = ["mods", "plugins", "data/components", "data/component_pool",
+                 "data/heavy_pool", "dist/fixtures"]
+SIDECAR_DIRS = MOD_POOL_DIRS + ["nexus-quarantine"]
+def sha1_of(path):
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+def find_sidecar(src_jar, fname):
+    cands = []
+    for c in [src_jar + ".nexus-meta"] + \
+             [os.path.join(d, fname + ".nexus-meta") for d in SIDECAR_DIRS]:
+        c = os.path.normpath(c)
+        if c not in cands:   # 去重：sibling 命中池目录同一路径时不重复探测
+            cands.append(c)
+    for c in cands:
+        if not os.path.isfile(c):
+            continue
+        try:
+            meta = json.load(open(c))
+            if meta.get("sha1") and meta["sha1"] != sha1_of(src_jar):
+                print("   WARN sidecar-sha1-mismatch: %s（sidecar 描述他版 jar，不拷）" % c)
+                continue
+            return c
+        except Exception as e:
+            print("   WARN sidecar 读取失败 %s: %s" % (c, e))
+    return None
+staged = sidecar_staged = 0
+no_sidecar = []
 for m in plan["modset"]:
     if not m.get("path"):
         continue  # 资产门禁已保证存在；此处防御性跳过
-    dest = os.path.join(stage, m.get("stageDir", "mods"), m["file"])
+    sdir = m.get("stageDir", "mods")
+    dest = os.path.join(stage, sdir, m["file"])
     shutil.copyfile(m["path"], dest)   # path 相对 ROOT（脚本 cwd = ROOT）
     staged += 1
-dep_staged = 0
+    sc = find_sidecar(m["path"], m["file"])
+    if sc:
+        shutil.copyfile(sc, dest + ".nexus-meta")
+        sidecar_staged += 1
+    else:
+        no_sidecar.append((m["file"], m.get("eco", "")))
+dep_staged = dep_sidecar = 0
 for d in stage_deps:
     if not os.path.isfile(d["path"]):
         continue
     # 依赖均为 forge/neoforge 生态（[0b] 解析面），统一落 mods/
     shutil.copyfile(d["path"], os.path.join(stage, "mods", d["file"]))
     dep_staged += 1
-print("modset staged: %d files + %d dep jars -> %s/{mods,plugins}"
-      % (staged, dep_staged, stage))
+    sc = find_sidecar(d["path"], d["file"])
+    if sc:
+        shutil.copyfile(sc, os.path.join(stage, "mods", d["file"] + ".nexus-meta"))
+        dep_sidecar += 1
+    else:
+        no_sidecar.append((d["file"] + " (dep)", d.get("eco", "forge")))
+print("modset staged: %d files (+%d sidecar) + %d dep jars (+%d sidecar) -> %s/{mods,plugins}"
+      % (staged, sidecar_staged, dep_staged, dep_sidecar, stage))
 for d in stage_deps:
     print("   DEP-STAGED: %s (for %s, dep=%s)"
           % (d["file"], d["for"], d["dep"]))
+for f, eco in no_sidecar:
+    if eco in ("forge", "neoforge"):
+        print("   WARN sidecar-absent: %s（%s，SRG 链前置缺失，跨宿主槽 NSME 风险）"
+              % (f, eco))
+    else:
+        print("   note sidecar-absent: %s（%s，非 SRG 生态，无影响）" % (f, eco))
 PY
+
+  # R7-10：Mekanism sidecar 落位断言（SRG 链解锁关键模组，R6-8 §3 已证链路；
+  # 缺 sidecar = 链前置缺失 -> NSME 必复发，记 failures.txt 证据账，不中断本宿主）
+  MEK_JARS=$(cd "$STAGE/mods" 2>/dev/null && ls Mekanism-*.jar 2>/dev/null | wc -l)
+  MEK_META=$(cd "$STAGE/mods" 2>/dev/null && ls Mekanism-*.jar.nexus-meta 2>/dev/null | wc -l)
+  if [ "$MEK_JARS" -gt 0 ]; then
+    if [ "$MEK_META" -ge "$MEK_JARS" ]; then
+      echo "   sidecar-assert: Mekanism OK ($MEK_META/$MEK_JARS .nexus-meta 落位（SRG 链前置）)"
+    else
+      echo "   FAIL sidecar-assert: Mekanism $MEK_META/$MEK_JARS .nexus-meta 缺失（SRG 链前置，NSME 将复发）" >&2
+      echo "$HOST mekanism-sidecar-missing $MEK_META/$MEK_JARS" >> "$RESULTS_DIR/failures.txt"
+    fi
+  fi
 
   # 官方映射（TranslationEngine；缺失仅降级跨版本转译，非阻塞）
   MAP_SRC=$(printf "$MAPPINGS_FMT" "$HOST")

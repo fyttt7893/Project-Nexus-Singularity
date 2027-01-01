@@ -218,4 +218,14 @@ public interface Entity {
             }
         }
     }
+
+    /** R7-12：Folia 面（真实 API 为 @ApiStatus.Experimental，按引用证据定形）——
+     *  实体专属调度器（bukkit_gap_report.md §4-23，FoliaSchedulerAdapter；
+     *  EntityScheduler 目标接口已在树）。 */
+    default io.papermc.paper.threadedregions.scheduler.EntityScheduler getScheduler() {
+        BehaviorProbe.record("org.bukkit.entity.Entity.getScheduler", "getScheduler()");
+        // 接口全 default 成员：匿名承载（无实体调度状态面）
+        return new io.papermc.paper.threadedregions.scheduler.EntityScheduler() {
+        };
+    }
 }

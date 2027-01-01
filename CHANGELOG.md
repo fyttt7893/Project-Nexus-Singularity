@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5 完成，Round 6 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6 完成，Round 7 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -44,7 +44,8 @@
   （commit fae2b9aa，14+2/16——SA-4.1/4.10 超时由主代理接管收尾），Round 5
   （SA-5.1..SA-5.16）完成并集成推送（commit 3204734d + a59cd6b6，15+1/16——
   SA-5.5 遗留改动 41 处编译错误整体回滚、转 Round 6 重做），Round 6
-  （SA-6.1..SA-6.16）进行中。
+  （SA-6.1..SA-6.16）完成并集成推送（commit e6901639，15+1/16——SA-6.12
+  超时由主代理接管，本轮 0 编译错误），Round 7（SA-7.1..SA-7.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -211,6 +212,49 @@
   门禁 7/7、文档指标 Round 5 集成值 30062/1508/25341/3213/7771
   （`tools/verify_docs.py` 复算一致）；混沌主线重启已过 acceptance 验收门
   （R01 host=1.21.1 探测中）。
+- **状态：Round 6 完成（15+1/16 子代理集成，commit e6901639；本段由 SA-7.15
+  入档）**：SA-6.12 继承链重做超时由主代理接管收尾（遗留代码全量编译
+  **0 error**，优于上轮半成品的 41 错）。关键成果：**R4-2 桩成员双消账**
+  （TConstruct `ForgeConfigSpec$Builder.configure` 桩委托 NsmeBridgeConfigSpec
+  + create `Lazy.of` 桩（记忆化）——`src/net/minecraftforge/common/
+  ForgeConfigSpec.java` / `src/net/minecraftforge/common/util/Lazy.java`，
+  SA-6.1/SA-6.2）；**NSME 桥消费链端到端验收 + 4 链路 bug 修复**（伪场景
+  JVM 32/32 断言，SA-6.3）；**create client jarjar 根因定案**（= ClientHarness
+  独立构造舱从未调用 jarjar 提取链 → 客户端 bay 恒缺 `META-INF/jarjar/` 嵌套库
+  → AbstractRegistrate 不可解析；6 行 patch 入 REQUESTS 转主代理，SA-6.4）；
+  **mcp_config 1.20.4 落地**（`scripts/fetch_srg_1204.sh` + `data/mappings/
+  mcp_config_1.20.4.zip`，create @1.20.4 f_256750_ 解锁，SA-6.5）+ **24w06a
+  跨版两段 SRG 链**（ForgeSrgRemapper crossVersionBridge，SA-6.6）；
+  **Mekanism 继承链 VE 根修**（ReloadListener→PreparableReloadListener，
+  五宿主 javap 定形 8 文件，SA-6.7）+ **SRG 链复跑取证**（runner staging 缺
+  `.nexus-meta` sidecar 拷贝根因——dual_end runner 补拷贝即端到端生效，
+  SA-6.8）；**FullCanteenItemPredicate ItemPredicate.register 双面桩**（跨命名
+  空间桥，SA-6.9）；**waystones 依赖 stage 修复**（mods.toml 依赖解析 + balm
+  同批装入，SA-6.10）；**SRParasites FMLPostInitializationEvent 两事件桩**
+  （`src/net/minecraftforge/fml/common/event/FMLPostInitializationEvent.java`，
+  R4-2-3 消账，SA-6.11）；**Bukkit 继承链重做**（AnimalTamer 最小接口化 /
+  OfflinePlayer 接口化 + null 查找语义 / Raid 族——SA-5.5 错误清单为输入，
+  SA-6.12 超时主代理接管，0 error）+ **BUKKIT_API 亚族证据预研**
+  （`results/bukkit_gap_report.md`，LuckPerms 30 项缺口 → Round 7 P0
+  permissions / P1 login / P2 杂项三任务切分，SA-6.14）；门禁 7/7+[8][9]
+  巡检全绿（SA-6.15）+ 文档 Round 5 收尾（SA-6.16）。**【关键回归根修】
+  bootstrap 白名单 v2（R6-13 归因）**：混沌 R01/R02 双轮同栈 73 槽全灭
+  HARNESS-WIPEOUT——v1 白名单含 ModArtifact，其 Builder 字段初始化引用
+  `nexus/core/Ecosystem`，bootstrap 副本解析不可达 → parent-first 命中
+  bootstrap 副本 NCDFE → premain 兜底吞异常 → NexusKernel.boot 后半段
+  （mods 扫描/nexus-probes/nexus-report.json）整链未执行，而 F3-GUI 4/4 /
+  proto=767 / RCON OK 全绿并存（验收面盲区实证，根因链与派发表归档
+  `results/round7_dispatch_plan.md`）；集成裁定**剔除 ModArtifact**（v2 白单
+  = NexusHooks/SideDetector/NexusLogger + dedicatedserver.properties 全
+  JDK-only 闭包；ModArtifact 改由内核加载器自副本解析，SideDetector 引用
+  仅 filterForEnv 懒路径）——acceptance 12/12 复验 + **混沌主线复活**
+  （R01/R02 F8/L29/X36，探测链重启——`NEXUS-ROUND-SUMMARY total=71
+  loaded=40/34`，`logs/round_01_run.out`/`round_02_run.out`）。门禁 7/7、
+  文档指标 Round 6 集成值 30221/1584/25393/3244/7777（`tools/verify_docs.py`
+  复算一致）。Round 7（SA-7.1..SA-7.16）进行中——主攻第 13 验收门
+  kernel-scan（R7-2 在建）/ bootstrap 白名单闭包门禁 / 主控 harness 自毁
+  早停 / premain 失败可见化 / nexus-probes 心跳 / ClientHarness jarjar
+  装配（R6-4 patch 落地）等（派发表 SA-6.13 产出）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

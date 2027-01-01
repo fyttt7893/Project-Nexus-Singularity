@@ -72,6 +72,17 @@ public interface Server {
         return null;
     }
 
+    /** R7-12 回归新发现（bukkit_gap_report.md §4 之外：LuckPerms LPBukkitBootstrap
+     *  + 池内 8 jar 引用面）：真实 Bukkit 面——按名取离线玩家（真实 API 已
+     *  deprecated 但仍在全池引用面，描述符 (Ljava/lang/String;)Lorg/bukkit/OfflinePlayer;）。 */
+    @Deprecated
+    default org.bukkit.OfflinePlayer getOfflinePlayer(String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getOfflinePlayer",
+                "getOfflinePlayer(java.lang.String)");
+        // 查找语义：隔离桩无玩家档案注册表，未命中返 null（与 UUID 形同构）
+        return null;
+    }
+
     default org.bukkit.entity.Entity getEntity(UUID uuid) {
         nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getEntity",
                 "getEntity(java.util.UUID)");
@@ -111,4 +122,60 @@ public interface Server {
 
     /** 热修复 #21（Round 5：Chunky 真实调用）。 */
     org.bukkit.plugin.ServicesManager getServicesManager();
+
+    // ==================== R7-12：LuckPerms P2 server/Folia 杂项（bukkit_gap_report.md §4-17~22） ====================
+
+    /** R7-12：真实 Bukkit 面——实体选择器求值（#17，BukkitCommandExecutor）。 */
+    default java.util.List<org.bukkit.entity.Entity> selectEntities(
+            org.bukkit.command.CommandSender sender, String selector) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.selectEntities",
+                "selectEntities(CommandSender,String)");
+        // 隔离桩无选择器引擎：无命中（空集语义，调用方按空列表处理）
+        return new java.util.ArrayList<>(0);
+    }
+
+    /** R7-12：真实 Bukkit 面——精确名取在线玩家（#18，LuckPermsVaultPermission）。 */
+    default org.bukkit.entity.Player getPlayerExact(String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getPlayerExact",
+                "getPlayerExact(String)");
+        // 查找语义：无玩家注册表面未命中返 null（与 getPlayer 同构）
+        return null;
+    }
+
+    /** R7-12：真实 Bukkit 面——命令行派发（#19，BukkitSenderFactory）。 */
+    default boolean dispatchCommand(org.bukkit.command.CommandSender sender, String commandLine)
+            throws org.bukkit.command.CommandException {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.dispatchCommand",
+                "dispatchCommand(CommandSender,String)");
+        // 隔离桩无命令派发面：未派发（false，调用方按失败处理）
+        return false;
+    }
+
+    /** R7-12：真实 Bukkit 面——当前线程是否主服务器线程
+     *  （#20，LuckPermsVaultPermission/FoliaSchedulerAdapter）。 */
+    default boolean isPrimaryThread() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.isPrimaryThread",
+                "isPrimaryThread()");
+        // 隔离桩单线程驱动：恒为主线程（无区域化多线程面）
+        return true;
+    }
+
+    /** R7-12：Folia 面（真实 API 为 @ApiStatus.Experimental，按引用证据定形）——
+     *  全局区调度器（#21，FoliaSchedulerAdapter；目标接口已在树）。 */
+    default io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler getGlobalRegionScheduler() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getGlobalRegionScheduler",
+                "getGlobalRegionScheduler()");
+        // 接口全 default 成员：匿名承载（无全局区状态面）
+        return new io.papermc.paper.threadedregions.scheduler.GlobalRegionScheduler() {
+        };
+    }
+
+    /** R7-12：Folia 面（真实 API 为 @ApiStatus.Experimental，按引用证据定形）——
+     *  区域调度器（#22，FoliaSchedulerAdapter；目标接口已在树）。 */
+    default io.papermc.paper.threadedregions.scheduler.RegionScheduler getRegionScheduler() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getRegionScheduler",
+                "getRegionScheduler()");
+        return new io.papermc.paper.threadedregions.scheduler.RegionScheduler() {
+        };
+    }
 }

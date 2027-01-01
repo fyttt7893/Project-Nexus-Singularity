@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scripts/code_review.sh — NexusLoader v9.6 审查门禁（红线 7 = 7 道门禁 + 2 道附加门禁）。
+# scripts/code_review.sh — NexusLoader v9.6 审查门禁（红线 7 = 7 道门禁 + 3 道附加门禁）。
 #
 # 用法：bash scripts/code_review.sh   （build.sh [0/8] 前置调用；主代理管线第 5 步）
 #
@@ -31,6 +31,24 @@
 #                            未落地时 SKIP 不阻断，终态行保持 "PASS 7/7"，附加门禁
 #                            状态在括注中给出。检查：extends 链无环（≤1000 步终止）、
 #                            extends 目标可解析、implements 目标非 enum 形态。
+#   [10]  bootstrap 白名单    python3 tools/bootstrap_whitelist_check.py —— 条件门禁（R7-1，
+#       闭包自检            R6-13 防再犯）：dist/nexus-loader.jar 存在才启用，未构建
+#                            SKIP 不阻断。keep 正则从 NexusAgent.appendBootstrapHooks
+#                            源码逐字提取；白名单类的解析期可达引用闭包
+#                            （super/接口 + <clinit> + <init>，未受 NCDFE 可捕获
+#                            try-catch 守护）必须 ⊆ 白名单 ∪ JDK，违例 FAIL；
+#                            方法体/签名级惰性引用（如 SideDetector.filterForEnv →
+#                            ModArtifact）输出 WARN 供人工核对（不阻断）。
+#
+# 语义边界（R7-15，SA-7.14 落注）：本脚本门禁面（AST/TODO/ASM/Mixin/docs/coverage/
+#   终清/继承）与 acceptance_v8 验收面（F3-GUI / F8 / RCON 等）全 PASS 只证明
+#   "源码静态面 + 宿主进程本体健康"，【不证明 kernel 扫描路径健康】——R6-13 归因的
+#   R01 73 槽 HARNESS-WIPEOUT 事故中，F3-GUI 4/4、proto=767、RCON 会话 OK 与
+#   0/0/73 全灭并存（premain 白名单 NCDFE → NexusKernel.boot 后半段整链未执行，
+#   验收全绿 + 混沌全灭系统性盲区）。kernel 扫描端到端健康须由 R7-3 第 13 验收门
+#   （dummy mod 入 mods/ → NEXUS-MOD 行 + nexus-report.json 断言）与 SA-7.1 的
+#   [10] bootstrap 白名单闭包门禁共同证明（[10] 已由 R7-1 落地；R7-3 验收门
+#   落地前"全绿"仍不得外推为 kernel 健康）。
 #
 # 说明：ast_analyzer / coverage_checker / stub_eraser / inheritance_checker 由 T2-G
 # 并行创建；本脚本直接调用，工具尚不存在时对应门禁即 FAIL（留待重试），不跳过。
@@ -49,6 +67,7 @@ note_fail() {
 }
 
 GATE9_SKIPPED=0
+GATE10_SKIPPED=0
 
 # ---------------------------------------------------------------------------
 # [1/7] 空壳检测：ast_analyzer 六类发现全 0（输出缓存供 [3/7] 复用）
@@ -920,6 +939,40 @@ gate9_inheritance() {
   echo "[9] PASS — 继承图自洽（无环；extends 目标可解析；implements 目标非 enum 形态）"
 }
 
+# ---------------------------------------------------------------------------
+# [10] 附加门禁：bootstrap 白名单闭包自检（R7-1，R6-13 防再犯）—— dist 存在才启用
+# ---------------------------------------------------------------------------
+# NexusAgent.appendBootstrapHooks 提取上 bootstrap 的白名单类（keep 正则由工具
+# 从 NexusAgent.java 源码逐字提取，与运行时语义同源，防双源漂移），其「解析期
+# 可达引用闭包」必须 ⊆ 白名单 ∪ JDK——否则 bootstrap 副本解析时 NCDFE 击穿
+# premain（R6-13：v1 白名单含 ModArtifact → Builder <init> 引用 Ecosystem →
+# 混沌 73 mod 全灭）。方法体/签名级惰性引用输出 WARN 供人工核对（不阻断，如
+# SideDetector.filterForEnv → ModArtifact，源码注释已论证懒解析永不触发）。
+# dist/nexus-loader.jar 未构建时 SKIP 不阻断（终态行保持 "PASS 7/7"）；
+# 工具缺失 / jar 不可读 / 解析失败 → FAIL（无法证明闭包干净）。
+gate10_bootstrap_whitelist() {
+  echo "== [10] 附加-bootstrap 白名单闭包自检（tools/bootstrap_whitelist_check.py，条件门禁） =="
+  if [ ! -f tools/bootstrap_whitelist_check.py ]; then
+    echo "[10] FAIL — tools/bootstrap_whitelist_check.py 不存在（R7-1 创建）"
+    note_fail
+    return 0
+  fi
+  if [ ! -f dist/nexus-loader.jar ]; then
+    GATE10_SKIPPED=1
+    echo "[10] SKIP — dist/nexus-loader.jar 不存在（未构建；构建后自动变为硬门禁）"
+    return 0
+  fi
+  local out rc=0
+  out="$(python3 tools/bootstrap_whitelist_check.py --jar dist/nexus-loader.jar 2>&1)" || rc=$?
+  printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    echo "[10] FAIL — bootstrap 白名单闭包自检退出码 $rc（解析期可达违例/白名单不可解析，见上）"
+    note_fail
+    return 0
+  fi
+  echo "[10] PASS — 白名单解析期可达引用闭包 ⊆ 白名单 ∪ JDK（WARN 供人工核，不阻断）"
+}
+
 gate1_shell_scan
 gate2_markers
 gate3_ast_body
@@ -929,13 +982,18 @@ gate6_docs
 gate7_coverage
 gate8_stub_eraser
 gate9_inheritance
+gate10_bootstrap_whitelist
 
 if [ "$FAILED" -ne 0 ]; then
   echo "CODE REVIEW: FAIL（存在未通过门禁，见上）"
   exit 1
 fi
+EXTRA9="[9] PASS"
 if [ "$GATE9_SKIPPED" -ne 0 ]; then
-  echo "CODE REVIEW: PASS 7/7（红线七门禁全绿；附加门禁 [8] PASS / [9] SKIP-继承 map 未生成）"
-else
-  echo "CODE REVIEW: PASS 7/7（红线七门禁全绿；附加门禁 [8]/[9] PASS）"
+  EXTRA9="[9] SKIP-继承 map 未生成"
 fi
+EXTRA10="[10] PASS"
+if [ "$GATE10_SKIPPED" -ne 0 ]; then
+  EXTRA10="[10] SKIP-dist 未构建"
+fi
+echo "CODE REVIEW: PASS 7/7（红线七门禁全绿；附加门禁 [8] PASS / $EXTRA9 / $EXTRA10）"

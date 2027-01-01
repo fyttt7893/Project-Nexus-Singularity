@@ -66,6 +66,18 @@ public final class ClientHarness {
         }
         NexusLogger.init(Paths.get("").toAbsolutePath());
 
+        // R6-4 REQUEST #1（R7-9 落地）：jarjar 链——客户端舱缺失 buildLoader 的
+        // jarjar extras 装配语义（create client NCDFE CreateRegistrate ×4 根因：
+        // META-INF/jarjar/ 内嵌库从未提取入 bay）。与 NexusKernel.buildLoader
+        // 的 collectJarJar 同语义，同包直调免 import。-Dnexus.home 优先，cwd 回退
+        // （dual_end/modpack runner 两家均已传该属性；报告与 nexus-loader.log
+        // 落点仍凭进程 cwd——runner 读取契约，不随 home 走）。
+        Path home = Paths.get(System.getProperty(
+                "nexus.home", Paths.get("").toAbsolutePath().toString()));
+        java.util.List<Path> jarJarExtras = new ArrayList<>();
+        JarJarExtractor.collectJarJar(modJar, home, jarJarExtras, new java.util.HashSet<>());
+        extras.addAll(jarJarExtras);
+
         Map<String, Object> report = new LinkedHashMap<>();
         SideDetector.Env env = SideDetector.detect();
         report.put("env", env.label);

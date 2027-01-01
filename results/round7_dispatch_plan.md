@@ -9,24 +9,30 @@
 > 工具：`python3 scripts/chaos_monitor.py --log /tmp/chaos_master.log`（9 拍快照，
 > 60s 间隔，本报表全程只读盯梢——未 pkill / 未重跑 / 未动既有归档）。
 
-## 0. R01 结果：64 槽全灭（非模组面失败，是 harness 自毁）
+## 0. R01 结果对照（R7-16 回填：修复后实测 2027-01-01 14:44 UTC 归档，SA-7.8）
 
-| 维度 | v95 基线 R01（host=1.21.1） | **本轮 R01（host=1.21.1，v9.6-round5b dist 13:52）** |
-|---|---|---|
-| FUNCTIONAL | 39 | **0** |
-| LOADED | 0 | **0** |
-| FAILED | 34（TConstruct/Morph 等 NSME/NSFE 个体根因） | **73 / 73 全部 ABSENT_FROM_REPORT** |
-| SANDBOXED | 3 | 0（报告未生成，计数面同样消失） |
-| 探测完成 | probes summary: 1（~54s） | **probes summary: 0（等满 900s）** |
-| NEXUS-MOD 行数 | 73 行（逐槽 verdict） | **0 行**（nexus-probes 线程从未产出） |
-| nexus-report.json | 存在 | **未生成**（verify 表 73 槽全 ABSENT_FROM_REPORT） |
-| F3-GUI / F8 / RCON | PASS | 全部 PASS（服务端本体健康：Done 0.9s、proto=767、握手 131ms、RCON 会话 OK） |
+| 维度 | v95 基线 R01（host=1.21.1） | 本轮 R01（host=1.21.1，v9.6-round5b dist 13:52，**harness 自灭**） | **修复后 R01 实测（R7-1 白名单修复 + 修复引擎 14:43:01Z 重启，归档 14:44:04Z）** |
+|---|---|---|---|
+| FUNCTIONAL（主控行口径，含 SANDBOXED 并计） | 39 | **0** | **8**（槽级 FUNCTIONAL_VERIFIED 5 + SANDBOXED 3） |
+| LOADED | 0（31 槽 NEXUS_LOADED 被计入 F39 口径） | **0** | **35**（31 存量 NEXUS_LOADED + 新修复 4 槽） |
+| FAILED | 34（TConstruct/Morph 等 NSME/NSFE 个体根因） | **73 / 73 全部 ABSENT_FROM_REPORT** | **30**（34−4） |
+| SANDBOXED | 3 | 0（报告未生成，计数面同样消失） | **3**（MITE/BTWMod4/fixture-dropin，同 v95） |
+| 装载成功面（槽级 LOADED+FUNCTIONAL） | 36 | 0 | **40**（+S3=43） |
+| 探测完成 | probes summary: 1（~54s） | **probes summary: 0（等满 900s）** | **probes summary: 1（~26s）** |
+| NEXUS-MOD 行数 | 73 行（逐槽 verdict） | **0 行**（nexus-probes 线程从未产出） | **73 行**（逐槽 verdict 齐） |
+| nexus-report.json | 存在 | **未生成**（verify 表 73 槽全 ABSENT_FROM_REPORT） | **存在**（14:44 落盘，133KB） |
+| F3-GUI / F8 / RCON | PASS | 全部 PASS（服务端本体健康：Done 0.9s、proto=767、握手 131ms、RCON 会话 OK） | 全部 PASS（Done ~20s、proto=767、握手 81ms、nexus-verify 11/11） |
 
-**结论：修复证据面（ichunutil Logger.createLogger / ForgeRegistries.SOUND_EVENTS /
-NetworkRegistry.newEventChannel 三家族是否消失）本轮完全不可观测**——探测线程从未
-启动，任何"通过形态同比变化"都不构成对 V9.5/V9.6 修复的验证或证伪。v95 基线
-（R01 F39/L0/X34/T73；7 轮 441 槽 F151/L62/X210/S18；家族 NSME×36/NSFE×6/
-NCDFE×15/OTHER×153）在修复后重跑前仍是唯一有效基线。
+**结论（R7-1 修复后回填）：harness 复活——73 槽逐条 NEXUS-MOD verdict 全部回位，
+探测链恢复（0→1），FAILED 34→30。** 三家族消失验证 **PASS**：修复后 R01/R02/R03
+FAILED 诊断（results/round_{1,2,3}/nexus-loader.log 逐槽 NEXUS-MOD 行）grep
+`Logger.createLogger` / `ForgeRegistries.SOUND_EVENTS` / `NetworkRegistry.newEventChannel`
+**零命中**；`Logger.createLogger` 仅以 3 条 BehaviorProbe INFO 成功调用证据出现
+（Morph-1.12.2/PortalGun-1.10.2/PortalGun-1.12.2，即 34→30 的 4 槽修复收益中 3 槽
+= iChun 家族复活 + fixture-autocontent 复活）。v95 基线（R01 F39/L0/X34/T73；
+7 轮 441 槽 F151/L62/X210/S18；家族 NSME×36/NSFE×6/NCDFE×15/OTHER×153）
+的对照已完成（注意 F/L 口径变更：v95 NEXUS_LOADED 计 FUNCTIONAL，v9.6 计 LOADED）。
+后续轮次家族聚类派发见 results/round8_dispatch_plan.md（SA-7.8，R7-8）。
 
 ## 1. 根因链（R01+R02 双轮同栈实证，证据等级：定案）
 

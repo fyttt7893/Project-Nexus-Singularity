@@ -384,6 +384,26 @@ public final class TinyRemapperIntegration {
                 Path modProguard = home.resolve("data").resolve("mappings")
                         .resolve(modVersion + "_client_mappings.txt");
                 if (tsrg == null || !Files.isRegularFile(modProguard)) {
+                    // V9.6 R7-16 生产接线：mod 版直连数据缺失时不再裸退——挂跨版桥链
+                    // （锚定 mappings 目录内最近锚版 tsrg + 同版 client ProGuard 逆译，
+                    // 二段转宿主 obf）。jar 级重映射维持跳过（无 mod 版 obf 目标面），
+                    // 但运行期 NamespaceRemapper 的 resolve* 链（含 R6-6 两段链尾部）
+                    // 经 srgChainFor 对该 modVersion 生效。create-1.18.2 等无 tsrg 版
+                    // 的残余 SRG 引用由此兜底（R7-16 CRITICAL REQUEST 落地）。
+                    try {
+                        ForgeSrgRemapper bridge = ForgeSrgRemapper.crossVersionBridge(
+                                home.resolve("data").resolve("mappings"),
+                                engine.hostMappings());
+                        if (bridge != null) {
+                            SRG_CHAINS.putIfAbsent(modVersion, bridge);
+                            NexusLogger.info("ForgeSrgRemapper cross-version bridge "
+                                    + "chain armed for " + pairKey
+                                    + " (bridge classes=" + bridge.classMap.size() + ")");
+                        }
+                    } catch (Throwable bridgeFailure) {
+                        NexusLogger.warn("ForgeSrgRemapper cross-version bridge failed for "
+                                + pairKey + ": " + bridgeFailure.getClass().getSimpleName());
+                    }
                     NexusLogger.warn("ForgeSrgRemapper: tsrg or mod-version proguard missing "
                             + "(mod=" + modVersion + " tsrg=" + tsrg + ")");
                     return modJar;

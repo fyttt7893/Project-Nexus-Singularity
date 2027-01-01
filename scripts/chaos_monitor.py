@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-chaos_monitor.py — NexusLoader 16×64 混沌测试实时监控归纳器（R4-8 / SA-4.8）
+chaos_monitor.py — NexusLoader 16×64 混沌测试实时监控归纳器（R4-8 建 / SA-4.8；
+R5-13 亚族细分、R7-7 HARNESS-WIPEOUT 自灭判定增强）
 
 监控对象：master_test_runner_v8.sh 的主控日志（默认 /tmp/chaos_master.log，
 可 --log 指定）。只读监控：本脚本绝不写日志、绝不 pkill、绝不重跑混沌测试
@@ -24,6 +25,11 @@ chaos_monitor.py — NexusLoader 16×64 混沌测试实时监控归纳器（R4-8
   5. --dual：双端 BOTH_FAIL × NSME 亚族 × 修复状态 三维矩阵派发清单
      （数据源 results/dual_end/{summary.json, dual_*.json}，只读；不依赖
      混沌日志——混沌主线停摆期间也可出 R6 派发表）。
+  6. HARNESS-WIPEOUT 自灭判定（R7-7 / round7_dispatch_plan R7-13，单轮级）：
+     probes summary=0 且 NEXUS-MOD 行=0 且 ABSENT_FROM_REPORT 占比≥50%
+     （R01/R02 实测形态；口径对齐 SA-7.6 verify_round 的 absent≥50% harness
+     级 FATAL 分级）→ 快照置顶警示行 + 建议（nexus-boot-failed.txt / 白名单
+     闭包门禁）；--watch 检出即鸣响（WIPED 轮次清单）；--self-test 双形态单测。
 
 用法：
   python3 scripts/chaos_monitor.py                       # 单次快照
@@ -32,6 +38,7 @@ chaos_monitor.py — NexusLoader 16×64 混沌测试实时监控归纳器（R4-8
   python3 scripts/chaos_monitor.py --dual                 # 双端 BOTH_FAIL 三维矩阵
   python3 scripts/chaos_monitor.py --log X --reset       # 换日志/忽略旧状态全量重扫
   python3 scripts/chaos_monitor.py --failed-limit 0      # FAILED 清单不限量
+  python3 scripts/chaos_monitor.py --self-test           # HARNESS-WIPEOUT 判定单测
 """
 
 import argparse
@@ -44,7 +51,7 @@ import time
 
 DEFAULT_LOG = "/tmp/chaos_master.log"
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STATE_VERSION = 1
+STATE_VERSION = 2  # v2（R7-7）：round 增 probes 字段——v1 状态自动全量重扫
 EXPECTED_ROUNDS = 16  # header 含 "16x64"，RE_HEADER_SIZE 可覆盖
 SLOT_STATUSES = ("FUNCTIONAL", "LOADED", "FAILED", "SANDBOXED")
 
@@ -66,6 +73,8 @@ RE_MS_TOTAL = re.compile(
     r"^TOTAL: FUNCTIONAL (\d+) / LOADED (\d+) / FAILED (\d+) / ROWS (\d+)\s*$")
 RE_NEXUS_RESULT = re.compile(                                   # run.out 探测结果行
     r"NEXUS-MOD (\S+) \[[^\]]*\] -> (\S+) :: (.*)$")
+RE_PROBES = re.compile(                                          # [5/8] 探测完成回显行
+    r"^\s*probes summary:\s*(\d+)")
 RE_FAILURES_LINE = re.compile(r"^(\d{2}|-{1,2})\s+(\S+)(.*)$")
 
 # 阶段 → 粗粒度桶（快照展示用）
@@ -140,7 +149,8 @@ def _round(run, rn):
     r = run["rounds"].get(rn)
     if r is None:
         r = {"host": "", "stage": None, "stage_text": "", "finished": False,
-             "proto": None, "tally": None, "slots": [], "last_seen_ln": 0}
+             "proto": None, "tally": None, "probes": None,
+             "slots": [], "last_seen_ln": 0}
         run["rounds"][rn] = r
     return r
 
@@ -270,6 +280,11 @@ def feed(state, line):
                  "verdict": verdict, "cmd": cmd, "status": status})
             return
 
+    # [5/8] 探测完成回显（R7-7：自灭判定三判据之一）
+    m = RE_PROBES.match(line)
+    if m and run["cur_round"] is not None:
+        _round(run, run["cur_round"])["probes"] = int(m.group(1))
+        return
     m = RE_TALLY.match(line)
     if m and run["cur_round"] is not None:
         _round(run, run["cur_round"])["tally"] = {
@@ -546,6 +561,114 @@ def subfamily_distribution(items):
                      for sf in NSME_SUBFAMILY_ORDER if sf in counts)
 
 
+# ---------------- HARNESS-WIPEOUT 自灭检测（R7-7 / round7_dispatch_plan R7-13） ----------------
+# 实测形态（R01/R02 自灭轮，v9.6-round5b：bootstrap 白名单缺 nexus/core/Ecosystem →
+# premain 兜底 catch 吞栈 → nexus-probes 线程未启动 → 报告链整体未执行）：
+#   · 主控日志 "   probes summary: 0 (waited ~900s)"（等满 900s）+ FATAL
+#     NEXUS-ROUND-SUMMARY missing
+#   · run.out 内 NEXUS-MOD 结果行 = 0（premain 失败栈埋在 ~L110，stderr 混排）
+#   · verify 表 N 槽全 ABSENT_FROM_REPORT/FAILED（F0/L0/X73/T73）
+# 判定口径对齐 SA-7.6（verify_round 分级）：ABSENT_FROM_REPORT 占比 ≥50% 视为
+# harness 级事件（非逐槽 FAILED / 不入模组家族统计），三判据缺一不可。
+WIPEOUT_ABSENT_RATIO = 0.50
+
+_nmod_cache = {}
+
+
+def round_runout_paths(n, rn):
+    """本轮 run.out 族只读来源（优先级序；不含仓库根 live 日志——历史轮会串档）。"""
+    return [
+        os.path.join(REPO_ROOT, "results", "round_%d" % n, "run.out"),
+        os.path.join(REPO_ROOT, "logs", "round_%s_run.out" % rn),
+        os.path.join(REPO_ROOT, "results", "round_%d" % n, "nexus-loader.log"),
+        os.path.join(REPO_ROOT, "results", "round_%d" % n, "latest.log"),
+    ]
+
+
+def round_nexusmod_count(rn):
+    """本轮 run.out 族归档里的 NEXUS-MOD 结果行数（自灭=0 判据；只读）。
+
+    取第一个存在的来源（归档/直播副本同文，防重复计）；无任何归档可读返回 -1
+    （证据缺失——不参与判定，防误报）。
+    """
+    if rn in _nmod_cache:
+        return _nmod_cache[rn]
+    count = -1
+    for p in round_runout_paths(int(rn), rn):
+        if not os.path.isfile(p):
+            continue
+        count = 0
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                for ln in f:
+                    if RE_NEXUS_RESULT.search(ln):
+                        count += 1
+        except OSError:
+            count = 0
+        break
+    _nmod_cache[rn] = count
+    return count
+
+
+def boot_failed_note(n):
+    """nexus-boot-failed.txt（R7-6 premain 失败栈落盘契约）一句话状态。"""
+    p = os.path.join(REPO_ROOT, "results", "round_%d" % n, "nexus-boot-failed.txt")
+    if os.path.isfile(p):
+        try:
+            first = open(p, encoding="utf-8", errors="replace").readline().strip()
+        except OSError:
+            first = ""
+        return "✓已落盘（首行: %s）" % (first[:80] or "空文件")
+    return "未落盘——premain 栈埋在 run.out（stderr 混排），R7-6 承接落盘"
+
+
+def wipeout_status(run, rn):
+    """单轮 HARNESS-WIPEOUT 判定。
+
+    触发（三判据全齐）：probes summary=0 且 run.out NEXUS-MOD 行=0 且
+    ABSENT_FROM_REPORT 占比 ≥ WIPEOUT_ABSENT_RATIO（50%，对齐 SA-7.6）。
+    返回统计 dict；None=未触发或证据不足（表未出/无 probes 行）。
+    """
+    r = run["rounds"].get(rn)
+    if r is None or r.get("probes") is None or r["probes"] != 0:
+        return None
+    if round_nexusmod_count(rn) != 0:
+        return None
+    slots = r.get("slots") or []
+    if not slots:  # verify 表未见 → 占比无分母，不下定论
+        return None
+    absent = sum(1 for s in slots if s["verdict"] == "ABSENT_FROM_REPORT")
+    ratio = absent / float(len(slots))
+    if ratio >= WIPEOUT_ABSENT_RATIO:
+        return {"probes": r["probes"], "nexus_mod": 0,
+                "absent": absent, "total": len(slots), "ratio": ratio}
+    return None
+
+
+def wiped_rounds(state):
+    """[(run_idx, run, rn, stats)] 全部 HARNESS-WIPEOUT 轮（快照/鸣响共用）。"""
+    out = []
+    for i, run in enumerate(state["runs"]):
+        for rn in sorted(run["rounds"]):
+            st = wipeout_status(run, rn)
+            if st:
+                out.append((i, run, rn, st))
+    return out
+
+
+def render_wipeout_alert(wiped_items):
+    """--watch 自灭检出鸣响块（R7-7）。wiped_items=[(run_idx, rn)] 清单。"""
+    if not wiped_items:
+        return None
+    L = ["🚨🚨 HARNESS-WIPEOUT 鸣响：混沌自灭检出 —— WIPED 轮次清单: %s"
+         % "、".join("run#%d R%s" % (i + 1, rn) for i, rn in sorted(wiped_items)),
+         "   触发口径: probes summary=0 且 NEXUS-MOD 行=0 且 ABSENT_FROM_REPORT≥50%"
+         "（对齐 SA-7.6 verify_round harness 级 FATAL）——harness 自毁非模组面失败，"
+         "同 dist 后续轮次大概率同灭：建议主控早停止损 + 查 nexus-boot-failed.txt /"
+         " 白名单闭包门禁（R7-2/R7-9）。"]
+    return "\n".join(L)
+
+
 # ---------------- 快照渲染 ----------------
 def run_phase(run):
     """返回 (桶, 中文说明)。"""
@@ -616,6 +739,22 @@ def render_snapshot(state, path, new_lines):
         L.append("（日志尚无主控头——等待 chaos run 启动）")
         return "\n".join(L)
 
+    # R7-7：HARNESS-WIPEOUT 置顶警示（先于 run 细节；单轮级判定）
+    wiped = wiped_rounds(state)
+    if wiped:
+        L.append("⚠⚠ HARNESS-WIPEOUT 自灭判定 ×%d 轮: %s（probes=0 且 NEXUS-MOD=0 "
+                 "且 ABSENT≥50%%，口径对齐 SA-7.6 verify_round harness 级 FATAL）"
+                 % (len(wiped), "、".join("R%s" % rn for _, _, rn, _ in wiped)))
+        for i, run, rn, st in wiped:
+            L.append("   · R%s(run#%d): probes summary=%d · NEXUS-MOD=%d 行 · "
+                    "ABSENT %d/%d=%.0f%% —— harness 自毁（premain 兜底 catch 吞栈，"
+                    "nexus-probes 线程未启动），非模组面失败，槽位不归家族统计"
+                     % (rn, i + 1, st["probes"], st["nexus_mod"], st["absent"],
+                        st["total"], st["ratio"] * 100))
+            L.append("     建议: ① results/round_%d/nexus-boot-failed.txt（%s）；"
+                     "② 白名单闭包门禁自检（bootstrap 类图最小化）；③ 主控早停止损"
+                     % (int(rn), boot_failed_note(int(rn))))
+
     for i, run in enumerate(total):
         tag = "run#%d" % (i + 1) if len(total) > 1 else "run"
         eng = run["engine"][:60] + ("…" if len(run["engine"]) > 60 else "")
@@ -637,6 +776,7 @@ def render_snapshot(state, path, new_lines):
                  "SANDBOXED %d · 槽位 %d"
                  % (c["FUNCTIONAL"], c["LOADED"], c["FAILED"], c["SANDBOXED"],
                     sum(c.values())))
+        wset = {rn for j, _, rn, _ in wiped if j == i}  # R7-7：本 run 自灭轮
         for rn in sorted(run["rounds"]):
             r = run["rounds"][rn]
             rc = slot_counts({rn: r})
@@ -644,9 +784,16 @@ def render_snapshot(state, path, new_lines):
             tals = (" | verify计数 F %d/L %d/X %d/T %d"
                     % (tal["functional"], tal["loaded"], tal["failed"],
                        tal["total"])) if tal else ""
-            L.append("    R%s host=%-7s [%s/8]%s F=%d L=%d X=%d S=%d%s"
+            if rn in wset:
+                mark = " ⚠WIPED"
+            elif r.get("probes") == 0:
+                mark = " ⚠probes=0（自灭判据未齐）"
+            else:
+                mark = ""
+            L.append("    R%s host=%-7s [%s/8]%s%s F=%d L=%d X=%d S=%d%s"
                      % (rn, r.get("host") or "-", r.get("stage") or "-",
                         " ✓FIN(proto=%s)" % r["proto"] if r.get("finished") else "",
+                        mark,
                         rc["FUNCTIONAL"], rc["LOADED"], rc["FAILED"],
                         rc["SANDBOXED"], tals))
         # 负面门禁
@@ -728,6 +875,12 @@ def render_dispatch(state, path):
              % (len(fails),
                 ", ".join("%s×%d" % (f, len(clusters[f]))
                           for f in FAMILY_ORDER if f in clusters) or "—"))
+    # R7-7：自灭轮提示（其 ABSENT 槽位在上方家族统计里全计 OTHER——派发前剔除）
+    wd = wiped_rounds(state)
+    if wd:
+        L.append("⚠ HARNESS-WIPEOUT ×%d 轮（%s）——自灭轮槽位为 ABSENT_FROM_REPORT，"
+                 "上方家族统计含其污染（全 OTHER），解读/派发时剔除"
+                 % (len(wd), "、".join("R%s" % rn for _, _, rn, _ in wd)))
     L.append("─" * 68)
 
     task_no = 0
@@ -947,6 +1100,206 @@ def render_dual():
     return "\n".join(L)
 
 
+# ---------------- 内置单测（--self-test，R7-7） ----------------
+_PREMAIN_STACK = (
+    "[NexusLoader] premain failed, host JVM continues without Nexus protection: "
+    "java.lang.reflect.InvocationTargetException\n"
+    "Caused by: java.lang.NoClassDefFoundError: nexus/core/Ecosystem\n"
+    "    at nexus.core.ModArtifact$Builder.<init>(ModArtifact.java:210)\n"
+    "    at nexus.core.ModArtifact.builder(ModArtifact.java:204)\n"
+    "    at nexus-kernel//nexus.scan.ModScanner.scanDeep(ModScanner.java:66)\n"
+    "    at nexus-kernel//nexus.core.NexusKernel.scanDirectory(NexusKernel.java:1274)\n"
+    "    at nexus-kernel//nexus.core.NexusKernel.boot(NexusKernel.java:141)\n")
+
+
+def _fx_row(idx, fname, verdict, cmd, status):
+    return "%-3d %-44s %-9s %-8s %-22s %-10s %s" % (
+        idx, fname, "forge", "1.21.1", verdict, cmd, status)
+
+
+def _fx_rows_absent(n):
+    """自灭形态表：N 槽全 ABSENT_FROM_REPORT/FAILED（R01/R02 实测 73/73）。"""
+    return [_fx_row(i, "mod-%02d-fake.jar" % i, "ABSENT_FROM_REPORT", "-", "FAILED")
+            for i in range(1, n + 1)]
+
+
+def _fx_rows_healthy(f, l, x):
+    """健康形态表（当前 /tmp/chaos_master.log 实测：R01 F8/L35/X30、R02 F8/L29/X36）。"""
+    return ([_fx_row(i, "func-%02d-fake.jar" % i, "FUNCTIONAL_VERIFIED",
+                    "chunky:", "FUNCTIONAL") for i in range(1, f + 1)]
+            + [_fx_row(i, "load-%02d-fake.jar" % i, "NEXUS_LOADED", "-", "LOADED")
+               for i in range(f + 1, f + l + 1)]
+            + [_fx_row(i, "fail-%02d-fake.jar" % i, "FAILED_DIAGNOSED", "-", "FAILED")
+               for i in range(f + l + 1, f + l + x + 1)])
+
+
+def _fx_round(rn, host, probes, rows, tally, fin=True):
+    """单轮主控日志行集（形态=round7_dispatch_plan §1 R01/R02 实测 + 当前健康轮）。"""
+    L = ["===== ROUND %s (host=%s) =====" % (rn, host),
+         "-- [2/8] 宿主 server.jar = %s" % host,
+         "-- [4/8] 启动真实服务端 JVM（64 组件 + 7 场景）",
+         "-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）",
+         "   server Done after ~20s"]
+    if probes:
+        L.append("   probes summary: 1 (waited ~26s)")
+    else:
+        L.append("   probes summary: 0 (waited ~900s)")
+        L.append("FATAL: NEXUS-ROUND-SUMMARY missing in round %s "
+                 "(probes never completed)" % rn)
+    L += ["-- [6/8] F8 网络验证（服务端存活，真实 socket）",
+          "-- [7/8] RCON 真实功能验收",
+          "-- [8/8] 优雅停止 + F7 双端 harness + 归档",
+          "#   file                                         loader    mc       "
+          "report-verdict         cmd        status"]
+    L += rows
+    L.append("")
+    L.append("FUNCTIONAL %d / LOADED %d / FAILED %d / TOTAL %d" % tally)
+    if fin:
+        L.append("===== ROUND %s FINISHED (host=%s proto=767) =====" % (rn, host))
+    return L
+
+
+def _fx_master(round_blocks):
+    return (["===== NEXUS MASTER TEST RUNNER v8 "
+             "(16x64 SINGULARITY CHAOS + HEAVY ANCIENT MODS) =====",
+             "engine: fixture v9.6-round5b（R01/R02 自灭形态复刻，"
+             "round7_dispatch_plan §1）",
+             "start:  2027-01-01T13:58:31Z"] + round_blocks)
+
+
+def _fx_feed(log_path, lines):
+    with open(log_path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    st = new_state(log_path)
+    parse_new(st, log_path)
+    return st
+
+
+def _fx_write_runout(root, n, nmod_lines, premain=False):
+    rd = os.path.join(root, "results", "round_%d" % n)
+    os.makedirs(rd, exist_ok=True)
+    with open(os.path.join(rd, "run.out"), "w", encoding="utf-8") as fh:
+        if premain:
+            fh.write(_PREMAIN_STACK)
+        for i in range(nmod_lines):
+            fh.write("NEXUS-MOD mod-%02d-fake.jar [forge x 1.0 targets=?] -> "
+                     "NEXUS_LOADED :: fake.FakeMod%d -> onInitialize OK\n" % (i + 1, i))
+
+
+def _self_test():
+    """--self-test：HARNESS-WIPEOUT 双形态 + 边界单测（R7-7；全部临时 fixture，只读）。"""
+    import shutil
+    import tempfile
+    global REPO_ROOT
+    orig_root = REPO_ROOT
+    tmpdirs, results = [], []
+
+    def check(name, cond):
+        results.append((name, bool(cond)))
+
+    def clear_caches():
+        for c in (_report_cache, _runout_cache, _nmod_cache):
+            c.clear()
+
+    def mktmp(tag):
+        d = tempfile.mkdtemp(prefix="sa77_%s_" % tag)
+        tmpdirs.append(d)
+        return d
+
+    try:
+        # ── 场景 A：历史自灭形态（R01/R02 实测：probes=0 + NEXUS-MOD 0 行 + ABSENT×73）──
+        root = mktmp("wipeout")
+        REPO_ROOT = root
+        for n in (1, 2):
+            _fx_write_runout(root, n, 0, premain=True)  # run.out：0 行 NEXUS-MOD
+            with open(os.path.join(root, "results", "round_%d" % n,
+                                   "nexus-boot-failed.txt"), "w",
+                      encoding="utf-8") as fh:  # R7-6 落盘契约
+                fh.write(_PREMAIN_STACK.splitlines()[0] + "\n")
+        blocks = (_fx_round("01", "1.21.1", 0, _fx_rows_absent(73), (0, 0, 73, 73))
+                  + _fx_round("02", "24w06a", 0, _fx_rows_absent(73), (0, 0, 73, 73))
+                  + ["===== ROUND 03 (host=1.16.5) =====",
+                     "-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）"])
+        logp = os.path.join(root, "master.log")
+        st = _fx_feed(logp, _fx_master(blocks))
+        w = wiped_rounds(st)
+        check("A1 自灭判定 = R01+R02 双轮", [rn for _, _, rn, _ in w] == ["01", "02"])
+        check("A2 统计面 probes=0/NEXUS-MOD=0/ABSENT 73/73",
+              all(s["probes"] == 0 and s["nexus_mod"] == 0 and s["absent"] == 73
+                  and s["total"] == 73 and s["ratio"] >= WIPEOUT_ABSENT_RATIO
+                  for _, _, _, s in w))
+        check("A3 在途轮（无 probes 行/无表）不误判",
+              all(rn != "03" for _, _, rn, _ in w))
+        snap = render_snapshot(st, logp, 0)
+        check("A4 快照置顶警示行", "HARNESS-WIPEOUT" in snap.split("\nrun:")[0])
+        check("A5 轮行 ⚠WIPED ×2", snap.count("⚠WIPED") == 2)
+        check("A6 建议 nexus-boot-failed.txt 已落盘",
+              "nexus-boot-failed.txt" in snap and "已落盘" in snap)
+        check("A7 建议白名单闭包门禁", "白名单闭包" in snap)
+        check("A8 dispatch 家族污染提示",
+              "HARNESS-WIPEOUT" in render_dispatch(st, logp))
+        alert = render_wipeout_alert([(0, "01"), (0, "02")])
+        check("A9 watch 鸣响 WIPED 清单",
+              bool(alert) and "run#1 R01" in alert and "run#1 R02" in alert)
+
+        # ── 场景 B：新健康形态（当前 /tmp/chaos_master.log R01/R02：F8/L35/X30、F8/L29/X36）──
+        clear_caches()
+        root = mktmp("healthy")
+        REPO_ROOT = root
+        for n in (1, 2):
+            _fx_write_runout(root, n, 71)  # run.out：NEXUS-MOD 71 行（实测值）
+        blocks = (_fx_round("01", "1.21.1", 1, _fx_rows_healthy(8, 35, 30),
+                            (8, 35, 30, 73))
+                  + _fx_round("02", "24w06a", 1, _fx_rows_healthy(8, 29, 36),
+                              (8, 29, 36, 73)))
+        logp = os.path.join(root, "master.log")
+        st = _fx_feed(logp, _fx_master(blocks))
+        check("B1 健康形态零判定", wiped_rounds(st) == [])
+        snap = render_snapshot(st, logp, 0)
+        check("B2 快照无 HARNESS-WIPEOUT/⚠WIPED",
+              "HARNESS-WIPEOUT" not in snap and "⚠WIPED" not in snap)
+        check("B3 计数面 F8/L35/X30 + F8/L29/X36",
+              "F 8/L 35/X 30/T 73" in snap and "F 8/L 29/X 36/T 73" in snap)
+        check("B4 watch 零鸣响", render_wipeout_alert([]) is None)
+
+        # ── 场景 C：边界（三判据缺一不可）──
+        clear_caches()
+        root = mktmp("boundary")
+        REPO_ROOT = root
+        _fx_write_runout(root, 5, 0, premain=True)   # R05：absent 30/73=41%<50%
+        _fx_write_runout(root, 6, 5, premain=True)   # R06：NEXUS-MOD=5≠0
+        _fx_write_runout(root, 7, 0, premain=True)   # R07：probes=1
+        blocks = (_fx_round("05", "1.21.1", 0,
+                            _fx_rows_absent(30) + _fx_rows_healthy(8, 35, 0),
+                            (8, 35, 30, 73))
+                  + _fx_round("06", "24w06a", 0, _fx_rows_absent(73), (0, 0, 73, 73))
+                  + _fx_round("07", "1.16.5", 1, _fx_rows_absent(73), (0, 0, 73, 73)))
+        logp = os.path.join(root, "master.log")
+        st = _fx_feed(logp, _fx_master(blocks))
+        check("C1 absent 41%<50% 不触发",
+              all(rn != "05" for _, _, rn, _ in wiped_rounds(st)))
+        check("C2 NEXUS-MOD>0 不触发",
+              all(rn != "06" for _, _, rn, _ in wiped_rounds(st)))
+        check("C3 probes>0 不触发",
+              all(rn != "07" for _, _, rn, _ in wiped_rounds(st)))
+        check("C4 三边界全零判定", wiped_rounds(st) == [])
+        snap = render_snapshot(st, logp, 0)
+        check("C5 轮行疑似标记（probes=0 未齐判据）", snap.count("⚠probes=0") == 2)
+    finally:
+        REPO_ROOT = orig_root
+        clear_caches()
+        for d in tmpdirs:
+            shutil.rmtree(d, ignore_errors=True)
+
+    npass = sum(1 for _, ok in results if ok)
+    print("── chaos_monitor --self-test（R7-7 HARNESS-WIPEOUT：历史自灭/新健康/边界）──")
+    for name, ok in results:
+        print("  [%s] %s" % ("PASS" if ok else "FAIL", name))
+    print("%d/%d PASS %s" % (npass, len(results),
+                             "✅" if npass == len(results) else "❌"))
+    return 0 if npass == len(results) else 1
+
+
 # ---------------- main ----------------
 def main():
     ap = argparse.ArgumentParser(
@@ -964,7 +1317,13 @@ def main():
                     help="忽略并删除已存状态，全量重扫")
     ap.add_argument("--failed-limit", type=int, default=40,
                     help="快照中 FAILED 清单最多展示条数（0=不限）")
+    ap.add_argument("--self-test", action="store_true",
+                    help="内置单测：HARNESS-WIPEOUT 判定（历史自灭 R01/R02 fixture + "
+                         "新健康形态 + 三条边界；全部临时文件，零日志/results 依赖）")
     args = ap.parse_args()
+
+    if args.self_test:  # R7-7：内置单测（不碰真实日志/仓库归档）
+        return _self_test()
 
     if args.dual:  # 双端矩阵不依赖混沌日志（主线停摆期间可用）
         print(render_dual())
@@ -987,6 +1346,7 @@ def main():
 
     if args.watch > 0:
         poll = 0
+        alerted = set()  # R7-7：已鸣响的 (run_idx, round_no)
         try:
             while True:
                 n = parse_new(state, path)
@@ -994,6 +1354,10 @@ def main():
                 print("### poll #%d (+%d 新行) %s"
                       % (poll, n, time.strftime("%H:%M:%S")))
                 print(render_snapshot(state, path, n))
+                cur = {(i, rn) for i, _, rn, _ in wiped_rounds(state)}
+                if cur - alerted:  # R7-7：自灭检出即鸣响（新轮次出现时）
+                    print(render_wipeout_alert(sorted(cur)))
+                    alerted |= cur
                 save_state(state, state_path)
                 time.sleep(args.watch)
         except KeyboardInterrupt:

@@ -27,7 +27,8 @@ import nexus.net.NexusChannels;
  *   mods                 组件清单 + 判定状态
  *   toggle <modId>       启用/禁用组件（config/nexus-mods.json，下次启动生效）
  *   override <jar> <eco> <mc>   手动标记版本/加载器（<jar>.nexus-override，下次启动生效）
- *   diag                 诊断（环境/侧别/通道/注册表指纹/冲突矩阵）
+ *   diag                 诊断（环境/侧别/通道/注册表指纹/冲突矩阵 + [CAPTURE] 六层捕获链
+ *                        + [BOOT] nexus-boot-failed.txt 回显 + [PROBE] 探测心跳）
  *   gui                  F3 四标签页 GUI 无头渲染（PNG 落盘 dist/gui，打印路径与字节数）
  *   mixin list [modId]   混入矩阵
  *   mixin disable <modId> <config>   禁用冲突 mixin（持久化，F4 手动接管）
@@ -230,10 +231,179 @@ public final class NexusMenu {
                 .append(MixinConflictGuard.transformFailures().size()).append('\n');
         sb.append("auto-content: ").append(nexus.translate.ContentInjector.describeMap())
                 .append('\n');
-        // R5-14：HostBridge 捕获链六层自检（L1 hooks loader / L2 静态字段 / L3 server-obf
-        // 分片 / L4 版本化目标 / L5 侧别 / L6 apn.class 可见性）——捕获失败时逐层定位断点
+        // R7-5：分段聚合回显（RCON 可读，无 ANSI 色）——
+        // [CAPTURE] R5-14 HostBridge 捕获链六层自检（L1 hooks loader / L2 静态字段 /
+        // L3 server-obf 分片 / L4 版本化目标 / L5 侧别 / L6 apn.class 可见性）
+        sb.append("[CAPTURE] host bridge capture chain (L1-L6)\n");
         sb.append(hostBridgeCaptureDiagnostics()).append('\n');
+        // [BOOT] premain 失败可见化（R7-6 内核侧 nexus-boot-failed.txt 的命令面回显）
+        sb.append(bootFailedDiagnostics()).append('\n');
+        // [PROBE] nexus-probes 线程心跳（R7-7 PROBE-BEAT 的最后时间戳 + 线程存活态）
+        sb.append(probeBeatDiagnostics()).append('\n');
         return sb.toString();
+    }
+
+    /**
+     * R7-5 [BOOT]：nexus-boot-failed.txt 回显（R7-6 内核侧写入的 premain 失败栈）。
+     *
+     * <p>定位：home（内核 home，与 nexus-report.json 同根）优先，-Dnexus.home 与
+     * user.dir 兜底（agent 侧写入者可能早于内核 home 解析）。内容截断到 2000 字符
+     * 防刷屏；文件缺席（正常 boot / 旧版内核无写入面）输出单行 not-present，
+     * 绝不抛出。</p>
+     */
+    private static String bootFailedDiagnostics() {
+        try {
+            Path f = locateBootFailedFile();
+            if (f == null) {
+                return "[BOOT] nexus-boot-failed.txt: not present (premain path OK, "
+                        + "or kernel build without writer)";
+            }
+            String content = new String(Files.readAllBytes(f), StandardCharsets.UTF_8)
+                    .replace("\r\n", "\n").trim();
+            if (content.isEmpty()) {
+                content = "(empty file)";
+            } else if (content.length() > 2000) {
+                content = content.substring(0, 2000)
+                        + "\n...[TRUNCATED, " + content.length() + " chars total, "
+                        + (content.length() - 2000) + " omitted]";
+            }
+            return "[BOOT] nexus-boot-failed.txt PRESENT: " + f + " ("
+                    + Files.size(f) + " bytes, modified "
+                    + Files.getLastModifiedTime(f) + ")\n"
+                    + "[BOOT] --- boot-failed content (max 2000 chars) ---\n"
+                    + content;
+        } catch (Throwable t) {
+            return "[BOOT] read failed: " + t;
+        }
+    }
+
+    /** boot-failed 文件定位：home > -Dnexus.home > user.dir，首个存在者。 */
+    private static Path locateBootFailedFile() {
+        List<Path> candidates = new ArrayList<>();
+        if (home != null) {
+            candidates.add(home.resolve("nexus-boot-failed.txt"));
+        }
+        String prop = System.getProperty("nexus.home");
+        if (prop != null && !prop.isEmpty()) {
+            Path p = java.nio.file.Paths.get(prop).toAbsolutePath().resolve("nexus-boot-failed.txt");
+            if (!candidates.contains(p)) {
+                candidates.add(p);
+            }
+        }
+        Path cwd = java.nio.file.Paths.get(System.getProperty("user.dir", "."))
+                .toAbsolutePath().resolve("nexus-boot-failed.txt");
+        if (!candidates.contains(cwd)) {
+            candidates.add(cwd);
+        }
+        for (Path c : candidates) {
+            if (Files.isRegularFile(c)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * R7-5 [PROBE]：PROBE-BEAT 最后心跳时间戳 + nexus-probes 线程存活态。
+     *
+     * <p>心跳读取面按反射容错（任务铁律：SA-7.4 的 NexusKernel 公共读取面可能尚未
+     * 合入/旧 dist 在跑）——先试 canonical 候选方法名，再扫名称含 beat 的公共静态
+     * 零参读取方法；NoSuchMethod/未命中 → 单行 not-available 降级，绝不抛出。</p>
+     */
+    private static String probeBeatDiagnostics() {
+        StringBuilder sb = new StringBuilder("[PROBE] ");
+        try {
+            Object beat = readProbeBeatViaReflection();
+            if (beat == null) {
+                // SA-7.4 读取面未合入 / 旧 dist：NoSuchMethod 已在反射内部逐候选容错
+                sb.append("last-heartbeat: not available (NexusKernel read surface "
+                        + "absent / old build)");
+            } else {
+                sb.append("last-heartbeat: ").append(renderBeatValue(beat));
+            }
+        } catch (Throwable t) {
+            sb.append("last-heartbeat: read failed: ").append(t);
+        }
+        sb.append('\n').append("[PROBE] probe-thread: ").append(probeThreadState());
+        return sb.toString();
+    }
+
+    /** SA-7.4 读取面的候选方法名（约定面，先精确后模糊扫描）。 */
+    private static final String[] PROBE_BEAT_METHOD_CANDIDATES = {
+            "lastProbeBeat", "lastProbeBeatTimestamp", "lastProbeBeatMillis",
+            "lastProbeBeatAt", "probeBeatTimestamp", "probeBeatAt",
+            "probeBeat", "lastBeat", "lastHeartbeat"
+    };
+
+    /** 反射读取最后心跳：canonical 名 → 含 beat 模糊扫描；均未命中返回 null。 */
+    private static Object readProbeBeatViaReflection() throws Exception {
+        Class<?> kernel = Class.forName("nexus.core.NexusKernel");
+        for (String name : PROBE_BEAT_METHOD_CANDIDATES) {
+            try {
+                java.lang.reflect.Method m = kernel.getMethod(name);
+                if (m.getParameterCount() == 0
+                        && java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                        && m.getReturnType() != void.class) {
+                    return m.invoke(null);
+                }
+            } catch (NoSuchMethodException notThere) {
+                // 旧版内核无该方法：试下一候选
+            }
+        }
+        // 模糊扫描：公共静态零参、返回非 void、名称含 beat（R7-7 语义）——容错 SA-7.4
+        // 最终落地的任意命名
+        for (java.lang.reflect.Method m : kernel.getMethods()) {
+            String n = m.getName().toLowerCase(java.util.Locale.ROOT);
+            if (m.getParameterCount() == 0
+                    && java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                    && m.getReturnType() != void.class
+                    && n.contains("beat")
+                    && (n.contains("probe") || n.contains("last") || n.contains("heart"))) {
+                return m.invoke(null);
+            }
+        }
+        return null;
+    }
+
+    /** 心跳值渲染：String 原样；数值按 epoch 秒/毫秒启发式补 ISO 时间；其余 toString。 */
+    private static String renderBeatValue(Object v) {
+        if (v == null) {
+            return "null";
+        }
+        if (v instanceof String) {
+            return ((String) v).trim();
+        }
+        if (v instanceof Number) {
+            long raw = ((Number) v).longValue();
+            try {
+                if (raw >= 1_000_000_000L && raw < 100_000_000_000L) {
+                    return raw + " (epoch-sec " + java.time.Instant.ofEpochSecond(raw) + ")";
+                }
+                if (raw >= 1_000_000_000_000L && raw < 100_000_000_000_000L) {
+                    return raw + " (epoch-ms " + java.time.Instant.ofEpochMilli(raw) + ")";
+                }
+            } catch (Throwable ignored) {
+                // 数值不构成合法时间戳：按原值渲染
+            }
+            return String.valueOf(raw);
+        }
+        return String.valueOf(v);
+    }
+
+    /** nexus-probes 线程存活态（R01 事故：线程从未启动 = 全灭根因的可观测面）。 */
+    private static String probeThreadState() {
+        try {
+            Thread[] threads = new Thread[Thread.activeCount() * 2 + 16];
+            int n = Thread.enumerate(threads);
+            for (int i = 0; i < n; i++) {
+                if (threads[i] != null && "nexus-probes".equals(threads[i].getName())) {
+                    return "ALIVE (" + threads[i].getState() + ")";
+                }
+            }
+            return "NOT RUNNING (finished, or never started — see [BOOT])";
+        } catch (Throwable t) {
+            return "state check failed: " + t;
+        }
     }
 
     /** R5-14：HostBridge.captureDiagnostics() 接线（引擎未启动/异常时降级一行，绝不抛出）。 */

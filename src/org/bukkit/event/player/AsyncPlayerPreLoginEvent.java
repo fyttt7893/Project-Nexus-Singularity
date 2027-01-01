@@ -6,6 +6,8 @@ package org.bukkit.event.player;
 import java.net.InetAddress;
 import java.util.UUID;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * 异步预登录事件（真实 Bukkit 语义：登录线程先于 PlayerLoginEvent 触发）。
  */
@@ -55,12 +57,29 @@ public class AsyncPlayerPreLoginEvent extends org.bukkit.event.Event {
         return ipAddress;
     }
 
+    /** R7-12：真实 Bukkit 面——现代命名 getLoginResult()（bukkit_gap_report.md
+     *  §4-15，LuckPerms BukkitConnectionListener NSME 源）。 */
+    public Result getLoginResult() {
+        BehaviorProbe.record("org.bukkit.event.player.AsyncPlayerPreLoginEvent.getLoginResult",
+                "getLoginResult()");
+        return result;
+    }
+
     public Result getResult() {
         return result;
     }
 
     public void setResult(Result result) {
         this.result = result == null ? Result.ALLOWED : result;
+    }
+
+    /** R7-12：真实 Bukkit 面——disallow(Result,String)（bukkit_gap_report.md
+     *  §4-16，LuckPerms 连接拒绝链 NSME 源）。 */
+    public void disallow(Result result, String message) {
+        BehaviorProbe.record("org.bukkit.event.player.AsyncPlayerPreLoginEvent.disallow",
+                "disallow(Result,String)");
+        this.result = result == null ? Result.KICK_OTHER : result;
+        setKickMessage(message);
     }
 
     /** 真实 Bukkit 面：老方法名（兼容引用）。 */

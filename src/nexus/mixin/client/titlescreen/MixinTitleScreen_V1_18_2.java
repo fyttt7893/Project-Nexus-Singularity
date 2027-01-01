@@ -1,6 +1,6 @@
 package nexus.mixin.client.titlescreen;
 
-import nexus.gui.TitleScreenHook;
+import nexus.hooks.NexusHooks;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -24,6 +24,6 @@ public abstract class MixinTitleScreen_V1_18_2 {
 
     @Inject(method = "b()V", at = @At("TAIL"), remap = false)
     private void nexus$onInit(CallbackInfo ci) {
-        TitleScreenHook.onInit(this);
+        NexusHooks.onTitleScreenInit(this);
     }
 }

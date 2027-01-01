@@ -15,6 +15,29 @@ public interface Permissible extends ServerOperator {
         return false;
     }
 
+    /** R7-11（P0 #8）：isPermissionSet(String) default——javap 实证
+     * CommandSender/Player.isPermissionSet:(Ljava/lang/String;)Z 为 invokeinterface 面
+     * （CommandSender extends Permissible 全链解析依赖）。 */
+    public default boolean isPermissionSet(String p0) {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.isPermissionSet",
+                "isPermissionSet(String)");
+        return false;
+    }
+
+    /** R7-11（P0 #9）：isPermissionSet(Permission) default——javap 实证
+     * ConsoleCommandSender.isPermissionSet:(Lorg/bukkit/permissions/Permission;)Z。 */
+    public default boolean isPermissionSet(org.bukkit.permissions.Permission p0) {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.isPermissionSet",
+                "isPermissionSet(org.bukkit.permissions.Permission)");
+        return false;
+    }
+
+    /** 真实 Bukkit API 面（PermissionAttachment.remove() 反向链）。 */
+    public default void removeAttachment(org.bukkit.permissions.PermissionAttachment p0) {
+        BehaviorProbe.record("org.bukkit.permissions.Permissible.removeAttachment",
+                "removeAttachment(org.bukkit.permissions.PermissionAttachment)");
+    }
+
     public default org.bukkit.Server getServer() {
         BehaviorProbe.record("org.bukkit.permissions.Permissible.getServer", "getServer()");
         return null;

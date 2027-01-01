@@ -226,18 +226,69 @@ public final class NexusKernel {
         final List<ModArtifact> hostFinal = hostDelegated;
         final List<ModArtifact> quarantineFinal = quarantined;
         final List<ModArtifact> unreadableFinal = unreadable;
+        // R7-4 probe 心跳：probe 线程静默死亡时 harness 只能等满 900s 超时窗口才能
+        // 判定失败。每 15s 一条 NEXUS-PROBE-BEAT <done>/<total>（NexusLogger.result，
+        // 对齐 SENTINEL-BEAT 内存快照标记行模式）。done 从日志快照数 NEXUS-MOD
+        // 判定行（分流 HOST_DELEGATED + 逐舱探测各发一条，与 runProbes 内部逻辑零
+        // 耦合），total = 三路分流总和。
+        final int beatTotal = hostFinal.size() + quarantineFinal.size() + unreadableFinal.size();
         Thread probeThread = new Thread(() -> {
-            Map<String, Object> report = runProbes(home, hostFinal, quarantineFinal, unreadableFinal);
+            Thread beat = new Thread(() -> {
+                while (!Thread.currentThread().isInterrupted()) {
+                    try {
+                        Thread.sleep(15_000L);
+                    } catch (InterruptedException e) {
+                        return;
+                    }
+                    NexusLogger.result("NEXUS-PROBE-BEAT "
+                            + countProbedFromSnapshot() + "/" + beatTotal);
+                }
+            }, "nexus-probes-beat");
+            beat.setDaemon(true);
+            beat.start();
+            Throwable fatal = null;
             try {
-                JsonReport.write(home.resolve("nexus-report.json"), report);
-                NexusLogger.result("nexus-report.json written to " + home.resolve("nexus-report.json"));
-            } catch (Exception e) {
-                NexusLogger.error("report write failed", e);
+                Map<String, Object> report = runProbes(home, hostFinal, quarantineFinal, unreadableFinal);
+                try {
+                    JsonReport.write(home.resolve("nexus-report.json"), report);
+                    NexusLogger.result("nexus-report.json written to " + home.resolve("nexus-report.json"));
+                } catch (Exception e) {
+                    NexusLogger.error("report write failed", e);
+                }
+            } catch (Throwable t) {
+                fatal = t;
+            } finally {
+                beat.interrupt();
+                // R7-4 终态行：正常 = runProbes 尾部既有 NEXUS-ROUND-SUMMARY（不重复发）；
+                // 异常 = 同前缀 ERROR 行，harness 对 NEXUS-ROUND-SUMMARY 的 grep 仍命中，
+                // 免得 900s 后只见超时不见原因（R6-13 premain 栈教训的 probe 侧镜像）。
+                if (fatal != null) {
+                    NexusLogger.error("probe thread died", fatal);
+                    NexusLogger.result("NEXUS-ROUND-SUMMARY: ERROR=" + fatal.getClass().getSimpleName()
+                            + ": " + fatal.getMessage() + " — nexus-probes thread aborted, "
+                            + countProbedFromSnapshot() + "/" + beatTotal + " artifacts judged; "
+                            + "check nexus-boot-failed.txt (premain side) and nexus-loader.log for the full stack");
+                }
             }
         }, "nexus-probes");
         probeThread.setDaemon(true);
         probeThread.setPriority(Thread.NORM_PRIORITY - 1);
         probeThread.start();
+    }
+
+    /**
+     * R7-4：从 NexusLogger 内存快照统计已出判定行（NEXUS-MOD）的工件数，供
+     * nexus-probes 心跳/终态行报告 <done>。匹配含完整日志前缀（"] [RESULT] [NexusLoader] "）
+     * 的 NEXUS-MOD 行，避免误计诊断文本中的偶然子串；与 runProbes 内部逻辑零耦合。
+     */
+    static int countProbedFromSnapshot() {
+        int done = 0;
+        for (String line : NexusLogger.tail()) {
+            if (line.contains("] [RESULT] [NexusLoader] NEXUS-MOD ")) {
+                done++;
+            }
+        }
+        return done;
     }
 
     /** 顺序探测隔离舱内全部 jar 并返回结构化结果。 */

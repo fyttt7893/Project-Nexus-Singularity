@@ -490,11 +490,18 @@ public final class BukkitKernel {
     static final class SimpleServicesManager implements org.bukkit.plugin.ServicesManager {
 
         private final java.util.Map<Class<?>, Object> services = new java.util.concurrent.ConcurrentHashMap<>();
+        // R7-12：getRegistration 真实 Bukkit 返回形态收正（RegisteredServiceProvider
+        // 登记条目，池内 9 jar 统一 raw 引用面 + LuckPerms LilyPadMessenger）——
+        // 与 provider 简表并行维护（load() 仍回 provider 实例）。
+        private final java.util.Map<Class<?>, org.bukkit.plugin.RegisteredServiceProvider<?>> entries =
+                new java.util.concurrent.ConcurrentHashMap<>();
 
         @Override
         public <T> void register(Class<T> service, T provider, org.bukkit.plugin.Plugin plugin,
                 org.bukkit.plugin.ServicePriority priority) {
             services.put(service, provider);
+            entries.put(service, new org.bukkit.plugin.RegisteredServiceProvider<>(
+                    plugin, provider, priority));
             NexusLogger.info("BukkitKernel: service " + service.getName() + " registered by "
                     + plugin.getName());
         }
@@ -507,8 +514,8 @@ public final class BukkitKernel {
 
         @Override
         @SuppressWarnings("unchecked")
-        public <T> T getRegistration(Class<T> service) {
-            return (T) services.get(service);
+        public <T> org.bukkit.plugin.RegisteredServiceProvider<T> getRegistration(Class<T> service) {
+            return (org.bukkit.plugin.RegisteredServiceProvider<T>) entries.get(service);
         }
     }
 

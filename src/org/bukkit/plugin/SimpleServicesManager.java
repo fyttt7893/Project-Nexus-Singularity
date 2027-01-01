@@ -19,8 +19,10 @@ import nexus.runtime.BehaviorProbe;
  *   - unregisterAll(Plugin)：removePlugin 清理链（disablePlugin 配套）；
  *   - unregisterAll()/unregister(provider, plugin)/getRegistrations×2。
  *
- * 既有接口签名（register(Class,T,Plugin,ServicePriority)、load→T、getRegistration→T，
- * Chunky 引用面）原样实现；新增面按真实 Bukkit 形态。
+ * 既有接口签名（register(Class,T,Plugin,ServicePriority)、load→T，Chunky 引用面）
+ * 原样实现；getRegistration R7-12 按真实 Bukkit 形态收正为
+ * RegisteredServiceProvider 登记条目返回（池内 9 jar 统一 raw 引用面）；
+ * 新增面按真实 Bukkit 形态。
  */
 public class SimpleServicesManager implements ServicesManager {
 
@@ -78,11 +80,31 @@ public class SimpleServicesManager implements ServicesManager {
         return null;
     }
 
+    /** R7-12：真实 Bukkit 返回形态——登记条目（首位/最高优先级；提供者失联
+     *  同步清理登记，与 load() 同构）。 */
     @Override
-    public <T> T getRegistration(Class<T> service) {
+    @SuppressWarnings("unchecked")
+    public <T> RegisteredServiceProvider<T> getRegistration(Class<T> service) {
         BehaviorProbe.record("org.bukkit.plugin.SimpleServicesManager.getRegistration",
                 "getRegistration(" + (service == null ? "null" : service.getName()) + ")");
-        return load(service);
+        if (service == null) {
+            throw new IllegalArgumentException("getRegistration: service cannot be null");
+        }
+        List<RegisteredServiceProvider<?>> list = providers.get(service);
+        if (list == null) {
+            return null;
+        }
+        synchronized (providers) {
+            for (Iterator<RegisteredServiceProvider<?>> it = list.iterator(); it.hasNext();) {
+                RegisteredServiceProvider<?> rsp = it.next();
+                if (rsp.getProvider() == null) {
+                    it.remove(); // 提供者失联：清理登记
+                    continue;
+                }
+                return (RegisteredServiceProvider<T>) rsp;
+            }
+        }
+        return null;
     }
 
     /** 按插件整体反注册（disablePlugin 清理链——真实 Bukkit 面）。 */
@@ -110,6 +132,31 @@ public class SimpleServicesManager implements ServicesManager {
     public void unregisterAll() {
         BehaviorProbe.record("org.bukkit.plugin.SimpleServicesManager.unregisterAll", "unregisterAll()");
         providers.clear();
+    }
+
+    /** R7-12：真实 Bukkit 面——按服务类型 + 提供者反注册（接口 default 的真
+     *  承载侧；bukkit_gap_report.md §4-25，VaultHookManager 卸载链）。 */
+    @Override
+    public <T> void unregister(Class<T> service, T provider) {
+        BehaviorProbe.record("org.bukkit.plugin.SimpleServicesManager.unregister",
+                "unregister(" + (service == null ? "null" : service.getName()) + ", "
+                        + (provider == null ? "null" : provider.getClass().getName()) + ")");
+        if (service == null) {
+            throw new IllegalArgumentException("unregister: service cannot be null");
+        }
+        if (provider == null) {
+            throw new IllegalArgumentException("unregister: provider cannot be null");
+        }
+        synchronized (providers) {
+            List<RegisteredServiceProvider<?>> list = providers.get(service);
+            if (list == null) {
+                return;
+            }
+            list.removeIf(rsp -> provider.equals(rsp.getProvider()));
+            if (list.isEmpty()) {
+                providers.remove(service, list);
+            }
+        }
     }
 
     /** 按提供者实例 + 归属插件反注册（真实 Bukkit 面）。 */

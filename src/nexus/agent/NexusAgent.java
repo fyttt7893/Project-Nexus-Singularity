@@ -51,6 +51,53 @@ public final class NexusAgent {
             // 铁律：agent 故障绝不击穿宿主进程
             System.err.println("[NexusLoader] premain failed, host JVM continues without Nexus protection: " + t);
             t.printStackTrace();
+            // R7-4 失败可见化：R6-13 案例中 premain 栈埋在 run.out:110 的 stderr 混排流里，
+            // R02 才被定位。落地独立文本文件，harness 无需解析混排日志即可发现 boot 失败。
+            writeBootFailedFile(agentArgs, t);
+        }
+    }
+
+    /**
+     * R7-4：premain 兜底 catch 追加写 {@code <nexus.home 或 cwd>/nexus-boot-failed.txt}。
+     *
+     * <p>内容：时间戳 + 完整栈 + 「宿主 JVM 将在无保护下继续运行」说明；追加写
+     * （保留历史）。目录解析与 NexusKernel.resolveHome 同约定（系统属性
+     * nexus.home 优先，其次 agentArgs，最后 cwd）。本方法任何故障静默——
+     * 可见化手段自身绝不击穿宿主进程（铁律）。</p>
+     */
+    private static void writeBootFailedFile(String agentArgs, Throwable t) {
+        try {
+            Path dir = Paths.get(System.getProperty("user.dir"));
+            String prop = System.getProperty("nexus.home");
+            if (prop != null && !prop.isEmpty()) {
+                dir = Paths.get(prop).toAbsolutePath();
+            } else if (agentArgs != null && !agentArgs.isEmpty()) {
+                for (String kv : agentArgs.split(",")) {
+                    int eq = kv.indexOf('=');
+                    if (eq > 0 && "nexus.home".equals(kv.substring(0, eq).trim())) {
+                        String v = kv.substring(eq + 1).trim();
+                        if (!v.isEmpty()) {
+                            dir = Paths.get(v).toAbsolutePath();
+                        }
+                        break;
+                    }
+                }
+            }
+            StringBuilder sb = new StringBuilder(512);
+            sb.append("==== ").append(java.time.OffsetDateTime.now())
+              .append(" NexusLoader premain failed ====\n");
+            sb.append("host JVM continues unprotected: Nexus compatibility layer did NOT boot")
+              .append(" (agent failure must never kill the host process)\n");
+            java.io.StringWriter sw = new java.io.StringWriter();
+            t.printStackTrace(new java.io.PrintWriter(sw));
+            sb.append(sw);
+            sb.append('\n');
+            Files.write(dir.resolve("nexus-boot-failed.txt"),
+                    sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                    java.nio.file.StandardOpenOption.CREATE,
+                    java.nio.file.StandardOpenOption.APPEND);
+        } catch (Throwable ignored) {
+            // 写失败静默：可见化路径不允许产生任何次生风险
         }
     }
 

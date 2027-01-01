@@ -20,7 +20,11 @@ public interface ServicesManager {
 
     <T> T load(Class<T> service);
 
-    <T> T getRegistration(Class<T> service);
+    /** R7-12：真实 Bukkit 返回形态收正（RegisteredServiceProvider 登记条目，非
+     *  provider 实例）——池内 9 jar + LuckPerms LilyPadMessenger 统一 raw 引用
+     *  形态（(Ljava/lang/Class;)Lorg/bukkit/plugin/RegisteredServiceProvider;）。
+     *  历史声明的泛型返回 &lt;T&gt; T 擦除为 Object，与引用面描述符不符（回归新发现）。 */
+    <T> org.bukkit.plugin.RegisteredServiceProvider<T> getRegistration(Class<T> service);
 
     /** 真实 Bukkit 面：按插件整体反注册（disablePlugin 清理链）。 */
     default void unregisterAll(Plugin plugin) {
@@ -43,6 +47,31 @@ public interface ServicesManager {
         }
         // 本默认实现无注册表状态；标准承载见 org.bukkit.plugin.SimpleServicesManager
         BehaviorProbe.record("org.bukkit.plugin.ServicesManager.unregisterAll",
+                "no backing registry on default path (use SimpleServicesManager)");
+    }
+
+    /** R7-12：真实 Bukkit 面——按服务类型 + 提供者反注册（bukkit_gap_report.md
+     *  §4-25，VaultHookManager vault 卸载链 NSME 源）。默认实现委托当前 Server
+     *  的管理器（与 unregisterAll 同构）；真注册表承载见 SimpleServicesManager
+     *  override。 */
+    default <T> void unregister(Class<T> service, T provider) {
+        BehaviorProbe.record("org.bukkit.plugin.ServicesManager.unregister",
+                "unregister(" + (service == null ? "null" : service.getName()) + ", "
+                        + (provider == null ? "null" : provider.getClass().getName()) + ")");
+        try {
+            org.bukkit.Server server = org.bukkit.Bukkit.getServer();
+            if (server != null) {
+                ServicesManager active = server.getServicesManager();
+                if (active != null && active != this) {
+                    active.unregister(service, provider); // 交由承载注册表的管理器实现清理
+                    return;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 未绑定 Server：无外部注册表可委托
+        }
+        // 本默认实现无注册表状态；标准承载见 org.bukkit.plugin.SimpleServicesManager
+        BehaviorProbe.record("org.bukkit.plugin.ServicesManager.unregister",
                 "no backing registry on default path (use SimpleServicesManager)");
     }
 }
