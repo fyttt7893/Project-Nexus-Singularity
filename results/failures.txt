@@ -1,0 +1,6 @@
+03 verify-error-crash host=1.16.5
+04 verify-error-crash host=1.18.2
+07 verify-error-crash host=24w06a
+08 verify-error-crash host=1.16.5
+09 verify-error-crash host=1.18.2
+10 verify-error-crash host=1.20.4

@@ -169,8 +169,11 @@ SC="$TMC/versions/NexusLoader/nexus-installer.json"
 # ---------- [6] 幂等重装 ----------
 if "$JAVABIN" -jar "$INSTALLER" --installClient "$TMC" --version 1.21.1 \
     --offline > "$TMC/rerun.out" 2>&1; then
-  grep -q "已存在" "$TMC/rerun.out" && ok "幂等重装（已存在跳过，退出码 0）" \
-    || ok "幂等重装退出码 0"
+  if grep -qE "\[失败\]|缺失=[1-9]|missing=[1-9]" "$TMC/rerun.out"; then
+    bad "幂等重装输出含失败项：$(tail -3 "$TMC/rerun.out")"
+  else
+    ok "幂等重装（退出码 0 且无缺失项）"
+  fi
 else
   bad "幂等重装失败：$(tail -3 "$TMC/rerun.out")"
 fi

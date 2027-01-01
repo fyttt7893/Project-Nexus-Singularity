@@ -202,7 +202,7 @@ EOF
 
   # V9.2 红线 1：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
   GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"
-  ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
+  ( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
   if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
@@ -302,7 +302,23 @@ except Exception:
   cp server/server.properties "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
 
-  python3 scripts/verify_round.py "$ROUND" | tee "$RDIR/verify.txt"
+  # V9.5 红线 3：轮末三重复核——VerifyError 复扫（覆盖客户端/网络子进程产物）、
+  # 探测汇总缺失、verify_round 退出码（旧实现 | tee 吞掉退出码）。
+  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR" 2>/dev/null; then
+    echo "FATAL: VerifyError/APPLICATION_ERROR found in round $RND artifacts" | tee -a results/master_v8.log
+    echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
+  fi
+  if [ "$SUMMARY" != "1" ]; then
+    echo "FATAL: NEXUS-ROUND-SUMMARY missing in round $RND (probes never completed)" | tee -a results/master_v8.log
+    echo "$RND no-round-summary host=$HOST" >> results/failures.txt
+  fi
+  if ! python3 scripts/verify_round.py "$ROUND" > "$RDIR/verify.txt" 2>&1; then
+    echo "FATAL: verify_round failed for round $RND" | tee -a results/master_v8.log
+    echo "$RND verify-round-failed host=$HOST" >> results/failures.txt
+    tail -5 "$RDIR/verify.txt" | tee -a results/master_v8.log
+  else
+    cat "$RDIR/verify.txt"
+  fi
   echo "===== ROUND $RND FINISHED (host=$HOST proto=$HOST_PROTO) =====" | tee -a results/master_v8.log
 done
 

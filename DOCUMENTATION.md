@@ -1,4 +1,4 @@
-# DOCUMENTATION — NexusLoader v9.1
+# DOCUMENTATION — NexusLoader v9.5
 
 > **口径**：本文档全部内容来自当前仓库实测（目录清单、源码、脚本逐行核对）。
 > 历史脉络见 `CHANGELOG.md`；空壳根因/行为化/历史加载器/版本检测分析见
@@ -66,7 +66,7 @@ jdk21 约定 → `/home/z/my-project/tools/jdk21` → 历史路径 → PATH 上�
 无 javac 则 FATAL 退出。
 
 `scripts/build.sh` 各阶段（实测阶段名；v9.1 起 `[0/8]` 为审查门禁前置——
-`bash scripts/code_review.sh`，5/5 PASS 方可继续，见 §6）：
+`bash scripts/code_review.sh`，7/7 PASS 方可继续，见 §6）：
 
 | 阶段 | 内容 |
 |---|---|
@@ -172,7 +172,7 @@ java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifie
 | 4 | `python3 tools/verify_docs.py` | 文档查证 missing=0 |
 | 5 | `python3 tools/stub_eraser.py --check` | 无未终清发现 |
 
-任一 FAIL → 退出非 0（`CODE REVIEW: PASS 5/5` 为全绿终态；build.sh `[0/8]`
+任一 FAIL → 退出非 0（`CODE REVIEW: PASS 7/7` 为全绿终态；build.sh `[0/8]`
 前置调用，未过不构建）。
 
 ### 6.2 行为化管线（主代理）
@@ -214,4 +214,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7684 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28371 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7687 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28378 |

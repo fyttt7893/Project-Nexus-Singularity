@@ -60,16 +60,16 @@ def main(round_no):
                           and "Unknown command" not in seg
                           and len(body.strip()) > 0)
         loaded_ok = ("Loaded successfully: " + fname) in log_all
+        # V9.5：收紧三处假通过——(1) NEXUS_LOADED 必须有 RCON 证据才是 FUNCTIONAL；
+        # (2) “Loaded successfully” 日志不再掩盖 FAILED_DIAGNOSED 等崩溃判定（仅当
+        # 报告缺失该槽位时才允许日志回退）；(3) drop-in 沙箱通过态保持。
         if verdict == "FUNCTIONAL_VERIFIED" or (verdict == "NEXUS_LOADED" and cmd_ok):
             status = "FUNCTIONAL"
             functional += 1
-        elif verdict in ("NEXUS_LOADED", "FUNCTIONAL_VERIFIED"):
-            status = "FUNCTIONAL"
-            functional += 1
-        elif verdict in ("HOST_DELEGATED",) or (verdict == "NEXUS_LOADED"):
+        elif verdict in ("NEXUS_LOADED", "HOST_DELEGATED"):
             status = "LOADED"
             loaded += 1
-        elif loaded_ok or verdict == "NEXUS_LOADED":
+        elif verdict == "ABSENT_FROM_REPORT" and loaded_ok:
             status = "LOADED"
             loaded += 1
         elif verdict == "RECOGNIZED_ISOLATED" and fname in (report.get("dropInSandboxed") or []):

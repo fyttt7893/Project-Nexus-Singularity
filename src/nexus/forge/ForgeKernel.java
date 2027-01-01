@@ -246,9 +246,17 @@ public final class ForgeKernel {
                             : net.neoforged.neoforge.common.NeoForge.EVENT_BUS)
                     : (toModBus ? net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
                             : net.minecraftforge.common.MinecraftForge.EVENT_BUS);
-            java.lang.reflect.Method register = bus.getClass().getMethod("register", Object.class);
-            register.invoke(bus, subClass); // 静态类注册：ForgeEventBus.registerStatic 语义经 register(Object) 覆盖
-            int added = totalHandlers() - before;
+            // V9.5 修复：旧实现以 register(Object) 传 Class 对象，ForgeEventBus 扫描
+            // java.lang.Class 的方法 -> 0 handlers。改走真正的 registerStatic 通道。
+            int added;
+            if (bus instanceof ForgeEventBus feb) {
+                added = feb.registerStatic(subClass, currentModId());
+            } else {
+                java.lang.reflect.Method register = bus.getClass()
+                        .getMethod("register", Object.class);
+                register.invoke(bus, subClass);
+                added = totalHandlers() - before;
+            }
             NexusLogger.info("ForgeKernel: @EventBusSubscriber " + subClass.getName()
                     + " -> " + (toModBus ? "MOD" : "GAME") + " bus (+"
                     + added + " handlers, eco=" + eco + ")");
@@ -282,18 +290,28 @@ public final class ForgeKernel {
     }
 
     private int postSetup(Object bus, Object event, String modId) {
-        int before = totalHandlers();
         try {
-            Method post = bus.getClass().getMethod("post",
-                    bus.getClass().getClassLoader().loadClass(
-                            event.getClass().getName().replace("net.minecraftforge", "net.minecraftforge")
-                                    .replace("net.neoforged", "net.neoforged")));
-            // post(Event) 的参数类型按事件类解析（两代 Event 基类不同）
-            post = findPostMethod(bus, event);
+            // V9.5 修复：旧实现先按事件具体类做 getMethod("post", eventClass) 精确匹配，
+            // 而 ForgeEventBus.post 只声明 post(Event) -> NoSuchMethodException 被
+            // 静默吞掉 -> FMLCommonSetupEvent 从未投递到任何 MOD 总线（全 Forge 模组
+            // "no lifecycle handlers executed" 根因）。改为直接用 findPostMethod。
+            Method post = findPostMethod(bus, event);
+            if (post == null) {
+                NexusLogger.warn("ForgeKernel: MOD bus post method not found for "
+                        + event.getClass().getName() + " (" + modId + ")");
+                return 0;
+            }
             long beforeExec = executedByBus(bus);
             post.invoke(bus, event);
-            return executedByBus(bus) - beforeExec > 0 ? 1 : 0;
+            int executed = (int) (executedByBus(bus) - beforeExec);
+            if (executed <= 0) {
+                NexusLogger.warn("ForgeKernel: " + event.getClass().getSimpleName()
+                        + " posted for " + modId + " but 0 handlers executed");
+            }
+            return executed > 0 ? 1 : 0;
         } catch (Throwable t) {
+            NexusLogger.error("ForgeKernel: MOD bus post failed for "
+                    + event.getClass().getName() + " (" + modId + ")", t);
             return 0;
         }
     }

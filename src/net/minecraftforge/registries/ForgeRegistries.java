@@ -20,6 +20,8 @@ public final class ForgeRegistries {
     public static final IForgeRegistry<Object> ITEMS = create("items");
     public static final IForgeRegistry<Object> EFFECTS = create("mob_effects");
     public static final IForgeRegistry<Object> SOUNDS = create("sound_events");
+    /** V9.5：1.16.x 真实字段名（Morph-1.16.5 引用 IForgeRegistry SOUND_EVENTS）。 */
+    public static final IForgeRegistry<Object> SOUND_EVENTS = create("sound_events");
     public static final IForgeRegistry<Object> POTIONS = create("potions");
     public static final IForgeRegistry<Object> ENCHANTMENTS = create("enchantments");
     public static final IForgeRegistry<Object> ENTITY_TYPES = create("entity_types");

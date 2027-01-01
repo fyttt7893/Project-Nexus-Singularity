@@ -6,6 +6,13 @@ import nexus.runtime.BehaviorProbe;
 
 public class Logger {
 
+    /** V9.5：Morph/PortalGun 静态工厂（NoSuchMethodError 根除，3 槽）。 */
+    public static Logger createLogger(java.lang.String name) {
+        BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.Logger.createLogger",
+                "createLogger(java.lang.String)");
+        return new Logger();
+    }
+
     public void error(java.lang.Object p0) {
         BehaviorProbe.record("me.ichun.mods.ichunutil.common.core.Logger.error", "error(java.lang.Object)");
     }

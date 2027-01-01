@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:51:26.469Z",
+  "generatedAt": "2027-01-01T06:41:20.353Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
@@ -222,14 +222,15 @@
     ]
   },
   "dropInSandboxed": [
+    "BTWMod4-B0000003-dropin.jar",
     "MITE-1.6.4-R196-dropin.jar",
     "fixture-dropin.jar"
   ],
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 35,
-    "isolatedProbed": 22,
+    "nexusLoaded": 36,
+    "isolatedProbed": 21,
     "recognizedIsolated": 14,
     "timeout": 0,
     "unreadable": 0
@@ -1487,8 +1488,8 @@
         "com.blamejared.clumps.Clumps"
       ],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: bsr | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) <- java.lang.ClassNotFoundException: bsr (nexus bay nexus-probe-clumps: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {

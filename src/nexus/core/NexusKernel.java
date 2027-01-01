@@ -620,6 +620,7 @@ public final class NexusKernel {
         // V9.4：递归提取 JarJar（嵌套的嵌套）并单独记账，供 SRG 重映射循环使用
         java.util.List<Path> jarJarExtras = new ArrayList<>();
         collectJarJar(file, home, jarJarExtras, new java.util.HashSet<>());
+        int jarJarBase = extras.size();
         extras.addAll(jarJarExtras);
         // v6 F5：声明的同生态 mod 依赖 jar 挂载（waystones->balm v5 16 轮真实 NCDFE 家族：
         // balm 作为独立 DEPENDENCY 槽存在，但从未挂到依赖方舱内 -> net.blay09.mods.balm.api.* 永远不可见）。
@@ -707,9 +708,12 @@ public final class NexusKernel {
                             .remapForgeSrgForHost(file, home, modVersion);
                     // V9.4：JarJar 内嵌库（Registrate/Ponder/flywheel）同样含 SRG 成员引用，
                     // 旧实现只重映射主 jar -> Create 的 f_256750_ NoSuchFieldError。
+                    // V9.5 修复：旧循环只改写 jarJarExtras 局部表，装载器仍拿到
+                    // extras 里的原始 jar（重映射从未生效）——同步回写 extras。
                     for (int i = 0; i < jarJarExtras.size(); i++) {
                         jarJarExtras.set(i, nexus.translate.TinyRemapperIntegration
                                 .remapForgeSrgForHost(jarJarExtras.get(i), home, modVersion));
+                        extras.set(jarJarBase + i, jarJarExtras.get(i));
                     }
                 }
             }

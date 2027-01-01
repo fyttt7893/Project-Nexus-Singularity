@@ -337,7 +337,7 @@ for m in plan['modset']:
   # V9.2 红线 1：F3 GUI 注入行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
   GUI_OK=1
   GUI_DIR="$STAGE/gui"; mkdir -p "$GUI_DIR"
-  ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
+  ( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
   if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
