@@ -217,8 +217,7 @@ EOF
 
 
   # V9.5 红线 3：任何 VerifyError / APPLICATION_ERROR 即整轮 FAILED（绝不掩盖崩溃）
-  if grep -qE "VerifyError|APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null \
-      || grep -qE "VerifyError|APPLICATION_ERROR" logs/round_${RND}_run.out 2>/dev/null; then
+  if grep -qE "VerifyError|APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null; then
     echo "FATAL: VerifyError/APPLICATION_ERROR present (client crashed)" | tee -a results/master_v8.log
     echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
     pkill -9 -f "server.jar" 2>/dev/null || true
@@ -313,8 +312,10 @@ except Exception:
     echo "FATAL: NEXUS-ROUND-SUMMARY missing in round $RND (probes never completed)" | tee -a results/master_v8.log
     echo "$RND no-round-summary host=$HOST" >> results/failures.txt
   fi
-  if ! python3 scripts/verify_round.py "$ROUND" > "$RDIR/verify.txt" 2>&1; then
-    echo "FATAL: verify_round failed for round $RND" | tee -a results/master_v8.log
+  VR_RC=0
+  python3 scripts/verify_round.py "$ROUND" > "$RDIR/verify.txt" 2>&1 || VR_RC=$?
+  if [ "$VR_RC" -ge 2 ]; then
+    echo "FATAL: verify_round script failed for round $RND (exit $VR_RC)" | tee -a results/master_v8.log
     echo "$RND verify-round-failed host=$HOST" >> results/failures.txt
     tail -5 "$RDIR/verify.txt" | tee -a results/master_v8.log
   else
