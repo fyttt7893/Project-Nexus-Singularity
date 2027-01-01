@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T03:02:14.285Z",
+  "generatedAt": "2027-01-01T04:47:26.824Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
-  "mixinPipeline": "OFFLINE",
+  "mixinPipeline": "ONLINE",
   "javaVersion": "21.0.13.1",
   "sideDetection": "server-dedicated (DedicatedServer instance captured at runtime); mixin=null; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
   "channels": {
@@ -228,8 +228,8 @@
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 33,
-    "isolatedProbed": 24,
+    "nexusLoaded": 36,
+    "isolatedProbed": 21,
     "recognizedIsolated": 14,
     "timeout": 0,
     "unreadable": 0
@@ -467,7 +467,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "ISOLATED_PROBED",
-      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027)",
+      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:161) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:161) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027)",
       "quarantined": true
     },
     {
@@ -501,7 +501,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "ISOLATED_PROBED",
-      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)",
+      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:161) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:161) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)",
       "quarantined": true
     },
     {
@@ -601,7 +601,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "ISOLATED_PROBED",
-      "diagnostic": "[AUTO-CONTENT-INJECT-FAILED for cherry_log] java.lang.IllegalStateException: missing content: minecraft:cherry_log not in host registry (autocontent trigger) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.verify(ContentProbe.java:36) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.onNexusLoad(ContentProbe.java:20) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:226) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)",
+      "diagnostic": "[AUTO-CONTENT-INJECT-FAILED for cherry_log] java.lang.IllegalStateException: missing content: minecraft:cherry_log not in host registry (autocontent trigger) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.verify(ContentProbe.java:36) | nexus-probe-fixture-autocontent//net.example.autocontent.ContentProbe.onNexusLoad(ContentProbe.java:20) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:229) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)",
       "quarantined": true
     },
     {
@@ -1294,8 +1294,8 @@
       "minecraftRefSample": [],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: NoClassDefFoundError: org/bukkit/plugin/IllegalPluginAccessException | nexus-probe-CoreProtect//net.coreprotect.listener.player.ContainerTransactionDispatcher.<clinit>(ContainerTransactionDispatcher.java:23) | nexus-probe-CoreProtect//net.coreprotect.listener.player.InventoryChangeListener.flushPendingTransactionsForShutdown(InventoryChangeListener.java:114) | nexus-probe-CoreProtect//net.coreprotect.services.ShutdownService.safeShutdown(ShutdownService.java:79) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onDisable(CoreProtect.java:58) <- ClassNotFoundException: org.bukkit.plugin.IllegalPluginAccessException (nexus bay nexus-probe-CoreProtect: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | nexus-probe-CoreProtect//net.coreprotect.listener.player.ContainerTransactionDispatcher.<clinit>(ContainerTransactionDispatcher.java:23) | nexus-probe-CoreProtect//net.coreprotect.listener.player.InventoryChangeListener.flushPendingTransactionsForShutdown(InventoryChangeListener.java:114)",
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/co,core,coreprotect] registered into host Brigadier (round harness dispatches them via console)",
       "quarantined": true
     },
     {
@@ -1343,7 +1343,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: IncompatibleClassChangeError: class me.lucko.luckperms.bukkit.inject.permissible.PermissibleMonitoringInjector$CommandBlockServerOperator can not implement org.bukkit.permissions.ServerOpera | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150) | java.base/java.net.URLClassLoader.defineClass(URLClassLoader.java:524)",
+      "diagnostic": "load failed: NoSuchMethodError: 'int org.bukkit.scheduler.BukkitScheduler.scheduleSyncDelayedTask(org.bukkit.plugin.Plugin, java.lang.Runnable)' | me.lucko.luckperms.bukkit.BukkitSchedulerAdapter.lambda$new$0(BukkitSchedulerAdapter.java:40) | me.lucko.luckperms.bukkit.BukkitSchedulerAdapter.executeSync(BukkitSchedulerAdapter.java:44) | me.lucko.luckperms.bukkit.LPBukkitPlugin.setupPlatformHooks(LPBukkitPlugin.java:209) | me.lucko.luckperms.common.plugin.AbstractLuckPermsPlugin.enable(AbstractLuckPermsPlugin.java:237)",
       "quarantined": true
     },
     {
@@ -1395,7 +1395,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:106) <- NoSuchMethodError: 'void org.bukkit.NamespacedKey.<init>(org.bukkit.plugin.Plugin, java.lang.String)' | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.services.CustomItemDataService.<init>(CustomItemDataService.java:46) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.implementation.Slimefun.<init>(Slimefun.java:181) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)",
+      "diagnostic": "load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:72) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:106) <- NullPointerException: Cannot invoke \"org.bukkit.plugin.PluginDescriptionFile.getVersion()\" because the return value of \"io.github.thebusybiscuit.slimefun4.implementation.Slimefun.get | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.implementation.Slimefun.<init>(Slimefun.java:186) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)",
       "quarantined": true
     },
     {
@@ -1425,8 +1425,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: VerifyError: Instruction type does not match stack map | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:423) | java.base/java.lang.Class.forName(Class.java:414) | nexus-probe-WorldEdit//com.sk89q.wepif.PermissionsResolverManager.loadConfig(PermissionsResolverManager.java:227)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "onEnable executed; no commands declared in plugin.yml",
       "quarantined": true
     },
     {
@@ -1456,8 +1456,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: VerifyError: Instruction type does not match stack map | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:423) | java.base/java.lang.Class.forName(Class.java:414) | nexus-probe-WorldEdit//com.sk89q.wepif.PermissionsResolverManager.loadConfig(PermissionsResolverManager.java:227)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "onEnable executed; no commands declared in plugin.yml",
       "quarantined": true
     },
     {
@@ -1913,7 +1913,7 @@
         "slimeknights.tconstruct.TConstruct"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.lambda$missingFluids$2(Ljava/lang/String;)Lepd; @146: areturn;  Reason:;    Type 'net/minecraftforge/fluids/ForgeFlowingFluid' (current frame, stack[0]) is not assignable to 'epd' (from method signature);  Current Frame:;    bci: @146;    flags: { };    locals: { 'java/lang/String', 'java/lang/String', integer };    stack: { 'net/minecraftforge/fluids/ForgeFlowingFluid' };  Bytecode:;    0000000: 2a4c 023d 2bb6 0107 ab00 0000 0000 0065;    0000010: 0000 0004 8a9e 046a 0000 002c bece 26c1;    0000020: 0000 0059 f870 f49f 0000 003b 7243 1056;    0000030: 0000 004a 2b13 022f b601 0d99 0032 033d;    0000040: a7 | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.makeTranslation(Ljava/lang/String;Ljava/lang/String;)Lxn; @12: areturn;  Reason:;    Type 'net/minecraft/util/text/TranslationTextComponent' (current frame, stack[0]) is not assignable to 'xn' (from method signature);  Current Frame:;    bci: @12;    flags: { };    locals: { 'java/lang/String', 'java/lang/String' };    stack: { 'net/minecraft/util/text/TranslationTextComponent' };  Bytecode:;    0000000: bb02 0359 2a2b b802 05b7 0208 b0       ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | ",
       "quarantined": true
     },
     {

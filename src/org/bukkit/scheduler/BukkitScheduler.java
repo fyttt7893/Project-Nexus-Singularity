@@ -9,6 +9,11 @@ public interface BukkitScheduler {
 
     BukkitTask runTaskLater(Plugin plugin, Runnable task, long delayTicks);
 
+    /** V9.4：LuckPerms 真实调用（缺失导致 NoSuchMethodError）。 */
+    int scheduleSyncDelayedTask(Plugin plugin, Runnable task);
+
+    int scheduleSyncDelayedTask(Plugin plugin, Runnable task, long delayTicks);
+
     BukkitTask runTaskTimer(Plugin plugin, Runnable task, long delayTicks, long periodTicks);
 
     BukkitTask runTaskAsynchronously(Plugin plugin, Runnable task);

@@ -1,11 +1,11 @@
-[2027-01-01 03:02:23.381Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
-[2027-01-01 03:02:23.534Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'minecraft' v1.20.4 into fabric-loader
-[2027-01-01 03:02:23.538Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('minecraft') = PRESENT
-[2027-01-01 03:02:23.538Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'java' v21.0.13.1 into fabric-loader
-[2027-01-01 03:02:23.539Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('java') = PRESENT
-[2027-01-01 03:02:23.539Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fabricloader' v0.15.11 into fabric-loader
-[2027-01-01 03:02:23.539Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fabricloader') = PRESENT
-[2027-01-01 03:02:23.540Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fixture-sideclient' v1.0.0 into fabric-loader
-[2027-01-01 03:02:23.540Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fixture-sideclient') = PRESENT
-[2027-01-01 03:02:23.594Z] [INFO] [NexusLoader] FabricModRegistry pre-invoke: 'fixture-sideclient' via mod-loader=jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48 -> PRESENT
-[2027-01-01 03:02:23.984Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
+[2027-01-01 04:47:36.665Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
+[2027-01-01 04:47:36.825Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'minecraft' v1.20.4 into fabric-loader
+[2027-01-01 04:47:36.828Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('minecraft') = PRESENT
+[2027-01-01 04:47:36.828Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'java' v21.0.13.1 into fabric-loader
+[2027-01-01 04:47:36.828Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('java') = PRESENT
+[2027-01-01 04:47:36.828Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fabricloader' v0.15.11 into fabric-loader
+[2027-01-01 04:47:36.829Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fabricloader') = PRESENT
+[2027-01-01 04:47:36.829Z] [INFO] [NexusLoader] FabricModRegistry: injected real ModContainer for 'fixture-sideclient' v1.0.0 into fabric-loader
+[2027-01-01 04:47:36.829Z] [INFO] [NexusLoader] FabricModRegistry verify: getModContainer('fixture-sideclient') = PRESENT
+[2027-01-01 04:47:36.889Z] [INFO] [NexusLoader] FabricModRegistry pre-invoke: 'fixture-sideclient' via mod-loader=jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48 -> PRESENT
+[2027-01-01 04:47:37.273Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client

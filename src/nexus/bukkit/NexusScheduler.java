@@ -84,6 +84,16 @@ public final class NexusScheduler implements BukkitScheduler {
     }
 
     @Override
+    public int scheduleSyncDelayedTask(Plugin plugin, Runnable task) {
+        return runTaskLater(plugin, task, 0L).getTaskId();
+    }
+
+    @Override
+    public int scheduleSyncDelayedTask(Plugin plugin, Runnable task, long delayTicks) {
+        return runTaskLater(plugin, task, delayTicks).getTaskId();
+    }
+
+    @Override
     public BukkitTask runTask(Plugin plugin, Runnable task) {
         Task t = new Task(plugin);
         t.future = pool.schedule(guarded(plugin, task), 0, TimeUnit.MILLISECONDS);
