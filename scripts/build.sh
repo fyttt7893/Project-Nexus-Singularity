@@ -39,7 +39,7 @@ if ! bash "$ROOT/scripts/code_review.sh"; then
 fi
 
 echo "== [1/6] 下载真实依赖"
-for a in asm asm-tree asm-commons asm-util; do
+for a in asm asm-tree asm-commons asm-util asm-analysis; do
   if [ ! -s "$LIB/$a.jar" ]; then
     url=$(printf "$ASMFMT" "$a" "$ASM_VER" "$a" "$ASM_VER")
     echo "   $a $ASM_VER"
@@ -115,7 +115,7 @@ fetch_adv adventure-logger-slf4j "net/kyori/adventure-text-logger-slf4j/4.17.0/a
 # 里供编译，换真品后必须独立补齐）
 fetch_adv examination "net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar" || exit 1
 
-CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/adventure-legacy.jar:$LIB/adventure-logger-slf4j.jar:$LIB/examination.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/gson.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
+CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/adventure-legacy.jar:$LIB/adventure-logger-slf4j.jar:$LIB/examination.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/asm-analysis.jar:$LIB/gson.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
 
 echo "== [2/6] 编译全部内核源码 (javac, 含 nexus.translate / nexus.bukkit / org.bukkit 内核)"
 rm -rf "$BUILD/classes"
@@ -206,13 +206,16 @@ mkdir -p "$BUILD/brigadier"
 (cd "$BUILD/brigadier" && "$JDK/bin/jar" xf "$ROOT/lib/brigadier.jar")
 cp -r "$BUILD/brigadier/com" "$BUILD/classes/"
 "$JDK/bin/jar" cfm "$DIST/nexus-loader.jar" "$BUILD/MANIFEST.MF" -C "$BUILD/classes" .
-cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB"/datafixerupper.jar "$LIB"/authlib.jar "$LIB"/guava.jar "$LIB"/netty.jar "$LIB"/fastutil.jar "$LIB"/commons-lang3.jar "$LIB"/maven-artifact.jar "$LIB"/adventure-api.jar "$LIB"/adventure-key.jar "$LIB"/adventure-text.jar "$LIB"/adventure-legacy.jar "$LIB"/adventure-logger-slf4j.jar "$LIB"/examination.jar "$LIB"/asm.jar "$LIB"/asm-tree.jar "$LIB"/asm-commons.jar "$LIB"/asm-util.jar \
+cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB"/datafixerupper.jar "$LIB"/authlib.jar "$LIB"/guava.jar "$LIB"/netty.jar "$LIB"/fastutil.jar "$LIB"/commons-lang3.jar "$LIB"/maven-artifact.jar "$LIB"/adventure-api.jar "$LIB"/adventure-key.jar "$LIB"/adventure-text.jar "$LIB"/adventure-legacy.jar "$LIB"/adventure-logger-slf4j.jar "$LIB"/examination.jar "$LIB"/asm.jar "$LIB"/asm-tree.jar "$LIB"/asm-commons.jar "$LIB"/asm-util.jar "$LIB"/asm-analysis.jar \
    "$LIB"/gson.jar "$LIB"/sponge-mixin.jar "$LIB"/fabric-loader.jar \
    "$LIB"/tiny-remapper.jar "$LIB"/mapping-io.jar "$LIB"/slf4j-api.jar "$LIB"/log4j-api.jar "$DIST/lib/"
 
 echo "== [6/6] 产物"
 ls -la "$DIST" "$DIST/lib"
 echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar"
+
+echo "== [6.5/7] Fat Jar（先于安装器构建：安装器内嵌其真实字节与 SHA1）"
+python3 "$ROOT/scripts/build_fatjar.py" "$ROOT"
 
 echo "== [7/7] F9: nexus-installer.jar（HMCL 兼容安装器）+ 内嵌依赖清单"
 INST_BUILD="$BUILD/installer"
@@ -239,6 +242,7 @@ TABLE = {
     "asm-tree.jar":       ("org.ow2.asm", "asm-tree", CENTRAL, "9.11.1"),
     "asm-commons.jar":    ("org.ow2.asm", "asm-commons", CENTRAL, "9.11.1"),
     "asm-util.jar":       ("org.ow2.asm", "asm-util", CENTRAL, "9.11.1"),
+    "asm-analysis.jar":   ("org.ow2.asm", "asm-analysis", CENTRAL, "9.11.1"),
     "gson.jar":           ("com.google.code.gson", "gson", CENTRAL, "2.11.0"),
     "sponge-mixin.jar":   ("net.fabricmc", "sponge-mixin", FABRIC, None),
     "fabric-loader.jar":  ("net.fabricmc", "fabric-loader", FABRIC, None),
@@ -340,8 +344,11 @@ def sha1(path):
     return hashlib.sha1(open(path, "rb").read()).hexdigest()
 
 
-# nexus-loader 本体条目（dist/nexus-loader.jar 真实哈希；版本读 jar manifest）
-loader_jar = os.path.join(root, "dist", "nexus-loader.jar")
+# nexus-loader 本体条目（V9.2：优先 fat jar——自包含全部运行时依赖，
+# HMCL old-install 仅需提取这一个 universal jar，无需下载 asm/gson/fabric-loader）
+loader_jar = os.path.join(root, "dist", "nexus-loader-fat.jar")
+if not os.path.isfile(loader_jar):
+    loader_jar = os.path.join(root, "dist", "nexus-loader.jar")
 loader_ver = "2.0.0"
 try:
     import zipfile
@@ -360,21 +367,11 @@ loader_entry = {
         "url": "https://raw.githubusercontent.com/fyttt7893/Project-Nexus-Singularity/main/dist/maven/io/github/nexusloader/nexus-loader/%s/nexus-loader-%s.jar" % (loader_ver, loader_ver)}},
 }
 libs = [loader_entry]
-for lib in manifest["libraries"]:
-    g, a, v = lib["name"].split(":")
-    entry = {
-        "name": lib["name"],
-        "downloads": {"artifact": {
-            "path": "%s/%s/%s/%s-%s.jar" % (g.replace(".", "/"), a, v, a, v),
-            "sha1": lib["sha1"], "size": lib["size"], "url": lib["repo"] + "/" +
-            "%s/%s/%s/%s-%s.jar" % (g.replace(".", "/"), a, v, a, v)}},
-    }
-    libs.append(entry)
-    if a == "nexus-loader":
-        loader_entry = entry
-if loader_entry is None:
-    raise SystemExit("FATAL: manifest missing nexus-loader")
-loader_ver = loader_entry["name"].split(":")[2]
+# V9.2：HMCL 内嵌 profile 只声明自包含 fat loader（1 项）。
+# 旧实现声明 27 项独立库但安装器内并不内嵌它们，HMCL 需逐项联网下载；
+# Maven Central 限流/内网环境下即出现“asm/gson/fabric-loader 缺失”。
+# fat jar 已包含全部依赖（org/objectweb/asm、com/google/gson、net/fabricmc），
+# 且 NexusAgent 的内核类加载器以自身 jar 为首选 URL，缺 dist/lib 也能运行。
 maven_path = loader_entry["downloads"]["artifact"]["path"]
 version_info = {
     "id": "NexusLoader",
@@ -424,7 +421,17 @@ p = json.load(open('$INST_BUILD/install_profile.json'))
 g, a, v = p['install']['path'].split(':')
 print('maven/%s/%s/%s/%s-%s.jar' % (g.replace('.', '/'), a, v, a, v))")"
 mkdir -p "$(dirname "$UPATH")"
-cp "$ROOT/dist/nexus-loader.jar" "$UPATH"
+cp "$ROOT/dist/nexus-loader-fat.jar" "$UPATH" 2>/dev/null \
+  || cp "$ROOT/dist/nexus-loader.jar" "$UPATH"
+# V9.2：同步导出 loader 到 dist/maven（修复 raw.githubusercontent 404：
+# 旧构建只导出 dist/lib 下的依赖，loader 自身从未进入 maven 布局）
+LOADER_REL="$(python3 -c "
+import json
+p = json.load(open('$INST_BUILD/install_profile.json'))
+print(p['install']['filePath'])")"
+mkdir -p "$ROOT/dist/$(dirname "$LOADER_REL")"
+cp "$ROOT/dist/nexus-loader-fat.jar" "$ROOT/dist/$LOADER_REL" 2>/dev/null \
+  || cp "$ROOT/dist/nexus-loader.jar" "$ROOT/dist/$LOADER_REL"
 "$JDK/bin/jar" cfm "$DIST/nexus-installer.jar" "$BUILD/INSTALLER_MANIFEST.MF" \
   -C "$INST_BUILD" .
 sha1sum "$DIST/nexus-installer.jar" | cut -c1-40
@@ -440,8 +447,5 @@ for stale in "$ROOT"/dist/maven/net/fabricmc/fabric-loader/*/; do
     rm -rf "$stale"
   fi
 done
-
-echo "== [8/8] Fat Jar: 自包含 nexus-loader-fat.jar（agent + 全部运行时依赖合并）"
-python3 "$ROOT/scripts/build_fatjar.py" "$ROOT"
 
 echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar + $DIST/nexus-installer.jar + $DIST/nexus-loader-fat.jar"

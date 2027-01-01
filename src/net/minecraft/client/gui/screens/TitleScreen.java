@@ -7,4 +7,9 @@ public class TitleScreen extends net.minecraft.client.gui.screens.Screen {
 
     public static net.minecraft.client.renderer.CubeMap CUBE_MAP = null;
     public static net.minecraft.client.renderer.CubeMap f_96716_ = null;
+
+    /** V9.2：声明 init()V 供 MixinTitleScreen TAIL 注入（真实 TitleScreen 覆写此方法）。 */
+    public void init() {
+        nexus.runtime.BehaviorProbe.record("net.minecraft.client.gui.screens.TitleScreen.init", "init()");
+    }
 }

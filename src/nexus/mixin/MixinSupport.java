@@ -42,7 +42,9 @@ public final class MixinSupport {
     private static final Set<String> TRANSFORM_TARGETS = Set.of(
             nexus.core.Sentinel.class.getName(),
             "net.minecraft.client.Minecraft",
-            "net.minecraft.server.dedicated.DedicatedServer");
+            "net.minecraft.server.dedicated.DedicatedServer",
+            // V9.2 F3 GUI：TitleScreen init() 注入目标（MixinTitleScreen）
+            "net.minecraft.client.gui.screens.TitleScreen");
 
     private MixinSupport() {
     }
@@ -197,6 +199,30 @@ public final class MixinSupport {
             return live;
         } catch (Throwable t) {
             NexusLogger.error("Sentinel verification failed", t);
+            return false;
+        }
+    }
+
+    /**
+     * V9.2 F3 GUI 端到端验证：在全新隔离舱类加载器中加载桩 TitleScreen（其字节码经
+     * IMixinTransformer 织入 MixinTitleScreen），调用 init()，检查强制注入标记是否
+     * 经由共享 NexusLogger 写出。标记缺失即代表 Mixin 未真正应用。
+     */
+    public static boolean verifyTitleScreen() {
+        try {
+            NexusClassLoader loader = new NexusClassLoader("nexus-titlescreen-verify", selfJarPath(), null);
+            Class<?> titleScreen = loader.loadClass("net.minecraft.client.gui.screens.TitleScreen");
+            Object instance = titleScreen.getDeclaredConstructor().newInstance();
+            titleScreen.getMethod("init").invoke(instance);
+            boolean live = NexusLogger.containsMarker(
+                    "F3 GUI: TitleScreen init() injected successfully. Nexus button added.");
+            if (!live) {
+                NexusLogger.warn("TitleScreen init() executed but injected F3 GUI marker MISSING: "
+                        + "MixinTitleScreen transform was not applied");
+            }
+            return live;
+        } catch (Throwable t) {
+            NexusLogger.error("TitleScreen verification failed", t);
             return false;
         }
     }

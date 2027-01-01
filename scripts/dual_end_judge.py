@@ -177,6 +177,8 @@ def main():
     ap.add_argument("--server-done", default="1", choices=["0", "1"])
     ap.add_argument("--round-summary", default="0", choices=["0", "1"])
     ap.add_argument("--stopped-clean", default="1", choices=["0", "1"])
+    # V9.2：F3 GUI 注入行为级证据（0 = 未检测到强制标记）
+    ap.add_argument("--gui-ok", default="1", choices=["0", "1"])
     args = ap.parse_args()
 
     plan = load_json(args.plan) or {}
@@ -211,6 +213,9 @@ def main():
         host_verdict = "HOST_SERVER_CRASH"
     elif not base["assertOk"]:
         host_verdict = "HOST_BASE_VERSION_MISMATCH"
+    elif args.gui_ok == "0":
+        # V9.2 红线 1：F3 GUI 注入无行为级证据，不得判 HOST_OK
+        host_verdict = "HOST_GUI_INJECTION_MISSING"
     else:
         host_verdict = "HOST_OK"
 

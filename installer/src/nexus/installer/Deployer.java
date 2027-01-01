@@ -36,13 +36,18 @@ public final class Deployer {
         this.verbose = verbose;
     }
 
-    /** nexus-loader.jar 本地路径（安装器同目录，或 --jar 显式）。 */
+    /** nexus-loader.jar 本地路径（安装器同目录，或 --jar 显式；V9.2 优先自包含 fat jar）。 */
     public Path localLoaderJar(String explicit) {
         if (explicit != null) {
             Path p = Path.of(explicit);
             if (Files.isRegularFile(p)) {
                 return p;
             }
+        }
+        // V9.2：fat jar 自包含全部运行时依赖，优先作为 universal loader 部署
+        Path fat = installerDir.resolve("nexus-loader-fat.jar");
+        if (Files.isRegularFile(fat)) {
+            return fat;
         }
         Path candidate = installerDir.resolve("nexus-loader.jar");
         if (Files.isRegularFile(candidate)) {
@@ -109,6 +114,14 @@ public final class Deployer {
                 System.out.println("  [警告] 本地部署 " + spec.name + " 失败: " + e.getMessage());
             }
         }
+        // V9.2：安装器 jar 内嵌 maven/ 布局回退（自包含安装器无需联网）
+        if (extractEmbedded(spec.mavenPath(), dest)) {
+            result.copied++;
+            if (verbose) {
+                System.out.println("  [内嵌部署] " + spec.name);
+            }
+            return true;
+        }
         if (offline) {
             result.missing++;
             result.missingNames.add(spec.name);
@@ -130,6 +143,20 @@ public final class Deployer {
         }
     }
 
+    /** 从安装器自身 jar 的 /maven/<path> 资源提取依赖（存在则写盘并校验大小）。 */
+    private boolean extractEmbedded(String mavenPath, Path dest) {
+        try (java.io.InputStream in = Deployer.class.getResourceAsStream("/maven/" + mavenPath)) {
+            if (in == null) {
+                return false;
+            }
+            Files.createDirectories(dest.getParent());
+            Files.copy(in, dest, StandardCopyOption.REPLACE_EXISTING);
+            return Files.isRegularFile(dest) && Files.size(dest) > 0;
+        } catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
     /** 部署 nexus-loader.jar 本体（io.github.nexusloader:nexus-loader）。 */
     public boolean deployLoader(Path sourceJar, String loaderVersion,
             Path librariesRoot, Result result) {
@@ -137,7 +164,22 @@ public final class Deployer {
             LibrarySpec spec = new LibrarySpec("io.github.nexusloader", "nexus-loader",
                     loaderVersion, LibrarySpec.sha1Of(sourceJar),
                     Files.size(sourceJar), DependencyGraph.NEXUS_REPO_MAVEN);
-            return deployLibrary(spec, "nexus-loader.jar", librariesRoot, result);
+            // V9.2：loader 本体直接从 sourceJar 落盘（fat jar 自包含；绝不回退到
+            // 同目录 thin jar——两者 SHA1 必然不符，旧实现因此校验失败）。
+            try {
+                Path dest = librariesRoot.resolve(spec.mavenPath());
+                Files.createDirectories(dest.getParent());
+                Files.copy(sourceJar, dest, StandardCopyOption.REPLACE_EXISTING);
+                String got = LibrarySpec.sha1Of(dest);
+                if (!got.equalsIgnoreCase(spec.sha1)) {
+                    throw new IOException("loader 落盘 SHA1 不符: " + got);
+                }
+                result.copied++;
+                return true;
+            } catch (IOException e) {
+                System.out.println("  [警告] loader 直部署失败，转入通用部署: " + e.getMessage());
+            }
+            return deployLibrary(spec, null, librariesRoot, result);
         } catch (IOException e) {
             System.out.println("  [失败] nexus-loader 部署: " + e.getMessage());
             result.missing++;

@@ -188,6 +188,31 @@ EOF
     continue
   fi
   echo "   server Done after ~$((i*2))s"
+
+  # V9.2 红线 1：BASE-VERSION 必须精确等于宿主版本（禁止 4.5.13 之类误报蒙混过关）
+  BV=$(grep -h -m1 -o 'BASE-VERSION: [^ ]*' logs/round_${RND}_run.out 2>/dev/null | head -1 | cut -d' ' -f2)
+  if [ "$BV" != "$HOST" ]; then
+    echo "FATAL: BASE-VERSION mismatch: detected='${BV:-<absent>}' expected='$HOST'" | tee -a results/master_v8.log
+    grep -h "BASE-VERSION-EVIDENCE" logs/round_${RND}_run.out 2>/dev/null | head -12 | tee -a results/master_v8.log
+    echo "$RND base-version-mismatch detected=${BV:-absent} host=$HOST" >> results/failures.txt
+    pkill -9 -f "server.jar" 2>/dev/null || true
+    continue
+  fi
+  echo "   BASE-VERSION: $BV == host $HOST (PASS)"
+
+  # V9.2 红线 1：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
+  GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"
+  ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
+      -cp "$ROOT/dist/nexus-loader.jar:$ROOT/dist/lib/*" \
+      nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
+  if grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
+    echo "   F3-GUI: TitleScreen injection evidence PASS" | tee -a results/master_v8.log
+  else
+    echo "   FAIL F3-GUI: injection evidence absent" | tee -a results/master_v8.log
+    tail -12 "$GUI_DIR/gui.out" 2>/dev/null | sed 's/^/     /' | tee -a results/master_v8.log
+    echo "$RND f3-gui-missing host=$HOST" >> results/failures.txt
+  fi
+
   SUMMARY=0
   for j in $(seq 1 450); do
     if grep -q "NEXUS-ROUND-SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi

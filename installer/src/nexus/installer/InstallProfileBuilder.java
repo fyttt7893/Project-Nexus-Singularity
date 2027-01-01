@@ -126,7 +126,19 @@ public final class InstallProfileBuilder {
                         "-Dnexus.home=${game_directory}", "-Xmx4G")));
         versionInfo.put("minecraftArguments", "--nexusInstance " + VersionJsonGenerator.VERSION_ID);
         versionInfo.put("minimumLauncherVersion", 21);
-        versionInfo.put("libraries", Json.arr());
+        // V9.2：禁止空 libraries 静默发布（旧实现 --emit 产出空依赖树，HMCL 据此
+        // 安装会得到零依赖实例——正是“缺失 asm/gson/fabric-loader”的另一种入口）。
+        List<Object> emittedLibs = new java.util.ArrayList<>();
+        DependencyGraph graph = DependencyGraph.fromEmbeddedManifest();
+        if (graph.size() == 0) {
+            throw new IllegalStateException(
+                    "内嵌依赖清单缺失：--emit 拒绝生成空 libraries 的 install_profile");
+        }
+        for (DependencyGraph.Dep dep : graph.all()) {
+            LibrarySpec spec = LibrarySpec.of(dep.coordinate, dep.sha1, dep.size, dep.repo);
+            emittedLibs.add(VersionJsonGenerator.libraryEntry(spec));
+        }
+        versionInfo.put("libraries", emittedLibs);
 
         Map<String, Object> profile = new LinkedHashMap<>();
         profile.put("profile", VersionJsonGenerator.VERSION_ID);

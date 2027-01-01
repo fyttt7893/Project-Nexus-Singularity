@@ -20,7 +20,7 @@ import java.util.List;
 public final class SelfTest {
 
     private static final String[] KERNEL_LIBS = {
-            "asm.jar", "asm-tree.jar", "asm-commons.jar", "asm-util.jar", "gson.jar",
+            "asm.jar", "asm-tree.jar", "asm-commons.jar", "asm-util.jar", "asm-analysis.jar", "gson.jar",
             "sponge-mixin.jar", "fabric-loader.jar", "tiny-remapper.jar", "mapping-io.jar",
             "slf4j-api.jar", "log4j-api.jar"
     };

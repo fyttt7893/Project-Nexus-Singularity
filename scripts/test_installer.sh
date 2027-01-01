@@ -114,6 +114,50 @@ else
   bad "依赖落位不完整（$CNT/$TOT）"
 fi
 
+# ---------- [4b] install_profile.json（运行期 + jar 内嵌，HMCL ForgeOldInstallTask 面）----------
+IP="$TMC/versions/NexusLoader/install_profile.json"
+RES=$(python3 - "$TMC" "$INSTALLER" "$IP" <<'PY'
+import hashlib, io, json, os, sys, zipfile
+tmc, inst, ip = sys.argv[1:4]; errs = []
+def sha(p): return hashlib.sha1(open(p, "rb").read()).hexdigest()
+if not os.path.isfile(ip): errs.append("缺少 versions/NexusLoader/install_profile.json")
+else:
+    prof = json.load(open(ip))
+    libs = prof.get("versionInfo", {}).get("libraries") or []
+    if not libs: errs.append("运行期 install_profile libraries 为空")
+    for l in libs:
+        a = (l.get("downloads") or {}).get("artifact") or {}
+        f = os.path.join(tmc, "libraries", a.get("path", ""))
+        if not os.path.isfile(f): errs.append("声明文件不存在: " + a.get("path", "?")); break
+        if sha(f) != a.get("sha1"): errs.append("SHA1 不符: " + a["path"]); break
+z = zipfile.ZipFile(inst)
+if "install_profile.json" not in z.namelist():
+    errs.append("安装器 jar 缺内嵌 install_profile.json")
+else:
+    emb = json.loads(z.read("install_profile.json"))
+    fp = emb["install"]["filePath"]
+    if fp not in z.namelist(): errs.append("安装器 jar 缺 universal: " + fp)
+    else:
+        # V9.2：HMCL 内嵌面必须自包含——universal jar 内含 asm/gson/fabric-loader
+        uz = zipfile.ZipFile(io.BytesIO(z.read(fp)))
+        names = set(uz.namelist())
+        for probe in ("org/objectweb/asm/ClassReader.class",
+                      "com/google/gson/Gson.class",
+                      "net/fabricmc/loader/api/FabricLoader.class",
+                      "org/spongepowered/asm/mixin/Mixin.class"):
+            if probe not in names: errs.append("universal 缺核心依赖类: " + probe)
+        want = [l for l in emb["versionInfo"]["libraries"]
+                if l["name"].startswith("io.github.nexusloader:nexus-loader:")][0]
+        if hashlib.sha1(z.read(fp)).hexdigest() != want["downloads"]["artifact"]["sha1"]:
+            errs.append("内嵌 universal SHA1 与清单不符")
+print("PROFILE_ERR: " + "; ".join(errs) if errs else "PROFILE_OK")
+PY
+)
+case "$RES" in
+  PROFILE_OK) ok "install_profile（运行期+内嵌）全库在位且 SHA1 一致；universal 自包含 asm/gson/fabric-loader";;
+  *) bad "install_profile 校验失败: $RES";;
+esac
+
 # ---------- [5] sidecar ----------
 SC="$TMC/versions/NexusLoader/nexus-installer.json"
 [ -f "$SC" ] && ok "sidecar nexus-installer.json（启动器发现面）生成" || bad "缺少 sidecar"

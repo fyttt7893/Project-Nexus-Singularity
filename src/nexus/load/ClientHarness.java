@@ -39,6 +39,15 @@ public final class ClientHarness {
     }
 
     public static void main(String[] args) throws Exception {
+        // V9.2：F3 GUI 注入验证模式（无头；MixinTitleScreen 对桩 TitleScreen 的
+        // init() TAIL 真实织入，标记行由 NexusLogger 写出，测试脚本据此断言）。
+        if (args.length >= 1 && "--verify-gui".equals(args[0])) {
+            NexusLogger.init(Paths.get("").toAbsolutePath());
+            nexus.mixin.MixinSupport.boot();
+            boolean injected = nexus.mixin.MixinSupport.verifyTitleScreen();
+            System.out.println("NEXUS-GUI-VERIFY: " + (injected ? "PASS" : "FAIL"));
+            System.exit(injected ? 0 : 1);
+        }
         if (args.length < 1) {
             System.err.println("usage: ClientHarness <modJar> [extraJars...]");
             System.exit(2);

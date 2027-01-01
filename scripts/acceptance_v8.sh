@@ -83,6 +83,14 @@ check() { if grep -q "$1" logs/acceptance_run.out nexus-loader.log 2>/dev/null; 
 check "SIDE-DETECTION-CONFIRMED: env=server-dedicated" "F7: SIDE-DETECTION-CONFIRMED env=server-dedicated"
 check "launch-arg evidence in sun.java.command" "F7: launch-arg channel (nogui/server.jar family)"
 check "baseGameVersion=$HOST" "F7: baseGameVersion=$HOST (dual-channel)"
+# V9.2 红线 1：BASE-VERSION 精确断言（禁止 4.5.13 之类 classpath 库版本误报蒙混）
+BV=$(grep -h -m1 -o 'BASE-VERSION: [^ ]*' logs/acceptance_run.out 2>/dev/null | head -1 | cut -d' ' -f2)
+if [ "$BV" = "$HOST" ]; then
+  echo "PASS F7: BASE-VERSION=$BV exact"; A=$((A+1))
+else
+  echo "FAIL F7: BASE-VERSION='${BV:-<absent>}' != $HOST"; B=$((B+1))
+  grep -h "BASE-VERSION-EVIDENCE" logs/acceptance_run.out 2>/dev/null | head -10 | sed 's/^/    /'
+fi
 if grep -q "env=standalone" logs/acceptance_run.out nexus-loader.log 2>/dev/null; then echo "FAIL F7: env=standalone present"; B=$((B+1)); else echo "PASS F7: no env=standalone"; A=$((A+1)); fi
 check "F11-TRANSPILER" "F11: transpiler boot evidence"
 check "F12-OPENGL-BRIDGE" "F12: OpenGL bridge boot evidence"

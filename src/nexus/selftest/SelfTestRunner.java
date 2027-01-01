@@ -43,6 +43,15 @@ public final class SelfTestRunner {
             NexusLogger.result("SELFTEST mixin-pipeline: FAIL (no SENTINEL-MIXIN-LIVE marker)");
         }
 
+        // 1b) V9.2 F3 GUI：MixinTitleScreen 端到端注入验证（桩 TitleScreen init() TAIL）
+        boolean titleScreenLive = MixinSupport.verifyTitleScreen();
+        if (titleScreenLive) {
+            NexusLogger.result("SELFTEST titlescreen-injection: PASS (F3 GUI marker emitted)");
+        } else {
+            failures.add("titlescreen-injection");
+            NexusLogger.result("SELFTEST titlescreen-injection: FAIL (no F3 GUI injection marker)");
+        }
+
         // 2) 事件总线
         boolean busOk = false;
         final boolean[] got = new boolean[1];

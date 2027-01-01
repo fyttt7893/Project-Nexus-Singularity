@@ -368,6 +368,9 @@ public final class SelfTestVersionDetector {
                 {"nexus.selftest.SelfTestVersionDetector --gameVersion 24w06a extra", "24w06a"},
                 {"-Dnexus.baseGameVersion=1.16.5 --gameVersion 1.20.4", "1.16.5"},
                 {"--gameVersion -invalid", null},
+                // V9.2 回归：vanilla 启动器真实形态 --version <id>（用户实测 4.5.13 误报根因）
+                {"net.minecraft.client.main.Main --username Nexus --version 1.21.1 --gameDir /x", "1.21.1"},
+                {"net.minecraft.client.main.Main --version=1.20.4", "1.20.4"},
         };
         boolean all = true;
         StringBuilder sb = new StringBuilder();
@@ -398,6 +401,9 @@ public final class SelfTestVersionDetector {
                 {"/libs/forge-1.16.5-universal.jar", "1.16.5"},
                 {"/libs/minecraft-1.21-pre2.jar", "1.21-pre2"},
                 {"/libs/gson-2.11.0.jar", null},
+                // V9.2 回归：httpclient 含子串 client，旧实现误报 4.5.13
+                {"/libs/httpclient-4.5.13.jar", null},
+                {"/libs/httpclient-4.5.13.jar:/libs/gson-2.11.0.jar:/libs/minecraft-1.20.4-server.jar", "1.20.4"},
         };
         boolean all = true;
         StringBuilder sb = new StringBuilder();

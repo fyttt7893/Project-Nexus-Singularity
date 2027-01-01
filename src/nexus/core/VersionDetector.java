@@ -52,6 +52,8 @@ public final class VersionDetector {
     private static final String ENV = "NEXUS_BASE_GAME_VERSION";
     private static final String CMD_PROP_PREFIX = "-Dnexus.baseGameVersion=";
     private static final String CMD_GAME_VERSION = "--gameVersion";
+    /** V9.2：vanilla 启动器的版本参数（net.minecraft.client.main.Main --version <id>）。 */
+    private static final String CMD_VERSION = "--version";
 
     /** 正式版形态：1.20.4 / 1.20 / 1.21-pre2 / 1.20.4-rc1（V9 共享契约原文）。 */
     private static final Pattern RELEASE_PATTERN =
@@ -65,11 +67,14 @@ public final class VersionDetector {
             Pattern.compile("^\\d+\\.\\d+(?:\\.\\d+)?(-pre\\d+|-rc\\d+)?$|^(?:2\\d)w\\d{2}[a-z]$");
 
     /**
-     * L4/L8 正式版命名的消歧标记：文件名含其一才认正式版数字，避免把
-     * gson-2.11.0 之类的库版本号误报为 MC 版本；纯版本文件名（1.20.4.jar）
-     * 免标记。快照形态自身足够特异，无需标记。
+     * L4/L8 正式版命名的消歧标记：文件名按 [-_. ] 切分后必须含完整标记 token，
+     * 避免把 httpclient-4.5.13.jar（含子串 "client"）之类的库版本号误报为 MC 版本；
+     * 纯版本文件名（1.20.4.jar）免标记。快照形态自身足够特异，无需标记。
+     * V9.2 根因修复：旧实现用 contains("client") 判定，httpclient 命中 -> 4.5.13 误报。
      */
-    private static final String[] RELEASE_MARKERS = {"minecraft", "server", "client", "forge"};
+    private static final java.util.Set<String> RELEASE_MARKER_TOKENS = java.util.Set.of(
+            "minecraft", "minecraftforge", "forge", "neoforge", "fml",
+            "server", "client", "paper", "spigot", "bukkit");
 
     /**
      * L6 类特征探针对（{类名, 家族标签}，从新到旧排列，首个"外来"命中定档）。
@@ -205,6 +210,19 @@ public final class VersionDetector {
                     return v;
                 }
             }
+            // V9.2：vanilla 启动命令行 --version <id> / --version=<id>（真实启动器形态）
+            if (t.startsWith(CMD_VERSION + "=")) {
+                String v = sanitizeExplicit(t.substring(CMD_VERSION.length() + 1));
+                if (v != null) {
+                    return v;
+                }
+            }
+            if (t.equals(CMD_VERSION) && i + 1 < tokens.length) {
+                String v = sanitizeExplicit(tokens[i + 1]);
+                if (v != null && !v.startsWith("-") && VERSION_TOKEN.matcher(v).matches()) {
+                    return v;
+                }
+            }
         }
         return null;
     }
@@ -217,6 +235,9 @@ public final class VersionDetector {
             return false;
         }
         int entries = 0;
+        String bestValue = null;
+        String bestBase = null;
+        int bestScore = -1;
         for (String entry : cp.split(Pattern.quote(File.pathSeparator))) {
             String base = basename(entry);
             if (base.isEmpty()) {
@@ -224,18 +245,29 @@ public final class VersionDetector {
             }
             entries++;
             String snap = findSnapshot(base);
-            if (snap != null) {
-                d.hit("L4", snap, "classpath 文件名: 命中 " + base + " -> 快照 " + snap);
-                return true;
+            if (snap != null && bestScore < 4) {
+                bestScore = 4;
+                bestValue = snap;
+                bestBase = base;
+                continue;
             }
             String rel = findRelease(base);
             if (rel != null) {
-                d.hit("L4", rel, "classpath 文件名: 命中 " + base + " -> " + rel);
-                return true;
+                int score = releaseScore(base);
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestValue = rel;
+                    bestBase = base;
+                }
             }
         }
+        if (bestValue != null) {
+            d.hit("L4", bestValue, "classpath 文件名: 命中 " + bestBase + " -> " + bestValue
+                    + "（候选评分 " + bestScore + "，共扫描 " + entries + " 个条目）");
+            return true;
+        }
         d.miss("L4", "classpath 文件名: 未命中（扫描 " + entries
-                + " 个条目无版本特征；正式版需 minecraft/server/client/forge 标记或纯版本文件名）");
+                + " 个条目无版本特征；正式版需 minecraft/server/client/forge 等 token 标记或纯版本文件名）");
         return false;
     }
 
@@ -540,26 +572,56 @@ public final class VersionDetector {
         return mt.find() ? mt.group() : null;
     }
 
-    /** 文件名中的正式版 token（需消歧标记或纯版本文件名，防库版本号误报）。 */
+    /** 正式版候选评分：minecraft 命名 > server/client/forge > paper/spigot > 纯版本名。 */
+    private static int releaseScore(String name) {
+        String stem = name.toLowerCase(Locale.ROOT);
+        if (stem.endsWith(".jar")) {
+            stem = stem.substring(0, stem.length() - 4);
+        }
+        boolean pureVersion = VERSION_TOKEN.matcher(stem).matches();
+        for (String token : stem.split("[-_. ]+")) {
+            if ("minecraft".equals(token) || "minecraftforge".equals(token)) {
+                return 4;
+            }
+        }
+        for (String token : stem.split("[-_. ]+")) {
+            if ("server".equals(token) || "client".equals(token)
+                    || "forge".equals(token) || "neoforge".equals(token)) {
+                return 3;
+            }
+            if ("paper".equals(token) || "spigot".equals(token) || "bukkit".equals(token)) {
+                return 2;
+            }
+        }
+        return pureVersion ? 1 : 0;
+    }
+
+    /** 文件名中的正式版 token（需完整 token 标记或纯版本文件名，防库版本号误报）。 */
     private static String findRelease(String name) {
         if (name == null || name.isEmpty()) {
             return null;
         }
         String stem = name.toLowerCase(Locale.ROOT).endsWith(".jar")
                 ? name.substring(0, name.length() - 4) : name;
-        boolean marked = false;
-        String lower = name.toLowerCase(Locale.ROOT);
-        for (String marker : RELEASE_MARKERS) {
-            if (lower.contains(marker)) {
-                marked = true;
-                break;
-            }
-        }
-        if (!marked && !VERSION_TOKEN.matcher(stem).matches()) {
+        if (!hasReleaseMarker(name) && !VERSION_TOKEN.matcher(stem).matches()) {
             return null;
         }
         Matcher mt = RELEASE_PATTERN.matcher(name);
         return mt.find() ? mt.group() : null;
+    }
+
+    /** 文件名按 [-_. ] 切分后是否含完整消歧标记 token（绝不使用子串匹配）。 */
+    private static boolean hasReleaseMarker(String name) {
+        String stem = name.toLowerCase(Locale.ROOT);
+        if (stem.endsWith(".jar")) {
+            stem = stem.substring(0, stem.length() - 4);
+        }
+        for (String token : stem.split("[-_. ]+")) {
+            if (RELEASE_MARKER_TOKENS.contains(token)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 类特征探针的候选加载链（自身/线程上下文/系统；去重保序）。 */

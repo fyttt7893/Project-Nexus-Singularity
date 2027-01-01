@@ -327,10 +327,32 @@ for m in plan['modset']:
     echo "   -- 服务端未 Done，客户端端跳过（该宿主判 HOST_SERVER_CRASH）"
   fi
 
+  # V9.2 红线 1：BASE-VERSION 硬断言（judge 亦断言，此处先给出明确失败证据）
+  BV=$(grep -h -m1 -o 'BASE-VERSION: [^ ]*' "$SRV/run.out" 2>/dev/null | head -1 | cut -d' ' -f2)
+  if [ "$DONE" = "1" ] && [ "$BV" != "$HOST" ]; then
+    echo "   FAIL BASE-VERSION: detected='${BV:-<absent>}' expected='$HOST'"
+    echo "$HOST base-version-mismatch detected=${BV:-absent}" >> "$RESULTS_DIR/failures.txt"
+  fi
+
+  # V9.2 红线 1：F3 GUI 注入行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
+  GUI_OK=1
+  GUI_DIR="$STAGE/gui"; mkdir -p "$GUI_DIR"
+  ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
+      -cp "$ROOT/dist/nexus-loader.jar:$ROOT/dist/lib/*" \
+      nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
+  if grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
+    echo "   F3-GUI: TitleScreen injection evidence PASS"
+  else
+    GUI_OK=0
+    echo "   FAIL F3-GUI: injection evidence absent"
+    echo "$HOST f3-gui-missing" >> "$RESULTS_DIR/failures.txt"
+  fi
+
   # ---------- [3] 联合判定 + 结果落盘 ----------
   if python3 scripts/dual_end_judge.py --host "$HOST" --stage "$STAGE" \
       --plan "$PLAN_JSON" --out "$RESULTS_DIR" \
-      --server-done "$DONE" --round-summary "$SUMMARY" --stopped-clean "$STOP_CLEAN"; then
+      --server-done "$DONE" --round-summary "$SUMMARY" --stopped-clean "$STOP_CLEAN" \
+      --gui-ok "$GUI_OK"; then
     HOST_VERDICT=$(python3 -c "
 import json
 r = json.load(open('$RESULTS_DIR/dual_$HOST.json'))

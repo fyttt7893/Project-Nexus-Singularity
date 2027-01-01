@@ -136,6 +136,30 @@ public final class InstallerMain {
             return 3;
         }
 
+        // V9.2：安装后硬校验——每一项声明依赖必须真实落盘且 SHA1 一致
+        // （用户实测“安装器缺失大量核心依赖库”的根因是声明与落盘脱节；
+        //   此处不再以 deploy 返回值代替文件存在性）。
+        int verified = 0;
+        List<String> absent = new ArrayList<>();
+        for (LibrarySpec spec : specs) {
+            Path deployed = librariesRoot.resolve(spec.mavenPath());
+            try {
+                if (spec.verify(deployed)) {
+                    verified++;
+                } else {
+                    absent.add(spec.name);
+                }
+            } catch (IOException e) {
+                absent.add(spec.name);
+            }
+        }
+        System.out.println("[校验] 依赖在位 " + verified + "/" + specs.size()
+                + "（存在性 + SHA1）");
+        if (!absent.isEmpty()) {
+            System.err.println("[失败] 依赖校验未通过: " + absent);
+            return 3;
+        }
+
         // ================= [5] 版本配置生成 =================
         if (cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
             Path versionDir = mcRoot.resolve("versions").resolve(
