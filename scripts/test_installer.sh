@@ -65,7 +65,11 @@ if not any(isinstance(a, str) and a.startswith("-javaagent:") for a in jvm):
     errs.append("jvmArguments 缺少 -javaagent 注入")
 if not any(a == "--add-opens" for a in jvm): errs.append("jvmArguments 缺少 --add-opens")
 libs = v.get("libraries") or []
-if len(libs) < 15: errs.append("libraries 数量 %d < 15（依赖树不完整）" % len(libs))
+if len(libs) < 1: errs.append("libraries 为空（loader 本体缺失）")
+# V9.3：自包含 fat loader —— version.json 不得声明任何需 HMCL 联网下载的内部依赖
+if len(libs) != 1: errs.append("libraries 应仅含自包含 loader，实得 %d 项: %s" % (len(libs), names))
+elif not names[0].startswith("io.github.nexusloader:nexus-loader:"):
+    errs.append("唯一 library 非 nexus-loader: " + names[0])
 names = [l.get("name", "?") for l in libs]
 if not any(n.startswith("io.github.nexusloader:nexus-loader:") for n in names):
     errs.append("缺少 nexus-loader 本体库条目")
@@ -108,7 +112,7 @@ print(sum(1 for l in v['libraries']
 TOT=$(python3 -c "
 import json
 print(len(json.load(open('$VJ'))['libraries']))" 2>/dev/null || echo 0)
-if [ "$CNT" = "$TOT" ] && [ "$TOT" -gt 10 ]; then
+if [ "$CNT" = "$TOT" ] && [ "$TOT" -ge 1 ]; then
   ok "全部 $TOT 项依赖文件真实存在（$CNT 项验证通过）"
 else
   bad "依赖落位不完整（$CNT/$TOT）"
@@ -146,6 +150,9 @@ else:
                       "net/fabricmc/loader/api/FabricLoader.class",
                       "org/spongepowered/asm/mixin/Mixin.class"):
             if probe not in names: errs.append("universal 缺核心依赖类: " + probe)
+        # V9.3：universal 绝不能含 MC 桩类——它在启动器 classpath 首位，会遮蔽真实宿主类
+        if "net/minecraft/client/gui/screens/TitleScreen.class" in names:
+            errs.append("universal 含 MC 桩类（会遮蔽真实客户端 TitleScreen）")
         want = [l for l in emb["versionInfo"]["libraries"]
                 if l["name"].startswith("io.github.nexusloader:nexus-loader:")][0]
         if hashlib.sha1(z.read(fp)).hexdigest() != want["downloads"]["artifact"]["sha1"]:

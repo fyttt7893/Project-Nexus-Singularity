@@ -164,27 +164,33 @@ public final class InstallerMain {
         if (cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
             Path versionDir = mcRoot.resolve("versions").resolve(
                     VersionJsonGenerator.VERSION_ID);
+            // V9.3：version.json 只声明自包含 fat loader（1 项）。旧实现声明 29 项
+            // 内部依赖，HMCL 逐项联网下载；nightconfig 等坐标 404 即安装崩溃。
+            // fat jar 已内含 asm/gson/fabric-loader 等全部依赖，无需外部库。
+            List<LibrarySpec> versionSpecs = new ArrayList<>();
+            versionSpecs.add(specs.get(0));
             Map<String, Object> versionJson =
-                    VersionJsonGenerator.generate(baseVersion, specs);
+                    VersionJsonGenerator.generate(baseVersion, versionSpecs);
             Path jsonFile = versionDir.resolve(
                     VersionJsonGenerator.VERSION_ID + ".json");
             VersionJsonGenerator.write(jsonFile, versionJson);
             VersionJsonGenerator.writeSidecar(versionDir,
-                    VersionJsonGenerator.sidecarManifest(loaderVersion, baseVersion, specs));
+                    VersionJsonGenerator.sidecarManifest(loaderVersion, baseVersion, versionSpecs));
             // v8 F9 修复：HMCL ForgeOldInstallTask 兼容 install_profile.json
             // （install.minecraft / install.target / install.version / install.profileName
             //  + install.path / install.filePath + versionInfo 完整版本 JSON；
             //  v6 缺 minecraft/target 字段 -> HMCL "需要的游戏版本为 null" 的根因）
-            String loaderMavenPath = InstallProfileBuilder.loaderMavenPath(specs);
+            String loaderMavenPath = InstallProfileBuilder.loaderMavenPath(versionSpecs);
             Map<String, Object> installProfile = InstallProfileBuilder.build(
-                    baseVersion, loaderVersion, specs, loaderMavenPath);
+                    baseVersion, loaderVersion, versionSpecs, loaderMavenPath);
             Path profileFile = versionDir.resolve("install_profile.json");
             InstallProfileBuilder.write(profileFile, installProfile);
             System.out.println("[完成] " + jsonFile.toAbsolutePath());
             System.out.println("[完成] sidecar " + versionDir.resolve("nexus-installer.json"));
             System.out.println("[完成] install_profile " + profileFile.toAbsolutePath()
                     + " (install.minecraft=" + baseVersion + ", install.target=" + loaderVersion + ")");
-            System.out.println("[完成] 依赖 " + specs.size() + " 项已就位（SHA1 校验通过）");
+            System.out.println("[完成] 依赖 " + specs.size() + " 项已就位（SHA1 校验通过）；version.json 仅声明自包含 loader "
+                    + versionSpecs.size() + " 项");
             System.out.println("[完成] 启动: HMCL 中选择版本 \""
                     + VersionJsonGenerator.VERSION_ID + "\"（继承 " + baseVersion + "）");
             return 0;

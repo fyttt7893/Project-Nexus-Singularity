@@ -44,7 +44,11 @@ public final class Deployer {
                 return p;
             }
         }
-        // V9.2：fat jar 自包含全部运行时依赖，优先作为 universal loader 部署
+        // V9.3：universal jar（自包含依赖且剔除 MC 桩类，避免 classpath 遮蔽宿主）
+        Path universal = installerDir.resolve("nexus-loader-universal.jar");
+        if (Files.isRegularFile(universal)) {
+            return universal;
+        }
         Path fat = installerDir.resolve("nexus-loader-fat.jar");
         if (Files.isRegularFile(fat)) {
             return fat;

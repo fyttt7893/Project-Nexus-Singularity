@@ -98,7 +98,16 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public Class<?> findClass(String name, boolean initialize) throws ClassNotFoundException {
-        return Class.forName(name, initialize, APP);
+        try {
+            return Class.forName(name, initialize, APP);
+        } catch (ClassNotFoundException agentMissing) {
+            // V9.3：回退宿主加载器（客户端/服务端真实 MC 类不在 agent jar 内）
+            ClassLoader host = hostClassLoader();
+            if (host == null) {
+                throw agentMissing;
+            }
+            return Class.forName(name, initialize, host);
+        }
     }
 
     @Override
@@ -206,12 +215,67 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public InputStream getResourceAsStream(String name) {
-        return APP.getResourceAsStream(name);
+        InputStream in = APP.getResourceAsStream(name);
+        if (in != null) {
+            return in;
+        }
+        // V9.3：宿主类（真实 MC）位于 app/context 加载器，agent 加载器不可见；
+        // 旧实现只查 APP，导致客户端 TitleScreen 等目标类字节码读取为 null。
+        ClassLoader host = hostClassLoader();
+        return host == null ? null : host.getResourceAsStream(name);
     }
 
+    /**
+     * V9.3：Mixin 环境侧别必须与真实启动侧别一致。旧实现硬编码 "SERVER"，
+     * 客户端启动时 Mixin 以 SERVER 环境准备/应用，客户端目标类与 client 配置
+     * 被跳过（用户实测 Env=SERVER + TitleScreen 未注入）。判定顺序：
+     * 显式 -Dnexus.side -> 启动命令行特征 -> 宿主类存在性 -> SERVER 兜底。
+     */
     @Override
     public String getSideName() {
+        String forced = System.getProperty("nexus.side");
+        if (forced != null && forced.toLowerCase(java.util.Locale.ROOT).contains("client")) {
+            return "CLIENT";
+        }
+        if (forced != null && forced.toLowerCase(java.util.Locale.ROOT).contains("server")) {
+            return "SERVER";
+        }
+        String cmd = System.getProperty("sun.java.command", "");
+        String lower = cmd.toLowerCase(java.util.Locale.ROOT);
+        if (lower.contains("net.minecraft.client.main.main") || lower.contains("--assetindex")
+                || lower.contains("--accesstoken") || lower.contains("--userType".toLowerCase())) {
+            return "CLIENT";
+        }
+        if (lower.contains("nogui") || lower.contains("server.jar")
+                || lower.contains("--universe") || lower.contains("dedicatedserver")) {
+            return "SERVER";
+        }
+        ClassLoader host = hostClassLoader();
+        if (host != null) {
+            try {
+                Class.forName("net.minecraft.client.main.Main", false, host);
+                return "CLIENT";
+            } catch (Throwable ignored) {
+                // 非客户端宿主
+            }
+            try {
+                Class.forName("net.minecraft.server.dedicated.DedicatedServer", false, host);
+                return "SERVER";
+            } catch (Throwable ignored) {
+                // 无服务端类
+            }
+        }
         return "SERVER";
+    }
+
+    /** 宿主（app/context）类加载器；agent 加载器不可见宿主类。 */
+    private static ClassLoader hostClassLoader() {
+        ClassLoader ctx = Thread.currentThread().getContextClassLoader();
+        if (ctx != null && ctx != APP) {
+            return ctx;
+        }
+        ClassLoader sys = ClassLoader.getSystemClassLoader();
+        return sys == APP ? null : sys;
     }
 
     @Override

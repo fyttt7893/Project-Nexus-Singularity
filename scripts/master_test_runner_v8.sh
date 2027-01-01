@@ -205,8 +205,9 @@ EOF
   ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
-  if grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
-    echo "   F3-GUI: TitleScreen injection evidence PASS" | tee -a results/master_v8.log
+  if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
+      && grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
+    echo "   F3-GUI: Env=CLIENT + TitleScreen injection evidence PASS" | tee -a results/master_v8.log
   else
     echo "   FAIL F3-GUI: injection evidence absent" | tee -a results/master_v8.log
     tail -12 "$GUI_DIR/gui.out" 2>/dev/null | sed 's/^/     /' | tee -a results/master_v8.log

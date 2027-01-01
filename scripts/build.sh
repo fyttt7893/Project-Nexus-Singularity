@@ -222,8 +222,9 @@ echo "== [6/6] 产物"
 ls -la "$DIST" "$DIST/lib"
 echo "BUILD OK: $DIST/nexus-loader.jar + $DIST/nexus-verifier.jar"
 
-echo "== [6.5/7] Fat Jar（先于安装器构建：安装器内嵌其真实字节与 SHA1）"
+echo "== [6.5/7] Fat Jar（自测用，含 MC 桩）+ Universal Jar（安装器用，剔除 MC 桩防 classpath 遮蔽）"
 python3 "$ROOT/scripts/build_fatjar.py" "$ROOT"
+python3 "$ROOT/scripts/build_fatjar.py" "$ROOT" --universal
 
 echo "== [7/7] F9: nexus-installer.jar（HMCL 兼容安装器）+ 内嵌依赖清单"
 INST_BUILD="$BUILD/installer"
@@ -356,7 +357,9 @@ def sha1(path):
 
 # nexus-loader 本体条目（V9.2：优先 fat jar——自包含全部运行时依赖，
 # HMCL old-install 仅需提取这一个 universal jar，无需下载 asm/gson/fabric-loader）
-loader_jar = os.path.join(root, "dist", "nexus-loader-fat.jar")
+loader_jar = os.path.join(root, "dist", "nexus-loader-universal.jar")
+if not os.path.isfile(loader_jar):
+    loader_jar = os.path.join(root, "dist", "nexus-loader-fat.jar")
 if not os.path.isfile(loader_jar):
     loader_jar = os.path.join(root, "dist", "nexus-loader.jar")
 loader_ver = "2.0.0"
@@ -431,7 +434,8 @@ p = json.load(open('$INST_BUILD/install_profile.json'))
 g, a, v = p['install']['path'].split(':')
 print('maven/%s/%s/%s/%s-%s.jar' % (g.replace('.', '/'), a, v, a, v))")"
 mkdir -p "$(dirname "$UPATH")"
-cp "$ROOT/dist/nexus-loader-fat.jar" "$UPATH" 2>/dev/null \
+cp "$ROOT/dist/nexus-loader-universal.jar" "$UPATH" 2>/dev/null \
+  || cp "$ROOT/dist/nexus-loader-fat.jar" "$UPATH" 2>/dev/null \
   || cp "$ROOT/dist/nexus-loader.jar" "$UPATH"
 # V9.2：同步导出 loader 到 dist/maven（修复 raw.githubusercontent 404：
 # 旧构建只导出 dist/lib 下的依赖，loader 自身从未进入 maven 布局）
@@ -440,7 +444,8 @@ import json
 p = json.load(open('$INST_BUILD/install_profile.json'))
 print(p['install']['filePath'])")"
 mkdir -p "$ROOT/dist/$(dirname "$LOADER_REL")"
-cp "$ROOT/dist/nexus-loader-fat.jar" "$ROOT/dist/$LOADER_REL" 2>/dev/null \
+cp "$ROOT/dist/nexus-loader-universal.jar" "$ROOT/dist/$LOADER_REL" 2>/dev/null \
+  || cp "$ROOT/dist/nexus-loader-fat.jar" "$ROOT/dist/$LOADER_REL" 2>/dev/null \
   || cp "$ROOT/dist/nexus-loader.jar" "$ROOT/dist/$LOADER_REL"
 "$JDK/bin/jar" cfm "$DIST/nexus-installer.jar" "$BUILD/INSTALLER_MANIFEST.MF" \
   -C "$INST_BUILD" .

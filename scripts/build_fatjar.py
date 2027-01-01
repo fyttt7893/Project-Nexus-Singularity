@@ -18,16 +18,23 @@ import sys
 import zipfile
 
 
-def merge(repo_root: str) -> str:
+def merge(repo_root: str, universal: bool = False) -> str:
     dist = os.path.join(repo_root, "dist")
     loader_jar = os.path.join(dist, "nexus-loader.jar")
     lib_dir = os.path.join(dist, "lib")
-    out_jar = os.path.join(dist, "nexus-loader-fat.jar")
+    out_jar = os.path.join(dist, "nexus-loader-universal.jar" if universal
+                           else "nexus-loader-fat.jar")
     if not os.path.isfile(loader_jar):
         raise SystemExit("FATAL: dist/nexus-loader.jar missing (run build.sh first)")
 
     def is_excluded(name: str) -> bool:
         if name.endswith("/"):
+            return True
+        # V9.3 universal：剔除宿主 MC 类（net/minecraft、com/mojang）。
+        # universal jar 会出现在启动器 classpath 首位，若含 MC 桩类会遮蔽真实
+        # 客户端/服务端类（用户实测 ClassNotFound TitleScreen 的另一诱因）。
+        if universal and (name.startswith("net/minecraft/")
+                          or name.startswith("com/mojang/")):
             return True
         if name in ("META-INF/MANIFEST.MF", "module-info.class"):
             return True
@@ -88,13 +95,16 @@ def merge(repo_root: str) -> str:
     print(f"   fat jar: {out_jar}")
     print(f"   classes merged: {class_count}, service files: {len(services)}, "
           f"size: {size / 1048576:.1f} MB")
-    if class_count < 8000:
-        raise SystemExit(f"FATAL: fat jar suspiciously small ({class_count} classes) - aborting")
+    minimum = 1000 if universal else 8000
+    if class_count < minimum:
+        raise SystemExit(f"FATAL: jar suspiciously small ({class_count} classes) - aborting")
     return out_jar
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: build_fatjar.py <repo_root>")
-    merge(sys.argv[1])
-    print("FAT JAR OK")
+    universal = "--universal" in sys.argv[2:]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if len(args) != 1:
+        raise SystemExit("usage: build_fatjar.py <repo_root> [--universal]")
+    merge(args[0], universal)
+    print("UNIVERSAL JAR OK" if universal else "FAT JAR OK")
