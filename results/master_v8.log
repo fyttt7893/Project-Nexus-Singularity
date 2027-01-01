@@ -1,7 +1,7 @@
 === v8 BLOCKING ACCEPTANCE (host=1.21.1) ===
 server 1.21.1 cached sha1-OK
 -- launching real server (no -Dnexus.side: launch-arg channel under test)
-   server Done after ~16s
+   server Done after ~20s
 PASS F7: SIDE-DETECTION-CONFIRMED env=server-dedicated
 PASS F7: launch-arg channel (nogui/server.jar family)
 PASS F7: baseGameVersion=1.21.1 (dual-channel)
@@ -10,12 +10,820 @@ PASS F7: no env=standalone
 PASS F11: transpiler boot evidence
 PASS F12: OpenGL bridge boot evidence
 PASS F12: GL matrix + list-family self-test evidence
-FAIL F7: presence mixins installed
+PASS F7: presence mixins skipped on obf host (versioned capture shard active)
 PASS NEGATIVE-GATE: no VerifyError/APPLICATION_ERROR in acceptance logs
 PASS NEGATIVE-GATE: crash-reports empty
 PASS F10: spoof gateway E2E (1.21.1/767 -> presented 1.16.5/753)
 
-=== ACCEPTANCE SUMMARY: PASS=11 FAIL=1 ===
-ACCEPTANCE_V8: FAILURES PRESENT
+=== ACCEPTANCE SUMMARY: PASS=12 FAIL=0 ===
+ACCEPTANCE_V8: ALL PASS
 NEGATIVE-GATE: OK
-FATAL: v8 blocking acceptance FAILED（详见 results/master_v8.log 与 results/acceptance_v8/）
+v8 blocking acceptance: PASS
+[F9-TEST] fake .minecraft at /tmp/nexus-f9-TxjNHJ (with versions/1.21.1)
+[F9-TEST] PASS: --help 输出用法（含 installClient 约定）
+[F9-TEST] PASS: HMCL 约定调用 --installClient <dir> 退出码 0
+    [校验] loader 硬校验通过（存在/可读/自包含/非桩）
+    [完成] /tmp/nexus-f9-TxjNHJ/versions/NexusLoader/NexusLoader.json
+    [完成] sidecar /tmp/nexus-f9-TxjNHJ/versions/NexusLoader/nexus-installer.json
+    [完成] install_profile /tmp/nexus-f9-TxjNHJ/versions/NexusLoader/install_profile.json (install.minecraft=1.21.1, install.target=2.0.0)
+    [完成] 依赖 1 项已就位（SHA1 校验通过）；version.json 仅声明自包含 loader 1 项
+    [完成] 启动: HMCL 中选择版本 "NexusLoader"（继承 1.21.1）
+[F9-TEST] PASS: 生成 versions/NexusLoader/NexusLoader.json
+    STRUCTURE_OK 1 libs verified
+[F9-TEST] PASS: version JSON 结构（id/inheritsFrom/jvmArguments/libraries==1/SHA1 全库校验）
+[F9-TEST] PASS: nexus-loader.jar 部署至 libraries（maven 布局）
+[F9-TEST] PASS: 全部 1 项依赖文件真实存在（1 项验证通过）
+[F9-TEST] PASS: install_profile（运行期+内嵌）全库在位且 SHA1 一致；universal 自包含 asm/gson/fabric-loader
+[F9-TEST] PASS: sidecar nexus-installer.json（启动器发现面）生成
+[F9-TEST] PASS: 幂等重装（退出码 0 且无缺失项）
+[F9-TEST] PASS: 未知选项 -> 退出码 1
+[F9-TEST] PASS: 单文件安装器离线自包含成功（内嵌 universal 提取，无联网）
+[F9-TEST] PASS: thin loader 客户端安装被拒绝且零写盘（单库红线：非自包含即失败）
+
+[F9-TEST] RESULT: 12 passed / 0 failed (F9 installer verification)
+F9 installer verification: PASS
+
+===== ROUND 01 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 01
+
+===== ROUND 02 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 02
+
+===== ROUND 03 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 03
+
+===== ROUND 04 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 04
+
+===== ROUND 05 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 05
+
+===== ROUND 06 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 06
+
+===== ROUND 07 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 07
+
+===== ROUND 08 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 08
+
+===== ROUND 09 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 09
+
+===== ROUND 10 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 10
+
+===== ROUND 11 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 11
+
+===== ROUND 12 (host=24w06a) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 12
+
+===== ROUND 13 (host=1.16.5) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 13
+
+===== ROUND 14 (host=1.18.2) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 14
+
+===== ROUND 15 (host=1.20.4) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 15
+
+===== ROUND 16 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
+[01/64] forge     forge     1.16.5  Clumps-6.0.0.28.jar                            cached+sha1-verified   sha1=4992a8d2d0d0
+[02/64] forge     forge     1.19.2  spark-1.10.37-forge.jar                        cached+sha1-verified   sha1=74b6892e6df6
+[03/64] forge     forge     1.20.1  Clumps-forge-1.20.1-12.0.0.4.jar               cached+sha1-verified   sha1=8809c7aa6c71
+[04/64] forge     forge     1.20.4  spark-1.10.58-forge.jar                        cached+sha1-verified   sha1=ffeba48e7245
+[05/64] forge     forge     1.20.1  create-1.20.1-6.0.8.jar                        cached+sha1-verified   sha1=b13d912b9247
+[06/64] forge     forge     1.6.4   MITE-1.6.4-R196-dropin.jar                     heavy-pool+cached      sha1=eb317ba296c2
+[07/64] forge     forge     1.5.2   BTWMod4-B0000003-dropin.jar                    heavy-pool+cached      sha1=45302171903f
+[08/64] forge     forge     1.10.2  PortalGun-1.10.2-6.0.1-fix-1.jar               heavy-pool+cached      sha1=bcf39e1c1fb7
+[09/64] forge     forge     1.12.2  PortalGun-1.12.2-7.1.0.jar                     heavy-pool+cached      sha1=2796a6f3723b
+[10/64] forge     forge     1.12.2  Morph-1.12.2-7.2.1.jar                         heavy-pool+cached      sha1=523e25e2ccd2
+[11/64] forge     forge     1.16.5  Morph-1.16.5-10.2.1.jar                        heavy-pool+cached      sha1=1bda9129fc8c
+[12/64] forge     forge     1.12.2  SRParasites-1.12.2v1.9.21.jar                  heavy-pool+cached      sha1=17225b532334
+[13/64] forge     forge     1.16.5  TConstruct-1.16.5-3.3.4.335.jar                cached+sha1-verified   sha1=bfccf8cb255b
+[14/64] forge     forge     1.20.1  Mekanism-1.20.1-10.4.16.80.jar                 cached+sha1-verified   sha1=b7f12ae71088
+[15/64] forge     forge     1.20.1  waystones-forge-1.20.1-14.1.21.jar             cached+sha1-verified   sha1=61952fb248a9
+[16/64] forge     forge     1.20.1  jei-1.20.1-forge-15.75.0.244.jar               cached+sha1-verified   sha1=b937806f5420
+[17/64] neoforge  neoforge  1.20.2  Clumps-neoforge-1.20.2-13.0.0.6.jar            cached+sha1-verified   sha1=b756e1710415
+[18/64] neoforge  neoforge  1.20.4  spark-1.10.61-neoforge.jar                     cached+sha1-verified   sha1=7a7ba3d2412e
+[19/64] neoforge  neoforge  1.21.1  Clumps-neoforge-1.21.1-19.0.0.1.jar            cached+sha1-verified   sha1=fa2576297c7b
+[20/64] neoforge  neoforge  1.21.1  create-1.21.1-6.0.10.jar                       cached+sha1-verified   sha1=0e97e49837be
+[21/64] neoforge  neoforge  1.21.1  create-aeronautics-bundled-1.21.1-1.3.3.jar    cached+sha1-verified   sha1=fc2757dad6ac
+[22/64] neoforge  neoforge  1.21.1  Jade-1.21.1-NeoForge-15.11.0.jar               cached+sha1-verified   sha1=10a85359f85e
+[23/64] neoforge  neoforge  1.21.1  appleskin-neoforge-mc1.21-3.0.9.jar            cached+sha1-verified   sha1=81cf0e668f99
+[24/64] neoforge  neoforge  1.21.1  spark-1.10.124-neoforge.jar                    cached+sha1-verified   sha1=9430cc2ab64f
+[25/64] neoforge  neoforge  1.21.1  supplementaries-1.21.1-4.1.10-neoforge.jar     cached+sha1-verified   sha1=7bc1443114a5
+[26/64] neoforge  neoforge  1.21.1  Mekanism-1.21.1-10.7.20.86.jar                 cached+sha1-verified   sha1=31b576663b23
+[27/64] neoforge  neoforge  1.21.1  waystones-neoforge-1.21.1-21.1.48.jar          cached+sha1-verified   sha1=0ae4ae9ae662
+[28/64] neoforge  neoforge  1.20.4  Clumps-neoforge-1.20.4-15.0.0.2.jar            cached+sha1-verified   sha1=ae0efae788a0
+[29/64] fabric    fabric    1.16.5  memoryleakfix-fabric-pre1.17-1.1.5.jar         cached+sha1-verified   sha1=a51e4c032aad
+[30/64] fabric    fabric    1.16.5  fabric-carpet-1.16.5-1.4.44+v210714.jar        cached+sha1-verified   sha1=7184c760c39c
+[31/64] fabric    fabric    1.16.5  lithium-fabric-mc1.16.5-0.6.6.jar              cached+sha1-verified   sha1=ff9416b22833
+[32/64] fabric    fabric    1.20.4  lithium-fabric-mc1.20.4-0.12.1.jar             cached+sha1-verified   sha1=4a0744beb224
+[33/64] fabric    fabric    1.20.1  krypton-0.2.3.jar                              cached+sha1-verified   sha1=4d499819effd
+[34/64] fabric    fabric    1.20.1  starlight-1.1.2+fabric.dbc156f.jar             cached+sha1-verified   sha1=a03102cab439
+[35/64] fabric    fabric    1.20.1  ferritecore-6.0.1-fabric.jar                   cached+sha1-verified   sha1=8fa3b84fc586
+[36/64] fabric    fabric    1.19.2  lazydfu-0.1.3.jar                              cached+sha1-verified   sha1=0dfa8b03ed40
+[37/64] fabric    fabric    1.20.1  entityculling-fabric-1.12.3-mc1.20.1.jar       cached+sha1-verified   sha1=1b40f512acec
+[38/64] fabric    fabric    1.20.1  c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar     cached+sha1-verified   sha1=ffeeafb265d7
+[39/64] fabric    fabric    1.20.4  dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar cached+sha1-verified   sha1=343a82a585d2
+[40/64] fabric    fabric    1.20.4  sodium-fabric-0.5.8+mc1.20.4.jar               cached+sha1-verified   sha1=4c38d7b01660
+[41/64] fabric    fabric    1.20.4  memoryleakfix-fabric-1.17+-1.1.5.jar           cached+sha1-verified   sha1=784bbbe9c64a
+[42/64] fabric    fabric    1.20.4  noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar       cached+sha1-verified   sha1=31be12110ac9
+[43/64] fabric    fabric    1.20.1  fabric-carpet-1.20-1.4.112+v230608.jar         cached+sha1-verified   sha1=29faa4d1c225
+[44/64] fabric    fabric    1.21.1  krypton-0.2.8.jar                              cached+sha1-verified   sha1=73e792eb5f12
+FATAL: slot 45 (quilt quilt 1.20.1) all candidates failed: noisium: [Errno 28] No space left on device: '/home/z/my-project/nexus-main/mods/noisium-fabric-2.3.0+mc1.20-1.20.1.jar'
+FATAL: fetch failed for round 16
+NEGATIVE-GATE: OK

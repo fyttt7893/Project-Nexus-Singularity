@@ -253,6 +253,109 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         return hit != null ? hit : direct.get(intermediaryName);
     }
 
+    // ========== 解析链 A+：inherited-member 层级上溯（R5-10 / R4-12 REQUEST #2 落地） ==========
+
+    /**
+     * intermediary 成员名 -> 宿主 obf 成员名（沿继承链上溯版，字段门面）。
+     * R5-10 背景（carpet 语料实证，R4-12 §1）：6601 条真实引用中 1325 条成员 id
+     * 声明在父类/接口（调用点 owner ≠ 声明类）——单类解析（resolveIntermediaryMember）
+     * 对该面 miss，由本组方法沿 class_ 层级上溯解析。
+     *
+     * <p>数据源决策：staged tiny v2 无类层级信息（规范无 superclass 行；data/
+     * mappings/fabric_intermediary_*.tiny 数据面复核：全部行仅 header/c/\tf/\tm 四
+     * 形态，无任何层级条目）→ 宿主 Class 反射兜底（getSuperclass + getInterfaces
+     * BFS；与 NsmeBridgeSrgMember.findHostMethod/findHostField 同款遍历模式）。
+     * 上溯各父类 obf 名回查 TINY_CLASS_BY_OFFICIAL 取表解析；hostLoader 为 null /
+     * 类不可达时退化为单类语义（桥内 BridgeContext 无加载器，resolve() 既有路径
+     * 行为不变——宿主侧反射重试点持加载器调本组重载）。</p>
+     */
+    public static String resolveFieldName(String ownerInternal, String intermediaryName,
+            String desc) {
+        return resolveInheritedMember(null, ownerInternal, intermediaryName, desc);
+    }
+
+    /** 层级上溯版（hostLoader 形态）：宿主加载器可达时沿真实类层级上溯。 */
+    public static String resolveFieldName(ClassLoader hostLoader, String ownerInternal,
+            String intermediaryName, String desc) {
+        return resolveInheritedMember(hostLoader, ownerInternal, intermediaryName, desc);
+    }
+
+    /** intermediary 成员名 -> 宿主 obf 成员名（沿继承链上溯版，方法门面）。 */
+    public static String resolveMethodName(String ownerInternal, String intermediaryName,
+            String desc) {
+        return resolveInheritedMember(null, ownerInternal, intermediaryName, desc);
+    }
+
+    /** 层级上溯版（hostLoader 形态）：宿主加载器可达时沿真实类层级上溯。 */
+    public static String resolveMethodName(ClassLoader hostLoader, String ownerInternal,
+            String intermediaryName, String desc) {
+        return resolveInheritedMember(hostLoader, ownerInternal, intermediaryName, desc);
+    }
+
+    /** 上溯核心：① owner 自身表直查（R2-6 单类语义不变）→ ② miss 时宿主反射 BFS 上溯。 */
+    private static String resolveInheritedMember(ClassLoader hostLoader, String ownerInternal,
+            String intermediaryName, String desc) {
+        if (intermediaryName == null || ownerInternal == null
+                || (!intermediaryName.startsWith("field_")
+                        && !intermediaryName.startsWith("method_"))) {
+            return null;
+        }
+        String direct = resolveIntermediaryMember(null, ownerInternal, intermediaryName, desc);
+        if (direct != null || hostLoader == null) {
+            return direct;
+        }
+        // owner 形态归一：intermediary id → official obf（宿主 tiny official 列即 obf 名）；
+        // 非 tiny 类（mod 命名空间 owner）原样加载——其父链上的 MC 类仍可回查 tiny 表
+        MemberTable ownerTable = lookupOwnerTable(ownerInternal);
+        Class<?> root = loadHostClass(hostLoader,
+                ownerTable != null ? ownerTable.officialClass : ownerInternal);
+        if (root == null) {
+            return null;
+        }
+        // BFS 上溯（seen 集防菱形接口/父接口重复入队；类层级有限，天然终止）
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        java.util.ArrayDeque<Class<?>> queue = new java.util.ArrayDeque<>();
+        queue.add(root);
+        seen.add(root.getName());
+        while (!queue.isEmpty()) {
+            Class<?> c = queue.poll();
+            MemberTable table = TINY_CLASS_BY_OFFICIAL.get(c.getName().replace('.', '/'));
+            String hit = table != null
+                    ? resolveWithin(table, intermediaryName, desc) : null;
+            if (hit != null) {
+                return hit;
+            }
+            Class<?> sup = c.getSuperclass();
+            if (sup != null && seen.add(sup.getName())) {
+                queue.add(sup);
+            }
+            for (Class<?> itf : c.getInterfaces()) {
+                if (seen.add(itf.getName())) {
+                    queue.add(itf);
+                }
+            }
+        }
+        return null; // 全层级未命中——调用方保留真实诊断
+    }
+
+    /** owner → tiny 表查找（intermediary 完整形 / 裸 class_ id 防御前缀 / official obf）。 */
+    private static MemberTable lookupOwnerTable(String ownerInternal) {
+        MemberTable table = TINY_CLASS_BY_INTERMEDIARY.get(ownerInternal);
+        if (table == null && ownerInternal.startsWith("class_")) {
+            table = TINY_CLASS_BY_INTERMEDIARY.get("net/minecraft/" + ownerInternal);
+        }
+        return table != null ? table : TINY_CLASS_BY_OFFICIAL.get(ownerInternal);
+    }
+
+    /** 宿主类加载（不初始化；失败返回 null——调用方保留真实诊断）。 */
+    private static Class<?> loadHostClass(ClassLoader loader, String internal) {
+        try {
+            return Class.forName(internal.replace('/', '.'), false, loader);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     // ================= 解析链 B：mojmap 成员残留（balm-neoforge 实证面） =================
 
     /**

@@ -17,12 +17,19 @@ chaos_monitor.py — NexusLoader 16×64 混沌测试实时监控归纳器（R4-8
      logs/round_NN_run.out 只读富集（均为主控自身归档，不触碰被测进程）。
   3. --watch N：每 N 秒轮询一次，输出一份快照（Ctrl-C 停止）。
   4. --dispatch：下一轮子代理建议任务表——FAILED 按家族聚类
-     （NSME/NSFE/NCDFE/超时/其他），每族 1 行攻坚建议（引用诊断原文）。
+     （NSME/NSFE/NCDFE/超时/其他），每族 1 行攻坚建议（引用诊断原文）；
+     NSME/NSFE/ICCE 族再按亚族细分（SRG_MEMBER / INTERMEDIARY_MEMBER /
+     SIGNATURE_POLLUTION / MODLIB_API / BUKKIT_API / MOJMAP_ON_OBF——
+     对齐 NsmeBridgeRegistry.classify 证据强度序，R5-13）。
+  5. --dual：双端 BOTH_FAIL × NSME 亚族 × 修复状态 三维矩阵派发清单
+     （数据源 results/dual_end/{summary.json, dual_*.json}，只读；不依赖
+     混沌日志——混沌主线停摆期间也可出 R6 派发表）。
 
 用法：
   python3 scripts/chaos_monitor.py                       # 单次快照
   python3 scripts/chaos_monitor.py --watch 5             # 5s 轮询
   python3 scripts/chaos_monitor.py --dispatch            # 派发清单
+  python3 scripts/chaos_monitor.py --dual                 # 双端 BOTH_FAIL 三维矩阵
   python3 scripts/chaos_monitor.py --log X --reset       # 换日志/忽略旧状态全量重扫
   python3 scripts/chaos_monitor.py --failed-limit 0      # FAILED 清单不限量
 """
@@ -459,6 +466,86 @@ def classify_round_failure(text):
     return "OTHER"
 
 
+# ---------------- NSME 亚族细分（R5-13；对齐 NsmeBridgeRegistry.classify 证据强度序） ----------------
+NSME_SUBFAMILY_ORDER = [
+    "SRG_MEMBER", "INTERMEDIARY_MEMBER", "SIGNATURE_POLLUTION",
+    "MODLIB_API", "BUKKIT_API", "MOJMAP_ON_OBF", "UNCLASSIFIED",
+]
+NSME_SUBFAMILY_DESC = {
+    "SRG_MEMBER": "SRG 成员（m_/func_/f_ 前缀——TSRG 链数据源/运行时消费）",
+    "INTERMEDIARY_MEMBER": "Fabric intermediary 成员（field_/method_ 于 obf/class_ owner）",
+    "SIGNATURE_POLLUTION": "跨命名空间签名污染（obf 视图漏进 mojmap 桩 winner 签名）",
+    "MODLIB_API": "模组库/Forge-API 成员（长 FQCN owner）",
+    "BUKKIT_API": "org.bukkit API 成员",
+    "MOJMAP_ON_OBF": "mojmap 成员名于 obf 短 owner（双命名空间形态）",
+    "UNCLASSIFIED": "不可解析（复跑单槽位取证）",
+}
+RE_QUOTED_SYMBOL = re.compile(r"['\"]([^'\"]{3,})['\"]")
+RE_SRG_NAME = re.compile(r"(?:^|[\s(.])((?:m|func|f)_\d+_)\b")
+RE_INTERMEDIARY_NAME = re.compile(r"(?:^|[\s(])((?:field|method)_\d+_)\b")
+RE_OBF_ARG = re.compile(r"[(,]\s*[a-z]{1,4}\s*[,)]")
+
+
+def nsme_subfamily(diag):
+    """NSME/NSFE/ICCE 诊断的亚族细分（只读诊断文本，零依赖）。
+
+    规则对齐 src/nexus/translate/nsme/NsmeBridgeRegistry.classify：
+      1. m_/func_/f_ 前缀 -> SRG_MEMBER
+      2. field_/method_ 前缀 -> owner net.minecraft* ? SRG_MEMBER : INTERMEDIARY_MEMBER
+      3. org.bukkit -> BUKKIT_API；class_ owner -> INTERMEDIARY_MEMBER
+      4. NSME owner 为 obf 短名 -> MOJMAP_ON_OBF；实参含 obf 短类型 ->
+         SIGNATURE_POLLUTION（jei newEventChannel(ahg,…) 实证形态）
+      5. 其余长 FQCN owner -> MODLIB_API
+    """
+    if not diag:
+        return None
+    head = diag.split("<- ", 1)[-1]  # 根因段优先
+    is_nsme = "NoSuchMethodError" in head
+    is_nsfe = "NoSuchFieldError" in head
+    is_icce = "IncompatibleClassChangeError" in head
+    if not is_nsme and not is_nsfe and not is_icce:
+        return None
+    m = RE_QUOTED_SYMBOL.search(head)
+    sym = m.group(1) if m else head
+    if RE_SRG_NAME.search(sym):
+        return "SRG_MEMBER"
+    if RE_INTERMEDIARY_NAME.search(sym):
+        return ("SRG_MEMBER" if "net.minecraft" in sym or "net/minecraft" in sym
+                else "INTERMEDIARY_MEMBER")
+    if "org.bukkit" in sym or "org/bukkit" in sym:
+        return "BUKKIT_API"
+    if re.search(r"\bclass_\d+_", sym):
+        return "INTERMEDIARY_MEMBER"
+    if is_nsme or is_icce:  # ICCE 'ret owner.name(args)' 形态与 NSME 同构
+        om = re.search(r"(?:^|\s)([A-Za-z0-9_.$]+)\.[A-Za-z0-9_$]+\(", sym)
+        owner = om.group(1) if om else ""
+        args = sym[sym.find("("):] if "(" in sym else ""
+        if owner and "." not in owner and len(owner) <= 4:
+            return "MOJMAP_ON_OBF"
+        if RE_OBF_ARG.search(args):
+            return "SIGNATURE_POLLUTION"
+        return "MODLIB_API" if owner else "UNCLASSIFIED"
+    # NSFE 形态：Class OWNER does not have member field 'TYPE NAME'（owner 在引号外）
+    om = re.search(r"Class\s+([A-Za-z0-9_.$]+)\s+does not have member field", head)
+    owner = om.group(1) if om else ""
+    if owner and "." not in owner and len(owner) <= 4:
+        return "MOJMAP_ON_OBF"
+    return "MODLIB_API" if owner else "UNCLASSIFIED"
+
+
+def subfamily_distribution(items):
+    """[(…, diag)] 列表的亚族分布串（--dispatch 增强用）。"""
+    counts = {}
+    for it in items:
+        sf = nsme_subfamily(it[-1])
+        if sf:
+            counts[sf] = counts.get(sf, 0) + 1
+    if not counts:
+        return ""
+    return "、".join("%s×%d" % (sf, counts[sf])
+                     for sf in NSME_SUBFAMILY_ORDER if sf in counts)
+
+
 # ---------------- 快照渲染 ----------------
 def run_phase(run):
     """返回 (桶, 中文说明)。"""
@@ -679,6 +766,11 @@ def render_dispatch(state, path):
         else:  # 无归档诊断：以表内 verdict 代引，提示复跑取证
             q = "verdict=%s（该槽位无归档诊断，先复跑单槽位取证）" % items[0][4]["verdict"]
         L.append("   建议: %s" % FAMILY_ADVICE[fam].format(q=q[:160]))
+        # R5-13：NSME/NSFE/ICCE 族亚族细分（三维派发的亚族轴）
+        if fam in ("NSME", "NSFE"):
+            dist = subfamily_distribution(items)
+            if dist:
+                L.append("   亚族分布: %s" % dist)
     # T：轮级超时/fetch 失败（槽位表之外的失败面）
     if round_fail:
         task_no += 1
@@ -698,6 +790,163 @@ def render_dispatch(state, path):
     return "\n".join(L)
 
 
+# ---------------- 双端 BOTH_FAIL 三维矩阵（R5-13 --dual） ----------------
+DUAL_RESULTS_DIR = os.path.join(REPO_ROOT, "results", "dual_end")
+DUAL_HOSTS = ["1.16.5", "1.18.2", "1.20.4", "24w06a", "1.21.1"]
+
+# BOTH_FAIL 修复状态快照（R5-13 于 2027-01-01 树内实证维护；复跑后需刷新）。
+# 形态: mod 文件名前缀 -> (修复状态, 主亚族, 攻坚点, 预期收益槽数)。
+# 依据：progress/round_4_agent_2.md（36 槽归因）+ 本轮树内 grep 复核
+#   （Logger.createLogger / SOUND_EVENTS / newEventChannel Object 重载已在树；
+#   Builder.configure / Lazy.of 桥已建但桩成员缺——R4-2-1/-2 未消账）。
+DUAL_FIX_STATUS = [
+    ("PortalGun-1.10.2", "已在树修复(V9.5)·待复跑", "MODLIB_API",
+     "ichunutil Logger.createLogger 桩已入树", 4),
+    ("PortalGun-1.12.2", "已在树修复(V9.5)·待复跑", "MODLIB_API",
+     "同根（ichunutil Logger）", 4),
+    ("Morph-1.12.2", "已在树修复(V9.5)·待复跑", "MODLIB_API",
+     "同根（ichunutil Logger）", 4),
+    ("Morph-1.16.5", "已在树修复(V9.5)·待复跑", "MODLIB_API",
+     "ForgeRegistries.SOUND_EVENTS 字段已入树", 4),
+    ("jei-1.20.1-forge", "已在树修复(V9.6 R2-5)·待复跑", "SIGNATURE_POLLUTION",
+     "newEventChannel Object 容忍重载已入树（run 数据 2026-12-31 陈旧）", 4),
+    ("TConstruct-1.16.5", "桥已建待消费(SA-5.3)·桩成员缺", "MODLIB_API",
+     "NsmeBridgeConfigSpec 桥已建；Builder.configure 桩成员（R4-2-1）+ "
+     "NsmeBridgeRegistry.dispatch 消费接线（SA-5.3 在途）", 4),
+    ("create-1.20.1", "桥已建待消费+数据源/结构缺口", "MODLIB_API/SRG_MEMBER",
+     "server: Lazy.of 桥已建桩缺(R4-2-2) @1.16.5/1.18.2；f_256750_ SRG 字段 "
+     "@1.20.4(mcp_config 未拉)/24w06a(无快照 SRG)；client: CreateRegistrate "
+     "jarjar 未入 bay", 4),
+    ("Mekanism-1.20.1", "数据源已落位(R4-3)+结构缺口", "SRG_MEMBER",
+     "server @1.16.5/1.18.2: m_137492_ SRG 链数据源已落位待复跑；"
+     "@1.20.4/24w06a: VerifyError FullCanteenItemPredicate 跨命名空间；"
+     "client: ReloadListener→PreparableReloadListener 继承链 VE", 4),
+    ("waystones-forge-1.20.1", "依赖 stage 缺口", "MODLIB_API(依赖)",
+     "balm-forge-1.20.1-7.3.44.jar 已在 data/components；runner stage 段"
+     "同批装入（正解=依赖 stage，勿造 net/blay09 桩）", 4),
+]
+
+
+def dual_server_root(diag):
+    """双端诊断 → 一行根因标记（家族[/亚族]）。"""
+    if not diag:
+        return "无诊断"
+    # classify() 未覆盖的形态先就地归族（ICCE/VE），其余走主分类器
+    if "IncompatibleClassChangeError" in diag:
+        fam = "ICCE"
+    elif "VerifyError" in diag:
+        fam = "VE"
+    else:
+        fam = classify(diag)
+    sf = nsme_subfamily(diag)
+    return "%s/%s" % (fam, sf) if sf else fam
+
+
+def render_dual():
+    """双端 BOTH_FAIL × NSME 亚族 × 修复状态 三维矩阵（只读 results/dual_end）。"""
+    L = []
+    L.append("══════ 双端 BOTH_FAIL 三维矩阵派发（CHAOS DUAL DISPATCH · R5-13）══════")
+    L.append("生成: %s · 数据源: %s（只读）"
+             % (time.strftime("%Y-%m-%d %H:%M:%S"), DUAL_RESULTS_DIR))
+    try:
+        summary = json.load(open(os.path.join(DUAL_RESULTS_DIR, "summary.json"),
+                                 encoding="utf-8"))
+        jc = summary.get("jointCounts", {})
+        L.append("联合口径: DUAL_OK %s / BOTH_FAIL %s / SERVER_ONLY %s / CLIENT_ONLY %s"
+                 " · hosts=%s · dualOk=%s"
+                 % (jc.get("DUAL_OK"), jc.get("BOTH_FAIL"), jc.get("SERVER_ONLY"),
+                    jc.get("CLIENT_ONLY"), summary.get("hosts"), summary.get("dualOk")))
+        L.append("（4 全量宿主 run=2026-12-31T17:20 陈旧快照；1.21.1 为 4 槽 partial"
+                 " 全 CLIENT_ONLY——先于 V9.5/V9.6 修复，翻绿判定以复跑为准）")
+    except (OSError, ValueError):
+        L.append("（summary.json 不可读——检查 results/dual_end/）")
+        return "\n".join(L)
+
+    # 逐 mod × 宿主矩阵（server 根因家族/亚族）
+    hosts, rows = [], {}
+    for h in DUAL_HOSTS:
+        p = os.path.join(DUAL_RESULTS_DIR, "dual_%s.json" % h)
+        if not os.path.isfile(p):
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        hosts.append(h)
+        sdiag = {a.get("file", ""): (a.get("diagnostic") or "")
+                 for a in d.get("server", {}).get("artifacts", [])}
+        for m in d.get("mods", []):
+            if m.get("joint") != "BOTH_FAIL":
+                continue
+            f = m.get("file", "")
+            cell = rows.setdefault(f, {})
+            root = dual_server_root(sdiag.get(f, ""))
+            # 每槽亚族取 server 根因（两端口径；client 例外见状态列说明）
+            cell[h] = root
+    L.append("─" * 68)
+    L.append("槽位矩阵（行=mod · 列=宿主 · cell=server 根因家族/亚族）：")
+    for f in sorted(rows):
+        status = next((st for pre, st, _, _, _ in DUAL_FIX_STATUS
+                       if f.startswith(pre)), "未归档(复跑取证)")
+        cells = " | ".join("%s=%s" % (h, rows[f].get(h, "—")) for h in hosts
+                          if h in rows[f] or h in hosts)
+        L.append("  · %-38s %s" % (f[:38], cells or "—"))
+        L.append("      状态: %s" % status)
+
+    # 亚族 × 状态 汇总矩阵
+    L.append("─" * 68)
+    L.append("BOTH_FAIL 36 槽 · 亚族(server 根因) × 修复状态 汇总：")
+    matrix = {}  # (subfamily, status_key) -> count
+    for h in DUAL_HOSTS[:4]:  # 4 全量宿主 = 36 槽口径
+        p = os.path.join(DUAL_RESULTS_DIR, "dual_%s.json" % h)
+        if not os.path.isfile(p):
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        sdiag = {a.get("file", ""): (a.get("diagnostic") or "")
+                 for a in d.get("server", {}).get("artifacts", [])}
+        for m in d.get("mods", []):
+            if m.get("joint") != "BOTH_FAIL":
+                continue
+            f = m.get("file", "")
+            sf = nsme_subfamily(sdiag.get(f, ""))
+            key = sf.split("/")[0] if sf else "非NSME族(VE/NCDFE)"
+            st = next((st_ for pre, st_, _, _, _ in DUAL_FIX_STATUS
+                       if f.startswith(pre)), "未归档")
+            matrix[(key, st)] = matrix.get((key, st), 0) + 1
+    statuses = []
+    for _, st, _, _, _ in DUAL_FIX_STATUS:
+        if st not in statuses:
+            statuses.append(st)
+    fams = sorted({k[0] for k in matrix})
+    head_line = "  %-26s" % "亚族\\状态"
+    for i in range(len(statuses)):
+        head_line += " S%-3d" % (i + 1)
+    L.append(head_line)
+    for fam in fams:
+        line = "  %-26s" % fam[:26]
+        for st in statuses:
+            line += " %4d" % matrix.get((fam, st), 0)
+        L.append(line)
+    for i, st in enumerate(statuses):
+        L.append("    S%d = %s" % (i + 1, st))
+
+    # 派发任务建议（亚族→攻坚点→预期槽数）
+    L.append("─" * 68)
+    L.append("Round 6 派发建议（详细 16 任务表见 results/round6_dispatch_plan.md）：")
+    tno = 0
+    for pre, st, sf, advice, gain in DUAL_FIX_STATUS:
+        tno += 1
+        L.append("[D%d|%s] %s → %s（预期 %d 槽）" % (tno, sf.split("/")[0], pre, advice, gain))
+    L.append("─" * 68)
+    L.append("提示: 预期修复后 DUAL_OK 推演=24+20(已在树)+6(桥/桩)+4(stage)+"
+             "4(SRParasites 桩)+4(1.21.1 harness) ≈ 62-65/68；硬缺口 3 槽"
+             "（create@24w06a SRG 数据源 / Mekanism VE×2 跨命名空间）。")
+    return "\n".join(L)
+
+
 # ---------------- main ----------------
 def main():
     ap = argparse.ArgumentParser(
@@ -706,13 +955,20 @@ def main():
     ap.add_argument("--watch", type=float, default=0, metavar="SEC",
                     help="轮询间隔秒数（每轮输出一份快照，Ctrl-C 停止）")
     ap.add_argument("--dispatch", action="store_true",
-                    help="输出下一轮子代理建议任务表（家族聚类）")
+                    help="输出下一轮子代理建议任务表（家族聚类+NSME 亚族细分）")
+    ap.add_argument("--dual", action="store_true",
+                    help="输出双端 BOTH_FAIL × NSME 亚族 × 修复状态三维矩阵"
+                         "（读 results/dual_end，不依赖混沌日志）")
     ap.add_argument("--state", default=None, help="增量状态文件路径")
     ap.add_argument("--reset", action="store_true",
                     help="忽略并删除已存状态，全量重扫")
     ap.add_argument("--failed-limit", type=int, default=40,
                     help="快照中 FAILED 清单最多展示条数（0=不限）")
     args = ap.parse_args()
+
+    if args.dual:  # 双端矩阵不依赖混沌日志（主线停摆期间可用）
+        print(render_dual())
+        return 0
 
     path = args.log
     state_path = args.state or default_state_path(path)

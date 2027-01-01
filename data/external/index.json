@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "generated": "2027-01-01T13:23:14.432018313Z",
+  "generator": "NexusLoader v9.6 R5-6 (SA-5.6): nexus.scan.ModScanner.scanDeep real-metadata (fabric.mod.json / META-INF/neoforge.mods.toml / META-INF/mods.toml); consumed by NexusKernel.findPoolDependency external fallback",
+  "entries": {
+    "crafttweaker": [
+      {
+        "file": "CraftTweaker-forge-1.20.1-14.0.9.jar",
+        "version": "14.0.9",
+        "ecosystem": "FORGE",
+        "source": "META-INF/mods.toml"
+      },
+      {
+        "file": "CraftTweaker-neoforge-1.21.1-21.0.41.jar",
+        "version": "21.0.41",
+        "ecosystem": "NEOFORGE",
+        "source": "META-INF/neoforge.mods.toml"
+      }
+    ],
+    "roughlyenoughitems": [
+      {
+        "file": "RoughlyEnoughItems-fabric-1.20.1-12.1.785.jar",
+        "version": "12.1.785",
+        "ecosystem": "FABRIC",
+        "source": "fabric.mod.json"
+      },
+      {
+        "file": "RoughlyEnoughItems-forge-1.20.1-12.1.785.jar",
+        "version": "12.1.785",
+        "ecosystem": "FORGE",
+        "source": "META-INF/mods.toml",
+        "declaresDeps": "architectury,cloth_config"
+      },
+      {
+        "file": "RoughlyEnoughItems-neoforge-1.21.1-16.0.799.jar",
+        "version": "16.0.799",
+        "ecosystem": "NEOFORGE",
+        "source": "META-INF/neoforge.mods.toml",
+        "declaresDeps": "architectury,cloth_config"
+      }
+    ],
+    "computercraft": [
+      {
+        "file": "cc-tweaked-1.20.1-forge-1.123.1.jar",
+        "version": "1.123.1",
+        "ecosystem": "FORGE",
+        "source": "META-INF/mods.toml"
+      },
+      {
+        "file": "cc-tweaked-1.21.1-forge-1.123.1.jar",
+        "version": "1.123.1",
+        "ecosystem": "NEOFORGE",
+        "source": "META-INF/neoforge.mods.toml"
+      }
+    ],
+    "cloth_config": [
+      {
+        "file": "cloth-config-1.20.1-forge-11.1.165.jar",
+        "version": "11.1.165",
+        "ecosystem": "FORGE",
+        "source": "META-INF/mods.toml"
+      }
+    ],
+    "emi": [
+      {
+        "file": "emi-1.20.1-forge-1.1.24.jar",
+        "version": "1.1.24+1.20.1+forge",
+        "ecosystem": "FORGE",
+        "source": "META-INF/mods.toml",
+        "declaresDeps": "jei"
+      },
+      {
+        "file": "emi-1.21.1-neoforge-1.1.24.jar",
+        "version": "1.1.24+1.21.1+neoforge",
+        "ecosystem": "NEOFORGE",
+        "source": "META-INF/neoforge.mods.toml"
+      }
+    ]
+  },
+  "nonModLibraries": [
+    {
+      "file": "zencode-JavaAnnotations-0.3.8.jar",
+      "modId": "",
+      "ecosystem": "unknown",
+      "source": "ASM heuristic (no ecosystem metadata)",
+      "reason": "no ecosystem metadata (plain library jar): not modid-indexable; mount via CraftTweaker JarJar / KERNEL_LIBS wiring (see progress/round_5_agent_6.md REQUESTS)"
+    }
+  ]
+}

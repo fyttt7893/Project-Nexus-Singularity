@@ -308,9 +308,16 @@ public final class NexusKernel {
                     // v4 F7/F8：宿主捕获完成 -> 侧别补判 + 注册表指纹重算
                     nexus.load.SideDetector.refreshFromRuntime();
                     nexus.net.RegistrySyncEngine.invalidateCache();
-                    nexus.bukkit.BukkitKernel bk = nexus.bukkit.BukkitKernel.get();
-                    if (bk != null) {
-                        bk.hostBridge().setVerifierLoader(loader);
+                    // V9.6 R5-14 修正：setVerifierLoader 只能由 verifier 工件设置——
+                    // 旧实现对每个 bukkit/fabric/forge 工件覆写，/nexus-verify 查错 bay
+                    // 致 CNFE（round_16 日志实证：verifier 已 FUNCTIONAL_VERIFIED 但
+                    // 探针查的是最后覆写者的加载器）。Bukkit 插件的宿主访问走
+                    // BukkitKernel.loadPlugin(a, loader) 自身的 loader，不依赖此处。
+                    if (isVerifier) {
+                        nexus.bukkit.BukkitKernel bkV = nexus.bukkit.BukkitKernel.get();
+                        if (bkV != null) {
+                            bkV.hostBridge().setVerifierLoader(loader);
+                        }
                     }
                 }
                 if (a.ecosystem.isBukkitLike() && nexus.bukkit.BukkitKernel.get() != null) {
@@ -568,6 +575,12 @@ public final class NexusKernel {
      */
     private static String annotateNsmeSubfamily(String diagnostic,
             Map<String, Integer> nsmeFamilyCounts) {
+        // R5-3（R4-2 产物落地·消费点 1）：可桥接缺员学习——NSME/NSFE/ICCE 诊断经
+        // NsmeBridgeConsumption（内部 parse+dispatch）匹配 Builder.configure /
+        // Lazy.of 两族时记入学习集，供后续隔离舱 define 时预定义桥类（消费点 2 =
+        // buildLoader）。链路详见 NsmeBridgeConsumption 类注释；本调用自带全量
+        // try/catch，绝不向诊断路径扩散。
+        nexus.translate.nsme.NsmeBridgeConsumption.learnFromDiagnostic(diagnostic);
         if (diagnostic == null || diagnostic.isEmpty()
                 || !(diagnostic.contains("NoSuchMethodError")
                         || diagnostic.contains("NoSuchFieldError"))) {
@@ -740,11 +753,86 @@ public final class NexusKernel {
     }
 
     /**
-     * v6 依赖池回退：data/components 按文件名前缀探测声明的依赖 jar（真实扫描
-     * 验证 modId 匹配；同生态优先）。未找到返回 null（不伪造依赖存在）。
+     * v6 依赖池回退：声明的依赖 jar 池探测（真实验证 modId；未找到返回 null，
+     * 不伪造依赖存在）。v9.6 R5-6 双池：① data/external/index.json——modId→file→
+     * version 索引，键取自外部 jar 真实元数据（fabric.mod.json /
+     * META-INF/neoforge.mods.toml / mods.toml，生成探针走 ModScanner.scanDeep
+     * 同源链——不凭文件名断言），查 index 后核验文件存在，并按声明方生态选
+     * 变体（REI forge/fabric/neoforge 三变体；CC-Tweaked 真实 modId 为
+     * computercraft，文件名 cc-tweaked 前缀永不命中——索引化正是为此）；
+     * ② data/components 按文件名前缀探测 + scanDeep 验证（v6 原路径，行为不变）。
+     * external 先查：同 modId 双池冲突时 external 仅在持有同生态变体时命中
+     * （严格优于 components 的生态无感首中——真实案例 cloth_config：FORGE 声明
+     * 方应得 external forge 11.1.165 而非 components 的 neoforge 15.0.166）；
+     * external 无同生态变体时原样回落 components，v6 行为完全保留。
      */
     private static Path findPoolDependency(Path home, String depId,
             nexus.core.Ecosystem eco) {
+        // ---- v9.6 R5-6：data/external 外部库索引（R4-5 下载 jar 的挂载链落地）。
+        // 跨生态不挂载（v6 语义保持），fabric 系请求方互通 FABRIC 变体（buildLoader
+        // 对 fabricLike 走 fabric 重映射会话，FABRIC 变体 API 面语义一致）。
+        try {
+            Path extIdx = home.resolve("data").resolve("external").resolve("index.json");
+            if (Files.isRegularFile(extIdx)) {
+                com.google.gson.JsonObject entries = com.google.gson.JsonParser
+                        .parseReader(new java.io.InputStreamReader(Files.newInputStream(extIdx),
+                                StandardCharsets.UTF_8))
+                        .getAsJsonObject().getAsJsonObject("entries");
+                if (entries != null && entries.size() > 0) {
+                    com.google.gson.JsonArray variants = null;
+                    // 查找次序：原样 modId → 下划线/连字符互通（fabric modid 允许连字符、
+                    // forge 取下划线，同族跨生态声明两种拼写都出现——仅键名归一，
+                    // 变体生态过滤仍保真 modId 语义）
+                    for (String key : new String[] {depId,
+                            depId.replace('_', '-'), depId.replace('-', '_')}) {
+                        if (key != null && entries.has(key) && entries.get(key).isJsonArray()) {
+                            variants = entries.getAsJsonArray(key);
+                            break;
+                        }
+                    }
+                    if (variants == null) {
+                        for (Map.Entry<String, com.google.gson.JsonElement> e : entries.entrySet()) {
+                            if (depId.equalsIgnoreCase(e.getKey()) && e.getValue().isJsonArray()) {
+                                variants = e.getValue().getAsJsonArray();
+                                break;
+                            }
+                        }
+                    }
+                    if (variants != null) {
+                        Path extDir = extIdx.getParent();
+                        for (com.google.gson.JsonElement ve : variants) {
+                            if (ve == null || !ve.isJsonObject() || !ve.getAsJsonObject().has("file")) {
+                                continue;
+                            }
+                            String file = ve.getAsJsonObject().get("file").getAsString();
+                            // 防路径逃逸：仅接受 external 同目录纯文件名
+                            if (file == null || file.isEmpty()
+                                    || file.indexOf('/') >= 0 || file.indexOf('\\') >= 0
+                                    || file.contains("..")) {
+                                continue;
+                            }
+                            Path cand = extDir.resolve(file);
+                            if (!Files.isRegularFile(cand)) {
+                                continue; // 核验文件存在（缺失/被清理：跳过该条目）
+                            }
+                            String varEco = ve.getAsJsonObject().has("ecosystem")
+                                    ? ve.getAsJsonObject().get("ecosystem").getAsString() : "";
+                            boolean exact = eco != null
+                                    && eco.name().equalsIgnoreCase(varEco);
+                            boolean fabricBridge = eco != null && eco.isFabricLike()
+                                    && "FABRIC".equalsIgnoreCase(varEco);
+                            if (exact || fabricBridge) {
+                                return cand;
+                            }
+                            // 生态不符：继续看下一变体；external 无同生态变体则回落 components
+                        }
+                    }
+                }
+            }
+        } catch (Throwable extFailure) {
+            // external 索引缺失/损坏：直接回落 components 主路径（无回退）
+        }
+        // ---- v6 原路径：data/components 按文件名前缀探测（scanDeep 真实验证） ----
         try {
             java.nio.file.DirectoryStream<Path> ds = java.nio.file.Files.newDirectoryStream(
                     home.resolve("data").resolve("components"), "*.jar");
@@ -936,6 +1024,16 @@ public final class NexusKernel {
                     nexus.translate.LegacySurface.materialClassBytes());
             NexusLogger.info("TranslationSession " + session.mode + " attached to " + fileName
                     + " (legacy API surface + adapters pre-defined)");
+        }
+        // R5-3（R4-2 产物落地·消费点 2）：已学习缺员（消费点 1 记录的两族）在本舱
+        // define 时预定义桥类影子（Builder.configure / Lazy.of 缺员 → 内核桩副本 +
+        // 真实签名成员，经 defineGenerated 进 generated 缓存——NxAdapters 模式；
+        // 真类优先：可解析副本已含该成员则跳过）。predefineInto 内部全量容错。
+        try {
+            nexus.translate.nsme.NsmeBridgeConsumption.predefineInto(loader);
+        } catch (Throwable nsmeBridgeFailure) {
+            NexusLogger.warn("NSME bridge predefine skipped for " + fileName + ": "
+                    + nsmeBridgeFailure.getClass().getSimpleName());
         }
         // V9.6 R1-9 接线：远古模组旧 API 桩层注入（.litemod/Rift/Meddle/1.6.4-Forge
         // 入口类加载可见性保证；真类优先，纯 drop-in 语料零注入零开销）

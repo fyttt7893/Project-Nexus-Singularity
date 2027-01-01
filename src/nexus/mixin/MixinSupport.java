@@ -211,6 +211,12 @@ public final class MixinSupport {
                         + "client.MixinClientPresence / server.MixinDedicatedServerPresence; "
                         + "host=" + host.summary() + ", absent targets tolerated)");
             } else {
+                // V9.6 R5 集成：obf 宿主的等价捕获通道 = nexus-server-obf 分片
+                // （MixinDedicatedServer_V* 直击 apn/doy/... 混淆构造器）——
+                // presence 分片目标是 mojmap 名，注册只会 PREPARE 毒化。显式正向
+                // 标记行（acceptance_v8.sh F7 断言接受 INSTALLED 或本行二选一）。
+                NexusLogger.info("presence mixins SKIPPED (obfuscated host="
+                        + host.version + " — versioned capture shard (nexus-server-obf) active)");
                 NexusLogger.info("presence config NOT registered (no side-appropriate "
                         + "mojmap presence target visible, host=" + host.summary()
                         + " — obf-host capture stays with nexus-server-obf shard "

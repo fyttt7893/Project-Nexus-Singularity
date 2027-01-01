@@ -52,4 +52,24 @@ public final class GL13Bridge {
         GLDispatch.call(GLDispatch.PROFILE_GL13, "glCompressedTexSubImage2D", target, level,
                 xoffset, yoffset, width, height, format, imageSize, data);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // legacy.lwjgl.org GL13 javadoc 的缓冲形态不带 imageSize（由 data.remaining()
+    // 推断）；宿主 LWJGL3 GL13C 同签名直转。既有带 imageSize 形态保留（只加不改）。
+
+    /** LWJGL2 官方形态：压缩纹理上传（imageSize 由 data 缓冲推断）。 */
+    public static void glCompressedTexImage2D(int target, int level, int internalformat,
+                                              int width, int height, int border,
+                                              ByteBuffer data) {
+        GLDispatch.call(GLDispatch.PROFILE_GL13, "glCompressedTexImage2D", target, level,
+                internalformat, width, height, border, data);
+    }
+
+    /** LWJGL2 官方形态：压缩纹理子区更新（imageSize 由 data 缓冲推断）。 */
+    public static void glCompressedTexSubImage2D(int target, int level, int xoffset,
+                                                 int yoffset, int width, int height, int format,
+                                                 ByteBuffer data) {
+        GLDispatch.call(GLDispatch.PROFILE_GL13, "glCompressedTexSubImage2D", target, level,
+                xoffset, yoffset, width, height, format, data);
+    }
 }

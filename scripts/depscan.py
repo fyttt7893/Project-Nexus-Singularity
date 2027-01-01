@@ -22,9 +22,13 @@ modpack_test_runner.sh --depscan 前置步骤自动调用（清单落盘后、pl
   C. 版本冲突（同 modid 多版本共存 —— HMCL/Forge 语义典型崩溃源）
   D. 组内 class 级重叠（运行时风险预判）
   E. 无元数据 / server-core / 不可读
-  F. beta 服 Mod 类引用闭环（R4-6 新增）：mod_*.class 字节码常量池引用 vs 包内
+  F. beta 服 Mod 类引用闭环（R4-6）：mod_*.class 字节码常量池引用 vs 包内
      mod 类池（含 server-core 内嵌 mod_*）；未解析引用 → 「预期 FAILED：缺依赖」
      （沙箱单槽位语义下此槽位真跑预期结果为 FAILED(loader)，非崩溃语义）。
+  F2. 跨文件可达性 + 组包建议（R5-12，R4-6 REQUESTS#3 深化）：beta 服 Mod 的
+     mod_* 引用逐文件三分类——self（自含，单槽可加载）/ cross（包内其他 zip|jar
+     提供 → 必须同舱加载）/ missing（全包未解析 → 预期 FAILED：缺依赖）；并按跨
+     文件引用边做连通分量 → 「组包建议」（哪些 zip/jar 必须同舱加载）。
 
 用法：
   python3 scripts/depscan.py --manifest <manifest.csv> [--extra-root <dir>]... [--top 20]
@@ -297,7 +301,9 @@ def nested_jar_ids(zf):
 
 
 def beta_mod_refs(zf, names):
-    """beta 服 Mod 类引用集合：扫描 .class 常量池 UTF8 中的 mod_* 记号（字节级）。"""
+    """beta 服 Mod 类引用集合：扫描 .class 常量池 UTF8 中的 mod_* 记号（字节级）。
+    R5-12：所有含 mod_*.class 的文件均计算（含带元数据 jar，如 Aether Expansion
+    引用 mod_MoreWoolColor、Seasons_Bukkit 提供 mod_seasons——F2 跨文件可达性需要）。"""
     refs = set()
     for n in names:
         if not n.endswith(".class"):
@@ -325,6 +331,10 @@ def scan_archive(path, group, tag=""):
                 return [], ("server-core(craftbukkit;entries=%d;embedded-mods=%s)"
                             % (len(names), ",".join("mod_" + x for x in embedded) or "-")), set(), set()
             classes = {n[:-len(".class")] for n in names if n.endswith(".class")}
+            # R5-12：mod_*.class 拥有者（beta 服 Mod 约定，含带元数据的 jar）→ 常量池引用面
+            own_mods = {"mod_" + m.group(1) for c in classes
+                        if (m := MOD_CLASS_RE.search(c + ".class"))}
+            mod_refs = beta_mod_refs(zf, names) if own_mods else set()
             chain = [
                 ("bukkit", lambda: parse_bukkit(zf, path)),
                 ("fabric", lambda: parse_fabric(zf, path)),
@@ -357,22 +367,16 @@ def scan_archive(path, group, tag=""):
                     if nj:
                         for m in r:
                             m.evidence += "+jar-in-jar×%d" % len(nj)
-                    return r, eco, classes, set()
+                    return r, eco, classes, (mod_refs if own_mods else set())
             # Beta 服 Mod 约定：net/minecraft/server/mod_*.class → modid=类简名
-            modids = []
-            for n in names:
-                m = MOD_CLASS_RE.search(n)
-                if m:
-                    mid = "mod_" + m.group(1)
-                    if mid not in modids:
-                        modids.append(mid)
+            modids = sorted(own_mods)
             if modids:
                 ev = "beta-server:mod_*.class×%d" % len(modids)
                 return ([Mod(mid, mid, "?", "beta-server", ev, path, group, tag=tag)
-                         for mid in modids], ev, classes, beta_mod_refs(zf, names))
+                         for mid in modids], ev, classes, mod_refs)
             # 松散类分布（BTW/MITE 型）：无任何元数据 → legacy-classdump
             top = sorted({n.split("/")[0] for n in names if "/" in n})[:3]
-            return [], "legacy-classdump(top:%s;entries=%d)" % (",".join(top), len(names)), classes, set()
+            return [], "legacy-classdump(top:%s;entries=%d)" % (",".join(top), len(names)), classes, mod_refs
     except Exception as e:
         return [], "unreadable:%s" % type(e).__name__, set(), set()
 
@@ -439,28 +443,53 @@ def main():
     mods, unreads, nometa, special = [], [], [], []
     class_map = {}  # (group, class) -> [files]
     file_mod_pool = {}  # group -> set(mod_X)  包内 mod 类池（beta 引用闭环解析用）
-    file_refs = {}   # basename -> set(mod_X)  beta-server 文件的 mod_* 引用
+    file_refs = {}   # (group, basename) -> set(mod_X)  beta-server 文件的 mod_* 引用（F 清单口径）
+    file_own_mods = {}  # (group, basename) -> set(mod_X)  所有含 mod_*.class 文件的自有 mod 类（F2 提供者池）
+    file_refs_all = {}  # (group, basename) -> set(mod_X)  F2：全部 mod_*.class 文件的引用面（含带元数据 jar）
+    file_kind = {}    # (group, basename) -> "zip"|"jar"
+    core_by_group = {}  # group -> (core basename, set(内嵌 mod_X))  server-core 类基线
     for path, grp, tag in files:
         ms, ev, classes, refs = scan_archive(path, grp, tag)
+        bname = os.path.basename(path)
         if ev.startswith("unreadable"):
-            unreads.append((os.path.basename(path), ev))
+            unreads.append((bname, ev))
         elif ev.startswith("server-core"):
-            special.append((os.path.basename(path), ev))
+            special.append((bname, ev))
+            mcore = re.search(r"embedded-mods=([^)]*)", ev)
+            core_mods = {x for x in (mcore.group(1).split(",") if mcore else []) if x}
+            prev = core_by_group.get(grp, ("", set()))
+            core_by_group[grp] = (prev[0] or bname, prev[1] | core_mods)
         elif not ms:
-            nometa.append((os.path.basename(path), ev))
+            nometa.append((bname, ev))
         else:
             mods.extend(ms)
         if not ev.startswith("server-core"):
             for c in classes:
-                class_map.setdefault((grp, c), []).append(os.path.basename(path))
+                class_map.setdefault((grp, c), []).append(bname)
         else:
-            # server-core 内嵌 mod_* → 类基线（引用闭环可解析，但不作为模组身份）
+            # server-core 内嵌 mod_* → 类基线（引用闭环可解析，但不作为模组身份）。
+            # R5-12 修复：server-core 分支 classes=空集（内嵌名单在 evidence 串里）——
+            # 从 ev 解析后入池，使 F 清单口径「含 server-core 内嵌」真实生效。
+            mcore = re.search(r"embedded-mods=([^)]*)", ev)
+            for x in (mcore.group(1).split(",") if mcore else []):
+                if x:
+                    file_mod_pool.setdefault(grp, set()).add(x)
             for c in classes:
                 m = re.search(r"(?:^|/)mod_([A-Za-z0-9_]+)$", c)
                 if m:
                     file_mod_pool.setdefault(grp, set()).add("mod_" + m.group(1))
         if ms and ms[0].eco == "beta-server":
-            file_refs[os.path.basename(path)] = refs
+            file_refs[(grp, bname)] = refs
+        # R5-12（F2）：提供者池/引用面扩到所有含 mod_*.class 的文件（含带元数据 jar；
+        # refs 非空 ⟺ 该文件拥有 mod 类且已扫常量池；F 清单口径 file_refs 不变）
+        if not ev.startswith("server-core"):
+            own_mods = {"mod_" + m.group(1) for c in classes
+                        if (m := re.search(r"(?:^|/)mod_([A-Za-z0-9_]+)$", c))}
+            if own_mods:
+                file_own_mods[(grp, bname)] = own_mods
+                file_kind[(grp, bname)] = "zip" if path.lower().endswith(".zip") else "jar"
+                if refs:
+                    file_refs_all[(grp, bname)] = refs
         for c in classes:
             m = re.search(r"(?:^|/)mod_([A-Za-z0-9_]+)$", c)
             if m:
@@ -519,19 +548,84 @@ def main():
     all_dups, all_conf, all_missing, all_soft = analyze(mods, "GLOBAL-UNION(全槽位合并)")
 
     # ---- F. beta 服 Mod 类引用闭环（R4-6）：mod_* 引用 vs 包内 mod 类池 ----
-    beta_file_group = {}  # beta-server 文件 basename → 组
-    for path, grp, tag in files:
-        if os.path.basename(path) in file_refs:
-            beta_file_group[os.path.basename(path)] = grp
     beta_refs_missing = []
-    for fname, refs in sorted(file_refs.items()):
-        grp = beta_file_group.get(fname, "?")
+    for (grp, fname), refs in sorted(file_refs.items()):
         pool = file_mod_pool.get(grp, set())
         for ref in sorted(refs - pool):
             beta_refs_missing.append({
                 "group": grp, "file": fname, "missing_ref": ref,
                 "expected": EXPECTED_FAILED_DEP,
             })
+
+    # ---- F2. 跨文件可达性 + 组包建议（R5-12）：self / cross / core / missing 四分类
+    # + 跨文件引用边连通分量（同舱约束）。与 F 口径一致性：对 beta-server 文件，
+    # missing ⊆ F 清单（F 类池 = 全部文件 mod 类 + server-core 内嵌，与 F2 解析池同源）。----
+    beta_provider = {}  # (group, mod_X) -> [basename]（含带元数据 jar 的全体提供者）
+    for (grp, b), own in file_own_mods.items():
+        for x in own:
+            beta_provider.setdefault((grp, x), []).append(b)
+
+    def classify_ref(grp, fname, ref):
+        """→ ("self",[]) | ("cross",[files]) | ("core",[core basename]) | ("missing",[])"""
+        if ref in file_own_mods.get((grp, fname), set()):
+            return "self", []
+        prov = [b for b in beta_provider.get((grp, ref), []) if b != fname]
+        if prov:
+            return "cross", sorted(set(prov))
+        core_name, core_mods = core_by_group.get(grp, ("", set()))
+        if ref in core_mods:
+            return "core", [core_name]
+        return "missing", []
+
+    beta_cross_files = []  # 有引用的 mod_*.class 文件逐文件分类（JSON 全量）
+    edges = []            # (group, fileA, fileB) 跨文件边（同舱约束）
+    for (grp, fname), refs in sorted(file_refs_all.items()):
+        entry = {"group": grp, "file": fname, "kind": file_kind.get((grp, fname), "?"),
+                 "refs_self": [], "refs_cross": {}, "refs_core": {}, "refs_missing": []}
+        for ref in sorted(refs):
+            cat, prov = classify_ref(grp, fname, ref)
+            if cat == "self":
+                entry["refs_self"].append(ref)
+            elif cat == "cross":
+                entry["refs_cross"][ref] = prov
+                for p in prov:
+                    edges.append((grp, fname, p))
+            elif cat == "core":
+                entry["refs_core"][ref] = prov
+            else:
+                entry["refs_missing"].append(ref)
+        beta_cross_files.append(entry)
+
+    # 连通分量（union-find；全体 mod_*.class 文件为节点 + 跨文件边；组内封闭——
+    # 纯提供者（无引用）文件亦入节点：被依赖的库型 mod 同舱才能加载）
+    parent = {}
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    def union(a, b):
+        parent[find(a)] = find(b)
+    nodes = list(file_own_mods.keys())
+    for n in nodes:
+        find(n)
+    for grp, a, b in edges:
+        union((grp, a), (grp, b))
+    comp = {}
+    for n in nodes:
+        comp.setdefault(find(n), set()).add(n)
+    coload_groups = []
+    for root_node, members in comp.items():
+        if len(members) < 2:
+            continue
+        coload_groups.append({
+            "group": root_node[0] if root_node else "",
+            "files": sorted(b for _g, b in members),
+            "kinds": sorted({file_kind.get(m, "?") for m in members}),
+            "note": "跨文件 mod_* 类引用连通 → 必须同舱加载",
+        })
+    coload_groups.sort(key=lambda e: (-len(e["files"]), e["group"], e["files"][0]))
 
     class_conflicts = []
     for (grp, cls), fset in sorted(class_map.items()):
@@ -567,6 +661,13 @@ def main():
         "beta_class_refs_missing": beta_refs_missing,
         "beta_class_refs_missing_total": len(beta_refs_missing),
         "expected_failed_missing_dep_total": len(all_missing) + len(beta_refs_missing),
+        # R5-12（F2）：跨文件可达性 + 组包建议
+        "beta_cross_zip_graph": {
+            "beta_files_with_refs": len(beta_cross_files),
+            "files": beta_cross_files,
+            "coload_groups": coload_groups,
+            "coload_groups_total": len(coload_groups),
+        },
         "nometa_files": nometa[:args.top], "unreadable": unreads[:args.top],
         "special": special,
     }
@@ -605,6 +706,32 @@ def main():
     for e in report["beta_class_refs_missing"]:
         print(f"  [预期FAILED:缺依赖][{e['group']}] {e['file']} → {e['missing_ref']}"
               f"（引用 mod 类不存在于包内，首炸候选）")
+    print(f"\n=== F2. 跨文件可达性 + 组包建议（beta 服 Mod；zip 槽位聚焦，"
+          f"mod_*.class 文件（含带元数据 jar）{report['beta_cross_zip_graph']['beta_files_with_refs']}） ===")
+    for e in beta_cross_files:
+        if e["kind"] != "zip":
+            continue
+        bits = []
+        if e["refs_cross"]:
+            bits.append("跨文件: " + ", ".join(
+                f"{r}<-{','.join(p)}" for r, p in e["refs_cross"].items()))
+        if e["refs_core"]:
+            bits.append("核心常驻: " + ", ".join(
+                f"{r}<-{','.join(p)}(server-core)" for r, p in e["refs_core"].items()))
+        if e["refs_missing"]:
+            bits.append("缺失: " + ",".join(e["refs_missing"]))
+        print(f"  [{e['group']}] {e['file']} (zip): "
+              f"self×{len(e['refs_self'])} | {' | '.join(bits) if bits else '全部自含'}")
+    print(f"  --- 组包建议（跨文件引用连通分量，{report['beta_cross_zip_graph']['coload_groups_total']} 个多文件舱组） ---")
+    for g in report["beta_cross_zip_graph"]["coload_groups"]:
+        print(f"  舱组[{g['group']}]({len(g['files'])}): {' | '.join(g['files'])}")
+    missing_by_file = {}
+    for e in beta_cross_files:
+        if e["refs_missing"]:
+            missing_by_file.setdefault(e["group"], []).append(
+                f"{e['file']}({','.join(e['refs_missing'])})")
+    for g, items in sorted(missing_by_file.items()):
+        print(f"  [组包提示][{g}] 缺失引用需外部补齐后方可闭环入舱: {'; '.join(items)}")
     print(f"\n=== E. 无元数据 / 特殊容器 ===")
     for n_, ev in report["nometa_files"]:
         print(f"  [nometa] {n_} — {ev}")

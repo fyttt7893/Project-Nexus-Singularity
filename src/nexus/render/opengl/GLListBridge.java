@@ -99,4 +99,25 @@ public final class GLListBridge {
     public static void glListBase(int base) {
         GLDispatch.call(GLDispatch.PROFILE_GL11, "glListBase", base);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // legacy.lwjgl.org GL11 javadoc 的 glCallLists 真实字形是单缓冲参数
+    // （Byte/Int/ShortBuffer，n 与 type 由缓冲自身推断），非 (n, type, buffer)
+    // 三参形态。旧字形批次 mod 编译期绑定的正是单缓冲形；宿主 LWJGL3 GL11C
+    // 同签名直转。既有三参形态保留（只加不改）。
+
+    /** LWJGL2 官方形态：批量重放（字节列表名缓冲，宿主推断 n/type）。 */
+    public static void glCallLists(java.nio.ByteBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", lists);
+    }
+
+    /** LWJGL2 官方形态：批量重放（整型列表名缓冲——字形批次最常用形态）。 */
+    public static void glCallLists(java.nio.IntBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", lists);
+    }
+
+    /** LWJGL2 官方形态：批量重放（短整型列表名缓冲）。 */
+    public static void glCallLists(java.nio.ShortBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", lists);
+    }
 }

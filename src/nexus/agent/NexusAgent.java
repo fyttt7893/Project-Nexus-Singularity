@@ -65,6 +65,15 @@ public final class NexusAgent {
         URL self = NexusAgent.class.getProtectionDomain().getCodeSource().getLocation();
         Path libDir = Paths.get(self.toURI()).getParent().resolve("lib");
 
+        // V9.6 R5-1 配套：最小 JDK-only hooks 集上 bootstrap 搜索路径。
+        // bundler 宿主（真实 server.jar/client.jar 的 META-INF/versions 内层 jar）的
+        // DedicatedServer/TitleScreen 由 bundler URLClassLoader（parent=平台加载器）装载，
+        // Mixin 注入的 nexus.hooks.NexusHooks / nexus.load.SideDetector 调用代码在该
+        // 加载器下不可见 → NoClassDefFoundError。bootstrap 副本对全部加载器可见；
+        // 【铁律】绝不能整包 agent jar 上 bootstrap（nexus.mixin/translate 引用第三方
+        // asm/mixin，bootstrap 副本解析会 NCDFE）——只提取 JDK-only 白名单条目。
+        appendBootstrapHooks(Paths.get(self.toURI()), inst);
+
         List<URL> urls = new ArrayList<>();
         urls.add(self);
         for (String lib : KERNEL_LIBS) {
@@ -84,5 +93,54 @@ public final class NexusAgent {
         Class<?> kernel = Class.forName("nexus.core.NexusKernel", true, kernelLoader);
         kernel.getMethod("boot", String.class, Instrumentation.class)
                 .invoke(null, agentArgs, inst);
+    }
+
+    /**
+     * 最小 hooks jar 上 bootstrap（幂等语义由 JVM 保证：重复追加同一资源无副作用）。
+     * 白名单：NexusHooks + SideDetector（含嵌套）+ NexusLogger（含嵌套）+
+     * ModArtifact（含嵌套）+ nexus/obf/dedicatedserver.properties——全部 JDK-only
+     * （R5-1 实验端到端验证的类单）。
+     */
+    private static void appendBootstrapHooks(Path selfJar, Instrumentation inst) {
+        try {
+            java.io.File boot = java.io.File.createTempFile("nexus-hooks-boot", ".jar");
+            boot.deleteOnExit();
+            java.util.regex.Pattern keep = java.util.regex.Pattern.compile(
+                    "nexus/hooks/.+\\.class"
+                    + "|nexus/load/SideDetector(\\$.+)?\\.class"
+                    + "|nexus/core/NexusLogger(\\$.+)?\\.class"
+                    + "|nexus/core/ModArtifact(\\$.+)?\\.class"
+                    + "|nexus/obf/dedicatedserver\\.properties");
+            int entries = 0;
+            try (java.util.jar.JarFile src = new java.util.jar.JarFile(selfJar.toFile());
+                 java.util.jar.JarOutputStream out = new java.util.jar.JarOutputStream(
+                         new java.io.FileOutputStream(boot))) {
+                java.util.Enumeration<java.util.jar.JarEntry> e = src.entries();
+                while (e.hasMoreElements()) {
+                    java.util.jar.JarEntry je = e.nextElement();
+                    if (je.isDirectory() || !keep.matcher(je.getName()).matches()) {
+                        continue;
+                    }
+                    java.util.jar.JarEntry copy = new java.util.jar.JarEntry(je.getName());
+                    copy.setTime(je.getTime());
+                    out.putNextEntry(copy);
+                    try (java.io.InputStream in = src.getInputStream(je)) {
+                        in.transferTo(out);
+                    }
+                    out.closeEntry();
+                    entries++;
+                }
+            }
+            if (entries == 0) {
+                System.err.println("[NexusLoader] WARN: bootstrap hooks extraction found 0 entries (agent jar layout changed?)");
+                return;
+            }
+            inst.appendToBootstrapClassLoaderSearch(new java.util.jar.JarFile(boot));
+            System.out.println("[NexusLoader] bootstrap hooks search appended: " + entries
+                    + " entries (" + boot.getName() + ") — bundler-host capture channel armed");
+        } catch (Throwable t) {
+            System.err.println("[NexusLoader] WARN: bootstrap hooks append failed "
+                    + "(bundler DedicatedServer/TitleScreen capture may be unavailable): " + t);
+        }
     }
 }

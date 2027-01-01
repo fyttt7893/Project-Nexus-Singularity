@@ -1385,4 +1385,120 @@ public class GL11 implements LWJGL2Shim {
     public static void glColor4us(short red, short green, short blue, short alpha) {
         GL11Bridge.glColor4us(red, green, blue, alpha);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // 对照 legacy.lwjgl.org GL11 javadoc 的真缺口：单整参索引绘制 / 类型推断
+    // 客户端数组 / glCallLists 单缓冲形 / glPixelMapu 名族（只加不改既有）。
+
+    /** R5-11 补面：LWJGL2 索引绘制缓冲形态（推断 GL_UNSIGNED_BYTE）。 */
+    public static void glDrawElements(int mode, ByteBuffer indices) {
+        GL11Bridge.glDrawElements(mode, indices);
+    }
+
+    /** R5-11 补面：LWJGL2 索引绘制缓冲形态（推断 GL_UNSIGNED_INT——MC 1.7-1.8 Tessellator 热路径）。 */
+    public static void glDrawElements(int mode, IntBuffer indices) {
+        GL11Bridge.glDrawElements(mode, indices);
+    }
+
+    /** R5-11 补面：LWJGL2 索引绘制缓冲形态（推断 GL_UNSIGNED_SHORT）。 */
+    public static void glDrawElements(int mode, ShortBuffer indices) {
+        GL11Bridge.glDrawElements(mode, indices);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glVertexPointer(int size, int stride, FloatBuffer pointer) {
+        GL11Bridge.glVertexPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glVertexPointer(int size, int stride, DoubleBuffer pointer) {
+        GL11Bridge.glVertexPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glVertexPointer(int size, int stride, IntBuffer pointer) {
+        GL11Bridge.glVertexPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（ShortBuffer → GL_SHORT）。 */
+    public static void glVertexPointer(int size, int stride, ShortBuffer pointer) {
+        GL11Bridge.glVertexPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glColorPointer(int size, int stride, FloatBuffer pointer) {
+        GL11Bridge.glColorPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glColorPointer(int size, int stride, DoubleBuffer pointer) {
+        GL11Bridge.glColorPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（ByteBuffer → GL_UNSIGNED_BYTE）。 */
+    public static void glNormalPointer(int stride, ByteBuffer pointer) {
+        GL11Bridge.glNormalPointer(stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glNormalPointer(int stride, FloatBuffer pointer) {
+        GL11Bridge.glNormalPointer(stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glNormalPointer(int stride, DoubleBuffer pointer) {
+        GL11Bridge.glNormalPointer(stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glNormalPointer(int stride, IntBuffer pointer) {
+        GL11Bridge.glNormalPointer(stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glTexCoordPointer(int size, int stride, FloatBuffer pointer) {
+        GL11Bridge.glTexCoordPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glTexCoordPointer(int size, int stride, DoubleBuffer pointer) {
+        GL11Bridge.glTexCoordPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glTexCoordPointer(int size, int stride, IntBuffer pointer) {
+        GL11Bridge.glTexCoordPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 类型推断形态（ShortBuffer → GL_SHORT）。 */
+    public static void glTexCoordPointer(int size, int stride, ShortBuffer pointer) {
+        GL11Bridge.glTexCoordPointer(size, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 官方名（整型像素映射）。 */
+    public static void glPixelMapu(int map, IntBuffer values) {
+        GL11Bridge.glPixelMapu(map, values);
+    }
+
+    /** R5-11 补面：LWJGL2 官方名（短整型像素映射）。 */
+    public static void glPixelMapu(int map, ShortBuffer values) {
+        GL11Bridge.glPixelMapu(map, values);
+    }
+
+    // ---------- R5-11：glCallLists 官方单缓冲形（经 GLListBridge） ----------
+
+    /** R5-11 补面：LWJGL2 官方形态（字节列表名缓冲）。 */
+    public static void glCallLists(ByteBuffer lists) {
+        GLListBridge.glCallLists(lists);
+    }
+
+    /** R5-11 补面：LWJGL2 官方形态（整型列表名缓冲——字形批次最常用）。 */
+    public static void glCallLists(IntBuffer lists) {
+        GLListBridge.glCallLists(lists);
+    }
+
+    /** R5-11 补面：LWJGL2 官方形态（短整型列表名缓冲）。 */
+    public static void glCallLists(ShortBuffer lists) {
+        GLListBridge.glCallLists(lists);
+    }
 }

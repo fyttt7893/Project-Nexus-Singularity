@@ -98,45 +98,66 @@ public final class V4SelfTest {
         try {
             nexus.net.NexusChannels.register("selftest:loop", nexus.net.HandshakeCodec.SIDE_BOTH,
                     "1", "v4-selftest");
-            nexus.net.NexusChannels.startListener();
-            if (!nexus.net.NexusChannels.listenerOnline()) {
-                throw new IllegalStateException("listener not online");
+            // R5-8（R4-13 REQUEST ②）：默认 25999 与运行中混沌测试同端口段有 bind 竞争
+            // （自动 +1 重试可掩盖真实冲突）——改为探测空闲端口：ServerSocket(0) 取端口
+            // 后关闭再 bind；仅对本次自测临时覆盖 nexus.channel.port，结束恢复原值
+            // （保存/恢复模式与 V4-08 nexus.side 同构）。
+            String savedPortProp = System.getProperty("nexus.channel.port");
+            int selftestPort;
+            try (ServerSocket probe = new ServerSocket()) {
+                probe.setReuseAddress(true);
+                probe.bind(new InetSocketAddress("127.0.0.1", 0));
+                selftestPort = probe.getLocalPort();
             }
-            // loopback 客户端：模拟 HeadlessClient 的完整三帧交换
-            try (Socket s = new Socket()) {
-                s.connect(new InetSocketAddress("127.0.0.1",
-                        nexus.net.NexusChannels.boundPort()), 5000);
-                s.setSoTimeout(10000);
-                DataInputStream in = new DataInputStream(s.getInputStream());
-                DataOutputStream out = new DataOutputStream(s.getOutputStream());
-                nexus.net.HandshakeCodec.NexusHandshake peer =
-                        nexus.net.HandshakeCodec.decodeHandshake(
-                                nexus.net.HandshakeCodec.readFrame(in));
-                nexus.net.HandshakeCodec.NexusHandshake ours =
-                        new nexus.net.HandshakeCodec.NexusHandshake();
-                ours.loaderId = "selftest-client";
-                ours.modId = "loopback";
-                ours.mcVersion = "1.20.4";
-                ours.channels.add(new nexus.net.HandshakeCodec.ChannelInfo("nexus:main",
-                        nexus.net.HandshakeCodec.SIDE_BOTH, "1"));
-                nexus.net.HandshakeCodec.writeFrame(out,
-                        nexus.net.HandshakeCodec.encode(ours));
-                nexus.net.HandshakeCodec.RegistrySyncMessage sync =
-                        nexus.net.HandshakeCodec.decodeSync(
-                                nexus.net.HandshakeCodec.readFrame(in));
-                nexus.net.HandshakeCodec.RegistrySyncMessage ack =
-                        new nexus.net.HandshakeCodec.RegistrySyncMessage();
-                ack.kind = nexus.net.HandshakeCodec.KIND_ACK;
-                ack.entries.add(new String[] { "entriesSeen", String.valueOf(sync.entries.size()) });
-                nexus.net.HandshakeCodec.writeFrame(out,
-                        nexus.net.HandshakeCodec.encode(ack));
-                boolean ok = peer.modId.equals("nexus-kernel") && sync.entries.size() >= 0;
-                NexusLogger.result("SELFTEST V4-02 channels: " + (ok ? "PASS" : "FAIL")
-                        + " (real TCP loopback, peer=" + peer.loaderId + "/" + peer.modId
-                        + ", channels=" + peer.channels.size()
-                        + ", registrySyncEntries=" + sync.entries.size() + ")");
-                if (!ok) {
-                    failures.add("v4-channels");
+            System.setProperty("nexus.channel.port", String.valueOf(selftestPort));
+            try {
+                nexus.net.NexusChannels.startListener();
+                if (!nexus.net.NexusChannels.listenerOnline()) {
+                    throw new IllegalStateException("listener not online");
+                }
+                // loopback 客户端：模拟 HeadlessClient 的完整三帧交换
+                try (Socket s = new Socket()) {
+                    s.connect(new InetSocketAddress("127.0.0.1",
+                            nexus.net.NexusChannels.boundPort()), 5000);
+                    s.setSoTimeout(10000);
+                    DataInputStream in = new DataInputStream(s.getInputStream());
+                    DataOutputStream out = new DataOutputStream(s.getOutputStream());
+                    nexus.net.HandshakeCodec.NexusHandshake peer =
+                            nexus.net.HandshakeCodec.decodeHandshake(
+                                    nexus.net.HandshakeCodec.readFrame(in));
+                    nexus.net.HandshakeCodec.NexusHandshake ours =
+                            new nexus.net.HandshakeCodec.NexusHandshake();
+                    ours.loaderId = "selftest-client";
+                    ours.modId = "loopback";
+                    ours.mcVersion = "1.20.4";
+                    ours.channels.add(new nexus.net.HandshakeCodec.ChannelInfo("nexus:main",
+                            nexus.net.HandshakeCodec.SIDE_BOTH, "1"));
+                    nexus.net.HandshakeCodec.writeFrame(out,
+                            nexus.net.HandshakeCodec.encode(ours));
+                    nexus.net.HandshakeCodec.RegistrySyncMessage sync =
+                            nexus.net.HandshakeCodec.decodeSync(
+                                    nexus.net.HandshakeCodec.readFrame(in));
+                    nexus.net.HandshakeCodec.RegistrySyncMessage ack =
+                            new nexus.net.HandshakeCodec.RegistrySyncMessage();
+                    ack.kind = nexus.net.HandshakeCodec.KIND_ACK;
+                    ack.entries.add(new String[] { "entriesSeen", String.valueOf(sync.entries.size()) });
+                    nexus.net.HandshakeCodec.writeFrame(out,
+                            nexus.net.HandshakeCodec.encode(ack));
+                    boolean ok = peer.modId.equals("nexus-kernel") && sync.entries.size() >= 0;
+                    NexusLogger.result("SELFTEST V4-02 channels: " + (ok ? "PASS" : "FAIL")
+                            + " (real TCP loopback on probed port "
+                            + nexus.net.NexusChannels.boundPort() + ", peer=" + peer.loaderId
+                            + "/" + peer.modId + ", channels=" + peer.channels.size()
+                            + ", registrySyncEntries=" + sync.entries.size() + ")");
+                    if (!ok) {
+                        failures.add("v4-channels");
+                    }
+                }
+            } finally {
+                if (savedPortProp == null) {
+                    System.clearProperty("nexus.channel.port");
+                } else {
+                    System.setProperty("nexus.channel.port", savedPortProp);
                 }
             }
         } catch (Throwable t) {

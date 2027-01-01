@@ -21,6 +21,9 @@ public final class NexusHooks {
     public static void onDedicatedServerCtor(Object server) {
         if (dedicatedServer == null) {
             dedicatedServer = server;
+            // R5-1 任务 B：捕获成功日志（服务端 harness/acceptance grep 目标）
+            System.out.println("[NEXUS] DedicatedServer captured via " + captureSource(server)
+                    + " (class=" + server.getClass().getName() + ")");
             System.out.println("[NexusLoader] ServerMixin: DedicatedServer instance captured (class="
                     + server.getClass().getName() + ")");
         } else {
@@ -28,6 +31,33 @@ public final class NexusHooks {
             dedicatedServer = server;
         }
         serverBootedOnce = true;
+    }
+
+    /**
+     * R5-1 任务 B：捕获来源 mixin 名反查（注入处理器方法被复制进 obf 目标类，
+     * 栈帧类名是 apn/zg/acx 等 obf 名，无 Mixin 字样——按 dedicatedserver.properties
+     * 的 target 反查版本，拼回 MixinDedicatedServer_V&lt;version&gt;）。仅 JDK，零第三方依赖。
+     */
+    private static String captureSource(Object server) {
+        String host = server.getClass().getName();
+        try (java.io.InputStream in = NexusHooks.class
+                .getResourceAsStream("/nexus/obf/dedicatedserver.properties")) {
+            if (in != null) {
+                java.util.Properties p = new java.util.Properties();
+                p.load(in);
+                String suffix = ".target";
+                for (String key : p.stringPropertyNames()) {
+                    if (key.endsWith(suffix) && host.equals(p.getProperty(key))) {
+                        return "MixinDedicatedServer_V"
+                                + key.substring(0, key.length() - suffix.length())
+                                        .replace('.', '_').toUpperCase(java.util.Locale.ROOT);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {
+            // 反查失败不影响捕获语义
+        }
+        return "mixin";
     }
 
     public static Object dedicatedServer() {

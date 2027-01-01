@@ -1,11 +1,15 @@
 {
- "generatedAt": "2027-01-01T11:57:54+00:00",
+ "generatedAt": "2027-01-01T13:32:52+00:00",
  "hosts": [
-  "1.21.1"
+  "1.16.5",
+  "1.18.2",
+  "1.20.4",
+  "1.21.1",
+  "24w06a"
  ],
  "slotsPerHost": 4,
  "modsetSource": "quota:round_v4_01.json (前 4 槽)",
- "clientHost": "1.21.1",
+ "clientHost": "1.20.4",
  "modset": [
   {
    "idx": 1,
@@ -47,21 +51,45 @@
  "assets": {
   "versionManifest": "data/version_manifest.json",
   "serverJars": {
+   "1.16.5": {
+    "path": "versions/1.16.5/server-1.16.5.jar",
+    "present": true,
+    "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
+    "sha1Ok": true
+   },
+   "1.18.2": {
+    "path": "versions/1.18.2/server-1.18.2.jar",
+    "present": true,
+    "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
+    "sha1Ok": true
+   },
+   "1.20.4": {
+    "path": "versions/1.20.4/server-1.20.4.jar",
+    "present": true,
+    "sha1": "8dd1a28015f51b1803213892b50b7b4fc76e594d",
+    "sha1Ok": true
+   },
    "1.21.1": {
     "path": "versions/1.21.1/server-1.21.1.jar",
     "present": true,
     "sha1": "59353fb40c36d304f2035d51e7d6e6baa98dc05c",
     "sha1Ok": true
+   },
+   "24w06a": {
+    "path": "versions/24w06a/server-24w06a.jar",
+    "present": true,
+    "sha1": "703cffc390ff71b7900d7a4356f48bc2108b448e",
+    "sha1Ok": true
    }
   },
   "loaderJar": {
    "path": "dist/nexus-loader.jar",
-   "bytes": 2175309
+   "bytes": 2299619
   },
   "clientJar": {
-   "path": "versions/1.21.1/client-1.21.1.jar",
-   "host": "1.21.1",
-   "bytes": 26836906
+   "path": "versions/1.20.4/client-1.20.4.jar",
+   "host": "1.20.4",
+   "bytes": 24445539
   },
   "modset": {
    "Clumps-6.0.0.28.jar": {
@@ -86,8 +114,24 @@
    }
   },
   "mappings": {
+   "1.16.5": {
+    "path": "data/mappings/1.16.5_server_mappings.txt",
+    "present": true
+   },
+   "1.18.2": {
+    "path": "data/mappings/1.18.2_server_mappings.txt",
+    "present": true
+   },
+   "1.20.4": {
+    "path": "data/mappings/1.20.4_server_mappings.txt",
+    "present": true
+   },
    "1.21.1": {
     "path": "data/mappings/1.21.1_server_mappings.txt",
+    "present": true
+   },
+   "24w06a": {
+    "path": "data/mappings/24w06a_server_mappings.txt",
     "present": true
    }
   }

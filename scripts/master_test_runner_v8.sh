@@ -364,10 +364,14 @@ except Exception:
 
   echo "-- [7/8] RCON 真实功能验收"
   sleep 3
-  CMDS="list nexus-verify nexus diag chunky luckperms serverredirect"
+  # R5-8（R4-13 REQUEST ①）：改 bash 数组形态，"nexus diag" 必须单条 RCON 下发。
+  # 原字符串 $CMDS 未引号展开会拆成 "nexus"+"diag" 两条独立命令（"diag" 单发必为
+  # Unknown command，results_v8_0/round_16/rcon.log 已实证），菜单 diag 验收从未
+  # 真正走过目标路径。rcon_client.py 按 argv 逐条发送，数组元素即单条命令。
+  CMDS=(list nexus-verify "nexus diag" chunky luckperms serverredirect)
   # V9.6 收紧（历史宽松分支）：RCON 会话失败原先仅 echo 不计失败，现记 FAILED
   # （单条命令“未知命令”文案仍由 verify_round.py 的 cmd_ok 逻辑逐模组判定）
-  if ! python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" $CMDS > "$RDIR/rcon.log" 2>&1; then
+  if ! python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" "${CMDS[@]}" > "$RDIR/rcon.log" 2>&1; then
     echo "   FAIL RCON: session failed (see rcon.log)" | tee -a results/master_v8.log
     echo "$RND rcon-session-failed host=$HOST" >> results/failures.txt
   fi

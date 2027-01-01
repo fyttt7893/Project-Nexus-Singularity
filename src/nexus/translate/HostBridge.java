@@ -5,6 +5,7 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -364,5 +365,270 @@ public final class HostBridge {
         out.add("dedicatedServer=" + (dedicatedServer() != null));
         out.add("commands=" + (commands() != null));
         return out;
+    }
+
+    // ---------- R5-14：dedicatedServer 捕获链六层自检面（/nexus diag 接线） ----------
+
+    /**
+     * R5-14：捕获链分层自检（纯 JVM 可跑，任何一层断链只标注 BROKEN/unknown，绝不抛出）。
+     *
+     * <p>背景：{@link #dedicatedServer()} 反射读系统类路径副本 NexusHooks 静态态
+     * （跨加载器），13:09 真实日志出现「读到了 hooks 类但值为 null」——本方法按
+     * 捕获链的六层依赖逐层输出，捕获失败时一眼定位断点：</p>
+     * <ol>
+     *   <li>L1 NexusHooks 类由哪个 loader 解析（系统/TCCL/桥加载器副本分裂检测）；</li>
+     *   <li>L2 NexusHooks.dedicatedServer() 静态字段值（mixin 织入侧是否真的写入）；</li>
+     *   <li>L3 MixinSupport 是否注册了 server-obf 分片（读其公共状态面/静态标记，
+     *       反射失败降级 unknown——HostBridge 与 nexus.mixin 无编译期耦合）；</li>
+     *   <li>L4 DedicatedServerMappings.target(当前版本)（版本化 mixin 目标解析）；</li>
+     *   <li>L5 SideDetector 服务端判定（env + 证据链 + presence 通道）；</li>
+     *   <li>L6 NexusMixinService.getResourceAsStream("apn.class") 可见性
+     *       （Mixin PREPARE 的目标字节码解析面；含 SA-5-1 内层 jar 查找能力探测，
+     *       未合入/NoSuchMethodError 时优雅降级标注 unknown）。</li>
+     * </ol>
+     */
+    public String captureDiagnostics() {
+        StringBuilder out = new StringBuilder("== HostBridge capture diagnostics (R5-14) ==");
+        out.append('\n').append("[L1] hooks class/loader:     ").append(diagHooksLoaderLayer());
+        out.append('\n').append("[L2] hooks dedicatedServer: ").append(diagHooksValueLayer());
+        out.append('\n').append("[L3] server-obf shard:      ").append(diagMixinShardLayer());
+        out.append('\n').append("[L4] DS target(version):    ").append(diagTargetMappingLayer());
+        out.append('\n').append("[L5] side detection:         ").append(diagSideLayer());
+        out.append('\n').append("[L6] apn.class visibility:   ").append(diagResourceLayer());
+        return out.toString();
+    }
+
+    /** L1：NexusHooks 类的 loader 来源（跨加载器静态态分裂检测）。 */
+    private String diagHooksLoaderLayer() {
+        try {
+            ClassLoader sys = ClassLoader.getSystemClassLoader();
+            ClassLoader tccl = Thread.currentThread().getContextClassLoader();
+            ClassLoader self = HostBridge.class.getClassLoader();
+            StringBuilder sb = new StringBuilder();
+            sb.append("bridge.self=").append(describeLoader(self))
+                    .append("; system=").append(describeLoader(sys))
+                    .append("; tccl=").append(describeLoader(tccl))
+                    .append("; bridge.hostLoader=").append(describeLoader(hostLoader()));
+            Class<?> viaSys = Class.forName("nexus.hooks.NexusHooks", false, sys);
+            sb.append("; hooks(sys)=").append(System.identityHashCode(viaSys))
+                    .append(" by ").append(describeLoader(viaSys.getClassLoader()));
+            if (tccl != null && tccl != sys) {
+                Class<?> viaTccl = Class.forName("nexus.hooks.NexusHooks", false, tccl);
+                if (viaTccl != viaSys) {
+                    sb.append("; SPLIT-RISK hooks(tccl)=").append(System.identityHashCode(viaTccl))
+                            .append(" by ").append(describeLoader(viaTccl.getClassLoader()))
+                            .append(" (system/tccl copies differ -> static state split)");
+                } else {
+                    sb.append("; hooks(tccl)=same-copy");
+                }
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return "BROKEN: " + t;
+        }
+    }
+
+    /** L2：NexusHooks.dedicatedServer() 静态字段值（与桥内缓存并排对账）。 */
+    private String diagHooksValueLayer() {
+        try {
+            Class<?> hooks = Class.forName("nexus.hooks.NexusHooks", true,
+                    ClassLoader.getSystemClassLoader());
+            Object value = hooks.getMethod("dedicatedServer").invoke(null);
+            Object everSaw = null;
+            try {
+                everSaw = hooks.getMethod("everSawServer").invoke(null);
+            } catch (Throwable ignoredEver) {
+                // 旧 agent 副本无该 getter：不影响主诊断
+            }
+            return "static=" + describeServer(value)
+                    + "; everSawServer=" + everSaw
+                    + "; bridge.cached=" + describeServer(dedicatedServer)
+                    + " (hooks copy @" + System.identityHashCode(hooks) + ")";
+        } catch (Throwable t) {
+            return "BROKEN: " + t;
+        }
+    }
+
+    /** L3：MixinSupport 的 server-obf 分片注册态（公共状态面 isActive + 静态标记账本，反射降级）。 */
+    private String diagMixinShardLayer() {
+        try {
+            Class<?> ms = Class.forName("nexus.mixin.MixinSupport", false,
+                    HostBridge.class.getClassLoader());
+            Set<?> registered = (Set<?>) staticFieldValue(ms, "REGISTERED_CONFIGS");
+            Set<?> skipped = (Set<?>) staticFieldValue(ms, "SKIPPED_CONFIGS");
+            Set<?> transformTargets = (Set<?>) staticFieldValue(ms, "TRANSFORM_TARGETS");
+            boolean active = (Boolean) staticFieldValue(ms, "active");
+            boolean booted = (Boolean) staticFieldValue(ms, "booted");
+            boolean shard = registered.contains("nexus-server-obf.mixins.json");
+            boolean shardSkipped = skipped.contains("nexus-server-obf.mixins.json");
+            return "serverObfShard=" + (shard ? "registered" : shardSkipped
+                    ? "MIXIN-SKIPPED (conflict decision active!)" : "NOT-registered")
+                    + "; isActive=" + active + "; booted=" + booted
+                    + "; registeredConfigs=" + registered
+                    + "; skippedConfigs=" + (skipped.isEmpty() ? "[]" : skipped.toString())
+                    + "; transformTargets=" + transformTargets;
+        } catch (Throwable t) {
+            return "unknown (" + t + ")";
+        }
+    }
+
+    /** L4：DedicatedServerMappings.target(当前版本)（版本化 mixin 目标解析）。 */
+    private String diagTargetMappingLayer() {
+        String[] versionAndSource = resolveCurrentVersion();
+        String version = versionAndSource[0];
+        String source = versionAndSource[1];
+        String target = resolveDsTarget(version);
+        if (target == null) {
+            return "version=" + version + " (" + source + ")"
+                    + "; DedicatedServerMappings.target=null (no mapping for this version)";
+        }
+        return "version=" + version + " (" + source + ")"
+                + "; DedicatedServerMappings.target=" + target;
+    }
+
+    /** L5：SideDetector 服务端判定（env + 证据链 + presence mixin 通道）。 */
+    private String diagSideLayer() {
+        try {
+            Class<?> sd = Class.forName("nexus.load.SideDetector", false,
+                    HostBridge.class.getClassLoader());
+            String describe = (String) sd.getMethod("describe").invoke(null);
+            Object mixinConfirmed = null;
+            try {
+                mixinConfirmed = sd.getMethod("mixinConfirmed").invoke(null);
+            } catch (Throwable ignoredConfirmed) {
+                // 无该公共面：describe 已含 env 证据
+            }
+            return "SideDetector.describe()=[" + describe + "]"
+                    + "; mixinConfirmed=" + mixinConfirmed;
+        } catch (Throwable t) {
+            return "unknown (" + t + ")";
+        }
+    }
+
+    /**
+     * L6：NexusMixinService.getResourceAsStream("apn.class") 可见性
+     * （Mixin PREPARE 的目标字节码解析面：APP -> host 回退 -> IRemapper 别名链）。
+     *
+     * <p>含 SA-5-1 内层 jar（bundler）查找能力探测：其尚未合入/签名变更时
+     * 以 NoSuchMethodError 优雅降级标注 unknown，绝不崩溃。</p>
+     */
+    private String diagResourceLayer() {
+        try {
+            Class<?> svc = Class.forName("nexus.mixin.NexusMixinService", false,
+                    HostBridge.class.getClassLoader());
+            Object instance = svc.getDeclaredConstructor().newInstance();
+            StringBuilder sb = new StringBuilder();
+            sb.append("getResourceAsStream(\"apn.class\")=")
+                    .append(probeResource(svc, instance, "apn.class"));
+            // 版本化目标衍生的资源名（当前版本 != 1.21.1 时另测，如 ama.class）
+            String target = resolveDsTarget(resolveCurrentVersion()[0]);
+            if (target != null && !target.isEmpty() && !"apn".equals(target)) {
+                sb.append("; getResourceAsStream(\"").append(target).append(".class\")=")
+                        .append(probeResource(svc, instance, target + ".class"));
+            }
+            sb.append("; inner-jar-lookup=").append(describeInnerJarLookup(svc));
+            return sb.toString();
+        } catch (NoSuchMethodError nme) {
+            // SA-5-1 变更中的签名形态：未合入/形态不同 -> unknown 降级
+            return "unknown (NoSuchMethodError: " + nme.getMessage() + ")";
+        } catch (Throwable t) {
+            return "unknown (" + t + ")";
+        }
+    }
+
+    /** 当前宿主版本（显式属性 > 引擎 hostVersion > VersionDetector；全部失败标 unresolved）。 */
+    private static String[] resolveCurrentVersion() {
+        String forced = System.getProperty("nexus.baseGameVersion");
+        if (forced != null && !forced.isEmpty()) {
+            return new String[] {forced, "-Dnexus.baseGameVersion"};
+        }
+        try {
+            TranslationEngine engine = TranslationEngine.get();
+            if (engine != null && engine.hostVersion() != null
+                    && !engine.hostVersion().isEmpty()) {
+                return new String[] {engine.hostVersion(), "TranslationEngine.hostVersion()"};
+            }
+        } catch (Throwable ignoredEngine) {
+            // 引擎未启动：继续 VersionDetector
+        }
+        try {
+            Class<?> vd = Class.forName("nexus.core.VersionDetector", false,
+                    HostBridge.class.getClassLoader());
+            String version = (String) vd.getMethod("detect").invoke(null);
+            return new String[] {version == null || version.isEmpty() ? "unresolved" : version,
+                    "VersionDetector.detect()"};
+        } catch (Throwable t) {
+            return new String[] {"unresolved",
+                    "VersionDetector unavailable (" + t.getClass().getSimpleName() + ")"};
+        }
+    }
+
+    /** DedicatedServerMappings.target(version)（nexus.mixin 无编译期耦合，反射可达性由调用方保证）。 */
+    private static String resolveDsTarget(String version) {
+        try {
+            Class<?> dsm = Class.forName("nexus.mixin.DedicatedServerMappings", false,
+                    HostBridge.class.getClassLoader());
+            return (String) dsm.getMethod("target", String.class).invoke(null, version);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 单资源可见性探测（VISIBLE / null；流即时关闭）。 */
+    private static String probeResource(Class<?> svc, Object instance, String resource) {
+        try {
+            Object in = svc.getMethod("getResourceAsStream", String.class).invoke(instance, resource);
+            if (in == null) {
+                return "null (not resolvable via APP/host-fallback/IRemapper chain)";
+            }
+            try {
+                ((java.io.InputStream) in).close();
+            } catch (Throwable ignoredClose) {
+                // 关闭失败不影响可见性结论
+            }
+            return "VISIBLE";
+        } catch (NoSuchMethodError nme) {
+            throw nme; // 上层统一 unknown 降级（SA-5-1 未合入形态）
+        } catch (Throwable t) {
+            return "error (" + t.getClass().getSimpleName() + ": " + t.getMessage() + ")";
+        }
+    }
+
+    /** SA-5-1 内层 jar 查找能力探测：声明方法名含 "inner" 即视为已合入，否则标注未合入。 */
+    private static String describeInnerJarLookup(Class<?> svc) {
+        try {
+            for (Method m : svc.getDeclaredMethods()) {
+                if (m.getName().toLowerCase(java.util.Locale.ROOT).contains("inner")) {
+                    return "present (SA-5-1): " + m.getName();
+                }
+            }
+            return "unknown (SA-5-1 inner-jar lookup NOT merged)";
+        } catch (Throwable t) {
+            return "unknown (" + t.getClass().getSimpleName() + ")";
+        }
+    }
+
+    /** 反射读取静态字段值（字段不存在/不可达由调用方统一降级）。 */
+    private static Object staticFieldValue(Class<?> owner, String field) throws Exception {
+        Field f = owner.getDeclaredField(field);
+        f.setAccessible(true);
+        return f.get(null);
+    }
+
+    private static String describeLoader(ClassLoader cl) {
+        if (cl == null) {
+            return "null";
+        }
+        String name = cl.getName();
+        return (name == null || name.isEmpty() ? cl.getClass().getSimpleName() : name)
+                + "@" + System.identityHashCode(cl);
+    }
+
+    private static String describeServer(Object server) {
+        if (server == null) {
+            return "null";
+        }
+        return server.getClass().getName() + "@" + System.identityHashCode(server)
+                + " by " + describeLoader(server.getClass().getClassLoader());
     }
 }

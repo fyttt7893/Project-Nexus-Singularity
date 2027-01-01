@@ -230,7 +230,23 @@ public final class NexusMenu {
                 .append(MixinConflictGuard.transformFailures().size()).append('\n');
         sb.append("auto-content: ").append(nexus.translate.ContentInjector.describeMap())
                 .append('\n');
+        // R5-14：HostBridge 捕获链六层自检（L1 hooks loader / L2 静态字段 / L3 server-obf
+        // 分片 / L4 版本化目标 / L5 侧别 / L6 apn.class 可见性）——捕获失败时逐层定位断点
+        sb.append(hostBridgeCaptureDiagnostics()).append('\n');
         return sb.toString();
+    }
+
+    /** R5-14：HostBridge.captureDiagnostics() 接线（引擎未启动/异常时降级一行，绝不抛出）。 */
+    private static String hostBridgeCaptureDiagnostics() {
+        try {
+            nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
+            if (engine == null) {
+                return "hostbridge: TranslationEngine not booted (no HostBridge instance)";
+            }
+            return "hostbridge:\n" + engine.bridge().captureDiagnostics();
+        } catch (Throwable t) {
+            return "hostbridge: capture failed: " + t;
+        }
     }
 
     // ---------- v9：F3 GUI 无头渲染 ----------

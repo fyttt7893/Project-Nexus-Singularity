@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3 完成，Round 4 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4 完成，Round 5 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -40,7 +40,9 @@
   已完成；v9.6 Round 1（SA-1.1..SA-1.16）完成并集成推送（commit 83d3bf18），
   Round 2（SA-2.1..SA-2.16）完成并集成推送（commit 0b701b2b），
   Round 3（SA-3.1..SA-3.16）完成并集成推送（commit 647dd9e8，15+1/16——
-  SA-3.7 超时由主代理接管收尾），Round 4（SA-4.1..SA-4.16）进行中。
+  SA-3.7 超时由主代理接管收尾），Round 4（SA-4.1..SA-4.16）完成并集成推送
+  （commit fae2b9aa，14+2/16——SA-4.1/4.10 超时由主代理接管收尾），Round 5
+  （SA-5.1..SA-5.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -120,6 +122,45 @@
   文档指标 Round 3 集成值 29567/1442/25308/2817/7728。服务端
   NEXUS-ROUND-SUMMARY total=0 列为 Round 4 主攻（R4-1 在途）。Round 4
   （SA-4.1..SA-4.16）进行中（本段由 SA-4.16 入档）。
+- **状态：Round 4 完成（14+2/16 子代理集成，commit fae2b9aa；本段由 SA-5.16
+  入档）**：SA-4.1/4.10 超时由主代理接管收尾（partial-integrated）。**混沌两度
+  FATAL 根因链完整**：首度（12:35）= `scripts/acceptance_v8.sh` JDK 硬编码
+  `/home/z/my-project/jdk21`（沙箱回收后失效）→ server 未达 Done → 阻塞门
+  exit 5——R4 集成已修（acceptance JDK 候选路径探测，与 `scripts/build.sh`
+  探测序同约定）；二度（13:08 重启后）=
+  仍卡 [0.6/8] v8 验收门 `FAIL F7: presence mixins installed`——bundler 宿主
+  DedicatedServer 捕获失效（真实 server 类藏于内层 jar
+  `META-INF/versions/<ver>/server-<ver>.jar`，`MixinSupport.hostResourceVisible`
+  探测恒 false → server-obf/presence 分片门控恒 skip，探测收尾不触发）——
+  **SA-5.1 Round 5 修复中**（内层 jar 资源可见性查找，架构说明见
+  `DOCUMENTATION.md` §2 bundler 小节）。关键成果：**BOTH_FAIL 16 槽树内修复**
+  （ichunutil×12 / SOUND_EVENTS×4 / newEventChannel×4，SA-4.2；既有 run 数据
+  为陈旧快照，待 dist 重建后复跑）；**mcp_config 1.18.2 落地**
+  （`scripts/fetch_srg_1182.sh` + mcp_config_1.18.2.zip + 1.18.2_client_mappings.txt
+  ——create-1.18.2 8059 条 SRG 引用消裸奔；ForgeSrgRemapper L4 record-accessor
+  桥 + fabricLike SRG 冷桥，SA-4.3）；**Bukkit 39 类**（R3-8 缺口 46−7 已被
+  SA-3.7 112 文件波覆盖；org/spigotmc 4 文件首建，SA-4.4）+ data/external 8 jar
+  数据源（REI/CC/EMI/ZenCode sha1 确证 + NeoForge 顶级 EventBusSubscriber
+  识别，SA-4.5）；**网络真 bug 修复**（`src/nexus/net/ProtocolGateway.java`
+  boundPort 误记 requested port → getLocalPort()——listenPort=0 时
+  HeadlessClient --selftest 必 refused；`src/nexus/net/HandshakeCodec.java`
+  MAX_FRAME_BYTES(8MiB)/MAX_STRING_BYTES(1MiB) 帧上限——敌意 2GB-1 帧头
+  OOME 根除；NetConsistencySelfTest 22 pass/0 fail，SA-4.13）；**modpack 8 槽
+  真跑**（--limit 8：executed=8 functional=2 failed=6、零超时零残留；b174/BH
+  「零执行」根因 = beta-server 入口方言两处识别缺口，SA-4.14）；GL11Bridge
+  扩面 192→303 双向零缺口（R3-3 GAP 15 项 +111 方法，SA-4.11）；第三方 mixin
+  配置统一走 addConfig 门禁（EntrypointInvoker 唯一流入点 +
+  registerThirdPartyConfig，selfTest 38→48，SA-4.9）；`scripts/chaos_monitor.py`
+  混沌监控归纳器（--watch/--dispatch 家族聚类，SA-4.8）；
+  `src/nexus/translate/nsme/HostMemberAdapter.java` 跨版语义成员 top20 三分类
+  （50.6% refs，SA-4.7）；locateInstanceRoot HMCL 实例根解析（SA-4.1 接管）；
+  depscan 入 modpack runner + 98 槽 manifest（SA-4.6）；carpet 槽 32/32 纯 JVM
+  PASS + EcosystemDetector 两新臂（SA-4.12）。门禁 7/7、文档指标 Round 4 集成值
+  29962/1508/25341/3113/7770（`tools/verify_docs.py` 复算一致，checked=180
+  missing=0）。Round 5（SA-5.1..SA-5.16）进行中——主攻 bundler 宿主资源可见性
+  根修（SA-5.1）+ R4 REQUESTS 消账（GLFW 事件流自测收尾、NSME 桥运行期消费
+  接线、Bukkit 第四波、RCON CMDS 引号、data/external 挂载链、modpack 下一批
+  16 槽真跑等）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

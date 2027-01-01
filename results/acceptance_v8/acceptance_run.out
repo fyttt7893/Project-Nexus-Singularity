@@ -1,169 +1,116 @@
-[2027-01-01 13:08:59.024Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
-[2027-01-01 13:08:59.036Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
-[2027-01-01 13:08:59.037Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
-[2027-01-01 13:08:59.037Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
-[2027-01-01 13:08:59.037Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
-[2027-01-01 13:08:59.038Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
-[2027-01-01 13:08:59.038Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
-[2027-01-01 13:08:59.038Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/versions/1.16.5（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.16.5, 1.18.2, 1.20.4, 1.21.1, 24w06a] 按字典序取首）
-[2027-01-01 13:08:59.038Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
-[2027-01-01 13:08:59.038Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
-[2027-01-01 13:08:59.041Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-01 13:08:59.041Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-01 13:08:59.053Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 highestIncoming=none
-[2027-01-01 13:08:59.060Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
-[2027-01-01 13:08:59.061Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
-[2027-01-01 13:08:59.061Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
-[2027-01-01 13:08:59.124Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 56 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
-[2027-01-01 13:08:59.128Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 13:08:59.129Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 13:08:59.129Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 13:08:59.135Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
-[2027-01-01 13:08:59.137Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
-[2027-01-01 13:08:59.150Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
-[2027-01-01 13:08:59.151Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
-[2027-01-01 13:08:59.151Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
-[2027-01-01 13:08:59.262Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[2027-01-01 13:08:59.265Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
-[2027-01-01 13:08:59.266Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
-[2027-01-01 13:08:59.308Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
-[2027-01-01 13:08:59.350Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[13:08:59] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
-[2027-01-01 13:08:59.370Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 13:08:59.394Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 13:08:59.412Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[2027-01-01 13:08:59.412Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[13:08:59] [mixin/DEBUG] Initialising Mixin Platform Manager
-[13:08:59] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[13:08:59] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[13:08:59] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[13:08:59] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[13:08:59] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[13:08:59] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
-[13:08:59] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
-[2027-01-01 13:08:59.420Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
-[2027-01-01 13:08:59.427Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false)
-[2027-01-01 13:08:59.429Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 13:08:59.500Z] [WARN] [NexusLoader] no TitleScreen target visible on this host (version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false) — title shards NOT registered (no target-resolution surface, PREPARE poisoning impossible)
-[2027-01-01 13:08:59.502Z] [INFO] [NexusLoader] server shard registered: nexus-server-obf.mixins.json (side=SERVER, obf DedicatedServer target=pending (bundler host, late visibility))
-[2027-01-01 13:08:59.502Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
-[2027-01-01 13:08:59.503Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 13:08:59.503Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 13:08:59.503Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 13:08:59.503Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2027-01-01 13:08:59.503Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-server-obf.mixins.json, nexus.mixins.json])
-[2027-01-01 13:08:59.504Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
-[13:08:59] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
-[13:08:59] [mixin/DEBUG] Selecting config nexus.mixins.json
-[13:08:59] [mixin/DEBUG] Selecting config nexus-server-obf.mixins.json
-[2027-01-01 13:08:59.510Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.server.dedicated; host-visibility-gated F3 GUI mixins)
-[2027-01-01 13:08:59.510Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
-[13:08:59] [mixin/DEBUG] Preparing nexus.mixins.json (1)
-[2027-01-01 13:08:59.533Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.533Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[13:08:59] [mixin/DEBUG] Preparing nexus-server-obf.mixins.json (5)
-[2027-01-01 13:08:59.537Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.537Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 13:08:59.540Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_16_5 target=zg -> skip
-[2027-01-01 13:08:59.541Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.541Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 13:08:59.543Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_18_2 target=acx -> skip
-[2027-01-01 13:08:59.544Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.544Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 13:08:59.546Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_20_4 target=ama -> skip
-[2027-01-01 13:08:59.547Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.547Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 13:08:59.549Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 target=apn -> skip
-[2027-01-01 13:08:59.549Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 13:08:59.550Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 13:08:59.551Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V24W06A target=aoc -> skip
-[2027-01-01 13:08:59.552Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
-[13:08:59] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
-[13:08:59] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
-[13:08:59] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
-[13:08:59] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
-[13:08:59] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
-[13:08:59] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
-[2027-01-01 13:08:59.601Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[13:08:59] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[13:08:59] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[13:08:59] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2027-01-01 13:08:59.641Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
-[2027-01-01 13:08:59.643Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
-[2027-01-01 13:08:59.644Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[13:08:59] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[13:08:59] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[13:08:59] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2027-01-01 13:08:59.646Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
-[2027-01-01 13:08:59.646Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
-[2027-01-01 13:08:59.647Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2027-01-01 13:08:59.647Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2027-01-01 13:08:59.647Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
-[2027-01-01 13:08:59.647Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
-[2027-01-01 13:09:00.353Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
-[2027-01-01 13:09:00.363Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
-[2027-01-01 13:09:00.363Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
-[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=1728814306)
-[2027-01-01 13:09:00.404Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|fixture-mixinb,fixture-mixina (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.407Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:selftest-target|modA,modB (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.414Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.415Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.416Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.417Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.418Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.419Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.419Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.426Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.427Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.429Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.430Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.430Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.431Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.431Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.435Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.436Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.436Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.437Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.439Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.440Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.440Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.443Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.444Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.444Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.445Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.447Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.448Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.449Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.450Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.451Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.453Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.454Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.454Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.455Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.455Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.456Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.456Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.457Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.457Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.458Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.459Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.459Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.459Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.460Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.460Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.460Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.461Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.461Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixinb (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.462Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.463Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.464Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.464Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.464Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.465Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-01 13:09:00.466Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
-Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
-[2027-01-01 13:09:00.515Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
-[2027-01-01 13:09:00.531Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[NexusLoader] bootstrap hooks search appended: 8 entries (nexus-hooks-boot18190165095188204517.jar) — bundler-host capture channel armed
+[2027-01-01 13:53:12.538Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/server/versions/1.21.1（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.21.1] 按字典序取首）
+[2027-01-01 13:53:12.542Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
+[2027-01-01 13:53:12.543Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
+[2027-01-01 13:53:12.544Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-01 13:53:12.544Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-01 13:53:12.552Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 highestIncoming=none
+[2027-01-01 13:53:12.562Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
+[2027-01-01 13:53:12.562Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
+[2027-01-01 13:53:12.562Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
+[2027-01-01 13:53:12.625Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 0 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
+[2027-01-01 13:53:12.630Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 13:53:12.631Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 13:53:12.631Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 13:53:12.637Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2027-01-01 13:53:12.640Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2027-01-01 13:53:12.657Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
+[2027-01-01 13:53:12.657Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
+[2027-01-01 13:53:12.657Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-01 13:53:12.755Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-01 13:53:12.759Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-01 13:53:12.759Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-01 13:53:12.803Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-01 13:53:12.831Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[13:53:12] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
+[2027-01-01 13:53:12.841Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-01 13:53:12.842Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-01 13:53:12.851Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-01 13:53:12.851Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[13:53:12] [mixin/DEBUG] Initialising Mixin Platform Manager
+[13:53:12] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[13:53:12] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[13:53:12] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[13:53:12] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[13:53:12] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[13:53:12] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[13:53:12] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[2027-01-01 13:53:12.856Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-01 13:53:12.858Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false)
+[2027-01-01 13:53:12.860Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-01 13:53:12.935Z] [WARN] [NexusLoader] no TitleScreen target visible on this host (version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false) — title shards NOT registered (no target-resolution surface, PREPARE poisoning impossible)
+[2027-01-01 13:53:12.939Z] [INFO] [NexusLoader] server shard registered: nexus-server-obf.mixins.json (side=SERVER, obf DedicatedServer target=pending (bundler host, late visibility))
+[2027-01-01 13:53:12.939Z] [INFO] [NexusLoader] presence mixins SKIPPED (obfuscated host=1.21.1 — versioned capture shard (nexus-server-obf) active)
+[2027-01-01 13:53:12.939Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
+[2027-01-01 13:53:12.940Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-01 13:53:12.940Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-01 13:53:12.940Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-01 13:53:12.940Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-01 13:53:12.940Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-server-obf.mixins.json, nexus.mixins.json])
+[2027-01-01 13:53:12.941Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
+[13:53:12] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[13:53:12] [mixin/DEBUG] Selecting config nexus.mixins.json
+[13:53:13] [mixin/DEBUG] Selecting config nexus-server-obf.mixins.json
+[2027-01-01 13:53:13.086Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.server.dedicated; host-visibility-gated F3 GUI mixins)
+[2027-01-01 13:53:13.086Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
+[13:53:13] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[2027-01-01 13:53:13.113Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.113Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[13:53:13] [mixin/DEBUG] Preparing nexus-server-obf.mixins.json (5)
+[2027-01-01 13:53:13.117Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.117Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 13:53:13.120Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_16_5 target=zg -> skip
+[2027-01-01 13:53:13.121Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.121Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 13:53:13.123Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_18_2 target=acx -> skip
+[2027-01-01 13:53:13.124Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.124Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 13:53:13.128Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_20_4 target=ama -> skip
+[2027-01-01 13:53:13.129Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.129Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 13:53:13.308Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 target=apn -> APPLY
+[2027-01-01 13:53:13.309Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 13:53:13.310Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 13:53:13.312Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V24W06A target=aoc -> skip
+[2027-01-01 13:53:13.321Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[13:53:13] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[13:53:13] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[13:53:13] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[13:53:13] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[13:53:13] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[13:53:13] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[13:53:13] [mixin/DEBUG] Prepared 2 mixins in 0.395 sec (197.5ms avg) (0ms load, 0ms transform, 0ms plugin)
+[2027-01-01 13:53:13.345Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[13:53:13] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[13:53:13] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[13:53:13] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-01 13:53:13.411Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-01 13:53:13.414Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2027-01-01 13:53:13.415Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[13:53:13] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[13:53:13] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[13:53:13] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-01 13:53:13.417Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-01 13:53:13.417Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2027-01-01 13:53:13.418Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-01 13:53:13.418Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-01 13:53:13.418Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2027-01-01 13:53:13.418Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2027-01-01 13:53:14.063Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2027-01-01 13:53:14.097Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-01 13:53:14.098Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2027-01-01 13:53:14.106Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
+[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=453340074)
+[2027-01-01 13:53:14.132Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2027-01-01 13:53:14.141Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json
 Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
 Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
 Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
@@ -195,28 +142,42 @@ Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) 
 Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
 Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
 Starting net.minecraft.server.Main
-[13:09:07] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[13:09:08] [ServerMain/INFO]: No existing world data, creating new world
-[13:09:08] [ServerMain/ERROR]: No key layers in MapLike[{}]
-[13:09:09] [ServerMain/INFO]: Loaded 1290 recipes
-[13:09:09] [ServerMain/INFO]: Loaded 1399 advancements
-[13:09:09] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:09:09.815Z] [INFO] [NexusLoader] Mixin transform apn: 19288B -> 19288B (changed=false)
-[13:09:09] [Server thread/INFO]: Starting minecraft server version 1.21.1
-[13:09:09] [Server thread/INFO]: Loading properties
-[13:09:09] [Server thread/INFO]: Default game type: SURVIVAL
-[13:09:09] [Server thread/INFO]: Generating keypair
-[13:09:09] [Server thread/INFO]: Starting Minecraft server on *:25565
-[13:09:10] [Server thread/INFO]: Using epoll channel type
-[13:09:10] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[13:09:10] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[13:09:10] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[13:09:10] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[13:09:10] [Server thread/INFO]: Preparing level "world"
-[13:09:10] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
-[13:09:10] [Worker-Main-1/INFO]: Preparing spawn area: 2%
-[13:09:11] [Server thread/INFO]: Time elapsed: 326 ms
-[13:09:11] [Server thread/INFO]: Done (1.028s)! For help, type "help"
-[13:09:15] [nexus-cmd-bridge/INFO]: [STDOUT]: [NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=null, hooksCopy=1728814306)
-[13:09:16] [Server thread/INFO]: Stopping server
-[13:09:16] [Server thread/INFO]: Saving players
-[13:09:16] [Server thread/INFO]: Saving worlds
+[13:53:24] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:53:25] [ServerMain/INFO]: No existing world data, creating new world
+[13:53:25] [ServerMain/ERROR]: No key layers in MapLike[{}]
+[13:53:26] [ServerMain/INFO]: Loaded 1290 recipes
+[13:53:27] [ServerMain/INFO]: Loaded 1399 advancements
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.895Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[13:53:27] [ServerMain/INFO]: [STDERR]: [13:53:27] [mixin/DEBUG] Mixing MixinDedicatedServer_V1_21_1 from nexus-server-obf.mixins.json into apn
+[13:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.923Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.924Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
+[13:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[13:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[13:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.926Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.926Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.946Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to apn
+[13:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:27.947Z] [INFO] [NexusLoader] Mixin transform apn: 19288B -> 20041B (changed=true)
+[13:53:28] [ServerMain/INFO]: [STDOUT]: [NEXUS] DedicatedServer captured via MixinDedicatedServer_V1_21_1 (class=apn)
+[13:53:28] [ServerMain/INFO]: [STDOUT]: [NexusLoader] ServerMixin: DedicatedServer instance captured (class=apn)
+[13:53:28] [ServerMain/INFO]: [STDOUT]: [2027-01-01 13:53:28.013Z] [RESULT] [NexusLoader] F7-PRESENCE dedicated server entry class loaded via MixinDedicatedServer_V1_21_1.<init>
+[13:53:28] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[13:53:28] [Server thread/INFO]: Loading properties
+[13:53:28] [Server thread/INFO]: Default game type: SURVIVAL
+[13:53:28] [Server thread/INFO]: Generating keypair
+[13:53:28] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-01 13:53:28.123Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[13:53:28] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-01 13:53:28.127Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[13:53:28] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-01 13:53:28.128Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag gui mixin channels conflicts help)
+[13:53:28] [Server thread/INFO]: Starting Minecraft server on *:25565
+[13:53:28] [Server thread/INFO]: Using epoll channel type
+[13:53:28] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:53:28] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[13:53:28] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:53:28] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[13:53:28] [Server thread/INFO]: Preparing level "world"
+[13:53:29] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[13:53:29] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[13:53:30] [Worker-Main-1/INFO]: Preparing spawn area: 55%
+[13:53:30] [Server thread/INFO]: Time elapsed: 520 ms
+[13:53:30] [Server thread/INFO]: Done (1.505s)! For help, type "help"

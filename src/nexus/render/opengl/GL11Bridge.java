@@ -1200,4 +1200,127 @@ public final class GL11Bridge {
     public static void glColor4us(short red, short green, short blue, short alpha) {
         GLDispatch.call(GLDispatch.PROFILE_GL11, "glColor4us", red, green, blue, alpha);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // 对照 legacy.lwjgl.org GL11 javadoc（317 签名全量提取 + 15 方法抽样）发现的
+    // 真缺口：单整参索引绘制 / 类型推断客户端数组 / glPixelMapu 名族——均为
+    // MC 1.7-1.12 旧渲染 mod 编译期绑定的 LWJGL2 真实字形（无它们则
+    // NoSuchMethodError）。既有形态全部保留（只加不改），本节仅补 LWJGL2 面。
+
+    /** LWJGL2 索引绘制缓冲形态（宿主按缓冲元素推断 GL_UNSIGNED_BYTE）。 */
+    public static void glDrawElements(int mode, java.nio.ByteBuffer indices) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glDrawElements", mode, indices);
+    }
+
+    /** LWJGL2 索引绘制缓冲形态（推断 GL_UNSIGNED_INT——MC 1.7-1.8 Tessellator 热路径）。 */
+    public static void glDrawElements(int mode, java.nio.IntBuffer indices) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glDrawElements", mode, indices);
+    }
+
+    /** LWJGL2 索引绘制缓冲形态（推断 GL_UNSIGNED_SHORT）。 */
+    public static void glDrawElements(int mode, java.nio.ShortBuffer indices) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glDrawElements", mode, indices);
+    }
+
+    /** LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glVertexPointer(int size, int stride, java.nio.FloatBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glVertexPointer", size,
+                GLConstants.GL_FLOAT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glVertexPointer(int size, int stride, java.nio.DoubleBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glVertexPointer", size,
+                GLConstants.GL_DOUBLE, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glVertexPointer(int size, int stride, java.nio.IntBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glVertexPointer", size,
+                GLConstants.GL_INT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（ShortBuffer → GL_SHORT）。 */
+    public static void glVertexPointer(int size, int stride, java.nio.ShortBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glVertexPointer", size,
+                GLConstants.GL_SHORT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glColorPointer(int size, int stride, java.nio.FloatBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glColorPointer", size,
+                GLConstants.GL_FLOAT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glColorPointer(int size, int stride, java.nio.DoubleBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glColorPointer", size,
+                GLConstants.GL_DOUBLE, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（ByteBuffer → GL_UNSIGNED_BYTE）。 */
+    public static void glNormalPointer(int stride, java.nio.ByteBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glNormalPointer",
+                GLConstants.GL_UNSIGNED_BYTE, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glNormalPointer(int stride, java.nio.FloatBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glNormalPointer",
+                GLConstants.GL_FLOAT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE；宿主缺该形则降级吞掉）。 */
+    public static void glNormalPointer(int stride, java.nio.DoubleBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glNormalPointer",
+                GLConstants.GL_DOUBLE, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glNormalPointer(int stride, java.nio.IntBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glNormalPointer",
+                GLConstants.GL_INT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（FloatBuffer → GL_FLOAT）。 */
+    public static void glTexCoordPointer(int size, int stride, java.nio.FloatBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glTexCoordPointer", size,
+                GLConstants.GL_FLOAT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（DoubleBuffer → GL_DOUBLE）。 */
+    public static void glTexCoordPointer(int size, int stride, java.nio.DoubleBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glTexCoordPointer", size,
+                GLConstants.GL_DOUBLE, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（IntBuffer → GL_INT）。 */
+    public static void glTexCoordPointer(int size, int stride, java.nio.IntBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glTexCoordPointer", size,
+                GLConstants.GL_INT, stride, pointer);
+    }
+
+    /** LWJGL2 类型推断形态（ShortBuffer → GL_SHORT）。 */
+    public static void glTexCoordPointer(int size, int stride, java.nio.ShortBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glTexCoordPointer", size,
+                GLConstants.GL_SHORT, stride, pointer);
+    }
+
+    /** LWJGL2 官方名（整型像素映射）：宿主名 glPixelMapuiv（LWJGL3）→ glPixelMapu（LWJGL2 原生兜底）。 */
+    public static void glPixelMapu(int map, java.nio.IntBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL11)
+                && GLDispatch.call(GLDispatch.PROFILE_GL11, "glPixelMapuiv", map, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glPixelMapu", map, values);
+    }
+
+    /** LWJGL2 官方名（短整型像素映射）：宿主名 glPixelMapusv（LWJGL3）→ glPixelMapu（LWJGL2 原生兜底）。 */
+    public static void glPixelMapu(int map, java.nio.ShortBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL11)
+                && GLDispatch.call(GLDispatch.PROFILE_GL11, "glPixelMapusv", map, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glPixelMapu", map, values);
+    }
 }

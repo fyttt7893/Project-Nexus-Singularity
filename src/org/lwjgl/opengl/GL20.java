@@ -268,4 +268,20 @@ public final class GL20 extends GL13 {
     public static void glVertexAttrib4f(int index, float v0, float v1, float v2, float v3) {
         GL20Bridge.glVertexAttrib4f(index, v0, v1, v2, v3);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // legacy.lwjgl.org GL20 javadoc 的 Float/DoubleBuffer 形不带显式 type 参数
+    // （由缓冲元素类型推断）；旧光影 core 编译期绑定该形（只加不改既有）。
+
+    /** R5-11 补面：LWJGL2 官方形态（FloatBuffer → GL_FLOAT 推断）。 */
+    public static void glVertexAttribPointer(int index, int size, boolean normalized,
+                                             int stride, FloatBuffer pointer) {
+        GL20Bridge.glVertexAttribPointer(index, size, normalized, stride, pointer);
+    }
+
+    /** R5-11 补面：LWJGL2 官方形态（DoubleBuffer → GL_DOUBLE 推断）。 */
+    public static void glVertexAttribPointer(int index, int size, boolean normalized,
+                                             int stride, java.nio.DoubleBuffer pointer) {
+        GL20Bridge.glVertexAttribPointer(index, size, normalized, stride, pointer);
+    }
 }

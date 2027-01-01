@@ -1,0 +1,3338 @@
+{
+ "generatedAt": "2027-01-01T13:33:41+00:00",
+ "tool": "scripts/assets_ledger.py",
+ "toolMode": "scan",
+ "scanScope": [
+  "data/mappings",
+  "data/external",
+  "data/component_pool",
+  "data/components",
+  "data/heavy_pool",
+  "data/version_details",
+  "versions",
+  "data/version_manifest.json",
+  "data/version_manifest_v2.json"
+ ],
+ "summary": {
+  "totalFiles": 195,
+  "totalBytes": 724644004,
+  "byCategory": {
+   "version_manifest": {
+    "files": 2,
+    "bytes": 566154
+   },
+   "mappings": {
+    "files": 24,
+    "bytes": 119875088
+   },
+   "external": {
+    "files": 12,
+    "bytes": 23854111
+   },
+   "component_pool": {
+    "files": 66,
+    "bytes": 254800738
+   },
+   "components": {
+    "files": 75,
+    "bytes": 270027497
+   },
+   "heavy_pool": {
+    "files": 8,
+    "bytes": 55235494
+   },
+   "version_details": {
+    "files": 8,
+    "bytes": 284922
+   }
+  },
+  "sha1Verified": {
+   "ok": 136,
+   "mismatch": 0,
+   "noAuthoritativeSource": 59
+  },
+  "sourceUrlKnown": 149
+ },
+ "versionChain": {
+  "manifest": "data/version_manifest.json",
+  "manifestSha1": "ac508c0985ebbd0b1a57aa4dbf0bf12909264cea"
+ },
+ "srgChainData": {
+  "modVersions": {
+   "1.16.5": {
+    "tsrg": {
+     "path": "data/mappings/mcp_config_1.16.5.zip",
+     "present": true,
+     "bytes": 777652,
+     "sha1": "a81464c686be42933aacac7898f8c0d50edccf51",
+     "lines": null,
+     "sha1Expected": "a81464c686be42933aacac7898f8c0d50edccf51",
+     "sha1Ok": true,
+     "status": "OK",
+     "tsrgInner": {
+      "config/joined.tsrg": {
+       "bytes": 2116499,
+       "sha1": "d3918a12cdd9d8303ca0244742d0a66fb4fb3538",
+       "lines": 65287,
+       "header": "a net/minecraft/util/math/vector/Matrix3f",
+       "mMethodLines": 35526,
+       "fFieldLines": 19841,
+       "fAccessorMethodLines": 0
+      }
+     },
+     "sha1Basis": "maven .sha1 端点（scan --live-verify 现场复核）"
+    },
+    "clientMappings": {
+     "path": "data/mappings/1.16.5_client_mappings.txt",
+     "present": true,
+     "bytes": 5746047,
+     "sha1": "374c6b789574afbdc901371207155661e0509e17",
+     "lines": 74544,
+     "sha1Expected": "374c6b789574afbdc901371207155661e0509e17",
+     "sha1Ok": true,
+     "status": "OK"
+    },
+    "chainReady": true
+   },
+   "1.18.2": {
+    "tsrg": {
+     "path": "data/mappings/mcp_config_1.18.2.zip",
+     "present": true,
+     "bytes": 1513918,
+     "sha1": "ce7571bb8b3367a0368e4b94f6a182e1b523bb4a",
+     "lines": null,
+     "sha1Expected": "ce7571bb8b3367a0368e4b94f6a182e1b523bb4a",
+     "sha1Ok": true,
+     "status": "OK",
+     "tsrgInner": {
+      "config/joined.tsrg": {
+       "bytes": 4755548,
+       "sha1": "2de196497224a7568d19703b13cab58386cd6649",
+       "lines": 180995,
+       "header": "tsrg2 obf srg id",
+       "mMethodLines": 42102,
+       "fFieldLines": 27073,
+       "fAccessorMethodLines": 885
+      }
+     },
+     "sha1Basis": "maven .sha1 端点（scan --live-verify 现场复核）"
+    },
+    "clientMappings": {
+     "path": "data/mappings/1.18.2_client_mappings.txt",
+     "present": true,
+     "bytes": 6716693,
+     "sha1": "a661c6a55a0600bd391bdbbd6827654c05b2109c",
+     "lines": 89108,
+     "sha1Expected": "a661c6a55a0600bd391bdbbd6827654c05b2109c",
+     "sha1Ok": true,
+     "status": "OK"
+    },
+    "chainReady": true
+   },
+   "1.19.2": {
+    "tsrg": {
+     "path": "data/mappings/mcp_config_1.19.2.zip",
+     "present": true,
+     "bytes": 1637294,
+     "sha1": "f825e1ca07c31b1b3046fc459ba8823eed535818",
+     "lines": null,
+     "sha1Expected": "f825e1ca07c31b1b3046fc459ba8823eed535818",
+     "sha1Ok": true,
+     "status": "OK",
+     "tsrgInner": {
+      "config/joined.tsrg": {
+       "bytes": 5111528,
+       "sha1": "f50b10cabb6d1f6904bfa3d29119cf1d81f912f8",
+       "lines": 193588,
+       "header": "tsrg2 obf srg id",
+       "mMethodLines": 44929,
+       "fFieldLines": 28897,
+       "fAccessorMethodLines": 1491
+      }
+     },
+     "sha1Basis": "maven .sha1 端点（scan --live-verify 现场复核）"
+    },
+    "clientMappings": {
+     "path": "data/mappings/1.19.2_client_mappings.txt",
+     "present": true,
+     "bytes": 7236064,
+     "sha1": "8e8c9be5dc27802caba47053d4fdea328f7f89bd",
+     "lines": 95464,
+     "sha1Expected": "8e8c9be5dc27802caba47053d4fdea328f7f89bd",
+     "sha1Ok": true,
+     "status": "OK"
+    },
+    "chainReady": true
+   },
+   "1.20.1": {
+    "tsrg": {
+     "path": "data/mappings/mcp_config_1.20.1.zip",
+     "present": true,
+     "bytes": 1740711,
+     "sha1": "c7d29380ddb38becad7c0819b5b325e43bca23f0",
+     "lines": null,
+     "sha1Expected": "c7d29380ddb38becad7c0819b5b325e43bca23f0",
+     "sha1Ok": true,
+     "status": "OK",
+     "tsrgInner": {
+      "config/joined.tsrg": {
+       "bytes": 5653149,
+       "sha1": "5b05a5cc0c8ed6df427fb7671a703c1a008bbf92",
+       "lines": 212139,
+       "header": "tsrg2 obf srg id",
+       "mMethodLines": 48575,
+       "fFieldLines": 31003,
+       "fAccessorMethodLines": 2199
+      }
+     },
+     "sha1Basis": "maven .sha1 端点（scan --live-verify 现场复核）"
+    },
+    "clientMappings": {
+     "path": "data/mappings/1.20.1_client_mappings.txt",
+     "present": true,
+     "bytes": 8001795,
+     "sha1": "6c48521eed01fe2e8ecdadbd5ae348415f3c47da",
+     "lines": 104049,
+     "sha1Expected": "6c48521eed01fe2e8ecdadbd5ae348415f3c47da",
+     "sha1Ok": true,
+     "status": "OK"
+    },
+    "chainReady": true
+   }
+  },
+  "hostOfficial": {
+   "1.16.5": {
+    "path": "data/mappings/1.16.5_server_mappings.txt",
+    "present": true,
+    "bytes": 4400926,
+    "sha1": "41285beda6d251d190f2bf33beadd4fee187df7a",
+    "lines": 55863,
+    "sha1Expected": "41285beda6d251d190f2bf33beadd4fee187df7a",
+    "sha1Ok": true,
+    "status": "OK"
+   },
+   "1.18.2": {
+    "path": "data/mappings/1.18.2_server_mappings.txt",
+    "present": true,
+    "bytes": 5212964,
+    "sha1": "e562f588fea155d96291267465dc3323bfe1551b",
+    "lines": 67712,
+    "sha1Expected": "e562f588fea155d96291267465dc3323bfe1551b",
+    "sha1Ok": true,
+    "status": "OK"
+   },
+   "1.20.4": {
+    "path": "data/mappings/1.20.4_server_mappings.txt",
+    "present": true,
+    "bytes": 6797462,
+    "sha1": "c1cafe916dd8b58ed1fe0564fc8f786885224e62",
+    "lines": 89113,
+    "sha1Expected": "c1cafe916dd8b58ed1fe0564fc8f786885224e62",
+    "sha1Ok": true,
+    "status": "OK"
+   },
+   "1.21.1": {
+    "path": "data/mappings/1.21.1_server_mappings.txt",
+    "present": true,
+    "bytes": 7456063,
+    "sha1": "03f8985492bda0afc0898465341eb0acef35f570",
+    "lines": 97630,
+    "sha1Expected": "03f8985492bda0afc0898465341eb0acef35f570",
+    "sha1Ok": true,
+    "status": "OK"
+   },
+   "24w06a": {
+    "path": "data/mappings/24w06a_server_mappings.txt",
+    "present": true,
+    "bytes": 7009361,
+    "sha1": "4f4e55074cd6a186a2b93fc63e45428720e72632",
+    "lines": 92050,
+    "sha1Expected": "4f4e55074cd6a186a2b93fc63e45428720e72632",
+    "sha1Ok": true,
+    "status": "OK"
+   }
+  },
+  "missing": []
+ },
+ "files": [
+  {
+   "path": "data/version_manifest.json",
+   "category": "version_manifest",
+   "bytes": 283077,
+   "sha1": "ac508c0985ebbd0b1a57aa4dbf0bf12909264cea",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+   "sourceRef": "scripts/prepare_assets.py [1/4]（T2-K 布局重命名副本）",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/version_manifest_v2.json",
+   "category": "version_manifest",
+   "bytes": 283077,
+   "sha1": "ac508c0985ebbd0b1a57aa4dbf0bf12909264cea",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+   "sourceRef": "scripts/prepare_assets.py [1/4]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/1.16.5_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 5746047,
+   "sha1": "374c6b789574afbdc901371207155661e0509e17",
+   "lines": 74544,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/374c6b789574afbdc901371207155661e0509e17/client.txt",
+   "sourceRef": "data/version_details/1.16.5.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "374c6b789574afbdc901371207155661e0509e17",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.16.5_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 4400926,
+   "sha1": "41285beda6d251d190f2bf33beadd4fee187df7a",
+   "lines": 55863,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/41285beda6d251d190f2bf33beadd4fee187df7a/server.txt",
+   "sourceRef": "data/version_details/1.16.5.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "41285beda6d251d190f2bf33beadd4fee187df7a",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.18.2_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 6716693,
+   "sha1": "a661c6a55a0600bd391bdbbd6827654c05b2109c",
+   "lines": 89108,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/a661c6a55a0600bd391bdbbd6827654c05b2109c/client.txt",
+   "sourceRef": "data/version_details/1.18.2.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "a661c6a55a0600bd391bdbbd6827654c05b2109c",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.18.2_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 5212964,
+   "sha1": "e562f588fea155d96291267465dc3323bfe1551b",
+   "lines": 67712,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/e562f588fea155d96291267465dc3323bfe1551b/server.txt",
+   "sourceRef": "data/version_details/1.18.2.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "e562f588fea155d96291267465dc3323bfe1551b",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.19.2_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 7236064,
+   "sha1": "8e8c9be5dc27802caba47053d4fdea328f7f89bd",
+   "lines": 95464,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/8e8c9be5dc27802caba47053d4fdea328f7f89bd/client.txt",
+   "sourceRef": "data/version_details/1.19.2.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "8e8c9be5dc27802caba47053d4fdea328f7f89bd",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.19.2_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 5584686,
+   "sha1": "ed5e6e8334ad67f5af0150beed0f3d156d74bd57",
+   "lines": 72060,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/ed5e6e8334ad67f5af0150beed0f3d156d74bd57/server.txt",
+   "sourceRef": "data/version_details/1.19.2.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "ed5e6e8334ad67f5af0150beed0f3d156d74bd57",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.20.1_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 8001795,
+   "sha1": "6c48521eed01fe2e8ecdadbd5ae348415f3c47da",
+   "lines": 104049,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/6c48521eed01fe2e8ecdadbd5ae348415f3c47da/client.txt",
+   "sourceRef": "data/version_details/1.20.1.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "6c48521eed01fe2e8ecdadbd5ae348415f3c47da",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.20.1_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 6154195,
+   "sha1": "0b4dba049482496c507b2387a73a913230ebbd76",
+   "lines": 78079,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/0b4dba049482496c507b2387a73a913230ebbd76/server.txt",
+   "sourceRef": "data/version_details/1.20.1.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "0b4dba049482496c507b2387a73a913230ebbd76",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.20.4_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 8897012,
+   "sha1": "be76ecc174ea25580bdc9bf335481a5192d9f3b7",
+   "lines": 118848,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/be76ecc174ea25580bdc9bf335481a5192d9f3b7/client.txt",
+   "sourceRef": "data/version_details/1.20.4.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "be76ecc174ea25580bdc9bf335481a5192d9f3b7",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.20.4_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 6797462,
+   "sha1": "c1cafe916dd8b58ed1fe0564fc8f786885224e62",
+   "lines": 89113,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/c1cafe916dd8b58ed1fe0564fc8f786885224e62/server.txt",
+   "sourceRef": "data/version_details/1.20.4.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "c1cafe916dd8b58ed1fe0564fc8f786885224e62",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.21.1_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 7456063,
+   "sha1": "03f8985492bda0afc0898465341eb0acef35f570",
+   "lines": 97630,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/03f8985492bda0afc0898465341eb0acef35f570/server.txt",
+   "sourceRef": "data/version_details/1.21.1.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "03f8985492bda0afc0898465341eb0acef35f570",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.21.6_client_mappings.txt",
+   "category": "mappings",
+   "bytes": 10987575,
+   "sha1": "848855615bc81e3db1c85e69b6afb150807a1261",
+   "lines": 145582,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/848855615bc81e3db1c85e69b6afb150807a1261/client.txt",
+   "sourceRef": "data/version_details/1.21.6.json#downloads.client_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "848855615bc81e3db1c85e69b6afb150807a1261",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/1.21.6_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 8185946,
+   "sha1": "94d453080a58875d3acc1a9a249809767c91ed40",
+   "lines": 107070,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/94d453080a58875d3acc1a9a249809767c91ed40/server.txt",
+   "sourceRef": "data/version_details/1.21.6.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "94d453080a58875d3acc1a9a249809767c91ed40",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/24w06a_server_mappings.txt",
+   "category": "mappings",
+   "bytes": 7009361,
+   "sha1": "4f4e55074cd6a186a2b93fc63e45428720e72632",
+   "lines": 92050,
+   "sourceUrl": "https://piston-data.mojang.com/v1/objects/4f4e55074cd6a186a2b93fc63e45428720e72632/server.txt",
+   "sourceRef": "data/version_details/24w06a.json#downloads.server_mappings",
+   "provenance": "piston-data.mojang.com",
+   "sha1Expected": "4f4e55074cd6a186a2b93fc63e45428720e72632",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_1.16.5.tiny",
+   "category": "mappings",
+   "bytes": 1828393,
+   "sha1": "adbeae6ce716b3c2eecf92e45e753f20e94ac511",
+   "lines": 53993,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.5/intermediary-1.16.5-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_1.18.2.tiny",
+   "category": "mappings",
+   "bytes": 2132935,
+   "sha1": "b9aa4d364e8a838e1f0f764c87295ee109379da3",
+   "lines": 64732,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.18.2/intermediary-1.18.2-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_1.20.4.tiny",
+   "category": "mappings",
+   "bytes": 2721669,
+   "sha1": "86bf7fe8040a2a61777fe5067fae9e828fd8c048",
+   "lines": 80809,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.4/intermediary-1.20.4-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_1.21.1.tiny",
+   "category": "mappings",
+   "bytes": 2957091,
+   "sha1": "1a4aedc4ec2fbeeded06abaed8d11bc71d8a1829",
+   "lines": 87177,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.1/intermediary-1.21.1-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_1.21.6.tiny",
+   "category": "mappings",
+   "bytes": 3379233,
+   "sha1": "75d21eda0cce510d01b3e03c8db32386f7fb4db2",
+   "lines": 98383,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.6/intermediary-1.21.6-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/fabric_intermediary_24w06a.tiny",
+   "category": "mappings",
+   "bytes": 2799403,
+   "sha1": "26abb61ea15f7f68e557d18cfbde20ef8a29a705",
+   "lines": 83114,
+   "sourceUrl": "https://maven.fabricmc.net/net/fabricmc/intermediary/24w06a/intermediary-24w06a-v2.jar",
+   "sourceRef": "scripts/prepare_assets.py [3/4]（jar 内 mappings/mappings.tiny 抽取）",
+   "provenance": "maven.fabricmc.net",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/mappings/mcp_config_1.16.5.zip",
+   "category": "mappings",
+   "bytes": 777652,
+   "sha1": "a81464c686be42933aacac7898f8c0d50edccf51",
+   "tsrgInner": {
+    "config/joined.tsrg": {
+     "bytes": 2116499,
+     "sha1": "d3918a12cdd9d8303ca0244742d0a66fb4fb3538",
+     "lines": 65287,
+     "header": "a net/minecraft/util/math/vector/Matrix3f",
+     "mMethodLines": 35526,
+     "fFieldLines": 19841,
+     "fAccessorMethodLines": 0
+    }
+   },
+   "sourceUrl": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.5-20210115.111550/mcp_config-1.16.5-20210115.111550.zip",
+   "sourceRef": "scripts/prepare_assets.py MCP_CONFIG",
+   "provenance": "maven.minecraftforge.net",
+   "mcpConfigCoord": "1.16.5-20210115.111550",
+   "sha1Expected": "a81464c686be42933aacac7898f8c0d50edccf51",
+   "sha1Basis": "maven .sha1 端点（现场复核）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/mcp_config_1.18.2.zip",
+   "category": "mappings",
+   "bytes": 1513918,
+   "sha1": "ce7571bb8b3367a0368e4b94f6a182e1b523bb4a",
+   "tsrgInner": {
+    "config/joined.tsrg": {
+     "bytes": 4755548,
+     "sha1": "2de196497224a7568d19703b13cab58386cd6649",
+     "lines": 180995,
+     "header": "tsrg2 obf srg id",
+     "mMethodLines": 42102,
+     "fFieldLines": 27073,
+     "fAccessorMethodLines": 885
+    }
+   },
+   "sourceUrl": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18.2-20220404.173914/mcp_config-1.18.2-20220404.173914.zip",
+   "sourceRef": "scripts/fetch_srg_1182.sh + progress/round_4_agent_3.md",
+   "provenance": "maven.minecraftforge.net",
+   "mcpConfigCoord": "1.18.2-20220404.173914",
+   "sha1Expected": "ce7571bb8b3367a0368e4b94f6a182e1b523bb4a",
+   "sha1Basis": "maven .sha1 端点（现场复核）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/mcp_config_1.19.2.zip",
+   "category": "mappings",
+   "bytes": 1637294,
+   "sha1": "f825e1ca07c31b1b3046fc459ba8823eed535818",
+   "tsrgInner": {
+    "config/joined.tsrg": {
+     "bytes": 5111528,
+     "sha1": "f50b10cabb6d1f6904bfa3d29119cf1d81f912f8",
+     "lines": 193588,
+     "header": "tsrg2 obf srg id",
+     "mMethodLines": 44929,
+     "fFieldLines": 28897,
+     "fAccessorMethodLines": 1491
+    }
+   },
+   "sourceUrl": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19.2-20220805.130853/mcp_config-1.19.2-20220805.130853.zip",
+   "sourceRef": "scripts/prepare_assets.py MCP_CONFIG",
+   "provenance": "maven.minecraftforge.net",
+   "mcpConfigCoord": "1.19.2-20220805.130853",
+   "sha1Expected": "f825e1ca07c31b1b3046fc459ba8823eed535818",
+   "sha1Basis": "maven .sha1 端点（现场复核）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/mappings/mcp_config_1.20.1.zip",
+   "category": "mappings",
+   "bytes": 1740711,
+   "sha1": "c7d29380ddb38becad7c0819b5b325e43bca23f0",
+   "tsrgInner": {
+    "config/joined.tsrg": {
+     "bytes": 5653149,
+     "sha1": "5b05a5cc0c8ed6df427fb7671a703c1a008bbf92",
+     "lines": 212139,
+     "header": "tsrg2 obf srg id",
+     "mMethodLines": 48575,
+     "fFieldLines": 31003,
+     "fAccessorMethodLines": 2199
+    }
+   },
+   "sourceUrl": "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412/mcp_config-1.20.1-20230612.114412.zip",
+   "sourceRef": "scripts/prepare_assets.py MCP_CONFIG",
+   "provenance": "maven.minecraftforge.net",
+   "mcpConfigCoord": "1.20.1-20230612.114412",
+   "sha1Expected": "c7d29380ddb38becad7c0819b5b325e43bca23f0",
+   "sha1Basis": "maven .sha1 端点（现场复核）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/CraftTweaker-forge-1.20.1-14.0.9.jar",
+   "category": "external",
+   "bytes": 3256971,
+   "sha1": "a6377b25890c98dc2bd87d2bbd8c979b8cb730c5",
+   "sourceUrl": "https://maven.blamejared.com/com/blamejared/crafttweaker/CraftTweaker-forge/14.0.9",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.blamejared.com",
+   "mavenCoord": "com.blamejared.crafttweaker:CraftTweaker-forge:14.0.9",
+   "sha1Basis": "无（R5-6 拉取，sha1 待其进度文件落账）",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/external/CraftTweaker-neoforge-1.21.1-21.0.41.jar",
+   "category": "external",
+   "bytes": 3465881,
+   "sha1": "f89db101182d23d19385fc1f184c4bc086b04fa1",
+   "sourceUrl": "https://maven.blamejared.com/com/blamejared/crafttweaker/CraftTweaker-neoforge/21.0.41",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.blamejared.com",
+   "mavenCoord": "com.blamejared.crafttweaker:CraftTweaker-neoforge:21.0.41",
+   "sha1Basis": "无（R5-6 拉取，sha1 待其进度文件落账）",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/external/RoughlyEnoughItems-fabric-1.20.1-12.1.785.jar",
+   "category": "external",
+   "bytes": 2464651,
+   "sha1": "86594c2985de0efddd1e4edf8abd0baaafb5e210",
+   "sourceUrl": "https://maven.shedaniel.me/me/shedaniel/RoughlyEnoughItems-fabric/12.1.785",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.shedaniel.me",
+   "mavenCoord": "me.shedaniel:RoughlyEnoughItems-fabric:12.1.785",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "86594c2985de0efddd1e4edf8abd0baaafb5e210",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/RoughlyEnoughItems-forge-1.20.1-12.1.785.jar",
+   "category": "external",
+   "bytes": 2404947,
+   "sha1": "103d22e11f09551de5d91eb6da68f45c586f8792",
+   "sourceUrl": "https://maven.shedaniel.me/me/shedaniel/RoughlyEnoughItems-forge/12.1.785",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.shedaniel.me",
+   "mavenCoord": "me.shedaniel:RoughlyEnoughItems-forge:12.1.785",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "103d22e11f09551de5d91eb6da68f45c586f8792",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/RoughlyEnoughItems-neoforge-1.21.1-16.0.799.jar",
+   "category": "external",
+   "bytes": 2405373,
+   "sha1": "dbb0da2aea27ade998ca12208737525663e85683",
+   "sourceUrl": "https://maven.shedaniel.me/me/shedaniel/RoughlyEnoughItems-neoforge/16.0.799",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.shedaniel.me",
+   "mavenCoord": "me.shedaniel:RoughlyEnoughItems-neoforge:16.0.799",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "dbb0da2aea27ade998ca12208737525663e85683",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/cc-tweaked-1.20.1-forge-1.123.1.jar",
+   "category": "external",
+   "bytes": 3195811,
+   "sha1": "53b94b0fac0c793b34d088d95e0daf7e4ba56d7d",
+   "sourceUrl": "https://maven.squiddev.cc/cc/tweaked/cc-tweaked-1.20.1-forge/1.123.1",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.squiddev.cc",
+   "mavenCoord": "cc.tweaked:cc-tweaked-1.20.1-forge:1.123.1",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "53b94b0fac0c793b34d088d95e0daf7e4ba56d7d",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/cc-tweaked-1.21.1-forge-1.123.1.jar",
+   "category": "external",
+   "bytes": 3225983,
+   "sha1": "2358ce85271e3eed4d31a7e16e76559a7de9e7f7",
+   "sourceUrl": "https://maven.squiddev.cc/cc/tweaked/cc-tweaked-1.21.1-forge/1.123.1",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.squiddev.cc",
+   "mavenCoord": "cc.tweaked:cc-tweaked-1.21.1-forge:1.123.1",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "2358ce85271e3eed4d31a7e16e76559a7de9e7f7",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/cloth-config-1.20.1-forge-11.1.165.jar",
+   "category": "external",
+   "bytes": 1182234,
+   "sha1": "9649282f21d2c8c5a9b7be819b42a68f16fb4194",
+   "sourceUrl": "https://maven.shedaniel.me/me/shedaniel/cloth-config-forge/11.1.165",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.shedaniel.me",
+   "mavenCoord": "me.shedaniel:cloth-config-forge:11.1.165",
+   "sha1Basis": "无（R5-6 拉取，sha1 待其进度文件落账）",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/external/emi-1.20.1-forge-1.1.24.jar",
+   "category": "external",
+   "bytes": 1121750,
+   "sha1": "ea320200878e4a49196760234a22da763671520a",
+   "sourceUrl": "https://api.modrinth.com/maven/maven/modrinth/emi/1.1.24+1.20.1+forge",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "api.modrinth.com/maven",
+   "mavenCoord": "maven.modrinth:emi:1.1.24+1.20.1+forge",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "ea320200878e4a49196760234a22da763671520a",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/emi-1.21.1-neoforge-1.1.24.jar",
+   "category": "external",
+   "bytes": 1111538,
+   "sha1": "3fd494b37027dfbc7f78414d7cbf251c9eb6738a",
+   "sourceUrl": "https://api.modrinth.com/maven/maven/modrinth/emi/1.1.24+1.21.1+neoforge",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "api.modrinth.com/maven",
+   "mavenCoord": "maven.modrinth:emi:1.1.24+1.21.1+neoforge",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "3fd494b37027dfbc7f78414d7cbf251c9eb6738a",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/external/index.json",
+   "category": "external",
+   "bytes": 2773,
+   "sha1": "18afaaf0eec4dc9cde0a40a1514f2b6673ec7853",
+   "lines": 89,
+   "sourceUrl": null,
+   "provenance": "derived（data/external 挂载链索引，R5-6 ModScanner 生成）",
+   "sourceRef": "data/external/index.json generator 字段",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/external/zencode-JavaAnnotations-0.3.8.jar",
+   "category": "external",
+   "bytes": 16199,
+   "sha1": "200411fdbc5d68b91aafd40d46e94e0c73d0ebfa",
+   "sourceUrl": "https://maven.blamejared.com/org/openzen/zencode/JavaAnnotations/0.3.8",
+   "sourceRef": "progress/round_4_agent_5.md §三/REQUESTS（maven 坐标）",
+   "provenance": "maven.blamejared.com",
+   "mavenCoord": "org.openzen.zencode:JavaAnnotations:0.3.8",
+   "sha1Basis": "progress/round_4_agent_5.md 勘验表",
+   "sha1Expected": "200411fdbc5d68b91aafd40d46e94e0c73d0ebfa",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Botania-1.20.1-457-FORGE.jar",
+   "category": "component_pool",
+   "bytes": 12227976,
+   "sha1": "5a801fb73ea1d3f0ca360040a8d6f23a51d7a074",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/Chunky-1.3.146.jar",
+   "category": "component_pool",
+   "bytes": 289159,
+   "sha1": "52a0b59ef563b7eaaa610be4884ff6780d7d4d04",
+   "sourceUrl": "https://modrinth.com/project/chunky",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "chunky",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.18.2",
+    "version": "1.3.146",
+    "fetchSource": null
+   },
+   "sha1Expected": "52a0b59ef563b7eaaa610be4884ff6780d7d4d04",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Clumps-6.0.0.28.jar",
+   "category": "component_pool",
+   "bytes": 18397,
+   "sha1": "4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.16.5",
+    "version": "6.0.0.28",
+    "fetchSource": null
+   },
+   "sha1Expected": "4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Clumps-forge-1.20.1-12.0.0.4.jar",
+   "category": "component_pool",
+   "bytes": 20300,
+   "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "12.0.0.4",
+    "fetchSource": null
+   },
+   "sha1Expected": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Clumps-neoforge-1.20.2-13.0.0.6.jar",
+   "category": "component_pool",
+   "bytes": 19013,
+   "sha1": "b756e17104155fc1f45c61cbbb8c38831951b3c5",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.20.2",
+    "version": "13.0.0.6",
+    "fetchSource": null
+   },
+   "sha1Expected": "b756e17104155fc1f45c61cbbb8c38831951b3c5",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+   "category": "component_pool",
+   "bytes": 18382,
+   "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "19.0.0.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/CoreProtect-CE-25.0.jar",
+   "category": "component_pool",
+   "bytes": 14177875,
+   "sha1": "b7a17e8b462a61856deb38c59e092642270c1066",
+   "sourceUrl": "https://modrinth.com/project/coreprotect",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "coreprotect",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.21.1",
+    "version": "25.0",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b7a17e8b462a61856deb38c59e092642270c1066",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Dynmap-3.7-beta-8-spigot.jar",
+   "category": "component_pool",
+   "bytes": 11659463,
+   "sha1": "1a8c52452bb1ccfb41a1dbfb06f9c444699e53b6",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/EssentialsX-2.20.1.jar",
+   "category": "component_pool",
+   "bytes": 3070345,
+   "sha1": "e626f9f250470bcf2feffbc3740f738f9cee50ef",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/FarmersDelight-1.20.1-1.3.4.jar",
+   "category": "component_pool",
+   "bytes": 3311051,
+   "sha1": "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/FarmersDelight-1.21.1-1.3.4.jar",
+   "category": "component_pool",
+   "bytes": 3160490,
+   "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/GriefPrevention.jar",
+   "category": "component_pool",
+   "bytes": 365225,
+   "sha1": "02bf45c4d531b6c644515091ef0d5e4b751f2852",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/ImmersiveEngineering-1.20.1-10.2.0-183.jar",
+   "category": "component_pool",
+   "bytes": 12129396,
+   "sha1": "b6e403e0e5be1802268be366ad1a7791f07fb793",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+   "category": "component_pool",
+   "bytes": 14232121,
+   "sha1": "a4e90c2df8009040f6d022433c5d76635944dd59",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/Jade-1.20.1-Forge-11.13.4.jar",
+   "category": "component_pool",
+   "bytes": 553523,
+   "sha1": "bc2a19b911ac6c7c13db8454cd58e92639ec2bb5",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/Jade-1.21.1-NeoForge-15.11.0.jar",
+   "category": "component_pool",
+   "bytes": 738061,
+   "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+   "sourceUrl": "https://modrinth.com/project/jade",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "jade",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "15.11.0+neoforge",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Literally-Nothing.jar",
+   "category": "component_pool",
+   "bytes": 4640,
+   "sha1": "3395f45e938c61a81824a266bac736204b6a5ac6",
+   "sourceUrl": "https://modrinth.com/project/literally-nothing",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "literally-nothing",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "1.0.6-jar",
+    "fetchSource": null
+   },
+   "sha1Expected": "3395f45e938c61a81824a266bac736204b6a5ac6",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/LuckPerms-Bukkit-5.5.95.jar",
+   "category": "component_pool",
+   "bytes": 1509558,
+   "sha1": "4d774054d760035aaaad6756c9c2c6d69f1bf69e",
+   "sourceUrl": "https://modrinth.com/project/luckperms",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "luckperms",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "v5.5.95-bukkit",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "4d774054d760035aaaad6756c9c2c6d69f1bf69e",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Mekanism-1.20.1-10.4.16.80.jar",
+   "category": "component_pool",
+   "bytes": 12558456,
+   "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "sourceUrl": "https://modrinth.com/project/mekanism",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "mekanism",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "10.4.16.80",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Mekanism-1.21.1-10.7.20.86.jar",
+   "category": "component_pool",
+   "bytes": 12206554,
+   "sha1": "31b576663b23fd42173eae2bb1a934d928d8adac",
+   "sourceUrl": "https://modrinth.com/project/mekanism",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "mekanism",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "10.7.20.86",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "31b576663b23fd42173eae2bb1a934d928d8adac",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Quark-4.0-462.jar",
+   "category": "component_pool",
+   "bytes": 14935230,
+   "sha1": "9b0fb82995622a0070c00827c698c43b49d9d14b",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/ServerRedirect-Plugin-1.4.3.jar",
+   "category": "component_pool",
+   "bytes": 76840,
+   "sha1": "7e67ed0ca7abc862ac71d55b9f886d841ec56612",
+   "sourceUrl": "https://modrinth.com/project/server-redirect",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "server-redirect",
+    "eco": "spigot",
+    "loader": "spigot",
+    "mc": "1.16.5",
+    "version": "1.4.3",
+    "fetchSource": null
+   },
+   "sha1Expected": "7e67ed0ca7abc862ac71d55b9f886d841ec56612",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/Wall_Climbing-4.5.jar",
+   "category": "component_pool",
+   "bytes": 5097,
+   "sha1": "86f02904ea657699e863ee8b6b7b7fc64689fcfe",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/appleskin-fabric-mc1.20-2.5.0.jar",
+   "category": "component_pool",
+   "bytes": 1063094,
+   "sha1": "f01bcf9adbaaeb5f6b185864c0b879e8e3923991",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/appliedenergistics2-19.2.20.jar",
+   "category": "component_pool",
+   "bytes": 8242323,
+   "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/appliedenergistics2-forge-15.4.12.jar",
+   "category": "component_pool",
+   "bytes": 8501298,
+   "sha1": "4e81984691e35c729880a11f72deb52dcc74d41f",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/balm-forge-1.20.1-7.3.44.jar",
+   "category": "component_pool",
+   "bytes": 561741,
+   "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+   "sourceUrl": "https://modrinth.com/project/balm",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "balm",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "7.3.44+forge-1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "dae7e647fc54609e66e4f910931be65776352b72",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/balm-neoforge-1.21.1-21.0.68.jar",
+   "category": "component_pool",
+   "bytes": 786009,
+   "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+   "sourceUrl": "https://modrinth.com/project/balm",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "balm",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "21.0.68+neoforge-1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "be8a1146d9d551edb115096c3045711360775fb0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/collective-1.20.1-9.8.jar",
+   "category": "component_pool",
+   "bytes": 1244983,
+   "sha1": "ccefd80941af6795af993011731fe4f2cb598475",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/create-1.18.2-0.5.1.i.jar",
+   "category": "component_pool",
+   "bytes": 15517713,
+   "sha1": "e40c46604993ff775cd98dd5eb7c95ec1bfe6893",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/create-1.20.1-6.0.8.jar",
+   "category": "component_pool",
+   "bytes": 19170905,
+   "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "sourceUrl": "https://modrinth.com/project/create",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "create",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "mc1.20.1-6.0.8",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/create-1.21.1-6.0.10.jar",
+   "category": "component_pool",
+   "bytes": 19123767,
+   "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "sourceUrl": "https://modrinth.com/project/create",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "create",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "6.0.10+mc1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/fabric-carpet-1.16.5-1.4.44+v210714.jar",
+   "category": "component_pool",
+   "bytes": 1435542,
+   "sha1": "7184c760c39c1622ebcf1b7d40e32eaacd09f324",
+   "sourceUrl": "https://modrinth.com/project/carpet",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "carpet",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "1.4.44",
+    "fetchSource": null
+   },
+   "sha1Expected": "7184c760c39c1622ebcf1b7d40e32eaacd09f324",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/ferritecore-6.0.1-fabric.jar",
+   "category": "component_pool",
+   "bytes": 125197,
+   "sha1": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
+   "sourceUrl": "https://modrinth.com/project/ferrite-core",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "ferrite-core",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "6.0.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/hydrogen-fabric-mc1.16.5-0.2.jar",
+   "category": "component_pool",
+   "bytes": 117236,
+   "sha1": "258be27079ef4ea4021191518d353e3d28ed1dc7",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/ironchest-1.20.1-14.4.4.jar",
+   "category": "component_pool",
+   "bytes": 311290,
+   "sha1": "4b2dd0f581e40f8bd6f6e63b2d84c06dfde2c4eb",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/ironchest-1.21-neoforge-16.0.7.jar",
+   "category": "component_pool",
+   "bytes": 305975,
+   "sha1": "7064b4ea349f37d95a6448c3179dc0a2cad0c162",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar",
+   "category": "component_pool",
+   "bytes": 6629966,
+   "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+   "sourceUrl": "https://modrinth.com/project/jei",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "jei",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "15.75.0.244",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b937806f542099faf1b8df9b88ab425158a55183",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+   "category": "component_pool",
+   "bytes": 7104181,
+   "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/krypton-0.2.3.jar",
+   "category": "component_pool",
+   "bytes": 185895,
+   "sha1": "4d499819effd8afe811e5d93952fcc46765a00df",
+   "sourceUrl": "https://modrinth.com/project/krypton",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "krypton",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "0.2.3",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "4d499819effd8afe811e5d93952fcc46765a00df",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/lazydfu-0.1.3.jar",
+   "category": "component_pool",
+   "bytes": 14531,
+   "sha1": "0dfa8b03ed408fb7fdada29e01cfebba02af1049",
+   "sourceUrl": "https://modrinth.com/project/lazydfu",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "lazydfu",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.19.2",
+    "version": "0.1.3",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0dfa8b03ed408fb7fdada29e01cfebba02af1049",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/lithium-fabric-mc1.16.5-0.6.6.jar",
+   "category": "component_pool",
+   "bytes": 349400,
+   "sha1": "ff9416b228333b481cdc98ec50c5f9944225d16b",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "mc1.16.5-0.6.6",
+    "fetchSource": null
+   },
+   "sha1Expected": "ff9416b228333b481cdc98ec50c5f9944225d16b",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/lithium-fabric-mc1.18.2-0.10.3.jar",
+   "category": "component_pool",
+   "bytes": 555165,
+   "sha1": "d47d223403bbc4d14748141cdddc4beeb451fe4e",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/lithium-fabric-mc1.20.1-0.11.4.jar",
+   "category": "component_pool",
+   "bytes": 691483,
+   "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "mc1.20.1-0.11.4-fabric",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/lithium-fabric-mc1.20.4-0.12.1.jar",
+   "category": "component_pool",
+   "bytes": 716022,
+   "sha1": "4a0744beb2246d93cb475d21a5a53faa556956e0",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.4",
+    "version": "mc1.20.4-0.12.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "4a0744beb2246d93cb475d21a5a53faa556956e0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/memoryleakfix-fabric-1.17+-1.1.5.jar",
+   "category": "component_pool",
+   "bytes": 49334,
+   "sha1": "784bbbe9c64ac9d3d4ad19786c02291e607fcf4e",
+   "sourceUrl": "https://modrinth.com/project/memoryleakfix",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "memoryleakfix",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "v1.1.5",
+    "fetchSource": null
+   },
+   "sha1Expected": "784bbbe9c64ac9d3d4ad19786c02291e607fcf4e",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/memoryleakfix-fabric-pre1.17-1.1.5.jar",
+   "category": "component_pool",
+   "bytes": 46691,
+   "sha1": "a51e4c032aad4bccc4ed35961039d5099ba9326c",
+   "sourceUrl": "https://modrinth.com/project/memoryleakfix",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "memoryleakfix",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "v1.1.5",
+    "fetchSource": null
+   },
+   "sha1Expected": "a51e4c032aad4bccc4ed35961039d5099ba9326c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/multiverse-core-5.9.0.jar",
+   "category": "component_pool",
+   "bytes": 4648725,
+   "sha1": "de0e962aabe1ecf084d3110e0f648e69f5bc99d0",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/noisium-fabric-2.3.0+mc1.20-1.20.1.jar",
+   "category": "component_pool",
+   "bytes": 214902,
+   "sha1": "be85535cf1efe82bd8c41bcf851becaad498a598",
+   "sourceUrl": "https://modrinth.com/project/noisium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "noisium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "2.3.0+mc1.20-1.20.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "be85535cf1efe82bd8c41bcf851becaad498a598",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/placeholder-api-2.1.4+1.20.1.jar",
+   "category": "component_pool",
+   "bytes": 146818,
+   "sha1": "722efc56827ba973673b15ccc2e446c269a16faa",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/servercore-fabric-1.5.2+1.20.1.jar",
+   "category": "component_pool",
+   "bytes": 815594,
+   "sha1": "681757921997f3ab8455a968bf77ee4f305b82ed",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
+   "category": "component_pool",
+   "bytes": 1377347,
+   "sha1": "c255c4f2e6d1eb493a2d47e9d04430b94f9650fb",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/sophisticatedcore-1.21.1-1.5.53.2551.jar",
+   "category": "component_pool",
+   "bytes": 1888798,
+   "sha1": "d5b352678d53d3fdc4c171fa9eb35d5c22dd706a",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/spark-1.10.37-forge.jar",
+   "category": "component_pool",
+   "bytes": 2976410,
+   "sha1": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.19.2",
+    "version": "1.10.37-forge",
+    "fetchSource": null
+   },
+   "sha1Expected": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/spark-1.10.58-fabric.jar",
+   "category": "component_pool",
+   "bytes": 3066467,
+   "sha1": "33bbc9f51ae33023edb264b8c4f4259f358703ad",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/spark-1.10.58-forge.jar",
+   "category": "component_pool",
+   "bytes": 3127308,
+   "sha1": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.4",
+    "version": "1.10.58-forge",
+    "fetchSource": null
+   },
+   "sha1Expected": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/spark-1.10.61-neoforge.jar",
+   "category": "component_pool",
+   "bytes": 3102789,
+   "sha1": "7a7ba3d2412eb633acd8df6045d95482973f2bf6",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.20.4",
+    "version": "1.10.61-neoforge",
+    "fetchSource": null
+   },
+   "sha1Expected": "7a7ba3d2412eb633acd8df6045d95482973f2bf6",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/starlight-1.1.2+fabric.dbc156f.jar",
+   "category": "component_pool",
+   "bytes": 127368,
+   "sha1": "a03102cab439cbab5a1d7d72cd7c2b4976ddd421",
+   "sourceUrl": "https://modrinth.com/project/starlight",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "starlight",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "1.1.2+1.20",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "a03102cab439cbab5a1d7d72cd7c2b4976ddd421",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/vmp-fabric-mc1.20.1-0.2.0+beta.7.102-all.jar",
+   "category": "component_pool",
+   "bytes": 487043,
+   "sha1": "46e896cabf7813275413c97e6dd2f48ef534057d",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/waystones-forge-1.20.1-14.1.21.jar",
+   "category": "component_pool",
+   "bytes": 536782,
+   "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+   "sourceUrl": "https://modrinth.com/project/waystones",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "waystones",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "14.1.21+forge-1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/waystones-neoforge-1.21.1-21.1.48.jar",
+   "category": "component_pool",
+   "bytes": 1254655,
+   "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "sourceUrl": "https://modrinth.com/project/waystones",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "waystones",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "21.1.48+neoforge-1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/worldedit-bukkit-7.2.20.jar",
+   "category": "component_pool",
+   "bytes": 6428667,
+   "sha1": "c07668fd664d01260f52e18f5f0db947668e0401",
+   "sourceUrl": "https://modrinth.com/project/worldedit",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "worldedit",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.18.2",
+    "version": "7.2.20",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "c07668fd664d01260f52e18f5f0db947668e0401",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/worldedit-bukkit-7.3.1.jar",
+   "category": "component_pool",
+   "bytes": 5923693,
+   "sha1": "961c674f9cf82b7fc45b05f9b2c34f71afba4587",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/worldedit-bukkit-7.3.10-beta-01.jar",
+   "category": "component_pool",
+   "bytes": 6391183,
+   "sha1": "d1bcbfedc947926b467604e216cdc144eaa4a2f1",
+   "sourceUrl": "https://modrinth.com/project/worldedit",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "worldedit",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "7.3.10-beta-01",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "d1bcbfedc947926b467604e216cdc144eaa4a2f1",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/component_pool/worldguard-bukkit-7.0.9-dist.jar",
+   "category": "component_pool",
+   "bytes": 1167465,
+   "sha1": "42ea9130bd6df8f3157bbbe7949c9bdcff7c0dff",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/component_pool/yet-another-config-lib-fabric-3.2.2+1.20.jar",
+   "category": "component_pool",
+   "bytes": 981831,
+   "sha1": "ad0b96eddc7961e799b154251305a4ffd1cdad9a",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/BTWMod4-B0000003-dropin.jar",
+   "category": "components",
+   "bytes": 3548939,
+   "sha1": "45302171903f31b9ddbef534099c6092c6bfd1dc",
+   "sourceUrl": "local://data/heavy_pool/BTWMod4-B0000003.zip",
+   "provenance": "local heavy_pool 派生（dropin 抽取）",
+   "sourceRef": "round_v4_01.json slot（heavy-pool+extracted，见 data/fetch_assets.log [HEAVY]）",
+   "historicalSha1": "c8523df48bf7268847bb026ba6923339aff6a887",
+   "slot": {
+    "slug": "heavy-pool:BTWMod4-B0000003.zip",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/Chunky-1.3.146.jar",
+   "category": "components",
+   "bytes": 289159,
+   "sha1": "52a0b59ef563b7eaaa610be4884ff6780d7d4d04",
+   "sourceUrl": "https://modrinth.com/project/chunky",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "chunky",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.18.2",
+    "version": "1.3.146",
+    "fetchSource": null
+   },
+   "sha1Expected": "52a0b59ef563b7eaaa610be4884ff6780d7d4d04",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Chunky-Bukkit-1.4.40.jar",
+   "category": "components",
+   "bytes": 296244,
+   "sha1": "7c196c5bebd6017880f3c2a38fc297b3b99f5f93",
+   "sourceUrl": "https://modrinth.com/project/chunky",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "chunky",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.21.1",
+    "version": "1.4.40",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "7c196c5bebd6017880f3c2a38fc297b3b99f5f93",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Clumps-6.0.0.28.jar",
+   "category": "components",
+   "bytes": 18397,
+   "sha1": "4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.16.5",
+    "version": "6.0.0.28",
+    "fetchSource": null
+   },
+   "sha1Expected": "4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Clumps-forge-1.20.1-12.0.0.4.jar",
+   "category": "components",
+   "bytes": 20300,
+   "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "12.0.0.4",
+    "fetchSource": null
+   },
+   "sha1Expected": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Clumps-neoforge-1.20.2-13.0.0.6.jar",
+   "category": "components",
+   "bytes": 19013,
+   "sha1": "b756e17104155fc1f45c61cbbb8c38831951b3c5",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.20.2",
+    "version": "13.0.0.6",
+    "fetchSource": null
+   },
+   "sha1Expected": "b756e17104155fc1f45c61cbbb8c38831951b3c5",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Clumps-neoforge-1.20.4-15.0.0.2.jar",
+   "category": "components",
+   "bytes": 19014,
+   "sha1": "ae0efae788a0f292a9ae42f15401f11ca282b8db",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.20.4",
+    "version": "15.0.0.2",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "ae0efae788a0f292a9ae42f15401f11ca282b8db",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+   "category": "components",
+   "bytes": 18382,
+   "sha1": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+   "sourceUrl": "https://modrinth.com/project/clumps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "clumps",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "19.0.0.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "fa2576297c7bd12b28aa7070e8141792bd66da4c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/CoreProtect-CE-25.0.jar",
+   "category": "components",
+   "bytes": 14177875,
+   "sha1": "b7a17e8b462a61856deb38c59e092642270c1066",
+   "sourceUrl": "https://modrinth.com/project/coreprotect",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "coreprotect",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.21.1",
+    "version": "25.0",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b7a17e8b462a61856deb38c59e092642270c1066",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/DiscordSRV-Build-1.30.6.jar",
+   "category": "components",
+   "bytes": 10656522,
+   "sha1": "f8bbad8c45981708a07de37b7a1732830c7053a5",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/Jade-1.20.4-forge-13.2.1.jar",
+   "category": "components",
+   "bytes": 552536,
+   "sha1": "290d7046eacfd04211639df7e474113570d7c579",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/Jade-1.21.1-NeoForge-15.11.0.jar",
+   "category": "components",
+   "bytes": 738061,
+   "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+   "sourceUrl": "https://modrinth.com/project/jade",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "jade",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "15.11.0+neoforge",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Literally-Nothing.jar",
+   "category": "components",
+   "bytes": 4640,
+   "sha1": "3395f45e938c61a81824a266bac736204b6a5ac6",
+   "sourceUrl": "https://modrinth.com/project/literally-nothing",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "literally-nothing",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "1.0.6-jar",
+    "fetchSource": null
+   },
+   "sha1Expected": "3395f45e938c61a81824a266bac736204b6a5ac6",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/LuckPerms-Bukkit-5.5.95.jar",
+   "category": "components",
+   "bytes": 1509558,
+   "sha1": "4d774054d760035aaaad6756c9c2c6d69f1bf69e",
+   "sourceUrl": "https://modrinth.com/project/luckperms",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "luckperms",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "v5.5.95-bukkit",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "4d774054d760035aaaad6756c9c2c6d69f1bf69e",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/MITE-1.6.4-R196-dropin.jar",
+   "category": "components",
+   "bytes": 5771985,
+   "sha1": "eb317ba296c2e93516d3116bb9153ed6598c947d",
+   "sourceUrl": "local://data/heavy_pool/MITE-1.6.4-R196.zip",
+   "provenance": "local heavy_pool 派生（dropin 抽取）",
+   "sourceRef": "round_v4_01.json slot（heavy-pool+extracted，见 data/fetch_assets.log [HEAVY]）",
+   "historicalSha1": "49310392862042b4ae97c7a6b57807046d3b4e61",
+   "slot": {
+    "slug": "heavy-pool:MITE-1.6.4-R196.zip",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/Mekanism-1.20.1-10.4.16.80.jar",
+   "category": "components",
+   "bytes": 12558456,
+   "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "sourceUrl": "https://modrinth.com/project/mekanism",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "mekanism",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "10.4.16.80",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Mekanism-1.21.1-10.7.20.86.jar",
+   "category": "components",
+   "bytes": 12206554,
+   "sha1": "31b576663b23fd42173eae2bb1a934d928d8adac",
+   "sourceUrl": "https://modrinth.com/project/mekanism",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "mekanism",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "10.7.20.86",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "31b576663b23fd42173eae2bb1a934d928d8adac",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Morph-1.12.2-7.2.1.jar",
+   "category": "components",
+   "bytes": 1061182,
+   "sha1": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
+   "sourceUrl": "local://data/heavy_pool/Morph-1.12.2-7.2.1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:Morph-1.12.2-7.2.1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Morph-1.16.5-10.2.1.jar",
+   "category": "components",
+   "bytes": 1277555,
+   "sha1": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
+   "sourceUrl": "local://data/heavy_pool/Morph-1.16.5-10.2.1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:Morph-1.16.5-10.2.1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/Patchouli-1.20.1-85-FORGE.jar",
+   "category": "components",
+   "bytes": 642732,
+   "sha1": "d4614507d6e4c7cb464bba5eca891978272062ef",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/Patchouli-1.21.1-93-NEOFORGE.jar",
+   "category": "components",
+   "bytes": 646777,
+   "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "category": "components",
+   "bytes": 1705237,
+   "sha1": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
+   "sourceUrl": "local://data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:PortalGun-1.10.2-6.0.1-fix-1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/PortalGun-1.12.2-7.1.0.jar",
+   "category": "components",
+   "bytes": 1717073,
+   "sha1": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
+   "sourceUrl": "local://data/heavy_pool/PortalGun-1.12.2-7.1.0.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:PortalGun-1.12.2-7.1.0.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/SRParasites-1.12.2v1.9.21.jar",
+   "category": "components",
+   "bytes": 27022807,
+   "sha1": "17225b532334c4652a698be3d41d819af2b0f051",
+   "sourceUrl": "local://data/heavy_pool/SRParasites-1.12.2v1.9.21.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:SRParasites-1.12.2v1.9.21.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "17225b532334c4652a698be3d41d819af2b0f051",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/ServerRedirect-Plugin-1.4.3.jar",
+   "category": "components",
+   "bytes": 76840,
+   "sha1": "7e67ed0ca7abc862ac71d55b9f886d841ec56612",
+   "sourceUrl": "https://modrinth.com/project/server-redirect",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "server-redirect",
+    "eco": "spigot",
+    "loader": "spigot",
+    "mc": "1.16.5",
+    "version": "1.4.3",
+    "fetchSource": null
+   },
+   "sha1Expected": "7e67ed0ca7abc862ac71d55b9f886d841ec56612",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/TConstruct-1.16.5-3.3.4.335.jar",
+   "category": "components",
+   "bytes": 10927812,
+   "sha1": "bfccf8cb255bc64101c0ae27cac7f3b386b88078",
+   "sourceUrl": "https://modrinth.com/project/tinkers-construct",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "tinkers-construct",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.16.5",
+    "version": "3.3.4.335",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "bfccf8cb255bc64101c0ae27cac7f3b386b88078",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/alternate-current-mc1.20-1.9.0.jar",
+   "category": "components",
+   "bytes": 51875,
+   "sha1": "f09b6c60556ca329b82d4bdb965dd4f574c0e1e3",
+   "sourceUrl": "https://modrinth.com/project/alternate-current",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "alternate-current",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "mc1.20-1.9.0",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "f09b6c60556ca329b82d4bdb965dd4f574c0e1e3",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/alternate-current-mc1.21-1.9.0.jar",
+   "category": "components",
+   "bytes": 51836,
+   "sha1": "b3dbc4fc4acfd98f3f6b62bbb4e641ed4df915e8",
+   "sourceUrl": "https://modrinth.com/project/alternate-current",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "alternate-current",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.21.1",
+    "version": "mc1.21-1.9.0",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b3dbc4fc4acfd98f3f6b62bbb4e641ed4df915e8",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/appleskin-forge-mc1.20.1-2.5.1.jar",
+   "category": "components",
+   "bytes": 47428,
+   "sha1": "81919356f84eab14258db98924b66c3c38e372b1",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/appleskin-neoforge-mc1.21-3.0.9.jar",
+   "category": "components",
+   "bytes": 75804,
+   "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+   "sourceUrl": "https://modrinth.com/project/appleskin",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "appleskin",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "3.0.9+mc1.21",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/architectury-13.0.12-neoforge.jar",
+   "category": "components",
+   "bytes": 584731,
+   "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/balm-forge-1.20.1-7.3.44.jar",
+   "category": "components",
+   "bytes": 561741,
+   "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+   "sourceUrl": "https://modrinth.com/project/balm",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "balm",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "7.3.44+forge-1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "dae7e647fc54609e66e4f910931be65776352b72",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/balm-neoforge-1.21.1-21.0.68.jar",
+   "category": "components",
+   "bytes": 786009,
+   "sha1": "be8a1146d9d551edb115096c3045711360775fb0",
+   "sourceUrl": "https://modrinth.com/project/balm",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "balm",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "21.0.68+neoforge-1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "be8a1146d9d551edb115096c3045711360775fb0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/c2me-fabric-mc1.20.1-0.2.0+alpha.11.18.jar",
+   "category": "components",
+   "bytes": 1426510,
+   "sha1": "ffeeafb265d7f0914e9b96ab70a1181d3642773a",
+   "sourceUrl": "https://modrinth.com/project/c2me-fabric",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "c2me-fabric",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "0.2.0+alpha.11.18+1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "ffeeafb265d7f0914e9b96ab70a1181d3642773a",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/cloth-config-15.0.166-neoforge.jar",
+   "category": "components",
+   "bytes": 1164704,
+   "sha1": "f884a24fd4ff2f6ad94bc6524e5a03611f4eeb28",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/create-1.20.1-6.0.8.jar",
+   "category": "components",
+   "bytes": 19170905,
+   "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "sourceUrl": "https://modrinth.com/project/create",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "create",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "mc1.20.1-6.0.8",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/create-1.21.1-6.0.10.jar",
+   "category": "components",
+   "bytes": 19123767,
+   "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "sourceUrl": "https://modrinth.com/project/create",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "create",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "6.0.10+mc1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+   "category": "components",
+   "bytes": 33133981,
+   "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+   "sourceUrl": "https://modrinth.com/project/create-aeronautics",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "create-aeronautics",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "1.3.3+mc1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/curios-neoforge-9.6.1+1.21.1.jar",
+   "category": "components",
+   "bytes": 411934,
+   "sha1": "0655348ff267e114dff016332ea7ed4527b43284",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/dynamic-fps-3.11.4+minecraft-1.20.2-fabric.jar",
+   "category": "components",
+   "bytes": 223297,
+   "sha1": "343a82a585d26612ee31da3a9dae80edfa53a9ed",
+   "sourceUrl": "https://modrinth.com/project/dynamic-fps",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "dynamic-fps",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.4",
+    "version": "3.11.4",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "343a82a585d26612ee31da3a9dae80edfa53a9ed",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/entityculling-fabric-1.12.3-mc1.20.1.jar",
+   "category": "components",
+   "bytes": 1534591,
+   "sha1": "1b40f512aceca84f457312460b1d8f5ab54f69fa",
+   "sourceUrl": "https://modrinth.com/project/entityculling",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "entityculling",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "1.12.3",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "1b40f512aceca84f457312460b1d8f5ab54f69fa",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/fabric-carpet-1.16.5-1.4.44+v210714.jar",
+   "category": "components",
+   "bytes": 1435542,
+   "sha1": "7184c760c39c1622ebcf1b7d40e32eaacd09f324",
+   "sourceUrl": "https://modrinth.com/project/carpet",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "carpet",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "1.4.44",
+    "fetchSource": null
+   },
+   "sha1Expected": "7184c760c39c1622ebcf1b7d40e32eaacd09f324",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/fabric-carpet-1.20-1.4.112+v230608.jar",
+   "category": "components",
+   "bytes": 1577482,
+   "sha1": "29faa4d1c22509b67a6d66b2a8c9d3b5aa483b65",
+   "sourceUrl": "https://modrinth.com/project/carpet",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "carpet",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "1.4.112",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "29faa4d1c22509b67a6d66b2a8c9d3b5aa483b65",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/ferritecore-6.0.1-fabric.jar",
+   "category": "components",
+   "bytes": 125197,
+   "sha1": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
+   "sourceUrl": "https://modrinth.com/project/ferrite-core",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "ferrite-core",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "6.0.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "8fa3b84fc5860dbc30fdf8cced02af68dffcf3fa",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/ferritecore-6.0.3-fabric.jar",
+   "category": "components",
+   "bytes": 125100,
+   "sha1": "f2bbb773f4213d36201b76820f206e2a6f213c0c",
+   "sourceUrl": "https://modrinth.com/project/ferrite-core",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "ferrite-core",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.4",
+    "version": "6.0.3-fabric",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "f2bbb773f4213d36201b76820f206e2a6f213c0c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/indium-1.0.31+mc1.20.4.jar",
+   "category": "components",
+   "bytes": 105350,
+   "sha1": "fe6d0513ac332d890f1bd9bb9354a8e240b8f0e5",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/indium-1.0.36+mc1.20.1.jar",
+   "category": "components",
+   "bytes": 105382,
+   "sha1": "d824614e7a173d273167969f427702f51846aca7",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/jei-1.20.1-forge-15.75.0.244.jar",
+   "category": "components",
+   "bytes": 6629966,
+   "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+   "sourceUrl": "https://modrinth.com/project/jei",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "jei",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "15.75.0.244",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "b937806f542099faf1b8df9b88ab425158a55183",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/krypton-0.2.3.jar",
+   "category": "components",
+   "bytes": 185895,
+   "sha1": "4d499819effd8afe811e5d93952fcc46765a00df",
+   "sourceUrl": "https://modrinth.com/project/krypton",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "krypton",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "0.2.3",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "4d499819effd8afe811e5d93952fcc46765a00df",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/krypton-0.2.8.jar",
+   "category": "components",
+   "bytes": 161045,
+   "sha1": "73e792eb5f120787becda4b87b6ff18b26caea50",
+   "sourceUrl": "https://modrinth.com/project/krypton",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "krypton",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.21.1",
+    "version": "0.2.8",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "73e792eb5f120787becda4b87b6ff18b26caea50",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/lazydfu-0.1.3.jar",
+   "category": "components",
+   "bytes": 14531,
+   "sha1": "0dfa8b03ed408fb7fdada29e01cfebba02af1049",
+   "sourceUrl": "https://modrinth.com/project/lazydfu",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "lazydfu",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.19.2",
+    "version": "0.1.3",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0dfa8b03ed408fb7fdada29e01cfebba02af1049",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/lithium-fabric-0.15.4+mc1.21.1.jar",
+   "category": "components",
+   "bytes": 797454,
+   "sha1": "7d82a004403b7780d4443d8e40361a55cfd0ae63",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.21.1",
+    "version": "mc1.21.1-0.15.4-fabric",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "7d82a004403b7780d4443d8e40361a55cfd0ae63",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/lithium-fabric-mc1.16.5-0.6.6.jar",
+   "category": "components",
+   "bytes": 349400,
+   "sha1": "ff9416b228333b481cdc98ec50c5f9944225d16b",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "mc1.16.5-0.6.6",
+    "fetchSource": null
+   },
+   "sha1Expected": "ff9416b228333b481cdc98ec50c5f9944225d16b",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/lithium-fabric-mc1.20.1-0.11.4.jar",
+   "category": "components",
+   "bytes": 691483,
+   "sha1": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "mc1.20.1-0.11.4-fabric",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "048227ed60a3005cf9fa55880dfe0cf20b0ba680",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/lithium-fabric-mc1.20.4-0.12.1.jar",
+   "category": "components",
+   "bytes": 716022,
+   "sha1": "4a0744beb2246d93cb475d21a5a53faa556956e0",
+   "sourceUrl": "https://modrinth.com/project/lithium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "lithium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.4",
+    "version": "mc1.20.4-0.12.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "4a0744beb2246d93cb475d21a5a53faa556956e0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/memoryleakfix-fabric-1.17+-1.1.5.jar",
+   "category": "components",
+   "bytes": 49334,
+   "sha1": "784bbbe9c64ac9d3d4ad19786c02291e607fcf4e",
+   "sourceUrl": "https://modrinth.com/project/memoryleakfix",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "memoryleakfix",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "v1.1.5",
+    "fetchSource": null
+   },
+   "sha1Expected": "784bbbe9c64ac9d3d4ad19786c02291e607fcf4e",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/memoryleakfix-fabric-pre1.17-1.1.5.jar",
+   "category": "components",
+   "bytes": 46691,
+   "sha1": "a51e4c032aad4bccc4ed35961039d5099ba9326c",
+   "sourceUrl": "https://modrinth.com/project/memoryleakfix",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "memoryleakfix",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.16.5",
+    "version": "v1.1.5",
+    "fetchSource": null
+   },
+   "sha1Expected": "a51e4c032aad4bccc4ed35961039d5099ba9326c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/noisium-fabric-2.3.0+mc1.20-1.20.1.jar",
+   "category": "components",
+   "bytes": 214902,
+   "sha1": "be85535cf1efe82bd8c41bcf851becaad498a598",
+   "sourceUrl": "https://modrinth.com/project/noisium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "noisium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "2.3.0+mc1.20-1.20.1",
+    "fetchSource": null
+   },
+   "sha1Expected": "be85535cf1efe82bd8c41bcf851becaad498a598",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/noisium-fabric-2.3.0+mc1.20.2-1.20.4.jar",
+   "category": "components",
+   "bytes": 214908,
+   "sha1": "31be12110ac95503676adfaca2d9ac179e8b2072",
+   "sourceUrl": "https://modrinth.com/project/noisium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "noisium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.4",
+    "version": "2.3.0+mc1.20.2-1.20.4",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "31be12110ac95503676adfaca2d9ac179e8b2072",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar",
+   "category": "components",
+   "bytes": 2755789,
+   "sha1": "fa2868388b175e32e4d3310a5bf065593837bc5c",
+   "sourceUrl": "https://modrinth.com/project/qsl",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "qsl",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "7.7.0+0.92.2-1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "fa2868388b175e32e4d3310a5bf065593837bc5c",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/slimefun-united-4.10-alpha.jar",
+   "category": "components",
+   "bytes": 7590953,
+   "sha1": "b8a534c7a4bbc989b964bf73a082afb2aec49f93",
+   "sourceUrl": "local://data/heavy_pool/slimefun-united-4.10-alpha.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:slimefun-united-4.10-alpha.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "b8a534c7a4bbc989b964bf73a082afb2aec49f93",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/sodium-fabric-0.5.13+mc1.20.1.jar",
+   "category": "components",
+   "bytes": 971552,
+   "sha1": "bcdbf37d9494e405cba210d7a80ed58e756297b5",
+   "sourceUrl": "https://modrinth.com/project/sodium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "sodium",
+    "eco": "quilt",
+    "loader": "quilt",
+    "mc": "1.20.1",
+    "version": "mc1.20.1-0.5.13-fabric",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "bcdbf37d9494e405cba210d7a80ed58e756297b5",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/sodium-fabric-0.5.8+mc1.20.4.jar",
+   "category": "components",
+   "bytes": 949085,
+   "sha1": "4c38d7b01660a27a98406767c613b3f28b6c9dfe",
+   "sourceUrl": "https://modrinth.com/project/sodium",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "sodium",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.4",
+    "version": "mc1.20.4-0.5.8",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "4c38d7b01660a27a98406767c613b3f28b6c9dfe",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/spark-1.10.124-neoforge.jar",
+   "category": "components",
+   "bytes": 3642581,
+   "sha1": "9430cc2ab64ff89d698be593769fb9f9ee4efae6",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "1.10.124-neoforge",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "9430cc2ab64ff89d698be593769fb9f9ee4efae6",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/spark-1.10.37-forge.jar",
+   "category": "components",
+   "bytes": 2976410,
+   "sha1": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.19.2",
+    "version": "1.10.37-forge",
+    "fetchSource": null
+   },
+   "sha1Expected": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/spark-1.10.58-forge.jar",
+   "category": "components",
+   "bytes": 3127308,
+   "sha1": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.4",
+    "version": "1.10.58-forge",
+    "fetchSource": null
+   },
+   "sha1Expected": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/spark-1.10.61-neoforge.jar",
+   "category": "components",
+   "bytes": 3102789,
+   "sha1": "7a7ba3d2412eb633acd8df6045d95482973f2bf6",
+   "sourceUrl": "https://modrinth.com/project/spark",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v3_01.json slot（文件名）",
+   "slot": {
+    "slug": "spark",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.20.4",
+    "version": "1.10.61-neoforge",
+    "fetchSource": null
+   },
+   "sha1Expected": "7a7ba3d2412eb633acd8df6045d95482973f2bf6",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/spark-1.9.1-forge.jar",
+   "category": "components",
+   "bytes": 3157081,
+   "sha1": "e535ad75bb2f541ea8c9ad3fda5da9b3241c2575",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/starlight-1.1.2+fabric.dbc156f.jar",
+   "category": "components",
+   "bytes": 127368,
+   "sha1": "a03102cab439cbab5a1d7d72cd7c2b4976ddd421",
+   "sourceUrl": "https://modrinth.com/project/starlight",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "starlight",
+    "eco": "fabric",
+    "loader": "fabric",
+    "mc": "1.20.1",
+    "version": "1.1.2+1.20",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "a03102cab439cbab5a1d7d72cd7c2b4976ddd421",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/supplementaries-1.20-3.1.45-forge.jar",
+   "category": "components",
+   "bytes": 13687393,
+   "sha1": "cca362c149570e3926aac82be199d66aaf94928a",
+   "sourceUrl": null,
+   "provenance": "unattributed（round 配额 manifest 无同名/同 sha1 槽）",
+   "sourceRef": null,
+   "sha1Ok": null
+  },
+  {
+   "path": "data/components/supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "category": "components",
+   "bytes": 13949454,
+   "sha1": "7bc1443114a509957e685eaddff7feef46961e29",
+   "sourceUrl": "https://modrinth.com/project/supplementaries",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "supplementaries",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "1.21.1-4.1.10",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "7bc1443114a509957e685eaddff7feef46961e29",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/waystones-forge-1.20.1-14.1.21.jar",
+   "category": "components",
+   "bytes": 536782,
+   "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+   "sourceUrl": "https://modrinth.com/project/waystones",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "waystones",
+    "eco": "forge",
+    "loader": "forge",
+    "mc": "1.20.1",
+    "version": "14.1.21+forge-1.20.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/waystones-neoforge-1.21.1-21.1.48.jar",
+   "category": "components",
+   "bytes": 1254655,
+   "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "sourceUrl": "https://modrinth.com/project/waystones",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "waystones",
+    "eco": "neoforge",
+    "loader": "neoforge",
+    "mc": "1.21.1",
+    "version": "21.1.48+neoforge-1.21.1",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/worldedit-bukkit-7.2.20.jar",
+   "category": "components",
+   "bytes": 6428667,
+   "sha1": "c07668fd664d01260f52e18f5f0db947668e0401",
+   "sourceUrl": "https://modrinth.com/project/worldedit",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "worldedit",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.18.2",
+    "version": "7.2.20",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "c07668fd664d01260f52e18f5f0db947668e0401",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/components/worldedit-bukkit-7.3.10-beta-01.jar",
+   "category": "components",
+   "bytes": 6391183,
+   "sha1": "d1bcbfedc947926b467604e216cdc144eaa4a2f1",
+   "sourceUrl": "https://modrinth.com/project/worldedit",
+   "provenance": "modrinth.com",
+   "sourceRef": "round_v4_01.json slot（文件名）",
+   "slot": {
+    "slug": "worldedit",
+    "eco": "paper",
+    "loader": "paper",
+    "mc": "1.20.4",
+    "version": "7.3.10-beta-01",
+    "fetchSource": "cached+sha1-verified"
+   },
+   "sha1Expected": "d1bcbfedc947926b467604e216cdc144eaa4a2f1",
+   "sha1Basis": "Modrinth API sha1（round 配额 manifest 槽位）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/BTWMod4-B0000003.zip",
+   "category": "heavy_pool",
+   "bytes": 5297807,
+   "sha1": "f7a383ae7bc4d7403d6d958c80da174d1157efa4",
+   "sourceUrl": null,
+   "provenance": "local（heavy_pool 本地真实文件，fetch_round_v8.py local:// 源）",
+   "sourceRef": "scripts/fetch_round_v8.py HEAVY",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/heavy_pool/MITE-1.6.4-R196.zip",
+   "category": "heavy_pool",
+   "bytes": 9562880,
+   "sha1": "902e52758662b12c54e1d542ae002f739375ced1",
+   "sourceUrl": null,
+   "provenance": "local（heavy_pool 本地真实文件，fetch_round_v8.py local:// 源）",
+   "sourceRef": "scripts/fetch_round_v8.py HEAVY",
+   "sha1Ok": null
+  },
+  {
+   "path": "data/heavy_pool/Morph-1.12.2-7.2.1.jar",
+   "category": "heavy_pool",
+   "bytes": 1061182,
+   "sha1": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
+   "sourceUrl": "local://data/heavy_pool/Morph-1.12.2-7.2.1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:Morph-1.12.2-7.2.1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/Morph-1.16.5-10.2.1.jar",
+   "category": "heavy_pool",
+   "bytes": 1277555,
+   "sha1": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
+   "sourceUrl": "local://data/heavy_pool/Morph-1.16.5-10.2.1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:Morph-1.16.5-10.2.1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "category": "heavy_pool",
+   "bytes": 1705237,
+   "sha1": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
+   "sourceUrl": "local://data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:PortalGun-1.10.2-6.0.1-fix-1.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/PortalGun-1.12.2-7.1.0.jar",
+   "category": "heavy_pool",
+   "bytes": 1717073,
+   "sha1": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
+   "sourceUrl": "local://data/heavy_pool/PortalGun-1.12.2-7.1.0.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:PortalGun-1.12.2-7.1.0.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/SRParasites-1.12.2v1.9.21.jar",
+   "category": "heavy_pool",
+   "bytes": 27022807,
+   "sha1": "17225b532334c4652a698be3d41d819af2b0f051",
+   "sourceUrl": "local://data/heavy_pool/SRParasites-1.12.2v1.9.21.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:SRParasites-1.12.2v1.9.21.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "17225b532334c4652a698be3d41d819af2b0f051",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/heavy_pool/slimefun-united-4.10-alpha.jar",
+   "category": "heavy_pool",
+   "bytes": 7590953,
+   "sha1": "b8a534c7a4bbc989b964bf73a082afb2aec49f93",
+   "sourceUrl": "local://data/heavy_pool/slimefun-united-4.10-alpha.jar",
+   "provenance": "local heavy_pool（raw 落账 sha1）",
+   "sourceRef": "round_v4_01.json slot（local:// 自描述）",
+   "slot": {
+    "slug": "heavy-pool:slimefun-united-4.10-alpha.jar",
+    "fetchSource": "heavy-pool+cached"
+   },
+   "sha1Expected": "b8a534c7a4bbc989b964bf73a082afb2aec49f93",
+   "sha1Basis": "round 配额 manifest local:// 自描述槽（heavy_pool raw）",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.16.5.json",
+   "category": "version_details",
+   "bytes": 29287,
+   "sha1": "fba9f7833e858a1257d810d21a3a9e3c967f9077",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/fba9f7833e858a1257d810d21a3a9e3c967f9077/1.16.5.json",
+   "sourceRef": "data/version_manifest.json#versions[1.16.5]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "fba9f7833e858a1257d810d21a3a9e3c967f9077",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.18.2.json",
+   "category": "version_details",
+   "bytes": 30533,
+   "sha1": "1a561f13f2d007d968f01636e726bbb5aabbf01f",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/1a561f13f2d007d968f01636e726bbb5aabbf01f/1.18.2.json",
+   "sourceRef": "data/version_manifest.json#versions[1.18.2]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "1a561f13f2d007d968f01636e726bbb5aabbf01f",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.19.2.json",
+   "category": "version_details",
+   "bytes": 34569,
+   "sha1": "9ffd2bd611f007a11d9f1429f74b3d01bb8e84eb",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/9ffd2bd611f007a11d9f1429f74b3d01bb8e84eb/1.19.2.json",
+   "sourceRef": "data/version_manifest.json#versions[1.19.2]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "9ffd2bd611f007a11d9f1429f74b3d01bb8e84eb",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.20.1.json",
+   "category": "version_details",
+   "bytes": 35038,
+   "sha1": "1b7bc59c96a8f0461b9adc15cbe7d3985b2d6004",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/1b7bc59c96a8f0461b9adc15cbe7d3985b2d6004/1.20.1.json",
+   "sourceRef": "data/version_manifest.json#versions[1.20.1]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "1b7bc59c96a8f0461b9adc15cbe7d3985b2d6004",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.20.4.json",
+   "category": "version_details",
+   "bytes": 35078,
+   "sha1": "34e9df1462c692b9261a767af5d58e76b732808a",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/34e9df1462c692b9261a767af5d58e76b732808a/1.20.4.json",
+   "sourceRef": "data/version_manifest.json#versions[1.20.4]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "34e9df1462c692b9261a767af5d58e76b732808a",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.21.1.json",
+   "category": "version_details",
+   "bytes": 38472,
+   "sha1": "46a0d7e24a0c94496e0390bbe6e6c416d1ee16be",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/46a0d7e24a0c94496e0390bbe6e6c416d1ee16be/1.21.1.json",
+   "sourceRef": "data/version_manifest.json#versions[1.21.1]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "46a0d7e24a0c94496e0390bbe6e6c416d1ee16be",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/1.21.6.json",
+   "category": "version_details",
+   "bytes": 43783,
+   "sha1": "f997ba559b1ced610d02d5069950b0162db33d00",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/f997ba559b1ced610d02d5069950b0162db33d00/1.21.6.json",
+   "sourceRef": "data/version_manifest.json#versions[1.21.6]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "f997ba559b1ced610d02d5069950b0162db33d00",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  },
+  {
+   "path": "data/version_details/24w06a.json",
+   "category": "version_details",
+   "bytes": 38162,
+   "sha1": "a4294804d2b271cf0160c6a6e3225fe142d24c93",
+   "lines": 1,
+   "sourceUrl": "https://piston-meta.mojang.com/v1/packages/a4294804d2b271cf0160c6a6e3225fe142d24c93/24w06a.json",
+   "sourceRef": "data/version_manifest.json#versions[24w06a]",
+   "provenance": "piston-meta.mojang.com",
+   "sha1Expected": "a4294804d2b271cf0160c6a6e3225fe142d24c93",
+   "sha1Basis": "manifest 包 URL 内嵌 sha1",
+   "sha1Ok": true
+  }
+ ]
+}

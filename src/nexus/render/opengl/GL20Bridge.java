@@ -368,4 +368,23 @@ public final class GL20Bridge {
         }
         return 0;
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // legacy.lwjgl.org GL20 javadoc 的 Float/DoubleBuffer 形不带显式 type 参数
+    // （由缓冲元素类型推断 GL_FLOAT/GL_DOUBLE）；宿主 LWJGL3 GL20C 仅有显式
+    // type 形，桥侧推断后转发。既有形态保留（只加不改）。
+
+    /** LWJGL2 官方形态（FloatBuffer → GL_FLOAT 推断转发）。 */
+    public static void glVertexAttribPointer(int index, int size, boolean normalized,
+                                             int stride, FloatBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttribPointer", index, size,
+                GLConstants.GL_FLOAT, normalized, stride, pointer);
+    }
+
+    /** LWJGL2 官方形态（DoubleBuffer → GL_DOUBLE 推断转发）。 */
+    public static void glVertexAttribPointer(int index, int size, boolean normalized,
+                                             int stride, java.nio.DoubleBuffer pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttribPointer", index, size,
+                GLConstants.GL_DOUBLE, normalized, stride, pointer);
+    }
 }

@@ -70,6 +70,18 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 （`scripts/dual_end_test_runner.sh`，截图面 `tools/ScreenCapture.java`），
 `VerifyError|APPLICATION_ERROR` 即 FAILED，摘要含 `NEGATIVE-GATE` 行。
 
+**bundler 宿主资源可见性（Round 5 在建，SA-5.1）**：Mojang 官方服务端
+bundler jar 的真实 server 类藏于内层 jar `META-INF/versions/<ver>/
+server-<ver>.jar`，类加载器链对内层条目 `getResource` 恒 null——
+`nexus.mixin.MixinSupport.hostResourceVisible` 门控（server-obf /
+presence 分片注册前置）因此恒 skip，DedicatedServer 构造捕获失效、探测
+收尾不触发（服务端 `NEXUS-ROUND-SUMMARY total=0` 与混沌 [0.6/8] 验收门
+`FAIL F7: presence mixins installed` 的共同根因，R4-1 移交）。修复方向
+（SA-5.1 实现中）：可见性探测与 `nexus.mixin.NexusMixinService` 宿主回退
+链扩展内层 jar 的 `META-INF/versions` 查找——外层 bundler jar 枚举定位
+内嵌 server jar → 内层条目直读，与 `nexus.translate.ContentInjector`
+donor bundler 解包（翻译侧既有实现）同构。
+
 **GL 垫片架构（F12，v9.6 Round 1 已集成）**：跨版本渲染系 mod 断点分两层——
 （1）GL 固定管线面：`nexus.render.opengl` 的 `GL11Bridge`/`GL13Bridge`/
 `GL20Bridge` + `GLDispatch` 以 MethodHandle 转发宿主 GL11C/GL13C/GL20C
@@ -282,7 +294,11 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
+> **锚点口径**：下表为 Round 4 集成值（commit fae2b9aa）。**Round 5 在途漂移
+> 注记**（R5-16 记，13:25 UTC 快照）：R5 子代理并行落码中，复算已现
+> total=29991 / handwritten=3142 等漂移——锚点值不在轮中预改，**成员计数
+> Round 5 集成时重算回填**（verify_docs 会如实报 missing，属预期在途态）。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7770 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29962 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7771 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 30062 |

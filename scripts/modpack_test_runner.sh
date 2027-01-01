@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v9.8 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
+# modpack_test_runner.sh v9.9 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v9.9 变更（R5-12，SA-5.12）—— R4-6 REQUESTS 消账（预期 FAILED 语义 + strict 门禁）：
+#   * 预期 FAILED 类别语义完善（REQUESTS#1）：depscan.json 的 B/F 清单（「预期FAILED:
+#     缺依赖」）在真跑结果中逐槽标注——per-slot 回显/失败明细加 [预期FAILED:缺依赖]
+#     标记；[NO-ENTRYPOINT]（RECOGNIZED_ISOLATED 的 "no entrypoint in metadata"
+#     输出）单列，勿与缺依赖混淆；两者均不计入 needs_fix 口径，summary failed 行
+#     拆分 expected/no_entrypoint/needs_fix（退出码语义不变：真跑失败槽位仍 exit 1）。
+#   * --depscan-strict（REQUESTS#5，opt-in）：--depscan 后 B(missing_deps)+
+#     F(beta_class_refs) 非空 → exit 3 严格门禁（fail-closed：strict 而无 depscan
+#     数据亦 exit 3）；默认关闭，恒不改既有退出码；优先级高于真跑失败 exit 1。
+#   * depscan.py（R5-12 同轮）新增 F2 跨文件可达性 + 组包建议（连通分量），报告
+#     见 STAMPDIR/depscan.txt F2 段；summary 两行计数行格式不变。
 # v9.8 变更（R4-6，SA-4.6）—— depscan 落地 + 清单盲区修复（R3-14 REQUESTS 落地）：
 #   * --depscan（REQUESTS#1）：清单落盘后、plan_slots 前自动跑 scripts/depscan.py
 #     （查找顺序：仓库 scripts/ → tools/ → /tmp/depscan.py）——依赖三清单（重复 modid /
@@ -48,6 +59,7 @@
 # 用法：
 #   bash scripts/modpack_test_runner.sh --dry-run                         # 全量占位排队（0 JVM）
 #   bash scripts/modpack_test_runner.sh --dry-run --depscan             # 全量占位 + 依赖三清单静态扫描
+#   bash scripts/modpack_test_runner.sh --dry-run --depscan --depscan-strict # 静态门禁（B/F 非空 → exit 3）
 #   bash scripts/modpack_test_runner.sh --dry-run --wave 2 --limit 3     # 选择过滤预览
 #   bash scripts/modpack_test_runner.sh --limit 4 -j 2                    # 真跑 4 槽 2 并发（JVM 级单模组探测）
 #   bash scripts/modpack_test_runner.sh --verify-cmd '<F7 template>' 1.20.4 # 完整模板见「验证入口」节（F7 完整示例）
@@ -79,6 +91,9 @@ LIMIT=0                # --limit N：只执行前 N 个选中槽位（0=不限�
 WAVE_ONLY=0            # --wave W：只执行第 W 波（0=不限；wave 基于全量清单的 -j 排布）
 SLOT_TIMEOUT=300       # --slot-timeout S：单槽位验证命令秒数（0=不限；超时 TERM→KILL→124）
 DEPSCAN=0              # --depscan：清单落盘后跑依赖三清单静态扫描（R4-6；恒不改退出码）
+DEPSCAN_STRICT=0       # --depscan-strict（R5-12，R4-6 REQUESTS#5）：B/F 非空 → exit 3 门禁
+DEPSCAN_BF_TOTAL=0     # depscan B(missing)+F(beta类引用) 总数（strict 门禁判据）
+EXPECTED_FAILED_FILES=""  # depscan B/F 清单文件名集合（换行分隔；真跑「预期FAILED:缺依赖」标注用）
 DEPSCAN_LINE1=""       # summary 注入：depscan 计数行 1（三清单 total）
 DEPSCAN_LINE2=""       # summary 注入：depscan 计数行 2（重复/冲突 total）
 JAVABIN=""             # {JAVA} 占位符（JDK env → /home/z/my-project/tools/jdk21 → /home/z/my-project/jdk21）
@@ -88,6 +103,9 @@ HARNESS_CP=""          # {LOADER_CP} loader + dist/lib/*.jar 显式枚举
 SELECTED_IDX=()        # 选中的槽位下标（0 起始；--wave/--limit 过滤结果）
 GATE_LITERALS=()       # 失败归纳字面量（gate_literals 契约或内置）
 FAILED_COUNT=0
+FAILED_EXPECTED=0      # R5-12：失败槽中属 depscan 预期FAILED:缺依赖 的数量
+FAILED_NOENTRY=0       # R5-12：失败槽中 no-entrypoint（RECOGNIZED_ISOLATED）数量
+FAILED_NEEDS_FIX=0     # R5-12：失败槽中需修复口径 = failed - expected - no_entrypoint
 EXECUTED_COUNT=0
 CLEANUP_LEFTOVER=0     # R3-4：收尾 ps 计数断言的残留 ClientHarness 进程数（0=无泄漏）
 # 缺省验证入口（逐字提取自 master_test_runner_v8.sh [8/8]；详见下方「验证入口」节）
@@ -125,6 +143,7 @@ parse_args() {
       --verify-cmd)  [ $# -ge 2 ] || die "--verify-cmd 需要参数"; VERIFY_CMD="$2"; shift ;;
       --limit)      [ $# -ge 2 ] || die "--limit 需要参数"; LIMIT="$2"; shift ;;
       --depscan)     DEPSCAN=1 ;;
+      --depscan-strict) DEPSCAN_STRICT=1; DEPSCAN=1 ;;   # R5-12：strict 隐含 --depscan
       --wave)       [ $# -ge 2 ] || die "--wave 需要参数"; WAVE_ONLY="$2"; shift ;;
       --slot-timeout) [ $# -ge 2 ] || die "--slot-timeout 需要参数"; SLOT_TIMEOUT="$2"; shift ;;
       --keep-merged)  KEEP_MERGED=1 ;;
@@ -459,6 +478,8 @@ depscan_manifest() {
     return 0
   fi
   # summary 计数行（depscan.json 缺失/损坏 → 留空不注入，恒不失败）
+  # R5-12：第 3 行 bf_total（strict 门禁判据）+ exp:<file> 行（B/F 清单文件名 →
+  # 真跑「预期FAILED:缺依赖」标注集合；仅 --depscan 时收集，未跑 depscan 则空集）
   local line
   line="$("$py" - "$STAMPDIR/depscan.json" 2>/dev/null <<'PY2' || true
 import json, sys
@@ -470,6 +491,12 @@ try:
     print("duplicate_modids=%d version_conflicts=%d class_conflicts=%d"
           % (r.get("duplicate_modids_total", 0), r.get("version_conflicts_total", 0),
              r.get("class_conflicts_total", 0)))
+    print("bf_total=%d" % (r.get("missing_deps_total", 0)
+                           + r.get("beta_class_refs_missing_total", 0)))
+    for x in sorted({(e.get("file") or "") for k in ("missing_deps", "beta_class_refs_missing")
+                     for e in r.get(k, [])}):
+        if x:
+            print("exp:" + x)
 except Exception:
     pass
 PY2
@@ -477,6 +504,9 @@ PY2
   [ -n "$line" ] || return 0
   DEPSCAN_LINE1="$(printf '%s\n' "$line" | sed -n '1p')"
   DEPSCAN_LINE2="$(printf '%s\n' "$line" | sed -n '2p')"
+  DEPSCAN_BF_TOTAL="$(printf '%s\n' "$line" | sed -n '3p' | cut -d= -f2)"
+  [[ "$DEPSCAN_BF_TOTAL" =~ ^[0-9]+$ ]] || DEPSCAN_BF_TOTAL=0
+  EXPECTED_FAILED_FILES="$(printf '%s\n' "$line" | sed -n 's/^exp://p')"
 }
 
 human_size() { numfmt --to=iec --suffix=B "$1" 2>/dev/null || echo "${1}B"; }
@@ -664,6 +694,25 @@ slot_name_by_id() {  # SLOT-0001 → manifest 名（失败明细用）
   fi
 }
 
+# R5-12（R4-6 REQUESTS#1）：depscan「预期FAILED:缺依赖」槽位集合命中判定（depscan
+# B/F 清单文件名集合 vs manifest 名；未跑 --depscan 则恒不命中 → 标注自然降级关闭）
+is_expected_failed() {  # $1 = manifest 名
+  [ -n "$EXPECTED_FAILED_FILES" ] || return 1
+  printf '%s\n' "$EXPECTED_FAILED_FILES" | grep -qxF -- "$1"
+}
+
+# R5-12：失败槽位口径分类（优先级：预期FAILED:缺依赖 > NO-ENTRYPOINT > 需修复）
+slot_failure_tag() {  # $1 = SLOT-ID → stdout 标记串（空 = 需修复口径）
+  local id="$1"
+  if is_expected_failed "$(slot_name_by_id "$id")"; then
+    printf '[预期FAILED:缺依赖]'; return 0
+  fi
+  if grep -qF "no entrypoint in metadata" "$SLOTS_DIR/${id}.out" 2>/dev/null; then
+    printf '[NO-ENTRYPOINT]'; return 0
+  fi
+  printf ''
+}
+
 select_slots() {
   SELECTED_IDX=()
   local idx w n=0
@@ -749,11 +798,13 @@ launch_batch() {  # $1=批次号 $2=总批数 $3..=选中槽位下标（0 起始
 # merged_slot_report：并发完成后按编号顺序 per-slot rc 合并回显（输出 per-slot 重定向
 # 落盘 .out/.rc，此处收拢合并——并发下完成顺序非确定，此为唯一确定性全量视图）
 merged_slot_report() {
-  local f id rc n=0
+  local f id rc tag n=0
   while IFS= read -r f; do
     id="$(basename "$f" .rc)"
     rc="$(cat "$f" 2>/dev/null)"
-    printf '%s rc=%s  %s\n' "$id" "$rc" "$(slot_name_by_id "$id")"
+    tag=""
+    [ "$rc" = "0" ] || tag="$(slot_failure_tag "$id")"   # R5-12：失败槽口径标注
+    printf '%s rc=%s%s  %s\n' "$id" "$rc" "${tag:+ $tag}" "$(slot_name_by_id "$id")"
     n=$((n + 1))
   done < <(compgen -G "$SLOTS_DIR/SLOT-*.rc" | LC_ALL=C sort)
   log "per-slot 合并回显（编号序，共 $n 槽；并发实时行可能交错，明细见各 .out/.rc）"
@@ -845,24 +896,34 @@ summarize_failures() {
   local lit f
   for lit in "${GATE_LITERALS[@]}"; do gargs+=(-e "$lit"); done
   for f in "$SLOTS_DIR"/SLOT-*.rc; do [ -f "$f" ] && rc_files+=("$f"); done
-  local failed=0 total=0 rcv id first_hit
+  local failed=0 total=0 rcv id first_hit tag
+  FAILED_EXPECTED=0; FAILED_NOENTRY=0; FAILED_NEEDS_FIX=0
   for f in ${rc_files[@]+"${rc_files[@]}"}; do
     total=$((total + 1))
     rcv="$(cat "$f" 2>/dev/null)"
-    [ "$rcv" != "0" ] && failed=$((failed + 1))
+    if [ "$rcv" != "0" ]; then
+      failed=$((failed + 1))
+      tag="$(slot_failure_tag "$(basename "$f" .rc)")"
+      case "$tag" in
+        *预期FAILED*) FAILED_EXPECTED=$((FAILED_EXPECTED + 1)) ;;
+        *NO-ENTRYPOINT*) FAILED_NOENTRY=$((FAILED_NOENTRY + 1)) ;;
+        *) FAILED_NEEDS_FIX=$((FAILED_NEEDS_FIX + 1)) ;;
+      esac
+    fi
   done
   {
-    printf '=== FAILED 归纳 (top %d) | 槽位失败 %d/%d | literals: %s ===\n' \
-      "$TOPN" "$failed" "$total" "${GATE_LITERALS[*]}"
+    printf '=== FAILED 归纳 (top %d) | 槽位失败 %d/%d（预期FAILED:缺依赖 %d / NO-ENTRYPOINT %d / 需修复 %d） | literals: %s ===\n' \
+      "$TOPN" "$failed" "$total" "$FAILED_EXPECTED" "$FAILED_NOENTRY" "$FAILED_NEEDS_FIX" "${GATE_LITERALS[*]}"
     if [ "$failed" -gt 0 ]; then
-      printf -- '--- per-slot 失败明细 ---\n'
+      printf -- '--- per-slot 失败明细（口径：预期FAILED:缺依赖 = depscan 预判缺依赖，不计入需修复；NO-ENTRYPOINT = nometa 服 Mod 单槽 RECOGNIZED_ISOLATED 常态，亦不计入需修复） ---\n'
       for f in ${rc_files[@]+"${rc_files[@]}"}; do
         rcv="$(cat "$f" 2>/dev/null)"
         [ "$rcv" = "0" ] && continue
         id="$(basename "$f" .rc)"
+        tag="$(slot_failure_tag "$id")"
         first_hit="$(grep -hm1 -F "${gargs[@]}" "$SLOTS_DIR/${id}.out" 2>/dev/null | head -n 1 | cut -c1-160 | tr -d '\r')"
-        printf '%s rc=%s  %s\n     first-hit: %s\n' \
-          "$id" "$rcv" "$(slot_name_by_id "$id")" "${first_hit:-<无字面量命中，见 .out 全文>}"
+        printf '%s rc=%s%s  %s\n     first-hit: %s\n' \
+          "$id" "$rcv" "${tag:+ $tag}" "$(slot_name_by_id "$id")" "${first_hit:-<无字面量命中，见 .out 全文>}"
       done
     fi
     if compgen -G "$SLOTS_DIR/SLOT-*.out" > /dev/null; then
@@ -1056,7 +1117,7 @@ PY
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v9.8 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v9.9 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
 
@@ -1173,9 +1234,10 @@ main() {
     if [ "$DRY_RUN" -eq 1 ]; then
       printf 'dry_run_jvm_started=0（本轮基础设施建设；真实测试由主代理统一调度）\n'
     else
-      printf 'selected=%d/%d (limit=%s wave=%s) executed=%d functional=%d failed=%d\n' \
+      printf 'selected=%d/%d (limit=%s wave=%s) executed=%d functional=%d failed=%d (预期FAILED:缺依赖=%d NO-ENTRYPOINT=%d needs_fix=%d)\n' \
         "${#SELECTED_IDX[@]}" "$SLOT_COUNT" "$LIMIT" "$WAVE_ONLY" \
-        "$EXECUTED_COUNT" "$(( EXECUTED_COUNT - FAILED_COUNT ))" "$FAILED_COUNT"
+        "$EXECUTED_COUNT" "$(( EXECUTED_COUNT - FAILED_COUNT ))" "$FAILED_COUNT" \
+        "$FAILED_EXPECTED" "$FAILED_NOENTRY" "$FAILED_NEEDS_FIX"
       printf 'verify=%s\n' "${VERIFY_CMD:-<default: nexus.load.ClientHarness 单模组探测>}"
       printf 'jvm_slots=%d parallel_j=%d slot_timeout=%ss\n' \
         "$EXECUTED_COUNT" "$JOBS" "$SLOT_TIMEOUT"
@@ -1185,8 +1247,19 @@ main() {
   } | tee "$STAMPDIR/summary.txt"
   log "完成: 结果目录 $STAMPDIR（LATEST 指针已更新）"
   # V9.2 红线 5 同构：真实模式存在失败槽位 → 非零退出（dry-run 保持恒 0 占位语义）
+  # R5-12（R4-6 REQUESTS#5）：--depscan-strict 门禁优先（B/F 非空 → exit 3，
+  # fail-closed：strict 而无 depscan 数据亦 exit 3）；其次真跑失败槽位 exit 1。
+  if [ "$DEPSCAN_STRICT" -eq 1 ]; then
+    if [ ! -s "$STAMPDIR/depscan.json" ]; then
+      warn "--depscan-strict：depscan 数据缺失（depscan.json 未产出）→ exit 3（fail-closed）"
+      exit 3
+    elif [ "$DEPSCAN_BF_TOTAL" -gt 0 ]; then
+      warn "--depscan-strict 门禁：depscan B/F 清单非空（missing_deps+beta_class_refs=$DEPSCAN_BF_TOTAL）→ exit 3（详见 $STAMPDIR/depscan.txt）"
+      exit 3
+    fi
+  fi
   if [ "$DRY_RUN" -eq 0 ] && [ "$FAILED_COUNT" -gt 0 ]; then
-    warn "真实模式存在 $FAILED_COUNT 个失败槽位 → exit 1（详见 $SUMMARY_DIR/failed_summary.txt）"
+    warn "真实模式存在 $FAILED_COUNT 个失败槽位（预期FAILED:缺依赖 $FAILED_EXPECTED / NO-ENTRYPOINT $FAILED_NOENTRY / 需修复 $FAILED_NEEDS_FIX）→ exit 1（详见 $SUMMARY_DIR/failed_summary.txt）"
     exit 1
   fi
 }

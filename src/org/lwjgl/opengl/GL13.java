@@ -113,4 +113,24 @@ public class GL13 extends GL11 {
         GL13Bridge.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height,
                 format, imageSize, data);
     }
+
+    // ==================== R5-11 收口：LWJGL2 官方 javadoc 对照补面 ====================
+    // legacy.lwjgl.org GL13 javadoc 的缓冲形态不带 imageSize（由 data.remaining()
+    // 推断）；旧 mod 编译期绑定该形。既有带 imageSize 形态保留（只加不改）。
+
+    /** R5-11 补面：LWJGL2 官方形态（imageSize 由 data 缓冲推断）。 */
+    public static void glCompressedTexImage2D(int target, int level, int internalformat,
+                                              int width, int height, int border,
+                                              ByteBuffer data) {
+        GL13Bridge.glCompressedTexImage2D(target, level, internalformat, width, height, border,
+                data);
+    }
+
+    /** R5-11 补面：LWJGL2 官方形态（imageSize 由 data 缓冲推断）。 */
+    public static void glCompressedTexSubImage2D(int target, int level, int xoffset,
+                                                 int yoffset, int width, int height, int format,
+                                                 ByteBuffer data) {
+        GL13Bridge.glCompressedTexSubImage2D(target, level, xoffset, yoffset, width, height,
+                format, data);
+    }
 }

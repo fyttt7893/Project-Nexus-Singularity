@@ -111,6 +111,10 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
             return (version == null || version.isEmpty() || "unresolved".equals(version))
                     ? null : version;
         } catch (Throwable t) {
+            // V9.6 R5-15：异常静默会伪装成"不可见"致 mixin 静默跳过——必须留痕
+            NexusLogger.warn("TitleScreenConfigPlugin.hostVersion failed: "
+                    + t.getClass().getSimpleName() + " (" + t.getMessage() + ")"
+                    + " - version gate falls back to null");
             return null;
         }
     }
@@ -128,22 +132,31 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
             return target != null && hostResourceVisible(target.replace('.', '/') + ".class")
                     ? target : null;
         } catch (Throwable t) {
+            // V9.6 R5-15：同 hostVersion——静默异常=伪装不可见，必须留痕
+            NexusLogger.warn("TitleScreenConfigPlugin.obfTargetForCurrentHost failed: "
+                    + t.getClass().getSimpleName() + " (" + t.getMessage() + ")"
+                    + " - title mixin gate falls back to null");
             return null;
         }
     }
 
-    /** 资源对宿主加载器可见（不触发类初始化）。 */
+    /**
+     * 资源对宿主加载器可见（不触发类初始化）。
+     *
+     * <p>R5-1（bundler 根修）：改走 {@link NexusMixinService#lookupResourceAnywhere}
+     * ——现有加载器链之外，叠加 java.class.path 各 jar 的直接条目与
+     * META-INF/versions/&lt;v&gt;/*.jar 内层 jar 条目查找。真实 1.21.1 bundler 宿主上
+     * apn.class 只在 server jar 内层版本 jar 中，旧三层加载器查找不可见 →
+     * MixinDedicatedServer_V1_21_1 门控 skip → Mixin transform changed=false →
+     * DedicatedServer 永不捕获（13:09 acceptance 实证）。同 jar 同包（nexus.mixin），
+     * 无循环加载风险；找不到仍返回 false（不毒化 PREPARE）。</p>
+     */
     private static boolean hostResourceVisible(String resource) {
-        ClassLoader cl = TitleScreenConfigPlugin.class.getClassLoader();
-        if (cl != null && cl.getResource(resource) != null) {
-            return true;
+        try (java.io.InputStream in = NexusMixinService.lookupResourceAnywhere(resource)) {
+            return in != null;
+        } catch (Throwable t) {
+            return false;
         }
-        ClassLoader ctx = Thread.currentThread().getContextClassLoader();
-        if (ctx != null && ctx.getResource(resource) != null) {
-            return true;
-        }
-        ClassLoader sys = ClassLoader.getSystemClassLoader();
-        return sys != null && sys.getResource(resource) != null;
     }
 
     /** 供测试读取（零 I/O 重放）。 */

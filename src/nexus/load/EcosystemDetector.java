@@ -121,7 +121,11 @@ import nexus.scan.MiniYaml;
  *       （"1.0.0-beta.7.3"）或 b1./a1./c0. 前缀 → verified（beta 尾）/ candidate（前缀）；
  *       <b>R4-12 新增</b>：fabricloader 版本值 "-babric." 段（Babric fork 发布签名，
  *       GitHub gradle.properties 源码面确证，真实 jar 同形）→ verified（Babric 无独立
- *       Ecosystem 常量，归本家族，溯源标注 fork）</td>
+ *       Ecosystem 常量，归本家族，溯源标注 fork）；
+ *       <b>R5-10 新增</b>：id==fabricloader 且 version 含 "-babric."（Babric loader
+ *       本体 jar——无 depends/minecraft 键，此前漏检为泛 FABRIC；真实 jar
+ *       maven.glass-launcher.net 0.15.6-babric.2 确证，官方 loader 纯数字版本
+ *       0.16.14 负面对照不误触发）→ verified（同上归家族溯源 fork）</td>
  *       <td>verified / candidate 分级如左</td><td>R3-11 真实语料：minecraft-cursed-legacy
  *       /Cursed-Legacy-API 16 份 manifest（minecraft 全部 "1.0.0-beta.7.3"，13 个
  *       legacy-* 模块键）+ Example-Mod 模板；/tmp/nexus_modpack BetaHorizonsPack 16 件
@@ -409,8 +413,8 @@ public final class EcosystemDetector {
             addVersionSpec(b, mc);
         }
         // R3-11：Cursed/Legacy/Fish 家族细分（与 ModScanner.refineFabricFamily 同口径
-        // + R3-11 语料新增探针，带置信度分级）
-        refineFabricFamily(b, depends, mc, b.modId);
+        // + R3-11 语料新增探针，带置信度分级；R5-10 增 loader 本体版本签名探针）
+        refineFabricFamily(b, depends, mc, b.modId, b.version);
         // R4-12（R3-11 REQUEST #3 落地）：FishModLoader 加载器本体 jar 识别臂——
         // 细分未命中（仍 FABRIC）时按包前缀 net/xiaoyu233/fml/ 识别：真实加载器 jar
         // （FishModLoader-v3.4.3）根 fabric.mod.json 是内嵌 Manningham Mills 元数据
@@ -457,6 +461,10 @@ public final class EcosystemDetector {
      * fabric 家族细分（R3-11；规则与 ModScanner.refineFabricFamily 同口径 + 置信度分级
      * + 语料新增探针）。仅当细分命中时改写 b.ecosystem/source/confidence：
      * <ol>
+     *   <li>loader 本体版本签名（R5-10）：id==fabricloader 且 version 含 "-babric."
+     *       （Babric fork 发布的 fabric-loader 本体 jar——无 depends/minecraft 键，
+     *       真实 jar 确证 0.15.6-babric.2；官方 loader 纯数字版本不误触发）→
+     *       CURSED_FABRIC VERIFIED，溯源标注 fork。</li>
      *   <li>depends 键精确匹配（连字符/下划线归一化 equals，不用 contains——两个 fork
      *       的 API 模块均以 legacy- 前缀命名，contains 会交叉误伤）：
      *       legacy-fabric / legacy-fabric-api（Legacy Fabric 官方 API modid，T2-D 源码
@@ -480,7 +488,26 @@ public final class EcosystemDetector {
      *       "1.6.4-mite" 含非数字尾段亦跳过上界比较）。</li>
      * </ol>
      */
-    private static void refineFabricFamily(Builder b, JsonObject depends, JsonElement mc, String modId) {
+    private static void refineFabricFamily(Builder b, JsonObject depends, JsonElement mc,
+            String modId, String version) {
+        // R5-10（R4-12 REQUEST #3 决策落地）：Babric loader 本体 jar——id==fabricloader
+        // 且 version 含 "-babric."（fork 发布版本签名，与 R4-12 depends 值签名同源）。
+        // 真实 jar 确证：maven.glass-launcher.net（Babric prism 实例官方 maven，prism
+        // -instance patches/babric.json url 字段）babric/babric/fabric-loader/
+        // 0.15.6-babric.2 内 fabric.mod.json {id:"fabricloader",version:"0.15.6-babric.2",
+        // depends 无}——loader 本体无 depends/minecraft 键，值签名探针与 beta 尾探针
+        // 均不可达（此前漏检为泛 FABRIC）；发布 tag 全系 -babric. 后缀（0.13.3-babric.2
+        // … 0.15.6-babric.2）。负面对照：官方 FabricMC loader 同 id 纯数字版本
+        // （fabric-loader-0.16.14.jar 真实 jar 实证）不误触发。无独立 Ecosystem 常量
+        // （R4-12 决策）→ 归 CURSED_FABRIC 家族，溯源标注 fork。
+        if (version != null && version.toLowerCase(Locale.ROOT).contains("-babric.")
+                && modId != null && "fabricloader".equalsIgnoreCase(
+                        modId.trim().toLowerCase(Locale.ROOT))) {
+            b.ecosystem = Ecosystem.CURSED_FABRIC;
+            b.confidence = Confidence.VERIFIED;
+            b.source = "fabric.mod.json fabricloader jar version -babric fork (Babric loader)";
+            return;
+        }
         if (depends != null) {
             // R4-12（R3-11 REQUEST #1 检测层落地）：Babric fork 签名先行——fabricloader
             // 版本值含 "-babric."（Babric 发布的 fabric-loader 分叉版本号，GitHub

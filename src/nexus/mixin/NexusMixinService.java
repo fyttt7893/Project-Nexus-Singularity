@@ -2,11 +2,24 @@ package nexus.mixin;
 
 import nexus.runtime.BehaviorProbe;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.tree.ClassNode;
@@ -44,6 +57,163 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     private static final ClassLoader APP = NexusMixinService.class.getClassLoader();
     private final ReEntranceLock lock = new ReEntranceLock(1);
+
+    // ---------------- R5-1：bundler 内层 jar 资源查找（根修） ----------------
+
+    /** classpath jar -> META-INF/versions/**.jar 内层条目集（一次构建，classpath 静态）。 */
+    private static volatile Map<JarFile, List<String>> classpathInnerJarIndex;
+
+    /** 已提取内层 jar 的 JarFile 句柄缓存（key = 外层 jar 路径 + '!' + 内层条目名）。 */
+    private static final Map<String, JarFile> NESTED_JAR_CACHE = new ConcurrentHashMap<>();
+
+    /**
+     * R5-1 全链资源查找（bundler 宿主根修）：现有加载器链（APP/宿主/上下文/system）
+     * → java.class.path 各 jar 直接条目 → META-INF/versions/&lt;v&gt;/*.jar 内层 jar 条目。
+     *
+     * <p>真实 1.21.1 服务端 bundler 形态：apn.class（混淆 DedicatedServer）位于
+     * server jar 的 META-INF/versions/1.21.1/server-1.21.1.jar 内层 jar，AppClassLoader
+     * 顶层（java.class.path = bundler jar）不可见——TitleScreenConfigPlugin 门控
+     * skip 与 Mixin changed=false 的直接根因。本方法只做资源可见性判定与字节读取，
+     * <b>绝不重定义宿主类</b>。</p>
+     *
+     * <p>找不到返回 null（与 getResourceAsStream null 语义一致，不毒化 PREPARE）。</p>
+     */
+    public static InputStream lookupResourceAnywhere(String name) {
+        InputStream in = openViaLoaders(name);
+        if (in != null) {
+            return in;
+        }
+        return openViaClasspathJars(name);
+    }
+
+    /** 现有加载器链（APP → 宿主/上下文 → system）静态化抽取，供全链查找复用。 */
+    private static InputStream openViaLoaders(String name) {
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        InputStream in = APP.getResourceAsStream(name);
+        if (in != null) {
+            return in;
+        }
+        ClassLoader host = hostClassLoader();
+        if (host != null) {
+            in = host.getResourceAsStream(name);
+            if (in != null) {
+                return in;
+            }
+        }
+        ClassLoader sys = ClassLoader.getSystemClassLoader();
+        if (sys != null && sys != APP && sys != host) {
+            in = sys.getResourceAsStream(name);
+            if (in != null) {
+                return in;
+            }
+        }
+        return null;
+    }
+
+    /** classpath jar 直接条目 + META-INF/versions 内层 jar 条目兜底查找。 */
+    private static InputStream openViaClasspathJars(String name) {
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        String entryName = name.startsWith("/") ? name.substring(1) : name;
+        for (Map.Entry<JarFile, List<String>> jar : classpathJarIndex().entrySet()) {
+            try {
+                JarEntry direct = jar.getKey().getJarEntry(entryName);
+                if (direct != null && !direct.isDirectory()) {
+                    return jar.getKey().getInputStream(direct);
+                }
+                for (String innerName : jar.getValue()) {
+                    JarFile nested = nestedJarFile(jar.getKey(), innerName);
+                    if (nested == null) {
+                        continue;
+                    }
+                    JarEntry hit = nested.getJarEntry(entryName);
+                    if (hit != null && !hit.isDirectory()) {
+                        return nested.getInputStream(hit);
+                    }
+                }
+            } catch (Throwable ignored) {
+                // 单个 jar 读取异常：跳过（不毒化查找链）
+            }
+        }
+        return null;
+    }
+
+    /** classpath jar -> 内层版本 jar 条目集索引（懒构建一次，classpath 静态）。 */
+    private static Map<JarFile, List<String>> classpathJarIndex() {
+        Map<JarFile, List<String>> index = classpathInnerJarIndex;
+        if (index != null) {
+            return index;
+        }
+        synchronized (NESTED_JAR_CACHE) {
+            index = classpathInnerJarIndex;
+            if (index == null) {
+                index = buildClasspathJarIndex();
+                classpathInnerJarIndex = index;
+            }
+        }
+        return index;
+    }
+
+    private static Map<JarFile, List<String>> buildClasspathJarIndex() {
+        Map<JarFile, List<String>> index = new LinkedHashMap<>();
+        String classpath = System.getProperty("java.class.path", "");
+        if (classpath == null || classpath.isEmpty()) {
+            return index;
+        }
+        for (String entry : classpath.split(File.pathSeparator)) {
+            if (entry == null || entry.isEmpty()) {
+                continue;
+            }
+            try {
+                Path path = Paths.get(entry);
+                if (!Files.isRegularFile(path)) {
+                    continue; // classpath 目录走加载器链即可（不在此层处理）
+                }
+                JarFile jar = new JarFile(path.toFile());
+                List<String> inner = new ArrayList<>();
+                Enumeration<JarEntry> entries = jar.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry je = entries.nextElement();
+                    if (!je.isDirectory() && je.getName().startsWith("META-INF/versions/")
+                            && je.getName().endsWith(".jar")) {
+                        inner.add(je.getName());
+                    }
+                }
+                index.put(jar, inner);
+            } catch (Throwable ignored) {
+                // 非 jar/损坏/不可读条目：跳过，不影响其余条目
+            }
+        }
+        return index;
+    }
+
+    /** 内层 jar 提取到临时文件后以 JarFile 打开（随机访问），句柄缓存复用。 */
+    private static JarFile nestedJarFile(JarFile outer, String innerEntryName) {
+        String key = outer.getName() + "!" + innerEntryName;
+        JarFile cached = NESTED_JAR_CACHE.get(key);
+        if (cached != null) {
+            return cached;
+        }
+        try {
+            JarEntry entry = outer.getJarEntry(innerEntryName);
+            if (entry == null) {
+                return null;
+            }
+            Path extracted = Files.createTempFile("nexus-bundler-inner-", ".jar");
+            extracted.toFile().deleteOnExit();
+            try (InputStream in = outer.getInputStream(entry)) {
+                Files.copy(in, extracted, StandardCopyOption.REPLACE_EXISTING);
+            }
+            JarFile nested = new JarFile(extracted.toFile());
+            NESTED_JAR_CACHE.put(key, nested);
+            return nested;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     // ---------------- IClassBytecodeProvider ----------------
 
@@ -217,18 +387,19 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
 
     @Override
     public InputStream getResourceAsStream(String name) {
-        InputStream in = APP.getResourceAsStream(name);
+        InputStream in = openViaLoaders(name);
         if (in != null) {
             return in;
         }
         // V9.3：宿主类（真实 MC）位于 app/context 加载器，agent 加载器不可见；
         // 旧实现只查 APP，导致客户端 TitleScreen 等目标类字节码读取为 null。
-        ClassLoader host = hostClassLoader();
-        if (host != null) {
-            in = host.getResourceAsStream(name);
-            if (in != null) {
-                return in;
-            }
+        // R5-1（bundler 根修）：加载器链仍不可见时，扫描 java.class.path 各 jar 的
+        // 直接条目与 META-INF/versions/<v>/*.jar 内层 jar 条目——真实 1.21.1 服务端
+        // (bundler) 宿主的 apn.class 等只在 server jar 内层版本 jar 中存在。
+        // 只做资源可见性判定与字节读取，绝不重定义宿主类。
+        in = openViaClasspathJars(name);
+        if (in != null) {
+            return in;
         }
         // R1-1（任务 B 兜底层）：mojmap 资源名原生不可见 → 经 NexusIRemapper
         // 透明映射到当前宿主 obf 类（如 net/minecraft/client/gui/screens/
