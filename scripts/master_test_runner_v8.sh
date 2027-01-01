@@ -306,7 +306,7 @@ for r in rows:
     by.setdefault(r["round"], []).append(r)
 total_f = total_l = total_x = 0
 for k in sorted(by):
-    f = sum(1 for r in by[k] if r["status"] == "FUNCTIONAL")
+    f = sum(1 for r in by[k] if r["status"] in ("FUNCTIONAL", "SANDBOXED"))
     l = sum(1 for r in by[k] if r["status"] in ("FUNCTIONAL", "LOADED"))
     x = sum(1 for r in by[k] if r["status"] == "FAILED")
     total_f += f; total_l += l; total_x += x

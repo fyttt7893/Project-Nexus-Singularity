@@ -617,7 +617,10 @@ public final class NexusKernel {
         }
         // v4 JarJar：META-INF/jarjar/ 内嵌依赖 jar 真实提取（真实 Forge jar-in-jar 语义；
         // Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate）
-        extras.addAll(extractJarJar(file, home));
+        // V9.4：递归提取 JarJar（嵌套的嵌套）并单独记账，供 SRG 重映射循环使用
+        java.util.List<Path> jarJarExtras = new ArrayList<>();
+        collectJarJar(file, home, jarJarExtras, new java.util.HashSet<>());
+        extras.addAll(jarJarExtras);
         // v6 F5：声明的同生态 mod 依赖 jar 挂载（waystones->balm v5 16 轮真实 NCDFE 家族：
         // balm 作为独立 DEPENDENCY 槽存在，但从未挂到依赖方舱内 -> net.blay09.mods.balm.api.* 永远不可见）。
         // 同生态优先；未找到仅记录日志（不伪造依赖存在）。
@@ -702,6 +705,12 @@ public final class NexusKernel {
                 if (modVersion != null && srgEra) {
                     file = nexus.translate.TinyRemapperIntegration
                             .remapForgeSrgForHost(file, home, modVersion);
+                    // V9.4：JarJar 内嵌库（Registrate/Ponder/flywheel）同样含 SRG 成员引用，
+                    // 旧实现只重映射主 jar -> Create 的 f_256750_ NoSuchFieldError。
+                    for (int i = 0; i < jarJarExtras.size(); i++) {
+                        jarJarExtras.set(i, nexus.translate.TinyRemapperIntegration
+                                .remapForgeSrgForHost(jarJarExtras.get(i), home, modVersion));
+                    }
                 }
             }
         }
@@ -727,6 +736,18 @@ public final class NexusKernel {
      * Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate。
      * v5 真实案例：krypton-0.2.8 CNFE com/velocitypowered/natives/util/Natives
      * （Fabric jij：velocity-native-3.3.0-SNAPSHOT.jar）。 */
+    /** V9.4：递归收集 JarJar（含嵌套的嵌套），已访问 jar 去重。 */
+    private static void collectJarJar(Path jar, Path home, java.util.List<Path> out,
+            java.util.Set<Path> seen) {
+        if (jar == null || !seen.add(jar.toAbsolutePath().normalize())) {
+            return;
+        }
+        for (Path nested : extractJarJar(jar, home)) {
+            out.add(nested);
+            collectJarJar(nested, home, out, seen);
+        }
+    }
+
     static java.util.List<Path> extractJarJar(Path modJar, Path home) {
         java.util.List<Path> out = new ArrayList<>();
         try (java.util.jar.JarFile jf = new java.util.jar.JarFile(modJar.toFile())) {
@@ -838,7 +859,7 @@ public final class NexusKernel {
         if (!Files.isDirectory(dir)) {
             return;
         }
-        try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.jar")) {
+        try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.{jar,litemod}")) {
             List<Path> jars = new ArrayList<>();
             for (Path p : ds) {
                 jars.add(p);

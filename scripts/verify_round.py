@@ -72,6 +72,10 @@ def main(round_no):
         elif loaded_ok or verdict == "NEXUS_LOADED":
             status = "LOADED"
             loaded += 1
+        elif verdict == "RECOGNIZED_ISOLATED" and fname in (report.get("dropInSandboxed") or []):
+            # V9.4：drop-in 舱成功重定向 vanilla 类是真实通过态（旧实现恒判 FAILED）
+            status = "SANDBOXED"
+            functional += 1
         else:
             status = "FAILED"
             failed += 1

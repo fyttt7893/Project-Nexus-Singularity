@@ -84,6 +84,9 @@ public final class EntrypointInvoker {
             out.addAll(artifact.entrypoints);
         } else if (artifact.ecosystem.isForgeLike()) {
             out.addAll(artifact.modAnnotatedClasses);
+        } else {
+            // V9.4：RIFT/Meddle/Kaolin 等历史加载器的监听器/tweak 类也必须执行
+            out.addAll(artifact.entrypoints);
         }
         // v4 F7：双端入口真实选择（与 Fabric Loader 环境语义一致）
         nexus.load.SideDetector.Env env = nexus.load.SideDetector.env();

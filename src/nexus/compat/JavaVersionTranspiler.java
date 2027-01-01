@@ -59,14 +59,22 @@ public final class JavaVersionTranspiler {
             if (major > HIGHEST_INCOMING.get()) {
                 HIGHEST_INCOMING.set(major);
             }
-            // 结构健全性（magic + 常量池粗校验）+ ASM 全量只读解析双重验证
-            if (!ClassFileVersion.structurallyPlausible(bytes) || !parsesWithAsm(bytes)) {
+            // V9.4：preview class file（minor=0xFFFF）不可降级为 release，直接拒绝
+            if (ClassFileVersion.minorOf(bytes) == 0xFFFF) {
+                REJECTED.incrementAndGet();
+                NexusLogger.warn("F11-TRANSPILE rejected (preview class file) for " + className
+                        + " v" + major + ": preview bytecode cannot be downgraded");
+                return bytes;
+            }
+            // V9.4：先重写再校验重写后的字节——旧宿主 ASM 无法解析 V69 原始字节时，
+            // 旧实现把“ASM 太老”误判为“类损坏”并放弃降级。
+            byte[] rewritten = ClassFileVersion.withVersion(bytes, max, 0);
+            if (!ClassFileVersion.structurallyPlausible(bytes) || !parsesWithAsm(rewritten)) {
                 REJECTED.incrementAndGet();
                 NexusLogger.warn("F11-TRANSPILE rejected (unparsable) for " + className
                         + " v" + major + ": keeping original bytes for real diagnosis");
                 return bytes;
             }
-            byte[] rewritten = ClassFileVersion.withVersion(bytes, max, 0);
             int count = TRANSPILED.incrementAndGet();
             NexusLogger.result("F11-TRANSPILE " + className + ": class file "
                     + major + "." + ClassFileVersion.minorOf(bytes)

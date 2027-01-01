@@ -118,13 +118,12 @@ public final class ModScanner {
         b.name = str(o, "name", b.modId);
         b.version = str(o, "version");
         JsonObject depends = obj(o, "depends");
-        if (depends != null) {
-            JsonElement mc = depends.get("minecraft");
+        JsonElement mc = depends == null ? null : depends.get("minecraft");
+        if (mc != null) {
             addVersionSpec(b, mc);
-            // v9 T2-D：cursed/legacy/fish 细分（depends 键精确匹配优先，其次 minecraft
-            // 版本约束；置信度分级与语料依据见 refineFabricFamily 注释）
-            refineFabricFamily(b, depends, mc);
         }
+        // V9.4：无 depends 的 fabric.mod.json 仍需按版本约束细分 cursed/legacy/fish
+        refineFabricFamily(b, depends, mc);
         JsonObject entrypoints = obj(o, "entrypoints");
         if (entrypoints != null) {
             // 热修复 #5（Round 1 真实案例：carpet 的入口在 "server" 键 +
@@ -431,7 +430,7 @@ public final class ModScanner {
             String upper = upperBoundOf(spec);
             // 仅对形如 "1.12.2" / "1.12.x" 的正式版号应用上界比较（"24w06a" 快照码 /
             // "*" 通配等无法数值比较的规格一律跳过，避免误细分）
-            if (upper != null && upper.matches("\\d+(\\.\\d+)*(\\.x)?") && compareMcLoose(upper, "1.13") <= 0) {
+            if (upper != null && upper.matches("\\d+(\\.\\d+)*(\\.x)?") && compareMcLoose(upper, "1.13.2") <= 0) {
                 b.ecosystem = Ecosystem.LEGACY_FABRIC;
                 return;
             }
@@ -658,6 +657,8 @@ public final class ModScanner {
                 b.source = "MANIFEST.MF " + attrName + " [candidate]";
                 b.modId = jarNameFallback(b);
                 b.name = b.modId;
+                // V9.4：tweak/transformer 类是 Meddle 唯一入口信号，必须进入入口表
+                b.entrypoints.add(cls);
                 return true;
             }
         }
