@@ -66,6 +66,10 @@ import nexus.core.NexusLogger;
  * nestmate（NestHost/NestMembers，V55+）降到 < V55 属执行期语义降级（跨巢私有
  * 访问在旧 JVM 可能 IllegalAccessError）——记录警告但不拒绝（属性仍在字节里，
  * 新 JVM 照常识别）。
+ * module-info（含 MR-jar 的 META-INF/versions/N/module-info）：V53 是模块描述符
+ * 的最低合法档（JEP 261），降级版本头会产出任何真实模块系统都不再接受的
+ * 描述符（MR-jar 元数据失真）——一律原样直通（R4-12 落地，R3-12 边缘观察-1：
+ * 接线路径 NexusClassLoader defineClass 永不定义 module-info，直通零副作用）。
  *
  * ============ 幂等 ============
  * {@link #transpile} / {@link #transpileIfNeeded} / {@link #transpileAll}：
@@ -132,6 +136,8 @@ public final class JavaVersionTranspiler {
     /**
      * 单类显式目标降级（幂等）。规则：
      *  - 非 class 字节 / 长度不足 -> 原样返回（后续管线真实诊断）；
+     *  - module-info（裸名 / 路径形态 / 带 .class 尾）-> 原样直通（同引用零拷贝、
+     *    零计数副作用——V53 是 module-info 最低合法档，降级头即损坏元数据）；
      *  - incoming <= target -> 原样直通（幂等：不降级、不日志、不计数副作用）；
      *  - 安全扫描不过（condy/record/sealed/preview/损坏/非法目标）-> 保留原字节
      *    + 明确原因日志 + REJECTED 计数；
@@ -141,6 +147,18 @@ public final class JavaVersionTranspiler {
         String cls = className == null ? "<unknown>" : className;
         try {
             if (bytes == null || bytes.length < 8) {
+                return bytes;
+            }
+            // R4-12（R3-12 REQUEST #2 / 边缘观察-1 落地）：module-info 直通。模块
+            // 描述符的版本头与 Module/Package 常量池条目是模块系统语义的一部分
+            // （JEP 261：module-info 最低合法档 V53）——降级版本头会产出任何真实
+            // 模块系统都不再接受的描述符（MR-jar 的 META-INF/versions/N/module-
+            // info 元数据失真）。接线路径（NexusClassLoader defineClass）永不
+            // 定义 module-info，此直通属无害边缘加固：保留原字节（同引用零拷贝、
+            // 零计数副作用，与批处理矩阵的「直通=同引用」分类口径一致）。
+            String simple = cls.endsWith(".class")
+                    ? cls.substring(0, cls.length() - 6) : cls;
+            if (simple.equals("module-info") || simple.endsWith("/module-info")) {
                 return bytes;
             }
             int major = ClassFileVersion.majorOf(bytes);

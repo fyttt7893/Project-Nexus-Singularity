@@ -35,6 +35,15 @@ public final class HandshakeCodec {
     public static final int MAGIC = 0x4E584853;
     public static final byte PROTOCOL_VERSION = 1;
 
+    /**
+     * R4-13 强化：帧长度上限（8 MiB）。真实 FULL 同步 ≤2048 条远小于此；
+     * 防止恶意/损坏的 varint 帧头触发超大数组分配（原实现会按 len 直接 new byte[len]）。
+     */
+    public static final int MAX_FRAME_BYTES = 8 * 1024 * 1024;
+
+    /** 单个字符串字段上限（1 MiB）：readUtf 的 varint 长度同源防护。 */
+    public static final int MAX_STRING_BYTES = 1024 * 1024;
+
     public static final byte SIDE_CLIENT = 1;
     public static final byte SIDE_SERVER = 2;
     public static final byte SIDE_BOTH = 3;
@@ -112,6 +121,9 @@ public final class HandshakeCodec {
 
     private static String readUtf(DataInputStream in) throws IOException {
         int len = readVarInt(in);
+        if (len < 0 || len > MAX_STRING_BYTES) {
+            throw new IOException("string too long: " + len);
+        }
         byte[] buf = new byte[len];
         in.readFully(buf);
         return new String(buf, StandardCharsets.UTF_8);
@@ -198,6 +210,9 @@ public final class HandshakeCodec {
 
     public static byte[] readFrame(DataInputStream in) throws IOException {
         int len = readVarInt(in);
+        if (len < 0 || len > MAX_FRAME_BYTES) {
+            throw new IOException("frame too large: " + len + " (max " + MAX_FRAME_BYTES + ")");
+        }
         byte[] buf = new byte[len];
         in.readFully(buf);
         return buf;

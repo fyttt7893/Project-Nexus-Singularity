@@ -5,15 +5,31 @@ import nexus.core.NexusLogger;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
+import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
+import java.nio.ByteBuffer;
+import java.nio.DoubleBuffer;
+import java.nio.IntBuffer;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * F12: LWJGL2 Keyboard/Mouse → 宿主 GLFW 转发引擎（R3-13，编译期零 LWJGL 依赖）。
+ * F12: LWJGL2 Keyboard/Mouse → 宿主 GLFW 转发引擎（R3-13，编译期零 LWJGL 依赖；
+ * R4-10 增补 GLFW 回调事件流）。
+ *
+ * R4-10 事件流（R3-13 REQUESTS #2 消账）：宿主携带 GLFW 类时反射注册
+ * glfwSetKeyCallback/glfwSetMouseButtonCallback/glfwSetCursorPosCallback——
+ * java.lang.reflect.Proxy 实现 I 回调接口（invoke 入队；其余方法
+ * default-invoke 走宿主真实 libffi 闭包语义，绝不返回 0 伪指针破坏宿主既有
+ * 回调）；注册优先经官方 GLFWKeyCallback.create(I) 包装（LWJGL 3.1→3.4
+ * 签名面全兼容）。事件入每设备各有界队列（512，满丢最旧+计数）。
+ * 无宿主/无窗口/宿主无回调面 → 队列恒空，next() false 语义不变（快照回退）。
  *
  * 与 R2-2 GLDispatch 同构的降级语义，但作用于输入域（独立于 render/opengl 的
  * GL 域，避免与 GLDispatch/DisplayBridge 的 profile 混淆）：
@@ -37,9 +53,16 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public final class InputBridge {
 
-    /** GLFW 常量（glfwGetKey/glfwGetMouseButton 返回值）。 */
+    /** GLFW 常量（glfwGetKey/glfwGetMouseButton/glfwSetKeyCallback 的 action 值）。 */
     public static final int GLFW_RELEASE = 0;
     public static final int GLFW_PRESS = 1;
+    public static final int GLFW_REPEAT = 2;
+
+    /** GLFW 修饰键位（回调 mods 位域）。 */
+    public static final int GLFW_MOD_SHIFT = 0x0001;
+    public static final int GLFW_MOD_CONTROL = 0x0002;
+    public static final int GLFW_MOD_ALT = 0x0004;
+    public static final int GLFW_MOD_SUPER = 0x0008;
 
     /** GLFW 输入模式（glfwSetInputMode 的 cursor mode 面）。 */
     public static final int GLFW_CURSOR = 0x00033001;
@@ -69,6 +92,79 @@ public final class InputBridge {
 
     /** void 转发成功的返回哨兵（call 用 null 表达降级，void 成功需区分）。 */
     private static final Object VOID = new Object();
+
+    // ==================== GLFW 回调事件流（R4-10） ====================
+
+    /** 每设备事件队列容量（LWJGL2 键盘/鼠标各有独立事件缓冲；满丢最旧+计数）。 */
+    public static final int EVENT_QUEUE_CAPACITY = 512;
+
+    /** 事件种类。 */
+    public static final int EVENT_KEY = 1;
+    public static final int EVENT_BUTTON = 2;
+    public static final int EVENT_MOVE = 3;
+
+    /** 键盘事件队列（glfwSetKeyCallback 入队）。 */
+    private static final BlockingQueue<Event> KEY_EVENTS =
+            new ArrayBlockingQueue<>(EVENT_QUEUE_CAPACITY);
+
+    /** 鼠标事件队列（glfwSetMouseButtonCallback/glfwSetCursorPosCallback 入队）。 */
+    private static final BlockingQueue<Event> MOUSE_EVENTS =
+            new ArrayBlockingQueue<>(EVENT_QUEUE_CAPACITY);
+
+    private static final AtomicLong QUEUED = new AtomicLong();
+    private static final AtomicLong DROPPED_OLDEST = new AtomicLong();
+
+    /** 回调注册状态（成功后幂等；失败记忆化——宿主无回调面则永远走快照回退）。 */
+    private static volatile boolean keyCallbackRegistered;
+    private static volatile boolean mouseCallbacksRegistered;
+    private static volatile boolean keyCallbackFailed;
+    private static volatile boolean mouseCallbacksFailed;
+    private static volatile boolean buttonCallbackInstalled;
+    private static volatile boolean moveCallbackInstalled;
+
+    /** 注册前宿主已挂的回调（释放时还原；null = 原本无）。 */
+    private static Object prevKeyCallback;
+    private static Object prevButtonCallback;
+    private static Object prevMoveCallback;
+
+    /**
+     * 输入事件（GLFW 原生域值：键码/按钮码为 GLFW 编码，坐标为左上原点；
+     * LWJGL2 域翻译归 org.lwjgl.input.Keyboard/Mouse 桩，本桥只说 GLFW）。
+     */
+    public static final class Event {
+        /** EVENT_KEY / EVENT_BUTTON / EVENT_MOVE。 */
+        public final int type;
+        /** GLFW 键码（EVENT_KEY）。 */
+        public final int key;
+        /** GLFW scancode（EVENT_KEY）。 */
+        public final int scancode;
+        /** GLFW_PRESS / GLFW_RELEASE / GLFW_REPEAT。 */
+        public final int action;
+        /** GLFW 修饰键位域。 */
+        public final int mods;
+        /** GLFW 鼠标按钮码（EVENT_BUTTON）。 */
+        public final int button;
+        /** 光标位置（GLFW 左上原点；hasPos=false 表示事件未携带）。 */
+        public final double x;
+        public final double y;
+        public final boolean hasPos;
+        /** 入队时间戳（System.nanoTime）。 */
+        public final long nanoTime;
+
+        Event(int type, int key, int scancode, int action, int mods,
+                int button, double x, double y, boolean hasPos) {
+            this.type = type;
+            this.key = key;
+            this.scancode = scancode;
+            this.action = action;
+            this.mods = mods;
+            this.button = button;
+            this.x = x;
+            this.y = y;
+            this.hasPos = hasPos;
+            this.nanoTime = System.nanoTime();
+        }
+    }
 
     private InputBridge() {
     }
@@ -174,8 +270,24 @@ public final class InputBridge {
         return height - (int) pos[1];
     }
 
-    /** 事件泵（glfwPollEvents；无宿主空转 + 一次性降级）。 */
+    /**
+     * 按值翻转：GLFW 左上原点 Y → LWJGL2 底部原点 Y（height - yTop）。
+     * 事件面消费（回调事件坐标无查询语义）；无窗口/窗口高未知返回 fallback。
+     */
+    public static int toBottomOriginY(double yTop, int fallback) {
+        Integer height = windowHeight();
+        if (height == null || height <= 0) {
+            return fallback;
+        }
+        return height - (int) yTop;
+    }
+
+    /**
+     * 事件泵（glfwPollEvents；无宿主空转 + 一次性降级）。
+     * R4-10：泵前先确保回调已注册（本轮事件才能入队，无宿主静默跳过）。
+     */
     public static void pollEvents() {
+        ensureEventCallbacks();
         call("pollEvents");
     }
 
@@ -204,6 +316,288 @@ public final class InputBridge {
             return; // windowSize 已记降级
         }
         call("cursorSet", window, (double) x, (double) (height - yBottomOrigin));
+    }
+
+    // ==================== 回调注册与事件消费（R4-10） ====================
+
+    /**
+     * 确保键盘/鼠标回调已注册（幂等；Keyboard.poll()/Mouse.poll()/next() 均会触达）。
+     * 无宿主静默返回（队列恒空，next() false 快照语义不变）；无窗口延迟重试
+     * （下一帧可能已有上下文）；宿主无回调面则一次性降级后永远走快照回退。
+     */
+    public static void ensureEventCallbacks() {
+        if (host() == ABSENT) {
+            return; // 无宿主：不注册、不降级日志（headless 证据面零增长）
+        }
+        if (!keyCallbackRegistered && !keyCallbackFailed) {
+            registerKeyCallback();
+        }
+        if (!mouseCallbacksRegistered && !mouseCallbacksFailed) {
+            registerMouseCallbacks();
+        }
+    }
+
+    /**
+     * 注册键盘回调：反射定位 org.lwjgl.glfw.GLFWKeyCallbackI，Proxy 实现，
+     * 优先经官方 GLFWKeyCallback.create(I) 包装（LWJGL 3.4.x 的 setter 形参是
+     * 类而非接口；包装后全版本签名兼容），否则裸代理直传（3.3.x I 接口直收）。
+     * 注册时捕获宿主原回调（释放时还原）。
+     */
+    private static void registerKeyCallback() {
+        Object callback = buildCallback("setKeyCallback",
+                "org.lwjgl.glfw.GLFWKeyCallbackI", "org.lwjgl.glfw.GLFWKeyCallback");
+        if (callback == null) {
+            keyCallbackFailed = true; // 已记降级；快照回退
+            return;
+        }
+        Object out = installCallback("setKeyCallback", callback);
+        if (out == null) {
+            keyCallbackFailed = true; // call 内部已记降级
+            return;
+        }
+        prevKeyCallback = out == VOID ? null : out;
+        keyCallbackRegistered = true;
+    }
+
+    /** 注册鼠标回调（glfwSetMouseButtonCallback + glfwSetCursorPosCallback）。 */
+    private static void registerMouseCallbacks() {
+        Object button = buildCallback("setMouseButtonCallback",
+                "org.lwjgl.glfw.GLFWMouseButtonCallbackI", "org.lwjgl.glfw.GLFWMouseButtonCallback");
+        Object move = button == null ? null : buildCallback("setCursorPosCallback",
+                "org.lwjgl.glfw.GLFWCursorPosCallbackI", "org.lwjgl.glfw.GLFWCursorPosCallback");
+        if (button == null || move == null) {
+            mouseCallbacksFailed = true; // 已记降级；快照回退
+            return;
+        }
+        Object outButton = installCallback("setMouseButtonCallback", button);
+        Object outMove = installCallback("setCursorPosCallback", move);
+        if (outButton != null) {
+            prevButtonCallback = outButton == VOID ? null : outButton;
+            buttonCallbackInstalled = true;
+        }
+        if (outMove != null) {
+            prevMoveCallback = outMove == VOID ? null : outMove;
+            moveCallbackInstalled = true;
+        }
+        mouseCallbacksRegistered = buttonCallbackInstalled && moveCallbackInstalled;
+        if (!mouseCallbacksRegistered) {
+            // 部分成功：已装回调的 prev 已跟踪（释放时还原），事件流整体走快照回退
+            mouseCallbacksFailed = true;
+        }
+    }
+
+    /**
+     * 构造回调实参：Proxy 实现 I 接口（invoke → 入队；default 方法 →
+     * InvocationHandler.invokeDefault，宿主 address() 等走真实 libffi 闭包），
+     * 优先经官方 create(I) 包装类；失败返回 null（调用方记忆化降级）。
+     */
+    private static Object buildCallback(String op, String ifaceName, String wrapperName) {
+        Class<?> host = host();
+        if (host == ABSENT) {
+            return null;
+        }
+        try {
+            ClassLoader loader = host.getClassLoader();
+            Class<?> iface = Class.forName(ifaceName, false, loader);
+            Object proxy = Proxy.newProxyInstance(loader, new Class<?>[]{iface},
+                    InputBridge::dispatchCallback);
+            // 官方包装（GLFWKeyCallback.create(GLFWKeyCallbackI)）：3.4.x setter
+            // 形参是类；包装后闭包地址稳定且 free() 面可用。无包装类则裸代理直传。
+            try {
+                Class<?> wrapper = Class.forName(wrapperName, false, loader);
+                Method factory = findStatic(wrapper, "create", new Class<?>[]{iface});
+                if (factory != null) {
+                    return factory.invoke(null, proxy);
+                }
+            } catch (Throwable wrapperUnavailable) {
+                // 包装类/create 工厂不可用 → 裸代理直传（3.3.x 签名面）
+            }
+            return proxy;
+        } catch (Throwable callbackFaceUnavailable) {
+            degrade(op, "host carries no " + ifaceName + " (" + callbackFaceUnavailable + ")");
+            return null;
+        }
+    }
+
+    /** 挂载回调（glfwSet*Callback(window, cb)）；返回宿主原回调（null=失败已降级）。 */
+    private static Object installCallback(String op, Object callback) {
+        long window = currentWindow();
+        if (window == 0L) {
+            degrade(op, "no GLFW window handle; callback registration deferred");
+            return null;
+        }
+        return call(op, window, callback);
+    }
+
+    /**
+     * 释放键盘回调（Keyboard.destroy 调用）：还原宿主原回调（无则移除）+ 清空队列。
+     * 下次 poll 自动重注册。
+     */
+    public static void releaseKeyCallback() {
+        if (!keyCallbackRegistered) {
+            return;
+        }
+        keyCallbackRegistered = false;
+        clearKeyboardEvents();
+        long window = host() == ABSENT ? 0L : currentWindow();
+        if (window != 0L) {
+            call("setKeyCallback", window, prevKeyCallback); // null → 移除（还原初始态）
+        }
+        prevKeyCallback = null;
+    }
+
+    /** 释放鼠标回调（Mouse.destroy 调用）：还原原回调 + 清空队列。 */
+    public static void releaseMouseCallbacks() {
+        boolean hadButton = buttonCallbackInstalled;
+        boolean hadMove = moveCallbackInstalled;
+        if (!hadButton && !hadMove) {
+            return;
+        }
+        buttonCallbackInstalled = false;
+        moveCallbackInstalled = false;
+        mouseCallbacksRegistered = false;
+        clearMouseEvents();
+        long window = host() == ABSENT ? 0L : currentWindow();
+        if (window != 0L) {
+            if (hadButton) {
+                call("setMouseButtonCallback", window, prevButtonCallback); // null → 移除
+            }
+            if (hadMove) {
+                call("setCursorPosCallback", window, prevMoveCallback); // null → 移除
+            }
+        }
+        prevButtonCallback = null;
+        prevMoveCallback = null;
+    }
+
+    /** 键盘事件流是否活跃（回调已注册）。 */
+    public static boolean keyCallbackActive() {
+        return keyCallbackRegistered;
+    }
+
+    /** 鼠标事件流是否活跃（回调已注册）。 */
+    public static boolean mouseCallbackActive() {
+        return mouseCallbacksRegistered;
+    }
+
+    /** 出队下一个键盘事件；队列空返回 null（无回调能力时恒 null）。 */
+    public static Event nextKeyboardEvent() {
+        return KEY_EVENTS.poll();
+    }
+
+    /** 出队下一个鼠标事件；队列空返回 null。 */
+    public static Event nextMouseEvent() {
+        return MOUSE_EVENTS.poll();
+    }
+
+    /** 未读键盘事件数（LWJGL2 getNumKeyboardEvents 语义）。 */
+    public static int keyboardQueueSize() {
+        return KEY_EVENTS.size();
+    }
+
+    /** 未读鼠标事件数。 */
+    public static int mouseQueueSize() {
+        return MOUSE_EVENTS.size();
+    }
+
+    /** 清空键盘事件队列（create/destroy 时重置，LWJGL2 缓冲重置语义）。 */
+    public static void clearKeyboardEvents() {
+        KEY_EVENTS.clear();
+    }
+
+    /** 清空鼠标事件队列。 */
+    public static void clearMouseEvents() {
+        MOUSE_EVENTS.clear();
+    }
+
+    /** 已入队事件总数（证据面）。 */
+    public static long eventsQueuedCount() {
+        return QUEUED.get();
+    }
+
+    /** 队满丢最旧事件数（证据面）。 */
+    public static long eventsDroppedCount() {
+        return DROPPED_OLDEST.get();
+    }
+
+    // ==================== 回调分发（宿主事件入口） ====================
+
+    /**
+     * Proxy 分发面：invoke(...) 按实参形态路由入队；default 方法
+     * （address/getSignature/getCallInterface/callback 等）走
+     * InvocationHandler.invokeDefault——宿主经官方 create(I) 包装或 memAddress
+     * 直调时获得真实 libffi 闭包，事件原生回流；Object 方法给确定缺省。
+     * 任何异常吞掉（回调路径绝不能向宿主抛出）。
+     */
+    private static Object dispatchCallback(Object proxy, Method method, Object[] args) {
+        try {
+            String name = method.getName();
+            if ("invoke".equals(name) && args != null) {
+                dispatchInvoke(args);
+                return null;
+            }
+            if (method.isDefault()) {
+                return InvocationHandler.invokeDefault(proxy, method, args);
+            }
+            switch (name) {
+                case "equals":    return args != null && proxy == args[0];
+                case "hashCode":  return System.identityHashCode(proxy);
+                case "toString":  return "InputBridge-callback-" + method.getDeclaringClass().getSimpleName();
+                default:          return null;
+            }
+        } catch (Throwable callbackRejected) {
+            degrade("callbackDispatch",
+                    "host callback rejected: " + callbackRejected);
+            return null;
+        }
+    }
+
+    /** invoke 形态路由：(JIIII) 键 / (JIII) 钮 / (JDD) 移动。 */
+    private static void dispatchInvoke(Object[] args) {
+        switch (args.length) {
+            case 5:
+                if (args[1] instanceof Integer && args[2] instanceof Integer
+                        && args[3] instanceof Integer && args[4] instanceof Integer) {
+                    enqueue(KEY_EVENTS, new Event(EVENT_KEY, (Integer) args[1],
+                            (Integer) args[2], (Integer) args[3], (Integer) args[4],
+                            -1, 0.0, 0.0, false));
+                }
+                return;
+            case 4:
+                if (args[1] instanceof Integer && args[2] instanceof Integer
+                        && args[3] instanceof Integer) {
+                    double[] pos = cursorPos(); // 按钮事件携带位置（LWJGL2 语义）
+                    enqueue(MOUSE_EVENTS, new Event(EVENT_BUTTON, 0, 0,
+                            (Integer) args[2], (Integer) args[3], (Integer) args[1],
+                            pos == null ? 0.0 : pos[0], pos == null ? 0.0 : pos[1],
+                            pos != null));
+                }
+                return;
+            case 3:
+                if (args[1] instanceof Double && args[2] instanceof Double) {
+                    enqueue(MOUSE_EVENTS, new Event(EVENT_MOVE, 0, 0, 0, 0, -1,
+                            (Double) args[1], (Double) args[2], true));
+                }
+                return;
+            default:
+                return; // 未知形态：静默忽略（防宿主未来回调面误投）
+        }
+    }
+
+    /** 入队（满则丢最旧再入；计数入队/丢弃证据面）。 */
+    private static void enqueue(BlockingQueue<Event> queue, Event event) {
+        while (!queue.offer(event)) {
+            Event dropped = queue.poll();
+            if (dropped == null) {
+                continue; // 并发消费者已取走——重试
+            }
+            DROPPED_OLDEST.incrementAndGet();
+            if (DROPPED_OLDEST.get() == 1L) {
+                NexusLogger.warn("F12-INPUT-QUEUE event queue full; dropping oldest events (capacity="
+                        + EVENT_QUEUE_CAPACITY + ")");
+            }
+        }
+        QUEUED.incrementAndGet();
     }
 
     // ==================== 转发核心 ====================
@@ -241,6 +635,19 @@ public final class InputBridge {
             degrade("cursorPos", "no GLFW window handle; cursor position degrades to center");
             return null;
         }
+        // 真实 LWJGL3 签名为 (long, DoubleBuffer, DoubleBuffer)；桩宿主为 double[]。
+        // 先探测 Buffer 签名（handle 探测不记降级），兼容两类宿主（R4-10）。
+        Class<?> host = host();
+        if (host != ABSENT) {
+            DoubleBuffer bx = ByteBuffer.allocateDirect(8).asDoubleBuffer();
+            DoubleBuffer by = ByteBuffer.allocateDirect(8).asDoubleBuffer();
+            if (handle(host, "cursorPosBuf", window, bx, by) != null) {
+                if (call("cursorPosBuf", window, bx, by) == null) {
+                    return null; // 已记降级
+                }
+                return new double[]{bx.get(0), by.get(0)};
+            }
+        }
         double[] x = new double[1];
         double[] y = new double[1];
         if (call("cursorPos", window, x, y) == null) {
@@ -255,6 +662,18 @@ public final class InputBridge {
         if (window == 0L) {
             degrade("windowSize", "no GLFW window handle; window size unknown");
             return null;
+        }
+        // 同 cursorPos：真实 LWJGL3 为 (long, IntBuffer, IntBuffer)，先探测后调用。
+        Class<?> host = host();
+        if (host != ABSENT) {
+            IntBuffer bw = ByteBuffer.allocateDirect(4).asIntBuffer();
+            IntBuffer bh = ByteBuffer.allocateDirect(4).asIntBuffer();
+            if (handle(host, "windowSizeBuf", window, bw, bh) != null) {
+                if (call("windowSizeBuf", window, bw, bh) == null) {
+                    return null; // 已记降级
+                }
+                return bh.get(0);
+            }
         }
         int[] w = new int[1];
         int[] h = new int[1];
@@ -271,10 +690,15 @@ public final class InputBridge {
             case "isKeyDown":       return "glfwGetKey";
             case "isButtonDown":    return "glfwGetMouseButton";
             case "cursorPos":       return "glfwGetCursorPos";
+            case "cursorPosBuf":    return "glfwGetCursorPos";
             case "windowSize":      return "glfwGetWindowSize";
+            case "windowSizeBuf":   return "glfwGetWindowSize";
             case "pollEvents":      return "glfwPollEvents";
             case "grabMode":        return "glfwSetInputMode";
             case "cursorSet":       return "glfwSetCursorPos";
+            case "setKeyCallback":       return "glfwSetKeyCallback";
+            case "setMouseButtonCallback": return "glfwSetMouseButtonCallback";
+            case "setCursorPosCallback":  return "glfwSetCursorPosCallback";
             default:                return op;
         }
     }
@@ -408,6 +832,9 @@ public final class InputBridge {
         return "input bridge backend=" + backendName()
                 + " forwarded=" + FORWARDED.get() + " degraded=" + DEGRADED.get()
                 + " (loggedOps=" + DEGRADED_LOGGED.size()
-                + " silentAfterLog=" + DROPPED_AFTER_LOG.get() + ")";
+                + " silentAfterLog=" + DROPPED_AFTER_LOG.get() + ")"
+                + " events=queued:" + QUEUED.get() + " droppedOldest:" + DROPPED_OLDEST.get()
+                + " cbKey=" + (keyCallbackRegistered ? "on" : (keyCallbackFailed ? "fail" : "off"))
+                + " cbMouse=" + (mouseCallbacksRegistered ? "on" : (mouseCallbacksFailed ? "fail" : "off"));
     }
 }

@@ -441,9 +441,20 @@ public final class EntrypointInvoker {
      * the config!"）：mixin 配置的 plugin 类在入口点执行前真实预载——
      * 反射调用其 onLoad(String)（真实 mod 代码执行，配置状态由插件自身初始化，
      * 非任何伪造）。解析失败/无 plugin 静默跳过（真实路径维持）。
+     *
+     * <p>R4-9（R3-10 REQUESTS 1 落地）：本方法是第三方 mod mixin 配置的唯一
+     * 流入点（artifact.mixinConfigs）——每个配置在插件预载前先经
+     * MixinSupport.registerThirdPartyConfig 统一注册面（全仓唯一
+     * Mixins.addConfiguration 收敛点，注册前 isRegistrationBlocked 门禁：
+     * 冲突败方 MIXIN-SKIP 真跳过）。探测时序天然晚于 Guard.collect/analyze +
+     * Handler.reconcile（NexusKernel boot 先扫描分析后启动探测线程），门禁对
+     * 第三方同时可见持久化决策与本会话首轮仲裁败方；fabric 宿主委托形态由
+     * 包装内 booted 判定自守（不重复注册宿主自管配置）。</p>
      */
     private static void preloadMixinPlugins(ModArtifact artifact, URLClassLoader loader) {
         for (String configName : artifact.mixinConfigs) {
+            // R4-9：第三方 mixin 配置统一注册（addConfig 门禁 + MIXIN-SKIP 败方真跳过）
+            nexus.mixin.MixinSupport.registerThirdPartyConfig(configName);
             try {
                 java.io.InputStream in = loader.getResourceAsStream(configName);
                 if (in == null) {

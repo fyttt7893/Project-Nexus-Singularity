@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2 完成，Round 3 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3 完成，Round 4 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -39,7 +39,8 @@
   复跑 + 构建/双端真测 + commit/push），通过后开下一轮；v9.5 首批 2 轮 32 个
   已完成；v9.6 Round 1（SA-1.1..SA-1.16）完成并集成推送（commit 83d3bf18），
   Round 2（SA-2.1..SA-2.16）完成并集成推送（commit 0b701b2b），
-  Round 3（SA-3.1..SA-3.16）进行中。
+  Round 3（SA-3.1..SA-3.16）完成并集成推送（commit 647dd9e8，15+1/16——
+  SA-3.7 超时由主代理接管收尾），Round 4（SA-4.1..SA-4.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -86,6 +87,39 @@
   Round 2 集成值 29213/1426/25123/2664/7718（`tools/verify_docs.py` 复算
   一致）；Round 3（SA-3.1..SA-3.16）进行中——成员计数以集成期复算为准
   （本段由 SA-3.16 入档）。
+- **状态：Round 3 完成（15+1/16 子代理集成，commit 647dd9e8）**：SA-3.7 超时
+  中断，主代理接管收尾（SlimeFun 引用面 112 文件 +2240 行落地；8 处
+  LITERAL_BODY 由主代理按探针规范补齐，编译 EXIT=0）——计 15+1/16。
+  关键成果：**F12 验收断言真跑**（`scripts/acceptance_v8.sh` F12 段真实
+  运行 `OpenGLRendererBridge` 自检 + `[F12-GL-MATRIX]` 证据行断言，java/类
+  缺失判 FAILED 不 SKIP，SA-3.1）；**验收字面量契约 26→35 项**
+  （`scripts/gate_literals.sh`/`.py` 单一来源，master/judge/modpack runner
+  三消费方全量接入共享契约，SA-3.1/R3-4）；**ConflictResolver 根修**
+  （resolve() 纯 JVM NPE 三元守卫 + removeDecision/pruneDecisions 按指纹
+  删除 + disableMixin decidedBy 三参重载，R2-10 REQ2/3a/3b/3c 全消账，
+  SA-3.2）+ 织入侧接线（MixinSupport.addConfig 注册前 isRegistrationBlocked
+  门禁 + MIXIN-SKIP 日志 + 指纹删除门面 + selfTest 38/38，SA-3.10）；
+  **GL 垫片双向零缺口 192**（Bridge 192=垫片 192；glCallLists 缓冲族 4 变体
+  + glUniformMatrix4fv，SA-3.3）；**NSME 全池缺口矩阵**
+  （`src/nexus/translate/nsme/SrgGapReport.java` 六级成因分类，47,747 条
+  SRG / 8,186 条 intermediary 成员引用扫描，HOST_MEMBER_MISS 3125 条为
+  可行动面，SA-3.5）+ TranslationEngine Fabric intermediary 回退链与
+  runProbes 反射重试改判（SA-3.6）+ NCDFE 静态分析新桩 8 文件（SA-3.8）；
+  **Rift/Meddle 监听接口 44 条 GitHub 一手源码确证**（KNOWN_INTERFACES
+  1→44，R1-9 #5 消账，SA-3.9）；**FishModLoader VERIFIED**（fml.mod.json 根
+  描述符闭环 + Cursed/Legacy Fabric 细分 VERIFIED，R1-11 #2/#3 消账，
+  SA-3.11）；**LWJGL 输入桥**（`src/nexus/render/input/InputBridge.java`
+  零 LWJGL 硬依赖 + Keyboard/Mouse GLFW 转发 + Y 翻转，SA-3.13）；
+  **transpiler 真实矩阵 VerifyError=0**（11,386 类扫描 / 333 降级产物真实
+  加载验证，SA-3.12）；modpack runner 并发 `-j` 与 F7 客户端模板（R2-13
+  #1/#2 消账，R3-4）+ depscan 三清单（Beta 1.7.4 崩溃源=mod_SolarStrobe
+  缺失实证，R3-14）；HostWeaver 残留 11 文件措辞清理（R1-1 #2 / R1-15 #5
+  消账，SA-3.2）。**双端强化测试全绿**（五宿主 HOST_OK、GUI_SHOT=OK
+  54079B、`[NEXUS-GUI-PROOF]`+`Mixin applied to` PASS、NEGATIVE-GATE: OK、
+  BASE-VERSION 5/5 PASS——`results/dual_end/summary.json`）；门禁 7/7、
+  文档指标 Round 3 集成值 29567/1442/25308/2817/7728。服务端
+  NEXUS-ROUND-SUMMARY total=0 列为 Round 4 主攻（R4-1 在途）。Round 4
+  （SA-4.1..SA-4.16）进行中（本段由 SA-4.16 入档）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

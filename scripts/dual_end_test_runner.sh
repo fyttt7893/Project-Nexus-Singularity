@@ -301,6 +301,14 @@ PY
   # 启动真实服务端 JVM（参数逐字取自 master_test_runner_v8.sh [4/8]；cwd=stage/server；
   # 注意：-Dnexus.home 必须绝对路径——内核 Paths.get(prop).toAbsolutePath() 以
   # JVM cwd 为基准，相对路径会被错误解析到 cwd 之下）
+  # R4-1（SA-4.1）目录约定已核验对齐：内核探测面 = <nexus.home>/mods + <nexus.home>/plugins
+  # （NexusKernel.boot scanDirectory），本段 staging $STAGE/{mods,plugins} 与 -Dnexus.home=$STAGE
+  # 一致（work/1.21.1 实测 SCAN 命中全部 4 jar）。cwd 回退路径的实例根定位由
+  # NexusKernel.resolveHome/locateInstanceRoot（R4-1）处理，harness 不受影响。
+  # 未竟事项：NEXUS-ROUND-SUMMARY 依赖探测线程收尾——R1-1 删除 HostWeaver 后，
+  # 版本化 MixinDedicatedServer_* 的宿主可见性门控在 bundler 宿主上恒 skip，
+  # DedicatedServer 捕获不再发生 -> forge/fabric/bukkit 系每 mod 空等 180s
+  # （见 progress/round_4_agent_1.md 根因链，属 R4 capture 域修复）。
   rm -f "$SRV/run.out" "$SRV/.pid" "$STAGE/nexus-loader.log" "$STAGE/nexus-report.json"
   ( cd "$SRV" && exec "$JAVABIN" -Xmx2200M -XX:MaxMetaspaceSize=768m \
       -Dnexus.home="$STAGE" \

@@ -19,6 +19,16 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 JDK="${JDK:-/home/z/my-project/jdk21}"
+# V9.6 R4 集成修复：沙箱 JDK 位置随回收变化，历史硬编码路径已失效（12:35 混沌 FATAL 根因）。
+# 探测链：env JDK -> tools/jdk21 -> 任意 jdk* 目录 -> PATH java。
+if [ ! -x "$JDK/bin/java" ]; then
+  for __cand in "/home/z/my-project/tools/jdk21" /home/z/my-project/jdk* /usr/lib/jvm/*; do
+    if [ -x "${__cand%/}/bin/java" ]; then JDK="${__cand%/}"; break; fi
+  done
+fi
+if [ ! -x "$JDK/bin/java" ] && command -v java >/dev/null 2>&1; then
+  JDK="$(dirname "$(dirname "$(command -v java)")")"
+fi
 JAVABIN="$JDK/bin/java"
 ROUNDS="${ROUNDS:-16}"
 HOSTS=(1.16.5 1.18.2 1.20.4 1.21.1 24w06a)

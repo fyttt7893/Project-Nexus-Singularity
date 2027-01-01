@@ -107,14 +107,21 @@ import nexus.scan.MiniYaml;
  *       <b>已证伪删除</b>：真实 FishModLoader-v3.4.3.jar 根 fabric.mod.json 是内嵌
  *       Manningham Mills（id "mm"，depends fabricloader &gt;=0.7.0），加载器自身以 builtin
  *       方式注册（FishModLoader.java BuiltinModMetadata.Builder(MOD_ID,...)），
- *       不携带自描述元数据文件</td><td>—（移除）</td>
- *       <td>R3-11：mite-renewed/libs/FishModLoader-v3.4.3.jar 实测（295 件
- *       net/xiaoyu233/fml/ 类条目；fml.mod.json 不存在）</td></tr>
+ *       不携带自描述元数据文件；<b>R4-12 新增候选臂</b>：包前缀
+ *       <code>net/xiaoyu233/fml/</code>（真实加载器 jar 294 条目、mod 0 条目实测）
+ *       → FISH_MOD_LOADER CANDIDATE（细分未命中时才探测，CANDIDATE 不回填）
+ *       </td><td>candidate（包前缀）</td>
+ *       <td>R3-11：mite-renewed/libs/FishModLoader-v3.4.3.jar 实测（294 件
+ *       net/xiaoyu233/fml/ 类条目；fml.mod.json 不存在）；R4-12：GitHub README
+ *       net.xiaoyu233.fml.util 工具位交叉确证</td></tr>
  *   <tr><td>Cursed Fabric</td><td>fabric.mod.json depends 键 <code>legacy-api-base</code>
  *       （Cursed Legacy API 基座模块 modid，与 Legacy Fabric 的 legacy-fabric-api-base
  *       归一化后不碰撞）→ verified；cursed-* 键（T2-D 源码核实，真实 mod depends
  *       fabricloader，0 语料）→ candidate；minecraft 精确/上界 beta 两段尾
- *       （"1.0.0-beta.7.3"）或 b1./a1./c0. 前缀 → verified（beta 尾）/ candidate（前缀）</td>
+ *       （"1.0.0-beta.7.3"）或 b1./a1./c0. 前缀 → verified（beta 尾）/ candidate（前缀）；
+ *       <b>R4-12 新增</b>：fabricloader 版本值 "-babric." 段（Babric fork 发布签名，
+ *       GitHub gradle.properties 源码面确证，真实 jar 同形）→ verified（Babric 无独立
+ *       Ecosystem 常量，归本家族，溯源标注 fork）</td>
  *       <td>verified / candidate 分级如左</td><td>R3-11 真实语料：minecraft-cursed-legacy
  *       /Cursed-Legacy-API 16 份 manifest（minecraft 全部 "1.0.0-beta.7.3"，13 个
  *       legacy-* 模块键）+ Example-Mod 模板；/tmp/nexus_modpack BetaHorizonsPack 16 件
@@ -404,6 +411,19 @@ public final class EcosystemDetector {
         // R3-11：Cursed/Legacy/Fish 家族细分（与 ModScanner.refineFabricFamily 同口径
         // + R3-11 语料新增探针，带置信度分级）
         refineFabricFamily(b, depends, mc, b.modId);
+        // R4-12（R3-11 REQUEST #3 落地）：FishModLoader 加载器本体 jar 识别臂——
+        // 细分未命中（仍 FABRIC）时按包前缀 net/xiaoyu233/fml/ 识别：真实加载器 jar
+        // （FishModLoader-v3.4.3）根 fabric.mod.json 是内嵌 Manningham Mills 元数据
+        // （id "mm"、depends 仅 fabricloader、无 minecraft 键——键/id/版本探针均不可达）
+        // 但携 294 条 net/xiaoyu233/fml/ 类条目；mod 不内嵌该包（jeffy-lib/
+        // OhMyCommands 均 0 条目；GitHub README 亦证 net.xiaoyu233.fml.util 工具位）。
+        // 弱证据 → CANDIDATE（按双层语义不回填 ModScanner 主链，CANDIDATE 不臆造）。
+        if (b.ecosystem == Ecosystem.FABRIC
+                && hasClassEntriesUnder(jf, "net/xiaoyu233/fml/")) {
+            b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+            b.confidence = Confidence.CANDIDATE;
+            b.source = "net/xiaoyu233/fml/ package prefix (loader jar) [candidate]";
+        }
         JsonObject entrypoints = obj(o, "entrypoints");
         if (entrypoints != null) {
             for (String ep : stringList(entrypoints.get("main"))) {
@@ -462,6 +482,21 @@ public final class EcosystemDetector {
      */
     private static void refineFabricFamily(Builder b, JsonObject depends, JsonElement mc, String modId) {
         if (depends != null) {
+            // R4-12（R3-11 REQUEST #1 检测层落地）：Babric fork 签名先行——fabricloader
+            // 版本值含 "-babric."（Babric 发布的 fabric-loader 分叉版本号，GitHub
+            // 源码面确证：paulevsGitch/BetterWeather gradle.properties
+            // loader_version=0.15.6-babric.1（其真实 jar fabric.mod.json depends 同值
+            // ">=0.15.6-babric.1"）、vladislemon/babric-example-mod 与 moechakucha/
+            // BTAExampleMod-babric loader_version=0.14.6-babric.1）。无独立 Ecosystem
+            // 常量（nexus/core/Ecosystem.java 归主代理决策）→ 归 CURSED_FABRIC 家族
+            // （b1.7.3 Fabric 移植族，与既有口径一致），溯源标注 fork；纯依赖该签名的
+            // 无 minecraft 键 Babric mod（StationAPI 上层 mod 可无 mc 键）由此新增覆盖。
+            if (hasDependsValueMarker(depends, "fabricloader", "-babric.")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                b.confidence = Confidence.VERIFIED;
+                b.source = "fabric.mod.json fabricloader -babric fork (Babric, beta 1.7.3 family)";
+                return;
+            }
             if (hasDependsKey(depends, "legacy-fabric", "legacy-fabric-api")) {
                 b.ecosystem = Ecosystem.LEGACY_FABRIC;
                 b.confidence = Confidence.VERIFIED;
@@ -535,6 +570,21 @@ public final class EcosystemDetector {
      *  单段尾 "-beta.1" 为现代 MC 预发布（fabric semver 1.19-beta.1），不匹配。 */
     private static final java.util.regex.Pattern CURSED_BETA_TAIL =
             java.util.regex.Pattern.compile("-beta\\.\\d+\\.\\d+");
+
+    /** depends 值标记匹配（R4-12：键归一化 equals 后取字符串值，contains 语义——
+     *  "-babric." 段是 Babric fork 发布 fabric-loader 的稳定版本签名；数组/对象
+     *  形态的版本规格不含 fork 标记，保守不命中）。 */
+    private static boolean hasDependsValueMarker(JsonObject depends, String key, String marker) {
+        for (String k : depends.keySet()) {
+            if (k.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "")
+                    .equals(key.replace("-", ""))) {
+                JsonElement v = depends.get(k);
+                return v != null && v.isJsonPrimitive()
+                        && v.getAsString() != null && v.getAsString().contains(marker);
+            }
+        }
+        return false;
+    }
 
     /** depends 键匹配（大小写与连字符归一化后 equals，避免 legacy- 前缀 API 模块交叉误伤）。 */
     private static boolean hasDependsKey(JsonObject depends, String... markers) {

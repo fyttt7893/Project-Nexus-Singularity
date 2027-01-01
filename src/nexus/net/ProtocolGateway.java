@@ -67,7 +67,9 @@ public final class ProtocolGateway {
                 ss.setReuseAddress(true);
                 ss.bind(new InetSocketAddress("127.0.0.1", port + attempt));
                 listener = ss;
-                boundPort = port + attempt;
+                // R4-13 修复：port=0（OS 随机端口）时 getLocalPort() 才是真实绑定端口；
+                // 旧实现记 requested port，HeadlessClient --selftest 因此拿到 0 连不上。
+                boundPort = ss.getLocalPort();
                 final String th = targetHost;
                 final int tp = targetPort;
                 final int cp = clientProtocol;
@@ -392,9 +394,12 @@ public final class ProtocolGateway {
                 + clientBytes + "B, server->client " + serverBytes + "B relayed)");
     }
 
-    /** 读一帧（感知压缩：threshold>=0 时 data-length+    zlib 解压）。 */
+    /** 读一帧（感知压缩：threshold>=0 时 data-length+    zlib 解压）。R4-13：帧长上限防护。 */
     static byte[] readFrame(DataInputStream in, LoginCompression comp) throws IOException {
         int len = HandshakeCodec.readVarInt(in);
+        if (len < 0 || len > HandshakeCodec.MAX_FRAME_BYTES) {
+            throw new IOException("bad frame length " + len);
+        }
         byte[] frame = new byte[len];
         in.readFully(frame);
         if (comp == null || !comp.enabled()) {
@@ -507,9 +512,12 @@ public final class ProtocolGateway {
         }
     }
 
-    /** MC 帧读取：varint(length) + payload。 */
+    /** MC 帧读取：varint(length) + payload。R4-13：帧长上限防护（对齐 vanilla 8 MiB 上限）。 */
     public static byte[] readMcPacket(DataInputStream in) throws IOException {
         int len = HandshakeCodec.readVarInt(in);
+        if (len < 0 || len > HandshakeCodec.MAX_FRAME_BYTES) {
+            throw new IOException("bad frame length " + len);
+        }
         byte[] buf = new byte[len];
         in.readFully(buf);
         return buf;

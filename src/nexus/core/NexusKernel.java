@@ -854,6 +854,9 @@ public final class NexusKernel {
         nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
         String fileName = file.getFileName().toString();
         nexus.translate.TranslationEngine.TranslationSession session = null;
+        // R4-3：fabricLike 冷桥用——remapForHost 前的原始 jar 路径（sidecar 查找需
+        // 原始路径：remapForHost 产物在 nexus-remapped/，其旁无 .nexus-meta）。
+        Path preFabricRemap = null;
         if (engine != null && !fabricHost) {
             if (fileName.startsWith("nexus-verifier")) {
                 session = engine.newLegacySession(null); // loader 在构造后回填
@@ -861,6 +864,7 @@ public final class NexusKernel {
                 session = engine.newFabricSession(null);
                 // v3 Fix 1（用户指令）：intermediary -> official 链式实时重映射
                 // （TinyRemapper 0.15.0 真实库，mcp 官方 tiny + 宿主 server.jar classpath）
+                preFabricRemap = file;
                 file = nexus.translate.TinyRemapperIntegration.remapForHost(file, home, a.minecraftRefs);
             } else {
                 // 热修复 #5/#25（Round 2：Forge mojmap 引用 NCDFE；Round 6：bukkit 插件的
@@ -892,6 +896,31 @@ public final class NexusKernel {
                     // func_/m_、field_/f_ 引用按全局部键回退解析。
                     session.attachSrgChain(
                             nexus.translate.TinyRemapperIntegration.srgChainFor(modVersion));
+                }
+            }
+            // R4-3（R3-5 REQUESTS #3）：fabricLike 冷桥——multiloader jar（FABRIC 判定
+            // 但字节码引用 SRG 形成员名，R3-5 实测 collective-1.20.1-9.8.jar 1140 条
+            // m_/f_ 引用）的 SRG 链挂载。原实现仅 FORGE 生态挂链 → TranslationEngine
+            // 命名空间回退（session.srgChain()）与 NsmeBridgeSrgMember 对此类 jar 全冷
+            // （R3-5 FABRIC_ECO_SRG_COLD 1140 条）。判定三重门：① jar 引用面含 SRG 形
+            // 成员名（常量池级扫描；ModArtifact.minecraftRefs 非空才扫——零 MC 类引用
+            // 的 jar 不可能有 SRG 成员引用）；② sidecar modVersion 在位；③ srgEra
+            // （<1.20.2，同 Forge 分支语义）。链构建走 remapForgeSrgForHost
+            // （SRG_CHAINS 唯一公开构建面，同 Forge 语义；对 SRG 形引用做 jar 级
+            // srg->obf(宿主) 重映射）后 attachSrgChain。
+            if (!fabricHost && a.ecosystem.isFabricLike() && !a.minecraftRefs.isEmpty()
+                    && preFabricRemap != null) {
+                String fabricSrgVersion = readSidecarVersion(preFabricRemap);
+                if (fabricSrgVersion != null
+                        && ModArtifact.compareMc(fabricSrgVersion, "1.20.2") < 0
+                        && jarHasSrgMemberRefs(preFabricRemap)) {
+                    file = nexus.translate.TinyRemapperIntegration
+                            .remapForgeSrgForHost(file, home, fabricSrgVersion);
+                    session.attachSrgChain(
+                            nexus.translate.TinyRemapperIntegration.srgChainFor(fabricSrgVersion));
+                    NexusLogger.info("SrgColdBridge: " + fileName + " (fabric-eco jar with "
+                            + "SRG member refs, modVersion=" + fabricSrgVersion
+                            + ") — Forge SRG chain attached + jar remapped srg->obf(host)");
                 }
             }
         }
@@ -966,6 +995,128 @@ public final class NexusKernel {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    /**
+     * R4-3（fabricLike SRG 冷桥检测面）：jar 引用面是否含 SRG 形成员名
+     * （func_\d+_ / field_\d+_ / m_\d+_ / f_\d+_，与 ForgeSrgRemapper.isSrgMemberName
+     * 同形态判定）。常量池级扫描——NameAndType 的 name 即池内 CONSTANT_Utf8 串
+     * （JVMS §4.4.7），无需 ASM 类模型开销；首个命中即返回（早退）。
+     * 调用方门控：仅 fabricLike + minecraftRefs 非空 + sidecar srgEra 时进入——
+     * 纯 intermediary/mojmap jar 的 UTF8 串（method_/class_/普通标识符）不匹配
+     * 上述形态，误报面趋零；即使误挂链，链仅对 SRG 形名解析、未命中保留原名，
+     * 无行为回归。坏 jar/坏 class 条目跳过（返回 false = 无 SRG，链不挂，
+     * 错误面保持真实）。
+     */
+    private static boolean jarHasSrgMemberRefs(Path jar) {
+        try (java.util.jar.JarFile jf = new java.util.jar.JarFile(jar.toFile())) {
+            java.util.Enumeration<java.util.jar.JarEntry> en = jf.entries();
+            while (en.hasMoreElements()) {
+                java.util.jar.JarEntry e = en.nextElement();
+                String n = e.getName();
+                if (e.isDirectory() || !n.endsWith(".class")) {
+                    continue;
+                }
+                byte[] bytes;
+                try (java.io.InputStream in = jf.getInputStream(e)) {
+                    bytes = in.readAllBytes();
+                }
+                if (classBytesHaveSrgName(bytes)) {
+                    return true;
+                }
+            }
+        } catch (Throwable t) {
+            return false; // 读失败 = 按无 SRG 处理（链不挂，保持既有行为）
+        }
+        return false;
+    }
+
+    /** 单 class 字节码常量池扫描（JVMS §4.1 格式；池内 Utf8 串直查）。 */
+    private static boolean classBytesHaveSrgName(byte[] b) {
+        try {
+            if (b == null || b.length < 10
+                    || (b[0] & 0xFF) != 0xCA || (b[1] & 0xFF) != 0xFE
+                    || (b[2] & 0xFF) != 0xBA || (b[3] & 0xFF) != 0xBE) {
+                return false;
+            }
+            int pos = 8; // magic + minor_version + major_version
+            int count = u2(b, pos);
+            pos += 2;
+            for (int i = 1; i < count; i++) {
+                int tag = b[pos] & 0xFF;
+                pos++;
+                switch (tag) {
+                    case 1: // CONSTANT_Utf8: u2 length + bytes
+                        int len = u2(b, pos);
+                        pos += 2;
+                        if (isSrgMemberNameUtf8(b, pos, len)) {
+                            return true;
+                        }
+                        pos += len;
+                        break;
+                    case 7: case 8: case 16: case 19: case 20: // u2 定长
+                        pos += 2;
+                        break;
+                    case 15: // CONSTANT_MethodHandle: u1 kind + u2 ref
+                        pos += 3;
+                        break;
+                    case 5: case 6: // Long/Double: 8 字节且占两个槽位
+                        pos += 8;
+                        i++;
+                        break;
+                    case 3: case 4: // Integer/Float: u4
+                        pos += 4;
+                        break;
+                    case 9: case 10: case 11: case 12: case 17: case 18: // u2+u2
+                        pos += 4;
+                        break;
+                    default:
+                        return false; // 未知 tag = 结构损坏，按无 SRG 处理
+                }
+            }
+            return false;
+        } catch (Throwable t) {
+            return false; // 越界等 = 损坏字节码，按无 SRG 处理
+        }
+    }
+
+    /** 大端 u2 读取。 */
+    private static int u2(byte[] b, int off) {
+        return ((b[off] & 0xFF) << 8) | (b[off + 1] & 0xFF);
+    }
+
+    /** Utf8 区间是否为 SRG 成员名形态：^(func_|field_|m_|f_)\d+_ （与
+     * ForgeSrgRemapper.isSrgMemberName 的前缀集合一致 + 数字段 + 尾下划线，
+     * 比运行时判定更严——多出的数字段校验把 "f_x" 之类的普通串排除）。 */
+    private static boolean isSrgMemberNameUtf8(byte[] b, int off, int len) {
+        if (len < 4) {
+            return false; // 最短形态 "m_0_" = 4
+        }
+        char c0 = (char) (b[off] & 0xFF);
+        char c1 = (char) (b[off + 1] & 0xFF);
+        int skip;
+        if (c0 == 'f' && c1 == '_') {
+            skip = 2;
+        } else if (c0 == 'm' && c1 == '_') {
+            skip = 2;
+        } else if (c0 == 'f' && c1 == 'u' && len > 5
+                && b[off + 2] == 'n' && b[off + 3] == 'c' && b[off + 4] == '_') {
+            skip = 5;
+        } else if (c0 == 'f' && c1 == 'i' && len > 6
+                && b[off + 2] == 'e' && b[off + 3] == 'l'
+                && b[off + 4] == 'd' && b[off + 5] == '_') {
+            skip = 6;
+        } else {
+            return false;
+        }
+        int p = off + skip;
+        int end = off + len;
+        int digits = 0;
+        while (p < end && b[p] >= '0' && b[p] <= '9') {
+            p++;
+            digits++;
+        }
+        return digits > 0 && p < end && (b[p] & 0xFF) == '_';
     }
 
     /** Forge SRG 时代判定：mojmap 时代的 mod 引用 net.minecraft.* 类（内省可见），SRG 时代引用短 obf 名（不可见）。 */
@@ -1046,7 +1197,41 @@ public final class NexusKernel {
                 }
             }
         }
-        return Paths.get("").toAbsolutePath();
+        // R4-1：显式 home 缺席时的 cwd 回退不再是「cwd 即 home」，而是定位
+        // 模组实例根（cwd 自身或其祖先中第一个含 mods/ 或 plugins/ 的目录）。
+        return locateInstanceRoot(Paths.get("").toAbsolutePath());
+    }
+
+    /**
+     * R4-1 目录约定修正：cwd 回退时的实例根定位（仅此约定点，runProbes 语义不变）。
+     *
+     * <p>真实证据链（2027-01-01 真实 HMCL 客户端 8 次启动，crash1410）：
+     * 启动器版本隔离使 JVM cwd = {@code .minecraft/versions/<id>}，而模组位于实例根
+     * {@code .minecraft/mods}（HMCL 自身报告 game mod directory=
+     * {@code versions/<id>/mods} 为 nonexistent）。旧约定 home=cwd 使扫描面
+     * {@code versions/<id>/mods} 落空 → SCAN 0 项 →
+     * {@code NEXUS-ROUND-SUMMARY: total=0}。修复后：cwd 自身含 mods/plugins 时保持
+     * 原语义（隔离模组优先——同日 08:32 真实案例 versions/1.21.1/mods 内 Jade 被
+     * SCAN 命中）；否则向上（≤4 级）找第一个含 mods/ 或 plugins/ 的祖先作实例根
+     * （versions/&lt;id&gt; → .minecraft）。</p>
+     *
+     * <p>显式 -Dnexus.home / agent 参数路径不受影响（harness 精确 stage 语义，
+     * dual_end / run_round / modpack runner 均显式传 home）。找不到任何含
+     * mods/plugins 的祖先时保持旧行为返回 cwd。</p>
+     */
+    private static Path locateInstanceRoot(Path cwd) {
+        if (Files.isDirectory(cwd.resolve("mods"))
+                || Files.isDirectory(cwd.resolve("plugins"))) {
+            return cwd;
+        }
+        Path p = cwd.getParent();
+        for (int i = 0; i < 4 && p != null; i++, p = p.getParent()) {
+            if (Files.isDirectory(p.resolve("mods"))
+                    || Files.isDirectory(p.resolve("plugins"))) {
+                return p;
+            }
+        }
+        return cwd;
     }
 
     /**

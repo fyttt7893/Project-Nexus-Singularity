@@ -15,9 +15,12 @@ import nexus.runtime.BehaviorProbe;
  *   - getDX/getDY：快照差分（本次查询位置 - 上次查询位置，读后清零，
  *     对齐 LWJGL2 "delta since last call" 语义）；无宿主恒 0。
  *   - 事件面（next/getEventButton/getEventButtonState/getEventX/getEventY/
- *     getEventDX/getEventDY/getEventDWheel/getEventNanoseconds）：快照模型
- *     无排队事件——next() 恒 false（循环自然退出，绝不死循环或 NPE），
- *     getEventButton 恒 -1，getEvent*位置取当前快照。
+ *     getEventDX/getEventDY/getEventDWheel/getEventNanoseconds）：R4-10 起
+ *     走 GLFW 回调事件流（glfwSetMouseButtonCallback/glfwSetCursorPosCallback
+ *     → InputBridge 鼠标事件队列）——next() 按序出队，按钮事件携带按下时
+ *     光标位置（Y 左下原点翻转），移动事件给事件间差分；无回调能力 →
+ *     队列恒空，next() 恒 false（快照回退语义不变，循环自然退出，
+ *     绝不死循环或 NPE），getEventButton 恒 -1。
  *   - setGrabbed/setCursorPosition：转发 GLFW cursor mode / 位置（坐标按
  *     左下原点翻转后下发）；无宿主空转。
  */
@@ -42,9 +45,18 @@ public final class Mouse {
     private static boolean created;
     private static boolean grabbed;
 
+    /** 当前已出队事件（next()==true 后事件 getter 读它；队列空后置 null）。 */
+    private static InputBridge.Event currentEvent;
+
     /** 上次 getDX/getDY 查询位置（-1 = 尚无快照；读后清零语义的差分基准）。 */
     private static int lastDeltaX = -1;
     private static int lastDeltaY = -1;
+
+    /** 事件间差分基准（getEventDX/getEventDY；-1 = 尚无事件位置）。 */
+    private static int lastEventX = -1;
+    private static int lastEventY = -1;
+    private static int eventDX;
+    private static int eventDY;
 
     private Mouse() {
     }
@@ -53,11 +65,17 @@ public final class Mouse {
 
     public static void create() throws Exception {
         created = true;
-        System.out.println("[F12-Mouse] created (GLFW reflection bridge / headless)");
+        InputBridge.clearMouseEvents(); // LWJGL2 create 重置事件缓冲
+        currentEvent = null;
+        lastEventX = -1;
+        lastEventY = -1;
+        System.out.println("[F12-Mouse] created (GLFW callback bridge / headless)");
     }
 
     public static void destroy() {
         created = false;
+        InputBridge.releaseMouseCallbacks(); // 还原宿主原回调；下次 poll 重注册
+        currentEvent = null;
     }
 
     public static boolean isCreated() {
@@ -111,15 +129,33 @@ public final class Mouse {
         return 0;
     }
 
-    // ==================== 事件面（快照模型） ====================
+    // ==================== 事件面（GLFW 回调事件流，R4-10） ====================
 
     /**
-     * 事件轮询：快照模型下无排队事件，恒返回 false——调用方循环
-     * （while (Mouse.next())）首轮即自然退出，无死循环、无 NPE。
+     * 事件轮询：从 InputBridge 鼠标事件队列按序出队（glfwSetMouseButtonCallback/
+     * glfwSetCursorPosCallback 入队，按钮事件优先携带按下时位置）。移动/按钮
+     * 事件出队时刷新事件差分基准（getEventDX/getEventDY）。无回调能力（无宿主/
+     * 无窗口/宿主无回调面）→ 队列恒空，恒返回 false——调用方循环
+     * （while (Mouse.next())）首轮即自然退出，无死循环、无 NPE（快照回退语义不变）。
      */
     public static boolean next() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.next", "next()");
-        return false;
+        InputBridge.ensureEventCallbacks(); // 惰性注册（幂等；无宿主静默）
+        InputBridge.Event event = InputBridge.nextMouseEvent();
+        if (event == null) {
+            currentEvent = null;
+            return false;
+        }
+        currentEvent = event;
+        if (event.hasPos) {
+            int x = (int) event.x;
+            int y = InputBridge.toBottomOriginY(event.y, HEADLESS_HEIGHT / 2);
+            eventDX = lastEventX < 0 ? 0 : x - lastEventX;
+            eventDY = lastEventY < 0 ? 0 : y - lastEventY;
+            lastEventX = x;
+            lastEventY = y;
+        }
+        return true;
     }
 
     /** 状态快照更新（LWJGL2 poll 语义）：泵事件 + 刷新位置基准。 */
@@ -130,40 +166,54 @@ public final class Mouse {
         lastDeltaY = getY();
     }
 
-    /** 当前事件 X（无事件取当前位置快照——事件位置的最接近近似）。 */
+    /**
+     * 当前事件 X（事件携带位置用事件位置；否则当前光标快照——事件位置的最接近
+     * 近似，无事件安全缺省同 getX()）。
+     */
     public static int getEventX() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventX", "getEventX()");
-        return getX();
+        return currentEvent != null && currentEvent.hasPos ? (int) currentEvent.x : getX();
     }
 
-    /** 当前事件 Y（无事件取当前位置快照）。 */
+    /**
+     * 当前事件 Y（LWJGL2 左下原点：GLFW 顶部 Y 按窗口高翻转；事件携带位置用
+     * 事件位置，否则当前光标快照）。
+     */
     public static int getEventY() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventY", "getEventY()");
-        return getY();
+        if (currentEvent == null || !currentEvent.hasPos) {
+            return getY();
+        }
+        return InputBridge.toBottomOriginY(currentEvent.y, HEADLESS_HEIGHT / 2);
     }
 
-    /** 当前事件按钮（无事件安全缺省 -1——LWJGL2 语义：事件非按钮引起）。 */
+    /**
+     * 当前事件按钮（按钮事件给 GLFW 按钮码，即 LWJGL2 BUTTON0..N；移动事件 -1
+     * ——LWJGL2 语义：事件非按钮引起；无事件 -1）。
+     */
     public static int getEventButton() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventButton", "getEventButton()");
-        return -1;
+        return currentEvent != null && currentEvent.type == InputBridge.EVENT_BUTTON
+                ? currentEvent.button : -1;
     }
 
-    /** 当前事件按钮按下态（无事件安全缺省 false）。 */
+    /** 当前事件按钮按下态（GLFW_PRESS 为 true；移动事件/无事件 false）。 */
     public static boolean getEventButtonState() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventButtonState", "getEventButtonState()");
-        return false;
+        return currentEvent != null && currentEvent.type == InputBridge.EVENT_BUTTON
+                && currentEvent.action == InputBridge.GLFW_PRESS;
     }
 
-    /** 当前事件 X 位移（无事件安全缺省 0）。 */
+    /** 当前事件 X 位移（事件间差分；首个事件/无事件 0）。 */
     public static int getEventDX() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventDX", "getEventDX()");
-        return 0;
+        return currentEvent != null && currentEvent.hasPos ? eventDX : 0;
     }
 
-    /** 当前事件 Y 位移（无事件安全缺省 0）。 */
+    /** 当前事件 Y 位移（左下原点同向；事件间差分；首个事件/无事件 0）。 */
     public static int getEventDY() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventDY", "getEventDY()");
-        return 0;
+        return currentEvent != null && currentEvent.hasPos ? eventDY : 0;
     }
 
     public static int getEventDWHeel() {
@@ -171,16 +221,16 @@ public final class Mouse {
         return 0;
     }
 
-    /** 滚轮事件增量（无事件安全缺省 0）。 */
+    /** 滚轮事件增量（本轮未接 glfwSetScrollCallback，恒 0——见 REQUESTS）。 */
     public static int getEventDWheel() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventDWheel", "getEventDWheel()");
         return 0;
     }
 
-    /** 当前事件时间戳（无事件安全缺省 0）。 */
+    /** 当前事件时间戳（入队 System.nanoTime；无事件 0）。 */
     public static long getEventNanoseconds() {
         BehaviorProbe.record("org.lwjgl.input.Mouse.getEventNanoseconds", "getEventNanoseconds()");
-        return 0L;
+        return currentEvent != null ? currentEvent.nanoTime : 0L;
     }
 
     // ==================== 按钮元数据（真实 LWJGL2 命名面） ====================

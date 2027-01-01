@@ -60,6 +60,14 @@ import nexus.load.NexusClassLoader;
  * auto 败方 / 菜单 disableMixin / 目标级仲裁）禁用的配置直接跳过注册并打一行
  * {@code MIXIN-SKIP(<config>)} RESULT 日志，绝不进入 sponge transformer 会话。
  * 时序契约（boot 次序约束）见 {@link #addConfig} 方法注释。</p>
+ *
+ * <p>R4-9 第三方统一注册面（R3-10 REQUESTS 1 消账）：第三方 mod 的 mixin 配置
+ * 同样必须经 {@link #addConfig} 门禁注册——公开包装
+ * {@link #registerThirdPartyConfig(String)} 供 nexus.load
+ * {@code EntrypointInvoker}（mod 探测路径，配置资源经 mod 加载器可见）接线。
+ * 全仓无任何其他 {@code Mixins.addConfiguration} 直调点（R4-9 grep 实证）；
+ * fabric 宿主委托形态（MixinSupport.boot 未执行）由包装内 booted 判定自守，
+ * 绝不重复注册宿主 fabric-loader 自管的配置。</p>
  */
 public final class MixinSupport {
 
@@ -282,6 +290,53 @@ public final class MixinSupport {
         } catch (Throwable t) {
             NexusLogger.warn("mixin config registration failed: " + name + ": " + t);
         }
+    }
+
+    /**
+     * R4-9 第三方 mixin 配置统一注册面（R3-10 REQUESTS 1 落地；公开包装，跨包
+     * 接线点 {@code EntrypointInvoker.preloadMixinPlugins}）。
+     *
+     * <p>语义与门禁时序（第三方路径的真实序，与 {@link #addConfig} 注释的内核
+     * 分片序互补）：</p>
+     * <ul>
+     *   <li><b>统一收敛</b>：全仓无任何 {@code Mixins.addConfiguration} 直调
+     *       （R4-9 grep 实证）——第三方配置此前<b>不经注册</b>（仅
+     *       Guard.collect 分析面可见），本包装使其与内核分片同走
+     *       {@link #addConfig} 唯一注册点，MIXIN-SKIP 门禁（注册前
+     *       {@link MixinConflictGuard#isRegistrationBlocked} 判定）对第三方
+     *       同样生效：冲突败方（持久化 auto 败方 / 菜单 disableMixin / 本会话
+     *       仲裁败方）的配置真跳过注册；</li>
+     *   <li><b>时序优势</b>：mod 探测在 NexusKernel boot 扫描 + Guard.collect/
+     *       analyze + Handler.reconcile <b>之后</b>（后台探测线程晚于 boot 主线），
+     *       门禁对第三方同时可见<b>上一会话持久化决策与本会话首轮仲裁败方</b>
+     *       ——无内核分片的首轮陈旧态缺口；</li>
+     *   <li><b>资源可见性</b>：调用点处于 mod 探测上下文（TCCL = mod 隔离加载器），
+     *       NexusMixinService.getResourceAsStream 的宿主回退链可见 mod jar 内
+     *       配置 JSON——这是第三方配置唯一可真实 PREPARE 的注册时机；</li>
+     *   <li><b>fabric 宿主委托自守</b>：MixinSupport.boot 未执行（宿主自有
+     *       fabric-loader 管 Mixin，NexusKernel DELEGATED 分支）时不注册——
+     *       重复注册只会毒化宿主会话；打一行 MIXIN-TP-SKIP info 供对账。</li>
+ * </ul>
+     */
+    public static void registerThirdPartyConfig(String name) {
+        if (name == null || name.isEmpty()) {
+            return;
+        }
+        if (!booted) {
+            NexusLogger.info("MIXIN-TP-SKIP(" + name + "): mixin subsystem not booted"
+                    + " (fabric-host delegation) — third-party config left to host loader;");
+            return;
+        }
+        addConfig(name);
+    }
+
+    /**
+     * R4-9 自检专用：翻转 boot 标记以覆盖 registerThirdPartyConfig 的两个分支
+     * （自持 Mixin 面委托自守 / 门禁转发；纯 JVM selfTest 未走 boot()）。生产
+     * 禁调——boot 幂等面由本标记守卫，误置会绕过 fabric 委托判定。
+     */
+    static void markBootedForSelfTest(boolean value) {
+        booted = value;
     }
 
     /** R3-10：被冲突决策跳过注册的配置清单（报告/GUI 面，排序副本）。 */

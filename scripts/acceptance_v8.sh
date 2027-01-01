@@ -10,6 +10,12 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/gate_literals.sh"
 JDK="${JDK:-/home/z/my-project/jdk17/jdk-17.0.21.1+2}"
+# V9.6 R4 集成修复：硬编码 JDK 路径随沙箱回收失效（12:35 混沌 FATAL 根因）。
+if [ ! -x "$JDK/bin/java" ]; then
+  for __cand in "/home/z/my-project/tools/jdk21" /home/z/my-project/jdk* /usr/lib/jvm/*; do
+    if [ -x "${__cand%/}/bin/java" ]; then JDK="${__cand%/}"; break; fi
+  done
+fi
 JAVABIN="$JDK/bin/java"
 # R3-1：F12-GL-MATRIX 自检 main 的独立 JVM（服务端主链路仍用 $JAVABIN；
 # 自检按约定走 tools/jdk21，可用环境变量 JDK_GL 覆盖）

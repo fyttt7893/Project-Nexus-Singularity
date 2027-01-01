@@ -271,7 +271,10 @@ public final class ForgeKernel {
         }
     }
 
-    /** 读 @EventBusSubscriber 的 Bus 值（缺省 = 游戏总线）。 */
+    /** 读 @EventBusSubscriber 的 Bus 值（缺省 = 游戏总线）。
+     *  R4-5（R3-8 REQUEST #3）：NeoForge 1.20.5+ 顶级注解
+     *  {@code net.neoforged.fml.common.EventBusSubscriber} 的总线选择器是 bus()（单值），
+     *  与旧 Mod$EventBusSubscriber 的 value()（数组）形态不同——同步加分支。 */
     private boolean usesModBus(Class<?> clazz) {
         for (java.lang.annotation.Annotation a : clazz.getAnnotations()) {
             String name = a.annotationType().getName();
@@ -286,6 +289,14 @@ public final class ForgeKernel {
                     }
                 } catch (Exception ignored) {
                     // 注解形态差异：按缺省游戏总线
+                }
+            } else if (name.equals("net.neoforged.fml.common.EventBusSubscriber")) {
+                try {
+                    // 顶级形态：Bus bus() 单值（FORGE/GAME -> 游戏总线，MOD -> 生命周期总线）
+                    Method bus = a.annotationType().getMethod("bus");
+                    return "MOD".equals(bus.invoke(a).toString());
+                } catch (Exception ignored) {
+                    // 缺省 FORGE/GAME = 游戏总线
                 }
             }
         }

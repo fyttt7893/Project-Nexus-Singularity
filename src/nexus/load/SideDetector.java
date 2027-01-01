@@ -299,6 +299,10 @@ public final class SideDetector {
         if (annotationDescriptor.contains("net/minecraftforge/api/distmarker/OnlyIn")) {
             return annotationDescriptor.contains("CLIENT") ? Side.CLIENT : Side.SERVER;
         }
+        // R4-5（R3-8 REQUEST #3）：NeoForge 1.20.4+ 侧别注解迁移至 net.neoforged.api.distmarker
+        if (annotationDescriptor.contains("net/neoforged/api/distmarker/OnlyIn")) {
+            return annotationDescriptor.contains("CLIENT") ? Side.CLIENT : Side.SERVER;
+        }
         if (annotationDescriptor.contains("EnvType;") || annotationDescriptor.contains("Dist;")) {
             return annotationDescriptor.contains("CLIENT") ? Side.CLIENT : Side.SERVER;
         }

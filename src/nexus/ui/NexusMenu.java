@@ -86,6 +86,9 @@ public final class NexusMenu {
         String line = rawLine.trim();
         if (line.startsWith("nexus ")) {
             line = line.substring(6);
+        } else if (line.equals("nexus")) {
+            // R4-13：RCON/无斜杠形态的裸 "nexus"（旧实现落入 unknown，与菜单面不一致）
+            line = "";
         }
         if (line.isEmpty()) {
             return help();
@@ -109,7 +112,14 @@ public final class NexusMenu {
             case "mixin":
                 return mixinCommand(parts);
             case "channels":
-                return "channels: " + NexusChannels.snapshot();
+                // R4-13：旧实现直接 toString List<ChannelEntry>（输出对象地址非通道 id）
+                StringBuilder cs = new StringBuilder("channels: ");
+                for (NexusChannels.ChannelEntry e : NexusChannels.snapshot()) {
+                    cs.append('[').append(e.id).append(" side=").append(e.side)
+                            .append(" proto=").append(e.protocolVersion)
+                            .append(" owner=").append(e.owner).append("] ");
+                }
+                return cs.toString().trim();
             case "conflicts":
                 return "conflicts: " + nexus.conflict.ConflictResolver.pending().size()
                         + " pending, " + nexus.conflict.ConflictResolver.persistedSnapshot().size()

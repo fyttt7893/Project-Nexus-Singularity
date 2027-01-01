@@ -61,7 +61,14 @@ import nexus.core.NexusLogger;
  *     （create f_256750_ NSFE 实证路径），srg id 全局唯一故名称级解析无歧义。
  *   - 链懒加载缓存：同 (tsrg, mod 版 ProGuard, 宿主 ProGuard) 只构建一次
  *     （此前 remapForgeSrgForHost 对主 jar + 每个 JarJar 内嵌库各全量重建）。
+ * R4-3（SRG 缺口数据源 + L4 桥）：
+ *   - TSRG2 record 组件 accessor 的 tsrg 方法行（srg 名 = 组件 id，f_ 前缀；
+ *     mcp_config 1.18.2/1.19.2/1.20.1 分别 425/726/1076 行）自本版入方法键——
+ *     旧守卫整类丢弃是 R3-5 的 114 条 RESOLVER_FORM_MISS 根因；
+ *   - resolveMethod ⑤ 级回退 resolveRecordAccessor：方法行缺失/build 期宿主
+ *     未解的残余形态按组件 mojmap 名查宿主 record accessor（Java record 语义）。
  */
+
 public final class ForgeSrgRemapper {
 
     /** mod 字节码类引用 -> 宿主 obf internal（类链）。TSRG1 语料键 = SRG 类名
@@ -94,6 +101,10 @@ public final class ForgeSrgRemapper {
     public final Map<String, String> methodNameGlobal = new HashMap<>();
     /** R1-6：字段名称全局键（同 methodNameGlobal）。 */
     public final Map<String, String> fieldNameGlobal = new HashMap<>();
+    /** R4-3（L4 record-accessor 桥）：srg 字段名 -> mojmap 组件/字段名（tsrg 字段
+     * 行逆译，build 期入表，与宿主可解析性无关）。Java record 语义：组件名即
+     * accessor 方法名——mod 字节码以组件 id（f_ 前缀）调 accessor 时的回退解析源。 */
+    final Map<String, String> srgFieldToMojmap = new HashMap<>();
     /** R1-6：mod 命名空间类(internal /) -> mojmap internal（/）——mojmap 回退
      * 阶段的 owner/desc 翻译源（TSRG1: SRG 类名->mojmap；TSRG2: 恒等）。 */
     public final Map<String, String> modClassToMojmap = new HashMap<>();
@@ -325,7 +336,16 @@ public final class ForgeSrgRemapper {
                         // v6 修复：TSRG2（MCPConfig 1.19.2+）SRG 方法前缀是 m_（非 func_）——
                         // v5 前缀守卫导致 1.19.2+ 链 methods=0（create-1.20.1 f_256750_
                         // NoSuchFieldError 真实根因）。
-                        if (!srgName.startsWith("func_") && !srgName.startsWith("m_")) {
+                        // R4-3（L4 桥）：TSRG2 record 组件 accessor 的 tsrg 方法行 srg 名
+                        // = 组件 id（f_ 前缀，与字段行同 id；实测 mcp_config 1.18.2/
+                        // 1.19.2/1.20.1 joined.tsrg 分别 425/726/1076 行，如 1.18.2 行
+                        // "b ()Lyt; f_203868_ 203885" = TagKey.location()）。旧守卫
+                        // （func_/m_ only）整类丢弃 → R3-5 的 114 条 RESOLVER_FORM_MISS
+                        // （TagKey.f_203868_() 等）根因。TSRG1 无 record（Java 16+ 语义），
+                        // f_ 方法行仅 tsrg2 放行。
+                        if (!srgName.startsWith("func_") && !srgName.startsWith("m_")
+                                && !(tsrg2 && (srgName.startsWith("f_")
+                                || srgName.startsWith("field_")))) {
                             continue;
                         }
                         // 热修复 #9（Round 3 离线复算坐实）：tsrg 描述符含返回类型（"(F)V"），
@@ -379,6 +399,12 @@ public final class ForgeSrgRemapper {
                             continue;
                         }
                         String mojmapName = modMemberReverse.get(curMojmapOwner + "/" + first);
+                        // R4-3（L4 桥）：srg 字段名 -> mojmap 组件名表（record accessor
+                        // 回退解析源；与宿主可解析性无关，先行入表——client-only
+                        // hostMember 缺失的类同样需要组件名）。
+                        if (mojmapName != null) {
+                            out.srgFieldToMojmap.putIfAbsent(srgName, mojmapName);
+                        }
                         String hostMember = mojmapName == null ? null
                                 : hostMappings.memberToObf.get(ProguardMappings.memberKey(
                                         curMojmapOwner, mojmapName, ""));
@@ -581,7 +607,10 @@ public final class ForgeSrgRemapper {
      *    覆盖宿主 obf 形态的二遍扫描调用点与 desc 内嵌 obf 名的噪声形态）
      * ③ methodNameGlobal：srg 名（id 全局唯一——跨版本签名形变/desc 不可得兜底）
      * ④ mojmap 阶段：owner/desc 译 mojmap 后查宿主 ProGuard 成员表（覆盖
-     *    mod 字节码中已是 mojmap 形态的成员名） */
+     *    mod 字节码中已是 mojmap 形态的成员名）
+     * ⑤ R4-3 L4 record-accessor 桥：f_ 形方法名 + tsrg 字段行（组件）命中时按
+     *    组件 mojmap 名查宿主 record accessor（Java record 语义：组件名即
+     *    accessor 名）——覆盖方法行缺失/build 期宿主未解的残余形态 */
     public String resolveMethod(String owner, String name, String desc) {
         try {
             String d = desc == null ? "" : desc;
@@ -594,6 +623,9 @@ public final class ForgeSrgRemapper {
             }
             if (mapped == null) {
                 mapped = resolveViaMojmapMethod(owner, name, d);
+            }
+            if (mapped == null) {
+                mapped = resolveRecordAccessor(owner, name, d);
             }
             if (mapped == null && isSrgMemberName(name)) {
                 recordMiss("method", owner, name, desc);
@@ -647,6 +679,46 @@ public final class ForgeSrgRemapper {
         String argsMojmap = argsOnly(modDescToMojmap(desc));
         return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
                 mojmapOwner.replace('/', '.'), name, argsMojmap));
+    }
+
+    /** R4-3（L4 record-accessor 桥）：TSRG2 record 组件 accessor 的解析回退。
+     * mod 字节码以组件 id 调 accessor（Botania INVOKEVIRTUAL TagKey.f_203868_()
+     * 实证）；tsrg 对 record 组件同时有字段行（"b f_203868_"）与 accessor
+     * 方法行（"b ()Lyt; f_203868_"，1.18.2 实测在位）——方法行经 build 期方法键
+     * 直接命中（本修复的守卫放行）；此回退覆盖方法行缺失/build 期宿主未解的
+     * 残余形态：组件 mojmap 名即 accessor 方法名（Java record 语义），经宿主
+     * ProGuard 取 accessor obf 名；再退而以宿主 record 字段 obf 名为方法名
+     * （TagKey 双版勘验：1.20.1/1.21.1 location 字段与方法 obf 同名 b）。
+     * 严格 f_/field_ 前缀 + tsrg2 时代门控，对普通方法名零误伤。 */
+    private String resolveRecordAccessor(String owner, String name, String desc) {
+        if (hostMappingsRef == null || owner == null || !tsrg2Era) {
+            return null;
+        }
+        if (!(name.startsWith("f_") || name.startsWith("field_"))) {
+            return null;
+        }
+        String component = srgFieldToMojmap.get(name);
+        if (component == null) {
+            return null;
+        }
+        String mojmapOwner = modClassToMojmap.get(owner);
+        if (mojmapOwner == null) {
+            if (!owner.startsWith("net/minecraft/")) {
+                return null;
+            }
+            mojmapOwner = owner;
+        }
+        String ownerDot = mojmapOwner.replace('/', '.');
+        String argsMojmap = argsOnly(modDescToMojmap(desc));
+        // ① 宿主 record accessor 方法（组件名 = accessor 名，Java record 语义）
+        String hostMethod = hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
+                ownerDot, component, argsMojmap));
+        if (hostMethod != null) {
+            return hostMethod;
+        }
+        // ② R3-5 建议：宿主 record 字段 obf 名即 accessor 方法名（末级兜底）
+        return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
+                ownerDot, component, ""));
     }
 
     /** mojmap 回退阶段（字段）。 */

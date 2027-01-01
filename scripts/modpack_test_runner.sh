@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v9.7 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
+# modpack_test_runner.sh v9.8 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v9.8 变更（R4-6，SA-4.6）—— depscan 落地 + 清单盲区修复（R3-14 REQUESTS 落地）：
+#   * --depscan（REQUESTS#1）：清单落盘后、plan_slots 前自动跑 scripts/depscan.py
+#     （查找顺序：仓库 scripts/ → tools/ → /tmp/depscan.py）——依赖三清单（重复 modid /
+#     依赖缺失/版本冲突）+ beta 服 Mod 类引用闭环 → STAMPDIR/depscan.txt + depscan.json；
+#     缺失依赖标注「预期 FAILED：缺依赖」（沙箱单槽位真跑预期结果，非崩溃语义）；
+#     纯静态前置分析，恒不改变既有退出码（执行失败仅告警）；summary 注入两行计数。
+#   * expand_nested_packs 盲区修复（REQUESTS#2）：内层清点从 /mods/*.jar 扩到
+#     /mods/*.(jar|zip)（b174 有 14 件 zip 格式服 Mod）+ 递归收 plugins/*.jar（6 件
+#     Bukkit 插件）；server-core（org/bukkit/ 且 >5000 条目的 jar，如 174Bukkit.jar）
+#     显式排除不占槽位（内嵌 mod_* 仅作类基线）；mods/ 加载 shim（如
+#     Bukkit_1060_OverrideAPI）保持占位。幂等：重复运行输出到新时间戳目录，
+#     同目录重跑 extractall 覆盖语义不变。
 # v9.7 变更（R3-4，SA-3.4）—— gate_literals 接入 + 真并发 + F7 客户端模板（R2-13 REQUESTS 落地）：
 #   * gate_literals 接入（REQUESTS#1）：失败归纳字面量由内置 grep -F 改为
 #     source scripts/gate_literals.sh（SA-2.11 单一来源）——采用零容忍负面标记
@@ -35,6 +47,7 @@
 #
 # 用法：
 #   bash scripts/modpack_test_runner.sh --dry-run                         # 全量占位排队（0 JVM）
+#   bash scripts/modpack_test_runner.sh --dry-run --depscan             # 全量占位 + 依赖三清单静态扫描
 #   bash scripts/modpack_test_runner.sh --dry-run --wave 2 --limit 3     # 选择过滤预览
 #   bash scripts/modpack_test_runner.sh --limit 4 -j 2                    # 真跑 4 槽 2 并发（JVM 级单模组探测）
 #   bash scripts/modpack_test_runner.sh --verify-cmd '<F7 template>' 1.20.4 # 完整模板见「验证入口」节（F7 完整示例）
@@ -65,6 +78,9 @@ VOL_DIR=""
 LIMIT=0                # --limit N：只执行前 N 个选中槽位（0=不限）
 WAVE_ONLY=0            # --wave W：只执行第 W 波（0=不限；wave 基于全量清单的 -j 排布）
 SLOT_TIMEOUT=300       # --slot-timeout S：单槽位验证命令秒数（0=不限；超时 TERM→KILL→124）
+DEPSCAN=0              # --depscan：清单落盘后跑依赖三清单静态扫描（R4-6；恒不改退出码）
+DEPSCAN_LINE1=""       # summary 注入：depscan 计数行 1（三清单 total）
+DEPSCAN_LINE2=""       # summary 注入：depscan 计数行 2（重复/冲突 total）
 JAVABIN=""             # {JAVA} 占位符（JDK env → /home/z/my-project/tools/jdk21 → /home/z/my-project/jdk21）
 NEXUS_HOME=""         # {NEXUS_HOME} 仓库根（dist/nexus-loader.jar 与 dist/lib/ 所在）
 LOADER_JAR=""         # {LOADER} dist/nexus-loader.jar
@@ -108,6 +124,7 @@ parse_args() {
       --out)         [ $# -ge 2 ] || die "--out 需要参数"; WORKBASE="$2"; shift ;;
       --verify-cmd)  [ $# -ge 2 ] || die "--verify-cmd 需要参数"; VERIFY_CMD="$2"; shift ;;
       --limit)      [ $# -ge 2 ] || die "--limit 需要参数"; LIMIT="$2"; shift ;;
+      --depscan)     DEPSCAN=1 ;;
       --wave)       [ $# -ge 2 ] || die "--wave 需要参数"; WAVE_ONLY="$2"; shift ;;
       --slot-timeout) [ $# -ge 2 ] || die "--slot-timeout 需要参数"; SLOT_TIMEOUT="$2"; shift ;;
       --keep-merged)  KEEP_MERGED=1 ;;
@@ -322,9 +339,17 @@ finalize_manifest() {
   done < <(LC_ALL=C sort -t, -k4,4 -k1,1 "$tmp")
 }
 
-# 嵌套整合包展开：7z 解包出的顶层 zip（如 Beta 1.7.4 整合包）内含 mods/*.jar，
-# 展开到 <stamp>/extracted/__nested__/<包名>/ 并把内层 mods jar 记入清单（原 zip 不再作为槽位）。
-# 仅展开 source=modpack.7z 的 zip；无内层 mods jar 的 zip（如 MITE/BTW 松散类分布）保持整体 1 槽位。
+# 嵌套整合包展开：7z 解包出的顶层 zip（如 Beta 1.7.4 整合包）内含 mods/*.(jar|zip) 或
+# plugins/*.jar，展开到 <stamp>/extracted/__nested__/<包名>/ 并把内层 mod 记入清单（原 zip
+# 不再作为槽位）。
+# v9.8（R4-6，R3-14 REQUESTS#2 盲区修复）：
+#   * /mods/ 清点从 *.jar 扩到 *.(jar|zip)（b174：14 件 zip 格式服 Mod 盲区）；
+#   * 递归收 plugins/*.jar（b174：6 件 Bukkit 插件，数据目录只含 yml/properties 无 jar）；
+#   * server-core 排除：org/bukkit/ 且 >5000 条目的 jar（174Bukkit.jar 型修改版 CraftBukkit
+#     核心）显式不占槽位（内嵌 mod_* 仅作 depscan 类基线）；mods/ 加载 shim
+#     （Bukkit_1060_OverrideAPI 等）保持占位；
+#   * 仅展开 source=modpack.7z 的 zip；无内层 mods/plugins 文件的 zip（如 MITE/BTW 松散类
+#     分布）保持整体 1 槽位。
 expand_nested_packs() {
   local tmp="$1"
   if [ "$NESTED_PACKS" -ne 1 ]; then
@@ -348,6 +373,15 @@ def sha8(p):
             h.update(chunk)
     return h.hexdigest()[:8]
 
+def is_server_core(p):
+    """org/bukkit/ 且 >5000 条目的 jar = 修改版 CraftBukkit 核心（类基线，非模组槽位）。"""
+    try:
+        with zipfile.ZipFile(p) as z:
+            names = z.namelist()
+            return "org/bukkit/" in names and len(names) > 5000
+    except Exception:
+        return False
+
 for line in lines:
     parts = line.split(",")
     if len(parts) < 6:
@@ -360,13 +394,15 @@ for line in lines:
             names = z.namelist()
     except Exception as e:
         print("[WARN] 嵌套包读取失败 %s: %s" % (name, e)); kept.append(line); continue
-    mods_jars = []
+    inner = []  # zip 内路径（mods/*.jar|*.zip + plugins/*.jar 递归）
     for n in names:
         nj = n.replace("\\", "/").lower()
-        if nj.endswith(".jar") and ("/mods/" in nj or nj.startswith("mods/")):
-            mods_jars.append(n)
-    if not mods_jars:
-        kept.append(line); continue          # 无内层 mods jar → 整包保持 1 槽位
+        if nj.endswith((".jar", ".zip")) and ("/mods/" in nj or nj.startswith("mods/")):
+            inner.append(n)
+        elif nj.endswith(".jar") and ("/plugins/" in nj or nj.startswith("plugins/")):
+            inner.append(n)
+    if not inner:
+        kept.append(line); continue          # 无内层 mods/plugins 文件 → 整包保持 1 槽位
     dest = os.path.join(nested_root, os.path.splitext(name)[0])
     try:
         os.makedirs(dest, exist_ok=True)
@@ -375,21 +411,72 @@ for line in lines:
     except Exception as e:
         print("[WARN] 嵌套包解包失败 %s: %s" % (name, e)); kept.append(line); continue
     n_exp += 1
-    print("[INFO] 嵌套整合包展开: %s → %d 个内层 mods jar" % (name, len(mods_jars)))
-    for j in sorted(mods_jars):
+    n_pack, n_skip_core = 0, 0
+    for j in sorted(inner):
         b = os.path.basename(j)
         if b.lower().startswith(SKIP_PAT):
             continue
         full = os.path.join(dest, j)
+        if is_server_core(full):
+            n_skip_core += 1
+            print("[INFO] server-core 排除（不占槽位）: %s" % b)
+            continue
         try:
-            appended.append("%s,%d,%s,modpack.7z,jar,%s" % (b, os.path.getsize(full), sha8(full), full))
+            k = "zip" if j.lower().endswith(".zip") else "jar"
+            appended.append("%s,%d,%s,modpack.7z,%s,%s"
+                            % (b, os.path.getsize(full), sha8(full), k, full))
+            n_pack += 1
         except OSError:
             pass
+    print("[INFO] 嵌套整合包展开: %s → %d 个内层 mod 文件入清单（mods jar/zip + plugins jar；server-core 排除 %d）"
+          % (name, n_pack, n_skip_core))
 
 with open(tmp, "w", encoding="utf-8") as f:
     f.write("\n".join(kept + appended) + "\n")
-print("[INFO] 嵌套展开完成: %d 个整合包, %d 个内层 mods jar 入清单" % (n_exp, len(appended)))
+print("[INFO] 嵌套展开完成: %d 个整合包, %d 个内层 mod 文件入清单" % (n_exp, len(appended)))
 PY
+}
+
+# depscan 前置分析（R4-6，R3-14 REQUESTS#1 落地）：清单落盘后、plan_slots 前跑
+# scripts/depscan.py（查找顺序：仓库 scripts/ → tools/ → /tmp/depscan.py）——依赖三清单
+# + beta 服 Mod 类引用闭环；缺失依赖标注「预期 FAILED：缺依赖」。纯静态扫描（0 JVM），
+# 恒不改变既有退出码（depscan 执行失败仅告警）；summary 注入两行计数（DEPSCAN_LINE1/2）。
+depscan_manifest() {
+  local py sc root
+  py="$(command -v python3)" || { warn "--depscan 跳过（无 python3）"; return 0; }
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+  sc="$root/scripts/depscan.py"
+  [ -f "$sc" ] || sc="$root/tools/depscan.py"
+  [ -f "$sc" ] || sc="/tmp/depscan.py"
+  [ -f "$sc" ] || { warn "--depscan 跳过（depscan.py 不存在）"; return 0; }
+  log "depscan（依赖三清单 + beta 类引用闭环）: $sc --extra-root $STAMPDIR/extracted/__nested__"
+  if "$py" "$sc" --manifest "$MANIFEST_CSV" --top 20 \
+        --extra-root "$STAMPDIR/extracted/__nested__" \
+        --json "$STAMPDIR/depscan.json" > "$STAMPDIR/depscan.txt" 2>&1; then
+    log "depscan 报告 → $STAMPDIR/depscan.txt + depscan.json"
+  else
+    err "depscan 执行失败（仅告警，不中断测试）"
+    return 0
+  fi
+  # summary 计数行（depscan.json 缺失/损坏 → 留空不注入，恒不失败）
+  local line
+  line="$("$py" - "$STAMPDIR/depscan.json" 2>/dev/null <<'PY2' || true
+import json, sys
+try:
+    r = json.load(open(sys.argv[1]))
+    print("missing_deps=%d beta_class_refs_missing=%d expected_failed_missing_dep=%d"
+          % (r.get("missing_deps_total", 0), r.get("beta_class_refs_missing_total", 0),
+             r.get("expected_failed_missing_dep_total", 0)))
+    print("duplicate_modids=%d version_conflicts=%d class_conflicts=%d"
+          % (r.get("duplicate_modids_total", 0), r.get("version_conflicts_total", 0),
+             r.get("class_conflicts_total", 0)))
+except Exception:
+    pass
+PY2
+)"
+  [ -n "$line" ] || return 0
+  DEPSCAN_LINE1="$(printf '%s\n' "$line" | sed -n '1p')"
+  DEPSCAN_LINE2="$(printf '%s\n' "$line" | sed -n '2p')"
 }
 
 human_size() { numfmt --to=iec --suffix=B "$1" 2>/dev/null || echo "${1}B"; }
@@ -969,7 +1056,7 @@ PY
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v9.7 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v9.8 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
 
@@ -1026,6 +1113,11 @@ main() {
   rm -f "$tmp_manifest"
   log "清单: ${#MANIFEST_ROWS[@]} 个模组条目, ${#DUP_ROWS[@]} 个 sha8 重复项 → $MANIFEST_CSV"
 
+  # ---- depscan 前置分析（R4-6，R3-14 REQUESTS#1 落地）：纯静态扫描，恒不改变退出码
+  if [ "$DEPSCAN" -eq 1 ]; then
+    depscan_manifest
+  fi
+
   if [ "${#MANIFEST_ROWS[@]}" -eq 0 ]; then
     err "清单为空（无可用输入）。分卷模式需 7z/py7zr；或提供 --mods-dir <已解包目录>。"
     [ -n "$MODS_DIR" ] || print_degraded_notice
@@ -1074,6 +1166,10 @@ main() {
       "$( [ $volume_ok -eq 1 ] && echo extracted || echo not-extracted )" "${MODS_DIR:-none}"
     printf 'manifest_entries=%d duplicates=%d slots=%d waves=%d\n' \
       "${#MANIFEST_ROWS[@]}" "${#DUP_ROWS[@]}" "$SLOT_COUNT" "$(( (SLOT_COUNT + JOBS - 1) / JOBS ))"
+    if [ -n "$DEPSCAN_LINE1" ]; then
+      printf 'depscan: %s\n' "$DEPSCAN_LINE1"
+      printf 'depscan: %s\n' "$DEPSCAN_LINE2"
+    fi
     if [ "$DRY_RUN" -eq 1 ]; then
       printf 'dry_run_jvm_started=0（本轮基础设施建设；真实测试由主代理统一调度）\n'
     else

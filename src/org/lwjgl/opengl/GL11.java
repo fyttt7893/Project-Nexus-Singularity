@@ -897,4 +897,492 @@ public class GL11 implements LWJGL2Shim {
     public static void glGetFloat(int pname, FloatBuffer params) {
         GL11Bridge.glGetFloat(pname, params);
     }
+
+    // ==================== R4-11 扩面：模板面（GAP #1）====================
+
+    public static void glStencilOp(int sfail, int dpfail, int dppass) {
+        GL11Bridge.glStencilOp(sfail, dpfail, dppass);
+    }
+
+    public static void glStencilFunc(int func, int ref, int mask) {
+        GL11Bridge.glStencilFunc(func, ref, mask);
+    }
+
+    public static void glStencilMask(int mask) {
+        GL11Bridge.glStencilMask(mask);
+    }
+
+    // ==================== R4-11 扩面：glRect 族（GAP #2）====================
+
+    public static void glRectd(double x1, double y1, double x2, double y2) {
+        GL11Bridge.glRectd(x1, y1, x2, y2);
+    }
+
+    public static void glRectf(float x1, float y1, float x2, float y2) {
+        GL11Bridge.glRectf(x1, y1, x2, y2);
+    }
+
+    public static void glRecti(int x1, int y1, int x2, int y2) {
+        GL11Bridge.glRecti(x1, y1, x2, y2);
+    }
+
+    public static void glRects(short x1, short y1, short x2, short y2) {
+        GL11Bridge.glRects(x1, y1, x2, y2);
+    }
+
+    public static void glRectd(DoubleBuffer buffer) {
+        GL11Bridge.glRectd(buffer);
+    }
+
+    public static void glRectf(FloatBuffer buffer) {
+        GL11Bridge.glRectf(buffer);
+    }
+
+    public static void glRecti(IntBuffer buffer) {
+        GL11Bridge.glRecti(buffer);
+    }
+
+    public static void glRects(ShortBuffer buffer) {
+        GL11Bridge.glRects(buffer);
+    }
+
+    // ==================== R4-11 扩面：法线详面（GAP #3）====================
+
+    public static void glNormal3b(byte nx, byte ny, byte nz) {
+        GL11Bridge.glNormal3b(nx, ny, nz);
+    }
+
+    public static void glNormal3s(short nx, short ny, short nz) {
+        GL11Bridge.glNormal3s(nx, ny, nz);
+    }
+
+    public static void glNormal3i(int nx, int ny, int nz) {
+        GL11Bridge.glNormal3i(nx, ny, nz);
+    }
+
+    // ==================== R4-11 扩面：光栅定位详面（GAP #4）====================
+
+    public static void glRasterPos2d(double x, double y) {
+        GL11Bridge.glRasterPos2d(x, y);
+    }
+
+    public static void glRasterPos2s(short x, short y) {
+        GL11Bridge.glRasterPos2s(x, y);
+    }
+
+    public static void glRasterPos3d(double x, double y, double z) {
+        GL11Bridge.glRasterPos3d(x, y, z);
+    }
+
+    public static void glRasterPos3f(float x, float y, float z) {
+        GL11Bridge.glRasterPos3f(x, y, z);
+    }
+
+    public static void glRasterPos3i(int x, int y, int z) {
+        GL11Bridge.glRasterPos3i(x, y, z);
+    }
+
+    public static void glRasterPos3s(short x, short y, short z) {
+        GL11Bridge.glRasterPos3s(x, y, z);
+    }
+
+    public static void glRasterPos4d(double x, double y, double z, double w) {
+        GL11Bridge.glRasterPos4d(x, y, z, w);
+    }
+
+    public static void glRasterPos4f(float x, float y, float z, float w) {
+        GL11Bridge.glRasterPos4f(x, y, z, w);
+    }
+
+    public static void glRasterPos4i(int x, int y, int z, int w) {
+        GL11Bridge.glRasterPos4i(x, y, z, w);
+    }
+
+    public static void glRasterPos4s(short x, short y, short z, short w) {
+        GL11Bridge.glRasterPos4s(x, y, z, w);
+    }
+
+    // ==================== R4-11 扩面：纹理坐标详面（GAP #5）====================
+
+    public static void glTexCoord1d(double s) {
+        GL11Bridge.glTexCoord1d(s);
+    }
+
+    public static void glTexCoord1f(float s) {
+        GL11Bridge.glTexCoord1f(s);
+    }
+
+    public static void glTexCoord1i(int s) {
+        GL11Bridge.glTexCoord1i(s);
+    }
+
+    public static void glTexCoord1s(short s) {
+        GL11Bridge.glTexCoord1s(s);
+    }
+
+    public static void glTexCoord2i(int s, int t) {
+        GL11Bridge.glTexCoord2i(s, t);
+    }
+
+    public static void glTexCoord2s(short s, short t) {
+        GL11Bridge.glTexCoord2s(s, t);
+    }
+
+    public static void glTexCoord3d(double s, double t, double r) {
+        GL11Bridge.glTexCoord3d(s, t, r);
+    }
+
+    public static void glTexCoord3i(int s, int t, int r) {
+        GL11Bridge.glTexCoord3i(s, t, r);
+    }
+
+    public static void glTexCoord3s(short s, short t, short r) {
+        GL11Bridge.glTexCoord3s(s, t, r);
+    }
+
+    public static void glTexCoord4d(double s, double t, double r, double q) {
+        GL11Bridge.glTexCoord4d(s, t, r, q);
+    }
+
+    public static void glTexCoord4i(int s, int t, int r, int q) {
+        GL11Bridge.glTexCoord4i(s, t, r, q);
+    }
+
+    public static void glTexCoord4s(short s, short t, short r, short q) {
+        GL11Bridge.glTexCoord4s(s, t, r, q);
+    }
+
+    // ==================== R4-11 扩面：双精度矩阵族（GAP #6）====================
+
+    public static void glRotated(double angle, double x, double y, double z) {
+        GL11Bridge.glRotated(angle, x, y, z);
+    }
+
+    public static void glScaled(double x, double y, double z) {
+        GL11Bridge.glScaled(x, y, z);
+    }
+
+    public static void glTranslated(double x, double y, double z) {
+        GL11Bridge.glTranslated(x, y, z);
+    }
+
+    public static void glLoadMatrixd(DoubleBuffer m) {
+        GL11Bridge.glLoadMatrixd(m);
+    }
+
+    public static void glMultMatrixd(DoubleBuffer m) {
+        GL11Bridge.glMultMatrixd(m);
+    }
+
+    // ==================== R4-11 扩面：纹理参数补面（GAP #7）====================
+
+    public static void glTexParameterf(int target, int pname, float param) {
+        GL11Bridge.glTexParameterf(target, pname, param);
+    }
+
+    public static void glTexParameter(int target, int pname, FloatBuffer params) {
+        GL11Bridge.glTexParameter(target, pname, params);
+    }
+
+    // ==================== R4-11 扩面：纹理坐标生成族（GAP #8）====================
+
+    public static void glTexGeni(int coord, int pname, int param) {
+        GL11Bridge.glTexGeni(coord, pname, param);
+    }
+
+    public static void glTexGenf(int coord, int pname, float param) {
+        GL11Bridge.glTexGenf(coord, pname, param);
+    }
+
+    public static void glTexGen(int coord, int pname, FloatBuffer params) {
+        GL11Bridge.glTexGen(coord, pname, params);
+    }
+
+    public static void glTexGen(int coord, int pname, IntBuffer params) {
+        GL11Bridge.glTexGen(coord, pname, params);
+    }
+
+    // ==================== R4-11 扩面：逐元/像素复制/交叉数组（GAP #9）====================
+
+    public static void glLogicOp(int opcode) {
+        GL11Bridge.glLogicOp(opcode);
+    }
+
+    public static void glCopyPixels(int x, int y, int width, int height, int type) {
+        GL11Bridge.glCopyPixels(x, y, width, height, type);
+    }
+
+    public static void glArrayElement(int i) {
+        GL11Bridge.glArrayElement(i);
+    }
+
+    public static void glInterleavedArrays(int format, int stride, FloatBuffer pointer) {
+        GL11Bridge.glInterleavedArrays(format, stride, pointer);
+    }
+
+    public static void glInterleavedArrays(int format, int stride, ByteBuffer pointer) {
+        GL11Bridge.glInterleavedArrays(format, stride, pointer);
+    }
+
+    // ==================== R4-11 扩面：求值器族（GAP #10，GLU NURBS 旧路径）====================
+
+    public static void glMap1d(int target, double u1, double u2, int stride, int order,
+                               DoubleBuffer points) {
+        GL11Bridge.glMap1d(target, u1, u2, stride, order, points);
+    }
+
+    public static void glMap1f(int target, float u1, float u2, int stride, int order,
+                               FloatBuffer points) {
+        GL11Bridge.glMap1f(target, u1, u2, stride, order, points);
+    }
+
+    public static void glMap2d(int target, double u1, double u2, int ustride, int uorder,
+                               double v1, double v2, int vstride, int vorder,
+                               DoubleBuffer points) {
+        GL11Bridge.glMap2d(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points);
+    }
+
+    public static void glMap2f(int target, float u1, float u2, int ustride, int uorder,
+                               float v1, float v2, int vstride, int vorder,
+                               FloatBuffer points) {
+        GL11Bridge.glMap2f(target, u1, u2, ustride, uorder, v1, v2, vstride, vorder, points);
+    }
+
+    public static void glEvalCoord1d(double u) {
+        GL11Bridge.glEvalCoord1d(u);
+    }
+
+    public static void glEvalCoord1f(float u) {
+        GL11Bridge.glEvalCoord1f(u);
+    }
+
+    public static void glEvalCoord2d(double u, double v) {
+        GL11Bridge.glEvalCoord2d(u, v);
+    }
+
+    public static void glEvalCoord2f(float u, float v) {
+        GL11Bridge.glEvalCoord2f(u, v);
+    }
+
+    public static void glMapGrid1d(int un, double u1, double u2) {
+        GL11Bridge.glMapGrid1d(un, u1, u2);
+    }
+
+    public static void glMapGrid1f(int un, float u1, float u2) {
+        GL11Bridge.glMapGrid1f(un, u1, u2);
+    }
+
+    public static void glMapGrid2d(int un, double u1, double u2, int vn, double v1, double v2) {
+        GL11Bridge.glMapGrid2d(un, u1, u2, vn, v1, v2);
+    }
+
+    public static void glMapGrid2f(int un, float u1, float u2, int vn, float v1, float v2) {
+        GL11Bridge.glMapGrid2f(un, u1, u2, vn, v1, v2);
+    }
+
+    // ==================== R4-11 扩面：拾取名族（GAP #11，GL_SELECT 旧拾取路径）====================
+
+    public static int glRenderMode(int mode) {
+        return GL11Bridge.glRenderMode(mode);
+    }
+
+    public static void glSelectBuffer(IntBuffer buffer) {
+        GL11Bridge.glSelectBuffer(buffer);
+    }
+
+    public static void glInitNames() {
+        GL11Bridge.glInitNames();
+    }
+
+    public static void glLoadName(int name) {
+        GL11Bridge.glLoadName(name);
+    }
+
+    public static void glPushName(int name) {
+        GL11Bridge.glPushName(name);
+    }
+
+    public static void glPopName() {
+        GL11Bridge.glPopName();
+    }
+
+    public static void glFeedbackBuffer(int type, FloatBuffer buffer) {
+        GL11Bridge.glFeedbackBuffer(type, buffer);
+    }
+
+    public static void glPassThrough(float token) {
+        GL11Bridge.glPassThrough(token);
+    }
+
+    // ==================== R4-11 扩面：状态查询补面（GAP #12）====================
+
+    public static void glGetBoolean(int pname, ByteBuffer params) {
+        GL11Bridge.glGetBoolean(pname, params);
+    }
+
+    public static void glGetDouble(int pname, DoubleBuffer params) {
+        GL11Bridge.glGetDouble(pname, params);
+    }
+
+    public static void glGetClipPlane(int plane, DoubleBuffer equation) {
+        GL11Bridge.glGetClipPlane(plane, equation);
+    }
+
+    // ==================== R4-11 扩面：像素传输族（GAP #13）====================
+
+    public static void glPixelTransferf(int pname, float param) {
+        GL11Bridge.glPixelTransferf(pname, param);
+    }
+
+    public static void glPixelTransferi(int pname, int param) {
+        GL11Bridge.glPixelTransferi(pname, param);
+    }
+
+    public static void glPixelZoom(float xfactor, float yfactor) {
+        GL11Bridge.glPixelZoom(xfactor, yfactor);
+    }
+
+    public static void glPixelMap(int map, FloatBuffer values) {
+        GL11Bridge.glPixelMap(map, values);
+    }
+
+    public static void glPixelMap(int map, IntBuffer values) {
+        GL11Bridge.glPixelMap(map, values);
+    }
+
+    public static void glPixelMap(int map, ShortBuffer values) {
+        GL11Bridge.glPixelMap(map, values);
+    }
+
+    // ==================== R4-11 扩面：边缘/索引时代族（GAP #14）====================
+
+    public static void glEdgeFlag(boolean flag) {
+        GL11Bridge.glEdgeFlag(flag);
+    }
+
+    public static void glIndexMask(int mask) {
+        GL11Bridge.glIndexMask(mask);
+    }
+
+    public static void glIndexd(double c) {
+        GL11Bridge.glIndexd(c);
+    }
+
+    public static void glIndexf(float c) {
+        GL11Bridge.glIndexf(c);
+    }
+
+    public static void glIndexi(int c) {
+        GL11Bridge.glIndexi(c);
+    }
+
+    public static void glIndexs(short c) {
+        GL11Bridge.glIndexs(c);
+    }
+
+    public static void glClearIndex(float c) {
+        GL11Bridge.glClearIndex(c);
+    }
+
+    public static void glAccum(int op, float value) {
+        GL11Bridge.glAccum(op, value);
+    }
+
+    // ==================== R4-11 扩面：缓冲变体族（GAP #15）====================
+
+    public static void glDrawElements(int mode, int count, int type, ShortBuffer indices) {
+        GL11Bridge.glDrawElements(mode, count, type, indices);
+    }
+
+    public static void glDrawElements(int mode, int count, int type, IntBuffer indices) {
+        GL11Bridge.glDrawElements(mode, count, type, indices);
+    }
+
+    public static void glDrawElements(int mode, int count, int type, FloatBuffer indices) {
+        GL11Bridge.glDrawElements(mode, count, type, indices);
+    }
+
+    public static void glReadPixels(int x, int y, int width, int height, int format, int type,
+                                    IntBuffer pixels) {
+        GL11Bridge.glReadPixels(x, y, width, height, format, type, pixels);
+    }
+
+    public static void glReadPixels(int x, int y, int width, int height, int format, int type,
+                                    ShortBuffer pixels) {
+        GL11Bridge.glReadPixels(x, y, width, height, format, type, pixels);
+    }
+
+    public static void glReadPixels(int x, int y, int width, int height, int format, int type,
+                                    FloatBuffer pixels) {
+        GL11Bridge.glReadPixels(x, y, width, height, format, type, pixels);
+    }
+
+    public static void glReadPixels(int x, int y, int width, int height, int format, int type,
+                                    DoubleBuffer pixels) {
+        GL11Bridge.glReadPixels(x, y, width, height, format, type, pixels);
+    }
+
+    public static void glGetTexImage(int target, int level, int format, int type,
+                                     IntBuffer pixels) {
+        GL11Bridge.glGetTexImage(target, level, format, type, pixels);
+    }
+
+    public static void glGetTexImage(int target, int level, int format, int type,
+                                     ShortBuffer pixels) {
+        GL11Bridge.glGetTexImage(target, level, format, type, pixels);
+    }
+
+    public static void glGetTexImage(int target, int level, int format, int type,
+                                     FloatBuffer pixels) {
+        GL11Bridge.glGetTexImage(target, level, format, type, pixels);
+    }
+
+    public static void glGetTexImage(int target, int level, int format, int type,
+                                     DoubleBuffer pixels) {
+        GL11Bridge.glGetTexImage(target, level, format, type, pixels);
+    }
+
+    public static void glVertex2s(short x, short y) {
+        GL11Bridge.glVertex2s(x, y);
+    }
+
+    public static void glVertex3s(short x, short y, short z) {
+        GL11Bridge.glVertex3s(x, y, z);
+    }
+
+    public static void glVertex4s(short x, short y, short z, short w) {
+        GL11Bridge.glVertex4s(x, y, z, w);
+    }
+
+    public static void glColor3b(byte red, byte green, byte blue) {
+        GL11Bridge.glColor3b(red, green, blue);
+    }
+
+    public static void glColor3s(short red, short green, short blue) {
+        GL11Bridge.glColor3s(red, green, blue);
+    }
+
+    public static void glColor3ui(int red, int green, int blue) {
+        GL11Bridge.glColor3ui(red, green, blue);
+    }
+
+    public static void glColor3us(short red, short green, short blue) {
+        GL11Bridge.glColor3us(red, green, blue);
+    }
+
+    public static void glColor4b(byte red, byte green, byte blue, byte alpha) {
+        GL11Bridge.glColor4b(red, green, blue, alpha);
+    }
+
+    public static void glColor4s(short red, short green, short blue, short alpha) {
+        GL11Bridge.glColor4s(red, green, blue, alpha);
+    }
+
+    public static void glColor4ui(int red, int green, int blue, int alpha) {
+        GL11Bridge.glColor4ui(red, green, blue, alpha);
+    }
+
+    public static void glColor4us(short red, short green, short blue, short alpha) {
+        GL11Bridge.glColor4us(red, green, blue, alpha);
+    }
 }

@@ -12,9 +12,11 @@ import nexus.runtime.BehaviorProbe;
  *   - isKeyDown(int)：LWJGL2 键码 → GLFW 键码映射后转发宿主 glfwGetKey；
  *     无宿主/无窗口恒 false + 一次性 F12-INPUT-DEGRADE 日志（静默降级）。
  *   - 事件轮询面（next/getEventKey/getEventKeyState/getEventCharacter/
- *     getEventNanoseconds/isRepeatEvent）：快照模型——宿主侧无回调面时
- *     next() 恒 false（无事件），调用方 while 循环自然退出，绝不死循环
- *     或 NPE；getEvent* 返回安全缺省（KEY_NONE/false/CHAR_NONE/0）。
+ *     getEventNanoseconds/isRepeatEvent）：R4-10 起走 GLFW 回调事件流
+ *     （glfwSetKeyCallback → InputBridge 键盘事件队列）——next() 按序出队，
+ *     事件面返回真实值（LWJGL2 EventKey/press/repeat/char 语义）；
+ *     无宿主/宿主无回调面 → 队列恒空，next() 恒 false（快照回退语义不变，
+ *     调用方 while 循环首轮自然退出，绝不死循环或 NPE）。
  *   - 键码常量 = 真实 LWJGL2 键码表（与 LWJGL 官方 master
  *     org.lwjgl.input.Keyboard 逐键核对一致，见 progress/round_3_agent_13.md）。
  */
@@ -169,6 +171,9 @@ public final class Keyboard {
     private static boolean created;
     private static boolean repeatEventsEnabled;
 
+    /** 当前已出队事件（next()==true 后事件 getter 读它；队列空后置 null）。 */
+    private static InputBridge.Event currentEvent;
+
     private Keyboard() {
     }
 
@@ -176,11 +181,15 @@ public final class Keyboard {
 
     public static void create() throws Exception {
         created = true;
-        System.out.println("[F12-Keyboard] created (GLFW reflection bridge / headless)");
+        InputBridge.clearKeyboardEvents(); // LWJGL2 create 重置事件缓冲
+        currentEvent = null;
+        System.out.println("[F12-Keyboard] created (GLFW callback bridge / headless)");
     }
 
     public static void destroy() {
         created = false;
+        InputBridge.releaseKeyCallback(); // 还原宿主原回调；下次 poll 重注册
+        currentEvent = null;
     }
 
     public static boolean isCreated() {
@@ -189,7 +198,7 @@ public final class Keyboard {
 
     public static boolean isRepeatEvent() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.isRepeatEvent", "isRepeatEvent()");
-        return false;
+        return currentEvent != null && currentEvent.action == InputBridge.GLFW_REPEAT;
     }
 
     public static void enableRepeatEvents(boolean enable) {
@@ -219,8 +228,8 @@ public final class Keyboard {
     }
 
     /**
-     * 状态快照更新（LWJGL2 poll 语义）：GLFW 侧即询即得，仅需泵事件。
-     * 无宿主空转 + InputBridge 一次性降级日志。
+     * 状态快照更新（LWJGL2 poll 语义）：GLFW 侧即询即得，仅需泵事件；
+     * R4-10：泵前确保键盘回调已注册（本帧事件入队）。
      */
     public static void poll() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.poll", "poll()");
@@ -336,45 +345,147 @@ public final class Keyboard {
         }
     }
 
-    // ==================== 事件队列（轮询模型 -> 快照模型） ====================
+    /** GLFW 键码空间上界（GLFW_KEY_LAST=348；表覆盖到 0x160 含小键盘等扩展键）。 */
+    private static final int GLFW_KEY_SPACE_SIZE = 0x160;
+
+    /** GLFW 键码 → LWJGL2 键码反查表（toGlfwKey 逆映射；0=KEY_NONE 未映射）。 */
+    private static final int[] GLFW_TO_LWJGL2 = buildReverseKeyMap();
+
+    private static int[] buildReverseKeyMap() {
+        int[] map = new int[GLFW_KEY_SPACE_SIZE];
+        for (int key = 0; key < KEYBOARD_SIZE; key++) {
+            int glfwKey = toGlfwKey(key);
+            if (glfwKey >= 0 && glfwKey < map.length && map[glfwKey] == 0) {
+                map[glfwKey] = key;
+            }
+        }
+        return map;
+    }
+
+    /** GLFW 键码 → LWJGL2 键码（事件面消费；未映射 KEY_NONE=0，LWJGL2 未知键语义）。 */
+    static int fromGlfwKey(int glfwKey) {
+        return glfwKey >= 0 && glfwKey < GLFW_TO_LWJGL2.length
+                ? GLFW_TO_LWJGL2[glfwKey]
+                : KEY_NONE;
+    }
+
+    /** shift+数字行的 US 布局符号（'0'..'9' → ')'!'@#$%^&*('）。 */
+    private static final char[] SHIFT_DIGITS =
+            {')', '!', '@', '#', '$', '%', '^', '&', '*', '('};
 
     /**
-     * 事件轮询：快照模型下无排队事件，恒返回 false——调用方循环
-     * （while (Keyboard.next())）首轮即自然退出，无死循环、无 NPE。
+     * 事件字符推导（LWJGL2 getEventCharacter 语义的 US 布局近似：GLFW 键回调
+     * 无 OS 字符翻译，键码+mods 推导；Ctrl/Alt/Super 组合与功能键 → CHAR_NONE）。
+     * GLFW 打印键区键码 = ASCII 大写；字母随 shift 大小写，数字/符号走 US 符号表，
+     * 小键盘 320..336 直接给数字/运算符。
+     */
+    static char translateEventChar(int glfwKey, int mods) {
+        if ((mods & (InputBridge.GLFW_MOD_CONTROL
+                | InputBridge.GLFW_MOD_ALT | InputBridge.GLFW_MOD_SUPER)) != 0) {
+            return CHAR_NONE; // 控制组合非打印字符
+        }
+        boolean shift = (mods & InputBridge.GLFW_MOD_SHIFT) != 0;
+        if (glfwKey >= 32 && glfwKey <= 126) { // GLFW 打印键区（键码 == ASCII）
+            char c = (char) glfwKey;
+            if (c >= 'A' && c <= 'Z') {
+                return shift ? c : (char) (c + ('a' - 'A'));
+            }
+            if (c >= '0' && c <= '9') {
+                return shift ? SHIFT_DIGITS[c - '0'] : c;
+            }
+            if (shift) {
+                switch (c) {
+                    case '`': return '~';
+                    case '-': return '_';
+                    case '=': return '+';
+                    case '[': return '{';
+                    case ']': return '}';
+                    case '\\': return '|';
+                    case ';': return ':';
+                    case '\'': return '"';
+                    case ',': return '<';
+                    case '.': return '>';
+                    case '/': return '?';
+                    default: return c; // 空格等 shift 不变换
+                }
+            }
+            return c;
+        }
+        if (glfwKey >= 320 && glfwKey <= 329) { // 小键盘 0..9
+            return (char) ('0' + (glfwKey - 320));
+        }
+        switch (glfwKey) {
+            case 330: return '.';  // KP_DECIMAL
+            case 331: return '/';  // KP_DIVIDE
+            case 332: return '*';  // KP_MULTIPLY
+            case 333: return '-';  // KP_SUBTRACT
+            case 334: return '+';  // KP_ADD
+            case 335: return '\n'; // KP_ENTER
+            case 336: return '=';  // KP_EQUAL
+            default: return CHAR_NONE; // 功能/修饰/方向键等非打印键
+        }
+    }
+
+    // ==================== 事件队列（GLFW 回调事件流，R4-10） ====================
+
+    /**
+     * 事件轮询：从 InputBridge 键盘事件队列按序出队（glfwSetKeyCallback 入队）。
+     * LWJGL2 语义：repeat 事件默认关闭（enableRepeatEvents(false) 缺省）——
+     * 未开启时跳过 GLFW_REPEAT 事件；无回调能力（无宿主/无窗口/宿主无回调面）
+     * → 队列恒空，恒返回 false——调用方循环（while (Keyboard.next())）首轮即
+     * 自然退出，无死循环、无 NPE（快照回退语义不变）。
      */
     public static boolean next() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.next", "next()");
+        InputBridge.ensureEventCallbacks(); // 惰性注册（幂等；无宿主静默）
+        InputBridge.Event event;
+        while ((event = InputBridge.nextKeyboardEvent()) != null) {
+            if (event.action == InputBridge.GLFW_REPEAT && !repeatEventsEnabled) {
+                continue; // LWJGL2：repeat 事件默认丢弃
+            }
+            currentEvent = event;
+            return true;
+        }
+        currentEvent = null;
         return false;
     }
 
-    /** 当前事件键（无事件安全缺省 KEY_NONE）。 */
+    /**
+     * 当前事件键（GLFW 键码 → LWJGL2 键码反查；未映射键 KEY_NONE，
+     * 对齐 LWJGL2 未知键语义；无事件安全缺省 KEY_NONE）。
+     */
     public static int getEventKey() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventKey", "getEventKey()");
-        return KEY_NONE;
+        return currentEvent != null ? fromGlfwKey(currentEvent.key) : KEY_NONE;
     }
 
-    /** 当前事件按下态（无事件安全缺省 false）。 */
+    /** 当前事件按下态（PRESS/REPEAT 为 true，RELEASE 为 false；无事件 false）。 */
     public static boolean getEventKeyState() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventKeyState", "getEventKeyState()");
-        return false;
+        return currentEvent != null && currentEvent.action != InputBridge.GLFW_RELEASE;
     }
 
-    /** 当前事件字符（无事件安全缺省 CHAR_NONE）。 */
+    /**
+     * 当前事件字符（US 布局键码+修饰键推导：shift 变换/小键盘；Ctrl/Alt/Super
+     * 组合非打印 → CHAR_NONE；非打印键 → CHAR_NONE；无事件 CHAR_NONE）。
+     */
     public static char getEventCharacter() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventCharacter", "getEventCharacter()");
-        return CHAR_NONE;
+        return currentEvent != null
+                ? translateEventChar(currentEvent.key, currentEvent.mods)
+                : CHAR_NONE;
     }
 
-    /** 当前事件时间戳（无事件安全缺省 0）。 */
+    /** 当前事件时间戳（入队 System.nanoTime；无事件 0）。 */
     public static long getEventNanoseconds() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventNanoseconds", "getEventNanoseconds()");
-        return 0L;
+        return currentEvent != null ? currentEvent.nanoTime : 0L;
     }
 
-    /** 未读事件数（快照模型恒 0——事件队列恒空）。 */
+    /** 未读事件数（glfwSetKeyCallback 队列深度；无回调能力恒 0）。 */
     public static int getNumKeyboardEvents() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getNumKeyboardEvents", "getNumKeyboardEvents()");
-        return 0;
+        return InputBridge.keyboardQueueSize();
     }
 
     // ==================== 键名 ====================

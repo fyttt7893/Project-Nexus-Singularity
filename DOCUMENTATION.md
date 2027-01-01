@@ -80,11 +80,12 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 与 org.bukkit 内核面同构装载、舱内父链解析），内核侧 `DisplayBridge` 仅当宿主有
 `org.lwjgl.glfw.GLFW` 才反射转发，否则窗口语义桩化 + 每操作一次
 F12-GLFW-DEGRADE。常量面 `GLConstants` 直接转发 + `verifyAgainstHost` 装配核对。
-（3）**GL 输入桥（Round 3 在建，SA-3-13）**：`src/org/lwjgl/input/` 下
-`Keyboard`/`Mouse` 垫片行为级强化（isKeyDown / 事件轮询面 / 键码表），新建
-`nexus.render.input.InputBridge`（GLFW 反射 + MethodHandle 转发引擎，零 LWJGL
-硬依赖，复用 GLDispatch 的降级日志语义）——落地前输入面为桩语义 + 降级日志，
-落地后宿主 GLFW 键鼠事件真实转发。
+（3）**GL 输入桥（Round 3 已集成，commit 647dd9e8）**：`src/org/lwjgl/input/`
+   下 `Keyboard`/`Mouse` 垫片行为级强化（isKeyDown / 事件轮询面 / 键码表），
+   `nexus.render.input.InputBridge`（`src/nexus/render/input/InputBridge.java`，
+   GLFW 反射 + MethodHandle 转发引擎，零 LWJGL 硬依赖，复用 GLDispatch 的
+   降级日志语义；getY 按窗口高翻转）已入树——宿主有 GLFW 时键鼠事件真实
+   转发，无宿主恒 false + 一次性降级不崩溃。
 
 ## 3. 构建
 
@@ -185,8 +186,9 @@ java -cp dist/nexus-loader.jar nexus.selftest.V8SelfTest f11 <workDir>
 java -cp dist/nexus-loader.jar nexus.render.opengl.OpenGLRendererBridge
 # 证据行：[F12-GL-MATRIX] survived=<bool> constOk=<bool> 与
 # [F12-GL-MATRIX] forwarded=<n> degraded=<n>（稳定格式；无宿主环境 degraded≥矩阵
-# 覆盖面 / forwarded=0，有宿主 forwarded 随帧增长。acceptance_v8.sh 对该行的断言
-# 接入与 master/judge 共享字面量契约由 Round 3（R3-1）承接，落地前以本节命令手工验收）
+# 覆盖面 / forwarded=0，有宿主 forwarded 随帧增长。acceptance_v8.sh F12 段已
+# 真实运行本自检并对证据行断言（R3-1 落地：java/类缺失判 FAILED 不 SKIP；
+# 字面量走 gate_literals 契约 LIT_F12_GL_MATRIX））
 
 # 引擎端到端预验证（官方映射 + 真实服务端 jar 类路径，不启动完整服务端）
 java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifierJar> [base]
@@ -204,8 +206,30 @@ java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifie
 FUNCTIONAL；缺省 template 为最小单模组探测（ClientHarness + `dist/nexus-loader.jar`
 与 dist/lib 显式 classpath）。配套 `--limit N`/`--wave W`（基于全量清单原编号，
 可对账）、`--slot-timeout S`（timeout -k 整体收尸）；失败归纳逐槽位输出首命中字面量
-行 + 跨槽位 top-N（当前内置 grep -F 三条，SA-2.11 契约对齐由 R3 承接）；真跑产物
+行 + 跨槽位 top-N（负面标记 source `scripts/gate_literals.sh` 共享契约，
+R3-4 落地；`-j N` 真并发同轮落地）；真跑产物
 slots/SLOT-XXXX.{cmd,out,rc,wd/} 目录隔离。R1-14 调度 REQUEST 由此落地（真跑验证）。
+
+### 5.4 双端强化测试验收标准（红线 3）
+
+双端联合测试（`scripts/dual_end_test_runner.sh` 五宿主真实服务端 + clientHost
+真实客户端 GUI 会话；`scripts/dual_end_judge.py` 判定，rc 0=HOST_OK /
+10=负面门禁 / 1=证据缺失）以四条硬断言为准，任一不过该宿主即非 HOST_OK
+（负面断言零容忍；全部字面量走 `scripts/gate_literals.sh` 共享契约，35 项）：
+
+| # | 断言 | 判定标准 | Round 3 集成实测（2027-01-01，commit 647dd9e8） |
+|---|---|---|---|
+| 1 | 特征日志 | clientHost GUI 会话日志须含 `[NEXUS-GUI-PROOF]`（TitleScreen 注入证据）与 `Mixin applied to net.minecraft.client.gui.screens.TitleScreen`，且 Mixin `Env=CLIENT` | PASS——`results/dual_end/work/1.21.1/gui/gui.out` 三线全命中（button injected, Children count: 1） |
+| 2 | 真实截图 | xvfb 真实截图（scrot→xwd→Java AWT Robot 兜底链，首个成功即止），文件 >10240B（10KB）判 GUI_SHOT=OK，显示层不可用判 SKIP | GUI_SHOT=OK 54079B——`results/dual_end/work/1.21.1/gui/screen-capture.png`（java-robot 链路） |
+| 3 | 负面门禁（NEGATIVE-GATE） | `VerifyError\|APPLICATION_ERROR` 命中或 crash-reports 非空即整宿主 FAILED（不以进程退出码掩盖崩溃） | OK——五宿主 `negativeGateTripped=false`（`results/dual_end/summary.json` negativeGateHosts=[]） |
+| 4 | BASE-VERSION | `BASE-VERSION: <ver>` 检测值 == 宿主期望值（VersionDetector 检测链） | 5/5 PASS——1.16.5/1.18.2/1.20.4/1.21.1/24w06a 逐宿主 ok=true |
+
+Round 3 集成期实测终态：五宿主 `hostVerdict` 全 **HOST_OK**（`DUAL-END RUN
+COMPLETE: ALL HOSTS OK`，产物 `results/dual_end/summary.json`）。GUI 段按
+`plan.json` 只在 clientHost=1.21.1（mojmap 客户端）执行，其余四 obf 宿主无头
+跑并如实记 `guiProofOk=false`（GUI 证据面单一宿主承载，非缺陷）。master 侧
+混沌主线另有同语义 `NEGATIVE-GATE` 摘要行（`scripts/master_test_runner_v8.sh`，
+与 dual_end 同一契约字面量）。
 
 ## 6. 审查门禁与文档查证用法
 
@@ -261,4 +285,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7728 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29567 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7770 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29962 |

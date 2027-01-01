@@ -236,16 +236,43 @@ public final class HostCommandBridge {
                                         }
                                         if (getInput != null) {
                                             String input = String.valueOf(getInput.invoke(ctx));
-                                            sub = input.startsWith("/nexus")
-                                                    ? input.substring(6).trim() : input.trim();
+                                            // R4-13：同时剥离 "/nexus" 与 RCON 无斜杠 "nexus" 前缀
+                                            String body = input;
+                                            if (input.startsWith("/nexus")
+                                                    && (input.length() == 6
+                                                            || input.charAt(6) == ' ')) {
+                                                body = input.substring(6);
+                                            } else if (input.startsWith("nexus")
+                                                    && (input.length() == 5
+                                                            || input.charAt(5) == ' ')) {
+                                                body = input.substring(5);
+                                            }
+                                            sub = body.trim();
                                         }
                                     }
                                 } catch (Throwable ignoredCtx) {
                                     // 无输入上下文：默认子命令
                                 }
                                 String result = nexus.ui.NexusMenu.handleCommand(sub);
+                                // R4-13：与 /nexus-verify 一致——结果回送真实命令源
+                                // （ConsoleSenderImpl -> CommandSourceStack.sendSystemMessage），
+                                // RCON/控制台不再拿到空 response，仅 latest.log 可见。
+                                Object menuSource = null;
+                                try {
+                                    if (ctx != null) {
+                                        menuSource = ctx.getClass()
+                                                .getMethod("getSource").invoke(ctx);
+                                    }
+                                } catch (Throwable ignoredSource) {
+                                    // 无源上下文：退化为仅日志输出
+                                }
+                                ConsoleSenderImpl menuSender = senderFor(menuSource);
+                                String menuResult = result == null ? "(no output)" : result;
+                                for (String line : menuResult.split("\\n")) {
+                                    menuSender.sendMessage(line);
+                                }
                                 NexusLogger.result("NEXUS-MENU-COMMAND '/nexus " + sub
-                                        + "' ->\n" + (result == null ? "(no output)" : result));
+                                        + "' ->\n" + menuResult);
                                 return 1; // Command.SINGLE_SUCCESS = 1
                             }
                             if (method.getReturnType() == int.class) {
@@ -265,8 +292,8 @@ public final class HostCommandBridge {
             }
             register.invoke(dispatcher, builder);
             NexusLogger.info("HostCommandBridge: '/nexus' menu command registered into host "
-                    + "Brigadier dispatcher (subcommands: mods toggle override diag mixin "
-                    + "channels conflicts)");
+                    + "Brigadier dispatcher (subcommands: mods toggle override diag gui "
+                    + "mixin channels conflicts help)");
         } catch (Throwable t) {
             NexusLogger.error("HostCommandBridge: failed to register '/nexus'", t);
         }

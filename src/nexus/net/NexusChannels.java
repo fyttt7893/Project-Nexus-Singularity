@@ -144,7 +144,8 @@ public final class NexusChannels {
                 ss.setReuseAddress(true);
                 ss.bind(new InetSocketAddress("127.0.0.1", port + attempt));
                 listener = ss;
-                boundPort = port + attempt;
+                // R4-13：记录真实绑定端口（与 ProtocolGateway 同源修复；显式端口行为不变）
+                boundPort = ss.getLocalPort();
                 Thread acceptor = new Thread(NexusChannels::acceptLoop,
                         "nexus-channels-listener");
                 acceptor.setDaemon(true);
@@ -215,7 +216,8 @@ public final class NexusChannels {
                         + " -> sent " + ours.entries.size() + " entries (FULL); peer ack kind="
                         + ack.kind + " entries=" + ack.entries.size());
             }
-            dispatch("nexus:main", peerHs.modId, peerHs.loaderId.getBytes());
+            dispatch("nexus:main", peerHs.modId,
+                    peerHs.loaderId.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         } catch (Throwable t) {
             NexusLogger.warn("NexusChannels: peer session " + peer + " ended: "
                     + t.getClass().getSimpleName() + ": " + t.getMessage());

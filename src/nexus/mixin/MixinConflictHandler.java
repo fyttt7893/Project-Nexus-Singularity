@@ -56,6 +56,12 @@ import nexus.core.NexusLogger;
  * 跳过注册 + MIXIN-SKIP 日志）；决策记录带 decidedBy 标签（builtin|priority|
  * order|user，arbitrationRecords()）；本类另提供 removeDecisionByFingerprint
  * （重装清理精细面，Guard.pruneStaleDisables 已接入目标级陈旧决策物理删除）。
+ * R4-9 消账：① 第三方配置注册统一走 MixinSupport.registerThirdPartyConfig
+ * （→ addConfig 门禁，接线点 EntrypointInvoker.preloadMixinPlugins）；② 本类
+ * removeDecisionByFingerprint 换 ConflictResolver 公开 removeDecision 直调
+ * （反射桥退役）；③ auto 仲裁败方落盘改 3 参 disableMixin 携
+ * {@link #DECIDED_BY_RECONCILE_AUTO} 标签（与菜单 user-menu 区分，
+ * Guard.pruneStaleDisables 双标签识别面预兼容）。
  */
 public final class MixinConflictHandler {
 
@@ -172,6 +178,17 @@ public final class MixinConflictHandler {
 
     /** 内建判定前缀（modId 命名空间 nexus / nexus-星号 / nexusloader；配置 nexus.mixins.json 类）。 */
     private static final String[] DEFAULT_BUILTIN_PREFIXES = { "nexus", "nexusloader" };
+
+    /**
+     * R4-9：auto 仲裁败方落盘来源标签（经 R3-2 的 3 参
+     * {@code ConflictResolver.disableMixin(String, String, String)} 写入）。
+     * 与菜单/GUI 手禁（"user-menu"）区分：Guard.pruneStaleDisables 的配置级键
+     * 识别面（.json 后缀 + 双标签）预兼容。标签域与结构化仲裁记录的 decidedBy
+     * （builtin|priority|order|user，仲裁维度）分属两层——本标签是持久化条目的
+     * 来源层（reconcile-auto vs user-menu），两层经 selfTest rb 场景交叉断言
+     * 一致性；ConflictResolver 重载对 null/空标签回退 "user-menu"。
+     */
+    public static final String DECIDED_BY_RECONCILE_AUTO = "reconcile-auto";
 
     private static final List<Collision> LAST_COLLISIONS =
             Collections.synchronizedList(new ArrayList<>());
@@ -409,7 +426,10 @@ public final class MixinConflictHandler {
                     List<String> droppedList = new ArrayList<>();
                     for (int i = 1; i < c.parties.size(); i++) {
                         Party loser = c.parties.get(i);
-                        ConflictResolver.disableMixin(loser.modId, loser.configName);
+                        // R4-9：3 参重载落 reconcile-auto 标签（与菜单 user-menu 区分；
+                        // 历史条目由 Guard.pruneStaleDisables 的 .json 后缀识别面兼容）
+                        ConflictResolver.disableMixin(loser.modId, loser.configName,
+                                DECIDED_BY_RECONCILE_AUTO);
                         SESSION_DISABLED.add(loser.modId + "::" + loser.configName);
                         if (dropped.length() > 0) {
                             dropped.append(", ");
@@ -524,39 +544,30 @@ public final class MixinConflictHandler {
      * 即删并落盘（persist()）。消费方：Guard.pruneStaleDisables（全当事方离场的
      * 目标级陈旧决策）、菜单/重装精细清理通道。
      *
-     * <p>实现注记：ConflictResolver 尚无公开通用删除面（仅 enableMixin 覆盖配置
-     * 级键形）——经反射访问其私有 PERSISTED 表与 persist()（同 JVM 未命名模块；
-     * MixinSupport.gotoPhase / GuiNexusConfig 反射桥同型先例），持 ConflictResolver
-     * 类锁变更，与 enableMixin/disableMixin 并发面一致。反射面失效（字段改名等）
-     * 时告警并返回 0（调用方回退旧语义：Guard 回退计数+聚合告警）。纯 JVM
-     * （ConflictResolver 未 init）下 persist() 自动跳过，删除仅影响内存表。</p>
+     * <p>实现注记（R4-9，R3-10 REQUESTS 2c 消账）：ConflictResolver 已公开
+     * {@link ConflictResolver#removeDecision(String)}（R3-2 落地：返回被删
+     * Decision / 未命中 null，synchronized + persist 自持）——反射桥退役换直调。
+     * 公开面失败（抛出）时告警并返回 0（调用方回退旧语义：Guard 回退计数+聚合
+     * 告警）。纯 JVM（ConflictResolver 未 init）下 persist() 自动跳过，删除仅
+     * 影响内存表。</p>
      *
-     * @return 实际删除条数（0 = 未命中 / 入参空 / 反射失败）
+     * @return 实际删除条数（0 = 未命中 / 入参空 / 公开面失败）
      */
     public static int removeDecisionByFingerprint(String modFingerprint) {
         if (modFingerprint == null || modFingerprint.isEmpty()) {
             return 0;
         }
         try {
-            Class<?> cr = Class.forName("nexus.conflict.ConflictResolver");
-            java.lang.reflect.Field persistedField = cr.getDeclaredField("PERSISTED");
-            persistedField.setAccessible(true);
-            @SuppressWarnings("unchecked")
-            Map<String, Object> persisted = (Map<String, Object>) persistedField.get(null);
-            java.lang.reflect.Method persist = cr.getDeclaredMethod("persist");
-            persist.setAccessible(true);
-            synchronized (cr) { // ConflictResolver 公共方法均 synchronized(Class)：同锁面
-                boolean removed = persisted.remove(modFingerprint) != null;
-                if (removed) {
-                    persist.invoke(null);
-                    fingerprintRemovals++;
-                }
-                return removed ? 1 : 0;
+            // R4-9：直调公开 API（锁面/落盘/RESULT 日志均由 ConflictResolver 自持）
+            boolean removed = ConflictResolver.removeDecision(modFingerprint) != null;
+            if (removed) {
+                fingerprintRemovals++;
             }
+            return removed ? 1 : 0;
         } catch (Throwable t) {
             NexusLogger.warn("MixinConflictHandler.removeDecisionByFingerprint('"
                     + modFingerprint + "') failed: " + t
-                    + " (ConflictResolver internals changed? R2-10 REQUESTS 3a)");
+                    + " (ConflictResolver.removeDecision public surface, R4-9)");
             return 0;
         }
     }
@@ -642,14 +653,19 @@ public final class MixinConflictHandler {
         for (String m : new String[] { "stmodb", "stmodi", "stmodd", "stmodf", "stmodg" }) {
             ConflictResolver.enableMixin(m, m + ".mixins.json");
         }
+        // R4-9：第三方统一注册面 / 标签一致性场景的合成条目清场
+        ConflictResolver.enableMixin("sttpmody", "sttpmody.mixins.json"); // rb4 已直删，此处兑底
+        ConflictResolver.enableMixin("sttpmodz", "sttpmodz.mixins.json");
+        ConflictResolver.enableMixin("rb-user", "rb-user.mixins.json");
         MixinConflictGuard.resetMatrixForSelfTest();
         MixinConflictGuard.refreshDisabled();
         MixinSupport.resetRegistrationForSelfTest(); // R3-10：注册/跳过账本复位
+        MixinSupport.markBootedForSelfTest(false);    // R4-9：boot 标记复位（fabric 委托判定还原）
     }
 
     /**
-     * R2-10/R3-10 纯 JVM 自检（不依赖真实游戏/文件系统——ConflictResolver 未 init 时
-     * persist() 自动跳过；/tmp 临时 main 调用，输出贴 progress/round_3_agent_10.md）。
+     * R2-10/R3-10/R4-9 纯 JVM 自检（不依赖真实游戏/文件系统——ConflictResolver 未 init 时
+     * persist() 自动跳过；/tmp 临时 main 调用，输出贴 progress/round_4_agent_9.md）。
      * 场景与断言：
      *  a. auto：仲裁序保留首方 + 败方记录（arbitrations）+ 败方<b>会话内</b>即时
      *     可查（执行面）+ 胜方不受影响；
@@ -664,6 +680,12 @@ public final class MixinConflictHandler {
      *  db. R3-10 decidedBy 标签：priority/order/builtin/user 四值场景断言 + 域完整性；
      *  w.  R3-10 织入跳过接线：MixinSupport.addConfig 门禁（矩阵未知持久化键 /
      *     矩阵已知败方 / 胜方放行 / 菜单回滚实时翻转 / 未知配置名放行）；
+     *  tp. R4-9 第三方统一注册面：registerThirdPartyConfig 公开包装（not-booted
+     *     fabric 委托自守 / 矩阵已知第三方 auto 败方 MIXIN-SKIP / 败方落盘 /
+     *     胜方放行 / 幂等 / 矩阵未知持久化键阻断）——门禁对第三方同效；
+     *  rb. R4-9 reconcile-auto 落盘标签一致性：auto 败方条目 reconcile-auto /
+     *     2 参菜单通道仍 user-menu / 仲裁记录 drop 与落盘标签交叉一致 /
+     *     ConflictResolver.removeDecision 直删 reconcile-auto 条目；
      *  fp. R3-10 按指纹删除：精确命中删除 + 未知指纹 no-op；
      *  h.  R3-10 陈旧目标级决策物理删除：全当事方离场 → pruneStaleDisables 经
      *     removeDecisionByFingerprint 真删（R2-10 REQUESTS 3b 落地面）。
@@ -908,6 +930,95 @@ public final class MixinConflictHandler {
                 !MixinConflictGuard.isRegistrationBlocked("no-such-config.json")
                         && !MixinConflictGuard.isRegistrationBlocked(null), null);
 
+        // ---- tp. R4-9 第三方统一注册面（registerThirdPartyConfig → addConfig 门禁）----
+        // tp0: booted=false（纯 JVM 未走 boot = fabric 宿主委托同型分支）→ 不入注册面
+        MixinSupport.markBootedForSelfTest(false);
+        int tpRegBefore = MixinSupport.registeredConfigsSnapshot().size();
+        int tpSkipBefore = MixinSupport.skippedConfigs().size();
+        MixinSupport.registerThirdPartyConfig("sttp-early.mixins.json");
+        recordCheck(report, score, "tp0 not-booted (fabric delegation) NOT routed to gate",
+                MixinSupport.registeredConfigsSnapshot().size() == tpRegBefore
+                        && MixinSupport.skippedConfigs().size() == tpSkipBefore
+                        && NexusLogger.containsMarker("MIXIN-TP-SKIP(sttp-early.mixins.json)"),
+                null);
+        // tp1: 矩阵已知第三方 auto 败方（第三方形冲突对）→ 门禁真跳过（R3-10 REQ1 兑现）
+        MixinSupport.markBootedForSelfTest(true);
+        syntheticConfig("sttpmodx", "sttpmodx.mixins.json", 1500,
+                "net.st.SelfTestHostTP", "tickServer", "overwrite");
+        syntheticConfig("sttpmody", "sttpmody.mixins.json", 1000,
+                "net.st.SelfTestHostTP", "tickServer", "overwrite");
+        try {
+            reconcile(null); // auto：sttpmodx 胜出，sttpmody 持久化禁用（reconcile-auto）
+        } catch (RuntimeException ignored) {
+            // 仲裁失败不阻断 tp 断言（后续按落盘事实断言）
+        }
+        MixinSupport.registerThirdPartyConfig("sttpmody.mixins.json");
+        recordCheck(report, score, "tp1 matrix-known third-party auto loser MIXIN-SKIP'd",
+                MixinSupport.skippedConfigs().contains("sttpmody.mixins.json")
+                        && !MixinSupport.registeredConfigsSnapshot()
+                                .contains("sttpmody.mixins.json")
+                        && NexusLogger.containsMarker("MIXIN-SKIP(sttpmody.mixins.json)"),
+                null);
+        recordCheck(report, score, "tp2 third-party loser persisted via unified surface",
+                ConflictResolver.persistedSnapshot()
+                        .containsKey("MIXIN_TARGET|mixin:sttpmody.mixins.json|sttpmody"),
+                null);
+        boolean tp3Gate = !MixinConflictGuard.isRegistrationBlocked("sttpmodx.mixins.json");
+        boolean tp3NoSkip = !MixinSupport.skippedConfigs().contains("sttpmodx.mixins.json")
+                && !NexusLogger.containsMarker("MIXIN-SKIP(sttpmodx.mixins.json)");
+        MixinSupport.registerThirdPartyConfig("sttpmodx.mixins.json"); // 非阻断：真注册尝试（纯 JVM 资源缺失由 addConfig 容错降级）
+        recordCheck(report, score, "tp3 third-party winner NOT blocked by gate",
+                tp3Gate && tp3NoSkip, "notBlocked=" + tp3Gate);
+        MixinSupport.registerThirdPartyConfig("sttpmody.mixins.json"); // 幂等二连：账本不增
+        int tpYCount = java.util.Collections.frequency(
+                MixinSupport.skippedConfigs(), "sttpmody.mixins.json");
+        recordCheck(report, score, "tp4 blocked third-party re-registration idempotent",
+                tpYCount == 1 && !MixinSupport.registeredConfigsSnapshot()
+                        .contains("sttpmody.mixins.json"),
+                "skippedCount=" + tpYCount);
+        // tp5: 矩阵未知 + 持久化配置级键（菜单手禁形）→ 直查键形阻断（同 w1 但经公开包装）
+        ConflictResolver.disableMixin("sttpmodz", "sttpmodz.mixins.json");
+        MixinSupport.registerThirdPartyConfig("sttpmodz.mixins.json");
+        recordCheck(report, score, "tp5 matrix-unknown persisted-disable blocked via wrapper",
+                MixinSupport.skippedConfigs().contains("sttpmodz.mixins.json")
+                        && !MixinSupport.registeredConfigsSnapshot()
+                                .contains("sttpmodz.mixins.json")
+                        && NexusLogger.containsMarker("MIXIN-SKIP(sttpmodz.mixins.json)"),
+                null);
+
+        // ---- rb. R4-9 reconcile-auto 落盘标签一致性（3 参 disableMixin vs 仲裁记录）----
+        ConflictResolver.Decision rbLoser = ConflictResolver.persistedSnapshot()
+                .get("MIXIN_TARGET|mixin:stmodb.mixins.json|stmodb");
+        recordCheck(report, score, "rb1 auto loser persisted with decidedBy=reconcile-auto",
+                rbLoser != null && "DISABLE_MIXIN".equals(rbLoser.action)
+                        && DECIDED_BY_RECONCILE_AUTO.equals(rbLoser.decidedBy),
+                rbLoser == null ? "no entry" : "decidedBy=" + rbLoser.decidedBy);
+        ConflictResolver.disableMixin("rb-user", "rb-user.mixins.json"); // 2 参：菜单通道
+        ConflictResolver.Decision rbUser = ConflictResolver.persistedSnapshot()
+                .get("MIXIN_TARGET|mixin:rb-user.mixins.json|rb-user");
+        recordCheck(report, score, "rb2 2-arg disableMixin keeps user-menu label",
+                rbUser != null && "user-menu".equals(rbUser.decidedBy),
+                rbUser == null ? "no entry" : "decidedBy=" + rbUser.decidedBy);
+        boolean rbConsistent = false;
+        Arbitration rbRec = lastRecordFor("net.st.SelfTestHostA", null);
+        if (rbRec != null && rbRec.drop.size() == 1
+                && rbRec.drop.get(0).contains("::")) {
+            String[] rbParts = rbRec.drop.get(0).split("::");
+            ConflictResolver.Decision rbDrop = ConflictResolver.persistedSnapshot()
+                    .get("MIXIN_TARGET|mixin:" + rbParts[1] + "|" + rbParts[0]);
+            rbConsistent = rbDrop != null && DECIDED_BY_RECONCILE_AUTO.equals(rbDrop.decidedBy);
+        }
+        recordCheck(report, score, "rb3 arbitration record drop <-> persisted label consistent",
+                rbConsistent, rbRec == null ? "no record" : rbRec.toString());
+        ConflictResolver.Decision rbRemoved = ConflictResolver.removeDecision(
+                "MIXIN_TARGET|mixin:sttpmody.mixins.json|sttpmody");
+        recordCheck(report, score, "rb4 direct removeDecision deletes reconcile-auto entry",
+                rbRemoved != null && DECIDED_BY_RECONCILE_AUTO.equals(rbRemoved.decidedBy)
+                        && "DISABLE_MIXIN".equals(rbRemoved.action)
+                        && !ConflictResolver.persistedSnapshot()
+                                .containsKey("MIXIN_TARGET|mixin:sttpmody.mixins.json|sttpmody"),
+                rbRemoved == null ? "no entry removed" : "decidedBy=" + rbRemoved.decidedBy);
+
         // ---- fp. R3-10 按指纹删除 API 面 ----
         ConflictResolver.disableMixin("stfpx", "stfpx.mixins.json");
         String fpKey = "MIXIN_TARGET|mixin:stfpx.mixins.json|stfpx";
@@ -942,7 +1053,7 @@ public final class MixinConflictHandler {
         // ---- 清场（恢复属性 / 清除合成禁用 / 矩阵+注册账本复位）----
         selfTestCleanup(prevProp);
 
-        report.add(0, "R3-10 MixinConflictHandler pure-JVM self-test: "
+        report.add(0, "R4-9 MixinConflictHandler pure-JVM self-test: "
                 + score[0] + "/" + score[1] + " checks passed"
                 + " (policy now=" + policy().name() + ", sessionLosers=" + sessionLosers().size()
                 + ", cleanup=done)");

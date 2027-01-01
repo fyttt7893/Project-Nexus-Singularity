@@ -32,12 +32,17 @@ import nexus.core.ModArtifact;
  */
 public final class JarIntrospector {
 
-    /** Forge 两代 + 现代包名的 @Mod / @Mod.EventBusSubscriber 注解 JVM 描述符（v3 生态补全：1.12- 为 cpw.mods，1.13+ 为 net.minecraftforge）。 */
+    /** Forge 两代 + 现代包名的 @Mod / @Mod.EventBusSubscriber 注解 JVM 描述符（v3 生态补全：1.12- 为 cpw.mods，1.13+ 为 net.minecraftforge）。
+     *  R4-5（R3-8 REQUEST #3）：NeoForge 1.20.5+/1.21 将嵌套 @Mod.EventBusSubscriber 提升
+     *  为顶级 FQN {@code net.neoforged.fml.common.EventBusSubscriber}（1.21.1 语料已全部迁移）——
+     *  补顶级注解描述符识别，旧 Mod$ 形态保留兼容。 */
     private static final String FORGE_MOD_DESC = "Lcpw/mods/fml/common/Mod;";
     private static final String MODERN_FORGE_MOD_DESC = "Lnet/minecraftforge/fml/common/Mod;";
     private static final String NEOFORGE_MOD_DESC = "Lnet/neoforged/fml/common/Mod;";
     private static final String FORGE_EBUS_DESC = "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;";
     private static final String NEOFORGE_EBUS_DESC = "Lnet/neoforged/fml/common/Mod$EventBusSubscriber;";
+    /** NeoForge 1.20.5+ 顶级形态（不再嵌套于 Mod）。 */
+    private static final String NEOFORGE_EBUS_DESC_TOP = "Lnet/neoforged/fml/common/EventBusSubscriber;";
 
     public static final class Stats {
         public int classCount;
@@ -112,7 +117,8 @@ public final class JarIntrospector {
                                     || NEOFORGE_MOD_DESC.equals(descriptor)) {
                                 stats.modAnnotatedClasses.add(className.replace('/', '.'));
                             }
-                            if (FORGE_EBUS_DESC.equals(descriptor) || NEOFORGE_EBUS_DESC.equals(descriptor)) {
+                            if (FORGE_EBUS_DESC.equals(descriptor) || NEOFORGE_EBUS_DESC.equals(descriptor)
+                                    || NEOFORGE_EBUS_DESC_TOP.equals(descriptor)) {
                                 stats.eventBusSubscriberClasses.add(className.replace('/', '.'));
                             }
                             stats.scanDescriptor(descriptor);

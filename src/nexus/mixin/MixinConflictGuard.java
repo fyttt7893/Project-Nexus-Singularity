@@ -60,6 +60,12 @@ import nexus.core.NexusLogger;
  *     pruneStaleDisables 的全当事方离场目标级陈旧决策经
  *     MixinConflictHandler.removeDecisionByFingerprint 按指纹物理删除
  *     （R2-10 REQUESTS 3a/3b 落地，删除面不可用时回退计数+告警旧语义）。
+ *  7. R4-9 第三方统一注册面：isRegistrationBlocked 门禁经公开包装
+ *     MixinSupport.registerThirdPartyConfig 对第三方 mod 配置同效（接线点
+ *     EntrypointInvoker.preloadMixinPlugins，探测时序晚于本类 collect/analyze
+ *     ——门禁同时可见持久化决策与本会话首轮仲裁败方）；auto 仲裁败方落盘
+ *     标签 reconcile-auto（MixinConflictHandler.DECIDED_BY_RECONCILE_AUTO），
+ *     本类配置级键识别面（.json 后缀 + user-menu/reconcile-auto 双标签）兼容。
  *
  * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
  * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
