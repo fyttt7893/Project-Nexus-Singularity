@@ -244,6 +244,15 @@ public final class VersionDetector {
                 continue;
             }
             entries++;
+            // V9.2：优先读取 jar 内嵌 version.json 的 id（Mojang 官方 server/client
+            // jar 均携带，与文件名无关——server.jar 改名也不会误判）
+            String embedded = readJarVersionId(entry);
+            if (embedded != null && bestScore < 5) {
+                bestScore = 5;
+                bestValue = embedded;
+                bestBase = base + "(version.json id)";
+                continue;
+            }
             String snap = findSnapshot(base);
             if (snap != null && bestScore < 4) {
                 bestScore = 4;
@@ -305,7 +314,10 @@ public final class VersionDetector {
         try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.json")) {
             for (Path p : ds) {
                 String n = p.getFileName().toString().toLowerCase(Locale.ROOT);
-                if (n.equals("version.json") || n.startsWith("version_manifest")) {
+                // V9.2：只认实例级 version.json 的 id。version_manifest*.json 的
+                // latest.release 是“当前最新版”而非“正在运行的版本”，曾导致真实
+                // 1.21.1 服务端被误报为 26.4.1（用户实测同类错误），故不再读取。
+                if (n.equals("version.json")) {
                     candidates.add(p);
                 }
             }
@@ -316,7 +328,7 @@ public final class VersionDetector {
         return candidates.isEmpty() ? null : candidates.get(0);
     }
 
-    /** L5 读取字段：id -> snapshot -> latest.release -> latest.snapshot（须为版本 token）。 */
+    /** L5 读取字段：仅 id（实例级 version.json 的确定性字段，须为版本 token）。 */
     private static String readVersionFile(Path f) {
         try {
             if (Files.size(f) > MAX_MANIFEST_BYTES) {
@@ -329,26 +341,7 @@ public final class VersionDetector {
             }
             @SuppressWarnings("unchecked")
             Map<String, Object> m = (Map<String, Object>) o;
-            String v = versionTokenOrNull(MiniJson.str(m, "id"));
-            if (v != null) {
-                return v;
-            }
-            v = versionTokenOrNull(MiniJson.str(m, "snapshot"));
-            if (v != null) {
-                return v;
-            }
-            Map<String, Object> latest = MiniJson.obj(m, "latest");
-            if (latest != null) {
-                v = versionTokenOrNull(MiniJson.str(latest, "release"));
-                if (v != null) {
-                    return v;
-                }
-                v = versionTokenOrNull(MiniJson.str(latest, "snapshot"));
-                if (v != null) {
-                    return v;
-                }
-            }
-            return null;
+            return versionTokenOrNull(MiniJson.str(m, "id"));
         } catch (Throwable t) {
             return null;
         }
@@ -570,6 +563,48 @@ public final class VersionDetector {
         }
         Matcher mt = SNAPSHOT_PATTERN.matcher(name);
         return mt.find() ? mt.group() : null;
+    }
+
+    /**
+     * V9.2：读取 classpath jar 内嵌 Mojang version.json 的 id 字段（须为版本 token）。
+     * server.jar / client.jar 均携带该文件；文件名被启动器改名时仍能精确命中。
+     */
+    private static String readJarVersionId(String entry) {
+        if (entry == null || !entry.toLowerCase(Locale.ROOT).endsWith(".jar")) {
+            return null;
+        }
+        Path p = Paths.get(entry);
+        if (!Files.isRegularFile(p)) {
+            return null;
+        }
+        java.util.zip.ZipFile zf = null;
+        try {
+            zf = new java.util.zip.ZipFile(p.toFile());
+            java.util.zip.ZipEntry e = zf.getEntry("version.json");
+            if (e == null || e.getSize() > MAX_MANIFEST_BYTES) {
+                return null;
+            }
+            try (java.io.InputStream in = zf.getInputStream(e)) {
+                String text = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+                Object o = MiniJson.parse(text);
+                if (o instanceof Map) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> m = (Map<String, Object>) o;
+                    return versionTokenOrNull(MiniJson.str(m, "id"));
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (zf != null) {
+                try {
+                    zf.close();
+                } catch (Throwable ignored) {
+                    // 关闭失败不影响检测
+                }
+            }
+        }
     }
 
     /** 正式版候选评分：minecraft 命名 > server/client/forge > paper/spigot > 纯版本名。 */

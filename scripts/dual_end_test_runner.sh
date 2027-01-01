@@ -338,7 +338,7 @@ for m in plan['modset']:
   GUI_OK=1
   GUI_DIR="$STAGE/gui"; mkdir -p "$GUI_DIR"
   ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
-      -cp "$ROOT/dist/nexus-loader.jar:$ROOT/dist/lib/*" \
+      -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
   if grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
     echo "   F3-GUI: TitleScreen injection evidence PASS"

@@ -55,9 +55,8 @@ import nexus.core.VersionDetector;
  *                          首 token 优先 / "--gameVersion -x" 不采信
  *   T3G-05 L4 classpath    minecraft 标记 / 快照形态 / 纯版本文件名 / forge 标记 /
  *                          -pre2 后缀 / gson-2.11.0 库版本号消歧（不采信）
- *   T3G-06 L5 version 清单 id / snapshot / latest.release / version_manifest /
- *                          version.json 优先于 version_manifest / data 子目录 /
- *                          无效字段（垃圾串/非字符串）不采信
+ *   T3G-06 L5 version 清单 仅实例级 version.json 的 id 采信；snapshot/latest/
+ *                          version_manifest 一律拒绝（防“最新版”误报运行版本）
  *   T3G-07 L6 类特征       FAMILY_PROBES 8 对探针清单冻结（反射） / 自身垫片剔除
  *                          （同代码源 Items 不算宿主证据） / 外来类 → 家族级标签
  *                          （1.17-family，绝不给精确号）
@@ -442,22 +441,22 @@ public final class SelfTestVersionDetector {
         json(wb, "version.json", "{\"snapshot\":\"24w06a\"}");
         ChildResult rb = s.child(wb, null, null);
         verifyChild(ctx, "T3G-06b", rb);
-        all &= expectChild(ctx, "T3G-06b", rb, "24w06a", "L5");
-        sb.append("snapshot->").append(rb.value).append("; ");
+        all &= expectChild(ctx, "T3G-06b", rb, VersionDetector.UNRESOLVED, "none");
+        sb.append("snapshot-rejected->").append(rb.value).append("; ");
         // c: latest.release 优先于 latest.snapshot
         Path wc = s.nextWork();
         json(wc, "version.json", "{\"latest\":{\"release\":\"1.21.1\",\"snapshot\":\"24w06a\"}}");
         ChildResult rc = s.child(wc, null, null);
         verifyChild(ctx, "T3G-06c", rc);
-        all &= expectChild(ctx, "T3G-06c", rc, "1.21.1", "L5");
-        sb.append("latest.release->").append(rc.value).append("; ");
+        all &= expectChild(ctx, "T3G-06c", rc, VersionDetector.UNRESOLVED, "none");
+        sb.append("latest.rejected->").append(rc.value).append("; ");
         // d: version_manifest.json
         Path wd = s.nextWork();
         json(wd, "version_manifest.json", "{\"latest\":{\"release\":\"1.16.5\"}}");
         ChildResult rd = s.child(wd, null, null);
         verifyChild(ctx, "T3G-06d", rd);
-        all &= expectChild(ctx, "T3G-06d", rd, "1.16.5", "L5");
-        sb.append("manifest->").append(rd.value).append("; ");
+        all &= expectChild(ctx, "T3G-06d", rd, VersionDetector.UNRESOLVED, "none");
+        sb.append("manifest.rejected->").append(rd.value).append("; ");
         // e: version.json 优先于 version_manifest.json（同目录）
         Path we = s.nextWork();
         json(we, "version.json", "{\"id\":\"1.20.4\"}");
@@ -465,7 +464,7 @@ public final class SelfTestVersionDetector {
         ChildResult re = s.child(we, null, null);
         verifyChild(ctx, "T3G-06e", re);
         all &= expectChild(ctx, "T3G-06e", re, "1.20.4", "L5");
-        sb.append("version.json-priority->").append(re.value).append("; ");
+        sb.append("version.json-id->").append(re.value).append("; ");
         // f: data 子目录扫描
         Path wf = s.nextWork();
         json(wf, "data/version.json", "{\"id\":\"1.18.2\"}");

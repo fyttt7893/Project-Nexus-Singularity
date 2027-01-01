@@ -203,7 +203,7 @@ EOF
   # V9.2 红线 1：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
   GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"
   ( cd "$GUI_DIR" && "$JAVABIN" -Dnexus.side=client \
-      -cp "$ROOT/dist/nexus-loader.jar:$ROOT/dist/lib/*" \
+      -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
   if grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
     echo "   F3-GUI: TitleScreen injection evidence PASS" | tee -a results/master_v8.log
