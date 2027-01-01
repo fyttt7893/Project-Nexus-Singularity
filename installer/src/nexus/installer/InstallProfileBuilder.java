@@ -81,73 +81,79 @@ public final class InstallProfileBuilder {
     }
 
     /**
-     * 验收 main：`--emit <file> <mcVersion> [loaderVersion]` —— 构建内嵌用
-     * install_profile.json（依赖清单来自安装器 jar 内嵌 manifest 的坐标面，
-     * sha1/size 由 build.sh 注入的运行期文件对账逻辑在 InstallerMain 主路径完成；
-     * 此处生成结构完整、字段精确的 profile 供 jar 内嵌）。
+     * 验收 main：`--emit <file> <mcVersion> [loaderVersion] [--loader-jar <path>]`
+     * —— 生成构建内嵌用 install_profile.json。
+     *
+     * V9.6 红线：内嵌 profile 与 version.json 同样只允许声明自包含单库
+     * （io.github.nexusloader:nexus-loader，sha1/size 取自真实 universal jar）。
+     * 旧实现把内嵌清单 30 项全量写入 versionInfo.libraries——HMCL old-install
+     * 逐项联网下载，nightconfig 等自托管坐标 404 即崩溃，正是 V9.4 修复的
+     * 回归入口；本路径与 InstallerMain 主路径同规则拒绝。
      */
     public static void main(String[] args) throws IOException {
         if (args.length < 3 || !"--emit".equals(args[0])) {
-            System.err.println("Usage: InstallProfileBuilder --emit <file> <mcVersion> "
-                    + "[loaderVersion]");
+            usage();
             System.exit(1);
             return;
         }
         Path out = Path.of(args[1]);
         String mcVersion = args[2];
-        String loaderVersion = args.length > 3 ? args[3] : "2.0.0";
-        String loaderMavenPath = "io/github/nexusloader/nexus-loader/" + loaderVersion
-                + "/nexus-loader-" + loaderVersion + ".jar";
-        // 结构级 profile（内嵌面：HMCL 解析字段完整性是验收核心；
-        // 依赖树运行期由 InstallerMain 以真实 SHA1 重建）
-        Map<String, Object> install = new LinkedHashMap<>();
-        install.put("profileName", VersionJsonGenerator.VERSION_ID);
-        install.put("minecraft", mcVersion);
-        install.put("target", loaderVersion);
-        install.put("version", loaderVersion);
-        install.put("path", "io.github.nexusloader:nexus-loader:" + loaderVersion);
-        install.put("filePath", loaderMavenPath);
-        install.put("welcome", "NexusLoader " + loaderVersion + " for Minecraft " + mcVersion);
-        install.put("hideServer", Boolean.FALSE);
-
-        Map<String, Object> versionInfo = new LinkedHashMap<>();
-        versionInfo.put("id", VersionJsonGenerator.VERSION_ID);
-        versionInfo.put("inheritsFrom", mcVersion);
-        versionInfo.put("releaseTime", java.time.ZonedDateTime.now().toString());
-        versionInfo.put("time", java.time.ZonedDateTime.now().toString());
-        versionInfo.put("type", "release");
-        versionInfo.put("formatVersion", 1);
-        versionInfo.put("arguments", Json.obj(
-                "game", Json.arr("nexusInstance", VersionJsonGenerator.VERSION_ID),
-                "jvm", Json.arr(
-                        "-javaagent:${library_directory}/" + loaderMavenPath,
-                        "--add-opens", "java.base/java.lang=ALL-UNNAMED",
-                        "--add-opens", "java.base/java.net=ALL-UNNAMED",
-                        "-Dnexus.home=${game_directory}", "-Xmx4G")));
-        versionInfo.put("minecraftArguments", "--nexusInstance " + VersionJsonGenerator.VERSION_ID);
-        versionInfo.put("minimumLauncherVersion", 21);
-        // V9.2：禁止空 libraries 静默发布（旧实现 --emit 产出空依赖树，HMCL 据此
-        // 安装会得到零依赖实例——正是“缺失 asm/gson/fabric-loader”的另一种入口）。
-        List<Object> emittedLibs = new java.util.ArrayList<>();
-        DependencyGraph graph = DependencyGraph.fromEmbeddedManifest();
-        if (graph.size() == 0) {
-            throw new IllegalStateException(
-                    "内嵌依赖清单缺失：--emit 拒绝生成空 libraries 的 install_profile");
+        String loaderVersion = null;
+        Path loaderJar = null;
+        for (int i = 3; i < args.length; i++) {
+            if ("--loader-jar".equals(args[i]) && i + 1 < args.length) {
+                loaderJar = Path.of(args[++i]);
+            } else if (loaderVersion == null) {
+                loaderVersion = args[i];
+            } else {
+                usage();
+                System.exit(1);
+                return;
+            }
         }
-        for (DependencyGraph.Dep dep : graph.all()) {
-            LibrarySpec spec = LibrarySpec.of(dep.coordinate, dep.sha1, dep.size, dep.repo);
-            emittedLibs.add(VersionJsonGenerator.libraryEntry(spec));
+        if (loaderJar == null) {
+            // 与 Deployer.localLoaderJar 同优先级探测 dist/（仓库根为 CWD 时命中）
+            for (String name : new String[]{"nexus-loader-universal.jar",
+                    "nexus-loader-fat.jar", "nexus-loader.jar"}) {
+                Path p = Path.of("dist").resolve(name);
+                if (Files.isRegularFile(p)) {
+                    loaderJar = p;
+                    break;
+                }
+            }
         }
-        versionInfo.put("libraries", emittedLibs);
-
-        Map<String, Object> profile = new LinkedHashMap<>();
-        profile.put("profile", VersionJsonGenerator.VERSION_ID);
-        profile.put("version", loaderVersion);
-        profile.put("minecraft", mcVersion);
-        profile.put("install", install);
-        profile.put("versionInfo", versionInfo);
+        if (loaderJar == null || !Files.isRegularFile(loaderJar)) {
+            throw new IllegalStateException("未定位 loader jar（--loader-jar <path> "
+                    + "或 dist/nexus-loader-universal.jar）");
+        }
+        if (!InstallerMain.isSelfContained(loaderJar)) {
+            throw new IllegalStateException("loader 非自包含（缺内嵌 asm/gson）: "
+                    + loaderJar + "；单库红线拒绝生成 install_profile");
+        }
+        if (loaderVersion == null || loaderVersion.isEmpty()) {
+            loaderVersion = InstallerMain.readLoaderVersion(loaderJar);
+        }
+        // 单库声明（唯一 entry；sha1/size 来自真实 loader jar，绝不凭空捏造坐标）
+        List<LibrarySpec> libs = new java.util.ArrayList<>();
+        libs.add(new LibrarySpec("io.github.nexusloader", "nexus-loader",
+                loaderVersion, LibrarySpec.sha1Of(loaderJar), Files.size(loaderJar),
+                DependencyGraph.NEXUS_REPO_MAVEN));
+        Map<String, Object> profile = build(mcVersion, loaderVersion, libs,
+                loaderMavenPath(libs));
+        // 内嵌面契约：install.filePath 指向安装器 jar 内的 maven/<layout> 条目
+        // （Deployer.localLoaderJar 依此提取内嵌 universal；运行期 build() 的
+        // filePath 是 libraries 布局——同一字段、两种消费面，用途不同）。
+        @SuppressWarnings("unchecked")
+        Map<String, Object> install = (Map<String, Object>) profile.get("install");
+        install.put("filePath", "maven/" + loaderMavenPath(libs));
         write(out, profile);
         System.out.println("[InstallProfileBuilder] " + out + " (minecraft=" + mcVersion
-                + ", target=" + loaderVersion + ", ForgeOldInstallTask-compatible)");
+                + ", target=" + loaderVersion + ", libraries=1 自包含单库, "
+                + "ForgeOldInstallTask-compatible)");
+    }
+
+    private static void usage() {
+        System.err.println("Usage: InstallProfileBuilder --emit <file> <mcVersion> "
+                + "[loaderVersion] [--loader-jar <path>]");
     }
 }

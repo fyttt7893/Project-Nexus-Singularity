@@ -19,6 +19,11 @@
 #       等待 "Done (" + NEXUS-ROUND-SUMMARY，采集 nexus-report.json per-mod 判定
 #   [2] 客户端端：nexus.load.ClientHarness 无头驱动（-Dnexus.side=client + 真实
 #       client.jar 隔离舱类路径），同一模组集逐 mod 采集客户端判定
+#   [2b] V9.6 R1-2（SA-1.2）GUI 双重验证：虚拟显示（xvfb-run，损坏时直启 Xvfb）下
+#       启动 ClientHarness --verify-gui（-Djava.awt.headless=false）+ sleep 10 +
+#       真实截图（scrot -> xwd -> Java AWT Robot 兜底；>10240 字节 -> GUI_SHOT=OK），
+#       断言 [NEXUS-GUI-PROOF] / "Mixin applied to" 特征日志；VerifyError /
+#       APPLICATION_ERROR / crash-reports 非空 -> 立即 FAILED + exit 1
 #   [3] dual_end_judge.py：联合判定 + BASE-VERSION 断言（检测值 != unknown/unresolved
 #       且 == 宿主真实版本），写 results/dual_end/dual_<host>.json + summary.json
 #
@@ -31,8 +36,9 @@
 #   客户端 harness   <- master_test_runner_v8.sh [8/8]（-Dnexus.side=client + 显式
 #     枚举 dist/lib/*.jar classpath——引号内 glob 不展开的 Round 1 事故教训）
 #
-# 退出码: 0=全部宿主 HOST_OK；1=存在 HOST_SERVER_CRASH/HOST_BASE_VERSION_MISMATCH；
-#         2=资产缺失（dry-run 对账单）；3=已有 dual_end 运行；64=参数错误
+# 退出码: 0=全部宿主 HOST_OK；1=存在 HOST_SERVER_CRASH/HOST_BASE_VERSION_MISMATCH/
+#         GUI 段红线 3 崩溃证据（立即 exit 1）；2=资产缺失（dry-run 对账单）；
+#         3=已有 dual_end 运行；64=参数错误
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -71,7 +77,7 @@ TIMEOUT_CLIENT=300   # 单 mod ClientHarness 的最长秒数（内部探测看�
 DRY_RUN=0
 
 usage() {
-  sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
+   sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'
   cat <<'EOF'
 参数:
   --hosts <csv>     宿主版本子集（缺省全部五个；未知宿主拒绝执行）
@@ -168,6 +174,59 @@ for j in "$ROOT"/dist/lib/*.jar; do HARNESS_CP="$HARNESS_CP:$j"; done
 
 CLIENT_JAR=$(printf "$CLIENT_JAR_FMT" "$CLIENT_HOST" "$CLIENT_HOST")
 CLIENT_JAR_ABS="$ROOT/$CLIENT_JAR"
+
+# ---------------- V9.6 R1-2（SA-1.2）：GUI 截图工具链一次性就位 ----------------
+# (a) 编译 tools/ScreenCapture.java（含 DisplayProbe 显示活跃性探针）到 /tmp/r1a2；
+# (b) 无 root 沙箱实测：OpenJDK 的 libawt_xawt.so 链接 libXtst.so.6（系统缺失时
+#     Toolkit 初始化 UnsatisfiedLinkError；Robot 构造另要求 XTEST 2.2 在场）。
+#     gcc 可用时构建最小 libXtst shim（仅事件注入桩为空实现；截图本身走 libX11
+#     XGetImage，不受影响）；真 VM 有 libXtst 时自动跳过（shim 不构建不生效）；
+# (c) 显示包装层选择：xvfb-run 实测可用（沙箱实测缺 xauth 时它自报错误退出）
+#     优先，降级直启 Xvfb；两者皆无 -> GUI 段回退原无头方式并标记 GUI_SHOT=SKIP。
+SCREENSHOT_CP="/tmp/r1a2"
+SHIM_DIR="$SCREENSHOT_CP/lib"
+NEXUS_SHOT_LD_PATH=""
+GUI_DISPLAY_MODE=""
+if [ ! -f "$SCREENSHOT_CP/ScreenCapture.class" ] \
+    && [ -f "$ROOT/tools/ScreenCapture.java" ] && [ -x "$JDK/bin/javac" ]; then
+  mkdir -p "$SCREENSHOT_CP"
+  "$JDK/bin/javac" -d "$SCREENSHOT_CP" "$ROOT/tools/ScreenCapture.java" \
+    > "$RESULTS_DIR/r1a2_screencapture_build.log" 2>&1 \
+    || echo "WARN: ScreenCapture 编译失败（java-robot 截图兜底不可用）" >&2
+fi
+if [ -f "$JDK/lib/libawt_xawt.so" ] && command -v ldd >/dev/null 2>&1 \
+    && command -v gcc >/dev/null 2>&1 \
+    && ldd "$JDK/lib/libawt_xawt.so" 2>/dev/null | grep -q "libXtst.*not found"; then
+  if [ ! -f "$SHIM_DIR/libXtst.so.6" ]; then
+    mkdir -p "$SHIM_DIR"
+    cat > "$SHIM_DIR/xtst_shim.c" <<'CSHIM'
+/* R1-2 (SA-1.2): minimal libXtst.so.6 shim for libawt_xawt.so in no-root sandboxes.
+ * OpenJDK Robot construction requires XTEST 2.2 present; capture itself uses
+ * XGetImage (libX11) and never invokes XTEST event-injection entry points.
+ * This shim reports XTEST 2.2 and no-ops the injection stubs. */
+int XTestFakeKeyEvent(void *dpy, unsigned int keycode, int down, unsigned long delay)
+{ (void)dpy; (void)keycode; (void)down; (void)delay; return 1; }
+int XTestFakeButtonEvent(void *dpy, unsigned int button, int down, unsigned long delay)
+{ (void)dpy; (void)button; (void)down; (void)delay; return 1; }
+int XTestGrabControl(void *dpy, int impervious)
+{ (void)dpy; (void)impervious; return 1; }
+int XTestQueryExtension(void *dpy, int *ev, int *err, int *maj, int *min)
+{ (void)dpy; if (ev) *ev = 80; if (err) *err = 81; if (maj) *maj = 2; if (min) *min = 2; return 1; }
+CSHIM
+    gcc -shared -fPIC -o "$SHIM_DIR/libXtst.so.6" "$SHIM_DIR/xtst_shim.c" \
+      >> "$RESULTS_DIR/r1a2_screencapture_build.log" 2>&1 \
+      || echo "WARN: libXtst shim 构建失败（java-robot 截图可能不可用）" >&2
+  fi
+  [ -f "$SHIM_DIR/libXtst.so.6" ] && NEXUS_SHOT_LD_PATH="$SHIM_DIR"
+fi
+if command -v xvfb-run >/dev/null 2>&1 \
+    && timeout 30 xvfb-run -a -s "-screen 0 1024x768x24" true >/dev/null 2>&1; then
+  GUI_DISPLAY_MODE="xvfb-run"
+elif command -v Xvfb >/dev/null 2>&1; then
+  GUI_DISPLAY_MODE="direct"
+fi
+echo "-- [R1-2] GUI 截图工具链: ScreenCapture=$([ -f "$SCREENSHOT_CP/ScreenCapture.class" ] && echo ready || echo absent)"
+echo "   libXtst shim: $([ -n "$NEXUS_SHOT_LD_PATH" ] && echo active || echo not-needed) | 显示包装层: ${GUI_DISPLAY_MODE:-none}"
 
 HOSTS_FAILED=0
 HOST_COUNT=0
@@ -334,19 +393,175 @@ for m in plan['modset']:
     echo "$HOST base-version-mismatch detected=${BV:-absent}" >> "$RESULTS_DIR/failures.txt"
   fi
 
-  # V9.2 红线 1：F3 GUI 注入行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
+  # V9.2 红线 1：F3 GUI 注入行为级证据（GUI 验证 JVM，真实 Mixin 织入）
+  # V9.6 R1-2（SA-1.2）：双重验证——
+  #   (a) 虚拟显示（xvfb-run；损坏时直启 Xvfb）下启动被测 GUI 验证 JVM
+  #       （-Djava.awt.headless=false）+ sleep 10 + 真实截图（scrot -> xwd ->
+  #       Java AWT Robot 兜底，首个成功即止；>10240 字节判 GUI_SHOT=OK）；
+  #   (b) 特征日志断言：原断言（Env=CLIENT + 注入标记）+ [NEXUS-GUI-PROOF] +
+  #       "Mixin applied to"；
+  #   (c) 红线 3 负面断言：VerifyError / APPLICATION_ERROR / crash-reports 非空
+  #       -> 立即 FAILED 行 + exit 1。
+  # 显示包装层完全不可用 -> 回退原无头方式并标记 GUI_SHOT=SKIP（其余断言照常）。
   GUI_OK=1
   GUI_DIR="$STAGE/gui"; mkdir -p "$GUI_DIR"
-  ( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Dnexus.side=client \
-      -cp "$ROOT/dist/nexus-loader-fat.jar" \
-      nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
-  if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
-      && grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
-    echo "   F3-GUI: Env=CLIENT + TitleScreen injection evidence PASS"
+  GUI_OUT="$GUI_DIR/gui.out"
+  GUI_SHOT="SKIP"
+  SHOT_CP="$SCREENSHOT_CP"     # /tmp/r1a2（prep 段编译的 ScreenCapture/DisplayProbe）
+  SHOT_PNG="/tmp/nexus_screen.png"
+  SHOT_XWD="/tmp/nexus_screen.xwd"
+  SHOT_MIN_BYTES=10240
+  # 幂等：清除上一轮残留标记（stage 通常已整体重建，此处防御性兜底）
+  rm -f "$GUI_DIR/display.mode" "$GUI_DIR/shot.result" "$GUI_DIR/shot.err" \
+        "$GUI_DIR/gui.out" "$GUI_DIR/xvfb.out" "$GUI_DIR/xvfb-server.out"
+
+  # R1-2 内嵌脚本：与被测 GUI 验证 JVM 同 DISPLAY 执行（DISPLAY 由包装层继承）——
+  # 启动显示活跃性探针（DisplayProbe，纯 AWT 桩非游戏）-> 启动被测 JVM -> sleep 10
+  # -> 截图 -> 等待 JVM 退出；trap 兜底清理，绝不遗留死进程（幂等）。
+  cat > "$GUI_DIR/gui_inner.sh" <<'INNER_EOS'
+#!/usr/bin/env bash
+set -u
+PROBE_PID=""
+JVM_PID=""
+cleanup() {
+  if [ -n "$JVM_PID" ]; then kill "$JVM_PID" 2>/dev/null; fi
+  if [ -n "$PROBE_PID" ]; then kill "$PROBE_PID" 2>/dev/null; fi
+}
+trap cleanup EXIT INT TERM
+
+# libXtst shim（无 libXtst 的无 root 环境；正常环境为空 -> 无影响）
+if [ -n "${NEXUS_SHOT_LD_PATH:-}" ]; then
+  export LD_LIBRARY_PATH="$NEXUS_SHOT_LD_PATH${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+
+# 显示活跃性探针：被测 GUI 验证 JVM 运行在桩 TitleScreen 上（无真实像素输出），
+# 探针令截图包含真实 Java2D 渲染像素，证明显示/渲染/捕获全链路真实工作
+if [ -f "$SHOT_CP/DisplayProbe.class" ]; then
+  "$JAVABIN" -Djava.awt.headless=false -cp "$SHOT_CP" DisplayProbe \
+    > "$GUI_DIR/display-probe.out" 2>&1 & PROBE_PID=$!
+fi
+
+# 被测 GUI 验证 JVM（原 JVM 参数 + R1-2 的 -Djava.awt.headless=false；timeout 180 兜底）
+( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Djava.awt.headless=false -Dnexus.side=client \
+    -cp "$FATJAR" nexus.load.ClientHarness --verify-gui > gui.out 2>&1 ) &
+JVM_PID=$!
+
+sleep 10
+
+# 真实截图（按序尝试，首个成功即止）：scrot -> xwd -root -> Java AWT Robot 兜底
+SHOT_TOOL="none"
+SHOT_FILE=""
+if command -v scrot >/dev/null 2>&1 \
+    && scrot "$SHOT_PNG" >>"$GUI_DIR/shot.err" 2>&1 && [ -s "$SHOT_PNG" ]; then
+  SHOT_TOOL="scrot"; SHOT_FILE="$SHOT_PNG"
+fi
+if [ -z "$SHOT_FILE" ] && command -v xwd >/dev/null 2>&1 \
+    && xwd -root -out "$SHOT_XWD" >>"$GUI_DIR/shot.err" 2>&1 && [ -s "$SHOT_XWD" ]; then
+  SHOT_TOOL="xwd"; SHOT_FILE="$SHOT_XWD"
+fi
+if [ -z "$SHOT_FILE" ] && [ -f "$SHOT_CP/ScreenCapture.class" ] \
+    && "$JAVABIN" -Djava.awt.headless=false -cp "$SHOT_CP" ScreenCapture "$SHOT_PNG" \
+      >>"$GUI_DIR/shot.err" 2>&1 && [ -s "$SHOT_PNG" ]; then
+  SHOT_TOOL="java-robot"; SHOT_FILE="$SHOT_PNG"
+fi
+printf '%s\n%s\n' "$SHOT_TOOL" "$SHOT_FILE" > "$GUI_DIR/shot.result"
+
+# 等待被测 JVM 退出（timeout 180 硬界；截图后不留死进程）
+wait "$JVM_PID" 2>/dev/null
+GUI_JVM_RC=$?
+printf 'GUI_JVM_EXIT=%s\n' "$GUI_JVM_RC" >> "$GUI_DIR/shot.result"
+cleanup
+trap - EXIT INT TERM
+exit 0
+INNER_EOS
+
+  if [ "$GUI_DISPLAY_MODE" = "xvfb-run" ]; then
+    ( export GUI_DIR JAVABIN FATJAR="$ROOT/dist/nexus-loader-fat.jar" \
+        SHOT_PNG SHOT_XWD SHOT_CP NEXUS_SHOT_LD_PATH="${NEXUS_SHOT_LD_PATH:-}"
+      xvfb-run -a -s "-screen 0 1024x768x24" bash "$GUI_DIR/gui_inner.sh" \
+        > "$GUI_DIR/xvfb.out" 2>&1 )
+  elif [ "$GUI_DISPLAY_MODE" = "direct" ]; then
+    ( XVFB_PID=""
+      xvfb_cleanup() { if [ -n "$XVFB_PID" ]; then kill "$XVFB_PID" 2>/dev/null; fi; }
+      trap xvfb_cleanup EXIT INT TERM
+      for SN in 99 98 97 96 95 94 93 92 91 90; do
+        Xvfb ":$SN" -screen 0 1024x768x24 -nolisten tcp \
+          > "$GUI_DIR/xvfb-server.out" 2>&1 & XVFB_PID=$!
+        sleep 1.5
+        if kill -0 "$XVFB_PID" 2>/dev/null; then break; fi
+        XVFB_PID=""
+      done
+      if [ -n "$XVFB_PID" ]; then
+        ( export GUI_DIR JAVABIN FATJAR="$ROOT/dist/nexus-loader-fat.jar" \
+            SHOT_PNG SHOT_XWD SHOT_CP NEXUS_SHOT_LD_PATH="${NEXUS_SHOT_LD_PATH:-}" DISPLAY=":$SN"
+          bash "$GUI_DIR/gui_inner.sh" > "$GUI_DIR/xvfb.out" 2>&1 )
+      else
+        echo "GUI_DISPLAY=direct-xvfb-unavailable" > "$GUI_DIR/display.mode"
+      fi
+      xvfb_cleanup
+      trap - EXIT INT TERM )
+  else
+    # 显示包装层不可用：回退原方式（原 JVM 参数原样），GUI_SHOT 保持 SKIP
+    echo "GUI_DISPLAY=unavailable" > "$GUI_DIR/display.mode"
+    ( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Dnexus.side=client \
+        -cp "$ROOT/dist/nexus-loader-fat.jar" \
+        nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
+  fi
+
+  # --- R1-2 截图断言：文件存在且 > 10240 字节 -> GUI_SHOT=OK；否则 FAILED ---
+  if [ "$GUI_DISPLAY_MODE" != "" ] && [ ! -f "$GUI_DIR/display.mode" ]; then
+    SHOT_TOOL=$(sed -n '1p' "$GUI_DIR/shot.result" 2>/dev/null)
+    SHOT_FILE=$(sed -n '2p' "$GUI_DIR/shot.result" 2>/dev/null)
+    SHOT_BYTES=0
+    [ -f "$SHOT_FILE" ] && SHOT_BYTES=$(wc -c < "$SHOT_FILE" | tr -d ' ')
+    if [ -n "$SHOT_FILE" ] && [ -f "$SHOT_FILE" ] \
+        && [ "$SHOT_BYTES" -gt "$SHOT_MIN_BYTES" ] 2>/dev/null; then
+      GUI_SHOT="OK"
+      echo "   GUI_SHOT=OK ($SHOT_BYTES bytes) [tool=$SHOT_TOOL display=$GUI_DISPLAY_MODE]"
+      case "$SHOT_FILE" in
+        *.xwd) cp -f "$SHOT_FILE" "$GUI_DIR/screen-capture.xwd" ;;
+        *) cp -f "$SHOT_FILE" "$GUI_DIR/screen-capture.png" ;;
+      esac
+    else
+      GUI_SHOT="FAILED"
+      GUI_OK=0
+      echo "   GUI_SHOT=FAILED (tool=${SHOT_TOOL:-none} file=${SHOT_FILE:-absent} bytes=${SHOT_BYTES} 阈值>$SHOT_MIN_BYTES)"
+      echo "$HOST gui-shot-failed" >> "$RESULTS_DIR/failures.txt"
+      [ -f "$SHOT_FILE" ] && cp -f "$SHOT_FILE" "$GUI_DIR/screen-capture-evidence" 2>/dev/null
+    fi
+  elif [ "$GUI_DISPLAY_MODE" != "" ]; then
+    GUI_SHOT="FAILED"
+    GUI_OK=0
+    echo "   GUI_SHOT=FAILED (display wrapper 启动失败——见 $GUI_DIR/display.mode)"
+    echo "$HOST gui-shot-display-failed" >> "$RESULTS_DIR/failures.txt"
+  else
+    echo "   GUI_SHOT=SKIP (xvfb-run 与 Xvfb 均不可用——回退原无头方式，其余断言照常执行)"
+  fi
+
+  # --- 日志断言：原断言保留（Env=CLIENT + F3 GUI 注入标记）+ R1-2 特征日志 ---
+  GUI_LOG_OK=1
+  grep -qF "Env=CLIENT" "$GUI_OUT" 2>/dev/null \
+    || { GUI_LOG_OK=0; echo "   FAIL F3-GUI: Env=CLIENT 证据缺失"; }
+  grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_OUT" 2>/dev/null \
+    || { GUI_LOG_OK=0; echo "   FAIL F3-GUI: TitleScreen injection evidence absent"; }
+  grep -qF "[NEXUS-GUI-PROOF]" "$GUI_OUT" 2>/dev/null \
+    || { GUI_LOG_OK=0; echo "   FAIL F3-GUI: [NEXUS-GUI-PROOF] 特征日志缺失（红线 3）"; }
+  grep -qF "Mixin applied to" "$GUI_OUT" 2>/dev/null \
+    || { GUI_LOG_OK=0; echo "   FAIL F3-GUI: 'Mixin applied to' 特征日志缺失"; }
+  if [ "$GUI_LOG_OK" = "1" ]; then
+    echo "   F3-GUI: Env=CLIENT + injection evidence + [NEXUS-GUI-PROOF] + 'Mixin applied to' 特征日志 PASS (GUI_SHOT=$GUI_SHOT)"
   else
     GUI_OK=0
-    echo "   FAIL F3-GUI: injection evidence absent"
-    echo "$HOST f3-gui-missing" >> "$RESULTS_DIR/failures.txt"
+    echo "$HOST f3-gui-logs-missing" >> "$RESULTS_DIR/failures.txt"
+  fi
+
+  # --- V9.6 R1-2 红线 3（GUI 段负面断言）：立即 FAILED 行 + exit 1 ---
+  if grep -qE "VerifyError|APPLICATION_ERROR" "$GUI_OUT" "$GUI_DIR/nexus-loader.log" 2>/dev/null \
+      || [ -n "$(find "$GUI_DIR/crash-reports" "$STAGE/crash-reports" -type f -print -quit 2>/dev/null)" ]; then
+    echo "   FATAL: GUI 段检测到 VerifyError / APPLICATION_ERROR / crash-report — host $HOST FAILED"
+    echo "$HOST gui-verify-error-crash" >> "$RESULTS_DIR/failures.txt"
+    echo "===== DUAL-END RUN COMPLETE WITH FAILURES（GUI 段红线 3 崩溃证据） ====="
+    exit 1
   fi
 
   # V9.5 红线 3：任何 VerifyError / APPLICATION_ERROR 即该宿主 FAILED

@@ -87,6 +87,15 @@ public final class EntrypointInvoker {
         } else {
             // V9.4：RIFT/Meddle/Kaolin 等历史加载器的监听器/tweak 类也必须执行
             out.addAll(artifact.entrypoints);
+            // V9.6 R1-9 接线：UNKNOWN/drop-in 工件并入远古入口候选（mod_<Name>/
+            // BaseMod/cpw.mods.fml 等字节码级扫描，去重、原版槽位不入表）
+            try {
+                out.addAll(nexus.load.DropInSandbox.legacyEntryCandidates(artifact.file));
+            } catch (Throwable legacyScanFailure) {
+                nexus.core.NexusLogger.warn("legacy entry scan failed for "
+                        + artifact.file.getFileName() + ": "
+                        + legacyScanFailure.getClass().getSimpleName());
+            }
         }
         // v4 F7：双端入口真实选择（与 Fabric Loader 环境语义一致）
         nexus.load.SideDetector.Env env = nexus.load.SideDetector.env();

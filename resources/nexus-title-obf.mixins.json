@@ -1,0 +1,17 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "nexus.mixin.client.titlescreen",
+  "plugin": "nexus.mixin.TitleScreenConfigPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MixinTitleScreen_V1_16_5",
+    "MixinTitleScreen_V1_18_2",
+    "MixinTitleScreen_V1_20_4",
+    "MixinTitleScreen_V1_21_1",
+    "MixinTitleScreen_V24W06A"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

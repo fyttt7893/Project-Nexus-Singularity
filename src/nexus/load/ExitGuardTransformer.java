@@ -24,18 +24,27 @@ public final class ExitGuardTransformer {
     private ExitGuardTransformer() {
     }
 
-    /** 字节级快扫：是否存在 java/lang/System.exit 或 java/lang/Runtime.exit 调用（含描述符特征）。 */
+    /**
+     * 字节级快扫：是否存在 java/lang/System.exit、java/lang/Runtime.exit 或
+     * java/lang/Runtime.halt 调用（含描述符特征）。
+     */
     static boolean hasExitCall(byte[] bytes) {
         // 热修复 #29b：宽匹配 "java/lang/System" 会命中 System.arraycopy（fastutil
-        // 到处都是）——精确匹配：owner + 方法名 "exit" 同时出现才进重写管线。
-        boolean exitName = indexOf(bytes, EXIT_NAME) >= 0;
-        if (!exitName) {
+        // 到处都是）——精确匹配：owner + 方法名 "exit"/"halt" 同时出现才进重写管线。
+        // R1-9：halt-only 类（字节串无 "exit"、仅 "halt" + java/lang/Runtime）此前
+        // 直通快扫门——Runtime.halt(I)V 同样杀死宿主 JVM（isExitCall 下游本就覆盖
+        // halt，此处快扫门与其对齐；DropInSandbox.exitGuardSelfCheck 的 halt 用例
+        // 实证漏拦截）。
+        boolean exitOrHaltName = indexOf(bytes, EXIT_NAME) >= 0
+                || indexOf(bytes, HALT_NAME) >= 0;
+        if (!exitOrHaltName) {
             return false;
         }
         return indexOf(bytes, EXIT_OWNER_1) >= 0 || indexOf(bytes, EXIT_OWNER_2) >= 0;
     }
 
     private static final byte[] EXIT_NAME = "exit".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+    private static final byte[] HALT_NAME = "halt".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
     private static final byte[] EXIT_OWNER_1 = "java/lang/System".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
     private static final byte[] EXIT_OWNER_2 = "java/lang/Runtime".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
 

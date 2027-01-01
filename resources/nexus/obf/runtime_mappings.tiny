@@ -1,0 +1,60 @@
+v1	official	named
+# R1-1（任务 B）：NexusIRemapper 运行时映射表。
+# 数据源：resources/nexus/obf/titlescreen.properties + dedicatedserver.properties
+# （五宿主 1.16.5 / 1.18.2 / 1.20.4 / 1.21.1 / 24w06a Mojang 官方映射摘要）。
+# 格式：首行 v1<tab>official<tab>named；类行 c<tab><obf><tab><mojmap>；
+#       成员行 m<tab><obf><tab><mojmap><tab><desc>（字段行 f 同构；desc 缺省为 3 列）。
+# 成员行归属其上方最近的类行（owner），owner 作用域消歧（如 1.16.5/1.18.2 的
+# init 同为 obf 短名 b，但 owner doy/eeb 不同）。
+# 「# version <v>」标记行供 NexusIRemapper 按宿主版本消歧同名 mojmap 类的
+# 前向映射（TitleScreen 在五个版本各有一个 obf 名，仅取宿主版本行）。
+# 可用 -Dmixin.env.refMapRemappingFile=<外部tiny路径> 覆盖本内置表。
+# version 1.16.5
+c	doy	net.minecraft.client.gui.screens.TitleScreen
+m	b	init	()V
+c	dlj	net.minecraft.client.gui.components.Button
+c	dlj$a	net.minecraft.client.gui.components.Button$OnPress
+c	nr	net.minecraft.network.chat.Component
+c	zg	net.minecraft.server.dedicated.DedicatedServer
+m	<init>	<init>
+# version 1.18.2
+c	eeb	net.minecraft.client.gui.screens.TitleScreen
+m	b	init	()V
+c	eae	net.minecraft.client.gui.components.Button
+c	eae$a	net.minecraft.client.gui.components.Button$OnPress
+c	qk	net.minecraft.network.chat.Component
+c	acx	net.minecraft.server.dedicated.DedicatedServer
+m	<init>	<init>
+# version 1.20.4
+c	fdg	net.minecraft.client.gui.screens.TitleScreen
+m	aN_	init	()V
+c	exg	net.minecraft.client.gui.components.Button
+c	exg$b	net.minecraft.client.gui.components.Button$CreateNarration
+f	p	DEFAULT_NARRATION
+c	exg$c	net.minecraft.client.gui.components.Button$OnPress
+c	vf	net.minecraft.network.chat.Component
+c	eyj	net.minecraft.client.gui.components.Renderable
+c	ama	net.minecraft.server.dedicated.DedicatedServer
+m	<init>	<init>
+# version 1.21.1
+c	fof	net.minecraft.client.gui.screens.TitleScreen
+m	aT_	init	()V
+c	fim	net.minecraft.client.gui.components.Button
+c	fim$b	net.minecraft.client.gui.components.Button$CreateNarration
+f	q	DEFAULT_NARRATION
+c	fim$c	net.minecraft.client.gui.components.Button$OnPress
+c	wz	net.minecraft.network.chat.Component
+c	fjp	net.minecraft.client.gui.components.Renderable
+c	apn	net.minecraft.server.dedicated.DedicatedServer
+m	<init>	<init>
+# version 24w06a
+c	fhk	net.minecraft.client.gui.screens.TitleScreen
+m	aO_	init	()V
+c	fbg	net.minecraft.client.gui.components.Button
+c	fbg$b	net.minecraft.client.gui.components.Button$CreateNarration
+f	p	DEFAULT_NARRATION
+c	fbg$c	net.minecraft.client.gui.components.Button$OnPress
+c	vu	net.minecraft.network.chat.Component
+c	fcj	net.minecraft.client.gui.components.Renderable
+c	aoc	net.minecraft.server.dedicated.DedicatedServer
+m	<init>	<init>

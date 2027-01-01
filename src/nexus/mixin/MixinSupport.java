@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.ProtectionDomain;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.spongepowered.asm.launch.MixinBootstrap;
 import org.spongepowered.asm.mixin.Mixins;
@@ -18,12 +19,36 @@ import nexus.load.NexusClassLoader;
 /**
  * Mixin 子系统门面。
  *
- * 引导序列与 FabricMixinBootstrap.init 逐字对应
- * （nexus-design-reference.md §1.1）：
+ * <p>引导序列与 FabricMixinBootstrap.init 逐字对应
+ * （nexus-design-reference.md §1.1）：</p>
+ * <pre>
  *   System.setProperty("mixin.bootstrapService", ...)   // NexusServiceBootstrap
  *   System.setProperty("mixin.service", ...)            // NexusMixinService
  *   MixinBootstrap.init()
- *   Mixins.addConfiguration("nexus.mixins.json")
+ *   Mixins.addConfiguration("nexus.mixins.json")        // core 分片（仅 Sentinel）
+ *   + 按宿主形态动态注册 title-obf / title-mojmap / server-obf / presence 分片
+ * </pre>
+ *
+ * <p>R1-1 根治（14:10 真实 1.21.1 混淆宿主崩溃复盘）：</p>
+ * <ul>
+ *   <li><b>任务 A 配置分片</b>：旧单配置 nexus.mixins.json 混载 mojmap 目标与
+ *       obf 目标 mixin，混淆宿主上 mojmap 目标类不存在 →
+ *       {@code MixinApplyError: FAILED during PREPARE} 粘性毒化整个 transformer
+ *       会话，连坐 Sentinel（"Sentinel beat executed but injected marker MISSING"）。
+ *       现按宿主检测只注册目标确实存在的分片，从注册面杜绝毒化（插件
+ *       shouldApplyMixin 门控属事后 skip，救不了整配置先期 PREPARE 失败）。</li>
+ *   <li><b>任务 B 运行时重映射</b>：混淆宿主挂载
+ *       {@link nexus.translate.NexusIRemapper}（RemapperChain 标准入口；javap
+ *       实测 IRemapper 不 extends IMixinInternal，故不走 offer 路径），mojmap
+ *       类/成员运行时映射到宿主 obf 名，NexusMixinService 的资源读取兜底层
+ *       消灭 "target was not found"。</li>
+ *   <li><b>任务 C 重入根治</b>：transform 变换路径加同线程重入防护（嵌套
+ *       transformClassBytes 直接放行原始字节码，消除
+ *       {@code ReEntrantTransformerError}）；Sentinel 首次真实织入完成即置位
+ *       静态标记，verifySentinel 后续调用只读标记、绝不重入变换路径。</li>
+ *   <li><b>任务 D 应用日志</b>：织入真实发生（字节码被改写）时打印
+ *       {@code [NEXUS] Mixin applied to <目标类名>}（如 fof），供测试 grep。</li>
+ * </ul>
  */
 public final class MixinSupport {
 
@@ -31,13 +56,26 @@ public final class MixinSupport {
     private static volatile boolean active;
     private static volatile boolean booted;
 
+    /** R1-1 任务 A：已注册 mixin 配置（防重复注册）。 */
+    private static final Set<String> REGISTERED_CONFIGS = ConcurrentHashMap.newKeySet();
+
+    /**
+     * R1-1 任务 C：Sentinel 首次真实织入静态标记位。置位条件 = transform 完成
+     * 且字节码被真实改写，或端到端验证标记通过；verifySentinel 只读不重入。
+     */
+    private static volatile boolean sentinelWoven;
+
+    /**
+     * R1-1 任务 C：同线程变换重入防护。transformClassBytes 执行期间任何嵌套
+     * transform 调用（历史 ReEntrantTransformerError 根因）直接放行原始字节。
+     */
+    private static final ThreadLocal<Object> IN_TRANSFORM = new ThreadLocal<>();
+
     /**
      * 本加载器声明织入目标的白名单：
      *  - 自有验证类（Sentinel：端到端织入验证）
-     *  - v8 F7 宿主 presence 目标（net.minecraft.client.Minecraft /
-     *    net.minecraft.server.dedicated.DedicatedServer）：仅当宿主以
-     *    mojmap 类名定义这些类时命中（现代未混淆宿主）；混淆宿主上类名
-     *    不匹配 -> 不适用（defaultRequire=0 容忍，HostWeaver 兜底）。
+     *  - mojmap 名（现代未混淆宿主 / 隔离舱桩类）
+     *  - 按宿主版本解析的混淆名（fof / apn 等，见 {@link #detectHostProfile}）
      */
     private static final Set<String> TRANSFORM_TARGETS =
             java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -63,15 +101,12 @@ public final class MixinSupport {
             return;
         }
         booted = true;
-        registerObfuscatedTitleScreen();
+        HostProfile host = detectHostProfile();
+        registerObfuscatedTargets(host);
         // v9 真实修复（fat-jar selftest 两次运行真实堆栈驱动）：
         // MixinEnvironment 的「当前环境兼容级别」在 mixin.env.compatLevel 未显式
         // 设置时默认 JAVA_13，而内核自有配置 nexus.mixins.json 声明 JAVA_17 ->
-        // MixinConfig 直接抛 MixinInitialisationError: Error initialising mixin
-        // config nexus.mixins.json（DEBUG 行："Compatibility level JAVA_17 ... is
-        // higher than the maximum level supported ... (JAVA_13)"）。
-        // 修复：内核启动前显式钉住当前环境级别为 JAVA_17（sponge-mixin 0.8.7
-        // 枚举面上限 JAVA_25，JAVA_17 为字节码层面的安全下限）；用户显式配置优先。
+        // MixinConfig 直接抛 MixinInitialisationError。用户显式配置优先。
         if (System.getProperty("mixin.env.compatLevel") == null) {
             System.setProperty("mixin.env.compatLevel", "JAVA_17");
             NexusLogger.info("mixin.env.compatLevel pinned to JAVA_17 "
@@ -82,10 +117,8 @@ public final class MixinSupport {
             System.setProperty("mixin.service", "nexus.mixin.NexusMixinService");
 
             // 热修复(真实堆栈驱动)：fabric sponge-mixin fork 的 GlobalProperties 硬连到
-            // FabricGlobalPropertyService -> FabricLauncherBase.getProperties()，
-            // 非 Fabric launcher 环境下该 map 为 null -> MixinBootstrap.start NPE。
-            // 修复：先经反射调用 protected static setProperties 预置空映射
-            // （javap -p 实测确认的钩子，见 FabricLauncherBase 字节码）。
+            // FabricLauncherBase -> 非 Fabric launcher 环境下该 map 为 null ->
+            // MixinBootstrap.start NPE。修复：反射调用 protected setProperties 预置空映射。
             try {
                 Class<?> flb = Class.forName("net.fabricmc.loader.impl.launch.FabricLauncherBase");
                 java.lang.reflect.Method setProps = flb.getDeclaredMethod("setProperties", java.util.Map.class);
@@ -98,18 +131,68 @@ public final class MixinSupport {
             }
 
             MixinBootstrap.init();
-            Mixins.addConfiguration("nexus.mixins.json");
-            // v8 F7：presence 配置（双端被动确认；defaultRequire=0 ->
-            // 混淆宿主上目标类名不匹配时静默容忍，HostWeaver 兜底）
-            Mixins.addConfiguration("nexus-presence.mixins.json");
-            NexusLogger.info("presence mixins INSTALLED (nexus-presence.mixins.json: "
-                    + "client.MixinClientPresence / server.MixinDedicatedServerPresence; "
-                    + "absent targets tolerated on obfuscated hosts, "
-                    + "HostWeaver fallback active)");
+
+            // R1-1 任务 B：混淆宿主挂载运行时 IRemapper（mojmap→obf 类/成员重映射，
+            // 须先于任何配置 PREPARE）。非混淆宿主绝不挂载（前向方向无意义且危险）。
+            if (host.obfuscated()) {
+                nexus.translate.NexusIRemapper.activate(host.version);
+            } else {
+                NexusLogger.info("Runtime IRemapper not mounted (non-obfuscated host: "
+                        + host.summary() + ")");
+            }
+
+            // ---------------- 任务 A：配置分片动态注册 ----------------
+            // core 分片：仅 SentinelMixin（任何宿主都存在，永不毒化）
+            addConfig("nexus.mixins.json");
+
+            // title 分片：混淆宿主 → 仅 obf 分片；mojmap 桩宿主 → 仅 mojmap 分片；
+            // 两者皆不可见 → 都不注册（无目标解析面，PREPARE 毒化不可能发生）
+            if (host.obfTitle != null) {
+                addConfig("nexus-title-obf.mixins.json");
+                NexusLogger.info("title shard registered: nexus-title-obf.mixins.json "
+                        + "(obf host, TitleScreen=" + host.obfTitle
+                        + ", target=" + host.obfTitleVersion
+                        + "; mojmap shard NOT registered)");
+            } else if (host.mojmapTitleVisible) {
+                addConfig("nexus-title-mojmap.mixins.json");
+                NexusLogger.info("title shard registered: nexus-title-mojmap.mixins.json "
+                        + "(mojmap/stub host, no obf TitleScreen visible; "
+                        + "obf shard NOT registered)");
+            } else {
+                NexusLogger.warn("no TitleScreen target visible on this host ("
+                        + host.summary() + ") — title shards NOT registered "
+                        + "(no target-resolution surface, PREPARE poisoning impossible)");
+            }
+
+            // server-obf 分片：仅服务端宿主注册（ DedicatedServer 构造器捕获；
+            // 缺席 obf 目标按 required:false + defaultRequire:0 日志跳过，绝不毒化）
+            if ("SERVER".equals(host.side)) {
+                addConfig("nexus-server-obf.mixins.json");
+                NexusLogger.info("server shard registered: nexus-server-obf.mixins.json "
+                        + "(side=SERVER, obf DedicatedServer target="
+                        + (host.obfDedicated == null ? "pending (bundler host, late visibility)"
+                                : host.obfDedicated) + ")");
+            }
+
+            // presence 分片（F7 双端被动确认）：同 PREPARE 毒化风险面治理——仅当前
+            // 侧别对应 mojmap 目标类可见时注册（配置的 client[]/server[] 数组仍由
+            // MixinEnvironment 侧别二次过滤；PresenceConfigPlugin 语义不变）
+            if (presenceApplicable(host)) {
+                addConfig("nexus-presence.mixins.json");
+                // 注意：acceptance_v8.sh 断言本行存在（"presence mixins INSTALLED"）
+                NexusLogger.info("presence mixins INSTALLED (nexus-presence.mixins.json: "
+                        + "client.MixinClientPresence / server.MixinDedicatedServerPresence; "
+                        + "host=" + host.summary() + ", absent targets tolerated)");
+            } else {
+                NexusLogger.info("presence config NOT registered (no side-appropriate "
+                        + "mojmap presence target visible, host=" + host.summary()
+                        + " — obf-host capture stays with nexus-server-obf shard "
+                        + "+ SideDetector channels)");
+            }
 
             // 热修复(真实源码驱动)：fabric-loader 的 FabricLauncherBase.finishMixinBootstrapping
             // 在注册配置后反射调用包私有 gotoPhase(INIT) -> gotoPhase(DEFAULT)，
-            // PREINIT 注册的配置只有在相位推进后才会被织入管线应用。逐字复刻该真实序列。
+            // PREINIT 注册的配置只有在相位推进后才会被织入管线应用。
             try {
                 java.lang.reflect.Method m = org.spongepowered.asm.mixin.MixinEnvironment.class
                         .getDeclaredMethod("gotoPhase", org.spongepowered.asm.mixin.MixinEnvironment.Phase.class);
@@ -123,7 +206,7 @@ public final class MixinSupport {
 
             active = true;
             NexusLogger.info("Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService "
-                    + "(standalone service, config nexus.mixins.json)");
+                    + "(standalone service, shards=" + REGISTERED_CONFIGS + ")");
         } catch (Throwable t) {
             active = false;
             NexusLogger.error("Mixin subsystem boot FAILED (degraded to isolation-only mode)", t);
@@ -136,6 +219,26 @@ public final class MixinSupport {
             System.err.println("[MIXIN-BOOT-ROOT] " + root);
             root.printStackTrace(System.err);
         }
+    }
+
+    /** R1-1 任务 A：注册配置（幂等，绝不重复注册；失败降级为告警）。 */
+    private static void addConfig(String name) {
+        if (!REGISTERED_CONFIGS.add(name)) {
+            return;
+        }
+        try {
+            Mixins.addConfiguration(name);
+        } catch (Throwable t) {
+            NexusLogger.warn("mixin config registration failed: " + name + ": " + t);
+        }
+    }
+
+    /** 当前侧别是否注册 presence 分片（客户端：mojmap Minecraft 可见；服务端：mojmap DedicatedServer 可见）。 */
+    private static boolean presenceApplicable(HostProfile host) {
+        if ("CLIENT".equals(host.side)) {
+            return host.mojmapClientVisible;
+        }
+        return "SERVER".equals(host.side) && host.mojmapDedicatedVisible;
     }
 
     /** 由 NexusMixinService.offer(IMixinTransformerFactory) 捕获（与 MixinServiceKnot 相同）。 */
@@ -165,32 +268,108 @@ public final class MixinSupport {
     }
 
     /**
-     * V9.3/V9.5：当前宿主对应的混淆 TitleScreen / DedicatedServer 目标类注册白名单。
-     * 统一经 TitleScreenMappings / DedicatedServerMappings 读取（消除并行解析漂移）；
-     * 织入本体由版本化 Mixin（TitleScreenConfigPlugin 门控）完成。
+     * R1-1 任务 A：宿主形态检测（一次快照，分片注册 + 目标白名单的统一依据）。
+     * 检测优先级：宿主版本精确匹配 > 全已知版本 obf 类资源可见性扫描；
+     * obf 可见优先于 mojmap 桩可见（真实客户端类路径同时含 agent 内置 mojmap 桩，
+     * 必须以宿主 obf 类存在性判定混淆宿主）。
      */
-    private static void registerObfuscatedTitleScreen() {
+    static HostProfile detectHostProfile() {
+        String version = hostVersion();
+        String side;
         try {
-            String version = hostVersion();
-            if (version == null) {
-                return;
-            }
+            side = new NexusMixinService().getSideName();
+        } catch (Throwable t) {
+            side = "SERVER";
+        }
+        // 混淆 TitleScreen：先按检测版本精确匹配，再全已知版本扫描
+        String obfTitle = null;
+        String obfTitleVersion = null;
+        if (version != null) {
             String target = TitleScreenMappings.target(version);
-            String init = TitleScreenMappings.init(version);
-            if (target != null && init != null) {
-                obfTitleScreen = target;
-                obfInit = init;
-                TRANSFORM_TARGETS.add(obfTitleScreen);
-                NexusLogger.info("F3 GUI target registered: " + obfTitleScreen
-                        + "." + obfInit + "() for " + version
-                        + " (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)");
+            if (target != null && hostResourceVisible(target.replace('.', '/') + ".class")) {
+                obfTitle = target;
+                obfTitleVersion = version;
             }
-            String dsTarget = DedicatedServerMappings.target(version);
-            if (dsTarget != null) {
-                TRANSFORM_TARGETS.add(dsTarget);
-                NexusLogger.info("DedicatedServer target registered: " + dsTarget
-                        + " for " + version
-                        + " (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)");
+        }
+        if (obfTitle == null) {
+            for (String v : TitleScreenMappings.knownVersions()) {
+                String target = TitleScreenMappings.target(v);
+                if (target != null && hostResourceVisible(target.replace('.', '/') + ".class")) {
+                    obfTitle = target;
+                    obfTitleVersion = v;
+                    break;
+                }
+            }
+        }
+        // 混淆 DedicatedServer：同序
+        String obfDedicated = null;
+        if (version != null) {
+            String target = DedicatedServerMappings.target(version);
+            if (target != null && hostResourceVisible(target.replace('.', '/') + ".class")) {
+                obfDedicated = target;
+            }
+        }
+        if (obfDedicated == null) {
+            for (String v : TitleScreenMappings.knownVersions()) {
+                String target = DedicatedServerMappings.target(v);
+                if (target != null && hostResourceVisible(target.replace('.', '/') + ".class")) {
+                    obfDedicated = target;
+                    break;
+                }
+            }
+        }
+        return new HostProfile(version, side, obfTitle, obfTitleVersion, obfDedicated,
+                hostResourceVisible("net/minecraft/client/gui/screens/TitleScreen.class"),
+                hostResourceVisible("net/minecraft/client/Minecraft.class"),
+                hostResourceVisible("net/minecraft/server/dedicated/DedicatedServer.class"));
+    }
+
+    /** 资源对本加载器链可见（自身/上下文/系统加载器，不触发类初始化）。 */
+    private static boolean hostResourceVisible(String resource) {
+        ClassLoader cl = MixinSupport.class.getClassLoader();
+        if (cl != null && cl.getResource(resource) != null) {
+            return true;
+        }
+        ClassLoader ctx = Thread.currentThread().getContextClassLoader();
+        if (ctx != null && ctx.getResource(resource) != null) {
+            return true;
+        }
+        ClassLoader sys = ClassLoader.getSystemClassLoader();
+        return sys != null && sys.getResource(resource) != null;
+    }
+
+    /**
+     * V9.3/V9.5/R1-1：当前宿主对应的织入目标白名单注册（检测版本目标 + 可见性
+     * 扫描命中的 obf 目标；bundler 宿主类晚可见，白名单无害预置）。
+     */
+    private static void registerObfuscatedTargets(HostProfile host) {
+        try {
+            String version = host.version;
+            if (version != null) {
+                String target = TitleScreenMappings.target(version);
+                String init = TitleScreenMappings.init(version);
+                if (target != null && init != null) {
+                    obfTitleScreen = target;
+                    obfInit = init;
+                    TRANSFORM_TARGETS.add(obfTitleScreen);
+                    NexusLogger.info("F3 GUI target registered: " + obfTitleScreen
+                            + "." + obfInit + "() for " + version
+                            + " (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)");
+                }
+                String dsTarget = DedicatedServerMappings.target(version);
+                if (dsTarget != null) {
+                    TRANSFORM_TARGETS.add(dsTarget);
+                    NexusLogger.info("DedicatedServer target registered: " + dsTarget
+                            + " for " + version
+                            + " (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)");
+                }
+            }
+            // 可见性扫描命中但版本未报告的目标同样入白名单（真实混淆宿主无版本线索场景）
+            if (host.obfTitle != null) {
+                TRANSFORM_TARGETS.add(host.obfTitle);
+            }
+            if (host.obfDedicated != null) {
+                TRANSFORM_TARGETS.add(host.obfDedicated);
             }
         } catch (Throwable t) {
             NexusLogger.warn("obfuscated target resolution failed: " + t);
@@ -198,22 +377,44 @@ public final class MixinSupport {
     }
 
     /**
-     * 织入（含降级语义：非目标类直通；织入异常回退原始字节码，
-     * 对应 MixinApplicatorStandard 对非 required mixin 的 suppress 处理）。
+     * 织入（含降级语义：非目标类直通；织入异常回退原始字节码）。
+     *
+     * <p>R1-1 任务 C：同线程嵌套调用直接放行原始字节码——transformClassBytes
+     * 执行期间（含 PREPARE 期配置读取触发的类装载）任何再入 transform 的路径
+     * 都会以 ReEntrantTransformerError 失败（真实 fof 宿主 100% 复现），此处
+     * 在入口即消解；真正的织入只发生在最外层变换。</p>
      */
     public static byte[] transform(String className, byte[] bytes) {
         if (!isActive() || !isTransformTarget(className)) {
             return bytes;
         }
+        if (IN_TRANSFORM.get() != null) {
+            NexusLogger.warn("nested mixin transform suppressed for " + className
+                    + " (invoked from inside active transformClassBytes on this thread; "
+                    + "raw bytes returned — ReEntrantTransformerError impossible)");
+            return bytes;
+        }
+        IN_TRANSFORM.set(Boolean.TRUE);
         try {
             byte[] out = transformer.transformClassBytes(className, className, bytes);
             byte[] result = out != null ? out : bytes;
-            NexusLogger.info("Mixin transform " + className + ": " + bytes.length + "B -> " + result.length
-                    + "B (changed=" + (result.length != bytes.length) + ")");
+            boolean changed = result != bytes;
+            if (changed) {
+                // R1-1 任务 D：织入真实发生（字节码被改写）才打印，供测试 grep
+                NexusLogger.info("[NEXUS] Mixin applied to " + className);
+                if (Sentinel.class.getName().equals(className)) {
+                    // R1-1 任务 C：Sentinel 首次真实变换完成，置位静态标记
+                    sentinelWoven = true;
+                }
+            }
+            NexusLogger.info("Mixin transform " + className + ": " + bytes.length + "B -> "
+                    + result.length + "B (changed=" + changed + ")");
             return result;
         } catch (Throwable t) {
             NexusLogger.error("Mixin transform failed for " + className + " (degraded: original bytes kept)", t);
             return bytes;
+        } finally {
+            IN_TRANSFORM.remove();
         }
     }
 
@@ -238,8 +439,16 @@ public final class MixinSupport {
     /**
      * 端到端验证：在全新隔离舱类加载器中加载 Sentinel（其字节码经 IMixinTransformer 织入），
      * 调用 beat()，检查注入标记是否经由共享 NexusLogger 写出。
+     *
+     * <p>R1-1 任务 C：首次真实织入完成即置位 {@link #sentinelWoven} 静态标记位；
+     * 后续验证只读标记（含首次端到端通过后的重复调用），绝不从验证路径再次
+     * 触发 transform（历史链：verifySentinel → transform → 错误处理 → 再次
+     * transform → ReEntrantTransformerError，在此闭环）。</p>
      */
     public static boolean verifySentinel() {
+        if (sentinelWoven) {
+            return true;
+        }
         try {
             NexusClassLoader loader = new NexusClassLoader("nexus-sentinel-verify", selfJarPath(), null);
             Class<?> sentinelClass = loader.loadClass(Sentinel.class.getName());
@@ -249,6 +458,8 @@ public final class MixinSupport {
             if (!live) {
                 NexusLogger.warn("Sentinel beat executed but injected marker MISSING: "
                         + "Mixin transform was not applied (plain beat only)");
+            } else {
+                sentinelWoven = true;
             }
             return live;
         } catch (Throwable t) {
@@ -298,6 +509,46 @@ public final class MixinSupport {
             } catch (Throwable t) {
                 return null;
             }
+        }
+    }
+
+    /** R1-1 任务 A：宿主形态检测快照（不可变）。 */
+    static final class HostProfile {
+        final String version;
+        final String side;
+        /** 可见的混淆 TitleScreen 类名（任一已知版本），无则 null。 */
+        final String obfTitle;
+        final String obfTitleVersion;
+        /** 可见的混淆 DedicatedServer 类名，无则 null。 */
+        final String obfDedicated;
+        final boolean mojmapTitleVisible;
+        final boolean mojmapClientVisible;
+        final boolean mojmapDedicatedVisible;
+
+        HostProfile(String version, String side, String obfTitle, String obfTitleVersion,
+                String obfDedicated, boolean mojmapTitleVisible, boolean mojmapClientVisible,
+                boolean mojmapDedicatedVisible) {
+            this.version = version;
+            this.side = side;
+            this.obfTitle = obfTitle;
+            this.obfTitleVersion = obfTitleVersion;
+            this.obfDedicated = obfDedicated;
+            this.mojmapTitleVisible = mojmapTitleVisible;
+            this.mojmapClientVisible = mojmapClientVisible;
+            this.mojmapDedicatedVisible = mojmapDedicatedVisible;
+        }
+
+        /** 混淆宿主（任一 obf 目标类可见）。 */
+        boolean obfuscated() {
+            return obfTitle != null || obfDedicated != null;
+        }
+
+        String summary() {
+            return "version=" + (version == null ? "unresolved" : version)
+                    + ", side=" + side
+                    + ", obfTitle=" + (obfTitle == null ? "none" : obfTitle)
+                    + ", obfDedicated=" + (obfDedicated == null ? "none" : obfDedicated)
+                    + ", mojmapTitle=" + mojmapTitleVisible;
         }
     }
 }

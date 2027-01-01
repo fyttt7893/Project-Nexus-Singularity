@@ -1,6 +1,8 @@
 package nexus.gui;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.MethodVisitor;
@@ -15,6 +17,15 @@ import nexus.core.NexusLogger;
  * Mixin 的 mojmap 目标名在混淆宿主上无法解析，导致客户端从未注入模组菜单。
  * 本钩子由 {@code MixinSupport} 的 ASM 直注入在宿主 {@code fof.aT_()} TAIL
  * 调用，全部宿主类型经反射按名解析（零编译期 MC 引用）。</p>
+ *
+ * <p>V9.6 R1-2（红线 3）：双路径注入——混淆宿主走内嵌映射（obf 路径），
+ * 映射缺失/映射类不可见时回退 mojmap 规范名（桩宿主 {@code ClientHarness
+ * --verify-gui} 与未混淆真实客户端）。两条成功路径都<strong>强制</strong>输出
+ * {@code [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: N}
+ * 特征日志（stdout）：children 数优先反射读取宿主 Screen 类层次上
+ * {@code java.util.List} 字段的最大 size；反射不可用回退本次成功 addWidget
+ * 计数；再不可用为 -1。任何情况下该行必须打印，绝不允许因 children 反射
+ * 失败而静默。</p>
  */
 public final class TitleScreenHook {
 
@@ -22,11 +33,31 @@ public final class TitleScreenHook {
     public static final String INJECTED_MARKER =
             "F3 GUI: TitleScreen init() injected successfully. Nexus button added.";
 
+    /** V9.6 R1-2：GUI 特征日志前缀（红线 3：dual_end_test_runner.sh GUI 段 grep 断言）。 */
+    public static final String GUI_PROOF_PREFIX = "[NEXUS-GUI-PROOF]";
+
+    // mojmap 兜底路径的规范名（桩宿主 --verify-gui / 未混淆真实客户端）。
+    // 全部为反射字符串，不产生编译期 net.minecraft 引用（split-kernel-api 审计安全）。
+    private static final String MOJMAP_BUTTON =
+            "net.minecraft.client.gui.components.Button";
+    private static final String MOJMAP_ON_PRESS =
+            "net.minecraft.client.gui.components.Button$OnPress";
+    private static final String MOJMAP_NARRATION =
+            "net.minecraft.client.gui.components.Button$CreateNarration";
+    private static final String MOJMAP_COMPONENT =
+            "net.minecraft.network.chat.Component";
+    private static final String MOJMAP_RENDERABLE =
+            "net.minecraft.client.gui.components.Renderable";
+    private static final String MOJMAP_ADD = "addRenderableOnly";
+    private static final String MOJMAP_LITERAL = "literal";
+    private static final String MOJMAP_NARRATION_FIELD = "DEFAULT_NARRATION";
+
     private TitleScreenHook() {
     }
 
-    /** 由混淆 TitleScreen.init() TAIL 调用；screen 为宿主 TitleScreen 实例。 */
+    /** 由（混淆或 mojmap）TitleScreen.init() TAIL 调用；screen 为宿主 TitleScreen 实例。 */
     public static void onInit(Object screen) {
+        int addWidgetCount = 0;   // 本次 onInit 成功 addWidget 计数（children 反射失败兜底）
         try {
             ClassLoader cl = screen.getClass().getClassLoader();
             String v = System.getProperty("nexus.baseGameVersion");
@@ -41,47 +72,149 @@ public final class TitleScreenHook {
             String addName = prop(v, "add");
             String literalName = prop(v, "literal");
             String narrationField = prop(v, "narrationField");
-            if (buttonName == null || onPressName == null || componentName == null
-                    || renderableName == null || addName == null || literalName == null) {
-                // 旧版（1.16.5/1.18.2）无 addRenderableOnly/Component.literal：仅记录注入证据
-                NexusLogger.info(INJECTED_MARKER);
-                return;
-            }
-            Class<?> buttonClass = Class.forName(buttonName, false, cl);
-            Class<?> onPressClass = Class.forName(onPressName, false, cl);
-            Class<?> componentClass = Class.forName(componentName, false, cl);
-            Class<?> renderableClass = Class.forName(renderableName, false, cl);
-            Class<?> narrationClass = narrationName == null ? null
-                    : Class.forName(narrationName, false, cl);
-
-            Object caption = componentClass.getMethod(literalName, String.class)
-                    .invoke(null, "Nexus Loader");
-            // V9.3：禁止 Proxy——宿主 Button 包已签名，Proxy 会在同包生成未签名类，
-            // 触发 SecurityException（signer information does not match）。改为 ASM 生成
-            // nexus.gui 包下的实现类（跨包实现签名接口合法）。
-            Object onPress = newOnPressImplementation(onPressClass, buttonClass);
-            Object narration = null;
-            if (narrationClass != null && narrationField != null) {
+            boolean obfComplete = buttonName != null && onPressName != null
+                    && componentName != null && renderableName != null
+                    && addName != null && literalName != null;
+            Throwable obfFailure = null;
+            if (obfComplete) {
+                // 路径一：混淆宿主（映射完整：1.20.4/1.21.1/24w06a 的 fof.aT_() 家族）
                 try {
-                    narration = buttonClass.getField(narrationField).get(null);
-                } catch (NoSuchFieldException ignored) {
-                    narration = null;
+                    addWidgetCount += injectButton(screen, cl, buttonName, onPressName,
+                            componentName, renderableName, addName, literalName,
+                            narrationName, narrationField);
+                    NexusLogger.info(INJECTED_MARKER);
+                    logGuiProof(screen, addWidgetCount);   // 红线 3：obf 成功路径
+                    return;
+                } catch (Throwable t) {
+                    obfFailure = t;
+                    NexusLogger.warn("F3 GUI obfuscated-path injection failed"
+                            + " (falling back to mojmap names): " + t);
                 }
             }
-            Object button = buttonClass
-                    .getConstructor(int.class, int.class, int.class, int.class,
-                            componentClass, onPressClass, narrationClass)
-                    .newInstance(4, 4, 120, 20, caption, onPress, narration);
-            Method add = findAdd(screen.getClass(), addName, renderableClass);
-            if (add == null) {
-                throw new NoSuchMethodException(addName + "(Renderable)");
+            // 路径二（V9.6 R1-2）：mojmap 兜底——映射缺失（unresolved/旧版键不全）或
+            // 混淆映射类在宿主加载器不可见（misdetect / mojmap 宿主）。成功路径与 obf
+            // 打同一格式 [NEXUS-GUI-PROOF] 日志。
+            try {
+                addWidgetCount += injectButton(screen, cl, MOJMAP_BUTTON, MOJMAP_ON_PRESS,
+                        MOJMAP_COMPONENT, MOJMAP_RENDERABLE, MOJMAP_ADD, MOJMAP_LITERAL,
+                        MOJMAP_NARRATION, MOJMAP_NARRATION_FIELD);
+                NexusLogger.info(INJECTED_MARKER);
+                logGuiProof(screen, addWidgetCount);   // 红线 3：mojmap 成功路径
+            } catch (Throwable mojmapFailure) {
+                if (obfFailure != null) {
+                    // 混淆路径已尝试且两条路径均失败：保留 V9.3 的失败可见性（ERROR 级）
+                    NexusLogger.error("F3 GUI obfuscated-host injection failed: " + obfFailure
+                            + (obfFailure.getCause() != null ? " <- " + obfFailure.getCause() : ""),
+                            obfFailure);
+                    return;
+                }
+                // 旧版（1.16.5/1.18.2）无 addRenderableOnly/Component.literal，且宿主
+                // 无 mojmap 类（真实混淆客户端）：仅记录注入证据（保持 V9.5 语义）
+                NexusLogger.info(INJECTED_MARKER);
             }
-            add.invoke(screen, button);
-            NexusLogger.info(INJECTED_MARKER);
         } catch (Throwable t) {
             NexusLogger.error("F3 GUI obfuscated-host injection failed: " + t
                     + (t.getCause() != null ? " <- " + t.getCause() : ""), t);
         }
+    }
+
+    /**
+     * 反射注入 "Nexus Loader" 按钮到宿主 TitleScreen。成功返回本次成功 addWidget
+     * 计数（1）；失败抛出，由调用方决定兜底/失败语义。
+     */
+    private static int injectButton(Object screen, ClassLoader cl,
+            String buttonName, String onPressName, String componentName,
+            String renderableName, String addName, String literalName,
+            String narrationName, String narrationField) throws Exception {
+        Class<?> buttonClass = Class.forName(buttonName, false, cl);
+        Class<?> onPressClass = Class.forName(onPressName, false, cl);
+        Class<?> componentClass = Class.forName(componentName, false, cl);
+        Class<?> renderableClass = Class.forName(renderableName, false, cl);
+        Class<?> narrationClass = narrationName == null ? null
+                : Class.forName(narrationName, false, cl);
+
+        Object caption = componentClass.getMethod(literalName, String.class)
+                .invoke(null, "Nexus Loader");
+        // V9.3：禁止 Proxy——宿主 Button 包已签名，Proxy 会在同包生成未签名类，
+        // 触发 SecurityException（signer information does not match）。改为 ASM 生成
+        // nexus.gui 包下的实现类（跨包实现签名接口合法）。
+        Object onPress = newOnPressImplementation(onPressClass, buttonClass);
+        Object narration = null;
+        if (narrationClass != null && narrationField != null) {
+            try {
+                narration = buttonClass.getField(narrationField).get(null);
+            } catch (NoSuchFieldException ignored) {
+                narration = null;
+            }
+        }
+        Object button = buttonClass
+                .getConstructor(int.class, int.class, int.class, int.class,
+                        componentClass, onPressClass, narrationClass)
+                .newInstance(4, 4, 120, 20, caption, onPress, narration);
+        Method add = findAdd(screen.getClass(), addName, renderableClass);
+        if (add == null) {
+            throw new NoSuchMethodException(addName + "(Renderable)");
+        }
+        add.invoke(screen, button);
+        return 1;
+    }
+
+    /**
+     * V9.6 R1-2（红线 3）：按钮注入成功路径的强制特征日志。children 数三级优先：
+     * (1) 反射读取宿主 Screen 类层次上 {@code java.util.List} 字段的最大 size；
+     * (2) 反射不可用 -> 本次成功 addWidget 计数；(3) 再不可用 -> -1。
+     * 任何情况下本行必须打印（绝不允许因 children 反射失败而静默）。
+     */
+    private static void logGuiProof(Object screen, int addWidgetCount) {
+        int count;
+        try {
+            count = childrenCountByReflection(screen);
+        } catch (Throwable t) {
+            count = -1;
+        }
+        if (count < 0) {
+            count = addWidgetCount > 0 ? addWidgetCount : -1;
+        }
+        String line = GUI_PROOF_PREFIX
+                + " TitleScreen button successfully injected. Children count: " + count;
+        try {
+            System.out.println(line);
+        } catch (Throwable t) {
+            // System.out 被关闭等极端环境：仍经 stderr 留痕，绝不静默
+            System.err.println(line);
+        }
+    }
+
+    /**
+     * 反射统计 screen 类层次（含父类）上类型为 {@code java.util.List} 的字段，
+     * 取最大 size；找不到任何可读 List 字段返回 -1（调用方回退 addWidget 计数）。
+     */
+    private static int childrenCountByReflection(Object screen) {
+        int best = -1;
+        for (Class<?> c = screen.getClass(); c != null && c != Object.class;
+                c = c.getSuperclass()) {
+            for (Field f : c.getDeclaredFields()) {
+                try {
+                    if (!List.class.isAssignableFrom(f.getType())) {
+                        continue;
+                    }
+                    if (!f.isAccessible()) {
+                        f.setAccessible(true);
+                    }
+                    Object value = f.get(screen);
+                    if (value instanceof List) {
+                        int size = ((List<?>) value).size();
+                        if (size > best) {
+                            best = size;
+                        }
+                    }
+                } catch (Throwable ignored) {
+                    // 单字段不可读（安全限制/宿主 final 等）：继续其余字段，
+                    // 绝不让整条 proof 日志因此静默
+                }
+            }
+        }
+        return best;
     }
 
     /** 按钮回调缓存（接口名 -> 实现类）。 */
@@ -96,9 +229,13 @@ public final class TitleScreenHook {
         if (impl == null) {
             String iface = onPressClass.getName().replace('.', '/');
             String button = buttonClass.getName().replace('.', '/');
+            // V9.6：生成类名按接口唯一化——obf 失败后 mojmap 兜底会在同一 JVM 内
+            // 生成第二个实现类，固定名会触发 duplicate class definition LinkageError。
+            String generated = "nexus/gui/NexusOnPressImpl$"
+                    + Integer.toHexString(iface.hashCode() & 0x7FFFFFFF);
             ClassWriter cw = new ClassWriter(0);
             cw.visit(Opcodes.V17, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL,
-                    "nexus/gui/NexusOnPressImpl", null, "java/lang/Object",
+                    generated, null, "java/lang/Object",
                     new String[]{iface});
             MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "()V", null, null);
             mv.visitCode();

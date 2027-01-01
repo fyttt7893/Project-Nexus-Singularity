@@ -227,7 +227,7 @@ public final class HostBridge {
         }
     }
 
-    // ---------- DedicatedServer 捕获（HostWeaver 注入的钩子） ----------
+    // ---------- DedicatedServer 捕获（MixinDedicatedServer_V* 版本化 Mixin 注入的钩子） ----------
 
     /** 反射读取系统类路径副本 NexusHooks.dedicatedServer（跨加载器静态态）。 */
     public Object dedicatedServer() {
@@ -235,8 +235,11 @@ public final class HostBridge {
             return dedicatedServer;
         }
         try {
-            // 钩子类被 HostWeaver 定义进宿主（bundler）加载器：从该加载器读其静态字段
-            ClassLoader hostLoader = nexus.weaver.HostWeaver.serverLoader();
+            // R1-1：HostWeaver 已删除（红线 1：MC/混淆类只允许 Mixin 织入）。
+            // 钩子调用点来自 nexus-server-obf.mixins.json 的版本化 Mixin，
+            // NexusHooks 按宿主（bundler）加载器可见链解析；宿主加载器在首次
+            // 捕获后由服务端实例的真实加载器自动接管（见下）。
+            ClassLoader hostLoader = null;
             ClassLoader hooksLoader = hostLoader != null ? hostLoader : ClassLoader.getSystemClassLoader();
             Class<?> hooks = Class.forName("nexus.hooks.NexusHooks", true, hooksLoader);
             // 字段为 private（getField 只查公共字段 —— Round 1 真实案例
@@ -262,8 +265,7 @@ public final class HostBridge {
             return server;
         } catch (Throwable t) {
             if (HostBridge.diagN++ % 10 == 0) {
-                System.out.println("[NexusLoader] HostBridge.dedicatedServer() EXCEPTION: "
-                        + t + " (weaverServerLoader=" + nexus.weaver.HostWeaver.serverLoader() + ")");
+                System.out.println("[NexusLoader] HostBridge.dedicatedServer() EXCEPTION: " + t);
             }
             return null;
         }

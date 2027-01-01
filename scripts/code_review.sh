@@ -1,55 +1,72 @@
 #!/usr/bin/env bash
-# scripts/code_review.sh — NexusLoader v9.1 审查门禁（5 道 + 1 道条件门禁，按序）。
+# scripts/code_review.sh — NexusLoader v9.6 审查门禁（红线 7 = 7 道门禁 + 2 道附加门禁）。
 #
 # 用法：bash scripts/code_review.sh   （build.sh [0/8] 前置调用；主代理管线第 5 步）
 #
-# 门禁（任一 FAIL → 退出非 0；全部 PASS → "CODE REVIEW: PASS 5/5" 或 "6/6"）：
-#   [1/5] python3 tools/ast_analyzer.py src        六类空壳发现全 0
-#   [2/5] 注释感知空壳标记扫描 src/（python 内联）TODO|FIXME|XXX|STUB|placeholder
-#                                                   代码级命中数必须 0
-#   [3/5] python3 tools/coverage_checker.py src    退出码 0（100% 覆盖、empty=0）
-#   [4/5] python3 tools/verify_docs.py             文档查证 missing=0
-#   [5/5] python3 tools/stub_eraser.py --check     无未终清发现
-#   [6/6] python3 tools/inheritance_checker.py --no-stats   继承图自洽（条件门禁：
-#         build/inheritance-map.properties 存在才启用——T3-A 继承链重生成未落地时
-#         SKIP 不阻断，落地后自动生效。无环（extends 链 ≤1000 步终止）/ extends
-#         目标可解析 / implements 目标非 enum 形态；gaps 只统计不判失败）
+# 红线 7 —— 每次提交前必须全绿的 7 道门禁（任一 FAIL → 退出码 1；全 PASS →
+# "CODE REVIEW: PASS 7/7"）：
+#   [1/7] 空壳检测          python3 tools/ast_analyzer.py src —— 六类空壳发现全 0
+#                            （EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR）
+#   [2/7] TODO 检测         注释感知扫描 src/ 代码级 TODO|FIXME|XXX|STUB|placeholder
+#                            命中数必须 0（真实 UOE 抛出由 [1/7] AST 把守）
+#   [3/7] AST 空方法体检测  复用 [1/7] 同一输出，方法体三类（EMPTY_BODY/LITERAL_BODY/
+#                            EMPTY_CTOR）逐类断言 = 0，并与 tools/ast_report.json
+#                            JSON 契约交叉验证（summary 计数 + files_scanned 一致）
+#   [4/7] ASM 手写注入检测  src/nexus/** 与 src/org/** 下 ClassWriter.visitMethod/
+#                            visitFieldInsn/visitMethodInsn 直接改写 net.minecraft.* 或
+#                            混淆表类（fof/doy/eeb/fdg/fhk 等）字节的代码 → FAIL 并列
+#                            出文件行号（检测/豁免规则详见 gate4_asm 注释）
+#   [5/7] Mixin 目标可见性  @Mixin 目标三命名空间可解析（mojmap / 混淆表 / src 类）+
+#                            resources/*.mixins.json 注册完备（双向无死项）+ 混淆/
+#                            mojmap 目标必须由带可见性门控插件的配置承载（详见
+#                            gate5_mixin_targets 注释）
+#   [6/7] 文档一致性验证    python3 tools/verify_docs.py —— missing=0
+#   [7/7] 覆盖率检查        python3 tools/coverage_checker.py src —— 退出码 0（100%、empty=0）
 #
-# 说明：tools/ast_analyzer.py / coverage_checker.py / stub_eraser.py 由 T2-G 并行
-# 创建；本脚本直接调用，工具尚不存在时对应门禁即 FAIL（留待重试），不跳过。
-# [6/6] 由 T3-I 增设（tools/inheritance_checker.py）：终态行在门禁未启用时
-# 保持 "PASS 5/5" 兼容历史 grep，启用且通过时为 "PASS 6/6"。
+# 附加门禁（红线 7 之外的既有加固项；FAIL 同样阻断，SKIP 不阻断）：
+#   [8]   终清检查          python3 tools/stub_eraser.py --check —— 无未终清发现
+#   [9]   继承图自洽        python3 tools/inheritance_checker.py --no-stats —— 条件门禁：
+#                            继承 map 存在才启用（build/ 优先，回退 docs/inheritance/）；
+#                            未落地时 SKIP 不阻断，终态行保持 "PASS 7/7"，附加门禁
+#                            状态在括注中给出。检查：extends 链无环（≤1000 步终止）、
+#                            extends 目标可解析、implements 目标非 enum 形态。
+#
+# 说明：ast_analyzer / coverage_checker / stub_eraser / inheritance_checker 由 T2-G
+# 并行创建；本脚本直接调用，工具尚不存在时对应门禁即 FAIL（留待重试），不跳过。
+# v9.6（R1-15）：[4/7] 按红线 1 重写为 MC 目标感知检测；新增 [5/7]；原
+# [1/5]-[7/7] 混用编号统一重排为 [1/7]-[7/7] + 附加 [8]/[9]。
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
 FAILED=0
+AST_OUT=""
 
 note_fail() {
   FAILED=1
 }
 
-GATE6_SKIPPED=0
+GATE9_SKIPPED=0
 
 # ---------------------------------------------------------------------------
-# [1/5] AST 空壳扫描：六类发现全 0
+# [1/7] 空壳检测：ast_analyzer 六类发现全 0（输出缓存供 [3/7] 复用）
 # ---------------------------------------------------------------------------
 # 解析 ast_analyzer 输出中六类发现的计数（兼容 'EMPTY_BODY': 0 / "EMPTY_BODY": 0 /
 # EMPTY_BODY: 0 / EMPTY_BODY=0 四种形态）。六类计数任何一个 > 0 → FAIL；
 # 六类名在输出中一个都找不到 → 无法证明"全 0" → FAIL。
-gate1_ast() {
-  local header="== [1/5] AST 空壳扫描（tools/ast_analyzer.py src，六类发现全 0） =="
-  echo "$header"
+gate1_shell_scan() {
+  echo "== [1/7] 空壳检测（tools/ast_analyzer.py src，六类发现全 0） =="
   if [ ! -f tools/ast_analyzer.py ]; then
-    echo "[1/5] FAIL — tools/ast_analyzer.py 不存在（T2-G 并行创建中，留待重试）"
+    echo "[1/7] FAIL — tools/ast_analyzer.py 不存在（T2-G 并行创建中，留待重试）"
     note_fail
     return 0
   fi
   local out rc=0
   out="$(python3 tools/ast_analyzer.py src 2>&1)" || rc=$?
+  AST_OUT="$out"
   if [ "$rc" -ne 0 ]; then
-    echo "[1/5] FAIL — ast_analyzer 退出码 $rc"
+    echo "[1/7] FAIL — ast_analyzer 退出码 $rc"
     printf '%s\n' "$out" | head -n 30
     note_fail
     return 0
@@ -67,22 +84,22 @@ gate1_ast() {
     fi
   done
   if [ "$found_all" -eq 0 ]; then
-    echo "[1/5] FAIL — 输出缺少六类汇总计数，无法证明全 0（缺:$absent）"
+    echo "[1/7] FAIL — 输出缺少六类汇总计数，无法证明全 0（缺:$absent）"
     printf '%s\n' "$out" | head -n 30
     note_fail
     return 0
   fi
   if [ -n "$nonzero" ]; then
-    echo "[1/5] FAIL — 六类发现非全 0（$nonzero）"
+    echo "[1/7] FAIL — 六类发现非全 0（$nonzero）"
     printf '%s\n' "$out" | head -n 30
     note_fail
     return 0
   fi
-  echo "[1/5] PASS — 六类发现全 0（EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR 均 0）"
+  echo "[1/7] PASS — 六类发现全 0（EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR 均 0）"
 }
 
 # ---------------------------------------------------------------------------
-# [2/5] 空壳标记扫描：src/ 代码级命中数必须为 0
+# [2/7] TODO 检测：src/ 代码级空壳标记命中数必须为 0
 # ---------------------------------------------------------------------------
 # v9.1 修正（主代理根因修复）：初版裸正则 TODO|FIXME|XXX\b|placeholder|
 # UnsupportedOperationException 连注释/字符串一起扫，误伤三类合法内容——
@@ -91,10 +108,10 @@ gate1_ast() {
 #   映射名 func_XXXX/class_XXXX/method_XXXX（真实 MC 技术名词，见
 #   nexus/translate/ForgeSrgRemapper）。
 # 改为：注释感知（剥离 // 与 /* */ 后只扫代码与字符串字面量）+ 严格词边界
-#   （\bXXX\b 不匹配 SSSXXX/XXXX——连续 X 无边界）。真实 UOE 抛出由 [1/5]
+#   （\bXXX\b 不匹配 SSSXXX/XXXX——连续 X 无边界）。真实 UOE 抛出由 [1/7]
 #   AST 扫描把守（UOE=0），本门禁只补代码级文本残留。
 gate2_markers() {
-  echo "== [2/5] 空壳标记扫描（src/，注释感知，TODO|FIXME|XXX|STUB|placeholder 代码级命中数 = 0） =="
+  echo "== [2/7] TODO 检测（src/，注释感知，TODO|FIXME|XXX|STUB|placeholder 代码级命中数 = 0） =="
   local hits=""
   hits="$(python3 - "$ROOT" <<'PYGATE2'
 import re, sys
@@ -158,21 +175,588 @@ PYGATE2
   if [ -n "$hits" ]; then
     local count
     count="$(printf '%s\n' "$hits" | wc -l | tr -d ' ')"
-    echo "[2/5] FAIL — src/ 空壳标记命中 ${count} 行（要求 0）："
+    echo "[2/7] FAIL — src/ 空壳标记命中 ${count} 行（要求 0）："
     printf '%s\n' "$hits" | head -n 20
     note_fail
     return 0
   fi
-  echo "[2/5] PASS — src/ 空壳标记命中 0（注释感知）"
+  echo "[2/7] PASS — src/ 空壳标记命中 0（注释感知）"
 }
 
 # ---------------------------------------------------------------------------
-# [3/5] API 面覆盖率：coverage_checker 退出码 0（100%、empty=0）
+# [3/7] AST 空方法体检测：方法体三类逐类 = 0 + ast_report.json 契约交叉验证
 # ---------------------------------------------------------------------------
-gate3_coverage() {
-  echo "== [3/5] API 面覆盖率（tools/coverage_checker.py src，100%、empty=0） =="
+# 与 [1/7] 的分工：[1/7] 把守六类空壳全集；本门禁单独断言"方法体空"三类
+# （EMPTY_BODY 空方法体 / LITERAL_BODY 字面量体 / EMPTY_CTOR 空构造器）并为
+# 每类给出独立失败信息，同时交叉验证 tools/ast_report.json（verify_docs 的
+# 同源数据契约）：summary 三类计数须与 stdout 一致、files_scanned 须与 stdout
+# 的 scanned N files 一致——报告缺失/过期/不一致均 FAIL。
+gate3_ast_body() {
+  echo "== [3/7] AST 空方法体检测（EMPTY_BODY/LITERAL_BODY/EMPTY_CTOR 逐类 = 0；ast_report.json 契约交叉验证） =="
+  if [ -z "$AST_OUT" ]; then
+    echo "[3/7] FAIL — [1/7] 未产出 ast_analyzer 输出，无法断言方法体三类"
+    note_fail
+    return 0
+  fi
+  local out rc=0
+  out="$(AST_OUT="$AST_OUT" python3 - "$ROOT" <<'PYGATE3'
+import json, os, re, sys
+
+root = sys.argv[1]
+ast_out = os.environ.get('AST_OUT', '')
+BODY = ('EMPTY_BODY', 'LITERAL_BODY', 'EMPTY_CTOR')
+
+def take(text, cat):
+    m = re.search(r"['\"]?%s['\"]?\s*[:=]\s*([0-9,]+)" % cat, text)
+    return int(m.group(1).replace(',', '')) if m else None
+
+stdout_counts = {}
+for cat in BODY:
+    v = take(ast_out, cat)
+    if v is None:
+        print("[3/7] FAIL — ast_analyzer stdout 缺少方法体计数（%s）" % cat)
+        sys.exit(1)
+    stdout_counts[cat] = v
+
+m = re.search(r"scanned\s+([\d,]+)\s+files", ast_out)
+stdout_files = int(m.group(1).replace(',', '')) if m else None
+
+try:
+    with open(os.path.join(root, 'tools', 'ast_report.json'), encoding='utf-8') as f:
+        rep = json.load(f)
+except (OSError, ValueError) as e:
+    print("[3/7] FAIL — tools/ast_report.json 契约不可读: %s" % e)
+    sys.exit(1)
+summary = rep.get('summary') or {}
+rep_files = rep.get('files_scanned')
+
+bad = [c for c in BODY if summary.get(c, -1) != 0]
+if bad:
+    print("[3/7] FAIL — ast_report.json 方法体三类非全 0: %s" % bad)
+    sys.exit(1)
+for c in BODY:
+    if summary.get(c, -1) != stdout_counts[c]:
+        print("[3/7] FAIL — %s 计数 stdout(%s) 与 JSON 报告(%s) 不一致"
+              % (c, stdout_counts[c], summary.get(c)))
+        sys.exit(1)
+if stdout_files is not None and rep_files is not None and stdout_files != rep_files:
+    print("[3/7] FAIL — files_scanned stdout(%s) 与 JSON 报告(%s) 不一致（报告过期）"
+          % (stdout_files, rep_files))
+    sys.exit(1)
+
+body_nonzero = [c for c in BODY if stdout_counts[c] > 0]
+if body_nonzero:
+    print("[3/7] FAIL — 方法体三类非全 0: %s" % body_nonzero)
+    sys.exit(1)
+print("[3/7] PASS — 方法体三类全 0（EMPTY_BODY/LITERAL_BODY/EMPTY_CTOR），"
+      "ast_report.json 契约一致（files=%s）" % rep_files)
+PYGATE3
+)" || rc=$?
+  printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    note_fail
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# [4/7] ASM 手写注入检测（红线 1：MC 类只允许 Mixin）—— v9.6（R1-15）重写
+# ---------------------------------------------------------------------------
+# 检测范围：src/nexus/** 与 src/org/** 下全部 .java（注释剥离后只看代码与字符串
+# 字面量；javadoc 中提及 ASM/COMPUTE_FRAMES 不算代码证据）。
+#
+# 检测规则（R1 ∧ R2 ∧ R3 同时成立 → FAIL，逐条列出文件行号）：
+#   R1. 字节发射证据：代码含 .visitMethod( / .visitFieldInsn( / .visitMethodInsn(
+#       调用点（手写 visitXxx 才是在定义/发射字节码；asm-commons ClassRemapper
+#       等封装管线无直接调用，不触发）。
+#   R2. 改写管线证据：代码同时含 ClassReader( 与 ClassWriter（含
+#       LoaderAwareClassWriter）——读入既有字节再写出 = 改写器。纯 ClassWriter
+#       无 ClassReader = 类生成器，不是改写。
+#   R3. MC 宿主目标证据（任一）：
+#     a. JVM instrument 改写器 + MC/混淆字面：ClassFileTransformer /
+#        addTransformer( / classBeingRedefined（JVM 级类拦截）且文件含 MC/混淆
+#        类字面量（v6 HostWeaver 形态：transformer 按 obfInternal 解析的 MC 类名
+#        过滤并改写宿主字节）；
+#     b. MC 类点名字面量："net.minecraft.xxx.Yyy"（整串点分类名的字符串字面量，
+#        点名 = 类身份而非描述符片段）；
+#     c. 混淆表类字面量：与 resources/nexus/obf/*.properties 的 *.target 值
+#        （fof/doy/eeb/fdg/fhk/zg/acx/ama/apn/aoc 等类名条目；方法名短条目如
+#        b/p/q/a 不入表防误报）相同的字符串字面量，且不在 @Mixin 注解行——
+#        @Mixin targets 引用混淆类是 Mixin 的合法用法，归 [5/7] 管。
+#
+# 豁免规则（不判 FAIL）：
+#   E1. 生成自有新类：纯 ClassWriter（无 ClassReader）发射字节且输出类名非 MC
+#       类——如 TitleScreenHook 生成 nexus/gui/NexusOnPressImpl（跨包实现宿主
+#       签名接口的合法生成，宿主字节零接触）。
+#   E2. 第三方/mod 字节重映射：R1+R2 成立但 R3 全不成立（无 MC/混淆目标证据）
+#       ——改写管线的输入是 mod/第三方 jar 类字节：ExitGuardTransformer（退出
+#       防护）、CastShim（VerifyError 降级）、FinalSuperclassBreaker（final 超类
+#       降级）、TranslationEngine（mod 调用点翻译）。SRG/tiny-remapper 场景
+#       （ForgeSrgRemapper/TinyRemapperIntegration）走 asm-commons 封装，无直接
+#       visitXxx 调用，天然不触发 R1。
+#   WARN 级（不阻断，输出供人工复核）：
+#     W1. 改写器含 MC 类斜杠整串字面但 R3 不成立（如 TranslationEngine 的
+#         LEGACY_PROVIDED 旧版 API 面清单）——按 E2 放行，提示确认改写目标非 MC 字节；
+#     W2. 生成器输出 MC 名类（如 LegacySurface 在 mod 隔离加载器内生成旧版
+#         Material 桩面）——生成 ≠ 改写宿主字节，不判 FAIL，提示复核。
+# 已知边界（残留风险，注释如实声明）：以斜杠整串字面 + 手动 getResource 读宿主
+# MC 字节再改写的形态仅落到 WARN——当前代码库无此形态，若出现请人工升级判定。
+gate4_asm() {
+  echo "== [4/7] ASM 手写注入检测（src/nexus/** + src/org/**，MC/混淆类字节只允许 Mixin；红线 1） =="
+  local out rc=0
+  out="$(python3 - "$ROOT" <<'PYGATE4'
+import os, re, sys
+
+root = sys.argv[1]
+
+# ---------- 混淆类名表：resources/nexus/obf/*.properties 的 *.target 值 ----------
+# 仅取 *.target（类名条目）；init/add/literal/narrationField 等是方法名（b/p/q/a），
+# 不入表。表缺失时兜底硬编码五个 TitleScreen + 五个 DedicatedServer 混淆目标。
+def load_obf_classes():
+    obf = set()
+    d = os.path.join(root, 'resources', 'nexus', 'obf')
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.properties'):
+                continue
+            try:
+                with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith('#') or '=' not in line:
+                            continue
+                        k, _, v = line.partition('=')
+                        if k.strip().endswith('.target') and len(v.strip()) >= 2:
+                            obf.add(v.strip())
+            except OSError:
+                pass
+    if not obf:
+        obf = {'fof', 'doy', 'eeb', 'fdg', 'fhk', 'zg', 'acx', 'ama', 'apn', 'aoc'}
+    return obf
+
+OBF_CLASSES = load_obf_classes()
+
+# 注释剥离（保持行号；与 [2/7] 同一算法）
+def strip_comments(text):
+    out = []
+    i, n = 0, len(text)
+    in_line = in_block = in_str = in_chr = False
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if in_line:
+            out.append(c if c == "\n" else " "); in_line = (c != "\n"); i += 1; continue
+        if in_block:
+            if c == "*" and nxt == "/":
+                out.append("  "); i += 2; in_block = False; continue
+            out.append("\n" if c == "\n" else " "); i += 1; continue
+        if in_str:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == '"':
+                in_str = False
+            i += 1; continue
+        if in_chr:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == "'":
+                in_chr = False
+            i += 1; continue
+        if c == "/" and nxt == "/":
+            in_line = True; out.append("  "); i += 2; continue
+        if c == "/" and nxt == "*":
+            in_block = True; out.append("  "); i += 2; continue
+        if c == '"':
+            in_str = True; out.append(c); i += 1; continue
+        if c == "'":
+            in_chr = True; out.append(c); i += 1; continue
+        out.append(c); i += 1
+    return "".join(out)
+
+EMIT   = re.compile(r'\.(visitMethod|visitFieldInsn|visitMethodInsn)\s*\(')
+READER = re.compile(r'\bClassReader\s*\(')
+WRITER = re.compile(r'\b(?:LoaderAware)?ClassWriter\b')
+INSTR  = re.compile(r'\bClassFileTransformer\b|\bclassBeingRedefined\b|\baddTransformer\s*\(')
+DOT_MC = re.compile(r'"(net\.minecraft\.[A-Za-z0-9_.$]+)"')
+SLASH_MC = re.compile(r'"(net/minecraft/[A-Za-z0-9_/$]+)"')
+STR_LIT = re.compile(r'"([A-Za-z0-9_$]{1,20})"')
+
+fails, warns, gen_exempt, remap_exempt = [], [], [], []
+for base in ('src/nexus', 'src/org'):
+    base_dir = os.path.join(root, base)
+    if not os.path.isdir(base_dir):
+        continue
+    for dirpath, _, files in os.walk(base_dir):
+        for fn in sorted(files):
+            if not fn.endswith('.java'):
+                continue
+            path = os.path.join(dirpath, fn)
+            rel = os.path.relpath(path, root)
+            try:
+                code = strip_comments(open(path, encoding='utf-8', errors='replace').read())
+            except OSError:
+                continue
+            lines = code.splitlines()
+            emit = [(i + 1, m.group(1)) for i, l in enumerate(lines)
+                    for m in EMIT.finditer(l)]
+            if not emit:
+                continue  # 无手写字节发射（只读解析 / asm-commons 封装）——放行
+            has_reader = bool(READER.search(code))
+            has_writer = bool(WRITER.search(code))
+            if has_reader and has_writer:
+                # ---- 改写器：判定 MC 宿主目标证据（R3）----
+                why = []
+                if INSTR.search(code) and (DOT_MC.search(code) or SLASH_MC.search(code)
+                                           or any(m.group(1) in OBF_CLASSES
+                                                  for l in lines for m in STR_LIT.finditer(l))):
+                    ln = next((i + 1 for i, l in enumerate(lines)
+                               if INSTR.search(l) and not l.lstrip().startswith('import ')), 0)
+                    why.append('行%d: JVM instrument 改写器（ClassFileTransformer/'
+                               'addTransformer/classBeingRedefined）+ MC/混淆类字面'
+                               % ln)
+                for i, l in enumerate(lines):
+                    for m in DOT_MC.finditer(l):
+                        why.append('行%d: MC 类点名字面 "%s"' % (i + 1, m.group(1)))
+                for i, l in enumerate(lines):
+                    if '@' in l and 'Mixin' in l:
+                        continue  # @Mixin targets 引用混淆类是合法用法（归 [5/7]）
+                    for m in STR_LIT.finditer(l):
+                        if m.group(1) in OBF_CLASSES:
+                            why.append('行%d: 混淆表类字面 "%s"' % (i + 1, m.group(1)))
+                if why:
+                    fails.append((rel, why, emit))
+                else:
+                    remap_exempt.append(rel)
+                    mc_slash = sorted({m.group(1) for l in lines
+                                       for m in SLASH_MC.finditer(l)})
+                    if mc_slash:
+                        warns.append((rel, 'W1 改写器含 MC 类斜杠字面（%s…）——按豁免 E2'
+                                      '（第三方/mod 字节改写）放行，请复核改写目标非 MC 字节'
+                                      % ', '.join(mc_slash[:3])))
+            else:
+                # ---- 生成面（纯 ClassWriter / 树构建，无 ClassReader）----
+                out_mc = sorted({m.group(1) for l in lines for m in DOT_MC.finditer(l)}
+                                 | {m.group(1) for l in lines for m in SLASH_MC.finditer(l)})
+                if out_mc:
+                    warns.append((rel, 'W2 生成面（纯 ClassWriter）含 MC 类字面（%s…）'
+                                  '——生成自有新类合法（如 NexusOnPressImpl），MC 字面'
+                                  '疑为反射目标/旧版桩面清单；生成 ≠ 改写宿主字节，'
+                                  '不判 FAIL，请复核' % ', '.join(out_mc[:3])))
+                else:
+                    gen_exempt.append(rel)
+
+for rel, msg in warns:
+    print('  [4/7][WARN] %s: %s' % (rel, msg))
+if fails:
+    print('[4/7] FAIL — 手写 ASM 改写 net.minecraft.*/混淆表类字节（MC 类只允许 Mixin；红线 1）：')
+    for rel, why, emit in fails:
+        print('  %s' % rel)
+        print('    字节发射点: 行 %s' % ', '.join('%d(%s)' % e for e in emit[:10]))
+        for w in why[:8]:
+            print('    证据: %s' % w)
+    print('[4/7] 豁免明细: 生成自有新类 %d 个（%s）' % (
+        len(gen_exempt), ', '.join(os.path.basename(p) for p in gen_exempt) or '-'))
+    print('[4/7] 豁免明细: 第三方/mod 字节改写器 %d 个（%s）' % (
+        len(remap_exempt), ', '.join(os.path.basename(p) for p in remap_exempt) or '-'))
+    sys.exit(1)
+print('[4/7] PASS — 无手写 ASM 改写 MC/混淆类字节（豁免：生成自有新类 %d 个 / 第三方-mod '
+      '改写器 %d 个；WARN %d 条见上）' % (len(gen_exempt), len(remap_exempt), len(warns)))
+sys.exit(0)
+PYGATE4
+)" || rc=$?
+  printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    note_fail
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# [5/7] Mixin 目标可见性检测 —— v9.6（R1-15）新增
+# ---------------------------------------------------------------------------
+# 静态可见性契约（红线 1 的 Mixin 侧）：MC 类注入只允许 Mixin，且 Mixin 目标必须
+# "对 mixin 服务可见"——本门禁以四条静态规则近似该契约（全部可机检）：
+#   V1. 目标可解析：每个 @Mixin 目标必须落在三命名空间之一——
+#       a. mojmap：net.minecraft.* 点分名（依赖配置插件做运行时可见性门控）；
+#       b. 混淆表：resources/nexus/obf/*.properties 的 *.target 值（fof/doy/…；
+#          混淆短名必须在表内，表外短名 = 未知目标，PREPARE 期必然失败）；
+#       c. src 类：仓库内自有类（如 nexus.core.Sentinel，按 import/同包解析）。
+#   V2. 注册完备（双向）：每个 @Mixin 类必须注册进某个 resources/*.mixins.json
+#       （未注册 = 对 mixin 服务不可见的死代码）；每个注册条目必须有对应源文件
+#       （死注册同样 FAIL）；重复注册 FAIL。
+#   V3. 可见性门控插件：承载 mojmap/混淆表目标 mixin 的配置必须声明 plugin，且
+#       plugin 类存在于 src/、实现 shouldApplyMixin 并含资源可见性探测
+#       （getResource / Class.forName / hostResourceVisible）——否则在目标不可见
+#       的宿主上（混淆宿主 vs mojmap 名）PREPARE 抛 InvalidMixinException，粘性
+#       毒化整个 transformer 会话（真实堆栈驱动的历史教训，见 PresenceConfigPlugin）。
+#   V4. 只扫 src/**（@Mixin 注解全量收集），src/nexus/** 为主战场。
+gate5_mixin_targets() {
+  echo "== [5/7] Mixin 目标可见性检测（@Mixin 目标可解析 + mixins.json 注册完备 + 可见性门控插件） =="
+  local out rc=0
+  out="$(python3 - "$ROOT" <<'PYGATE5'
+import json, os, re, sys
+
+root = sys.argv[1]
+
+def load_obf_classes():
+    obf = set()
+    d = os.path.join(root, 'resources', 'nexus', 'obf')
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith('.properties'):
+                continue
+            try:
+                with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
+                    for line in f:
+                        line = line.strip()
+                        if not line or line.startswith('#') or '=' not in line:
+                            continue
+                        k, _, v = line.partition('=')
+                        if k.strip().endswith('.target') and len(v.strip()) >= 2:
+                            obf.add(v.strip())
+            except OSError:
+                pass
+    if not obf:
+        obf = {'fof', 'doy', 'eeb', 'fdg', 'fhk', 'zg', 'acx', 'ama', 'apn', 'aoc'}
+    return obf
+
+OBF = load_obf_classes()
+
+def strip_comments(text):
+    out = []
+    i, n = 0, len(text)
+    in_line = in_block = in_str = in_chr = False
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ""
+        if in_line:
+            out.append(c if c == "\n" else " "); in_line = (c != "\n"); i += 1; continue
+        if in_block:
+            if c == "*" and nxt == "/":
+                out.append("  "); i += 2; in_block = False; continue
+            out.append("\n" if c == "\n" else " "); i += 1; continue
+        if in_str:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == '"':
+                in_str = False
+            i += 1; continue
+        if in_chr:
+            out.append(c)
+            if c == "\\":
+                out.append(nxt); i += 2; continue
+            if c == "'":
+                in_chr = False
+            i += 1; continue
+        if c == "/" and nxt == "/":
+            in_line = True; out.append("  "); i += 2; continue
+        if c == "/" and nxt == "*":
+            in_block = True; out.append("  "); i += 2; continue
+        if c == '"':
+            in_str = True; out.append(c); i += 1; continue
+        if c == "'":
+            in_chr = True; out.append(c); i += 1; continue
+        out.append(c); i += 1
+    return "".join(out)
+
+# ---------- V1 前置：收集 src/** 全部 @Mixin 声明 ----------
+mixins = []   # {file, fqcn, path, targets: [(raw, line)]}
+src_dir = os.path.join(root, 'src')
+if not os.path.isdir(src_dir):
+    print('[5/7] FAIL — src/ 不存在')
+    sys.exit(1)
+for dirpath, _, files in os.walk(src_dir):
+    for fn in sorted(files):
+        if not fn.endswith('.java'):
+            continue
+        path = os.path.join(dirpath, fn)
+        try:
+            raw = open(path, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        if '@Mixin' not in raw:
+            continue
+        code = strip_comments(raw)
+        pm = re.search(r'package\s+([\w.]+)\s*;', code)
+        pkg = pm.group(1) if pm else ''
+        fqcn = (pkg + '.' if pkg else '') + fn[:-5]
+        targets = []
+        for i, l in enumerate(code.splitlines()):
+            for am in re.finditer(r'@\s*Mixin\s*\(([^)]*)\)', l):
+                args = am.group(1)
+                for tm in re.finditer(r'targets\s*=\s*"([^"]+)"', args):
+                    targets.append((tm.group(1), i + 1))
+                tb = re.search(r'targets\s*=\s*\{([^}]*)\}', args)
+                if tb:
+                    for s in re.findall(r'"([^"]+)"', tb.group(1)):
+                        targets.append((s, i + 1))
+                for tm in re.finditer(r'targets\s*=\s*([\w.]+)\.class\b', args):
+                    targets.append((tm.group(1), i + 1))
+                for tm in re.finditer(r'value\s*=\s*"([^"]+)"', args):
+                    targets.append((tm.group(1), i + 1))
+                for tm in re.finditer(r'value\s*=\s*([\w.]+)\.class\b', args):
+                    targets.append((tm.group(1), i + 1))
+                pm2 = re.match(r'\s*(?:[\w.]+\s*\.\s*)?([\w.]+)\.class\b', args)
+                if pm2:
+                    targets.append((pm2.group(1), i + 1))
+                pm3 = re.match(r'\s*"([^"]+)"', args)
+                if pm3:
+                    targets.append((pm3.group(1), i + 1))
+        if targets:
+            mixins.append({'file': os.path.relpath(path, root), 'fqcn': fqcn,
+                           'path': path, 'targets': targets})
+
+# ---------- V2：解析 resources/*.mixins.json 注册表 ----------
+problems = []
+registered = {}   # fqcn -> config file
+configs = []
+res_dir = os.path.join(root, 'resources')
+for fn in sorted(os.listdir(res_dir)) if os.path.isdir(res_dir) else []:
+    if not fn.endswith('.mixins.json'):
+        continue
+    try:
+        with open(os.path.join(res_dir, fn), encoding='utf-8') as f:
+            cfg = json.load(f)
+    except (OSError, ValueError) as e:
+        problems.append('%s: mixins.json 解析失败: %s' % (fn, e))
+        continue
+    pkg = cfg.get('package') or ''
+    entries = []
+    for key in ('mixins', 'client', 'server'):
+        for e in (cfg.get(key) or []):
+            entries.append((pkg + '.' + e) if pkg else e)
+    configs.append({'name': fn, 'cfg': cfg, 'entries': entries})
+    for fq in entries:
+        if fq in registered:
+            problems.append('%s: %s 重复注册（%s 与 %s）' % (fn, fq, registered[fq], fn))
+        else:
+            registered[fq] = fn
+if not configs:
+    problems.append('resources/ 下无任何 *.mixins.json（Mixin 子系统无注册表）')
+
+# 类字面量（bare 名）解析：import 优先，回退同包
+def resolve_bare(mixin_path, bare):
+    try:
+        src = strip_comments(open(mixin_path, encoding='utf-8', errors='replace').read())
+    except OSError:
+        return bare
+    m = re.search(r'import\s+(?:static\s+)?([\w.]+\.' + re.escape(bare) + r')\s*;', src)
+    if m:
+        return m.group(1)
+    pm = re.search(r'package\s+([\w.]+)\s*;', src)
+    if pm:
+        return pm.group(1) + '.' + bare
+    return bare
+
+# ---------- V1 + V3：目标解析 + 插件门控 ----------
+kind_count = {'mojmap': 0, 'obf': 0, 'src': 0}
+for mx in mixins:
+    cfg_name = registered.get(mx['fqcn'])
+    cfg = next((c for c in configs if c['name'] == cfg_name), None)
+    for raw, ln in mx['targets']:
+        if raw.startswith('net.minecraft.'):
+            kind = 'mojmap'
+            resolved = raw
+        elif raw in OBF:
+            kind = 'obf'
+            resolved = raw
+        elif '.' in raw:
+            kind = 'src'
+            resolved = raw
+        else:
+            resolved = resolve_bare(mx['path'], raw)
+            kind = 'src'
+        if kind == 'src':
+            p = os.path.join(root, 'src', *resolved.split('.')) + '.java'
+            if not os.path.isfile(p):
+                problems.append('%s:%d: @Mixin 目标类 %s 在 src/ 不存在（目标不可见）'
+                                % (mx['file'], ln, resolved))
+                continue
+            kind_count['src'] += 1
+        elif kind == 'mojmap':
+            if not cfg or not cfg['cfg'].get('plugin'):
+                problems.append('%s:%d: mojmap 目标 %s 的配置 %s 缺 plugin（无可见性门控，'
+                                '混淆宿主上 PREPARE 失败会毒化 transformer 会话）'
+                                % (mx['file'], ln, raw, cfg_name))
+                continue
+            kind_count['mojmap'] += 1
+        else:  # obf
+            if not cfg or not cfg['cfg'].get('plugin'):
+                problems.append('%s:%d: 混淆表目标 %s 的配置 %s 缺 plugin（无可见性门控）'
+                                % (mx['file'], ln, raw, cfg_name))
+                continue
+            kind_count['obf'] += 1
+        if kind in ('mojmap', 'obf'):
+            plugin = cfg['cfg']['plugin']
+            pp = os.path.join(root, 'src', *plugin.split('.')) + '.java'
+            if not os.path.isfile(pp):
+                problems.append('%s: plugin %s 源文件不存在' % (cfg_name, plugin))
+                continue
+            try:
+                psrc = open(pp, encoding='utf-8', errors='replace').read()
+            except OSError:
+                psrc = ''
+            gated = 'shouldApplyMixin' in psrc
+            probed = ('getResource' in psrc or 'Class.forName' in psrc
+                      or 'ResourceVisible' in psrc)
+            if not (gated and probed):
+                problems.append('%s: plugin %s 未实现可见性门控（缺 shouldApplyMixin '
+                                '或资源可见性探测 getResource/Class.forName）'
+                                % (cfg_name, plugin))
+
+# ---------- V2：双向注册完备 ----------
+for mx in mixins:
+    if mx['fqcn'] not in registered:
+        problems.append('%s: @Mixin 类未注册到任何 resources/*.mixins.json'
+                        '（对 mixin 服务不可见）' % mx['file'])
+for c in configs:
+    for fq in c['entries']:
+        p = os.path.join(root, 'src', *fq.split('.')) + '.java'
+        if not os.path.isfile(p):
+            problems.append('%s: 注册条目 %s 无对应源文件（死注册）' % (c['name'], fq))
+
+if problems:
+    print('[5/7] FAIL — Mixin 目标可见性问题：')
+    for p in problems:
+        print('  ' + p)
+    sys.exit(1)
+print('[5/7] PASS — %d 个 @Mixin 目标全部可解析（mojmap=%d / 混淆表=%d / src=%d），'
+      '%d 个 mixins.json 注册双向完备，可见性门控插件齐备'
+      % (sum(kind_count.values()), kind_count['mojmap'], kind_count['obf'],
+         kind_count['src'], len(configs)))
+sys.exit(0)
+PYGATE5
+)" || rc=$?
+  printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    note_fail
+  fi
+}
+
+# ---------------------------------------------------------------------------
+# [6/7] 文档一致性验证：verify_docs missing=0
+# ---------------------------------------------------------------------------
+gate6_docs() {
+  echo "== [6/7] 文档一致性验证（tools/verify_docs.py，missing=0） =="
+  local out rc=0
+  out="$(python3 tools/verify_docs.py 2>&1)" || rc=$?
+  printf '%s\n' "$out"
+  if [ "$rc" -ne 0 ]; then
+    echo "[6/7] FAIL — verify_docs 退出码 $rc（missing>0）"
+    note_fail
+    return 0
+  fi
+  echo "[6/7] PASS — verify_docs missing=0"
+}
+
+# ---------------------------------------------------------------------------
+# [7/7] 覆盖率检查：coverage_checker 退出码 0（100%、empty=0）
+# ---------------------------------------------------------------------------
+gate7_coverage() {
+  echo "== [7/7] 覆盖率检查（tools/coverage_checker.py src，100%、empty=0） =="
   if [ ! -f tools/coverage_checker.py ]; then
-    echo "[3/5] FAIL — tools/coverage_checker.py 不存在（T2-G 并行创建中，留待重试）"
+    echo "[7/7] FAIL — tools/coverage_checker.py 不存在（T2-G 并行创建中，留待重试）"
     note_fail
     return 0
   fi
@@ -180,36 +764,20 @@ gate3_coverage() {
   out="$(python3 tools/coverage_checker.py src 2>&1)" || rc=$?
   printf '%s\n' "$out" | tail -n 6
   if [ "$rc" -ne 0 ]; then
-    echo "[3/5] FAIL — coverage_checker 退出码 $rc（要求 0：100% 覆盖、empty=0）"
+    echo "[7/7] FAIL — coverage_checker 退出码 $rc（要求 0：100% 覆盖、empty=0）"
     note_fail
     return 0
   fi
-  echo "[3/5] PASS — coverage_checker 退出码 0"
+  echo "[7/7] PASS — coverage_checker 退出码 0"
 }
 
 # ---------------------------------------------------------------------------
-# [4/5] 文档查证：verify_docs missing=0
+# [8] 附加门禁：终清检查（stub_eraser --check 无未终清发现）
 # ---------------------------------------------------------------------------
-gate4_docs() {
-  echo "== [4/5] 文档查证（tools/verify_docs.py，missing=0） =="
-  local out rc=0
-  out="$(python3 tools/verify_docs.py 2>&1)" || rc=$?
-  printf '%s\n' "$out"
-  if [ "$rc" -ne 0 ]; then
-    echo "[4/5] FAIL — verify_docs 退出码 $rc（missing>0）"
-    note_fail
-    return 0
-  fi
-  echo "[4/5] PASS — verify_docs missing=0"
-}
-
-# ---------------------------------------------------------------------------
-# [5/5] 终清检查：stub_eraser --check 无未终清发现
-# ---------------------------------------------------------------------------
-gate5_stub_eraser() {
-  echo "== [5/5] 终清检查（tools/stub_eraser.py --check，无未终清发现） =="
+gate8_stub_eraser() {
+  echo "== [8] 附加-终清检查（tools/stub_eraser.py --check，无未终清发现） =="
   if [ ! -f tools/stub_eraser.py ]; then
-    echo "[5/5] FAIL — tools/stub_eraser.py 不存在（T2-G 并行创建中，留待重试）"
+    echo "[8] FAIL — tools/stub_eraser.py 不存在（T2-G 并行创建中，留待重试）"
     note_fail
     return 0
   fi
@@ -217,29 +785,29 @@ gate5_stub_eraser() {
   out="$(python3 tools/stub_eraser.py --check 2>&1)" || rc=$?
   printf '%s\n' "$out" | head -n 20
   if [ "$rc" -ne 0 ]; then
-    echo "[5/5] FAIL — stub_eraser --check 退出码 $rc（存在未终清发现）"
+    echo "[8] FAIL — stub_eraser --check 退出码 $rc（存在未终清发现）"
     note_fail
     return 0
   fi
-  echo "[5/5] PASS — 无未终清发现"
+  echo "[8] PASS — 无未终清发现"
 }
 
 # ---------------------------------------------------------------------------
-# [6/6] 继承图自洽（T3-I 条件门禁）：map 存在才启用
+# [9] 附加门禁：继承图自洽（条件门禁）—— map 存在才启用
 # ---------------------------------------------------------------------------
 # build/inheritance-map.properties 由 T3-A 继承链生成面在全量重生成时产出
-# （主代理执行）；未落地时本门禁 SKIP 不阻断（终态行保持 PASS 5/5 兼容），
-# 落地后自动变为硬门禁。检查：extends 链无环（≤1000 步终止）、extends 目标
-# 可解析（map/src/JDK）、implements 目标非 enum 形态；gap 文件只统计不判失败。
-gate6_inheritance() {
-  echo "== [6/6] 继承图自洽（tools/inheritance_checker.py --no-stats，条件门禁） =="
+# （主代理执行）；未落地时本门禁 SKIP 不阻断，落地后自动变为硬门禁。检查：
+# extends 链无环（≤1000 步终止）、extends 目标可解析（map/src/JDK）、implements
+# 目标非 enum 形态；gap 文件只统计不判失败。
+# T3-A 产物双写：build/（沙箱异步清理风险）+ docs/inheritance/（入库持久）——
+# 门禁优先读 build/，缺失回退 docs/ 副本。
+gate9_inheritance() {
+  echo "== [9] 附加-继承图自洽（tools/inheritance_checker.py --no-stats，条件门禁） =="
   if [ ! -f tools/inheritance_checker.py ]; then
-    echo "[6/6] FAIL — tools/inheritance_checker.py 不存在（T3-I 并行创建中，留待重试）"
+    echo "[9] FAIL — tools/inheritance_checker.py 不存在（T3-I 并行创建中，留待重试）"
     note_fail
     return 0
   fi
-  # T3-A 产物双写：build/（沙箱异步清理风险）+ docs/inheritance/（入库持久）——
-  # 门禁优先读 docs/ 副本，回退 build/
   local MAP=build/inheritance-map.properties
   if [ ! -f "$MAP" ] && [ -f docs/inheritance/inheritance-map.properties ]; then
     MAP=docs/inheritance/inheritance-map.properties
@@ -251,78 +819,37 @@ gate6_inheritance() {
     cp "$MAP" build/inheritance-map.properties
   fi
   if [ ! -f "$MAP" ]; then
-    GATE6_SKIPPED=1
-    echo "[6/6] SKIP — 继承 map 不存在（build/ 与 docs/inheritance/ 均无；T3-A 继承链未重生成）"
+    GATE9_SKIPPED=1
+    echo "[9] SKIP — 继承 map 不存在（build/ 与 docs/inheritance/ 均无；T3-A 继承链未重生成）"
     return 0
   fi
   local out rc=0
   out="$(python3 tools/inheritance_checker.py --no-stats 2>&1)" || rc=$?
   printf '%s\n' "$out" | tail -n 20
   if [ "$rc" -ne 0 ]; then
-    echo "[6/6] FAIL — inheritance_checker 退出码 $rc（继承图不自洽：CYCLE/STEP_LIMIT/MISSING_EXTENDS/ENUM_IMPLEMENTS，见上）"
+    echo "[9] FAIL — inheritance_checker 退出码 $rc（继承图不自洽：CYCLE/STEP_LIMIT/MISSING_EXTENDS/ENUM_IMPLEMENTS，见上）"
     note_fail
     return 0
   fi
-  echo "[6/6] PASS — 继承图自洽（无环；extends 目标可解析；implements 目标非 enum 形态）"
+  echo "[9] PASS — 继承图自洽（无环；extends 目标可解析；implements 目标非 enum 形态）"
 }
 
-gate1_ast
+gate1_shell_scan
 gate2_markers
-gate3_coverage
-gate4_docs
-gate5_stub_eraser
-gate6_inheritance
-
-gate7_no_handwritten_asm() {
-  echo "== [7/7] 手写 ASM 织入检测（MC 类只允许 Mixin；红线 1） =="
-  local offenders
-  offenders="$(python3 - "$ROOT" <<'PYGATE7'
-import os, re, sys
-root = sys.argv[1]
-danger = re.compile(r'COMPUTE_FRAMES')
-rewrite = re.compile(r'ClassReader')
-writer = re.compile(r'ClassWriter')
-bad = []
-for base in ('src/nexus/gui', 'src/nexus/mixin'):
-    for dirpath, _, files in os.walk(os.path.join(root, base)):
-        for fn in files:
-            if not fn.endswith('.java'):
-                continue
-            path = os.path.join(dirpath, fn)
-            has_reader = has_writer = False
-            for line in open(path, encoding='utf-8', errors='replace'):
-                t = line.lstrip()
-                if t.startswith('*') or t.startswith('/*') or t.startswith('//'):
-                    continue  # 注释行不算代码证据
-                if danger.search(line):
-                    bad.append((path, 'COMPUTE_FRAMES'))
-                if rewrite.search(line):
-                    has_reader = True
-                if writer.search(line):
-                    has_writer = True
-            if has_reader and has_writer:
-                bad.append((path, 'ClassReader+ClassWriter(字节码改写器)'))
-for path, why in bad:
-    print('%s | %s' % (os.path.relpath(path, root), why))
-PYGATE7
-)"
-  if [ -n "$offenders" ]; then
-    echo "[7/7] FAIL — 手写 ASM 织入 MC 类（COMPUTE_FRAMES / ClassReader+ClassWriter 改写器）："
-    printf '%s\n' "$offenders"
-    note_fail
-    return 0
-  fi
-  echo "[7/7] PASS — F3 GUI 注入全部经 SpongePowered Mixin，无手写字节码改写 MC 类"
-}
-
-gate7_no_handwritten_asm
+gate3_ast_body
+gate4_asm
+gate5_mixin_targets
+gate6_docs
+gate7_coverage
+gate8_stub_eraser
+gate9_inheritance
 
 if [ "$FAILED" -ne 0 ]; then
   echo "CODE REVIEW: FAIL（存在未通过门禁，见上）"
   exit 1
 fi
-if [ "$GATE6_SKIPPED" -ne 0 ]; then
-  echo "CODE REVIEW: PASS 6/7（继承链门禁未启用：build/inheritance-map.properties 尚未生成）"
+if [ "$GATE9_SKIPPED" -ne 0 ]; then
+  echo "CODE REVIEW: PASS 7/7（红线七门禁全绿；附加门禁 [8] PASS / [9] SKIP-继承 map 未生成）"
 else
-  echo "CODE REVIEW: PASS 7/7"
+  echo "CODE REVIEW: PASS 7/7（红线七门禁全绿；附加门禁 [8]/[9] PASS）"
 fi

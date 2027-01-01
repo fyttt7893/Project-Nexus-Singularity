@@ -1,0 +1,339 @@
+package nexus.translate.nsme;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+
+import nexus.core.NexusLogger;
+import nexus.translate.ProguardMappings;
+
+/**
+ * NsmeBridgeFabricMember（T3-Q / R1-5）：Fabric intermediary / NeoForge mojmap
+ * 成员名残留于 obf 类的运行期解析桥（V9.6 R1 新建，SA-1.5 名下）。
+ *
+ * 真实失败面（results_v8_0 十六轮运行时诊断原文）：
+ *  - fabric-carpet-1.20-1.4.112+v230608：NSFE "Class dga/cws/dac does not have member
+ *    field 'dfy/cwq/daa field_10369'"（CarpetSettings.&lt;clinit&gt;:58；每宿主 obf 名不同，
+ *    ×10 槽）——intermediary 字段名未随类翻译。
+ *    语料实证：data/component_pool/fabric-carpet-1.16.5 jar 内 CarpetSettings 引用
+ *    `net/minecraft/class_2246.field_10369`（intermediary 完整形态）。
+ *  - balm-neoforge-1.21.1-21.0.68：NSME 'ahg/ajh/vk/yt.fromNamespaceAndPath(
+ *    java.lang.String, java.lang.String)'（×12 槽）——NeoForge 1.21.1 生产字节码为 mojmap
+ *    命名空间，类已译宿主 obf、成员名（mojmap 形）未译。
+ *
+ * 根因：intermediary→official 预重映射（TinyRemapperIntegration.remapForHost）与
+ * SRG 链（ForgeSrgRemapper）同病——tiny-remapper 成员改名要求 owner 类在其类模型中，
+ * mod 版 MC 类不在 → 成员映射被静默丢弃（类链不依赖类模型故类名已译）。
+ *
+ * 解析链（本桥核心设计——intermediary id 是稳定枢纽，全部在宿主版映射内闭环）：
+ *   A. intermediary 成员：运行期 obf owner --[宿主版 official<->intermediary tiny]-->
+ *      intermediary 类 id；在该类行下按 intermediary 成员名取 official 列 = 宿主 obf
+ *      成员名。intermediary id 跨版本不重用（Fabric 官方承诺），跨版本安全。
+ *   B. mojmap 成员（NeoForge 1.20.5+/1.21+ 生产格式）：obf owner --[宿主 ProguardMappings
+ *      obfToClass]--> mojmap owner；desc 反译 obf→mojmap；memberToObf 查得宿主 obf
+ *      成员名（与 LegacyApiBridge 的映射驱动原则一致：绝不硬编码混淆名）。
+ *
+ * tiny v2 数据源：宿主版 net/fabricmc/intermediary/&lt;ver&gt;/intermediary-&lt;ver&gt;-v2.jar
+ * （scripts/fetch_mappings.py 下载；TinyRemapperIntegration.boot 同源）——本类自适应
+ * plain/.gz/.jar 三形态，懒加载 + 双向缓存。接线点见 ## REQUESTS（本类不自行接线）。
+ */
+public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
+
+    // ================= tiny v2 双向索引（懒加载缓存） =================
+
+    /** key = intermediary 类 id（class_XXXX）或 official obf 类名 -> 类内成员双向表。 */
+    private static final Map<String, MemberTable> TINY_CLASS_BY_OFFICIAL =
+            new ConcurrentHashMap<>();
+    private static final Map<String, MemberTable> TINY_CLASS_BY_INTERMEDIARY =
+            new ConcurrentHashMap<>();
+    private static volatile String loadedTinySource;
+
+    /** 一个类的成员双向表（official<->intermediary）。 */
+    static final class MemberTable {
+        final String officialClass;
+        final String intermediaryClass;
+        /** intermediaryName -> official(obf) 名；方法键附 desc 消歧。 */
+        final Map<String, String> fieldByIntermediary = new ConcurrentHashMap<>();
+        final Map<String, String> methodByIntermediary = new ConcurrentHashMap<>();
+        final Map<String, String> fieldByOfficial = new ConcurrentHashMap<>();
+        final Map<String, String> methodByOfficial = new ConcurrentHashMap<>();
+
+        MemberTable(String officialClass, String intermediaryClass) {
+            this.officialClass = officialClass;
+            this.intermediaryClass = intermediaryClass;
+        }
+    }
+
+    /** tiny 成员表键：intermediary/official 名 + desc（desc 形变时退化为裸名覆盖）。 */
+    private static String memberKey(String name, String desc) {
+        return desc == null || desc.isEmpty() ? name : name + desc;
+    }
+
+    /**
+     * 挂载 tiny 映射（幂等；plain/.gz/.jar 三形态自适应）。
+     * 解析失败/无条目时保留空表——解析失败返回 false（调用方记真实日志）。
+     */
+    public static synchronized boolean tinyMappings(Path tinyFile) {
+        if (tinyFile == null) {
+            return false;
+        }
+        String source = tinyFile.toString();
+        if (source.equals(loadedTinySource)) {
+            return !TINY_CLASS_BY_OFFICIAL.isEmpty();
+        }
+        try (BufferedReader br = openTiny(tinyFile)) {
+            String line;
+            MemberTable current = null;
+            boolean first = true;
+            while ((line = br.readLine()) != null) {
+                if (line.isEmpty()) {
+                    continue;
+                }
+                if (first) {
+                    first = false;
+                    if (!line.startsWith("tiny\t2\t")) {
+                        NexusLogger.warn("NsmeBridgeFabricMember: not a tiny v2 file: "
+                                + tinyFile.getFileName() + " (header=" + line.split("\t")[0] + ")");
+                        return false;
+                    }
+                    continue;
+                }
+                if (line.charAt(0) == 'c' && line.startsWith("c\t")) {
+                    // 类行："c\t<official>\t<intermediary>"
+                    String[] p = line.split("\t");
+                    if (p.length >= 3) {
+                        current = new MemberTable(p[1], p[2]);
+                        TINY_CLASS_BY_OFFICIAL.putIfAbsent(p[1], current);
+                        TINY_CLASS_BY_INTERMEDIARY.putIfAbsent(p[2], current);
+                    }
+                } else if (line.startsWith("\tFIELD\t") || line.startsWith("\tMETHOD\t")) {
+                    if (current == null) {
+                        continue;
+                    }
+                    // 成员行："\tFIELD\t<official>\t<desc>\t<intermediary>"
+                    //（tiny v2：desc 紧随第一命名空间名；无 desc 变体容错）
+                    String[] p = line.split("\t");
+                    boolean isMethod = p[1].equals("METHOD");
+                    if (p.length >= 4) {
+                        String official = p[2];
+                        String maybeDesc = p[3];
+                        String intermediary = maybeDesc.startsWith("(")
+                                || maybeDesc.startsWith("L") || maybeDesc.startsWith("[")
+                                        ? (p.length >= 5 ? p[4] : null) : maybeDesc;
+                        if (intermediary == null) {
+                            continue;
+                        }
+                        if (isMethod) {
+                            current.methodByIntermediary.put(intermediary, official);
+                            current.methodByOfficial.put(official, intermediary);
+                        } else {
+                            current.fieldByIntermediary.put(intermediary, official);
+                            current.fieldByOfficial.put(official, intermediary);
+                        }
+                    }
+                }
+            }
+            loadedTinySource = source;
+            NexusLogger.info("NsmeBridgeFabricMember: tiny loaded " + tinyFile.getFileName()
+                    + " classes=" + TINY_CLASS_BY_OFFICIAL.size());
+            return true;
+        } catch (Throwable t) {
+            NexusLogger.error("NsmeBridgeFabricMember: tiny load FAILED for "
+                    + tinyFile, t);
+            return false;
+        }
+    }
+
+    /** plain / zip（intermediary-*-v2.jar 内 mappings/*.tiny）自适应打开。 */
+    private static BufferedReader openTiny(Path p) throws Exception {
+        String name = p.getFileName().toString();
+        if (name.endsWith(".jar") || name.endsWith(".zip")) {
+            ZipFile zip = new ZipFile(p.toFile());
+            String found = null;
+            for (java.util.Enumeration<? extends ZipEntry> e = zip.entries();
+                    e.hasMoreElements();) {
+                String n = e.nextElement().getName();
+                if (n.endsWith(".tiny")) {
+                    found = n;
+                    break;
+                }
+            }
+            if (found == null) {
+                zip.close();
+                throw new IllegalStateException("no .tiny entry in " + name);
+            }
+            return new BufferedReader(new InputStreamReader(zip.getInputStream(zip.getEntry(found)),
+                    StandardCharsets.UTF_8)) {
+                @Override
+                public void close() throws java.io.IOException {
+                    super.close();
+                    zip.close();
+                }
+            };
+        }
+        if (name.endsWith(".gz")) {
+            return new BufferedReader(new InputStreamReader(
+                    new java.util.zip.GZIPInputStream(Files.newInputStream(p)),
+                    StandardCharsets.UTF_8));
+        }
+        return Files.newBufferedReader(p, StandardCharsets.UTF_8);
+    }
+
+    // ================= 解析链 A：intermediary 成员（carpet 实证面） =================
+
+    /**
+     * intermediary 成员名 -> 宿主 obf 成员名。
+     *
+     * @param hostMappings 宿主 ProguardMappings（obf owner 反译辅助，可空）
+     * @param ownerInternal 运行期 owner（宿主 obf，如 dga；或 intermediary class_XXXX）
+     * @param intermediaryName intermediary 成员名（field_10369 / method_XXXX）
+     * @param desc 成员 desc（可空——desc 形变时退化为裸名）
+     */
+    public static String resolveIntermediaryMember(ProguardMappings hostMappings,
+            String ownerInternal, String intermediaryName, String desc) {
+        MemberTable table = TINY_CLASS_BY_INTERMEDIARY.get(ownerInternal);
+        if (table == null) {
+            // owner 是宿主 obf 形态：宿主 tiny 的 official 列即 obf 名，直接查
+            table = TINY_CLASS_BY_OFFICIAL.get(ownerInternal);
+        }
+        if (table == null) {
+            return null; // 两种形态均未命中——调用方保留真实诊断
+        }
+        return resolveWithin(table, intermediaryName, desc);
+    }
+
+    private static String resolveWithin(MemberTable table, String intermediaryName,
+            String desc) {
+        if (table == null || intermediaryName == null) {
+            return null;
+        }
+        boolean method = intermediaryName.startsWith("method_");
+        Map<String, String> direct = method
+                ? table.methodByIntermediary : table.fieldByIntermediary;
+        String hit = desc == null ? null : direct.get(memberKey(intermediaryName, desc));
+        return hit != null ? hit : direct.get(intermediaryName);
+    }
+
+    // ================= 解析链 B：mojmap 成员残留（balm-neoforge 实证面） =================
+
+    /**
+     * mojmap 成员名（NeoForge 1.20.5+ 生产格式）-> 宿主 obf 成员名。
+     * 链：obf owner →[宿主 ProguardMappings.obfToClass]→ mojmap owner；
+     * runtime desc（obf 限定）→ 反译 → mojmap desc；memberToObf 精确键。
+     */
+    public static String resolveMojmapMemberOnObf(ProguardMappings hostMappings,
+            String obfOwnerInternal, String mojmapMemberName, String runtimeDesc,
+            boolean isField) {
+        if (hostMappings == null || obfOwnerInternal == null || mojmapMemberName == null) {
+            return null;
+        }
+        String mojmapOwner = hostMappings.obfToClass.get(obfOwnerInternal);
+        if (mojmapOwner == null) {
+            return null;
+        }
+        String mojmapDesc = NsmeBridgeSrgMember.backTranslateDesc(hostMappings, runtimeDesc);
+        String argsOnly = isField ? "" : argsOnly(mojmapDesc);
+        String hostMember = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                mojmapOwner, mojmapMemberName, argsOnly));
+        if (hostMember == null && !isField && mojmapDesc != null
+                && !mojmapDesc.equals(runtimeDesc)) {
+            // desc 反译失败形态兜底：以 runtime desc 的 args 前缀重试
+            hostMember = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                    mojmapOwner, mojmapMemberName, argsOnly(runtimeDesc)));
+        }
+        return hostMember;
+    }
+
+    // ================= 桥接口 =================
+
+    static {
+        NsmeBridgeRegistry.register(new NsmeBridgeFabricMember());
+    }
+
+    /** 触发类初始化（幂等）。
+     * @return 装配完成后回读注册表确认的桥 id */
+    public static String install() {
+        NsmeBridgeFabricMember bridge = new NsmeBridgeFabricMember();
+        NsmeBridgeRegistry.register(bridge);
+        return bridge.id();
+    }
+
+    @Override
+    public String id() {
+        return "fabric-member";
+    }
+
+    @Override
+    public NsmeBridgeRegistry.BridgePlan resolve(NsmeBridgeRegistry.MissingSymbol symbol,
+            NsmeBridgeRegistry.BridgeContext context) {
+        if (symbol == null || context == null) {
+            return null;
+        }
+        NsmeBridgeRegistry.Namespace ns = NsmeBridgeRegistry.classify(symbol);
+        if (ns == NsmeBridgeRegistry.Namespace.FABRIC_INTERMEDIARY_MEMBER) {
+            if (context.tinyMappings != null) {
+                tinyMappings(context.tinyMappings);
+                String host = resolveIntermediaryMember(null, symbol.owner, symbol.name,
+                        symbol.desc);
+                if (host != null) {
+                    return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, host,
+                            "tiny-intermediary");
+                }
+            }
+            return null;
+        }
+        if (ns == NsmeBridgeRegistry.Namespace.MOJMAP_MEMBER_ON_OBF_OWNER
+                && context.hostMappings != null) {
+            NsmeBridgeRegistry.ProguardMappingsHost host = context.hostMappings;
+            String mojmapOwner = host.mojmapOf(symbol.owner);
+            if (mojmapOwner == null) {
+                return null;
+            }
+            String argsOnly = symbol.field ? "" : argsOnly(
+                    NsmeBridgeSrgMember.backTranslateDesc(host, symbol.desc));
+            String hostMember = host.hostMemberOf(mojmapOwner, symbol.name, argsOnly);
+            if (hostMember != null) {
+                return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, hostMember,
+                        "proguard-mojmap-on-obf");
+            }
+        }
+        return null;
+    }
+
+    /** args-only：镜像 NsmeBridgeSrgMember.argsOnly（包内复用语义）。 */
+    static String argsOnly(String desc) {
+        if (desc == null) {
+            return "";
+        }
+        int close = desc.indexOf(')');
+        return close >= 0 ? desc.substring(0, close + 1) : desc;
+    }
+
+    /** 自检（无 tiny 数据时链 A 空跑；链 B 无宿主映射空跑——接线后以真实数据验证）。 */
+    public static String selfTest() {
+        // 构造内存态 tiny 表（不落盘）：验证双向表 + 解析语义
+        MemberTable t = new MemberTable("dga-selftest", "class_2246-selftest");
+        t.fieldByIntermediary.put("field_10369", "q");
+        TINY_CLASS_BY_OFFICIAL.put("dga-selftest", t);
+        TINY_CLASS_BY_INTERMEDIARY.put("class_2246-selftest", t);
+        boolean ok = "q".equals(resolveWithin(
+                TINY_CLASS_BY_INTERMEDIARY.get("class_2246-selftest"), "field_10369", null))
+                && resolveIntermediaryMember(null, "class_999999", "method_1", null) == null;
+        // 清理自检残留（幂等）
+        TINY_CLASS_BY_OFFICIAL.remove("dga-selftest");
+        TINY_CLASS_BY_INTERMEDIARY.remove("class_2246-selftest");
+        boolean bridgeOk = NsmeBridgeRegistry.dispatch(
+                new NsmeBridgeRegistry.MissingSymbol("dga", "field_10369", "Ldfy;", true),
+                NsmeBridgeRegistry.BridgeContext.empty()).bridgeId.equals("none");
+        return "NsmeBridgeFabricMember self-test: " + (ok && bridgeOk ? "PASS" : "FAIL");
+    }
+
+    private NsmeBridgeFabricMember() {
+    }
+}

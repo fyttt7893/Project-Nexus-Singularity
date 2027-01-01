@@ -86,6 +86,43 @@ PY
 rm -f results/summary.csv results/failures.txt results/master_v8.log
 echo "round,idx,file,loader,mc,report_verdict,cmd,cmd_ok,status" > results/summary.csv
 
+# ---------------- V9.6 红线 3：负面门禁（负面断言零容忍） ----------------
+# 任何槽位输出（GUI / 客户端 harness / 网络子进程产物）出现 VerifyError 或
+# APPLICATION_ERROR，或被测实例 crash-reports 目录非空 → 该槽位立即 FAILED
+# 并在脚本层 exit 1（非零退出码，绝不“仅计数后继续”——历史盲区：没崩溃≠通过，
+# GUI 注入静默失败曾被判过通过）。运行结束摘要输出 NEGATIVE-GATE 行：
+#   未触发（跑完全部轮） -> “NEGATIVE-GATE: OK”
+#   触发（提前退出）     -> “NEGATIVE-GATE: TRIPPED (<原因>)”
+NEG_GATE_TRIPPED=0
+neg_trip() {  # neg_trip "<原因>"
+  NEG_GATE_TRIPPED=1
+  local reason="$1"
+  echo "FATAL [NEGATIVE-GATE]: $reason" | tee -a results/master_v8.log
+  echo "NEGATIVE-GATE: TRIPPED ($reason)" | tee -a results/master_v8.log
+  echo "${RND:--} negative-gate: $reason host=${HOST:--}" >> results/failures.txt
+  { [ -d "${RDIR:-}" ] && cp logs/round_${RND:-X}_run.out "$RDIR/run.out" 2>/dev/null; } || true
+  pkill -9 -f "server.jar" 2>/dev/null || true
+  pkill -f "gateway-run" 2>/dev/null || true
+  exit 1
+}
+
+# V9.6 红线 1：GUI 槽位特征日志断言辅助（tail 只打一次，避免重复噪音）
+GUI_TAILED=0
+gui_marker_fail() {  # gui_marker_fail "<marker>"
+  echo "   FAIL F3-GUI: required marker absent: '$1'" | tee -a results/master_v8.log
+  echo "${RND:--} gui-marker-missing:'$1' host=${HOST:--}" >> results/failures.txt
+  if [ "$GUI_TAILED" = "0" ]; then
+    tail -12 "${GUI_DIR:-}/gui.out" 2>/dev/null | sed 's/^/     /' | tee -a results/master_v8.log
+    GUI_TAILED=1
+  fi
+}
+
+# V9.6 红线 3：crash-reports 非空检查（被测实例 = server/ + 各 harness 工作目录）
+crash_reports_nonempty() {  # crash_reports_nonempty <dir> → 非空输出文件数
+  [ -d "$1" ] && [ -n "$(ls -A "$1" 2>/dev/null)" ] && { ls -A "$1" | wc -l; return 0; }
+  return 1
+}
+
 
 echo "-- [0.6/8] v8 阻塞式验收门禁（F7 侧别 + F10 伪装网关 + F11 转译 + F12 桥）"
 if bash scripts/acceptance_v8.sh 1.21.1 >> results/master_v8.log 2>&1; then
@@ -200,29 +237,45 @@ EOF
   fi
   echo "   BASE-VERSION: $BV == host $HOST (PASS)"
 
-  # V9.2 红线 1：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
-  GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"
+  # V9.6 红线 1+3：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
+  #   负面门禁先行（零容忍）：GUI 槽位输出出现 VerifyError / APPLICATION_ERROR，
+  #   或 GUI 实例 crash-reports 非空 → neg_trip（立即 FAILED + 脚本级 exit 1）。
+  #   正向断言（任一缺失 → 该 GUI 槽位 FAILED，记 failures；不再“没崩溃=通过”）：
+  #     Env=CLIENT（既有保留）/ “F3 GUI: TitleScreen init() injected successfully”（既有保留）
+  #     [NEXUS-GUI-PROOF]（V9.6 新增）/ “Mixin applied to”（V9.6 新增）
+  GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"; GUI_TAILED=0
   ( cd "$GUI_DIR" && timeout -k 30 180 "$JAVABIN" -Xmx512m -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 ); GUI_RC=$?
-  [ "$GUI_RC" = "124" ] && echo "   F3-GUI harness timed out (180s)" | tee -a results/master_v8.log
-  if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
-      && grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
-    echo "   F3-GUI: Env=CLIENT + TitleScreen injection evidence PASS" | tee -a results/master_v8.log
-  else
-    echo "   FAIL F3-GUI: injection evidence absent" | tee -a results/master_v8.log
-    tail -12 "$GUI_DIR/gui.out" 2>/dev/null | sed 's/^/     /' | tee -a results/master_v8.log
-    echo "$RND f3-gui-missing host=$HOST" >> results/failures.txt
+  if grep -q "VerifyError" "$GUI_DIR/gui.out" 2>/dev/null \
+      || grep -q "APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null; then
+    neg_trip "round $RND GUI slot: VerifyError/APPLICATION_ERROR in gui.out (client crashed)"
   fi
-
-
-  # V9.5 红线 3：任何 VerifyError / APPLICATION_ERROR 即整轮 FAILED（绝不掩盖崩溃）
-  if grep -qE "VerifyError|APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null; then
-    echo "FATAL: VerifyError/APPLICATION_ERROR present (client crashed)" | tee -a results/master_v8.log
-    echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
-    pkill -9 -f "server.jar" 2>/dev/null || true
-    continue
+  CRN=$(crash_reports_nonempty "$GUI_DIR/crash-reports" 2>/dev/null) \
+      && neg_trip "round $RND GUI slot: crash-reports non-empty ($CRN files)" || true
+  if [ "$GUI_RC" = "124" ]; then
+    echo "   FAIL F3-GUI: harness timed out after 180s" | tee -a results/master_v8.log
+    echo "$RND gui-harness-timeout host=$HOST" >> results/failures.txt
+  elif [ "$GUI_RC" != "0" ]; then
+    echo "   FAIL F3-GUI: harness exit code $GUI_RC" | tee -a results/master_v8.log
+    echo "$RND gui-harness-rc=$GUI_RC host=$HOST" >> results/failures.txt
   fi
+  GUI_MARKERS_OK=1
+  for MARKER in "Env=CLIENT" \
+      "F3 GUI: TitleScreen init() injected successfully" \
+      "[NEXUS-GUI-PROOF]" \
+      "Mixin applied to"; do
+    if grep -qF "$MARKER" "$GUI_DIR/gui.out" 2>/dev/null; then
+      echo "   F3-GUI evidence: $MARKER" | tee -a results/master_v8.log
+    else
+      gui_marker_fail "$MARKER"
+      GUI_MARKERS_OK=0
+    fi
+  done
+  [ "$GUI_MARKERS_OK" = "1" ] \
+      && echo "   F3-GUI: all behavior evidence PASS (Env=CLIENT + proof + mixin)" | tee -a results/master_v8.log \
+      || true
+
 
   SUMMARY=0
   for j in $(seq 1 450); do
@@ -264,11 +317,34 @@ except Exception:
   echo "   cross-version gateway evidence: proto $GW_CLIENT_PROTO -> $HOST_PROTO"
   grep -h "STATUS_JSON\|NET_EVIDENCE\|NEXUS_HANDSHAKE" "$RDIR/net/"*.log | head -6 || true
 
+  # V9.6 收紧（历史宽松分支）：网络证据原先只打印不判定（命令 || true +
+  # “|| echo absent” 兜底），现改为硬断言——四类证据任一缺失即记 FAILED。
+  grep -q "STATUS_JSON=" "$RDIR/net/status-direct.log" 2>/dev/null \
+    || { echo "   FAIL net: STATUS_JSON absent in status-direct.log" | tee -a results/master_v8.log
+         echo "$RND net-status-direct-evidence-missing host=$HOST" >> results/failures.txt; }
+  grep -q "NEXUS_HANDSHAKE=" "$RDIR/net/nexus-handshake.log" 2>/dev/null \
+    || { echo "   FAIL net: NEXUS_HANDSHAKE absent in nexus-handshake.log" | tee -a results/master_v8.log
+         echo "$RND net-nexus-handshake-evidence-missing host=$HOST" >> results/failures.txt; }
+  grep -q "STATUS_JSON=" "$RDIR/net/status-via-gateway.log" 2>/dev/null \
+    || { echo "   FAIL net: STATUS_JSON absent in status-via-gateway.log" | tee -a results/master_v8.log
+         echo "$RND net-gateway-status-evidence-missing host=$HOST" >> results/failures.txt; }
+  grep -q "LOGIN_EVIDENCE=" "$RDIR/net/login-via-gateway.log" 2>/dev/null \
+    || { echo "   FAIL net: LOGIN_EVIDENCE absent in login-via-gateway.log" | tee -a results/master_v8.log
+         echo "$RND net-login-evidence-missing host=$HOST" >> results/failures.txt; }
+  # V9.6 红线 3：网络子进程产物负面门禁（立即 exit 1）
+  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR/net" 2>/dev/null; then
+    neg_trip "round $RND net slots: VerifyError/APPLICATION_ERROR in net artifacts"
+  fi
+
   echo "-- [7/8] RCON 真实功能验收"
   sleep 3
   CMDS="list nexus-verify nexus diag chunky luckperms serverredirect"
-  python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" $CMDS > "$RDIR/rcon.log" 2>&1 \
-    || echo "   RCON session failed (see rcon.log)"
+  # V9.6 收紧（历史宽松分支）：RCON 会话失败原先仅 echo 不计失败，现记 FAILED
+  # （单条命令“未知命令”文案仍由 verify_round.py 的 cmd_ok 逻辑逐模组判定）
+  if ! python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" $CMDS > "$RDIR/rcon.log" 2>&1; then
+    echo "   FAIL RCON: session failed (see rcon.log)" | tee -a results/master_v8.log
+    echo "$RND rcon-session-failed host=$HOST" >> results/failures.txt
+  fi
   head -8 "$RDIR/rcon.log"
 
   echo "-- [8/8] 优雅停止 + F7 双端 harness + 归档"
@@ -279,6 +355,10 @@ except Exception:
   done
   pkill -9 -f "server.jar" 2>/dev/null || true
 
+  # V9.6 红线 3：服务端实例 crash-reports 非空即 FAILED（立即 exit 1）
+  CRN=$(crash_reports_nonempty server/crash-reports 2>/dev/null) \
+      && neg_trip "round $RND server instance: crash-reports non-empty ($CRN files)" || true
+
   # 双端：同一 jar 在客户端环境执行 client 入口（真实 client.jar 类路径）
   # 显式枚举 classpath jar（引号内 glob 不展开——Round 1 真实案例：gson NCDFE）
   HARNESS_CP="$ROOT/dist/nexus-loader.jar"
@@ -286,12 +366,22 @@ except Exception:
   ( cd "$RDIR/client" && "$JAVABIN" -Dnexus.side=client -Dnexus.home="$ROOT" -cp "$HARNESS_CP" \
       nexus.load.ClientHarness "$ROOT/dist/fixtures/fixture-sideclient.jar" \
       "$ROOT/versions/1.20.4/client-1.20.4.jar" > harness-sideclient.out 2>&1 ) || true
+  # V9.6 红线 3：客户端槽位负面门禁（立即 exit 1；旧实现仅轮末计数）
+  if grep -qE "VerifyError|APPLICATION_ERROR" "$RDIR/client/harness-sideclient.out" 2>/dev/null; then
+    neg_trip "round $RND client slot fixture-sideclient: VerifyError/APPLICATION_ERROR in harness-sideclient.out"
+  fi
   QSL_JAR=$(ls "$ROOT/data/components/" | grep -E "^qfapi" | sed -n '1p')
   if [ -n "$QSL_JAR" ]; then
     ( cd "$RDIR/client" && "$JAVABIN" -Dnexus.side=client -Dnexus.home="$ROOT" -cp "$HARNESS_CP" \
         nexus.load.ClientHarness "$ROOT/data/components/$QSL_JAR" \
         "$ROOT/versions/1.20.4/client-1.20.4.jar" > harness-qsl-real.out 2>&1 ) || true
+    if grep -qE "VerifyError|APPLICATION_ERROR" "$RDIR/client/harness-qsl-real.out" 2>/dev/null; then
+      neg_trip "round $RND client slot $QSL_JAR: VerifyError/APPLICATION_ERROR in harness-qsl-real.out"
+    fi
   fi
+  # V9.6 红线 3：客户端实例 crash-reports 非空即 FAILED（立即 exit 1）
+  CRN=$(crash_reports_nonempty "$RDIR/client/crash-reports" 2>/dev/null) \
+      && neg_trip "round $RND client slots: crash-reports non-empty ($CRN files)" || true
 
   cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || cp logs/round_${RND}_run.out "$RDIR/latest.log"
   cp logs/round_${RND}_run.out "$RDIR/run.out" 2>/dev/null || true
@@ -302,11 +392,12 @@ except Exception:
   cp server/server.properties "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
 
-  # V9.5 红线 3：轮末三重复核——VerifyError 复扫（覆盖客户端/网络子进程产物）、
-  # 探测汇总缺失、verify_round 退出码（旧实现 | tee 吞掉退出码）。
+  # V9.5→V9.6 红线 3：轮末三重复核——VerifyError 复扫（覆盖客户端/网络/GUI 子进程
+  # 产物）升级为负面门禁（立即 exit 1；旧实现仅记 failures 后继续）；服务端
+  # nexus-loader.log/run.out 中的 per-mod FAILED_DIAGNOSED 诊断串属 verify_round
+  # 计数面，不在门禁 grep 面（与槽位级崩溃区分）。
   if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR/net" "$RDIR/client" "$RDIR/gui" 2>/dev/null; then
-    echo "FATAL: VerifyError/APPLICATION_ERROR found in round $RND artifacts" | tee -a results/master_v8.log
-    echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
+    neg_trip "round $RND: VerifyError/APPLICATION_ERROR in round artifacts (net/client/gui)"
   fi
   if [ "$SUMMARY" != "1" ]; then
     echo "FATAL: NEXUS-ROUND-SUMMARY missing in round $RND (probes never completed)" | tee -a results/master_v8.log
@@ -343,6 +434,13 @@ for k in sorted(by):
 print("TOTAL: FUNCTIONAL %d / LOADED %d / FAILED %d / ROWS %d" % (total_f, total_l, total_x, len(rows)))
 PY
 [ -f results/failures.txt ] && { echo "FAILURES:"; cat results/failures.txt; }
+# V9.6 红线 3：运行结束摘要新增负面门禁行（触发路径在 neg_trip 内以
+# “NEGATIVE-GATE: TRIPPED (<原因>)” 提前 exit 1，此处只可能为 OK）
+if [ "$NEG_GATE_TRIPPED" = "0" ]; then
+  echo "NEGATIVE-GATE: OK" | tee -a results/master_v8.log
+else
+  echo "NEGATIVE-GATE: TRIPPED (see FATAL [NEGATIVE-GATE] above)" | tee -a results/master_v8.log
+fi
 echo "end:    $(date -u +%FT%TZ)"
 echo "===== MASTER TEST RUNNER v8 COMPLETE ====="
 # V9.2 红线 5：存在任何失败即非零退出（旧实现恒 0，掩盖 40/73 FAILED）

@@ -224,7 +224,18 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
         // V9.3：宿主类（真实 MC）位于 app/context 加载器，agent 加载器不可见；
         // 旧实现只查 APP，导致客户端 TitleScreen 等目标类字节码读取为 null。
         ClassLoader host = hostClassLoader();
-        return host == null ? null : host.getResourceAsStream(name);
+        if (host != null) {
+            in = host.getResourceAsStream(name);
+            if (in != null) {
+                return in;
+            }
+        }
+        // R1-1（任务 B 兜底层）：mojmap 资源名原生不可见 → 经 NexusIRemapper
+        // 透明映射到当前宿主 obf 类（如 net/minecraft/client/gui/screens/
+        // TitleScreen.class -> fof.class）——PREPARE 期 "target was not found"
+        // 在此消灭。反向（obf -> mojmap，unmapDesc 同族语义）仅在已挂载时生效；
+        // openAliasResource 直接走原生加载器读取，绝不回环本方法（无递归）。
+        return nexus.translate.NexusIRemapper.openAliasResource(name);
     }
 
     /**

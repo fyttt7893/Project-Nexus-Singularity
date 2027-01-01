@@ -1,10 +1,10 @@
 {
- "generatedAt": "2027-01-01T02:49:30+00:00",
+ "generatedAt": "2027-01-01T11:03:39+00:00",
  "hosts": [
   "1.21.1"
  ],
- "slotsPerHost": 2,
- "modsetSource": "quota:round_v4_01.json (前 2 槽)",
+ "slotsPerHost": 16,
+ "modsetSource": "quota:round_v4_01.json (前 16 槽)",
  "clientHost": "1.20.4",
  "modset": [
   {
@@ -24,27 +24,149 @@
    "sha1": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
    "stageDir": "mods",
    "path": "data/component_pool/spark-1.10.37-forge.jar"
+  },
+  {
+   "idx": 3,
+   "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "stageDir": "mods",
+   "path": "data/component_pool/Clumps-forge-1.20.1-12.0.0.4.jar"
+  },
+  {
+   "idx": 4,
+   "file": "spark-1.10.58-forge.jar",
+   "eco": "forge",
+   "mc": "1.20.4",
+   "sha1": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
+   "stageDir": "mods",
+   "path": "data/component_pool/spark-1.10.58-forge.jar"
+  },
+  {
+   "idx": 5,
+   "file": "create-1.20.1-6.0.8.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+   "stageDir": "mods",
+   "path": "data/component_pool/create-1.20.1-6.0.8.jar"
+  },
+  {
+   "idx": 6,
+   "file": "MITE-1.6.4-R196-dropin.jar",
+   "eco": "forge",
+   "mc": "1.6.4",
+   "sha1": "49310392862042b4ae97c7a6b57807046d3b4e61",
+   "stageDir": "mods",
+   "path": null
+  },
+  {
+   "idx": 7,
+   "file": "BTWMod4-B0000003-dropin.jar",
+   "eco": "forge",
+   "mc": "1.5.2",
+   "sha1": "c8523df48bf7268847bb026ba6923339aff6a887",
+   "stageDir": "mods",
+   "path": null
+  },
+  {
+   "idx": 8,
+   "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
+   "eco": "forge",
+   "mc": "1.10.2",
+   "sha1": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
+   "stageDir": "mods",
+   "path": "data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar"
+  },
+  {
+   "idx": 9,
+   "file": "PortalGun-1.12.2-7.1.0.jar",
+   "eco": "forge",
+   "mc": "1.12.2",
+   "sha1": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
+   "stageDir": "mods",
+   "path": "data/heavy_pool/PortalGun-1.12.2-7.1.0.jar"
+  },
+  {
+   "idx": 10,
+   "file": "Morph-1.12.2-7.2.1.jar",
+   "eco": "forge",
+   "mc": "1.12.2",
+   "sha1": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
+   "stageDir": "mods",
+   "path": "data/heavy_pool/Morph-1.12.2-7.2.1.jar"
+  },
+  {
+   "idx": 11,
+   "file": "Morph-1.16.5-10.2.1.jar",
+   "eco": "forge",
+   "mc": "1.16.5",
+   "sha1": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
+   "stageDir": "mods",
+   "path": "data/heavy_pool/Morph-1.16.5-10.2.1.jar"
+  },
+  {
+   "idx": 12,
+   "file": "SRParasites-1.12.2v1.9.21.jar",
+   "eco": "forge",
+   "mc": "1.12.2",
+   "sha1": "17225b532334c4652a698be3d41d819af2b0f051",
+   "stageDir": "mods",
+   "path": "data/heavy_pool/SRParasites-1.12.2v1.9.21.jar"
+  },
+  {
+   "idx": 13,
+   "file": "TConstruct-1.16.5-3.3.4.335.jar",
+   "eco": "forge",
+   "mc": "1.16.5",
+   "sha1": "bfccf8cb255bc64101c0ae27cac7f3b386b88078",
+   "stageDir": "mods",
+   "path": null
+  },
+  {
+   "idx": 14,
+   "file": "Mekanism-1.20.1-10.4.16.80.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "stageDir": "mods",
+   "path": "data/component_pool/Mekanism-1.20.1-10.4.16.80.jar"
+  },
+  {
+   "idx": 15,
+   "file": "waystones-forge-1.20.1-14.1.21.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+   "stageDir": "mods",
+   "path": "data/component_pool/waystones-forge-1.20.1-14.1.21.jar"
+  },
+  {
+   "idx": 16,
+   "file": "jei-1.20.1-forge-15.75.0.244.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+   "stageDir": "mods",
+   "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar"
   }
  ],
  "assets": {
-  "versionManifest": "data/version_manifest_v2.json",
+  "versionManifest": null,
   "serverJars": {
    "1.21.1": {
     "path": "versions/1.21.1/server-1.21.1.jar",
     "present": true,
-    "sha1": "59353fb40c36d304f2035d51e7d6e6baa98dc05c",
-    "sha1Ok": true
+    "sha1": null,
+    "sha1Ok": null
    }
   },
   "loaderJar": {
    "path": "dist/nexus-loader.jar",
-   "bytes": 1977818
+   "bytes": 1999784
   },
-  "clientJar": {
-   "path": "versions/1.20.4/client-1.20.4.jar",
-   "host": "1.20.4",
-   "bytes": 24445539
-  },
+  "clientJar": null,
   "modset": {
    "Clumps-6.0.0.28.jar": {
     "path": "data/component_pool/Clumps-6.0.0.28.jar",
@@ -55,6 +177,64 @@
     "path": "data/component_pool/spark-1.10.37-forge.jar",
     "bytes": 2976410,
     "sha1Ok": true
+   },
+   "Clumps-forge-1.20.1-12.0.0.4.jar": {
+    "path": "data/component_pool/Clumps-forge-1.20.1-12.0.0.4.jar",
+    "bytes": 20300,
+    "sha1Ok": true
+   },
+   "spark-1.10.58-forge.jar": {
+    "path": "data/component_pool/spark-1.10.58-forge.jar",
+    "bytes": 3127308,
+    "sha1Ok": true
+   },
+   "create-1.20.1-6.0.8.jar": {
+    "path": "data/component_pool/create-1.20.1-6.0.8.jar",
+    "bytes": 19170905,
+    "sha1Ok": true
+   },
+   "MITE-1.6.4-R196-dropin.jar": null,
+   "BTWMod4-B0000003-dropin.jar": null,
+   "PortalGun-1.10.2-6.0.1-fix-1.jar": {
+    "path": "data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar",
+    "bytes": 1705237,
+    "sha1Ok": true
+   },
+   "PortalGun-1.12.2-7.1.0.jar": {
+    "path": "data/heavy_pool/PortalGun-1.12.2-7.1.0.jar",
+    "bytes": 1717073,
+    "sha1Ok": true
+   },
+   "Morph-1.12.2-7.2.1.jar": {
+    "path": "data/heavy_pool/Morph-1.12.2-7.2.1.jar",
+    "bytes": 1061182,
+    "sha1Ok": true
+   },
+   "Morph-1.16.5-10.2.1.jar": {
+    "path": "data/heavy_pool/Morph-1.16.5-10.2.1.jar",
+    "bytes": 1277555,
+    "sha1Ok": true
+   },
+   "SRParasites-1.12.2v1.9.21.jar": {
+    "path": "data/heavy_pool/SRParasites-1.12.2v1.9.21.jar",
+    "bytes": 27022807,
+    "sha1Ok": true
+   },
+   "TConstruct-1.16.5-3.3.4.335.jar": null,
+   "Mekanism-1.20.1-10.4.16.80.jar": {
+    "path": "data/component_pool/Mekanism-1.20.1-10.4.16.80.jar",
+    "bytes": 12558456,
+    "sha1Ok": true
+   },
+   "waystones-forge-1.20.1-14.1.21.jar": {
+    "path": "data/component_pool/waystones-forge-1.20.1-14.1.21.jar",
+    "bytes": 536782,
+    "sha1Ok": true
+   },
+   "jei-1.20.1-forge-15.75.0.244.jar": {
+    "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar",
+    "bytes": 6629966,
+    "sha1Ok": true
    }
   },
   "mappings": {
@@ -64,8 +244,15 @@
    }
   }
  },
- "missing": [],
+ "missing": [
+  "VERSION-MANIFEST: data/version_manifest.json 或 data/version_manifest_v2.json",
+  "CLIENT-JAR: versions/1.20.4/client-1.20.4.jar",
+  "MOD: MITE-1.6.4-R196-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
+  "MOD: BTWMod4-B0000003-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
+  "MOD: TConstruct-1.16.5-3.3.4.335.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）"
+ ],
  "warnings": [
+  "data/version_details/1.21.1.json 缺失：server jar 存在但 sha1 未复核",
   "MAPPINGS: data/mappings/1.21.1_server_mappings.txt 缺失（跨版本转译降级，非阻塞）"
  ]
 }

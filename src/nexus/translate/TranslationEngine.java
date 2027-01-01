@@ -305,11 +305,12 @@ public final class TranslationEngine {
                     return obf;
                 }
             }
-            // V9.5-R2：SRG member-id 回退——未走 jar 级 SRG 重映射的依赖 jar 残留
-            // field_/f_ 引用按全局部键（srg 名 + 字段类型 desc）解析。
+            // V9.5-R2→V9.6 R1-6：SRG member-id 回退升级 resolveField（owner 键→
+            // 全局 desc 键→名称全局键→mojmap 阶段，miss 记录三元组日志），
+            // 未走 jar 级 SRG 重映射的依赖 jar 残留 field_/f_ 引用由此兜底。
             ForgeSrgRemapper srg = session.srgChain();
             if (srg != null && ForgeSrgRemapper.isSrgMemberName(name)) {
-                String host = srg.fieldGlobalKeys.get(name + desc);
+                String host = srg.resolveField(owner, name, desc);
                 if (host != null) {
                     return host;
                 }
@@ -350,13 +351,19 @@ public final class TranslationEngine {
             if (walked != null) {
                 return walked;
             }
-            // V9.5-R2：SRG member-id 回退——jar 级重映射覆盖不到的 func_/m_ 引用按
-            // 全局键（srg 名 + 完整 desc，含返回类型）解析（balm/waystones 实证）。
+            // V9.5-R2→V9.6 R1-6：SRG member-id 回退升级 resolveMethod；
+            // V9.6 R1-5：未命中时接 NsmeBridge 三级解析（全局键→desc 反译→
+            // 名称级兜底，覆盖 desc 缺失字段与跨命名空间变体）。
             ForgeSrgRemapper srg = session.srgChain();
             if (srg != null && ForgeSrgRemapper.isSrgMemberName(name)) {
-                String host = srg.methodGlobalKeys.get(name + desc);
+                String host = srg.resolveMethod(owner, name, desc);
                 if (host != null) {
                     return host;
+                }
+                String bridged = nexus.translate.nsme.NsmeBridgeSrgMember
+                        .resolveMethodName(srg, hostMappings, owner, name, desc);
+                if (bridged != null) {
+                    return bridged;
                 }
             }
             session.recordUnmapped(owner + "." + name);

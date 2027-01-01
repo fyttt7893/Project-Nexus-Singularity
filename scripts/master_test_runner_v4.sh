@@ -257,7 +257,14 @@ except Exception:
   cp server/server.properties "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
 
-  python3 scripts/verify_round.py "$ROUND" | tee "$RDIR/verify.txt"
+  # V9.6 收紧（历史宽松分支）：旧实现 `verify_round | tee` 吞掉退出码，且
+  # 脚本恒 exit 0（v8 已修，v4 遗留）——现捕获 PIPESTATUS 并记入 failures。
+  VR_RC=0
+  python3 scripts/verify_round.py "$ROUND" | tee "$RDIR/verify.txt" || VR_RC=${PIPESTATUS[0]}
+  if [ "$VR_RC" != "0" ]; then
+    echo "FATAL: verify_round exit $VR_RC for round $RND" | tee -a results/master_v4.log
+    echo "$RND verify-round-rc=$VR_RC host=$HOST" >> results/failures.txt
+  fi
   echo "===== ROUND $RND FINISHED (host=$HOST proto=$HOST_PROTO) =====" | tee -a results/master_v4.log
 done
 
@@ -282,3 +289,14 @@ PY
 [ -f results/failures.txt ] && { echo "FAILURES:"; cat results/failures.txt; }
 echo "end:    $(date -u +%FT%TZ)"
 echo "===== MASTER TEST RUNNER v4 COMPLETE ====="
+# V9.6 红线 5（对齐 v8）：存在任何失败即非零退出（旧实现恒 exit 0）
+if [ -s results/failures.txt ]; then
+  echo "MASTER v4: FAILURES PRESENT ($(wc -l < results/failures.txt) 条)，退出码 1"
+  exit 1
+fi
+FAILED_ROWS=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('results/summary.csv')) if r.get('status')=='FAILED'))" 2>/dev/null || echo 0)
+if [ "${FAILED_ROWS:-0}" -gt 0 ]; then
+  echo "MASTER v4: FAILED mod rows=$FAILED_ROWS，退出码 1"
+  exit 1
+fi
+exit 0

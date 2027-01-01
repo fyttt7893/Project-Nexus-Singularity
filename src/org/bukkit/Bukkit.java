@@ -255,9 +255,13 @@ public final class Bukkit {
         }
         return BehaviorProbe.typedDefault(java.util.List.class);
     }
-    /** V9.2：LuckPerms adventure 平台真实调用（Bukkit.getUnsafe 缺失根因）。 */
+    /** V9.2：LuckPerms adventure 平台真实调用（Bukkit.getUnsafe 缺失根因）。
+     *  R1-7：稳定单例（真实 Bukkit 语义——CraftMagicNumbers.UNSAFE 常实例，探针期
+     *  多次调用不再重复实例化；UnsafeValues 默认方法已行为化）。 */
+    private static final org.bukkit.UnsafeValues __nexus_unsafe = new org.bukkit.UnsafeValues() {
+    };
+
     public static org.bukkit.UnsafeValues getUnsafe() {
-        return new org.bukkit.UnsafeValues() {
-        };
+        return __nexus_unsafe;
     }
 }

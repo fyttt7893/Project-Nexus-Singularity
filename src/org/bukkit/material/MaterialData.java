@@ -7,13 +7,20 @@ import nexus.runtime.BehaviorProbe;
 
 public class MaterialData extends org.bukkit.material.SpawnEgg {
     private byte __nexus_data;
+    // R1-7 行为化：真实持有构造材质（原生成面丢弃——getItemType 假返 null；
+    // UnsafeValues.fromLegacy(MaterialData) 与 SlimeFun 物品系真实依赖）
+    private org.bukkit.Material __nexus_material;
 
     public MaterialData(org.bukkit.Material p0) {
         BehaviorProbe.record("org.bukkit.material.MaterialData.<init>", "<init>(org.bukkit.Material)");
+        this.__nexus_material = p0;
+        this.__nexus_data = 0;
     }
 
     public MaterialData(org.bukkit.Material p0, byte p1) {
         BehaviorProbe.record("org.bukkit.material.MaterialData.<init>", "<init>(org.bukkit.Material,byte)");
+        this.__nexus_material = p0;
+        this.__nexus_data = p1;
     }
 
     public MaterialData() {
@@ -26,7 +33,8 @@ public class MaterialData extends org.bukkit.material.SpawnEgg {
 
     public org.bukkit.Material getItemType() {
         BehaviorProbe.record("org.bukkit.material.MaterialData.getItemType", "getItemType()");
-        return null;
+        // 真实返回构造期持有的材质；无参构造形态 null（未持有，非查找失败）
+        return __nexus_material;
     }
 
     public void setData(byte p0) {

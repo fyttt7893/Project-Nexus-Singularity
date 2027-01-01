@@ -1,4 +1,4 @@
-# DOCUMENTATION — NexusLoader v9.5
+# DOCUMENTATION — NexusLoader v9.6
 
 > **口径**：本文档全部内容来自当前仓库实测（目录清单、源码、脚本逐行核对）。
 > 历史脉络见 `CHANGELOG.md`；空壳根因/行为化/历史加载器/版本检测分析见
@@ -54,6 +54,21 @@ advancements/critereon 等）、`src/net/minecraftforge`、`src/net/neoforged`�
 **MC 类型分离架构**（v5 引入）：内核 API 面中描述符含 MC 类型的类下沉
 `dist/lib/nexus-api.jar`（bay 本地重映射装载），由 `scripts/split-kernel-api.py`
 在构建期拆分——调用点与声明两侧类型同一命名空间，VerifyError 家族根治。
+
+**Mixin 配置分片与运行时重映射（v9.6，Round 1 进行中）**：现状为
+`resources/nexus.mixins.json` 单配置混载（Sentinel + F3 GUI + 版本化
+TitleScreen/DedicatedServer mixin）+ `resources/nexus-presence.mixins.json`
+（可见性门控）。v9.6 方向（并行子代理交付面，代码尚未入树，如实标注）：
+（1）**配置分片动态注册**——`nexus.mixins.json` 瘦身为 core 分片，TitleScreen/
+DedicatedServer 拆出 title-obf / title-mojmap / server-obf 分片，按宿主检测
+结果注册（obf 宿主不加载 mojmap 分片），根治单配置在 obf 宿主的 PREPARE
+毒化（`MixinApplyError FAILED during PREPARE` / target not found，连坐
+Sentinel 致 `Sentinel marker MISSING`）；（2）**`NexusIRemapper` 运行时重映射**
+——实现 Mixin IRemapper 扩展点，配套 `runtime_mappings.tiny` 与
+`-Dmixin.env.refMapRemappingFile`，refmap 按宿主命名空间运行时重映射；
+（3）**验证强化**——GUI 以 `[NEXUS-GUI-PROOF]` 特征日志 + xvfb 截图双证
+（`scripts/dual_end_test_runner.sh`），`VerifyError|APPLICATION_ERROR` 即
+FAILED，摘要含 `NEGATIVE-GATE` 行。
 
 ## 3. 构建
 
@@ -214,4 +229,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7693 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28401 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7711 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28817 |

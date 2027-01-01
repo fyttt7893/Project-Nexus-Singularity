@@ -111,7 +111,17 @@ public final class InstallerMain {
         System.out.println("[依赖] 内嵌清单: " + graph.size() + " 项");
         boolean selfContained = isSelfContained(loaderJar);
         System.out.println("[依赖] loader 自包含: " + selfContained
-                + (selfContained ? "（跳过 30 项内部库部署，不触发任何联网下载）" : ""));
+                + (selfContained ? "（跳过 " + graph.size() + " 项内部库部署，不触发任何联网下载）" : ""));
+        // V9.6 红线（前置门）：version.json 只允许声明自包含单库，而内核没有任何
+        // 运行期依赖发现机制——thin loader 作为唯一声明库在 HMCL classpath 上找
+        // 不到 asm/gson，实例启动即崩。非自包含 loader 必须在写盘前拒绝，绝不
+        // 生成“看似成功实则坏”的 version.json（V9.3 前 29 项内部库 404 崩溃的镜像面）。
+        if (!selfContained && cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
+            System.err.println("[失败] " + loaderJar + " 非自包含（未内嵌 asm/gson）："
+                    + "单库 version.json 红线下无法生成可用实例；"
+                    + "请改用 nexus-loader-universal.jar（或含内嵌 universal 的安装器）");
+            return 3;
+        }
 
         // ================= [4] 部署 =================
         Deployer.Result result = new Deployer.Result();
@@ -165,6 +175,18 @@ public final class InstallerMain {
             return 3;
         }
 
+        // V9.6：落盘 loader 硬校验——存在 + 可读 + 自包含（内嵌 asm/gson）+ 非桩
+        // （无 net/minecraft、com/mojang 桩类）。loader 位于启动器 classpath 首位，
+        // 桩类会遮蔽真实宿主类（V9.3 实测 ClassNotFound TitleScreen 的根因之一）。
+        Path deployedLoader = librariesRoot.resolve(specs.get(0).mavenPath());
+        String loaderDefect = loaderHardVerify(deployedLoader);
+        if (loaderDefect != null) {
+            System.err.println("[失败] 落盘 loader 硬校验未通过（" + loaderDefect + "）: "
+                    + deployedLoader);
+            return 3;
+        }
+        System.out.println("[校验] loader 硬校验通过（存在/可读/自包含/非桩）");
+
         // ================= [5] 版本配置生成 =================
         if (cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
             Path versionDir = mcRoot.resolve("versions").resolve(
@@ -213,8 +235,36 @@ public final class InstallerMain {
         return 0;
     }
 
+    /** V9.6：落盘 loader 硬校验（返回 null=通过；否则返回缺陷描述）。 */
+    static String loaderHardVerify(Path loaderJar) {
+        if (!Files.isRegularFile(loaderJar)) {
+            return "文件不存在";
+        }
+        if (!Files.isReadable(loaderJar)) {
+            return "文件不可读";
+        }
+        try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(loaderJar.toFile())) {
+            if (zf.getEntry("org/objectweb/asm/ClassReader.class") == null) {
+                return "非自包含（缺 org/objectweb/asm/ClassReader）";
+            }
+            if (zf.getEntry("com/google/gson/Gson.class") == null) {
+                return "非自包含（缺 com/google/gson/Gson）";
+            }
+            java.util.Enumeration<? extends java.util.zip.ZipEntry> it = zf.entries();
+            while (it.hasMoreElements()) {
+                String entry = it.nextElement().getName();
+                if (entry.startsWith("net/minecraft/") || entry.startsWith("com/mojang/")) {
+                    return "含宿主桩类（" + entry + "）";
+                }
+            }
+            return null;
+        } catch (IOException | RuntimeException e) {
+            return "jar 不可解析: " + e.getMessage();
+        }
+    }
+
     /** V9.4：loader 是否自包含（内含 asm + gson 即视为 fat/universal，无需外部库）。 */
-    private static boolean isSelfContained(Path loaderJar) {
+    static boolean isSelfContained(Path loaderJar) {
         try (java.util.zip.ZipFile zf = new java.util.zip.ZipFile(loaderJar.toFile())) {
             return zf.getEntry("org/objectweb/asm/ClassReader.class") != null
                     && zf.getEntry("com/google/gson/Gson.class") != null;
@@ -275,7 +325,7 @@ public final class InstallerMain {
     }
 
     /** 从 loader jar 的 manifest 读版本（真实 MANIFEST.MF 解析）。 */
-    private static String readLoaderVersion(Path loaderJar) {
+    static String readLoaderVersion(Path loaderJar) {
         try (java.util.jar.JarFile jf = new java.util.jar.JarFile(loaderJar.toFile())) {
             String v = jf.getManifest().getMainAttributes()
                     .getValue("Implementation-Version");

@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # test_installer.sh — F9 nexus-installer.jar 真实验收（模拟 HMCL 命令行调用）
 # 用法: bash scripts/test_installer.sh
-# 判定: 8 项断言全部通过 -> exit 0；任一失败 -> exit 1（带证据输出）
+# 判定: 10 组断言全部通过 -> exit 0；任一失败 -> exit 1（带证据输出）
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# JDK 探测顺序：$JDK -> 仓库约定 tools/jdk21 -> 历史沙箱路径（沙箱 JDK 位置会漂移）
+if [ -z "${JDK:-}" ]; then
+  for __j in "$ROOT/tools/jdk21" "/home/z/my-project/tools/jdk21" "/home/z/jdks/jdk21"; do
+    [ -x "$__j/bin/java" ] && JDK="$__j" && break
+  done
+fi
 JDK="${JDK:-/home/z/jdks/jdk21}"
 JAVABIN="$JDK/bin/java"
 INSTALLER="$ROOT/dist/nexus-installer.jar"
@@ -126,6 +132,13 @@ else:
     prof = json.load(open(ip))
     libs = prof.get("versionInfo", {}).get("libraries") or []
     if not libs: errs.append("运行期 install_profile libraries 为空")
+    # V9.6 红线：运行期 install_profile 与 version.json 同样只允许自包含单库
+    if len(libs) != 1:
+        errs.append("运行期 install_profile libraries 应为单库，实得 %d 项: %s"
+                    % (len(libs), [l.get("name", "?") for l in libs]))
+    elif not libs[0].get("name", "").startswith("io.github.nexusloader:nexus-loader:"):
+        errs.append("运行期 install_profile 唯一库非 nexus-loader: "
+                    + libs[0].get("name", "?"))
     for l in libs:
         a = (l.get("downloads") or {}).get("artifact") or {}
         f = os.path.join(tmc, "libraries", a.get("path", ""))
@@ -136,6 +149,12 @@ if "install_profile.json" not in z.namelist():
     errs.append("安装器 jar 缺内嵌 install_profile.json")
 else:
     emb = json.loads(z.read("install_profile.json"))
+    emb_libs = emb["versionInfo"]["libraries"]
+    # V9.6 红线：内嵌 install_profile 只允许声明自包含单库（V9.4 前曾把 29 项
+    # 内部库写入 -> HMCL old-install 逐项联网下载 -> 自托管坐标 404 崩溃）
+    if len(emb_libs) != 1:
+        errs.append("内嵌 install_profile libraries 应为单库，实得 %d 项: %s"
+                    % (len(emb_libs), [l.get("name", "?") for l in emb_libs]))
     fp = emb["install"]["filePath"]
     if fp not in z.namelist(): errs.append("安装器 jar 缺 universal: " + fp)
     else:
@@ -147,10 +166,14 @@ else:
                       "net/fabricmc/loader/api/FabricLoader.class",
                       "org/spongepowered/asm/mixin/Mixin.class"):
             if probe not in names: errs.append("universal 缺核心依赖类: " + probe)
-        # V9.3：universal 绝不能含 MC 桩类——它在启动器 classpath 首位，会遮蔽真实宿主类
-        if "net/minecraft/client/gui/screens/TitleScreen.class" in names:
-            errs.append("universal 含 MC 桩类（会遮蔽真实客户端 TitleScreen）")
-        want = [l for l in emb["versionInfo"]["libraries"]
+        # V9.3/V9.6：universal 绝不能含 MC 桩类——它在启动器 classpath 首位，
+        # 会遮蔽真实宿主类（不限于 TitleScreen，任一 net/minecraft、com/mojang 条目即拒）
+        stubs = [n for n in names
+                 if n.startswith("net/minecraft/") or n.startswith("com/mojang/")]
+        if stubs:
+            errs.append("universal 含宿主桩类 %d 个（首位 classpath 遮蔽宿主，如 %s）"
+                        % (len(stubs), sorted(stubs)[0]))
+        want = [l for l in emb_libs
                 if l["name"].startswith("io.github.nexusloader:nexus-loader:")][0]
         if hashlib.sha1(z.read(fp)).hexdigest() != want["downloads"]["artifact"]["sha1"]:
             errs.append("内嵌 universal SHA1 与清单不符")
@@ -196,6 +219,26 @@ else
   bad "单文件安装器离线自包含失败（$RC）：$(tail -3 "$EMPTY/out.txt")"
 fi
 rm -rf "$EMPTY"
+
+# ---------- [8b] V9.6 红线：thin loader 客户端安装必须被拒绝且零写盘 ----------
+# thin nexus-loader.jar（未内嵌 asm/gson）作为唯一声明库会生成启动即坏的实例；
+# 安装器必须在写盘前拒绝（不生成 version.json，也不做部分部署）。
+THIN="$(mktemp -d /tmp/nexus-f9-thin-XXXXXX)"
+mkdir -p "$THIN/versions/1.21.1"
+cp "$TMC/versions/1.21.1/1.21.1.json" "$THIN/versions/1.21.1/"
+cp "$INSTALLER" "$THIN/nexus-installer.jar"
+cp "$ROOT/dist/nexus-loader.jar" "$THIN/nexus-loader.jar"   # thin：非自包含
+"$JAVABIN" -jar "$THIN/nexus-installer.jar" --installClient "$THIN" --version 1.21.1 \
+    --offline > "$THIN/out.txt" 2>&1
+TRC=$?
+if [ "$TRC" -ne 0 ] \
+   && [ ! -f "$THIN/versions/NexusLoader/NexusLoader.json" ] \
+   && ! ls "$THIN"/libraries/io/github/nexusloader/nexus-loader/*/nexus-loader-*.jar >/dev/null 2>&1; then
+  ok "thin loader 客户端安装被拒绝且零写盘（单库红线：非自包含即失败）"
+else
+  bad "thin loader 未被拒绝（RC=$TRC）或存在部分写盘：$(tail -2 "$THIN/out.txt")"
+fi
+rm -rf "$THIN"
 
 # ---------- 汇总 ----------
 echo ""

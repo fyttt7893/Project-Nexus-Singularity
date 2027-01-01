@@ -96,6 +96,21 @@ check "F11-TRANSPILER" "F11: transpiler boot evidence"
 check "F12-OPENGL-BRIDGE" "F12: OpenGL bridge boot evidence"
 check "presence mixins INSTALLED" "F7: presence mixins installed"
 
+# ---------- [4b] V9.6 红线 3：负面门禁（零容忍） ----------
+# 任何 VerifyError / APPLICATION_ERROR，或被测实例 crash-reports 非空 → FAILED
+NEG_TRIPPED=0
+if grep -qE "VerifyError|APPLICATION_ERROR" logs/acceptance_run.out nexus-loader.log 2>/dev/null; then
+  echo "FAIL NEGATIVE-GATE: VerifyError/APPLICATION_ERROR present in acceptance logs"; B=$((B+1)); NEG_TRIPPED=1
+else
+  echo "PASS NEGATIVE-GATE: no VerifyError/APPLICATION_ERROR in acceptance logs"; A=$((A+1))
+fi
+if [ -d server/crash-reports ] && [ -n "$(ls -A server/crash-reports 2>/dev/null)" ]; then
+  echo "FAIL NEGATIVE-GATE: server crash-reports non-empty ($(ls -A server/crash-reports | wc -l) files)"; B=$((B+1)); NEG_TRIPPED=1
+else
+  echo "PASS NEGATIVE-GATE: crash-reports empty"; A=$((A+1))
+fi
+# BASE-VERSION 精确匹配已在上方 [4] 断言（缺省宿主 = 1.21.1，检测值必须精确相等）
+
 # ---------- [5] F10 状态伪装网关端到端（真实 socket 双端对账） ----------
 GW_PORT=25564
 ( exec "$JAVABIN" -cp "dist/nexus-loader.jar" nexus.net.ProtocolSpoofingHandler \
@@ -177,4 +192,10 @@ cp logs/acceptance_run.out logs/f10_gateway.out logs/f10_e2e.out nexus-loader.lo
 echo ""
 echo "=== ACCEPTANCE SUMMARY: PASS=$A FAIL=$B ==="
 [ "$B" = "0" ] && echo "ACCEPTANCE_V8: ALL PASS" || echo "ACCEPTANCE_V8: FAILURES PRESENT"
+# V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构）
+if [ "$NEG_TRIPPED" = "1" ]; then
+  echo "NEGATIVE-GATE: TRIPPED (VerifyError/APPLICATION_ERROR or crash-reports non-empty)"
+else
+  echo "NEGATIVE-GATE: OK"
+fi
 exit $([ "$B" = "0" ] && echo 0 || echo 1)

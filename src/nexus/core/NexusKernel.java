@@ -118,7 +118,7 @@ public final class NexusKernel {
                     : "OFFLINE (boot failed or transform not applied, isolation-only mode)"));
         }
 
-        // ---- DFU-Bytecode 转换引擎 + HostWeaver + BukkitKernel（R-01 修复） ----
+        // ---- DFU-Bytecode 转换引擎 + BukkitKernel（R-01 修复；R1-1 删除 HostWeaver：手写 ASM 织入 MC/混淆类违反红线 1，DedicatedServer 捕获全部回归 nexus-server-obf.mixins.json 版本化 Mixin） ----
         if (!fabricHost) {
             Path mappingFile = home.resolve("data").resolve("mappings")
                     .resolve(baseVersion + "_server_mappings.txt");
@@ -129,7 +129,6 @@ public final class NexusKernel {
                 NexusLogger.warn("TranslationEngine unavailable (mappings missing for "
                         + baseVersion + "): cross-version rewrite DISABLED, calls fail with REAL errors");
             }
-            nexus.weaver.HostWeaver.install(inst);
             nexus.bukkit.BukkitKernel.boot();
         } else {
             nexus.bukkit.BukkitKernel.boot(); // fabric 宿主同样提供 Bukkit 面（类路径隔离，不冲突）
@@ -735,6 +734,18 @@ public final class NexusKernel {
             NexusLogger.info("TranslationSession " + session.mode + " attached to " + fileName
                     + " (legacy API surface + adapters pre-defined)");
         }
+        // V9.6 R1-9 接线：远古模组旧 API 桩层注入（.litemod/Rift/Meddle/1.6.4-Forge
+        // 入口类加载可见性保证；真类优先，纯 drop-in 语料零注入零开销）
+        try {
+            int shims = nexus.load.DropInSandbox.installLegacyShims(loader, file);
+            if (shims > 0) {
+                NexusLogger.info("LegacyRedirectTable: " + shims
+                        + " old-API shims injected into " + fileName + " bay");
+            }
+        } catch (Throwable shimFailure) {
+            NexusLogger.warn("legacy shim install skipped for " + fileName + ": "
+                    + shimFailure.getClass().getSimpleName());
+        }
         return loader;
     }
 
@@ -744,54 +755,16 @@ public final class NexusKernel {
      * Round 1 v4 真实案例：create-1.20.1 NCDFE com/tterrag/registrate/AbstractRegistrate。
      * v5 真实案例：krypton-0.2.8 CNFE com/velocitypowered/natives/util/Natives
      * （Fabric jij：velocity-native-3.3.0-SNAPSHOT.jar）。 */
-    /** V9.4：递归收集 JarJar（含嵌套的嵌套），已访问 jar 去重。 */
+    /** V9.4：递归收集 JarJar（含嵌套的嵌套），已访问 jar 去重。
+     *  V9.6 R1-8 接线：委托 nexus.load.JarJarExtractor（深度防护/SHA 去重/
+     *  条目级容错/[JARJAR] extracted 清单日志），签名与语义完全一致。 */
     private static void collectJarJar(Path jar, Path home, java.util.List<Path> out,
             java.util.Set<Path> seen) {
-        if (jar == null || !seen.add(jar.toAbsolutePath().normalize())) {
-            return;
-        }
-        for (Path nested : extractJarJar(jar, home)) {
-            out.add(nested);
-            collectJarJar(nested, home, out, seen);
-        }
+        nexus.load.JarJarExtractor.collectJarJar(jar, home, out, seen);
     }
 
     static java.util.List<Path> extractJarJar(Path modJar, Path home) {
-        java.util.List<Path> out = new ArrayList<>();
-        try (java.util.jar.JarFile jf = new java.util.jar.JarFile(modJar.toFile())) {
-            java.util.Enumeration<java.util.jar.JarEntry> entries = jf.entries();
-            while (entries.hasMoreElements()) {
-                java.util.jar.JarEntry je = entries.nextElement();
-                String n = je.getName();
-                boolean forgeJarJar = n.startsWith("META-INF/jarjar/") && n.endsWith(".jar");
-                boolean fabricJij = n.startsWith("META-INF/jars/") && n.endsWith(".jar");
-                if (!je.isDirectory() && (forgeJarJar || fabricJij)) {
-                    String top = n.substring(n.lastIndexOf('/') + 1);
-                    Path dir = home.resolve("nexus-remapped").resolve("jarjar")
-                            .resolve(modJar.getFileName().toString());
-                    Files.createDirectories(dir);
-                    Path target = dir.resolve(top);
-                    if (!Files.isRegularFile(target) || Files.size(target) != je.getSize()) {
-                        try (java.io.InputStream in = jf.getInputStream(je)) {
-                            Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
-                        }
-                    }
-                    out.add(target);
-                }
-            }
-        } catch (Throwable t) {
-            NexusLogger.warn("jarjar extraction failed for " + modJar.getFileName() + ": "
-                    + t.getClass().getSimpleName());
-        }
-        if (!out.isEmpty()) {
-            List<String> names = new ArrayList<>();
-            for (Path p : out) {
-                names.add(p.getFileName().toString());
-            }
-            NexusLogger.result("JARJAR-EXTRACTED: " + modJar.getFileName() + " -> " + names
-                    + " (mounted as bay extras, real Forge jar-in-jar semantics)");
-        }
-        return out;
+        return nexus.load.JarJarExtractor.extractJarJar(modJar, home);
     }
 
     /** sidecar 元数据（fetch_round 脚本写入 <jar>.nexus-meta，JSON {"modVersion":...}）。 */

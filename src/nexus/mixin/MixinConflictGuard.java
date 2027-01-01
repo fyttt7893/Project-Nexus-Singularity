@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -45,6 +46,10 @@ import nexus.core.NexusLogger;
  *  3. 事后接管：被禁用的配置（ConflictResolver 持久化决策，菜单/GUI 通道
  *     disableMixin/enableMixin 写入）在下次启动 analyze() 时自动退出冲突
  *     当事方集合（不再作为冲突方参与仲裁）；NexusMenu 提供实时控制面。
+ *  4. R1-10 调和层：analyze() 末尾移交 MixinConflictHandler.reconcile ——
+ *     -Dnexus.mixin.conflict=auto（默认）按内建优先 > priority > 登记序保留
+ *     首方并持久化禁用败方；strict 直接抛 MixinConflictException（列出双方
+ *     与目标，用户接管 fail-fast）；user 移交交互/菜单决策。
  *
  * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
  * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
@@ -119,8 +124,25 @@ public final class MixinConflictGuard {
             new TreeMap<>();
     /** configName -> config（禁用判定用）。 */
     private static final Map<String, MixinConfig> BY_NAME = new LinkedHashMap<>();
-    /** safeTransform 失败记录（真实堆栈诊断，永不吞首因）。 */
-    private static final List<String> TRANSFORM_FAILURES = new ArrayList<>();
+
+    // ---- R1-10：safeTransform 毒化审计（14:10 教训）修复面 ----
+    // 审计结论：旧 safeTransform 逐次捕获 Throwable 并返回原字节码，本身不直接
+    // 毒化会话，但存在三个真实缺口：(a) 同类/毒化会话下每次失败都整段堆栈落日志
+    // （若底层 transformer 会话被一个 mixin PREPARE 失败打穿——旧日志实证：一个
+    // PREPARE 失败即可令整个配置对后续所有类失效——则每个类变换都刷一次 ERROR）；
+    // (b) TRANSFORM_FAILURES 为无界非线程安全 ArrayList（NexusClassLoader 多线程
+    // 逐类 define 并发 add，并发损坏时 safeTransform 自身会抛出，反而毒化类装载
+    // 会话）；(c) 无熔断，反复敲打已毒化的 transformer。修复：逐类单次告警 +
+    // 全局熔断 + 有界线程安全台账（详见 safeTransform javadoc）。
+    /** 已失败类集合（逐类单次告警：首次失败后该类直接返回原字节码，不再重试/刷屏）。 */
+    private static final Set<String> FAILED_CLASSES = ConcurrentHashMap.newKeySet();
+    /** safeTransform 失败台账（真实堆栈诊断，永不吞首因；有界、线程安全）。 */
+    private static final List<String> TRANSFORM_FAILURES =
+            Collections.synchronizedList(new ArrayList<>());
+    private static final int FAILURE_LEDGER_CAP = 64;
+    private static volatile boolean failureLedgerFullNoted;
+    /** 熔断状态：sponge transformer 会话判定已毒化，全部变换原字节码直通。 */
+    private static volatile boolean pipelineDegraded;
     private static final Map<String, Boolean> DISABLED_CACHE = new ConcurrentHashMap<>();
     private static volatile boolean matrixBuilt;
     /** 最近一次 analyze 的分类计数（报告面）。 */
@@ -541,6 +563,13 @@ public final class MixinConflictGuard {
                     + " co-exist injector-only targets, " + methodLevel
                     + " method-level, " + opaque + " opaque; see CONFLICT-*)");
         }
+        // R1-10 调和层接管（-Dnexus.mixin.conflict=auto|strict|user，默认 auto）。
+        // strict：冲突清单直接抛 MixinConflictHandler.MixinConflictException
+        //（boot 显式失败，消息列出双方与目标）；auto：内建优先 > priority >
+        // 登记序保留首方，败方 disableMixin 持久化禁用 + RESULT 日志；user：
+        // 列出冲突并移交 ConflictResolver 交互/菜单通道。auto 仲裁后败方自动
+        // 退出下次 analyze() 的当事方集合（幂等）。
+        MixinConflictHandler.reconcile(conflicts);
         return conflicts;
     }
 
@@ -605,6 +634,14 @@ public final class MixinConflictGuard {
         return new MethodScan(true, null);
     }
 
+    /**
+     * R1-10：织入种类是否可链式共存（@Inject 处理器链 / @Accessor / @Invoker /
+     * WrapOperation）。MixinConflictHandler 方法级冲突判定共用此语义，避免双处漂移。
+     */
+    static boolean isChainableWeave(String kind) {
+        return CHAINABLE_WEAVES.contains(kind);
+    }
+
     /** 配置当前是否被禁用（持久化决策自动应用路径）。 */
     public static boolean isDisabled(String modId, String configName) {
         String key = modId + "::" + configName;
@@ -653,7 +690,45 @@ public final class MixinConflictGuard {
     }
 
     public static List<String> transformFailures() {
-        return new ArrayList<>(TRANSFORM_FAILURES);
+        synchronized (TRANSFORM_FAILURES) {
+            return new ArrayList<>(TRANSFORM_FAILURES);
+        }
+    }
+
+    /** R1-10：transform 失败台账条数（含被有界截断前的首因记录）。 */
+    public static int transformFailureCount() {
+        synchronized (TRANSFORM_FAILURES) {
+            return TRANSFORM_FAILURES.size();
+        }
+    }
+
+    /** R1-10：已失败（降级原字节码直通）的不同类数。 */
+    public static int transformFailureClassCount() {
+        return FAILED_CLASSES.size();
+    }
+
+    /** R1-10：mixin 变换管线是否已被熔断（毒化会话降级态）。 */
+    public static boolean pipelineDegraded() {
+        return pipelineDegraded;
+    }
+
+    /**
+     * 熔断阈值：不同类失败数达到阈值即判定底层 transformer 会话毒化。
+     * -Dnexus.mixin.breakerThreshold 覆盖（默认 8；&lt;=0 关闭熔断）。
+     */
+    private static int breakerThreshold() {
+        String v = System.getProperty("nexus.mixin.breakerThreshold");
+        if (v == null) {
+            return 8;
+        }
+        try {
+            int n = Integer.parseInt(v.trim());
+            return n <= 0 ? Integer.MAX_VALUE : n;
+        } catch (NumberFormatException e) {
+            NexusLogger.warn("MixinConflictGuard: bad -Dnexus.mixin.breakerThreshold='"
+                    + v + "' (int expected) -> default 8");
+            return 8;
+        }
     }
 
     public static boolean matrixBuilt() {
@@ -661,23 +736,77 @@ public final class MixinConflictGuard {
     }
 
     /**
-     * 事中防护（F4 核心）：MixinSupport.transform 的永不崩溃包装。
-     * 失败 -> 真实堆栈完整落日志 -> 返回原始字节码（加载继续，宿主存活）。
+     * 事中防护（F4 核心）：MixinSupport.transform 的永不崩溃包装（R1-10 强化）。
+     *
+     * 降级路径（14:10 真实日志教训：一个 mixin PREPARE 失败曾令整个配置对后续
+     * 所有类失效——transformer 会话级毒化）：
+     *  1. 逐类单次告警：某类首次织入失败才落完整堆栈（首因永不吞）；该类后续
+     *     变换直接返回原字节码，不再重试、不再刷屏；
+     *  2. 全局熔断：不同类失败数达阈值（默认 8，-Dnexus.mixin.breakerThreshold
+     *     覆盖，&lt;=0 关闭）即判定会话毒化——熔断后所有变换原字节码直通 +
+     *     单次聚合告警（不再逐类刷 ERROR、不再反复敲打已毒化的 transformer；
+     *     宿主存活优先，毒化态经 pipelineDegraded()/报告暴露）；
+     *  3. 台账线程安全且有界（旧无界 ArrayList 并发 add 可自爆，反而毒化类装载）。
+     *
+     * 契约不变：永不抛出、永不返回 null；失败一律返回未织入的原始字节码。
      */
     public static byte[] safeTransform(String className, byte[] bytes, String modId) {
         if (bytes == null) {
             return bytes;
         }
+        if (pipelineDegraded) {
+            return bytes; // 熔断直通：原字节码返回（毒化会话不再被敲打）
+        }
+        if (FAILED_CLASSES.contains(className)) {
+            return bytes; // 该类已失败过：单次告警语义，直接降级
+        }
         try {
             return MixinSupport.transform(className, bytes);
         } catch (Throwable t) {
+            if (!FAILED_CLASSES.add(className)) {
+                // 并发同抢：先到线程已完成告警，其余线程静默降级
+                return bytes;
+            }
             String diag = "safeTransform(" + className + ", mod=" + modId + "): mixin apply "
                     + "FAILED -> falling back to un-woven bytecode (host kept alive): "
                     + t.getClass().getName() + ": " + t.getMessage();
-            TRANSFORM_FAILURES.add(diag);
+            recordFailure(diag);
             NexusLogger.error("MIXIN-CONFLICT-GUARD: " + diag, t);
+            if (FAILED_CLASSES.size() >= breakerThreshold()) {
+                tripBreaker();
+            }
             return bytes;
         }
+    }
+
+    /** 有界台账写入（首因优先保留；满后单次标注）。 */
+    private static void recordFailure(String diag) {
+        synchronized (TRANSFORM_FAILURES) {
+            if (TRANSFORM_FAILURES.size() < FAILURE_LEDGER_CAP) {
+                TRANSFORM_FAILURES.add(diag);
+            } else if (!failureLedgerFullNoted) {
+                failureLedgerFullNoted = true;
+                TRANSFORM_FAILURES.add("(failure ledger full at " + FAILURE_LEDGER_CAP
+                        + "; further diagnostics suppressed — see MIXIN-CONFLICT-GUARD lines)");
+            }
+        }
+    }
+
+    /** 熔断（单次聚合告警；幂等）。 */
+    private static void tripBreaker() {
+        synchronized (MixinConflictGuard.class) {
+            if (pipelineDegraded) {
+                return;
+            }
+            pipelineDegraded = true;
+        }
+        NexusLogger.error("MIXIN-CONFLICT-GUARD: mixin pipeline DEGRADED (circuit breaker OPEN): "
+                + FAILED_CLASSES.size() + " distinct classes failed transform — underlying "
+                + "transformer session poisoned (14:10 lesson: one mixin PREPARE failure can "
+                + "kill a whole config for every subsequent class). All further transforms now "
+                + "return original bytecode with this single aggregate warning (host stays "
+                + "alive). Locate/disable the offending mixin config, or take over with "
+                + "-Dnexus.mixin.conflict=auto|strict|user.", null);
     }
 
     /** 报告序列化。 */
@@ -689,7 +818,12 @@ public final class MixinConflictGuard {
         m.put("coExistTargets", lastCoExistTargets);
         m.put("methodLevelConflicts", lastMethodLevelConflicts);
         m.put("opaqueConflicts", lastOpaqueConflicts);
-        m.put("transformFailures", TRANSFORM_FAILURES);
+        m.put("transformFailures", transformFailures());
+        // R1-10：毒化审计面 + 调和层状态（nexus-report.json 可见）
+        m.put("conflictPolicy", MixinConflictHandler.policy().name());
+        m.put("pipelineDegraded", pipelineDegraded);
+        m.put("transformFailureClasses", FAILED_CLASSES.size());
+        m.put("reconciler", MixinConflictHandler.describeMap());
         List<Map<String, Object>> matrix = new ArrayList<>();
         int shown = 0;
         for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {

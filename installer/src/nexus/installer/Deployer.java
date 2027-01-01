@@ -69,10 +69,16 @@ public final class Deployer {
                 if (install instanceof Map) {
                     Object fp = ((Map<?, ?>) install).get("filePath");
                     if (fp != null) {
+                        // V9.6：filePath 归一化（容错手写 profile 的前导 '/'，
+                        // 避免 "//maven/..." 资源路径静默查空）
+                        String fpPath = String.valueOf(fp);
+                        if (fpPath.startsWith("/")) {
+                            fpPath = fpPath.substring(1);
+                        }
                         Path tmp = Files.createTempFile("nexus-loader-universal-", ".jar");
                         tmp.toFile().deleteOnExit();
                         try (java.io.InputStream jar = Deployer.class
-                                .getResourceAsStream("/" + fp)) {
+                                .getResourceAsStream("/" + fpPath)) {
                             if (jar == null) {
                                 return null;
                             }

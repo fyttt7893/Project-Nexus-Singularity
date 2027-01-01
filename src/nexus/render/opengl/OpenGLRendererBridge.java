@@ -1,5 +1,6 @@
 package nexus.render.opengl;
 
+import java.nio.ByteBuffer;
 import java.nio.file.Path;
 
 import nexus.core.NexusLogger;
@@ -7,24 +8,25 @@ import nexus.core.NexusLogger;
 /**
  * F12: OpenGL 渲染器转移编排器（LWJGL2 -> 宿主渲染管线桥接）。
  *
- * 跨版本渲染系 mod 的断点不在 GL 调用本身——LWJGL3 的
- * org.lwjgl.opengl.GL11..GL46 与 LWJGL2 的同名类/同签名静态方法天然兼容
- * （mod 的 GL 调用直连宿主类路径）。真正的断点是 LWJGL3 删除的窗口/输入面：
- *   org.lwjgl.opengl.Display / DisplayMode / PixelFormat / ContextAttribs
- *   org.lwjgl.input.Keyboard / Mouse
+ * 跨版本渲染系 mod 的断点有两层：
+ *  1) LWJGL3 保留 org.lwjgl.opengl.GL11..GL46 的同名/同签名静态方法——
+ *     宿主有 LWJGL 时 mod 的 GL 调用直连宿主类路径；但 dedicated /
+ *     headless harness 宿主零 LWJGL，远古 mod 的 GL 调用面直接崩溃。
+ *     → GL11/GL13/GL20Bridge + GLDispatch（本包）：固定管线方法矩阵，
+ *     MethodHandle 转发到宿主 GL11C/GL13C/GL20C（GLxx 兜底），无宿主时
+ *     每方法一次 F12-GL-DEGRADE 明确降级日志后安全吞掉（行为级，绝不崩溃）。
+ *  2) LWJGL3 删除的窗口/输入面：org.lwjgl.opengl.Display / DisplayMode /
+ *     PixelFormat / ContextAttribs、org.lwjgl.input.Keyboard / Mouse。
+ *     → 影子垫片类集（src/org/lwjgl/**，与 org.bukkit 内核面同构装载，
+ *     舱内父链解析）；内核侧统一窗口适配面 DisplayBridge（本包）：
+ *     仅当宿主存在 org.lwjgl.glfw.GLFW 才反射转发（句柄/事件/尺寸/
+ *     标题/垂直同步），否则窗口语义桩化 + 每操作一次 F12-GLFW-DEGRADE。
  *
- * 桥接实现 = 影子垫片类集（src/org/lwjgl/**，与 org.bukkit 内核面同构装载）：
- *  mod 舱内对上述类的引用经父链解析到内核垫片：
- *    - 宿主携带 LWJGL3（客户端）：垫片经反射桥分派到 org.lwjgl.glfw.GLFW
- *      （窗口句柄/键鼠状态/指针模式/尺寸/位置真实映射；Y 轴翻转、
- *       键码映射 LWJGL2<->GLFW、cursor grab 语义保持）
- *    - 无头环境（dedicated / harness）：确定性后端（isCloseRequested=false
- *      保活循环、固定 854x480、无输入事件），绝不崩溃
+ * 常量面：GL_ 系常量 LWJGL2/3 规范值一致——GLConstants 直接常量转发，
+ * 装配时与宿主同名字段逐一核对（verifyAgainstHost，恒 0 为正常证据）。
  *
  * 渲染管线深度适配（EntityRenderDispatcher/LevelRenderer 结构变化）：
- *  经内核既有 Mixin 管线（nexus-presence 同容错语义：defaultRequire=0，
- *  混淆宿主静默容忍）+ F1 ASM 装备（FinalSuperclassBreaker 家族）承载，
- *  本编排器负责装备装配与证据面。
+ *  经内核既有 Mixin 管线 + F1 ASM 装备承载，本编排器负责装备装配与证据面。
  */
 public final class OpenGLRendererBridge {
 
@@ -47,13 +49,21 @@ public final class OpenGLRendererBridge {
         } catch (ClassNotFoundException headless) {
             hostGlfwDetected = false;
         }
+        // GL profile 探测（GL11C/GL13C/GL20C -> GLxx 兜底）+ 常量核对
+        String glProfiles = GLDispatch.probeAndDescribe();
+        int constMismatch = GLConstants.verifyAgainstHost();
+        String windowBackend = DisplayBridge.backendName();
+        NexusLogger.info("F12-GL-PROFILES " + glProfiles + "; window=" + windowBackend
+                + "; constMismatch=" + constMismatch);
         NexusLogger.result("F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/"
-                + "ContextAttribs/Keyboard/Mouse online; backend="
+                + "ContextAttribs/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online"
+                + " [" + glProfiles + "]; backend="
                 + (hostGlfwDetected ? "GLFW (host window/input via reflection bridge)"
                         : "headless (dedicated-server-safe deterministic backend)"));
         if (!hostGlfwDetected) {
             NexusLogger.info("F12 note: dedicated host carries no LWJGL; render mods get "
-                    + "the headless backend (game loop preserved, zero GL surface)");
+                    + "the headless backend (game loop preserved, GL/window calls degrade "
+                    + "with once-per-method log instead of crashing)");
         }
     }
 
@@ -85,7 +95,95 @@ public final class OpenGLRendererBridge {
     public static String describe() {
         return "shims=Display,DisplayMode,PixelFormat,ContextAttribs,Keyboard,Mouse"
                 + " backend=" + (hostGlfwDetected ? "glfw-bridge" : "headless")
-                + " legacyResolutions=" + legacyResolutions;
+                + " legacyResolutions=" + legacyResolutions
+                + " gl=[" + GLDispatch.describe() + "]"
+                + " window=[" + DisplayBridge.describe() + "]"
+                + " constants=[" + GLConstants.describe() + "]";
+    }
+
+    /**
+     * 固定管线矩阵自检（装配验收与 main 共用）：
+     * 旧渲染系 mod 的典型一帧调用序列跑一遍——转发宿主或降级（无宿主）
+     * 均要求零异常 + 语义缺省正确；返回 true = 矩阵存活。
+     */
+    static boolean exerciseFixedPipelineMatrix() {
+        try {
+            // 矩阵与几何流
+            GL11Bridge.glMatrixMode(GLConstants.GL_PROJECTION);
+            GL11Bridge.glLoadIdentity();
+            GL11Bridge.glOrtho(0.0d, 854.0d, 480.0d, 0.0d, -1.0d, 1.0d);
+            GL11Bridge.glMatrixMode(GLConstants.GL_MODELVIEW);
+            GL11Bridge.glPushMatrix();
+            GL11Bridge.glTranslatef(10.0f, 10.0f, 0.0f);
+            GL11Bridge.glRotatef(90.0f, 0.0f, 0.0f, 1.0f);
+            GL11Bridge.glScalef(2.0f, 2.0f, 2.0f);
+            GL11Bridge.glBegin(GLConstants.GL_QUADS);
+            GL11Bridge.glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+            GL11Bridge.glTexCoord2f(0.0f, 0.0f);
+            GL11Bridge.glNormal3f(0.0f, 0.0f, 1.0f);
+            GL11Bridge.glVertex3f(0.0f, 0.0f, 0.0f);
+            GL11Bridge.glTexCoord2f(1.0f, 1.0f);
+            GL11Bridge.glVertex2i(1, 1);
+            GL11Bridge.glEnd();
+            GL11Bridge.glPopMatrix();
+            // 状态与纹理
+            GL11Bridge.glEnable(GLConstants.GL_BLEND);
+            GL11Bridge.glBlendFunc(GLConstants.GL_SRC_ALPHA,
+                    GLConstants.GL_ONE_MINUS_SRC_ALPHA);
+            GL11Bridge.glDisable(GLConstants.GL_BLEND);
+            GL11Bridge.glBindTexture(GLConstants.GL_TEXTURE_2D, 42);
+            GL11Bridge.glTexParameteri(GLConstants.GL_TEXTURE_2D,
+                    GLConstants.GL_TEXTURE_MIN_FILTER, GLConstants.GL_LINEAR);
+            ByteBuffer oneTexel = ByteBuffer.allocateDirect(4);
+            oneTexel.put(new byte[]{(byte) 0xFF, (byte) 0xFF, (byte) 0xFF, (byte) 0xFF});
+            oneTexel.flip();
+            GL11Bridge.glTexImage2D(GLConstants.GL_TEXTURE_2D, 0, GLConstants.GL_RGBA,
+                    1, 1, 0, GLConstants.GL_RGBA, GLConstants.GL_UNSIGNED_BYTE, oneTexel);
+            GL11Bridge.glViewport(0, 0, 854, 480);
+            GL11Bridge.glClear(GLConstants.GL_COLOR_BUFFER_BIT
+                    | GLConstants.GL_DEPTH_BUFFER_BIT);
+            GL11Bridge.glPushAttrib(GLConstants.GL_ENABLE_BIT);
+            GL11Bridge.glPopAttrib();
+            int glError = GL11Bridge.glGetError();
+            if (glError != GLConstants.GL_NO_ERROR && !GLDispatch.available(GLDispatch.PROFILE_GL11)) {
+                return false; // 降级路径必须读作无错误
+            }
+            // 多重纹理
+            GL13Bridge.glActiveTexture(GLConstants.GL_TEXTURE1);
+            GL13Bridge.glClientActiveTexture(GLConstants.GL_TEXTURE0);
+            GL13Bridge.glMultiTexCoord2f(GLConstants.GL_TEXTURE1, 0.5f, 0.5f);
+            // 着色器生命周期
+            int shader = GL20Bridge.glCreateShader(GLConstants.GL_FRAGMENT_SHADER);
+            GL20Bridge.glShaderSource(shader, "void main() { gl_FragColor = vec4(1.0); }");
+            GL20Bridge.glCompileShader(shader);
+            boolean compileOk = GL20Bridge.glGetShaderi(shader, GLConstants.GL_COMPILE_STATUS)
+                    == GLConstants.GL_TRUE;
+            GL20Bridge.glGetShaderInfoLog(shader, 512);
+            int program = GL20Bridge.glCreateProgram();
+            GL20Bridge.glAttachShader(program, shader);
+            GL20Bridge.glLinkProgram(program);
+            GL20Bridge.glValidateProgram(program);
+            boolean linkOk = GL20Bridge.glGetProgrami(program, GLConstants.GL_LINK_STATUS)
+                    == GLConstants.GL_TRUE;
+            GL20Bridge.glUseProgram(program);
+            int uniform = GL20Bridge.glGetUniformLocation(program, "time");
+            GL20Bridge.glUniform1f(uniform, 0.5f);
+            int attrib = GL20Bridge.glGetAttribLocation(program, "position");
+            if (attrib >= 0) {
+                GL20Bridge.glEnableVertexAttribArray(attrib);
+                GL20Bridge.glDisableVertexAttribArray(attrib);
+            }
+            GL20Bridge.glUseProgram(0);
+            GL20Bridge.glDeleteProgram(program);
+            GL20Bridge.glDeleteShader(shader);
+            if (!GLDispatch.available(GLDispatch.PROFILE_GL20) && (!compileOk || !linkOk)) {
+                return false; // 降级路径的编译/链接状态缺省必须读作成功（mod 存活）
+            }
+            return true;
+        } catch (Throwable matrixFailure) {
+            NexusLogger.error("F12-GL-MATRIX sequence failed", matrixFailure);
+            return false;
+        }
     }
 
     /**
@@ -93,7 +191,9 @@ public final class OpenGLRendererBridge {
      *
      * 无头端到端：模拟 LWJGL2 旧渲染系 mod 的完整窗口生命周期调用序列，
      * 断言零异常 + 语义正确（isCloseRequested=false / 尺寸默认 / 按键空）；
-     * 再经隔离舱类加载器装载垫片类，验证舱内旧引用的影子解析路径。
+     * 再跑固定管线 GL 矩阵（无头环境 = 降级路径：F12-GL-DEGRADE 一次性
+     * 日志 + 存活缺省）；最后经隔离舱类加载器装载垫片类，验证舱内旧引用
+     * 的影子解析路径。
      */
     public static void main(String[] args) throws Exception {
         install(Path.of("."));
@@ -122,7 +222,20 @@ public final class OpenGLRendererBridge {
         org.lwjgl.input.Keyboard.destroy();
         org.lwjgl.input.Mouse.destroy();
 
-        // 2) 舱内影子解析路径：隔离舱类加载器解析 org.lwjgl.opengl.Display
+        // 2) 固定管线 GL 矩阵（无头环境 = 每方法一次降级日志 + 存活缺省）
+        boolean glMatrixOk = exerciseFixedPipelineMatrix();
+        boolean glConstOk = GLConstants.GL_QUADS == 7
+                && GLConstants.GL_TEXTURE_2D == 0x0DE1
+                && GLConstants.GL_TEXTURE0 == 0x84C0
+                && GLConstants.GL_COMPILE_STATUS == 0x8B81
+                && GLConstants.GL_SRC_ALPHA == 0x0302
+                && GLConstants.verifyAgainstHost() == 0;
+        boolean glEvidenceOk = GLDispatch.degradedMethodCount() >= 20
+                || GLDispatch.forwardedCount() > 0L;
+        System.out.println("[F12-GL-MATRIX] survived=" + glMatrixOk
+                + " constOk=" + glConstOk + " " + GLDispatch.describe());
+
+        // 3) 舱内影子解析路径：隔离舱类加载器解析 org.lwjgl.opengl.Display
         //    （旧 mod 在舱内的真实解析路径 = 父链 -> 内核垫片）
         Class<?> shimViaBay = Class.forName("org.lwjgl.opengl.Display", false,
                 OpenGLRendererBridge.class.getClassLoader());
@@ -130,11 +243,13 @@ public final class OpenGLRendererBridge {
                 == OpenGLRendererBridge.class.getClassLoader();
 
         boolean pass = loopAlive && frames == 3 && sizeOk && keysIdle && mouseSane
-                && keyNameOk && shadowResolutionOk;
+                && keyNameOk && shadowResolutionOk && glMatrixOk && glConstOk && glEvidenceOk;
         System.out.println("[F12-ACCEPTANCE] loopAlive=" + loopAlive + " frames=" + frames
                 + " size=" + sizeOk + " inputIdle=" + keysIdle
                 + " mouseCentered=" + mouseSane + " keyNames=" + keyNameOk
                 + " shadowResolution=" + shadowResolutionOk
+                + " glMatrix=" + glMatrixOk + " glConst=" + glConstOk
+                + " glEvidence=" + glEvidenceOk
                 + " => " + (pass ? "PASS" : "FAIL"));
         System.exit(pass ? 0 : 1);
     }

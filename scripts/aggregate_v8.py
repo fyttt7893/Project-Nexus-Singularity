@@ -115,10 +115,23 @@ def main():
     loaded = sum(1 for r in rows if r["status"] == "LOADED")
     failed = sum(1 for r in rows if r["status"] == "FAILED")
 
+    # V9.6 红线 3：负面门禁维度（master_test_runner_v8.sh 摘要行 + failures 记录）
+    master_log = ""
+    if os.path.isfile("results/master_v8.log"):
+        master_log = open("results/master_v8.log", errors="replace").read()
+    neg_gate = "UNKNOWN (master_v8.log absent)"
+    m = re.search(r"NEGATIVE-GATE: (OK|TRIPPED[^\n]*)", master_log)
+    if m:
+        neg_gate = m.group(1).strip()
+    neg_gate_failures = sum(1 for line in master_log.splitlines()
+                            if "[NEGATIVE-GATE]" in line)
+
     summary = dict(
         rounds=len(per_round), total_slots=total,
         functional=functional, loaded=loaded, failed=failed,
         verdict_counts=verdict_count,
+        negativeGate=neg_gate,
+        negativeGateEvents=neg_gate_failures,
         per_round=per_round,
         heavy_ancient=list(unique_heavy.values()),
         unique_all_rounds_failed=failed_components,
@@ -128,6 +141,7 @@ def main():
         json.dump(summary, f, indent=1, ensure_ascii=False)
 
     print("=== v8 MASTER AGGREGATE ===")
+    print("NEGATIVE-GATE: %s (events=%d)" % (neg_gate, neg_gate_failures))
     print("rounds completed: %d / 16" % len(per_round))
     print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d" % (total, functional, loaded, failed))
     print("verdict counts: %s" % verdict_count)

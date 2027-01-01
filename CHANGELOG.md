@@ -1,4 +1,4 @@
-# CHANGELOG — NexusLoader（v1 → v9.5）
+# CHANGELOG — NexusLoader（v1 → v9.6）
 
 > **口径声明**：以下全部条目取自仓库内存世的真实证据——`README.md`、
 > `REPORT_v2.md` … `REPORT_v6.md`、`REVIEW_REPORT.md`、`REVIEW_REPORT_v3.md`、
@@ -8,7 +8,42 @@
 
 ---
 
-## v9.5（2027-01-01，全面回归 Mixin · 当前）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1 进行中）
+
+- **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
+  Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
+  obf 宿主上目标类以混淆短名存在，mojmap 目标名在配置 PREPARE 期不可解析——
+  `InvalidMixinException` / `MixinApplyError FAILED during PREPARE` /
+  target not found 粘性毒化整个 transformer 会话，连坐 Sentinel 织入（宿主日志
+  症状 `Sentinel marker MISSING`，`src/nexus/mixin/MixinSupport.java` 警告
+  路径）；同类配置期读目标类回环曾以 `ReEntrantTransformerError` 100% 复现
+  （`src/nexus/mixin/NexusMixinService.java` 存档）。配置内可见性门控
+  （`src/nexus/mixin/TitleScreenConfigPlugin.java` / `PresenceConfigPlugin.java`）
+  属事后 skip，救不了整配置先期 PREPARE 失败。
+- **修复方向（配置分片动态注册）**：`nexus.mixins.json` 瘦身为 core 分片；
+  TitleScreen/DedicatedServer 拆出 title-obf / title-mojmap / server-obf
+  分片，按宿主检测结果动态注册——obf 宿主只注册 obf 分片，mojmap/桩宿主
+  只注册 mojmap 分片，从注册面杜绝「目标在当前宿主不存在」的整配置毒化。
+- **NexusIRemapper 运行时重映射**：实现 Mixin IRemapper 扩展点，运行时按
+  宿主命名空间重映射 refmap；配套 `runtime_mappings.tiny` 与
+  `-Dmixin.env.refMapRemappingFile`——mojmap 目标名不再要求 PREPARE 期
+  静态可解析。
+- **验证强化（负面断言零容忍）**：F3 GUI 以 `[NEXUS-GUI-PROOF]` 特征日志 +
+  xvfb-run 真实截图双验证（TitleScreenHook 强制特征日志 + AWT Robot 截图，
+  `scripts/dual_end_test_runner.sh` 集成）；`VerifyError|APPLICATION_ERROR`
+  即 FAILED 硬断言升级为 GUI 槽位特征日志缺失即失败 + crash-reports 非空即
+  失败 + 摘要新增 `NEGATIVE-GATE` 行（`scripts/master_test_runner_v8.sh` /
+  `scripts/dual_end_judge.py`）。
+- **调度（256+ 迭代子代理瀑布式执行计划）**：16 轮 × 16 子代理瀑布推进——
+  每轮 16 并行子代理完成后主代理集成（指标重算 + `tools/verify_docs.py`
+  复跑 + 构建/双端真测 + commit/push），通过后开下一轮；v9.5 首批 2 轮 32 个
+  已完成，v9.6 Round 1（SA-1.1..SA-1.16）进行中。
+- **状态：Round 1 In Progress（如实）**：上列分片 / IRemapper / 截图验证 /
+  负面断言均为并行子代理交付面，代码尚未入树；本条目由 SA-1.16 入档，文档
+  成员计数本轮冻结不动，待主代理集成阶段统一重跑 `tools/verify_docs.py`
+  同步。
+
+## v9.5（2027-01-01，全面回归 Mixin）
 
 - **废弃手写 ASM**：14:10 真实崩溃（`fof.c(Lfim;)V` 帧）的根因是 ASM 路径以
   `COMPUTE_FRAMES` 重算整个类帧表，而 `getCommonSuperClass` 在混淆宿主退化为
