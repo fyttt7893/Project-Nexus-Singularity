@@ -58,9 +58,11 @@ public class NexusMixinService implements IMixinService, IClassProvider, IClassB
         if (classBytes == null) {
             throw new ClassNotFoundException(name);
         }
-        if (runTransformers) {
-            return MixinSupport.transform(name, classBytes);
-        }
+        // V9.5：此处必须返回【原始字节】。MixinInfo.parseTargets -> ClassInfo.forName
+        // -> getClassBytes 是 PREPARE 阶段对目标类的只读解析；若在此回环调用
+        // MixinSupport.transform，即"transformer 内再次进入 transformer"——
+        // ReEntrantTransformerError（真实 fof 宿主 100% 复现）。真正的织入发生在
+        // 类定义路径（NexusClassLoader.defineThroughPipeline / Instrumentation 桥）。
         return classBytes;
     }
 

@@ -214,6 +214,16 @@ EOF
     echo "$RND f3-gui-missing host=$HOST" >> results/failures.txt
   fi
 
+
+  # V9.5 红线 3：任何 VerifyError / APPLICATION_ERROR 即整轮 FAILED（绝不掩盖崩溃）
+  if grep -qE "VerifyError|APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null \
+      || grep -qE "VerifyError|APPLICATION_ERROR" logs/round_${RND}_run.out 2>/dev/null; then
+    echo "FATAL: VerifyError/APPLICATION_ERROR present (client crashed)" | tee -a results/master_v8.log
+    echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
+    pkill -9 -f "server.jar" 2>/dev/null || true
+    continue
+  fi
+
   SUMMARY=0
   for j in $(seq 1 450); do
     if grep -q "NEXUS-ROUND-SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi

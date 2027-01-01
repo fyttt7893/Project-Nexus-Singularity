@@ -349,6 +349,13 @@ for m in plan['modset']:
     echo "$HOST f3-gui-missing" >> "$RESULTS_DIR/failures.txt"
   fi
 
+  # V9.5 红线 3：任何 VerifyError / APPLICATION_ERROR 即该宿主 FAILED
+  if [ "$DONE" = "1" ] && grep -qE "VerifyError|APPLICATION_ERROR" "$SRV/run.out" "$STAGE/nexus-loader.log" 2>/dev/null; then
+    echo "   FATAL: VerifyError/APPLICATION_ERROR present — host $HOST 判 FAILED"
+    echo "$HOST verify-error-crash" >> "$RESULTS_DIR/failures.txt"
+    HOSTS_FAILED=$((HOSTS_FAILED+1))
+  fi
+
   # ---------- [3] 联合判定 + 结果落盘 ----------
   if python3 scripts/dual_end_judge.py --host "$HOST" --stage "$STAGE" \
       --plan "$PLAN_JSON" --out "$RESULTS_DIR" \

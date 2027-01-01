@@ -273,12 +273,56 @@ gate4_docs
 gate5_stub_eraser
 gate6_inheritance
 
+gate7_no_handwritten_asm() {
+  echo "== [7/7] 手写 ASM 织入检测（MC 类只允许 Mixin；红线 1） =="
+  local offenders
+  offenders="$(python3 - "$ROOT" <<'PYGATE7'
+import os, re, sys
+root = sys.argv[1]
+danger = re.compile(r'COMPUTE_FRAMES')
+rewrite = re.compile(r'ClassReader')
+writer = re.compile(r'ClassWriter')
+bad = []
+for base in ('src/nexus/gui', 'src/nexus/mixin'):
+    for dirpath, _, files in os.walk(os.path.join(root, base)):
+        for fn in files:
+            if not fn.endswith('.java'):
+                continue
+            path = os.path.join(dirpath, fn)
+            has_reader = has_writer = False
+            for line in open(path, encoding='utf-8', errors='replace'):
+                t = line.lstrip()
+                if t.startswith('*') or t.startswith('/*') or t.startswith('//'):
+                    continue  # 注释行不算代码证据
+                if danger.search(line):
+                    bad.append((path, 'COMPUTE_FRAMES'))
+                if rewrite.search(line):
+                    has_reader = True
+                if writer.search(line):
+                    has_writer = True
+            if has_reader and has_writer:
+                bad.append((path, 'ClassReader+ClassWriter(字节码改写器)'))
+for path, why in bad:
+    print('%s | %s' % (os.path.relpath(path, root), why))
+PYGATE7
+)"
+  if [ -n "$offenders" ]; then
+    echo "[7/7] FAIL — 手写 ASM 织入 MC 类（COMPUTE_FRAMES / ClassReader+ClassWriter 改写器）："
+    printf '%s\n' "$offenders"
+    note_fail
+    return 0
+  fi
+  echo "[7/7] PASS — F3 GUI 注入全部经 SpongePowered Mixin，无手写字节码改写 MC 类"
+}
+
+gate7_no_handwritten_asm
+
 if [ "$FAILED" -ne 0 ]; then
   echo "CODE REVIEW: FAIL（存在未通过门禁，见上）"
   exit 1
 fi
 if [ "$GATE6_SKIPPED" -ne 0 ]; then
-  echo "CODE REVIEW: PASS 5/5（[6/6] 继承链门禁未启用：build/inheritance-map.properties 尚未生成）"
+  echo "CODE REVIEW: PASS 6/7（继承链门禁未启用：build/inheritance-map.properties 尚未生成）"
 else
-  echo "CODE REVIEW: PASS 6/6"
+  echo "CODE REVIEW: PASS 7/7"
 fi

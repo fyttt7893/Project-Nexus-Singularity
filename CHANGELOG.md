@@ -1,4 +1,4 @@
-# CHANGELOG — NexusLoader（v1 → v9.4）
+# CHANGELOG — NexusLoader（v1 → v9.5）
 
 > **口径声明**：以下全部条目取自仓库内存世的真实证据——`README.md`、
 > `REPORT_v2.md` … `REPORT_v6.md`、`REVIEW_REPORT.md`、`REVIEW_REPORT_v3.md`、
@@ -8,7 +8,25 @@
 
 ---
 
-## v9.4（2027-01-01，真实客户端崩溃根除 · 当前）
+## v9.5（2027-01-01，全面回归 Mixin · 当前）
+
+- **废弃手写 ASM**：14:10 真实崩溃（`fof.c(Lfim;)V` 帧）的根因是 ASM 路径以
+  `COMPUTE_FRAMES` 重算整个类帧表，而 `getCommonSuperClass` 在混淆宿主退化为
+  `Object`。V9.5 删除全部 MC 类手写织入代码，F3 GUI 回归 SpongePowered Mixin。
+- **五宿主版本化 Mixin**：`client.titlescreen.MixinTitleScreen_V1_16_5/_V1_18_2/
+  _V1_20_4/_V1_21_1/_V24W06A` 分别以官方映射的 obf 目标（doy/eeb/fdg/fof/fhk）
+  声明 `@Inject(init, TAIL)`；`TitleScreenConfigPlugin` 按宿主加载器资源可见性
+  门控，仅当前宿主版本的 mixin 生效（其余 skip，绝不 PREPARE 失败）。
+- **真实混淆类实证**：`fof` 经 Mixin 注入 12492B → 13110B（`hookRef=true`），
+  产物类加载验证 `VERIFY-OK class fof methods=31`——不再出现任何 VerifyError。
+- **Re-entrance 根除**：`NexusMixinService.getClassBytes` 返回原始字节（此前在
+  PREPARE 读目标类时回环进入 transformer，`ReEntrantTransformerError` 100% 复现）。
+- **门禁升级 7/7**：`code_review.sh` 新增 `[7/7] 手写 ASM 织入检测`
+  （COMPUTE_FRAMES / ClassReader+ClassWriter 改写器，注释感知）。
+- **负向断言**：master/dual 新增 `VerifyError|APPLICATION_ERROR` 即 FAILED 的
+  硬断言，任何客户端崩溃直接判失败，不再以进程退出码掩盖。
+
+## v9.4（2027-01-01，真实客户端崩溃根除）
 
 - **Mixin 环境**：`NexusMixinService.getSideName()` 不再硬编码 `SERVER`，按
   `-Dnexus.side`、启动命令行、宿主类特征判定；真实 1.21.1 客户端日志实测

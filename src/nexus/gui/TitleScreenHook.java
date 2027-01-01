@@ -127,20 +127,9 @@ public final class TitleScreenHook {
         NexusLogger.info("Nexus Loader button pressed (TitleScreen)");
     }
 
-    /** 读取内嵌混淆映射属性（nexus/obf/titlescreen.properties，按宿主版本分键）。 */
+    /** 读取内嵌混淆映射（按宿主版本分键；统一走 TitleScreenMappings 防漂移）。 */
     private static String prop(String version, String key) {
-        try {
-            java.util.Properties p = new java.util.Properties();
-            try (java.io.InputStream in = TitleScreenHook.class
-                    .getResourceAsStream("/nexus/obf/titlescreen.properties")) {
-                if (in != null) {
-                    p.load(in);
-                }
-            }
-            return p.getProperty(version + "." + key);
-        } catch (Throwable t) {
-            return null;
-        }
+        return nexus.mixin.TitleScreenMappings.get(version, key);
     }
 
     /** 在类层次上查找 addRenderableOnly(Renderable)（宿主真实 Screen API）。 */
