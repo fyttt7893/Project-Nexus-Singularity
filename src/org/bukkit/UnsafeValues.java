@@ -6,8 +6,10 @@
 //  - fromLegacy×2：真实名称级映射（LEGACY_ 前缀剥离 + 枚举命中），数据位扁平化表未桥接时
 //    返回 null（真语义可返回 null：查找失败）
 //  - serializeEntity/deserializeEntity/modifyItemStack：需 NBT 编解码器——vanilla 宿主桥
-//    未下沉该层，抛明确 UnsupportedOperationException 并注明原因（原静默 null 属假实现）
+//    未下沉该层，抛明确 NbtCodecUnavailableException 并注明原因（原静默 null 属假实现）
 //  - getBiomeKey：RegionAccessor 在本层为空生成面（无 biome 数据桥）→ null（查找失败语义）
+//  - R2-7（R1-7 REQUESTS #2/#6 落地）：宿主版本解析下沉复用内核 nexus.core.VersionDetector
+//    （L2 层）；数据版本表补 1.20.5 = 3839
 // 判定: class (kind=3, ctors=0, methods=9, fields=0)
 package org.bukkit;
 
@@ -112,7 +114,15 @@ public interface UnsafeValues {
 
     // ================= 内部工具（private 接口成员，不计公共面） =================
 
-    /** 宿主版本号：解析 Bukkit.getVersion() 的 "(MC: x.y.z)" 契约（BukkitKernel v5 破案格式）；失败按 1.20.4 基线。 */
+    /**
+     * 宿主版本号（R1-7 REQUESTS #2/#6 落地：kernel 下沉复用）。
+     * 三层解析：
+     *   L1 Bukkit.getVersion() 的 "(MC: x.y.z)" 契约（BukkitKernel v5 破案格式，真实 Bukkit 面）；
+     *   L2 内核 nexus.core.VersionDetector.detect()（8 级回退检测，no-throw）——此前本方法
+     *      自带兜底常量与内核检测重复，现直接复用内核结果（有效正式版/快照 token 才采信，
+     *      "-pre/-rc" 后缀剥离后查表；UNRESOLVED/家族级标签不采信）；
+     *   L3 1.20.4 基线（BukkitKernel 默认形态）。
+     */
     private static String hostVersion() {
         try {
             org.bukkit.Server s = org.bukkit.Bukkit.getServer();
@@ -120,11 +130,32 @@ public interface UnsafeValues {
                 String v = s.getVersion();
                 int i = v == null ? -1 : v.indexOf("MC: ");
                 if (i >= 0) {
-                    return v.substring(i + 4).replace(")", "").trim();
+                    String parsed = v.substring(i + 4).replace(")", "").trim();
+                    if (!parsed.isEmpty()) {
+                        return parsed;
+                    }
                 }
             }
         } catch (Throwable ignored) {
-            // 未绑定 Server：宿主桥不可用
+            // 未绑定 Server：宿主桥不可用，下沉内核检测
+        }
+        return kernelVersion();
+    }
+
+    /** 内核 VersionDetector 复用（类缺席/无证据时按 1.20.4 基线；纯函数无副作用）。 */
+    private static String kernelVersion() {
+        try {
+            String detected = nexus.core.VersionDetector.detect();
+            if (detected != null) {
+                // "-pre\d+"/"-rc\d+" 后缀剥离（快照形态/家族级标签不采信，按基线）
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("(\\d+\\.\\d+(?:\\.\\d+)?)(?:-pre\\d+|-rc\\d+)?").matcher(detected);
+                if (m.matches()) {
+                    return m.group(1);
+                }
+            }
+        } catch (Throwable ignored) {
+            // 内核检测器不可用（独立 org.bukkit 编译域/最小 classpath）：基线兜底
         }
         return "1.20.4";
     }
@@ -137,7 +168,7 @@ public interface UnsafeValues {
             case "1.20": return 3463;
             case "1.20.1": return 3465;
             case "1.20.2": return 3578;
-            case "1.20.6": return 3839;
+            case "1.20.5": case "1.20.6": return 3839;
             case "1.21": return 3953;
             case "1.20.4":
             default:

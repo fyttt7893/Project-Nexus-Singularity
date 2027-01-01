@@ -244,6 +244,11 @@ public final class JavaVersionTranspiler {
         return REJECTED.get();
     }
 
+    /** 兼容直通（已 <= 目标，零改写）类计数（R2-12 V8SelfTest 汇总面）。 */
+    public static int passthroughCount() {
+        return PASSTHROUGH.get();
+    }
+
     /**
      * CLI 自测入口：java nexus.load.JavaVersionTranspiler &lt;in.class&gt;
      * &lt;targetMajor&gt; [out.class]。退出码 0=降级/直通完成，3=拒绝（原字节保留）。

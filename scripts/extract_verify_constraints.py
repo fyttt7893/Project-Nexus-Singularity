@@ -39,6 +39,10 @@ import os
 import re
 import sys
 
+# R2-11：特征日志字面量统一契约（scripts/gate_literals.sh 单一来源；
+# VerifyError 既是负面门禁字面量，也是本提取器的家族分类键）
+import gate_literals as gates
+
 # ---------------------------------------------------------------------------
 # 常量与正则
 # ---------------------------------------------------------------------------
@@ -52,7 +56,8 @@ RE_PAIR_FALLBACK = re.compile(r"Type '([^']+)' is not assignable to '([^']+)'")
 RE_LOCATION = re.compile(r"Location:[;\s]*(\S+?)\s*@\s*(\d+)")
 # VerifyError 具体形态（Bad type on operand stack / Bad return type /
 # Incompatible argument to function / Bad local variable type ...）
-RE_VE_FORM = re.compile(r"VerifyError:\s*([^;]+)")
+# R2-11：字面量部分走契约 + re.escape（固定字符串语义）
+RE_VE_FORM = re.compile(re.escape(gates.VERIFY_ERROR) + r":\s*([^;]+)")
 # 诊断因果链分隔符（ForgeKernel 压缩格式用 " <- " 连接 cause）
 RE_CHAIN_SEP = re.compile(r"\s*<-\s*")
 # NCNFE/CNFE 消息中的缺失类名（斜杠或点分两种形态）
@@ -62,7 +67,7 @@ RE_MISSING_DOT = re.compile(r"(?:NoClassDefFoundError|ClassNotFoundException):\s
 RE_EXN = re.compile(r"([a-zA-Z][a-zA-Z0-9_$.]*\.(?:[A-Z][A-Za-z0-9_$]*(?:Error|Exception)))")
 
 FAMILY_MAP = {
-    "VerifyError": "VERIFY_ERROR",
+    gates.VERIFY_ERROR: "VERIFY_ERROR",
     "NoClassDefFoundError": "NCNFE",
     "ClassNotFoundException": "CNFE",
     "NoSuchMethodError": "NSME",
@@ -93,7 +98,7 @@ def extract_pairs(diag):
     返回 list[dict]：value_type/expected_type/frame_kind/frame_index/site/method/bci/form
     site 关联规则：每个约束对向前找最近的 Location 行（多个 Exception Details 块各自配对）。
     """
-    if not diag or "VerifyError" not in diag:
+    if not diag or gates.VERIFY_ERROR not in diag:
         return []
     rows = []
     locations = [(m.start(), m.end(), m.group(1), m.group(2))
@@ -116,7 +121,7 @@ def extract_pairs(diag):
                 best = form
             else:
                 break
-        return best or "VerifyError"
+        return best or gates.VERIFY_ERROR
 
     for m in RE_PAIR.finditer(diag):
         loc = nearest_location(m.start())
@@ -232,7 +237,7 @@ def scan_server_reports(work_dir):
                 "ecosystem": art.get("ecosystem", ""),
                 "family": family, "root_family": root_family,
                 "top_exn": top_exn, "root_exn": root_exn,
-                "verify_in_chain": "VerifyError" in diag,
+                "verify_in_chain": gates.VERIFY_ERROR in diag,
                 "missing_classes": missing_classes(diag),
                 "diagnostic": diag,
             }

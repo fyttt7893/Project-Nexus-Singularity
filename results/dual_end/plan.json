@@ -1,7 +1,11 @@
 {
- "generatedAt": "2027-01-01T11:03:39+00:00",
+ "generatedAt": "2027-01-01T11:15:27+00:00",
  "hosts": [
-  "1.21.1"
+  "1.16.5",
+  "1.18.2",
+  "1.20.4",
+  "1.21.1",
+  "24w06a"
  ],
  "slotsPerHost": 16,
  "modsetSource": "quota:round_v4_01.json (前 16 槽)",
@@ -155,16 +159,40 @@
  "assets": {
   "versionManifest": null,
   "serverJars": {
+   "1.16.5": {
+    "path": "versions/1.16.5/server-1.16.5.jar",
+    "present": false,
+    "sha1": null,
+    "sha1Ok": null
+   },
+   "1.18.2": {
+    "path": "versions/1.18.2/server-1.18.2.jar",
+    "present": false,
+    "sha1": null,
+    "sha1Ok": null
+   },
+   "1.20.4": {
+    "path": "versions/1.20.4/server-1.20.4.jar",
+    "present": false,
+    "sha1": null,
+    "sha1Ok": null
+   },
    "1.21.1": {
     "path": "versions/1.21.1/server-1.21.1.jar",
     "present": true,
+    "sha1": null,
+    "sha1Ok": null
+   },
+   "24w06a": {
+    "path": "versions/24w06a/server-24w06a.jar",
+    "present": false,
     "sha1": null,
     "sha1Ok": null
    }
   },
   "loaderJar": {
    "path": "dist/nexus-loader.jar",
-   "bytes": 1999784
+   "bytes": 2119090
   },
   "clientJar": null,
   "modset": {
@@ -238,14 +266,34 @@
    }
   },
   "mappings": {
+   "1.16.5": {
+    "path": "data/mappings/1.16.5_server_mappings.txt",
+    "present": false
+   },
+   "1.18.2": {
+    "path": "data/mappings/1.18.2_server_mappings.txt",
+    "present": false
+   },
+   "1.20.4": {
+    "path": "data/mappings/1.20.4_server_mappings.txt",
+    "present": false
+   },
    "1.21.1": {
     "path": "data/mappings/1.21.1_server_mappings.txt",
+    "present": false
+   },
+   "24w06a": {
+    "path": "data/mappings/24w06a_server_mappings.txt",
     "present": false
    }
   }
  },
  "missing": [
   "VERSION-MANIFEST: data/version_manifest.json 或 data/version_manifest_v2.json",
+  "SERVER-JAR: versions/1.16.5/server-1.16.5.jar",
+  "SERVER-JAR: versions/1.18.2/server-1.18.2.jar",
+  "SERVER-JAR: versions/1.20.4/server-1.20.4.jar",
+  "SERVER-JAR: versions/24w06a/server-24w06a.jar",
   "CLIENT-JAR: versions/1.20.4/client-1.20.4.jar",
   "MOD: MITE-1.6.4-R196-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
   "MOD: BTWMod4-B0000003-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
@@ -253,6 +301,10 @@
  ],
  "warnings": [
   "data/version_details/1.21.1.json 缺失：server jar 存在但 sha1 未复核",
-  "MAPPINGS: data/mappings/1.21.1_server_mappings.txt 缺失（跨版本转译降级，非阻塞）"
+  "MAPPINGS: data/mappings/1.16.5_server_mappings.txt 缺失（跨版本转译降级，非阻塞）",
+  "MAPPINGS: data/mappings/1.18.2_server_mappings.txt 缺失（跨版本转译降级，非阻塞）",
+  "MAPPINGS: data/mappings/1.20.4_server_mappings.txt 缺失（跨版本转译降级，非阻塞）",
+  "MAPPINGS: data/mappings/1.21.1_server_mappings.txt 缺失（跨版本转译降级，非阻塞）",
+  "MAPPINGS: data/mappings/24w06a_server_mappings.txt 缺失（跨版本转译降级，非阻塞）"
  ]
 }

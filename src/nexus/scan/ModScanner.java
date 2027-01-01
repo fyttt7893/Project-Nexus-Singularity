@@ -22,6 +22,7 @@ import com.google.gson.JsonParser;
 
 import nexus.core.Ecosystem;
 import nexus.core.ModArtifact;
+import nexus.load.EcosystemDetector;
 
 /**
  * 四大生态 jar 的元数据识别器：
@@ -32,6 +33,11 @@ import nexus.core.ModArtifact;
  *   plugin.yml / paper-plugin.yml -> BUKKIT/PAPER/SPIGOT（统称 Bukkit 系，按 modrinth 生态回填）
  *   mcmod.info               -> FORGE (legacy 1.12-)
  * 全部缺失 -> UNKNOWN（ASM 启发式）
+ *
+ * v9.6 R2-9 UNKNOWN 统一兜底入口（backfillFromEcosystemDetector）：本链判 UNKNOWN
+ * 时回灌 nexus.load.EcosystemDetector.detect（R1-11 产物，只读复用）——其 mods.toml
+ * 容忍回退可救 Morph-1.16.5 真实损坏表头 "[ods]]"；仅 VERIFIED 非 UNKNOWN 结果回填，
+ * CANDIDATE 一律保持 UNKNOWN（不臆造）。
  *
  * v9 T2-D 历史加载器（见 readHistoricalLoaders）：
  *   litemod.json             -> LITELOADER（verified）
@@ -84,10 +90,23 @@ public final class ModScanner {
                 // Rift 的 mcmod.info/rift 包候选路径必须先于 legacy Forge 的 mcmod.info 兜底
                 b.source = "ASM heuristic (no ecosystem metadata)";
                 b.ecosystem = resolveUnknown();
+                // v9.6 R2-9：本链判 UNKNOWN 时回灌 EcosystemDetector 兜底（R1-11 容忍
+                // 识别器——真实案例 Morph-1.16.5 mods.toml 损坏表头 "[ods]]" 使
+                // MiniToml.firstTable("mods")=null 而本链弃读；EcosystemDetector 的
+                // firstModsTableTolerant 回退 + ${file.jarVersion}→Implementation-Version
+                // 回填可识别该形态）。仅 VERIFIED 非 UNKNOWN 结果回填；CANDIDATE 保持
+                // UNKNOWN（不臆造）。
+                if (b.ecosystem == Ecosystem.UNKNOWN) {
+                    backfillFromEcosystemDetector(jar, b);
+                }
             }
         } catch (Exception e) {
             b.ecosystem = Ecosystem.UNKNOWN;
             b.source = "unreadable: " + e;
+            // v9.6 R2-9：主链异常未必真不可读（个别解析器抛出而 JarFile 本身完好），
+            // 同走 UNKNOWN 统一兜底；兜底也失败时保留 unreadable 语义（内核按
+            // classCount==0 + UNKNOWN 判 UNREADABLE，本分支不伪造生态）。
+            backfillFromEcosystemDetector(jar, b);
         }
         JarIntrospector.Stats stats = JarIntrospector.introspect(jar);
         JarIntrospector.mergeInto(b, stats);
@@ -99,6 +118,51 @@ public final class ModScanner {
             return Ecosystem.of(knownEcosystemOverride);
         }
         return Ecosystem.UNKNOWN;
+    }
+
+    /**
+     * v9.6 R2-9 UNKNOWN 统一兜底入口：委托 nexus.load.EcosystemDetector.detect(Path)
+     * 二次识别（R1-11 产物，本类只读复用，不改其行为）。回填规则：
+     *   1. 仅 VERIFIED 且非 UNKNOWN 的 Detection 回填（ecosystem/source/modId/name/
+     *      version/declaredMcVersions/versionRanges/entrypoints/client·server 入口/
+     *      mixinConfigs/modDependencies，按 ModArtifact.Builder 既有字段通路）；
+     *   2. CANDIDATE（net.rift 包前缀 / meddle / FML 包前缀 / fishmodloader 等待
+     *      语料闭环分支）与 UNKNOWN 一律不回填，保持原 UNKNOWN 判定（不臆造）；
+     *   3. 回灌成功后 source 带 " [EcosystemDetector backfill]" 尾标——DropInDetector
+     *      以 !source.startsWith("ASM heuristic") 视为有真实元数据，与直读命中
+     *      mods.toml 同语义（Morph 有真实 Forge 元数据，不应再进 drop-in 沙箱路径）；
+     *      兜底失败则 source 保持 "ASM heuristic ..." / "unreadable: ..." 原值，
+     *      drop-in 与 UNREADABLE 判定路径完全不变。
+     */
+    private static void backfillFromEcosystemDetector(Path jar, ModArtifact.Builder b) {
+        EcosystemDetector.Detection d;
+        try {
+            d = EcosystemDetector.detect(jar);
+        } catch (RuntimeException detectorFailure) {
+            return; // detect 契约永不抛；双保险：兜底自身故障时保持 UNKNOWN
+        }
+        if (d == null || d.ecosystem == Ecosystem.UNKNOWN
+                || d.confidence != EcosystemDetector.Confidence.VERIFIED) {
+            return; // 置信度低/未识别：保持 UNKNOWN（不臆造）
+        }
+        b.ecosystem = d.ecosystem;
+        b.source = d.source + " [EcosystemDetector backfill]";
+        if (d.modId != null && !d.modId.isEmpty()) {
+            b.modId = d.modId;
+        }
+        if (d.name != null && !d.name.isEmpty()) {
+            b.name = d.name;
+        }
+        if (d.version != null && !d.version.isEmpty()) {
+            b.version = d.version;
+        }
+        b.declaredMcVersions.addAll(d.declaredMcVersions);
+        b.versionRanges.addAll(d.versionRanges);
+        b.entrypoints.addAll(d.entrypoints);
+        b.clientEntrypoints.addAll(d.clientEntrypoints);
+        b.serverEntrypoints.addAll(d.serverEntrypoints);
+        b.mixinConfigs.addAll(d.mixinConfigs);
+        b.modDependencies.addAll(d.modDependencies);
     }
 
     // ---------- FABRIC ----------
@@ -215,7 +279,10 @@ public final class ModScanner {
         b.source = entryName;
         b.modId = mods.getOrDefault("modId", "");
         b.name = mods.getOrDefault("displayName", b.modId);
-        b.version = mods.getOrDefault("version", "");
+        // v9.6 R2-9："${file.jarVersion}" 按 FML 真实行为回填 MANIFEST
+        // Implementation-Version（upload/Morph-1.16.5-10.2.1.jar 实测：字面量回填为
+        // 10.2.1；与 EcosystemDetector.resolveJarVersion 同口径）
+        b.version = resolveJarVersion(jf, mods.getOrDefault("version", ""));
         for (Map<String, String> dep : toml.tables("dependencies." + b.modId)) {
             String depMod = dep.get("modId");
             if ("minecraft".equals(depMod)) {
@@ -231,6 +298,31 @@ public final class ModScanner {
             }
         }
         return true;
+    }
+
+    /**
+     * v9.6 R2-9："${file.jarVersion}" 字面量回填。FML 真实行为：mods.toml 的
+     * version="${file.jarVersion}" 由 FML 以 MANIFEST 主属性 Implementation-Version
+     * 代入（upload/Morph-1.16.5-10.2.1.jar 实测清单 Implementation-Version: 10.2.1）。
+     * 清单缺失/不可读时保留字面量（不臆造）。与 EcosystemDetector.resolveJarVersion
+     * 同口径（R1-11 产物，彼处 private 故此处行为级复刻）。
+     */
+    private static String resolveJarVersion(JarFile jf, String version) {
+        if (!"${file.jarVersion}".equals(version)) {
+            return version;
+        }
+        try {
+            Manifest mf = jf.getManifest();
+            if (mf != null) {
+                String impl = mf.getMainAttributes().getValue("Implementation-Version");
+                if (impl != null && !impl.isEmpty()) {
+                    return impl;
+                }
+            }
+        } catch (IOException ignored) {
+            // 清单不可读时保留字面量
+        }
+        return version;
     }
 
     /** legacy Forge 1.7.10-1.12.2 的 mcmod.info（JSON 数组）。 */

@@ -14,8 +14,9 @@
 #                            JSON 契约交叉验证（summary 计数 + files_scanned 一致）
 #   [4/7] ASM 手写注入检测  src/nexus/** 与 src/org/** 下 ClassWriter.visitMethod/
 #                            visitFieldInsn/visitMethodInsn 直接改写 net.minecraft.* 或
-#                            混淆表类（fof/doy/eeb/fdg/fhk 等）字节的代码 → FAIL 并列
-#                            出文件行号（检测/豁免规则详见 gate4_asm 注释）
+#                            混淆表类（fof/doy/eeb/fdg/fhk + zg/acx/ama/apn/aoc 等）
+#                            字节的代码 → FAIL 并列出文件行号（检测/豁免规则详见
+#                            gate4_asm 注释）
 #   [5/7] Mixin 目标可见性  @Mixin 目标三命名空间可解析（mojmap / 混淆表 / src 类）+
 #                            resources/*.mixins.json 注册完备（双向无死项）+ 混淆/
 #                            mojmap 目标必须由带可见性门控插件的配置承载（详见
@@ -278,10 +279,12 @@ PYGATE3
 #        过滤并改写宿主字节）；
 #     b. MC 类点名字面量："net.minecraft.xxx.Yyy"（整串点分类名的字符串字面量，
 #        点名 = 类身份而非描述符片段）；
-#     c. 混淆表类字面量：与 resources/nexus/obf/*.properties 的 *.target 值
-#        （fof/doy/eeb/fdg/fhk/zg/acx/ama/apn/aoc 等类名条目；方法名短条目如
-#        b/p/q/a 不入表防误报）相同的字符串字面量，且不在 @Mixin 注解行——
-#        @Mixin targets 引用混淆类是 Mixin 的合法用法，归 [5/7] 管。
+#     c. 混淆表类字面量：与混淆名表（三源合并，见 load_obf_classes）相同的
+#        字符串字面量——titlescreen.properties 的 fof/doy/eeb/fdg/fhk 与
+#        DedicatedServerMappings.java 读取面 dedicatedserver.properties 的
+#        zg/acx/ama/apn/aoc 并列在表（方法名短条目如 b/p/q/a 不入表防误报）——
+#        或描述符内嵌形态 "L<obf>;" 字面量；且不在 @Mixin 注解行——@Mixin
+#        targets 引用混淆类是 Mixin 的合法用法，归 [5/7] 管。
 #
 # 豁免规则（不判 FAIL）：
 #   E1. 生成自有新类：纯 ClassWriter（无 ClassReader）发射字节且输出类名非 MC
@@ -293,7 +296,9 @@ PYGATE3
 #       降级）、TranslationEngine（mod 调用点翻译）。SRG/tiny-remapper 场景
 #       （ForgeSrgRemapper/TinyRemapperIntegration）走 asm-commons 封装，无直接
 #       visitXxx 调用，天然不触发 R1。
-#   WARN 级（不阻断，输出供人工复核）：
+#   WARN 级（不阻断，输出供人工复核；R2-15 起已复核条目在输出行注入 "W?-OK"
+#         标记，证据归档 progress/round_2_agent_15.md；文件若偏离复核形态，
+#         标记自动失效回归普通 WARN 待人工判定）：
 #     W1. 改写器含 MC 类斜杠整串字面但 R3 不成立（如 TranslationEngine 的
 #         LEGACY_PROVIDED 旧版 API 面清单）——按 E2 放行，提示确认改写目标非 MC 字节；
 #     W2. 生成器输出 MC 名类（如 LegacySurface 在 mod 隔离加载器内生成旧版
@@ -308,32 +313,56 @@ import os, re, sys
 
 root = sys.argv[1]
 
-# ---------- 混淆类名表：resources/nexus/obf/*.properties 的 *.target 值 ----------
-# 仅取 *.target（类名条目）；init/add/literal/narrationField 等是方法名（b/p/q/a），
-# 不入表。表缺失时兜底硬编码五个 TitleScreen + 五个 DedicatedServer 混淆目标。
+# ---------- 混淆类名表（R2-15 加固：三源合并）----------
+# S1. resources/nexus/obf/*.properties 的 *.target 值（类名条目）——titlescreen
+#     的 fof/doy/eeb/fdg/fhk 与 dedicatedserver 的 zg/acx/ama/apn/aoc 并列在表；
+#     init/add/literal/narrationField 等是方法名（b/p/q/a/aN_），不入表防误报。
+# S2. 映射读取面回读：src/nexus/mixin/**/*Mappings.java 经 getResourceAsStream
+#     声明的 "/nexus/obf/*.properties"（DedicatedServerMappings.java /
+#     TitleScreenMappings.java）——即使 obf 目录改名/文件搬迁，仍按读取面声明
+#     回读目标表，DedicatedServer 混淆名不缺位。
+# S3. 兜底硬编码十目标（S1/S2 全缺时）：五个 TitleScreen + 五个 DedicatedServer。
 def load_obf_classes():
     obf = set()
+    def read_props(path):
+        try:
+            with open(path, encoding='utf-8', errors='replace') as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith('#') or '=' not in line:
+                        continue
+                    k, _, v = line.partition('=')
+                    if k.strip().endswith('.target') and len(v.strip()) >= 2:
+                        obf.add(v.strip())
+        except OSError:
+            pass
     d = os.path.join(root, 'resources', 'nexus', 'obf')
     if os.path.isdir(d):
         for fn in sorted(os.listdir(d)):
-            if not fn.endswith('.properties'):
-                continue
-            try:
-                with open(os.path.join(d, fn), encoding='utf-8', errors='replace') as f:
-                    for line in f:
-                        line = line.strip()
-                        if not line or line.startswith('#') or '=' not in line:
-                            continue
-                        k, _, v = line.partition('=')
-                        if k.strip().endswith('.target') and len(v.strip()) >= 2:
-                            obf.add(v.strip())
-            except OSError:
-                pass
+            if fn.endswith('.properties'):
+                read_props(os.path.join(d, fn))
+    mixin_dir = os.path.join(root, 'src', 'nexus', 'mixin')
+    if os.path.isdir(mixin_dir):
+        for dirpath, _, files in os.walk(mixin_dir):
+            for fn in sorted(files):
+                if not fn.endswith('Mappings.java'):
+                    continue
+                try:
+                    src = open(os.path.join(dirpath, fn),
+                               encoding='utf-8', errors='replace').read()
+                except OSError:
+                    continue
+                for res in re.findall(r'"/(nexus/obf/[A-Za-z0-9_.]+\.properties)"', src):
+                    read_props(os.path.join(root, 'resources', res))
     if not obf:
         obf = {'fof', 'doy', 'eeb', 'fdg', 'fhk', 'zg', 'acx', 'ama', 'apn', 'aoc'}
     return obf
 
 OBF_CLASSES = load_obf_classes()
+# 描述符内嵌形态 "L<obf>;"（如 "(Lfof;)V"）：按表编译，捕获组即命中的 obf 名
+# （当前 src 无此形态——防未来改写器钻描述符点名的缝；@Mixin 行同样豁免）。
+OBF_DESC = (re.compile(r'L(%s);' % '|'.join(sorted(re.escape(n) for n in OBF_CLASSES)))
+            if OBF_CLASSES else None)
 
 # 注释剥离（保持行号；与 [2/7] 同一算法）
 def strip_comments(text):
@@ -380,7 +409,10 @@ WRITER = re.compile(r'\b(?:LoaderAware)?ClassWriter\b')
 INSTR  = re.compile(r'\bClassFileTransformer\b|\bclassBeingRedefined\b|\baddTransformer\s*\(')
 DOT_MC = re.compile(r'"(net\.minecraft\.[A-Za-z0-9_.$]+)"')
 SLASH_MC = re.compile(r'"(net/minecraft/[A-Za-z0-9_/$]+)"')
-STR_LIT = re.compile(r'"([A-Za-z0-9_$]{1,20})"')
+# obf 类字面量（首字符字母/数字形态，如 fof/doy/eeb/fdg/fhk/zg/acx）：整串
+# 精确等值匹配（集合成员判定）——"fof$1"/"path/to/fof" 等更长/含分隔符字面量
+# 结构上不会单独命中捕获组，杜绝前缀/子串误报。
+OBF_LIT = re.compile(r'"([A-Za-z0-9][A-Za-z0-9_$]{0,19})"')
 
 fails, warns, gen_exempt, remap_exempt = [], [], [], []
 for base in ('src/nexus', 'src/org'):
@@ -409,7 +441,9 @@ for base in ('src/nexus', 'src/org'):
                 why = []
                 if INSTR.search(code) and (DOT_MC.search(code) or SLASH_MC.search(code)
                                            or any(m.group(1) in OBF_CLASSES
-                                                  for l in lines for m in STR_LIT.finditer(l))):
+                                                  for l in lines for m in OBF_LIT.finditer(l))
+                                           or (OBF_DESC and any(OBF_DESC.search(l)
+                                                                for l in lines))):
                     ln = next((i + 1 for i, l in enumerate(lines)
                                if INSTR.search(l) and not l.lstrip().startswith('import ')), 0)
                     why.append('行%d: JVM instrument 改写器（ClassFileTransformer/'
@@ -421,9 +455,13 @@ for base in ('src/nexus', 'src/org'):
                 for i, l in enumerate(lines):
                     if '@' in l and 'Mixin' in l:
                         continue  # @Mixin targets 引用混淆类是合法用法（归 [5/7]）
-                    for m in STR_LIT.finditer(l):
+                    for m in OBF_LIT.finditer(l):
                         if m.group(1) in OBF_CLASSES:
                             why.append('行%d: 混淆表类字面 "%s"' % (i + 1, m.group(1)))
+                    if OBF_DESC:
+                        dm = OBF_DESC.search(l)
+                        if dm:
+                            why.append('行%d: 混淆表类描述符字面 "L%s;"' % (i + 1, dm.group(1)))
                 if why:
                     fails.append((rel, why, emit))
                 else:
@@ -446,8 +484,46 @@ for base in ('src/nexus', 'src/org'):
                 else:
                     gen_exempt.append(rel)
 
+# ---------- R2-15 WARN 复核归档：四条 WARN 均已按源码逐条复核为豁免形态 ----------
+# 每条 = (期望 WARN 形态, 复核标记, 复核证据)。输出行注入 "W?-OK" 标记；
+# 文件若偏离复核形态（如生成面变改写器），标记自动失效回归普通 WARN。
+# 完整证据（类名+输出目标）归档 progress/round_2_agent_15.md 归档表。
+WARN_REVIEWED = {
+    'src/nexus/translate/LegacySurface.java': (
+        'W2', 'W2-OK 生成面复核',
+        '纯 ClassWriter(0) 无 ClassReader；生成 1.16.5 Material 旧版桩（44 官方'
+        '枚举常量），经 NexusClassLoader.defineGenerated 注入 mod 隔离舱'
+        '（NexusKernel.java:732），宿主 MC 字节零接触'),
+    'src/nexus/translate/TranslationEngine.java': (
+        'W1', 'W1-OK 改写面复核',
+        'ClassReader+LoaderAwareClassWriter 改写对象 = 隔离舱 mod jar 字节'
+        '（NexusClassLoader.java:289 defineClass 前置）；MC 斜杠字面为配方匹配'
+        '模式与 LEGACY_PROVIDED 清单（舱内提供的旧版面，不参与重映射），'
+        '非宿主字节改写目标'),
+    'src/nexus/gui/TitleScreenHook.java': (
+        'W2', 'W2-OK 生成面复核',
+        '纯 ClassWriter(0)；生成自有新类 nexus/gui/NexusOnPressImpl$<hash>'
+        '（MethodHandles.defineClass，跨包实现签名接口）；MC 点名字面为 mojmap'
+        '反射兜底目标（Class.forName），非字节改写目标'),
+    'src/nexus/load/LegacyRedirectTable.java': (
+        'W2', 'W2-OK 生成面复核',
+        '纯 ClassWriter 桩生成（stubBytes 家族）；net.minecraft.src.* 字面仅为'
+        '识别记账条目——installInto 对 net/minecraft/ 前缀显式 skip（:629，'
+        'net.minecraft.* 永不生成），实际输出目标 = cpw/mods/fml.*、BaseMod 等'
+        '旧 mod API 桩'),
+}
+
+reviewed = 0
 for rel, msg in warns:
-    print('  [4/7][WARN] %s: %s' % (rel, msg))
+    tag = WARN_REVIEWED.get(rel)
+    if tag and msg.startswith(tag[0] + ' '):
+        reviewed += 1
+        print('  [4/7][WARN] %s: %s → 【%s｜R2-15：%s】' % (rel, msg, tag[1], tag[2]))
+    elif tag:
+        print('  [4/7][WARN] %s: %s（偏离 R2-15 复核形态 %s——回归待人工判定）'
+              % (rel, msg, tag[0]))
+    else:
+        print('  [4/7][WARN] %s: %s（未复核——新形态，请人工判定）' % (rel, msg))
 if fails:
     print('[4/7] FAIL — 手写 ASM 改写 net.minecraft.*/混淆表类字节（MC 类只允许 Mixin；红线 1）：')
     for rel, why, emit in fails:
@@ -461,7 +537,8 @@ if fails:
         len(remap_exempt), ', '.join(os.path.basename(p) for p in remap_exempt) or '-'))
     sys.exit(1)
 print('[4/7] PASS — 无手写 ASM 改写 MC/混淆类字节（豁免：生成自有新类 %d 个 / 第三方-mod '
-      '改写器 %d 个；WARN %d 条见上）' % (len(gen_exempt), len(remap_exempt), len(warns)))
+      '改写器 %d 个；WARN %d 条（%d 条 R2-15 复核 OK，%d 条待复核））'
+      % (len(gen_exempt), len(remap_exempt), len(warns), reviewed, len(warns) - reviewed))
 sys.exit(0)
 PYGATE4
 )" || rc=$?

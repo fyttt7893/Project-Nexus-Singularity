@@ -1,22 +1,61 @@
 v1	official	named
-# R1-1（任务 B）：NexusIRemapper 运行时映射表。
-# 数据源：resources/nexus/obf/titlescreen.properties + dedicatedserver.properties
-# （五宿主 1.16.5 / 1.18.2 / 1.20.4 / 1.21.1 / 24w06a Mojang 官方映射摘要）。
+# R2-1（任务 B）扩容：NexusIRemapper 运行时映射表（真 TAB 分隔，tiny v1 方言）。
+# 数据源：data/mappings/*.txt Mojang 官方 ProGuard 映射（server：五宿主全量；
+# client：1.16.5/1.20.4）+ resources/nexus/obf/{titlescreen,dedicatedserver}.properties
+# R1 摘要行（1.18.2/1.21.1/24w06a 的 TitleScreen 家族沿用 R1，无官方 client 映射）。
 # 格式：首行 v1<tab>official<tab>named；类行 c<tab><obf><tab><mojmap>；
 #       成员行 m<tab><obf><tab><mojmap><tab><desc>（字段行 f 同构；desc 缺省为 3 列）。
 # 成员行归属其上方最近的类行（owner），owner 作用域消歧（如 1.16.5/1.18.2 的
-# init 同为 obf 短名 b，但 owner doy/eeb 不同）。
+# init 同为 obf 短名 b，但 owner doy/eeb 不同）。desc 为 mojmap 空间 JVM 描述符。
 # 「# version <v>」标记行供 NexusIRemapper 按宿主版本消歧同名 mojmap 类的
 # 前向映射（TitleScreen 在五个版本各有一个 obf 名，仅取宿主版本行）。
 # 可用 -Dmixin.env.refMapRemappingFile=<外部tiny路径> 覆盖本内置表。
+# 生成纪律：每行可回溯映射文件行号（绝无臆造）；真 TAB——编辑器把 TAB 归一为
+# 空格会导致解析 0 条，修改务必保持 TAB。
 # version 1.16.5
 c	doy	net.minecraft.client.gui.screens.TitleScreen
 m	b	init	()V
+m	d	tick	()V
+m	ay_	isPauseScreen	()Z
+m	as_	shouldCloseOnEsc	()Z
+m	a	render	(Lcom/mojang/blaze3d/vertex/PoseStack;IIF)V
+f	r	splash	Ljava/lang/String;
+f	z	panorama	Lnet/minecraft/client/renderer/PanoramaRenderer;
+f	A	fading	Z
 c	dlj	net.minecraft.client.gui.components.Button
 c	dlj$a	net.minecraft.client.gui.components.Button$OnPress
 c	nr	net.minecraft.network.chat.Component
 c	zg	net.minecraft.server.dedicated.DedicatedServer
 m	<init>	<init>
+m	d	initServer	()Z
+m	t	stopServer	()V
+m	b	tickChildren	(Ljava/util/function/BooleanSupplier;)V
+m	j	isDedicatedServer	()Z
+m	h_	getServerIp	()Ljava/lang/String;
+m	p	getServerPort	()I
+m	i_	getServerName	()Ljava/lang/String;
+m	bc	getPlayerList	()Lnet/minecraft/server/dedicated/DedicatedPlayerList;
+m	g_	getProperties	()Lnet/minecraft/server/dedicated/DedicatedServerProperties;
+m	e	onServerExit	()V
+m	bb	handleConsoleInputs	()V
+m	a	runCommand	(Ljava/lang/String;)Ljava/lang/String;
+m	j_	getPluginNames	()Ljava/lang/String;
+m	ah	hasGui	()Z
+m	bd	showGui	()V
+m	f	isHardcore	()Z
+m	q	forceDifficulty	()V
+m	i	shouldRconBroadcast	()Z
+m	n	isPublished	()Z
+m	g	getOperatorUserPermissionLevel	()I
+f	p	settings	Lnet/minecraft/server/dedicated/DedicatedServerSettings;
+f	q	gui	Lnet/minecraft/server/gui/MinecraftServerGui;
+f	o	rconThread	Lnet/minecraft/server/rcon/thread/RconThread;
+f	l	consoleInput	Ljava/util/List;
+f	m	queryThreadGs4	Lnet/minecraft/server/rcon/thread/QueryThreadGs4;
+f	n	rconConsoleSource	Lnet/minecraft/server/rcon/RconConsoleSource;
+c	zf	net.minecraft.server.dedicated.DedicatedPlayerList
+c	zh	net.minecraft.server.dedicated.DedicatedServerProperties
+c	zi	net.minecraft.server.dedicated.DedicatedServerSettings
 # version 1.18.2
 c	eeb	net.minecraft.client.gui.screens.TitleScreen
 m	b	init	()V
@@ -25,9 +64,45 @@ c	eae$a	net.minecraft.client.gui.components.Button$OnPress
 c	qk	net.minecraft.network.chat.Component
 c	acx	net.minecraft.server.dedicated.DedicatedServer
 m	<init>	<init>
+m	e	initServer	()Z
+m	t	stopServer	()V
+m	b	tickChildren	(Ljava/util/function/BooleanSupplier;)V
+m	k	isDedicatedServer	()Z
+m	b	getServerIp	()Ljava/lang/String;
+m	d	getServerPort	()I
+m	p	getServerName	()Ljava/lang/String;
+m	bf	getPlayerList	()Lnet/minecraft/server/dedicated/DedicatedPlayerList;
+m	a	getProperties	()Lnet/minecraft/server/dedicated/DedicatedServerProperties;
+m	f	onServerExit	()V
+m	be	handleConsoleInputs	()V
+m	a	runCommand	(Ljava/lang/String;)Ljava/lang/String;
+m	s	getPluginNames	()Ljava/lang/String;
+m	af	hasGui	()Z
+m	bg	showGui	()V
+m	g	isHardcore	()Z
+m	q	forceDifficulty	()V
+m	j	shouldRconBroadcast	()Z
+m	o	isPublished	()Z
+m	h	getOperatorUserPermissionLevel	()I
+f	y	settings	Lnet/minecraft/server/dedicated/DedicatedServerSettings;
+f	z	gui	Lnet/minecraft/server/gui/MinecraftServerGui;
+f	x	rconThread	Lnet/minecraft/server/rcon/thread/RconThread;
+f	u	consoleInput	Ljava/util/List;
+f	v	queryThreadGs4	Lnet/minecraft/server/rcon/thread/QueryThreadGs4;
+f	w	rconConsoleSource	Lnet/minecraft/server/rcon/RconConsoleSource;
+c	acw	net.minecraft.server.dedicated.DedicatedPlayerList
+c	acy	net.minecraft.server.dedicated.DedicatedServerProperties
+c	acz	net.minecraft.server.dedicated.DedicatedServerSettings
 # version 1.20.4
 c	fdg	net.minecraft.client.gui.screens.TitleScreen
 m	aN_	init	()V
+m	d	tick	()V
+m	k	isPauseScreen	()Z
+m	aL_	shouldCloseOnEsc	()Z
+m	a	render	(Lnet/minecraft/client/gui/GuiGraphics;IIF)V
+f	m	splash	Lnet/minecraft/client/gui/components/SplashRenderer;
+f	p	panorama	Lnet/minecraft/client/renderer/PanoramaRenderer;
+f	q	fading	Z
 c	exg	net.minecraft.client.gui.components.Button
 c	exg$b	net.minecraft.client.gui.components.Button$CreateNarration
 f	p	DEFAULT_NARRATION
@@ -36,6 +111,35 @@ c	vf	net.minecraft.network.chat.Component
 c	eyj	net.minecraft.client.gui.components.Renderable
 c	ama	net.minecraft.server.dedicated.DedicatedServer
 m	<init>	<init>
+m	e	initServer	()Z
+m	t	stopServer	()V
+m	b	tickChildren	(Ljava/util/function/BooleanSupplier;)V
+m	l	isDedicatedServer	()Z
+m	b	getServerIp	()Ljava/lang/String;
+m	d	getServerPort	()I
+m	f	getServerName	()Ljava/lang/String;
+m	bl	getPlayerList	()Lnet/minecraft/server/dedicated/DedicatedPlayerList;
+m	a	getProperties	()Lnet/minecraft/server/dedicated/DedicatedServerProperties;
+m	g	onServerExit	()V
+m	bk	handleConsoleInputs	()V
+m	a	runCommand	(Ljava/lang/String;)Ljava/lang/String;
+m	s	getPluginNames	()Ljava/lang/String;
+m	ah	hasGui	()Z
+m	bm	showGui	()V
+m	h	isHardcore	()Z
+m	r	forceDifficulty	()V
+m	k	shouldRconBroadcast	()Z
+m	p	isPublished	()Z
+m	i	getOperatorUserPermissionLevel	()I
+f	s	settings	Lnet/minecraft/server/dedicated/DedicatedServerSettings;
+f	t	gui	Lnet/minecraft/server/gui/MinecraftServerGui;
+f	r	rconThread	Lnet/minecraft/server/rcon/thread/RconThread;
+f	o	consoleInput	Ljava/util/List;
+f	p	queryThreadGs4	Lnet/minecraft/server/rcon/thread/QueryThreadGs4;
+f	q	rconConsoleSource	Lnet/minecraft/server/rcon/RconConsoleSource;
+c	alz	net.minecraft.server.dedicated.DedicatedPlayerList
+c	amb	net.minecraft.server.dedicated.DedicatedServerProperties
+c	amc	net.minecraft.server.dedicated.DedicatedServerSettings
 # version 1.21.1
 c	fof	net.minecraft.client.gui.screens.TitleScreen
 m	aT_	init	()V
@@ -47,6 +151,35 @@ c	wz	net.minecraft.network.chat.Component
 c	fjp	net.minecraft.client.gui.components.Renderable
 c	apn	net.minecraft.server.dedicated.DedicatedServer
 m	<init>	<init>
+m	e	initServer	()Z
+m	v	stopServer	()V
+m	c	tickChildren	(Ljava/util/function/BooleanSupplier;)V
+m	n	isDedicatedServer	()Z
+m	b	getServerIp	()Ljava/lang/String;
+m	d	getServerPort	()I
+m	h	getServerName	()Ljava/lang/String;
+m	bs	getPlayerList	()Lnet/minecraft/server/dedicated/DedicatedPlayerList;
+m	a	getProperties	()Lnet/minecraft/server/dedicated/DedicatedServerProperties;
+m	i	onServerExit	()V
+m	br	handleConsoleInputs	()V
+m	a	runCommand	(Ljava/lang/String;)Ljava/lang/String;
+m	u	getPluginNames	()Ljava/lang/String;
+m	ak	hasGui	()Z
+m	bt	showGui	()V
+m	j	isHardcore	()Z
+m	t	forceDifficulty	()V
+m	m	shouldRconBroadcast	()Z
+m	r	isPublished	()Z
+m	k	getOperatorUserPermissionLevel	()I
+f	r	settings	Lnet/minecraft/server/dedicated/DedicatedServerSettings;
+f	s	gui	Lnet/minecraft/server/gui/MinecraftServerGui;
+f	q	rconThread	Lnet/minecraft/server/rcon/thread/RconThread;
+f	n	consoleInput	Ljava/util/List;
+f	o	queryThreadGs4	Lnet/minecraft/server/rcon/thread/QueryThreadGs4;
+f	p	rconConsoleSource	Lnet/minecraft/server/rcon/RconConsoleSource;
+c	apm	net.minecraft.server.dedicated.DedicatedPlayerList
+c	apo	net.minecraft.server.dedicated.DedicatedServerProperties
+c	app	net.minecraft.server.dedicated.DedicatedServerSettings
 # version 24w06a
 c	fhk	net.minecraft.client.gui.screens.TitleScreen
 m	aO_	init	()V
@@ -58,3 +191,32 @@ c	vu	net.minecraft.network.chat.Component
 c	fcj	net.minecraft.client.gui.components.Renderable
 c	aoc	net.minecraft.server.dedicated.DedicatedServer
 m	<init>	<init>
+m	e	initServer	()Z
+m	v	stopServer	()V
+m	b	tickChildren	(Ljava/util/function/BooleanSupplier;)V
+m	n	isDedicatedServer	()Z
+m	b	getServerIp	()Ljava/lang/String;
+m	d	getServerPort	()I
+m	h	getServerName	()Ljava/lang/String;
+m	bq	getPlayerList	()Lnet/minecraft/server/dedicated/DedicatedPlayerList;
+m	a	getProperties	()Lnet/minecraft/server/dedicated/DedicatedServerProperties;
+m	i	onServerExit	()V
+m	bp	handleConsoleInputs	()V
+m	a	runCommand	(Ljava/lang/String;)Ljava/lang/String;
+m	u	getPluginNames	()Ljava/lang/String;
+m	ak	hasGui	()Z
+m	br	showGui	()V
+m	j	isHardcore	()Z
+m	t	forceDifficulty	()V
+m	m	shouldRconBroadcast	()Z
+m	r	isPublished	()Z
+m	k	getOperatorUserPermissionLevel	()I
+f	r	settings	Lnet/minecraft/server/dedicated/DedicatedServerSettings;
+f	s	gui	Lnet/minecraft/server/gui/MinecraftServerGui;
+f	q	rconThread	Lnet/minecraft/server/rcon/thread/RconThread;
+f	n	consoleInput	Ljava/util/List;
+f	o	queryThreadGs4	Lnet/minecraft/server/rcon/thread/QueryThreadGs4;
+f	p	rconConsoleSource	Lnet/minecraft/server/rcon/RconConsoleSource;
+c	aob	net.minecraft.server.dedicated.DedicatedPlayerList
+c	aod	net.minecraft.server.dedicated.DedicatedServerProperties
+c	aoe	net.minecraft.server.dedicated.DedicatedServerSettings

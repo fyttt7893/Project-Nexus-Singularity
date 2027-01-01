@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -48,9 +49,11 @@ import nexus.core.NexusLogger;
  *  - 已被持久化禁用的配置不作为当事方（幂等：auto 仲裁后的败方下次自动退出）。
  *
  * <p>接线（本文件与 MixinConflictGuard 同属 R1-10，Guard.analyze 末尾调用
- * reconcile；NexusKernel 无需改动即可生效）。当前会话内"败方配置真正跳过织入"
- * 需 MixinSupport/NexusMixinService 的配置插件钩子配合——见 progress/round_1_agent_10.md
- * 的 REQUESTS（SA-1.1 领地）。
+ * reconcile；NexusKernel 无需改动即可生效）。R2-10 会话内执行面：auto 败方
+ * 经 disableMixin 同步落持久化后，本会话内即时可查（Guard.isDisabled /
+ * isDisabledConfig / 本类 sessionLosers）——MixinSupport/NexusMixinService
+ * 侧的注册/PREPARE 跳过织入接线属 SA-2.1 领地，见
+ * progress/round_1_agent_10.md 与 round_2_agent_10.md 的 REQUESTS。
  */
 public final class MixinConflictHandler {
 
@@ -134,13 +137,20 @@ public final class MixinConflictHandler {
             Collections.synchronizedList(new ArrayList<>());
     /** 未知策略值只告警一次（避免每次 policy() 刷屏）。 */
     private static final Set<String> WARNED_BAD_POLICY = ConcurrentHashMap.newKeySet();
+    /**
+     * R2-10 会话内执行面：本会话 auto 仲裁败方（modId::configName，跨多次
+     * reconcile 累积）。仅是记账面；实时生效判定以
+     * {@link MixinConflictGuard#isDisabled}（含菜单 enable 后回滚）为准。
+     */
+    private static final Set<String> SESSION_DISABLED = ConcurrentHashMap.newKeySet();
 
     private MixinConflictHandler() {
     }
 
     /**
      * 当前策略：-Dnexus.mixin.conflict=auto|strict|user（默认 auto；缺省/空/未知值
-     * 回退 auto 并告警一次）。每次调用实时解析——测试与运行期改属性即时生效。
+     * 回退 auto 并告警一次）。每次调用实时解析（无类初始化缓存）——调和/报告
+     * /自检各决策点现场读取，测试与运行期改属性即时生效（R2-10 读取时机契约）。
      */
     public static Policy policy() {
         String raw = System.getProperty("nexus.mixin.conflict");
@@ -307,11 +317,13 @@ public final class MixinConflictHandler {
         LAST_COLLISIONS.addAll(collisions);
         Policy p = policy();
         if (collisions.isEmpty()) {
-            if (guardConflicts != null && !guardConflicts.isEmpty()) {
-                NexusLogger.result("MIXIN-RECONCILE(" + p.name().toLowerCase() + "): 0 "
-                        + "target+method collisions (" + guardConflicts.size()
-                        + " guard conflict(s) left to ConflictResolver flow)");
-            }
+            // R2-10 读取时机可观测：零冲突也不沉默——每次调和单行输出生效策略
+            // 与来源（default / explicit；非法值在 policy() 内回退 auto + 单次告警）。
+            NexusLogger.result("MIXIN-RECONCILE(" + p.name().toLowerCase(Locale.ROOT) + ", "
+                    + policySource() + "): 0 target+method collisions"
+                    + (guardConflicts == null || guardConflicts.isEmpty() ? ""
+                            : " (" + guardConflicts.size()
+                                    + " guard conflict(s) left to ConflictResolver flow)"));
             return collisions;
         }
         switch (p) {
@@ -338,6 +350,7 @@ public final class MixinConflictHandler {
                     for (int i = 1; i < c.parties.size(); i++) {
                         Party loser = c.parties.get(i);
                         ConflictResolver.disableMixin(loser.modId, loser.configName);
+                        SESSION_DISABLED.add(loser.modId + "::" + loser.configName);
                         if (dropped.length() > 0) {
                             dropped.append(", ");
                         }
@@ -356,7 +369,9 @@ public final class MixinConflictHandler {
                 MixinConflictGuard.refreshDisabled();
                 NexusLogger.result("MIXIN-RECONCILE(auto): " + collisions.size()
                         + " collision(s) arbitrated; losers persisted-disabled"
-                        + " (config/nexus-conflicts.json), re-excluded next boot");
+                        + " (config/nexus-conflicts.json), re-excluded next boot;"
+                        + " in-session skip: consult MixinConflictGuard.isDisabled"
+                        + " / isDisabledConfig / sessionLosers()");
                 break;
             }
         }
@@ -401,6 +416,28 @@ public final class MixinConflictHandler {
         }
     }
 
+    /**
+     * R2-10 会话内执行面：本会话 auto 仲裁已败方清单（modId::configName，排序）。
+     * 供 MixinSupport/NexusMixinService 的注册/PREPARE 钩子决定同会话跳过织入
+     * （SA-2.1 领地接线，见 progress/round_2_agent_10.md REQUESTS）。注意：这是
+     * 记账面；菜单 enableMixin 回滚后的实时判定以
+     * {@link MixinConflictGuard#isDisabled}/{@link MixinConflictGuard#isDisabledConfig}
+     * 为准（同步读持久化表，含本会话新写入）。
+     */
+    public static List<String> sessionLosers() {
+        List<String> out = new ArrayList<>(SESSION_DISABLED);
+        Collections.sort(out);
+        return out;
+    }
+
+    /** 策略来源标注（读取时机可观测：现场读取、无缓存；非法值回退由 policy() 负责）。 */
+    private static String policySource() {
+        String raw = System.getProperty("nexus.mixin.conflict");
+        return raw == null || raw.trim().isEmpty()
+                ? "default=auto (property unset)"
+                : "explicit -Dnexus.mixin.conflict=" + raw.trim();
+    }
+
     /** 报告序列化。 */
     public static Map<String, Object> describeMap() {
         Map<String, Object> m = new LinkedHashMap<>();
@@ -413,6 +450,257 @@ public final class MixinConflictHandler {
         }
         m.put("collisionDetail", detail);
         m.put("arbitrations", arbitrations());
+        m.put("sessionDisabled", sessionLosers());
         return m;
+    }
+
+    // ---------------- R2-10 纯 JVM 自检面 ----------------
+
+    /** 自检断言记账（selfTest 内部用）。 */
+    private static void recordCheck(List<String> report, int[] score, String name,
+            boolean ok, String detail) {
+        score[1]++;
+        if (ok) {
+            score[0]++;
+        }
+        report.add(String.format(Locale.ROOT, "[%s] %s%s", ok ? "PASS" : "FAIL", name,
+                detail == null ? "" : "  (" + detail + ")"));
+    }
+
+    /** 合成冲突注册项（排他织入同目标同方法，跨 mod 真冲突形态）并登记进 Guard 矩阵。 */
+    private static MixinConflictGuard.MixinConfig syntheticConfig(String modId, String configName,
+            int priority, String target, String method, String kind) {
+        MixinConflictGuard.MixinConfig cfg =
+                new MixinConflictGuard.MixinConfig(modId, configName, priority);
+        cfg.targets.add(target);
+        cfg.methodWeaves.computeIfAbsent(target, k -> new LinkedHashMap<>())
+                .computeIfAbsent(method, k -> new LinkedHashSet<>()).add(kind);
+        MixinConflictGuard.register(cfg);
+        return cfg;
+    }
+
+    /** 清除自检写入的合成禁用键（重装清理验证外的全部败方）。 */
+    private static void selfTestCleanup(String prevProp) {
+        if (prevProp == null) {
+            System.clearProperty("nexus.mixin.conflict");
+        } else {
+            System.setProperty("nexus.mixin.conflict", prevProp);
+        }
+        for (String m : new String[] { "stmodb", "stmodi", "stmodd", "stmodf", "stmodg" }) {
+            ConflictResolver.enableMixin(m, m + ".mixins.json");
+        }
+        MixinConflictGuard.resetMatrixForSelfTest();
+        MixinConflictGuard.refreshDisabled();
+    }
+
+    /**
+     * R2-10 纯 JVM 自检（不依赖真实游戏/文件系统——ConflictResolver 未 init 时
+     * persist() 自动跳过；/tmp 临时 main 调用，输出贴 progress/round_2_agent_10.md）。
+     * 场景与断言：
+     *  a. auto：仲裁序保留首方 + 败方记录（arbitrations）+ 败方<b>会话内</b>即时
+     *     可查（执行面）+ 胜方不受影响；
+     *  b. 同 priority 平秩：登记序（稳定排序）保留首个注册方；
+     *  c. strict：真冲突抛 {@link MixinConflictException}，消息含双方、目标与方法；
+     *  d. user：交互通道占位——列出冲突但不决策（双方均不被禁用、零仲裁增量、
+     *     移交日志可见）；
+     *  e. 内建优先序：低 priority 内建胜高 priority 第三方；
+     *  f. 策略属性读取时机：现场读取即时生效 + 非法值回退 auto 且只告警一次 + 缺省 auto；
+     *  g. 重装场景清理：陈旧配置级禁用（mod 不在扫描）被对账清除；目标级决策
+     *     在对手方离场后不再压制唯一幸存者、对手在场时照常执行。
+     *
+     * @return 多行报告；末行 SELFTEST PASS n/n 或 SELFTEST FAIL n/m
+     */
+    public static String selfTest() {
+        List<String> report = new ArrayList<>();
+        int[] score = { 0, 0 };
+        String prevProp = System.getProperty("nexus.mixin.conflict");
+        MixinConflictGuard.resetMatrixForSelfTest();
+
+        // ---- a. auto：priority 高者保留，败方持久化 + 会话内可查 ----
+        System.clearProperty("nexus.mixin.conflict");
+        syntheticConfig("stmoda", "stmoda.mixins.json", 1500,
+                "net.st.SelfTestHostA", "tickServer", "overwrite");
+        syntheticConfig("stmodb", "stmodb.mixins.json", 1000,
+                "net.st.SelfTestHostA", "tickServer", "overwrite");
+        int arbBase = arbitrations().size();
+        List<Collision> s1 = null;
+        try {
+            s1 = reconcile(null);
+            recordCheck(report, score, "a1 auto: reconcile never crashes the host", true, null);
+        } catch (RuntimeException e) {
+            recordCheck(report, score, "a1 auto: reconcile never crashes the host", false, e.toString());
+        }
+        if (s1 != null) {
+            recordCheck(report, score, "a2 auto: collision detected (target+method)",
+                    !s1.isEmpty() && "net.st.SelfTestHostA".equals(s1.get(0).targetClass)
+                            && "tickServer".equals(s1.get(0).method), String.valueOf(s1));
+            List<String> arbs = arbitrations();
+            boolean keepFirst = arbs.size() == arbBase + 1
+                    && arbs.get(arbs.size() - 1).contains(
+                            "keep=stmoda::stmoda.mixins.json [highest priority (1500, registration order)]")
+                    && arbs.get(arbs.size() - 1).contains("drop=[stmodb::stmodb.mixins.json]");
+            recordCheck(report, score, "a3 auto: keeps first (highest priority), loser recorded",
+                    keepFirst, arbs.size() > arbBase ? arbs.get(arbs.size() - 1) : "no record");
+            recordCheck(report, score, "a4 auto: winner NOT disabled",
+                    !MixinConflictGuard.isDisabled("stmoda", "stmoda.mixins.json"), null);
+            recordCheck(report, score, "a5 auto: loser disabled IN-SESSION (execution plane)",
+                    MixinConflictGuard.isDisabled("stmodb", "stmodb.mixins.json"), null);
+            recordCheck(report, score, "a6 auto: loser visible in sessionLosers()",
+                    sessionLosers().contains("stmodb::stmodb.mixins.json"), null);
+        }
+
+        // ---- b. auto：同 priority 平秩 -> 登记序（稳定排序）保留首个注册方 ----
+        syntheticConfig("stmodh", "stmodh.mixins.json", 1000,
+                "net.st.SelfTestHostA2", "tickServer", "overwrite");
+        syntheticConfig("stmodi", "stmodi.mixins.json", 1000,
+                "net.st.SelfTestHostA2", "tickServer", "overwrite");
+        try {
+            reconcile(null);
+            List<String> arbs = arbitrations();
+            recordCheck(report, score, "b1 auto: equal priority keeps registration order",
+                    arbs.size() >= 1 && arbs.get(arbs.size() - 1).contains(
+                            "keep=stmodh::stmodh.mixins.json")
+                            && arbs.get(arbs.size() - 1).contains(
+                                    "drop=[stmodi::stmodi.mixins.json]"),
+                    arbs.isEmpty() ? "no record" : arbs.get(arbs.size() - 1));
+        } catch (RuntimeException e) {
+            recordCheck(report, score, "b1 auto: equal priority keeps registration order",
+                    false, e.toString());
+        }
+
+        // ---- c. strict：真冲突抛异常且消息含双方与目标 ----
+        System.setProperty("nexus.mixin.conflict", "strict");
+        syntheticConfig("stmodc", "stmodc.mixins.json", 1500,
+                "net.st.SelfTestHostB", "stop", "redirect");
+        syntheticConfig("stmodd", "stmodd.mixins.json", 1000,
+                "net.st.SelfTestHostB", "stop", "overwrite");
+        try {
+            reconcile(null);
+            recordCheck(report, score, "c1 strict: throws MixinConflictException", false,
+                    "no exception thrown");
+        } catch (MixinConflictException expected) {
+            String msg = expected.getMessage();
+            recordCheck(report, score, "c1 strict: throws MixinConflictException", true, null);
+            recordCheck(report, score, "c2 strict: message lists both parties + target + method",
+                    msg.contains("stmodc") && msg.contains("stmodd")
+                            && msg.contains("net.st.SelfTestHostB") && msg.contains("stop")
+                            && msg.contains("takeover"), msg);
+        }
+        System.clearProperty("nexus.mixin.conflict");
+
+        // ---- d. user：交互通道占位（列出但不决策） ----
+        System.setProperty("nexus.mixin.conflict", "user");
+        syntheticConfig("stmode", "stmode.mixins.json", 1500,
+                "net.st.SelfTestHostC", "tickServer", "overwrite");
+        syntheticConfig("stmodf", "stmodf.mixins.json", 1000,
+                "net.st.SelfTestHostC", "tickServer", "overwrite");
+        int arbBeforeUser = arbitrations().size();
+        int losersBeforeUser = sessionLosers().size();
+        try {
+            List<Collision> s3 = reconcile(null);
+            recordCheck(report, score, "d1 user: no crash, defers decision", true, null);
+            recordCheck(report, score, "d2 user: collisions listed for interactive channel",
+                    !s3.isEmpty() && !lastCollisions().isEmpty(), null);
+            recordCheck(report, score, "d3 user: NO auto arbitration / no new session loser",
+                    arbitrations().size() == arbBeforeUser
+                            && sessionLosers().size() == losersBeforeUser, null);
+            recordCheck(report, score, "d4 user: NEITHER party disabled",
+                    !MixinConflictGuard.isDisabled("stmode", "stmode.mixins.json")
+                            && !MixinConflictGuard.isDisabled("stmodf", "stmodf.mixins.json"),
+                    null);
+            recordCheck(report, score, "d5 user: handover log emitted (deferred channel)",
+                    NexusLogger.containsMarker("MIXIN-RECONCILE(user):"), null);
+        } catch (RuntimeException e) {
+            recordCheck(report, score, "d1 user: no crash, defers decision", false, e.toString());
+        }
+        System.clearProperty("nexus.mixin.conflict");
+
+        // ---- e. 内建优先序：低 priority 内建胜高 priority 第三方 ----
+        syntheticConfig("nexus-selftest", "nexus-selftest.mixins.json", 500,
+                "net.st.SelfTestHostD", "tickServer", "overwrite");
+        syntheticConfig("stmodg", "stmodg.mixins.json", 1500,
+                "net.st.SelfTestHostD", "tickServer", "overwrite");
+        try {
+            reconcile(null);
+            List<String> arbs = arbitrations();
+            recordCheck(report, score, "e1 builtin precedence beats higher-priority third party",
+                    !arbs.isEmpty() && arbs.get(arbs.size() - 1).contains(
+                            "keep=nexus-selftest::nexus-selftest.mixins.json [nexus built-in precedence]"),
+                    arbs.isEmpty() ? "no record" : arbs.get(arbs.size() - 1));
+            recordCheck(report, score, "e2 builtin-loser third party disabled",
+                    MixinConflictGuard.isDisabled("stmodg", "stmodg.mixins.json"), null);
+        } catch (RuntimeException e) {
+            recordCheck(report, score, "e1 builtin precedence beats higher-priority third party",
+                    false, e.toString());
+        }
+
+        // ---- f. 策略属性读取时机 + 非法值回退 auto + 单次告警 ----
+        System.setProperty("nexus.mixin.conflict", "strict");
+        recordCheck(report, score, "f1 policy live read: strict visible immediately",
+                policy() == Policy.STRICT, null);
+        String bogus = "bogus-" + System.nanoTime();
+        System.setProperty("nexus.mixin.conflict", bogus);
+        int w1 = WARNED_BAD_POLICY.size();
+        policy();
+        int w2 = WARNED_BAD_POLICY.size();
+        policy();
+        int w3 = WARNED_BAD_POLICY.size();
+        recordCheck(report, score, "f2 invalid policy falls back to auto (single warn)",
+                policy() == Policy.AUTO && w2 == w1 + 1 && w3 == w2
+                        && WARNED_BAD_POLICY.contains(bogus),
+                "warned " + w1 + "->" + w2 + "->" + w3);
+        System.clearProperty("nexus.mixin.conflict");
+        recordCheck(report, score, "f3 unset property defaults to auto",
+                policy() == Policy.AUTO, null);
+
+        // ---- g. 重装场景清理 ----
+        ConflictResolver.disableMixin("st-gone-mod", "gone.mixins.json");
+        String staleKey = "MIXIN_TARGET|mixin:gone.mixins.json|st-gone-mod";
+        boolean hadStale = ConflictResolver.persistedSnapshot().containsKey(staleKey);
+        MixinConflictGuard.pruneStaleDisables();
+        recordCheck(report, score, "g1 stale disable (mod absent from scan) pruned on analyze",
+                hadStale && !ConflictResolver.persistedSnapshot().containsKey(staleKey),
+                "hadStale=" + hadStale);
+        // 目标级决策：对手离场 -> 唯一幸存者解禁；对手在场 -> 照常执行。
+        // 注：ConflictResolver.resolve 纯 JVM（未 init）下在末行 RESULT 日志 NPE
+        // （configPath==null；属 ConflictResolver 预存缺口，R2-10 REQUESTS 已提
+        // 归属代理）——条目先落 PERSISTED 后抛出，按落库事实继续，两态皆可测。
+        syntheticConfig("stlivemod", "stlivemod.mixins.json", 1000,
+                "net.st.SelfTestHostE", "tickServer", "overwrite");
+        String targetKey = "MIXIN_TARGET|mixin:net.st.SelfTestHostE|stwinmod,stlivemod";
+        boolean decisionSeeded = false;
+        String seedNote = null;
+        try {
+            ConflictResolver.resolve(new ConflictResolver.Conflict(
+                    ConflictResolver.Type.MIXIN_TARGET, "mixin:net.st.SelfTestHostE",
+                    List.of("stwinmod", "stlivemod"), "selfTest reinstall scenario"));
+            decisionSeeded = ConflictResolver.persistedSnapshot().containsKey(targetKey);
+        } catch (Throwable resolverPureJvmGap) {
+            decisionSeeded = ConflictResolver.persistedSnapshot().containsKey(targetKey);
+            seedNote = resolverPureJvmGap.toString();
+        }
+        recordCheck(report, score, "g0 target-level DISABLE_MIXIN decision seeded",
+                decisionSeeded, decisionSeeded ? null : seedNote);
+        if (decisionSeeded) {
+            MixinConflictGuard.refreshDisabled();
+            recordCheck(report, score, "g2 sole survivor NOT suppressed by departed opponent",
+                    !MixinConflictGuard.isDisabled("stlivemod", "stlivemod.mixins.json"), null);
+            syntheticConfig("stwinmod", "stwinmod.mixins.json", 1500,
+                    "net.st.SelfTestHostE", "tickServer", "overwrite");
+            MixinConflictGuard.refreshDisabled();
+            recordCheck(report, score, "g3 opponent present -> target decision still enforced",
+                    MixinConflictGuard.isDisabled("stlivemod", "stlivemod.mixins.json"), null);
+        }
+
+        // ---- 清场（恢复属性 / 清除合成禁用 / 矩阵复位）----
+        selfTestCleanup(prevProp);
+
+        report.add(0, "R2-10 MixinConflictHandler pure-JVM self-test: "
+                + score[0] + "/" + score[1] + " checks passed"
+                + " (policy now=" + policy().name() + ", sessionLosers=" + sessionLosers().size()
+                + ", cleanup=done)");
+        report.add("SELFTEST " + (score[0] == score[1] ? "PASS" : "FAIL")
+                + " " + score[0] + "/" + score[1]);
+        return String.join("\n", report);
     }
 }

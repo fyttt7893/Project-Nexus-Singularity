@@ -5,6 +5,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipEntry;
@@ -41,7 +42,9 @@ import nexus.translate.ProguardMappings;
  *
  * tiny v2 数据源：宿主版 net/fabricmc/intermediary/&lt;ver&gt;/intermediary-&lt;ver&gt;-v2.jar
  * （scripts/fetch_mappings.py 下载；TinyRemapperIntegration.boot 同源）——本类自适应
- * plain/.gz/.jar 三形态，懒加载 + 双向缓存。接线点见 ## REQUESTS（本类不自行接线）。
+ * plain/.gz/.jar 三形态，懒加载 + 双向缓存。R2-6 已接线（R1-5 REQUEST #4）：
+ * TinyRemapperIntegration.remapForHost 进入时把已 staged 的宿主版 tiny 透传本类
+ * tinyMappings(path)；内核侧 BridgeContext/反射重试消费点见 REQUESTS（SA-2.4 名下）。
  */
 public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
 
@@ -78,6 +81,10 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
     /**
      * 挂载 tiny 映射（幂等；plain/.gz/.jar 三形态自适应）。
      * 解析失败/无条目时保留空表——解析失败返回 false（调用方记真实日志）。
+     * R2-6 修正：成员行按官方 tiny v2 真实格式解析（实测 data/mappings/
+     * fabric_intermediary_*.tiny 为短形 "\tf\t<desc>\t<official>\t<intermediary>"，
+     * desc 紧随标记符；旧实现按 "\tFIELD\t<official>\t<desc>..." 假想序解析，
+     * 对真实文件成员零命中）；命名空间顺序从 header（tiny\t2\t0\t<ns1>\t<ns2>）自适应。
      */
     public static synchronized boolean tinyMappings(Path tinyFile) {
         if (tinyFile == null) {
@@ -91,6 +98,8 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
             String line;
             MemberTable current = null;
             boolean first = true;
+            boolean officialFirst = true; // header ns1 非 intermediary 则 official 在前
+            int members = 0;
             while ((line = br.readLine()) != null) {
                 if (line.isEmpty()) {
                     continue;
@@ -102,52 +111,67 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
                                 + tinyFile.getFileName() + " (header=" + line.split("\t")[0] + ")");
                         return false;
                     }
+                    String[] h = line.split("\t");
+                    if (h.length >= 4 && h[3].equalsIgnoreCase("intermediary")) {
+                        officialFirst = false; // intermediary\tofficial 序
+                    }
                     continue;
                 }
                 if (line.charAt(0) == 'c' && line.startsWith("c\t")) {
-                    // 类行："c\t<official>\t<intermediary>"
+                    // 类行："c\t<ns1 类名>\t<ns2 类名>"（多余命名空间列忽略）
                     String[] p = line.split("\t");
                     if (p.length >= 3) {
-                        current = new MemberTable(p[1], p[2]);
-                        TINY_CLASS_BY_OFFICIAL.putIfAbsent(p[1], current);
-                        TINY_CLASS_BY_INTERMEDIARY.putIfAbsent(p[2], current);
+                        String officialName = officialFirst ? p[1] : p[2];
+                        String intermediaryName = officialFirst ? p[2] : p[1];
+                        current = new MemberTable(officialName, intermediaryName);
+                        TINY_CLASS_BY_OFFICIAL.putIfAbsent(officialName, current);
+                        TINY_CLASS_BY_INTERMEDIARY.putIfAbsent(intermediaryName, current);
                     }
-                } else if (line.startsWith("\tFIELD\t") || line.startsWith("\tMETHOD\t")) {
+                } else if (line.startsWith("\tf\t") || line.startsWith("\tm\t")
+                        || line.startsWith("\tFIELD\t") || line.startsWith("\tMETHOD\t")) {
                     if (current == null) {
                         continue;
                     }
-                    // 成员行："\tFIELD\t<official>\t<desc>\t<intermediary>"
-                    //（tiny v2：desc 紧随第一命名空间名；无 desc 变体容错）
+                    // 成员行（官方 tiny v2 短形 + 长形兼容）：
+                    // "\tf\t<desc>\t<ns1 名>\t<ns2 名>"（方法同形 m/METHOD）
                     String[] p = line.split("\t");
-                    boolean isMethod = p[1].equals("METHOD");
-                    if (p.length >= 4) {
-                        String official = p[2];
-                        String maybeDesc = p[3];
-                        String intermediary = maybeDesc.startsWith("(")
-                                || maybeDesc.startsWith("L") || maybeDesc.startsWith("[")
-                                        ? (p.length >= 5 ? p[4] : null) : maybeDesc;
-                        if (intermediary == null) {
-                            continue;
-                        }
-                        if (isMethod) {
-                            current.methodByIntermediary.put(intermediary, official);
-                            current.methodByOfficial.put(official, intermediary);
-                        } else {
-                            current.fieldByIntermediary.put(intermediary, official);
-                            current.fieldByOfficial.put(official, intermediary);
-                        }
+                    if (p.length < 5) {
+                        continue;
                     }
+                    boolean isMethod = p[1].equals("m") || p[1].equals("METHOD");
+                    String desc = p[2];
+                    String officialName = officialFirst ? p[3] : p[4];
+                    String intermediaryName = officialFirst ? p[4] : p[3];
+                    storeMember(current, isMethod, desc, officialName, intermediaryName);
+                    members++;
                 }
+                // 其余行（p/v/cmt 参数/局部变量/注释）按 tiny v2 规范跳过
             }
             loadedTinySource = source;
             NexusLogger.info("NsmeBridgeFabricMember: tiny loaded " + tinyFile.getFileName()
-                    + " classes=" + TINY_CLASS_BY_OFFICIAL.size());
-            return true;
+                    + " classes=" + TINY_CLASS_BY_OFFICIAL.size() + " members=" + members);
+            return members > 0;
         } catch (Throwable t) {
             NexusLogger.error("NsmeBridgeFabricMember: tiny load FAILED for "
                     + tinyFile, t);
             return false;
         }
+    }
+
+    /** 成员入表：裸名键（intermediary id 类内唯一）+ desc 键（resolveWithin 首探命中）+ 反向表。 */
+    private static void storeMember(MemberTable table, boolean isMethod, String desc,
+            String officialName, String intermediaryName) {
+        if (officialName == null || intermediaryName == null
+                || officialName.isEmpty() || intermediaryName.isEmpty()) {
+            return;
+        }
+        Map<String, String> byInt = isMethod
+                ? table.methodByIntermediary : table.fieldByIntermediary;
+        Map<String, String> byOff = isMethod
+                ? table.methodByOfficial : table.fieldByOfficial;
+        byInt.put(intermediaryName, officialName);
+        byInt.put(memberKey(intermediaryName, desc), officialName);
+        byOff.put(officialName, intermediaryName);
     }
 
     /** plain / zip（intermediary-*-v2.jar 内 mappings/*.tiny）自适应打开。 */
@@ -197,7 +221,16 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
      */
     public static String resolveIntermediaryMember(ProguardMappings hostMappings,
             String ownerInternal, String intermediaryName, String desc) {
+        if (ownerInternal == null || intermediaryName == null
+                || (!intermediaryName.startsWith("field_")
+                        && !intermediaryName.startsWith("method_"))) {
+            return null;
+        }
         MemberTable table = TINY_CLASS_BY_INTERMEDIARY.get(ownerInternal);
+        if (table == null && ownerInternal.startsWith("class_")) {
+            // 裸 intermediary 类 id（无 net/minecraft/ 前缀）防御形态
+            table = TINY_CLASS_BY_INTERMEDIARY.get("net/minecraft/" + ownerInternal);
+        }
         if (table == null) {
             // owner 是宿主 obf 形态：宿主 tiny 的 official 列即 obf 名，直接查
             table = TINY_CLASS_BY_OFFICIAL.get(ownerInternal);
@@ -279,12 +312,14 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         if (ns == NsmeBridgeRegistry.Namespace.FABRIC_INTERMEDIARY_MEMBER) {
             if (context.tinyMappings != null) {
                 tinyMappings(context.tinyMappings);
-                String host = resolveIntermediaryMember(null, symbol.owner, symbol.name,
-                        symbol.desc);
-                if (host != null) {
-                    return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, host,
-                            "tiny-intermediary");
-                }
+            }
+            // R2-6：数据已由 TinyRemapperIntegration.remapForHost 接线挂载时，
+            // context.tinyMappings 为空的调用方（BridgeContext.empty）同样可解析。
+            String host = resolveIntermediaryMember(null, symbol.owner, symbol.name,
+                    symbol.desc);
+            if (host != null) {
+                return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, host,
+                        "tiny-intermediary");
             }
             return null;
         }
@@ -315,6 +350,34 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         return close >= 0 ? desc.substring(0, close + 1) : desc;
     }
 
+    // ========== R2-6：接线后的桥消费辅助（内核 runProbes 消费点用，见 REQUESTS） ==========
+
+    /** 当前已挂载的 tiny 数据源路径（未挂载返回 null——BridgeContext 构造方直接透传）。 */
+    public static Path stagedTinyPath() {
+        String src = loadedTinySource;
+        return src == null ? null : Paths.get(src);
+    }
+
+    /** tiny 成员数据是否已挂载（接线诊断/桥内 gate 用）。 */
+    public static boolean hasTinyData() {
+        return loadedTinySource != null && !TINY_CLASS_BY_OFFICIAL.isEmpty();
+    }
+
+    /**
+     * R2-6 一站式消费点（NexusKernel.runProbes 探针重试/诊断增强用）
+     * NSFE/NSME 诊断原文 -> 桥方案（解析 + 分发，tiny 源自动携带；链 B 的宿主映射
+     * 由调用方经 dispatch 自行补充——本方法覆盖链 A，即 carpet field_10369 实证面）。
+     * 无法解析返回 null；桥不受理返回 bridgeId="none"（调用方保留原始诊断）。
+     */
+    public static NsmeBridgeRegistry.BridgePlan resolveDiagnostic(String diagnostic) {
+        NsmeBridgeRegistry.MissingSymbol symbol = NsmeBridgeRegistry.parse(diagnostic);
+        if (symbol == null) {
+            return null;
+        }
+        return NsmeBridgeRegistry.dispatch(symbol, new NsmeBridgeRegistry.BridgeContext(
+                null, null, stagedTinyPath()));
+    }
+
     /** 自检（无 tiny 数据时链 A 空跑；链 B 无宿主映射空跑——接线后以真实数据验证）。 */
     public static String selfTest() {
         // 构造内存态 tiny 表（不落盘）：验证双向表 + 解析语义
@@ -328,9 +391,18 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         // 清理自检残留（幂等）
         TINY_CLASS_BY_OFFICIAL.remove("dga-selftest");
         TINY_CLASS_BY_INTERMEDIARY.remove("class_2246-selftest");
-        boolean bridgeOk = NsmeBridgeRegistry.dispatch(
+        NsmeBridgeRegistry.BridgePlan bridgePlan = NsmeBridgeRegistry.dispatch(
                 new NsmeBridgeRegistry.MissingSymbol("dga", "field_10369", "Ldfy;", true),
-                NsmeBridgeRegistry.BridgeContext.empty()).bridgeId.equals("none");
+                NsmeBridgeRegistry.BridgeContext.empty());
+        boolean bridgeOk;
+        if (hasTinyData()) {
+            // R2-6 后数据已接线（remapForHost 静态挂载先于本自检）：field_10369
+            // 可解析属正确行为（hit 面）；未挂载时仍须 "none"（冷面）。
+            bridgeOk = bridgePlan.bridgeId.equals("none")
+                    || (bridgePlan.bridgeId.equals("fabric-member") && bridgePlan.resolved());
+        } else {
+            bridgeOk = bridgePlan.bridgeId.equals("none");
+        }
         return "NsmeBridgeFabricMember self-test: " + (ok && bridgeOk ? "PASS" : "FAIL");
     }
 

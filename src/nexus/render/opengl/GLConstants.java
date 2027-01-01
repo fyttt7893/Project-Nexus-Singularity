@@ -212,6 +212,137 @@ public final class GLConstants {
     public static final int GL_RENDERER = 0x1F01;
     public static final int GL_VERSION = 0x1F02;
     public static final int GL_EXTENSIONS = 0x1F03;
+    public static final int GL_MATRIX_MODE = 0x0BA0;
+
+    // ==================== R2-2 扩面：光照 ====================
+    public static final int GL_LIGHT_MODEL_LOCAL_VIEWER = 0x0B51;
+    public static final int GL_LIGHT_MODEL_TWO_SIDE = 0x0B52;
+    public static final int GL_LIGHT_MODEL_AMBIENT = 0x0B53;
+    public static final int GL_AMBIENT = 0x1200;
+    public static final int GL_DIFFUSE = 0x1201;
+    public static final int GL_SPECULAR = 0x1202;
+    public static final int GL_POSITION = 0x1203;
+    public static final int GL_SPOT_DIRECTION = 0x1204;
+    public static final int GL_SPOT_EXPONENT = 0x1205;
+    public static final int GL_SPOT_CUTOFF = 0x1206;
+    public static final int GL_CONSTANT_ATTENUATION = 0x1207;
+    public static final int GL_LINEAR_ATTENUATION = 0x1208;
+    public static final int GL_QUADRATIC_ATTENUATION = 0x1209;
+
+    // ==================== R2-2 扩面：材质 / 面选择 ====================
+    public static final int GL_EMISSION = 0x1600;
+    public static final int GL_SHININESS = 0x1601;
+    public static final int GL_AMBIENT_AND_DIFFUSE = 0x1602;
+    public static final int GL_COLOR_INDEXES = 0x1603;
+    public static final int GL_FRONT = 0x0404;
+    public static final int GL_BACK = 0x0405;
+    public static final int GL_FRONT_AND_BACK = 0x0408;
+
+    // ==================== R2-2 扩面：雾 ====================
+    public static final int GL_FOG_INDEX = 0x0B61;
+    public static final int GL_FOG_DENSITY = 0x0B62;
+    public static final int GL_FOG_START = 0x0B63;
+    public static final int GL_FOG_END = 0x0B64;
+    public static final int GL_FOG_MODE = 0x0B65;
+    public static final int GL_FOG_COLOR = 0x0B66;
+    public static final int GL_EXP = 0x0800;
+    public static final int GL_EXP2 = 0x0801;
+
+    // ==================== R2-2 扩面：显示列表 ====================
+    public static final int GL_COMPILE = 0x1300;
+    public static final int GL_COMPILE_AND_EXECUTE = 0x1301;
+    public static final int GL_2_BYTES = 0x1407;
+    public static final int GL_3_BYTES = 0x1408;
+    public static final int GL_4_BYTES = 0x1409;
+
+    // ==================== R2-2 扩面：裁剪平面 ====================
+    public static final int GL_CLIP_PLANE0 = 0x3000;
+    public static final int GL_CLIP_PLANE1 = 0x3001;
+    public static final int GL_CLIP_PLANE2 = 0x3002;
+    public static final int GL_CLIP_PLANE3 = 0x3003;
+    public static final int GL_CLIP_PLANE4 = 0x3004;
+    public static final int GL_CLIP_PLANE5 = 0x3005;
+
+    // ==================== R2-2 扩面：纹理目标 / 绑定查询 ====================
+    public static final int GL_TEXTURE_1D = 0x0DE0;
+    public static final int GL_TEXTURE_BINDING_2D = 0x8069;
+
+    // ==================== R2-2 扩面：纹理环境 ====================
+    public static final int GL_TEXTURE_ENV = 0x2300;
+    public static final int GL_TEXTURE_ENV_MODE = 0x2200;
+    public static final int GL_MODULATE = 0x2100;
+    public static final int GL_DECAL = 0x2101;
+    public static final int GL_REPLACE = 0x1E01;
+    public static final int GL_ADD = 0x0104;
+
+    // ==================== R2-2 扩面：提示 ====================
+    public static final int GL_PERSPECTIVE_CORRECTION_HINT = 0x0C50;
+    public static final int GL_POINT_SMOOTH_HINT = 0x0C51;
+    public static final int GL_LINE_SMOOTH_HINT = 0x0C52;
+    public static final int GL_POLYGON_SMOOTH_HINT = 0x0C53;
+    public static final int GL_FOG_HINT = 0x0C54;
+    public static final int GL_DONT_CARE = 0x1100;
+    public static final int GL_FASTEST = 0x1101;
+    public static final int GL_NICEST = 0x1102;
+
+    // ==================== R2-2 扩面：像素存储 ====================
+    public static final int GL_UNPACK_ALIGNMENT = 0x0CF5;
+    public static final int GL_PACK_ALIGNMENT = 0x0D05;
+    public static final int GL_UNPACK_ROW_LENGTH = 0x0CF2;
+    public static final int GL_UNPACK_SKIP_ROWS = 0x0CF3;
+    public static final int GL_UNPACK_SKIP_PIXELS = 0x0CF4;
+    public static final int GL_PACK_ROW_LENGTH = 0x0D02;
+
+    // ==================== R2-2 扩面：点 / 线栅格 ====================
+    public static final int GL_POINT_SMOOTH = 0x0B10;
+    public static final int GL_POINT_SIZE = 0x0B11;
+    public static final int GL_LINE_STIPPLE = 0x0B24;
+    public static final int GL_LINE_STIPPLE_PATTERN = 0x0B25;
+    public static final int GL_LINE_STIPPLE_REPEAT = 0x0B26;
+
+    // ==================== R2-2 扩面：多边形偏移 / 多边形模式 ====================
+    public static final int GL_POLYGON_OFFSET_UNITS = 0x2A00;
+    public static final int GL_POLYGON_OFFSET_POINT = 0x2A01;
+    public static final int GL_POLYGON_OFFSET_LINE = 0x2A02;
+    public static final int GL_POLYGON_OFFSET_FILL = 0x8037;
+    public static final int GL_POLYGON_OFFSET_FACTOR = 0x8038;
+    public static final int GL_POINT = 0x1B00;
+    public static final int GL_LINE = 0x1B01;
+    public static final int GL_FILL = 0x1B02;
+
+    // ==================== R2-2 扩面：绘制 / 读取缓冲面 ====================
+    public static final int GL_NONE = 0;
+    public static final int GL_FRONT_LEFT = 0x0400;
+    public static final int GL_FRONT_RIGHT = 0x0401;
+    public static final int GL_BACK_LEFT = 0x0402;
+    public static final int GL_BACK_RIGHT = 0x0403;
+    public static final int GL_AUX0 = 0x0409;
+    public static final int GL_AUX1 = 0x040A;
+    public static final int GL_AUX2 = 0x040B;
+    public static final int GL_AUX3 = 0x040C;
+
+    // ==================== R2-2 扩面：客户端属性位 ====================
+    public static final int GL_CLIENT_PIXEL_STORE_BIT = 0x00000001;
+    public static final int GL_CLIENT_VERTEX_ARRAY_BIT = 0x00000002;
+    public static final int GL_CLIENT_ALL_ATTRIB_BITS = 0xFFFFFFFF;
+
+    // ==================== R2-2 扩面：GL13 压缩纹理格式 ====================
+    public static final int GL_COMPRESSED_ALPHA = 0x84E6;
+    public static final int GL_COMPRESSED_LUMINANCE = 0x84E7;
+    public static final int GL_COMPRESSED_LUMINANCE_ALPHA = 0x84E8;
+    public static final int GL_COMPRESSED_INTENSITY = 0x84E9;
+    public static final int GL_COMPRESSED_RGB = 0x84F0;
+    public static final int GL_COMPRESSED_RGBA = 0x84F1;
+
+    // ==================== R2-2 扩面：GL20 程序/着色器对象状态 ====================
+    public static final int GL_DELETE_STATUS = 0x8B80;
+    public static final int GL_ATTACHED_SHADERS = 0x8B85;
+    public static final int GL_ACTIVE_UNIFORMS = 0x8B86;
+    public static final int GL_ACTIVE_UNIFORM_MAX_LENGTH = 0x8B87;
+    public static final int GL_SHADER_SOURCE_LENGTH = 0x8B88;
+    public static final int GL_ACTIVE_ATTRIBUTES = 0x8B89;
+    public static final int GL_ACTIVE_ATTRIBUTE_MAX_LENGTH = 0x8B8A;
+    public static final int GL_CURRENT_PROGRAM = 0x8B8D;
 
     private GLConstants() {
     }

@@ -50,7 +50,8 @@ public interface InventoryHolder extends org.bukkit.entity.Entity, org.bukkit.en
 
     default org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
         BehaviorProbe.record("org.bukkit.inventory.InventoryHolder.getPersistentDataContainer", "getPersistentDataContainer()");
-        return null;
+        return org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer
+                .holderContainer(this);
     }
 
     default org.bukkit.util.BoundingBox getBoundingBox() {

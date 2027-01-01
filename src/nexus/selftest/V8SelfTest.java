@@ -20,6 +20,11 @@ import java.util.Arrays;
  *  4. 独立子进程经内核 NexusClassLoader 隔离舱装载（F11 管线）：
  *     断言装载成功 + 反射调用命中 + 返回值正确
  *  5. 断言 F11-TRANSPILE 证据日志落盘
+ *
+ * R2-12：自检汇聚点扩展——除 F11 往返外，输出三个新自检面的一行计数汇总
+ * （{@code [V8-SELFTEST] transpiler=… jarjar=… gl=…}，见 {@link #selftestSummary()}）：
+ * nexus.load.JavaVersionTranspiler（直通/降级/拒绝）、JarJarExtractor（提取）
+ * 、GLDispatch 桥接（forwarded/degraded）。
  */
 public final class V8SelfTest {
 
@@ -95,9 +100,13 @@ public final class V8SelfTest {
             }
         }
 
-        // 5) 转译计数（经内核单类的静态证据）
-        int transpiled = nexus.compat.JavaVersionTranspiler.transpiledCount();
-        System.out.println("[F11-SELFTEST] transpiler counters: " + nexus.compat.JavaVersionTranspiler.describe());
+        // 5) 转译计数（R2-12：切到管线实际使用的 nexus.load 规范实现——
+        //    NexusClassLoader L278 调用的就是它，旧 compat 读数在此场景恒为 0）
+        System.out.println("[F11-SELFTEST] transpiler counters: "
+                + nexus.load.JavaVersionTranspiler.describe());
+
+        // R2-12：三个新自检面（transpiler / jarjar / GL 桥接）的一行计数汇总
+        System.out.println(selftestSummary());
 
         boolean pass = controlFailedAsExpected && pipelineLoaded;
         System.out.println("[F11-SELFTEST] controlRejected=" + controlFailedAsExpected
@@ -109,6 +118,21 @@ public final class V8SelfTest {
     /** 验收探针（实验组反射调用目标）。 */
     public static String probe() {
         return "nexus-v8-f11-probe-ok";
+    }
+
+    /**
+     * R2-12：三个新自检面的一行计数汇总（纯只读快照，任意时刻可调）：
+     * transpiler 直通/降级(转译)/拒绝 + jarjar 提取 + GL 桥接 forwarded/degraded。
+     * 计数器全部来自各面的公共静态 API（缺的已在本轮补齐），无反射。
+     */
+    public static String selftestSummary() {
+        return "[V8-SELFTEST] transpiler=passthrough:"
+                + nexus.load.JavaVersionTranspiler.passthroughCount()
+                + "/transpiled:" + nexus.load.JavaVersionTranspiler.transpiledCount()
+                + "/rejected:" + nexus.load.JavaVersionTranspiler.rejectedCount()
+                + " jarjar=extracted:" + nexus.load.JarJarExtractor.extractedCount()
+                + " gl=forwarded:" + nexus.render.opengl.GLDispatch.forwardedCount()
+                + "/degraded:" + nexus.render.opengl.GLDispatch.degradedCount();
     }
 
     /** 写一个只含单条目的 jar（zip 结构，store 模式即可）。 */

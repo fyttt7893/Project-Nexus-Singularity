@@ -82,6 +82,67 @@ public class ItemMeta {
         return mm;
     }
 
+    /** R2-7（真实 Bukkit 面）：指定属性的全部修改器；无则 null。 */
+    public java.util.Collection getAttributeModifiers(org.bukkit.attribute.Attribute attribute) {
+        BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.getAttributeModifiers",
+                "getAttributeModifiers(org.bukkit.attribute.Attribute)");
+        if (attribute == null) {
+            throw new IllegalArgumentException("getAttributeModifiers: attribute cannot be null");
+        }
+        java.util.List out = new java.util.ArrayList();
+        for (java.util.Iterator it = __nexus_attributePairs.iterator(); it.hasNext(); ) {
+            Object[] pair = (Object[]) it.next();
+            if (java.util.Objects.equals(pair[0], attribute)) {
+                out.add(pair[1]);
+            }
+        }
+        return out.isEmpty() ? null : out;
+    }
+
+    /** R2-7（真实 Bukkit 面）：作用于指定槽位的（属性 → 修改器）；无则 null。 */
+    public com.google.common.collect.Multimap getAttributeModifiers(org.bukkit.inventory.EquipmentSlot slot) {
+        BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.getAttributeModifiers",
+                "getAttributeModifiers(org.bukkit.inventory.EquipmentSlot)");
+        if (slot == null) {
+            throw new IllegalArgumentException("getAttributeModifiers: slot cannot be null");
+        }
+        com.google.common.collect.Multimap out = com.google.common.collect.HashMultimap.create();
+        for (java.util.Iterator it = __nexus_attributePairs.iterator(); it.hasNext(); ) {
+            Object[] pair = (Object[]) it.next();
+            if (modifierAppliesTo(pair[1], slot)) {
+                out.put(pair[0], pair[1]);
+            }
+        }
+        return out.isEmpty() ? null : out;
+    }
+
+    /** R2-7（真实 Bukkit 面）：整体替换属性修改器（null = 清空）。 */
+    public void setAttributeModifiers(com.google.common.collect.Multimap attributeModifiers) {
+        BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.setAttributeModifiers",
+                "setAttributeModifiers(com.google.common.collect.Multimap)");
+        __nexus_attributePairs.clear();
+        if (attributeModifiers != null) {
+            for (Object entry : attributeModifiers.entries()) {
+                java.util.Map.Entry e = (java.util.Map.Entry) entry;
+                __nexus_attributePairs.add(new Object[]{e.getKey(), e.getValue()});
+            }
+        }
+    }
+
+    /** 修改器是否作用于槽位（固定槽等值；任意槽 = null/ANY 组全命中）。 */
+    private static boolean modifierAppliesTo(Object modifier, org.bukkit.inventory.EquipmentSlot slot) {
+        if (!(modifier instanceof org.bukkit.attribute.AttributeModifier)) {
+            return false;
+        }
+        org.bukkit.attribute.AttributeModifier m = (org.bukkit.attribute.AttributeModifier) modifier;
+        org.bukkit.inventory.EquipmentSlot fixed = m.getSlot();
+        if (fixed != null) {
+            return fixed == slot;
+        }
+        org.bukkit.inventory.EquipmentSlotGroup group = m.getSlotGroup();
+        return group == null || group.test(slot);
+    }
+
     public int getCustomModelData() {
         BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.getCustomModelData", "getCustomModelData()");
         return __nexus_customModelData == null ? 0 : __nexus_customModelData.intValue();
@@ -207,6 +268,30 @@ public class ItemMeta {
                 removed = true;
             }
         }
+        return removed;
+    }
+
+    /** R2-7（真实 Bukkit 面）：移除指定属性的全部修改器；是否有移除。 */
+    public boolean removeAttributeModifier(org.bukkit.attribute.Attribute attribute) {
+        BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.removeAttributeModifier",
+                "removeAttributeModifier(org.bukkit.attribute.Attribute)");
+        if (attribute == null) {
+            throw new IllegalArgumentException("removeAttributeModifier: attribute cannot be null");
+        }
+        boolean removed = __nexus_attributePairs.removeIf(
+                pair -> java.util.Objects.equals(((Object[]) pair)[0], attribute));
+        return removed;
+    }
+
+    /** R2-7（真实 Bukkit 面）：移除作用于指定槽位的全部修改器；是否有移除。 */
+    public boolean removeAttributeModifier(org.bukkit.inventory.EquipmentSlot slot) {
+        BehaviorProbe.record("org.bukkit.inventory.meta.ItemMeta.removeAttributeModifier",
+                "removeAttributeModifier(org.bukkit.inventory.EquipmentSlot)");
+        if (slot == null) {
+            throw new IllegalArgumentException("removeAttributeModifier: slot cannot be null");
+        }
+        boolean removed = __nexus_attributePairs.removeIf(
+                pair -> modifierAppliesTo(((Object[]) pair)[1], slot));
         return removed;
     }
 
@@ -415,40 +500,55 @@ public class ItemMeta {
         public void set(org.bukkit.NamespacedKey p0, org.bukkit.persistence.PersistentDataType p1, java.lang.Object p2) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.set", "set(org.bukkit.NamespacedKey,org.bukkit.persistence.PersistentDataType,java.lang.Object)");
             if (p0 == null) {
-                return;
+                throw new IllegalArgumentException("set: key cannot be null");
+            }
+            if (p1 == null) {
+                throw new IllegalArgumentException("set: type cannot be null");
+            }
+            if (p2 == null) {
+                throw new IllegalArgumentException("set: value cannot be null (use remove(key) instead)");
+            }
+            if (!p1.getComplexType().isInstance(p2)) {
+                throw new IllegalArgumentException("set: value of " + p2.getClass().getName()
+                        + " does not match type " + p1.getComplexType().getName());
             }
             __nexus_data.put(p0, p2);
         }
 
         public java.lang.Object get(org.bukkit.NamespacedKey p0, org.bukkit.persistence.PersistentDataType p1) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.get", "get(org.bukkit.NamespacedKey,org.bukkit.persistence.PersistentDataType)");
-            return p0 == null ? null : __nexus_data.get(p0);
+            if (p0 == null || p1 == null) {
+                throw new IllegalArgumentException("get: key/type cannot be null");
+            }
+            java.lang.Object v = __nexus_data.get(p0);
+            return p1.getComplexType().isInstance(v) ? v : null;
         }
 
         public java.lang.Object getOrDefault(org.bukkit.NamespacedKey p0, org.bukkit.persistence.PersistentDataType p1, java.lang.Object p2) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.getOrDefault", "getOrDefault(org.bukkit.NamespacedKey,org.bukkit.persistence.PersistentDataType,java.lang.Object)");
-            if (p0 == null) {
-                return p2;
-            }
-            java.lang.Object v = __nexus_data.get(p0);
+            java.lang.Object v = get(p0, p1);
             return v != null ? v : p2;
         }
 
         public boolean has(org.bukkit.NamespacedKey p0) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.has", "has(org.bukkit.NamespacedKey)");
-            return p0 != null && __nexus_data.containsKey(p0);
+            if (p0 == null) {
+                throw new IllegalArgumentException("has: key cannot be null");
+            }
+            return __nexus_data.containsKey(p0);
         }
 
         public boolean has(org.bukkit.NamespacedKey p0, org.bukkit.persistence.PersistentDataType p1) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.has", "has(org.bukkit.NamespacedKey,org.bukkit.persistence.PersistentDataType)");
-            return p0 != null && __nexus_data.containsKey(p0);
+            return get(p0, p1) != null;
         }
 
         public void remove(org.bukkit.NamespacedKey p0) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.remove", "remove(org.bukkit.NamespacedKey)");
-            if (p0 != null) {
-                __nexus_data.remove(p0);
+            if (p0 == null) {
+                throw new IllegalArgumentException("remove: key cannot be null");
             }
+            __nexus_data.remove(p0);
         }
 
         public java.util.Set getKeys() {
@@ -456,8 +556,51 @@ public class ItemMeta {
             return java.util.Collections.unmodifiableSet(new java.util.LinkedHashSet(__nexus_data.keySet()));
         }
 
+        public boolean isEmpty() {
+            BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.isEmpty", "isEmpty()");
+            return __nexus_data.isEmpty();
+        }
+
+        /** R2-7：真实字节往返（Paper 面；自描述 JDK 序列化载荷，与 CraftPDC 同格式）。 */
         public void readFromBytes(byte[] p0) {
             BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.readFromBytes", "readFromBytes(byte[])");
+            if (p0 == null) {
+                throw new IllegalArgumentException("readFromBytes: bytes cannot be null");
+            }
+            if (p0.length == 0) {
+                throw new IllegalArgumentException("readFromBytes: bytes cannot be empty");
+            }
+            try (java.io.ObjectInputStream ois = new java.io.ObjectInputStream(
+                    new java.io.ByteArrayInputStream(p0))) {
+                java.lang.Object raw = ois.readObject();
+                if (!(raw instanceof java.util.Map)) {
+                    throw new IllegalArgumentException("readFromBytes: payload is not a map (" + raw + ")");
+                }
+                __nexus_data.clear();
+                for (java.util.Iterator it = ((java.util.Map) raw).entrySet().iterator(); it.hasNext(); ) {
+                    java.util.Map.Entry e = (java.util.Map.Entry) it.next();
+                    if (e.getKey() instanceof org.bukkit.NamespacedKey) {
+                        __nexus_data.put(e.getKey(), e.getValue());
+                    }
+                }
+            } catch (IllegalArgumentException e) {
+                throw e;
+            } catch (Throwable corrupt) {
+                throw new IllegalArgumentException("readFromBytes: corrupt payload (" + corrupt + ")");
+            }
+        }
+
+        /** R2-7：序列化为字节（readFromBytes 往返一致）。 */
+        public byte[] writeToBytes() {
+            BehaviorProbe.record("org.bukkit.persistence.PersistentDataContainer.writeToBytes", "writeToBytes()");
+            try (java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+                    java.io.ObjectOutputStream oos = new java.io.ObjectOutputStream(bos)) {
+                oos.writeObject(new java.util.LinkedHashMap(__nexus_data));
+                oos.flush();
+                return bos.toByteArray();
+            } catch (java.io.IOException e) {
+                throw new IllegalArgumentException("writeToBytes: payload not serializable (" + e + ")");
+            }
         }
     }
 }

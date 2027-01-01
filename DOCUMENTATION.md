@@ -27,13 +27,13 @@ F2 冲突询问与持久化、F3 内置 UI 菜单与 GUI、F4 Mixin 冲突不崩
 | `nexus.agent` | premain 入口（`NexusAgent`），Instrumentation 桥 |
 | `nexus.api` | mod API 面：`NexusContext` / `NexusMod` / `NexusEventBus` / `NexusProbeExitException` |
 | `nexus.bukkit` | Bukkit 内核：`BukkitKernel` / `PluginYaml` / `NexusScheduler`（Folia 三铁律）/ `HostCommandBridge` / `EntrypointDiagnostics` |
-| `nexus.compat` | F11 Java 跨版本字节码转译：`JavaVersionTranspiler` / `ClassFileVersion` |
+| `nexus.compat` | F11 共享头部工具：`ClassFileVersion`（转译器 canonical 实现在 `nexus.load`，R1-12 接线 `NexusClassLoader`） |
 | `nexus.conflict` | F2 冲突询问与持久化：`ConflictResolver`（config/nexus-conflicts.json、mixin 禁用决策） |
 | `nexus.core` | 内核编排（`NexusKernel`）/ 生态枚举（`Ecosystem`，含 7 历史加载器）/ 版本检测（`VersionDetector` 8 级回退）/ `NexusLogger` / `ModArtifact` / `Sentinel` / `CompatVerdict` |
 | `nexus.forge` | Forge 内核：`ForgeKernel`（@Mod 构造注入 + 注册管线）/ `ForgeEventBus` |
 | `nexus.gui` | F3 图形界面（9 类，纯 AWT 无头渲染）：`GuiRenderer` / `AwtGuiRenderer` / `Widget` / `Button` / `CheckboxWidget` / `TabBar` / `ScrollList` / `Screen` / `GuiNexusConfig`（四标签页：Mod List / Resource Porting / Diagnostics / Mixin Conflicts） |
 | `nexus.hooks` | 宿主织入钩子（`NexusHooks`，DedicatedServer 织入点） |
-| `nexus.load` | 隔离舱类加载核心：`NexusClassLoader`（child-first + ExitGuard→Mixin→翻译管线 + F6 drop-in 沙箱守卫）/ `EntrypointInvoker`（Quilt ModContainer 垫片）/ `ExitGuardTransformer` / `LoaderAwareClassWriter`（纯字节级帧计算）/ `FabricModRegistry`（ModContainer 注入）/ `SideDetector` / `ClientHarness` / `FinalSuperclassBreaker` / `CastShim` |
+| `nexus.load` | 隔离舱类加载核心：`NexusClassLoader`（child-first + ExitGuard→Mixin→翻译管线 + F6 drop-in 沙箱守卫）/ `EntrypointInvoker`（Quilt ModContainer 垫片）/ `ExitGuardTransformer` / `LoaderAwareClassWriter`（纯字节级帧计算）/ `FabricModRegistry`（ModContainer 注入）/ `SideDetector` / `ClientHarness` / `FinalSuperclassBreaker` / `CastShim` / `JavaVersionTranspiler`（F11 canonical，R1-12）/ `JarJarExtractor`（R1-8）/ `DropInSandbox`（R1-9）/ `EcosystemDetector`（R1-11） |
 | `nexus.mixin` | Mixin 引导与 F4 冲突防护：`MixinSupport` / `MixinConflictGuard`（混入矩阵）/ `SentinelMixin` / `NexusMixinService` / `NexusServiceBootstrap` / client/server 侧别探针 |
 | `nexus.net` | F8 网络栈：`NexusChannels`（真实 TCP）/ `ProtocolGateway`（跨版本网关 + Login 翻译）/ `RegistrySyncEngine` / `HandshakeCodec` / `HeadlessClient` / `StatusResponseRewriter`；F10：`ProtocolSpoofingHandler` / `AssetAutoCompleter`；`MiniJson` |
 | `nexus.render.opengl` | F12 OpenGL 渲染器转移：`OpenGLRendererBridge`（LWJGL2 影子垫片 + GLFW 反射桥/无头后端） |
@@ -55,20 +55,31 @@ advancements/critereon 等）、`src/net/minecraftforge`、`src/net/neoforged`�
 `dist/lib/nexus-api.jar`（bay 本地重映射装载），由 `scripts/split-kernel-api.py`
 在构建期拆分——调用点与声明两侧类型同一命名空间，VerifyError 家族根治。
 
-**Mixin 配置分片与运行时重映射（v9.6，Round 1 进行中）**：现状为
-`resources/nexus.mixins.json` 单配置混载（Sentinel + F3 GUI + 版本化
-TitleScreen/DedicatedServer mixin）+ `resources/nexus-presence.mixins.json`
-（可见性门控）。v9.6 方向（并行子代理交付面，代码尚未入树，如实标注）：
-（1）**配置分片动态注册**——`nexus.mixins.json` 瘦身为 core 分片，TitleScreen/
-DedicatedServer 拆出 title-obf / title-mojmap / server-obf 分片，按宿主检测
-结果注册（obf 宿主不加载 mojmap 分片），根治单配置在 obf 宿主的 PREPARE
-毒化（`MixinApplyError FAILED during PREPARE` / target not found，连坐
-Sentinel 致 `Sentinel marker MISSING`）；（2）**`NexusIRemapper` 运行时重映射**
-——实现 Mixin IRemapper 扩展点，配套 `runtime_mappings.tiny` 与
+**Mixin 配置分片与运行时重映射（v9.6，Round 1 已集成，commit 83d3bf18）**：
+`resources/nexus.mixins.json` 已瘦身为 core 分片（Sentinel only），
+`resources/nexus-title-obf.mixins.json` / `resources/nexus-title-mojmap.mixins.json` /
+`resources/nexus-server-obf.mixins.json` 按宿主检测动态注册（obf 宿主不加载
+mojmap 分片）+ `resources/nexus-presence.mixins.json`（可见性门控）：
+（1）**配置分片动态注册**——根治单配置在 obf 宿主的 PREPARE 毒化
+（`MixinApplyError FAILED during PREPARE` / target not found，连坐
+Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusIRemapper.java`
+运行时重映射**——实现 Mixin IRemapper 扩展点，配套
+`resources/nexus/obf/runtime_mappings.tiny` 与
 `-Dmixin.env.refMapRemappingFile`，refmap 按宿主命名空间运行时重映射；
 （3）**验证强化**——GUI 以 `[NEXUS-GUI-PROOF]` 特征日志 + xvfb 截图双证
-（`scripts/dual_end_test_runner.sh`），`VerifyError|APPLICATION_ERROR` 即
-FAILED，摘要含 `NEGATIVE-GATE` 行。
+（`scripts/dual_end_test_runner.sh`，截图面 `tools/ScreenCapture.java`），
+`VerifyError|APPLICATION_ERROR` 即 FAILED，摘要含 `NEGATIVE-GATE` 行。
+
+**GL 垫片架构（F12，v9.6 Round 1 已集成）**：跨版本渲染系 mod 断点分两层——
+（1）GL 固定管线面：`nexus.render.opengl` 的 `GL11Bridge`/`GL13Bridge`/
+`GL20Bridge` + `GLDispatch` 以 MethodHandle 转发宿主 GL11C/GL13C/GL20C
+（GLxx 兜底），宿主无 LWJGL（dedicated/headless）时每方法一次 F12-GL-DEGRADE
+降级日志后安全吞掉（行为级，绝不崩溃），Display List 族由 `GLListBridge`
+承载（R2-14 扩面）；（2）窗口/输入面：LWJGL3 删除的 `Display`/`DisplayMode`/
+`PixelFormat`/`ContextAttribs`/`Keyboard`/`Mouse` 以影子垫片承载（`src/org/lwjgl/`，
+与 org.bukkit 内核面同构装载、舱内父链解析），内核侧 `DisplayBridge` 仅当宿主有
+`org.lwjgl.glfw.GLFW` 才反射转发，否则窗口语义桩化 + 每操作一次
+F12-GLFW-DEGRADE。常量面 `GLConstants` 直接转发 + `verifyAgainstHost` 装配核对。
 
 ## 3. 构建
 
@@ -165,6 +176,12 @@ Main-Class `nexus.selftest.SelfTest`（瘦 main）反射调入 kernel 隔离空�
 # F11 真实往返（未来版本 class 落地装载；对照组先证 UnsupportedClassVersionError）
 java -cp dist/nexus-loader.jar nexus.selftest.V8SelfTest f11 <workDir>
 
+# F12 OpenGL 桥无头端到端验收（窗口/输入生命周期 + 固定管线 GL 矩阵 + 舱内影子解析）
+java -cp dist/nexus-loader.jar nexus.render.opengl.OpenGLRendererBridge
+# 证据行：[F12-GL-MATRIX] survived=<bool> constOk=<bool> 与
+# [F12-GL-MATRIX] forwarded=<n> degraded=<n>（稳定格式，acceptance_v8.sh 可 grep；
+# 无宿主环境 degraded≥矩阵覆盖面 / forwarded=0，有宿主 forwarded 随帧增长）
+
 # 引擎端到端预验证（官方映射 + 真实服务端 jar 类路径，不启动完整服务端）
 java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifierJar> [base]
 ```
@@ -172,7 +189,7 @@ java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifie
 ### 5.3 历史混沌测试（真实宿主重型测试；由主代理在测试资产重拉后执行）
 
 `scripts/master_test_runner_v4.sh`（16×64 + fixture）/ `scripts/master_test_runner_v8.sh`
-（+ 重型远古模组维度与 acceptance_v8）/ `scripts/test_installer.sh`（F9 10/10 断言）。
+（+ 重型远古模组维度与 acceptance_v8）/ `scripts/test_installer.sh`（F9 安装断言；v9.6 Round 1 集成实测 12/12）。
 产物：`results_v4_16rounds/`、`results_v8_0/`（16 轮日志/报告/清单/RCON/网络三通道）。
 
 ## 6. 审查门禁与文档查证用法
@@ -229,4 +246,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7711 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 28817 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7718 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29213 |

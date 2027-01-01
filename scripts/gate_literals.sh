@@ -1,0 +1,77 @@
+# gate_literals.sh — NexusLoader 验收特征日志字面量契约（R2-11 单一来源）
+#
+# 用法（bash 消费方）:
+#   source "$(cd "$(dirname "$0")" && pwd)/gate_literals.sh"
+#   grep -qF "$LIT_GUI_PROOF" <日志>        # 固定字符串匹配（-F，防正则误匹配）
+#
+# 纪律（R1-4 REQUESTS 落地）:
+#   1. 所有验收/判定脚本的特征断言一律引用本文件变量 + 固定字符串匹配
+#      （bash: grep -qF；python: 字面量 in / re.escape，见 gate_literals.py）。
+#   2. 方括号是正则元字符：[NEXUS-GUI-PROOF] / [NEGATIVE-GATE] 等必须 -F，
+#      否则 ERE 会当字符类误匹配（单字符假阳性）。
+#   3. 本文件行格式严格限定为 LIT_<NAME>='<value>'（单引号、值内无单引号、
+#      行尾可附 # 注释）——python 侧 gate_literals.py 按此格式解析，保持
+#      bash/python 双侧单一来源；修改值请同步核对契约清单
+#      （progress/round_2_agent_11.md）。
+#   4. 特征串必须与 src/ 实际输出逐字一致（勿凭记忆改）；各值旁注有 src 锚点。
+
+# ---------- V9.6 核心正向契约（R1-4 定锚的最小集） ----------
+# GUI 注入行为级证据（TitleScreenHook.GUI_PROOF_PREFIX，src/nexus/gui/TitleScreenHook.java:37）
+LIT_GUI_PROOF='[NEXUS-GUI-PROOF]' # 方括号=正则元字符，必须 grep -F
+# Mixin 真实织入证据（日志前缀 "[NEXUS] Mixin applied to <类名>"，src/nexus/mixin/MixinSupport.java:404）
+LIT_MIXIN_APPLIED='Mixin applied to' # 大小写敏感，断言固定子串
+# GUI 槽位客户端环境证据（--verify-gui 运行输出；SA-1.2 REQUESTS 落地项）
+LIT_ENV_CLIENT='Env=CLIENT'
+# F3 GUI 桩宿主 TitleScreen 注入成功行（TitleScreenHook.java:34 的固定子串）
+LIT_F3_GUI_INJECTED='F3 GUI: TitleScreen init() injected successfully'
+# 宿主版本行前缀（"BASE-VERSION: <版本> (from <通道>)"，NexusKernel.java:896；
+# 断言语义=提取后与宿主版本精确相等，禁止 4.5.13 之类库版本蒙混）
+LIT_BASE_VERSION_PREFIX='BASE-VERSION: ' # 注意保留尾随空格
+# 负面门禁摘要行族（master_v8 / acceptance_v8 / dual_end_judge 同构）
+LIT_NEGATIVE_GATE='NEGATIVE-GATE'
+LIT_NEGATIVE_GATE_LINE_PREFIX='NEGATIVE-GATE: ' # 注意保留尾随空格
+LIT_NEGATIVE_GATE_OK='NEGATIVE-GATE: OK'
+LIT_NEGATIVE_GATE_TRIPPED_PREFIX='NEGATIVE-GATE: TRIPPED'
+# master_v8 neg_trip 的 FATAL 行标记（aggregate_v8 计 negativeGateEvents 用）
+LIT_NEGATIVE_GATE_FATAL='[NEGATIVE-GATE]' # 方括号=正则元字符，必须 grep -F
+
+# ---------- V9.6 核心负面契约（零容忍：出现即 FAILED） ----------
+LIT_VERIFY_ERROR='VerifyError' # JVM 验证器失败（客户端/GUI/net 槽位输出零容忍）
+LIT_APPLICATION_ERROR='APPLICATION_ERROR' # 客户端 harness 崩溃标记
+
+# ---------- acceptance_v8.sh（服务端阻塞式验收）特征串 ----------
+# vanilla 服务端就绪行（"Done (12.345s)! For help..."）
+LIT_SERVER_DONE='Done (' # 注意保留尾随 '('
+# 侧别确认行（SideDetector.java:249，label=server-dedicated）
+LIT_SIDE_DETECTION='SIDE-DETECTION-CONFIRMED: env=server-dedicated'
+# 启动参数通道证据（SideDetector.java:188 固定子串；"." 必须 -F 才是字面点）
+LIT_LAUNCH_ARG_EVIDENCE='launch-arg evidence in sun.java.command'
+# 版本检测双通道证据（NexusKernel.java:103 "… baseGameVersion=<ver> …"）
+LIT_BASE_GAME_VERSION_PREFIX='baseGameVersion='
+# 反向断言：standalone 出现即 FAIL（SideDetector.java:217 "SIDE-DETECTION: env=standalone …"）
+LIT_ENV_STANDALONE='env=standalone'
+# F11/F12 启动证据（NexusKernel.java:84 / OpenGLRendererBridge.java:58）
+LIT_F11_TRANSPILER='F11-TRANSPILER'
+LIT_F12_OPENGL_BRIDGE='F12-OPENGL-BRIDGE'
+# 存在性 Mixin 安装证据（MixinSupport.java:183）
+LIT_PRESENCE_MIXINS='presence mixins INSTALLED'
+# BASE-VERSION 逐条证据行（NexusKernel.java:900）
+LIT_BASE_VERSION_EVIDENCE='BASE-VERSION-EVIDENCE'
+# F10 网关端到端探针成功行（logs/f10_e2e.out，aggregate_v8 聚合断言）
+LIT_SPOOF_NAME_OK='SPOOF-NAME True'
+
+# ---------- verify_round.py（三源交叉判定）特征串 ----------
+# RCON 会话回显前缀（scripts/rcon_client.py:62 ">>> <cmd>"）
+LIT_RCON_ECHO_PREFIX='>>> ' # 注意保留尾随空格
+# vanilla RCON 未知命令文案（多行响应里的真实文案）
+LIT_RCON_UNKNOWN_INCOMPLETE='Unknown or incomplete'
+# 旧版未知命令文案（防御性保留判定）
+LIT_RCON_UNKNOWN_COMMAND='Unknown command'
+# per-mod 成功装载日志前缀（NexusKernel.java:421/464 "Loaded successfully: <file>"）
+LIT_LOADED_SUCCESSFULLY_PREFIX='Loaded successfully: ' # 注意保留尾随空格
+
+# ---------- 组合列表（数组；与 gate_literals.py 的同名元组保持一致） ----------
+# GUI 槽位 4 标记（master_test_runner_v8.sh / dual_end_judge.py 断言顺序同构）
+GUI_PROOF_MARKERS=("$LIT_ENV_CLIENT" "$LIT_F3_GUI_INJECTED" "$LIT_GUI_PROOF" "$LIT_MIXIN_APPLIED")
+# 负面门禁标记（任一出现即零容忍 FAILED）
+NEGATIVE_MARKERS=("$LIT_VERIFY_ERROR" "$LIT_APPLICATION_ERROR")

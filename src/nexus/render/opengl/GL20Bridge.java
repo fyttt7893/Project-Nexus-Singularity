@@ -209,6 +209,149 @@ public final class GL20Bridge {
                 normalized, stride, pointer);
     }
 
+    /** R2-2 扩面：VBO 偏移形态（pointer 为缓冲对象内字节偏移）。 */
+    public static void glVertexAttribPointer(int index, int size, int type, boolean normalized,
+                                             int stride, long pointer) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttribPointer", index, size, type,
+                normalized, stride, pointer);
+    }
+
+    // ==================== R2-2 扩面：uniform 矩阵 / 数组上传 ====================
+
+    /** 2x2 矩阵批量：宿主名 glUniformMatrix2fv（LWJGL3）→ glUniformMatrix2（LWJGL2 兜底）。 */
+    public static void glUniformMatrix2(int location, boolean transpose, FloatBuffer matrices) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix2fv", location,
+                transpose, matrices)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix2", location, transpose,
+                matrices);
+    }
+
+    /** 3x3 矩阵批量：宿主名 glUniformMatrix3fv（LWJGL3）→ glUniformMatrix3（LWJGL2 兜底）。 */
+    public static void glUniformMatrix3(int location, boolean transpose, FloatBuffer matrices) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix3fv", location,
+                transpose, matrices)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix3", location, transpose,
+                matrices);
+    }
+
+    /** 4x4 矩阵批量：宿主名 glUniformMatrix4fv（LWJGL3）→ glUniformMatrix4（LWJGL2 兜底）。 */
+    public static void glUniformMatrix4(int location, boolean transpose, FloatBuffer matrices) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix4fv", location,
+                transpose, matrices)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniformMatrix4", location, transpose,
+                matrices);
+    }
+
+    /** int 数组 uniform：宿主名 glUniform1iv（LWJGL3）→ glUniform1（LWJGL2 兜底）。 */
+    public static void glUniform1(int location, java.nio.IntBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform1iv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform1", location, values);
+    }
+
+    public static void glUniform2(int location, java.nio.IntBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform2iv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform2", location, values);
+    }
+
+    public static void glUniform3(int location, java.nio.IntBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform3iv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform3", location, values);
+    }
+
+    public static void glUniform4(int location, java.nio.IntBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform4iv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform4", location, values);
+    }
+
+    /** float 数组 uniform：宿主名 glUniform1fv（LWJGL3）→ glUniform1（LWJGL2 兜底）。 */
+    public static void glUniform1(int location, FloatBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform1fv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform1", location, values);
+    }
+
+    public static void glUniform2(int location, FloatBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform2fv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform2", location, values);
+    }
+
+    public static void glUniform3(int location, FloatBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform3fv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform3", location, values);
+    }
+
+    public static void glUniform4(int location, FloatBuffer values) {
+        if (GLDispatch.available(GLDispatch.PROFILE_GL20)
+                && GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform4fv", location, values)) {
+            return;
+        }
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glUniform4", location, values);
+    }
+
+    // ==================== R2-2 扩面：名称 ByteBuffer 形态 / 顶点属性 ====================
+
+    /** 名称缓冲形态（LWJGL2/3 宿主均有 (int, ByteBuffer) 签名，直转）。 */
+    public static int glGetUniformLocation(int program, ByteBuffer name) {
+        Integer location = GLDispatch.callFor(GLDispatch.PROFILE_GL20, "glGetUniformLocation",
+                Integer.valueOf(-1), program, name);
+        return location.intValue();
+    }
+
+    public static int glGetAttribLocation(int program, ByteBuffer name) {
+        Integer location = GLDispatch.callFor(GLDispatch.PROFILE_GL20, "glGetAttribLocation",
+                Integer.valueOf(-1), program, name);
+        return location.intValue();
+    }
+
+    public static void glBindAttribLocation(int program, int index, ByteBuffer name) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glBindAttribLocation", program, index, name);
+    }
+
+    public static void glVertexAttrib1f(int index, float v0) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttrib1f", index, v0);
+    }
+
+    public static void glVertexAttrib2f(int index, float v0, float v1) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttrib2f", index, v0, v1);
+    }
+
+    public static void glVertexAttrib3f(int index, float v0, float v1, float v2) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttrib3f", index, v0, v1, v2);
+    }
+
+    public static void glVertexAttrib4f(int index, float v0, float v1, float v2, float v3) {
+        GLDispatch.call(GLDispatch.PROFILE_GL20, "glVertexAttrib4f", index, v0, v1, v2, v3);
+    }
+
     // ==================== 降级缺省 ====================
 
     /** 着色器状态查询的降级缺省：状态类查询读作成功，type 查询还给 type 原值。 */

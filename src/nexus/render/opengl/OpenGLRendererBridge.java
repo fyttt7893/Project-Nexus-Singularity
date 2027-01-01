@@ -56,7 +56,8 @@ public final class OpenGLRendererBridge {
         NexusLogger.info("F12-GL-PROFILES " + glProfiles + "; window=" + windowBackend
                 + "; constMismatch=" + constMismatch);
         NexusLogger.result("F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/"
-                + "ContextAttribs/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online"
+                + "ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 "
+                + "dispatch online"
                 + " [" + glProfiles + "]; backend="
                 + (hostGlfwDetected ? "GLFW (host window/input via reflection bridge)"
                         : "headless (dedicated-server-safe deterministic backend)"));
@@ -93,7 +94,7 @@ public final class OpenGLRendererBridge {
 
     /** 报告摘要。 */
     public static String describe() {
-        return "shims=Display,DisplayMode,PixelFormat,ContextAttribs,Keyboard,Mouse"
+        return "shims=Display,DisplayMode,PixelFormat,ContextAttribs,GL11,GL13,GL20,Keyboard,Mouse"
                 + " backend=" + (hostGlfwDetected ? "glfw-bridge" : "headless")
                 + " legacyResolutions=" + legacyResolutions
                 + " gl=[" + GLDispatch.describe() + "]"
@@ -102,9 +103,21 @@ public final class OpenGLRendererBridge {
     }
 
     /**
+     * F12 验收断言行（acceptance_v8.sh 可直接 grep 的稳定格式，R2-14）：
+     * 计数取 GLDispatch 公共转发/降级计数器（列表族等全部桥接方法统一
+     * 记账于此）。无宿主环境 degraded>=矩阵覆盖面、forwarded=0；有宿主
+     * 环境 forwarded 随帧增长——两种宿主形态下该行都是矩阵存活的直接证据。
+     */
+    public static String acceptanceLine() {
+        return "[F12-GL-MATRIX] forwarded=" + GLDispatch.forwardedCount()
+                + " degraded=" + GLDispatch.degradedCount();
+    }
+
+    /**
      * 固定管线矩阵自检（装配验收与 main 共用）：
      * 旧渲染系 mod 的典型一帧调用序列跑一遍——转发宿主或降级（无宿主）
      * 均要求零异常 + 语义缺省正确；返回 true = 矩阵存活。
+     * R2-14 扩面：并入 Display List 族（GLListBridge——大几何批次路径）。
      */
     static boolean exerciseFixedPipelineMatrix() {
         try {
@@ -144,6 +157,19 @@ public final class OpenGLRendererBridge {
                     | GLConstants.GL_DEPTH_BUFFER_BIT);
             GL11Bridge.glPushAttrib(GLConstants.GL_ENABLE_BIT);
             GL11Bridge.glPopAttrib();
+            // Display List 族（R2-14 扩面：录制 → 重放 → 查询 → 释放）
+            int displayList = GLListBridge.glGenLists(1);
+            GLListBridge.glNewList(displayList, GLListBridge.GL_COMPILE);
+            GL11Bridge.glBegin(GLConstants.GL_QUADS);
+            GL11Bridge.glVertex2i(0, 0);
+            GL11Bridge.glVertex2i(8, 0);
+            GL11Bridge.glVertex2i(8, 8);
+            GL11Bridge.glVertex2i(0, 8);
+            GL11Bridge.glEnd();
+            GLListBridge.glEndList();
+            GLListBridge.glCallList(displayList);
+            GLListBridge.glIsList(displayList);
+            GLListBridge.glDeleteLists(displayList, 1);
             int glError = GL11Bridge.glGetError();
             if (glError != GLConstants.GL_NO_ERROR && !GLDispatch.available(GLDispatch.PROFILE_GL11)) {
                 return false; // 降级路径必须读作无错误
@@ -234,6 +260,7 @@ public final class OpenGLRendererBridge {
                 || GLDispatch.forwardedCount() > 0L;
         System.out.println("[F12-GL-MATRIX] survived=" + glMatrixOk
                 + " constOk=" + glConstOk + " " + GLDispatch.describe());
+        System.out.println(acceptanceLine());
 
         // 3) 舱内影子解析路径：隔离舱类加载器解析 org.lwjgl.opengl.Display
         //    （旧 mod 在舱内的真实解析路径 = 父链 -> 内核垫片）

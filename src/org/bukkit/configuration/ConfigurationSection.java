@@ -75,6 +75,32 @@ public interface ConfigurationSection {
 
     List<Integer> getIntegerList(String path);
 
+    // ---------- 读：类型化列表族（R2-7，真实 Bukkit ConfigurationSection 全签名） ----------
+
+    /** List&lt;Byte&gt;：Number→byteValue / String 解析，失败项跳过；非 List 单值可转则单元素列表。 */
+    List<Byte> getByteList(String path);
+
+    /** List&lt;Short&gt;：同上转换族。 */
+    List<Short> getShortList(String path);
+
+    /** List&lt;Long&gt;：同上转换族。 */
+    List<Long> getLongList(String path);
+
+    /** List&lt;Float&gt;：同上转换族。 */
+    List<Float> getFloatList(String path);
+
+    /** List&lt;Double&gt;：同上转换族。 */
+    List<Double> getDoubleList(String path);
+
+    /** List&lt;Character&gt;：Character 直取 / 单字符 String 直取，其余跳过。 */
+    List<Character> getCharacterList(String path);
+
+    /** List&lt;Boolean&gt;：Boolean 直取 / String 按词法解析，其余跳过。 */
+    List<Boolean> getBooleanList(String path);
+
+    /** List&lt;Map&lt;?,?&gt;&gt;：仅保留 Map 项（真实 Bukkit getMapList 语义）。 */
+    List<Map<?, ?>> getMapList(String path);
+
     // ---------- 读：ItemStack（XItemStack / Slimefun Config 调用面） ----------
 
     ItemStack getItemStack(String path);

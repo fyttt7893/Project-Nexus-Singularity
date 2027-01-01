@@ -127,7 +127,8 @@ public interface BlockState extends org.bukkit.inventory.InventoryHolder {
 
     default org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getPersistentDataContainer", "getPersistentDataContainer()");
-        return null;
+        return org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer
+                .holderContainer(this);
     }
 
     default org.bukkit.util.BoundingBox getBoundingBox() {

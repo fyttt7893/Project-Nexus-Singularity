@@ -409,6 +409,173 @@ public class MemorySection implements ConfigurationSection {
         return null;
     }
 
+    // ================= 读：类型化列表族（R2-7，与 getIntegerList 同转换族） =================
+
+    /** 转换族骨架：List→逐项转换（失败项跳过）；非 List 单值可转则单元素列表；永不返回 null。 */
+    private <T> List<T> typedList(String path, String getter, java.util.function.Function<Object, T> convert) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#" + getter, getter + "(" + path + ")");
+        List<T> out = new ArrayList<>();
+        Object v = get(path);
+        if (v instanceof List) {
+            for (Object o : (List<?>) v) {
+                T parsed = convert.apply(o);
+                if (parsed != null) {
+                    out.add(parsed);
+                }
+            }
+            return out;
+        }
+        T single = convert.apply(v);
+        if (single != null) {
+            out.add(single);
+        }
+        return out;
+    }
+
+    private static Byte toByte(Object o) {
+        if (o instanceof Number) {
+            return ((Number) o).byteValue();
+        }
+        if (o instanceof String) {
+            try {
+                return Byte.parseByte((String) o);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Short toShort(Object o) {
+        if (o instanceof Number) {
+            return ((Number) o).shortValue();
+        }
+        if (o instanceof String) {
+            try {
+                return Short.parseShort((String) o);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Long toLong(Object o) {
+        if (o instanceof Number) {
+            return ((Number) o).longValue();
+        }
+        if (o instanceof String) {
+            try {
+                return Long.parseLong((String) o);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Float toFloat(Object o) {
+        if (o instanceof Number) {
+            return ((Number) o).floatValue();
+        }
+        if (o instanceof String) {
+            try {
+                return Float.parseFloat((String) o);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Double toDouble(Object o) {
+        if (o instanceof Number) {
+            return ((Number) o).doubleValue();
+        }
+        if (o instanceof String) {
+            try {
+                return Double.parseDouble((String) o);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static Character toCharacter(Object o) {
+        if (o instanceof Character) {
+            return (Character) o;
+        }
+        if (o instanceof String && ((String) o).length() == 1) {
+            return ((String) o).charAt(0);
+        }
+        return null;
+    }
+
+    private static Boolean toBoolean(Object o) {
+        if (o instanceof Boolean) {
+            return (Boolean) o;
+        }
+        if (o instanceof String) {
+            String s = ((String) o).toLowerCase(java.util.Locale.ROOT);
+            if ("true".equals(s) || "false".equals(s)) {
+                return Boolean.valueOf(s);
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Byte> getByteList(String path) {
+        return typedList(path, "getByteList", MemorySection::toByte);
+    }
+
+    @Override
+    public List<Short> getShortList(String path) {
+        return typedList(path, "getShortList", MemorySection::toShort);
+    }
+
+    @Override
+    public List<Long> getLongList(String path) {
+        return typedList(path, "getLongList", MemorySection::toLong);
+    }
+
+    @Override
+    public List<Float> getFloatList(String path) {
+        return typedList(path, "getFloatList", MemorySection::toFloat);
+    }
+
+    @Override
+    public List<Double> getDoubleList(String path) {
+        return typedList(path, "getDoubleList", MemorySection::toDouble);
+    }
+
+    @Override
+    public List<Character> getCharacterList(String path) {
+        return typedList(path, "getCharacterList", MemorySection::toCharacter);
+    }
+
+    @Override
+    public List<Boolean> getBooleanList(String path) {
+        return typedList(path, "getBooleanList", MemorySection::toBoolean);
+    }
+
+    /** 仅保留 Map 项（真实 Bukkit getMapList 语义；转换失败项跳过）。 */
+    @Override
+    public List<Map<?, ?>> getMapList(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#getMapList", "getMapList(" + path + ")");
+        List<Map<?, ?>> out = new ArrayList<>();
+        Object v = get(path);
+        if (v instanceof List) {
+            for (Object o : (List<?>) v) {
+                if (o instanceof Map) {
+                    out.add((Map<?, ?>) o);
+                }
+            }
+        }
+        return out;
+    }
+
     // ================= 读：ItemStack（Slimefun/SkinsRestorer XItemStack 面） =================
 
     @Override

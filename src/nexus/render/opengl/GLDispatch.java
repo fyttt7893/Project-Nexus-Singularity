@@ -17,9 +17,12 @@ import java.util.concurrent.atomic.AtomicLong;
  *
  * 宿主判定：按 profile 依次探测 org.lwjgl.opengl.GLxxC（LWJGL3 core 面，
  * 无上下文断言）→ org.lwjgl.opengl.GLxx（LWJGL3 兼容面 / 远古宿主的
- * LWJGL2 原生面——同名同签名直连）。三链全缺（dedicated server / headless
- * harness）= 无宿主：每个方法**首次**调用记一条 WARN 降级日志后安全吞掉
- * 调用（模组存活、绝不抛出），后续同方法静默降级（计数继续累计）。
+ * LWJGL2 原生面——同名同签名直连）。R2-2 起该兜底候选若解析到自家
+ * LWJGL2 垫片（org.lwjgl.opengl.GL11/GL13/GL20，实现 LWJGL2Shim 标记）
+ * 则跳过——垫片即"宿主"会形成垫片→桥→GLDispatch→垫片的自转发死循环。
+ * 三链全缺/仅自家垫片（dedicated server / headless harness）= 无宿主：
+ * 每个方法**首次**调用记一条 WARN 降级日志后安全吞掉调用（模组存活、
+ * 绝不抛出），后续同方法静默降级（计数继续累计）。
  *
  * 转发机制：反射解析目标静态方法（按实参类型打分：基本类型/同族引用精确
  * 优先），unreflect 成 MethodHandle 后泛化 (Object[])Object 展开句柄并
@@ -121,6 +124,9 @@ public final class GLDispatch {
                 try {
                     Class<?> found = Class.forName(candidate[i], false,
                             GLDispatch.class.getClassLoader());
+                    if (LWJGL2Shim.class.isAssignableFrom(found)) {
+                        continue; // 自家 LWJGL2 垫片（R2-2）非宿主——跳过，防自转发递归
+                    }
                     return HOSTS.putIfAbsent(profile, found) == null ? found
                             : HOSTS.get(profile);
                 } catch (ClassNotFoundException noLwjgl) {

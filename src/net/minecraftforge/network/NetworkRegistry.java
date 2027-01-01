@@ -4,12 +4,38 @@ package net.minecraftforge.network;
 
 public class NetworkRegistry {
 
-    /** V9.5：JEI NetworkHandler 真实调用面。 */
+    /** V9.5：JEI NetworkHandler 真实调用面（mojmap 宿主兼容，保留不动）。 */
     public static net.minecraftforge.network.event.EventNetworkChannel newEventChannel(
             net.minecraft.resources.ResourceLocation name,
             java.util.function.Supplier<java.lang.String> networkProtocolVersion,
             java.util.function.Predicate<java.lang.String> clientAcceptedVersions,
             java.util.function.Predicate<java.lang.String> serverAcceptedVersions) {
+        return new net.minecraftforge.network.event.EventNetworkChannel();
+    }
+
+    /**
+     * V9.6 R2-5（R1-5 REQUEST #3）：Object 容忍重载——根除「mod desc 已译宿主 obf
+     * （ahg/ajh/vk/yt/akr）而内核桩签名 mojmap」的六键错配 NSME。形参按
+     * NsmeBridgeForgeNetwork.stubSignatureSpec() 的 objectParamsDesc 声明
+     * （java/lang/Object, Supplier, Predicate, Predicate -> EventNetworkChannel），
+     * name 动态接收任意命名空间 ResourceLocation 实例；实现委托内核桥
+     * NsmeBridgeForgeNetwork.newEventChannelBridge（引用方向：可动域 net/minecraftforge
+     * -> 内核域 nexus.translate.nsme，合法；反向禁止）。桥反射构造失败时同域直建
+     * 兜底——本重载绝不抛错、绝不返回 null。
+     */
+    public static net.minecraftforge.network.event.EventNetworkChannel newEventChannel(
+            Object name,
+            java.util.function.Supplier<java.lang.String> networkProtocolVersion,
+            java.util.function.Predicate<java.lang.String> clientAcceptedVersions,
+            java.util.function.Predicate<java.lang.String> serverAcceptedVersions) {
+        Object bridged = nexus.translate.nsme.NsmeBridgeForgeNetwork
+                .newEventChannelBridge(name, networkProtocolVersion,
+                        clientAcceptedVersions, serverAcceptedVersions);
+        if (bridged instanceof net.minecraftforge.network.event.EventNetworkChannel) {
+            return (net.minecraftforge.network.event.EventNetworkChannel) bridged;
+        }
+        // 桥反射构造失败（EventNetworkChannel 于 TCCL 不可达，日志已由桥落盘）：
+        // 同域直建兜底（与 mojmap 重载语义一致）——非崩溃 + 非 null 的根修承诺。
         return new net.minecraftforge.network.event.EventNetworkChannel();
     }
 

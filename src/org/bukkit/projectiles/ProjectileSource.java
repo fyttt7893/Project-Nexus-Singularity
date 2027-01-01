@@ -49,9 +49,13 @@ public class ProjectileSource extends org.bukkit.entity.LivingEntity implements 
         return false;
     }
 
+    /** R2-7：真实持久化容器（每实例稳定，NamespacedKey 键）。 */
+    private final org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer __nexus_pdc =
+            new org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer();
+
     public org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
         BehaviorProbe.record("org.bukkit.projectiles.ProjectileSource.getPersistentDataContainer", "getPersistentDataContainer()");
-        return null;
+        return __nexus_pdc;
     }
 
     public double getX() {

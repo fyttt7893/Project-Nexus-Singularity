@@ -78,8 +78,10 @@ public final class NexusKernel {
                 NexusLogger.warn("F10 asset serve failed: " + assetServeFailure);
             }
         }
-        // ---- v8 F11：Java 跨版本字节码转译就绪（boot 证据面） ----
-        NexusLogger.result("F11-TRANSPILER " + nexus.compat.JavaVersionTranspiler.describe());
+        // ---- v8 F11：Java 跨版本字节码转译就绪（boot 证据面）----
+        // R2-4 / R1-12 收尾：切换到 canonical 实现（nexus.load，NexusClassLoader
+        // 同源；nexus.compat 旧类仍在编译域，保留不动——内核域引用内核域，安全）。
+        NexusLogger.result("F11-TRANSPILER " + nexus.load.JavaVersionTranspiler.describe());
         // ---- v8 F12：OpenGL 渲染器转移（LWJGL2 影子垫片 + GLFW 反射桥/无头后端） ----
         nexus.render.opengl.OpenGLRendererBridge.install(home);
         // ---- v4 F2：冲突持久化 + F3 菜单初始化 ----
@@ -249,6 +251,8 @@ public final class NexusKernel {
         int isolatedProbed = 0;
         int recognized = 0;
         int timeout = 0;
+        // R2-4：NSME/NSFE 诊断亚族计数（R1-5 五亚族，报告维度 nsmeFamilyCounts）
+        final Map<String, Integer> nsmeFamilyCounts = new LinkedHashMap<>();
 
         // v3 生态补全：forge-like 批次声明 + 宿主生命周期等待器
         int forgeCount = 0;
@@ -406,6 +410,10 @@ public final class NexusKernel {
                 default:
                     break;
             }
+            // R2-4：NSME/NSFE 家族诊断亚族接线（parse+classify+annotate，文本前缀
+            // "SRG_MEMBER: ..." 形态 + nsmeFamilyCounts 计数；不可解析保留原始诊断）。
+            // 置于全部内容判定（F1 自动补全等）之后，不扰动既有分支。
+            diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
             entries.add(artifactEntry(a, verdict, diagnostic));
             NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
                     + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
@@ -447,6 +455,8 @@ public final class NexusKernel {
                         isolatedProbed++;
                         break;
                 }
+                // R2-4：NSME/NSFE 亚族接线（forge 批次收尾路径，同主循环）
+                diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
                 entries.add(artifactEntry(a, verdict, diagnostic));
                 NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
                         + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
@@ -507,6 +517,8 @@ public final class NexusKernel {
         summary.put("recognizedIsolated", recognized);
         summary.put("timeout", timeout);
         summary.put("unreadable", unreadable.size());
+        // R2-4：NSME/NSFE 亚族维度（R1-5 五亚族；空 map = 本轮无该家族诊断）
+        summary.put("nsmeFamilyCounts", nsmeFamilyCounts);
         results.put("summary", summary);
         results.put("artifacts", entries);
         NexusLogger.result("NEXUS-ROUND-SUMMARY: total=" + summary.get("total")
@@ -515,12 +527,62 @@ public final class NexusKernel {
                 + " probed=" + summary.get("isolatedProbed")
                 + " recognized=" + summary.get("recognizedIsolated")
                 + " timeout=" + summary.get("timeout")
-                + " unreadable=" + summary.get("unreadable"));
+                + " unreadable=" + summary.get("unreadable")
+                + (nsmeFamilyCounts.isEmpty() ? "" : " nsmeFamilyCounts=" + nsmeFamilyCounts));
         return results;
     }
 
     static nexus.translate.TranslationEngine engineRef() {
         return nexus.translate.TranslationEngine.get();
+    }
+
+    /**
+     * R2-4：NSME/NSFE 家族诊断亚族接线（R1-5 NsmeBridgeRegistry 收尾）。
+     *
+     * 流程 = parse + classify + annotate：诊断文本含 NoSuchMethodError /
+     * NoSuchFieldError 且可解析（真实 JVM 消息形态 A/B/E，见 NsmeBridgeRegistry
+     * 类注释）时，亚族短名并入诊断文本前缀（如 "SRG_MEMBER: ..."）并附
+     * annotate 的完整标注（含解析出的符号），同时累入 nsmeFamilyCounts
+     * （runProbes 报告 summary 维度 + NEXUS-ROUND-SUMMARY 行）。
+     * 不可解析（parse 返回 null）保留原始诊断不吞证据；非 NSME/NSFE 家族
+     * 诊断原样返回（零扰动）。
+     */
+    private static String annotateNsmeSubfamily(String diagnostic,
+            Map<String, Integer> nsmeFamilyCounts) {
+        if (diagnostic == null || diagnostic.isEmpty()
+                || !(diagnostic.contains("NoSuchMethodError")
+                        || diagnostic.contains("NoSuchFieldError"))) {
+            return diagnostic;
+        }
+        nexus.translate.nsme.NsmeBridgeRegistry.MissingSymbol symbol =
+                nexus.translate.nsme.NsmeBridgeRegistry.parse(diagnostic);
+        if (symbol == null) {
+            return diagnostic; // R1-5 契约：无法解析不吞证据，保留原始诊断
+        }
+        String subfamily = nsmeSubfamilyShort(
+                nexus.translate.nsme.NsmeBridgeRegistry.classify(symbol));
+        nsmeFamilyCounts.merge(subfamily, 1, Integer::sum);
+        return subfamily + ": " + diagnostic + " "
+                + nexus.translate.nsme.NsmeBridgeRegistry.annotate(diagnostic);
+    }
+
+    /** 亚族短名（R1-5 Top5 五亚族命名；与 NsmeBridgeRegistry.Namespace 一一对应）。 */
+    private static String nsmeSubfamilyShort(
+            nexus.translate.nsme.NsmeBridgeRegistry.Namespace ns) {
+        switch (ns) {
+            case FORGE_SRG_MEMBER:
+                return "SRG_MEMBER";
+            case FABRIC_INTERMEDIARY_MEMBER:
+                return "INTERMEDIARY_MEMBER";
+            case MOJMAP_MEMBER_ON_OBF_OWNER:
+                return "SIGNATURE_POLLUTION";
+            case BUKKIT_API:
+                return "BUKKIT_API";
+            case MODLIB_API:
+                return "MODLIB_API";
+            default:
+                return "UNKNOWN";
+        }
     }
 
     /** 等待宿主世界加载完成（getAllLevels 非空；超时返回——真实状态由后续调用暴露）。 */

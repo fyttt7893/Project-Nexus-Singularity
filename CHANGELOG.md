@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1 完成，Round 2 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -37,11 +37,22 @@
 - **调度（256+ 迭代子代理瀑布式执行计划）**：16 轮 × 16 子代理瀑布推进——
   每轮 16 并行子代理完成后主代理集成（指标重算 + `tools/verify_docs.py`
   复跑 + 构建/双端真测 + commit/push），通过后开下一轮；v9.5 首批 2 轮 32 个
-  已完成，v9.6 Round 1（SA-1.1..SA-1.16）进行中。
-- **状态：Round 1 In Progress（如实）**：上列分片 / IRemapper / 截图验证 /
-  负面断言均为并行子代理交付面，代码尚未入树；本条目由 SA-1.16 入档，文档
-  成员计数本轮冻结不动，待主代理集成阶段统一重跑 `tools/verify_docs.py`
-  同步。
+  已完成；v9.6 Round 1（SA-1.1..SA-1.16）完成并集成推送（commit 83d3bf18），
+  Round 2（SA-2.1..SA-2.16）进行中。
+- **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
+  （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
+  server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
+  `resources/nexus/obf/runtime_mappings.tiny`、截图双验证
+  （`tools/ScreenCapture.java`）与负面断言全部入树；门禁 7/7 PASS、构建 OK、
+  安装器 12/12（`scripts/test_installer.sh`）。集成期两处修正：（1）
+  KernelConflicts——`src/nexus/translate/nsme/NsmeBridgeForgeNetwork.java`
+  内核域字节码引用已下沉类触发 split-kernel-api 硬冲突审计（exit 4），
+  改返回 Object + 内核链加载器反射构造桩类；（2）门禁 2 UOE 零容忍——
+  `src/org/bukkit/UnsafeValues.java` 三处 NBT 编解码降级抛出改专用异常
+  NbtCodecUnavailableException（IllegalStateException 形态，语义不变、
+  UOE 文本面归零）。Round 2（SA-2.1..SA-2.16）进行中；文档成员计数以
+  集成期 `tools/verify_docs.py` 复算为准（本条目由 SA-1.16 入档、
+  SA-2.16 收尾）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

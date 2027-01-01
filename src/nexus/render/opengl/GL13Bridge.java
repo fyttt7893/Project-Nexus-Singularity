@@ -44,4 +44,12 @@ public final class GL13Bridge {
         GLDispatch.call(GLDispatch.PROFILE_GL13, "glCompressedTexImage2D", target, level,
                 internalformat, width, height, border, imageSize, data);
     }
+
+    /** R2-2 扩面：压缩纹理子区更新（HD 材质包动态图块路径）。 */
+    public static void glCompressedTexSubImage2D(int target, int level, int xoffset, int yoffset,
+                                                 int width, int height, int format,
+                                                 int imageSize, ByteBuffer data) {
+        GLDispatch.call(GLDispatch.PROFILE_GL13, "glCompressedTexSubImage2D", target, level,
+                xoffset, yoffset, width, height, format, imageSize, data);
+    }
 }

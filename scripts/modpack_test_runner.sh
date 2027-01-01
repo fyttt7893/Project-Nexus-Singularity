@@ -1,29 +1,32 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v9 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 并发槽位）。
+# modpack_test_runner.sh v9.6 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v9.6 变更（R2-13，SA-2.13）—— --verify-cmd 验证入口接线（R1-14 REQUEST 落地）：
+#   * --verify-cmd "<template>"：每槽位替换占位符后 shell 执行；退出码 0=FUNCTIONAL
+#     非 0=FAILED。占位符：{JAR} {MODDIR} {HOST} {IDX}（另 {SLOT} {JAVA} {NEXUS_HOME}
+#     {LOADER} {LOADER_CP}）；template 无任何占位符时按 R1-14 旧接口把 jar 以 %q 引用
+#     追加为最后一个参数。缺省 template = nexus 内核单模组探测最小命令（JVM 参数
+#     逐字提取自 master_test_runner_v8.sh [8/8] / dual_end_test_runner.sh [2]）：
+#       {JAVA} -Dnexus.side=client -Dnexus.home='{NEXUS_HOME}' -cp '{LOADER_CP}' \
+#         nexus.load.ClientHarness '{JAR}'
+#   * --limit N（只跑前 N 槽）/ --wave W（只跑第 W 波；组合时先 wave 再 limit）/
+#     --slot-timeout S（单槽位秒数，默认 300，0=不限；挂死自动 TERM→KILL→rc124）。
+#   * 失败归纳：gate literals 契约 scripts/gate_literals.txt（SA-2.11 落地后自动接管）；
+#     不存在则内置 grep -F 字面量 VerifyError / APPLICATION_ERROR / Exception；
+#     failed_summary.txt 增加 per-slot 失败明细（rc + 首个命中字面量行）+ 退出码统计。
+#   * 真实模式 -j>1 本轮为串行实现（-j 仅用于 wave/seat 排布与摘要）；并发见 REQUESTS。
+#   * 真实模式存在失败槽位 → 脚本 exit 1；dry-run 语义不变（恒占位、0 JVM、rc=0）。
 # v9 变更（R1-14，SA-1.14）：
-#   * 新增 --dry-run：只做清单准备与槽位规划，绝不启动任何 JVM。
-#   * 分卷合并解包：mods.7z.001..NNN → cat 合并（或 7z x 原生分卷）→ 解包到
-#     /tmp/nexus_modpack/<stamp>/extracted/（绝不解到仓库内）。
-#   * 解包器自动探测：7z > 7za > 7zr > p7zip > python3 py7zr > 无（降级模式）。
-#     无任何解包器时打印清晰降级说明，要求 --mods-dir <已解包目录> 或安装 py7zr/p7zip。
-#   * --mods-dir <path>：已解包 mods 目录模式（跳过 7z 分卷解包）。
-#   * 槽位规划：-j <N> 并发（默认 4）；每槽位 = 1 个模组 jar 加载验证单元。
-#     验证入口由主代理后续提供（--verify-cmd）；本轮默认占位命令
-#     `echo "[MODPACK-SLOT] <jar> queued"`（不启动 JVM）。
-#   * FAILED 归纳：收集槽位输出，grep VerifyError/APPLICATION_ERROR/Exception，top-N 摘要。
-#   * 幂等与清理：每次运行输出到新时间戳目录 /tmp/nexus_modpack/<stamp>/；
-#     --clean 清理历史目录（--keep N 保留最近 N 个，默认 5，0=全清）。
-#   * 兼容旧接口：`bash scripts/modpack_test_runner.sh [hostVersion]` 位置参数继续有效；
-#     旧的 Modrinth fetch + 真实服务端 boot 流程完整保留于 --legacy-fetch（真实测试由主代理统一调度）。
+#   * --dry-run / 分卷 7z 解包（7z>7za>7zr>p7zip>py7zr>降级）/ --mods-dir / 槽位计划
+#     slots.csv / sha8 去重 / 幂等时间戳目录 + flock / --legacy-fetch 旧接口保留。
 #
 # 用法：
-#   bash scripts/modpack_test_runner.sh --dry-run                       # 分卷探测 + 解包 + 清单 + 槽位计划（无 JVM）
-#   bash scripts/modpack_test_runner.sh --dry-run --mods-dir <dir>      # 已解包 mods 目录模式
-#   bash scripts/modpack_test_runner.sh --dry-run -j 8 --top 20          # 并发/摘要参数
-#   bash scripts/modpack_test_runner.sh --verify-cmd '<验证入口> <args>' # 真实模式（主代理调度时使用）
-#   bash scripts/modpack_test_runner.sh --clean --keep 2                 # 清理 /tmp/nexus_modpack 历史目录
-#   bash scripts/modpack_test_runner.sh --legacy-fetch 1.20.1            # 旧 v8 fetch+boot 流程（真实测试）
+#   bash scripts/modpack_test_runner.sh --dry-run                         # 全量占位排队（0 JVM）
+#   bash scripts/modpack_test_runner.sh --dry-run --wave 2 --limit 3     # 选择过滤预览
+#   bash scripts/modpack_test_runner.sh -j 1 --limit 2                    # 真跑前 2 槽（缺省 ClientHarness）
+#   bash scripts/modpack_test_runner.sh --verify-cmd '<template>' 1.20.1 # template 见占位符表
+#   bash scripts/modpack_test_runner.sh --clean --keep 2                  # 清理 /tmp/nexus_modpack 历史目录
+#   bash scripts/modpack_test_runner.sh --legacy-fetch 1.20.1             # 旧 v8 fetch+boot 流程（真实测试）
 #
 # 测试钩子（仅用于验证降级路径）：MODPACK_RUNNER_NO_PY7ZR=1 视为 py7zr 不存在。
 set -uo pipefail
@@ -46,6 +49,19 @@ KEEP_MERGED=0
 HOST="1.20.1"          # 旧接口：位置参数 hostVersion
 VOL_COUNT=0            # --mods-dir 模式下 find_volumes 不执行，保持 0
 VOL_DIR=""
+LIMIT=0                # --limit N：只执行前 N 个选中槽位（0=不限）
+WAVE_ONLY=0            # --wave W：只执行第 W 波（0=不限；wave 基于全量清单的 -j 排布）
+SLOT_TIMEOUT=300       # --slot-timeout S：单槽位验证命令秒数（0=不限；超时 TERM→KILL→124）
+JAVABIN=""             # {JAVA} 占位符（JDK env → /home/z/my-project/tools/jdk21 → /home/z/my-project/jdk21）
+NEXUS_HOME=""         # {NEXUS_HOME} 仓库根（dist/nexus-loader.jar 与 dist/lib/ 所在）
+LOADER_JAR=""         # {LOADER} dist/nexus-loader.jar
+HARNESS_CP=""          # {LOADER_CP} loader + dist/lib/*.jar 显式枚举
+SELECTED_IDX=()        # 选中的槽位下标（0 起始；--wave/--limit 过滤结果）
+GATE_LITERALS=()       # 失败归纳字面量（gate_literals 契约或内置）
+FAILED_COUNT=0
+EXECUTED_COUNT=0
+# 缺省验证入口（逐字提取自 master_test_runner_v8.sh [8/8]；详见下方「验证入口」节）
+DEFAULT_VERIFY_TEMPLATE="{JAVA} -Dnexus.side=client -Dnexus.home='{NEXUS_HOME}' -cp '{LOADER_CP}' nexus.load.ClientHarness '{JAR}'"
 
 STAMP=""
 STAMPDIR=""
@@ -62,7 +78,7 @@ err()   { printf '[ERROR] %s\n' "$*" >&2; }
 die()   { err "$*"; exit 1; }
 
 usage() {
-  sed -n '2,28p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,40p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 # ---------------------------------------------------------------- 参数解析
@@ -77,6 +93,9 @@ parse_args() {
       --keep)        [ $# -ge 2 ] || die "--keep 需要参数"; KEEP="$2"; shift ;;
       --out)         [ $# -ge 2 ] || die "--out 需要参数"; WORKBASE="$2"; shift ;;
       --verify-cmd)  [ $# -ge 2 ] || die "--verify-cmd 需要参数"; VERIFY_CMD="$2"; shift ;;
+      --limit)      [ $# -ge 2 ] || die "--limit 需要参数"; LIMIT="$2"; shift ;;
+      --wave)       [ $# -ge 2 ] || die "--wave 需要参数"; WAVE_ONLY="$2"; shift ;;
+      --slot-timeout) [ $# -ge 2 ] || die "--slot-timeout 需要参数"; SLOT_TIMEOUT="$2"; shift ;;
       --keep-merged)  KEEP_MERGED=1 ;;
       --no-nested)   NESTED_PACKS=0 ;;
       --legacy-fetch) LEGACY_FETCH=1 ;;
@@ -91,6 +110,9 @@ parse_args() {
   [[ "$JOBS"  =~ ^[1-9][0-9]*$ ]] || die "-j 必须为正整数（当前: $JOBS）"
   [[ "$TOPN"  =~ ^[0-9]+$ ]]      || die "--top 必须为非负整数（当前: $TOPN）"
   [[ "$KEEP"  =~ ^[0-9]+$ ]]      || die "--keep 必须为非负整数（当前: $KEEP）"
+  [[ "$LIMIT" =~ ^[0-9]+$ ]]      || die "--limit 必须为非负整数（当前: $LIMIT）"
+  [[ "$WAVE_ONLY" =~ ^[0-9]+$ ]]  || die "--wave 必须为非负整数（当前: $WAVE_ONLY）"
+  [[ "$SLOT_TIMEOUT" =~ ^[0-9]+$ ]] || die "--slot-timeout 必须为非负整数（当前: $SLOT_TIMEOUT）"
 }
 
 # ---------------------------------------------------------------- 解包器探测
@@ -358,6 +380,103 @@ PY
 
 human_size() { numfmt --to=iec --suffix=B "$1" 2>/dev/null || echo "${1}B"; }
 
+# ---------------------------------------------------------------- 验证入口（--verify-cmd）
+# 占位符（template 内逐字替换后经 shell 执行）
+#   {JAR} / {MODDIR}   槽位模组 jar 绝对路径 / 其所在目录（路径可含空格 → template 须自带引号，
+#                      缺省 template 已用单引号包裹）
+#   {HOST} / {IDX}     宿主版本（位置参数 hostVersion，缺省 1.20.1）/ 槽位序号（1 起始）
+#   {SLOT}             槽位 ID（SLOT-0001 形态）
+#   {JAVA}             JDK java 二进制（JDK env → /home/z/my-project/tools/jdk21 → /home/z/my-project/jdk21）
+#   {NEXUS_HOME}       仓库根（dist/nexus-loader.jar + dist/lib/ 所在）
+#   {LOADER}           $NEXUS_HOME/dist/nexus-loader.jar
+#   {LOADER_CP}        $LOADER + dist/lib/*.jar 显式枚举（master_v8 [8/8] Round 1 教训：
+#                      引号内 glob 不展开 → gson NCDFE，必须逐个枚举）
+# 退出码契约：0=FUNCTIONAL，非 0=FAILED（超时统一记 124，timeout(1) 惯例）。
+# R1-14 旧接口兼容：template 不含任何占位符 → jar 以 %q 引用追加为最后一个参数。
+detect_java() {
+  JAVABIN=""
+  local cand
+  for cand in "${JDK:-}" /home/z/my-project/tools/jdk21 /home/z/my-project/jdk21; do
+    if [ -n "$cand" ] && [ -x "$cand/bin/java" ]; then JAVABIN="$cand/bin/java"; return 0; fi
+  done
+  return 1
+}
+
+build_loader_paths() {
+  NEXUS_HOME="$(pwd)"
+  LOADER_JAR="$NEXUS_HOME/dist/nexus-loader.jar"
+  HARNESS_CP="$LOADER_JAR"
+  local j
+  for j in "$NEXUS_HOME"/dist/lib/*.jar; do HARNESS_CP="$HARNESS_CP:$j"; done
+}
+
+prepare_real_mode() {
+  build_loader_paths
+  local need_java=0 need_loader=0
+  if [ -z "$VERIFY_CMD" ]; then
+    need_java=1; need_loader=1
+  else
+    case "$VERIFY_CMD" in *'{JAVA}'*) need_java=1 ;; esac
+    case "$VERIFY_CMD" in *'{LOADER}'*|*'{LOADER_CP}'*) need_loader=1 ;; esac
+  fi
+  if [ "$need_java" -eq 1 ]; then
+    detect_java || die "真实模式需要 JDK（JDK env / /home/z/my-project/tools/jdk21 / /home/z/my-project/jdk21）"
+    log "JDK: $JAVABIN"
+  fi
+  if [ "$need_loader" -eq 1 ]; then
+    [ -f "$LOADER_JAR" ] || die "缺省验证入口依赖 $LOADER_JAR 不存在（先 build，或以 --verify-cmd 提供替代入口）"
+    log "loader: $LOADER_JAR ($(stat -c%s "$LOADER_JAR") 字节) + dist/lib/*.jar ×$(find "$NEXUS_HOME/dist/lib" -maxdepth 1 -name '*.jar' | wc -l)"
+  fi
+}
+
+render_verify_cmd() {  # $1=slot id  $2=idx(1 起始)  $3=jar → stdout 完整命令行
+  local id="$1" idx="$2" jar="$3"
+  local tpl="${VERIFY_CMD:-$DEFAULT_VERIFY_TEMPLATE}"
+  local ph has_ph=0
+  for ph in '{JAR}' '{MODDIR}' '{HOST}' '{IDX}' '{SLOT}' '{JAVA}' '{NEXUS_HOME}' '{LOADER}' '{LOADER_CP}'; do
+    case "$tpl" in *"$ph"*) has_ph=1; break ;; esac
+  done
+  if [ "$has_ph" -eq 0 ]; then
+    local qjar; printf -v qjar '%q' "$jar"
+    printf '%s %s\n' "$tpl" "$qjar"
+    return 0
+  fi
+  local cmd="$tpl"
+  cmd="${cmd//'{JAR}'/$jar}"
+  cmd="${cmd//'{MODDIR}'/$(dirname "$jar")}"
+  cmd="${cmd//'{HOST}'/$HOST}"
+  cmd="${cmd//'{IDX}'/$idx}"
+  cmd="${cmd//'{SLOT}'/$id}"
+  cmd="${cmd//'{JAVA}'/$JAVABIN}"
+  cmd="${cmd//'{NEXUS_HOME}'/$NEXUS_HOME}"
+  cmd="${cmd//'{LOADER}'/$LOADER_JAR}"
+  cmd="${cmd//'{LOADER_CP}'/$HARNESS_CP}"
+  printf '%s\n' "$cmd"
+}
+
+# 失败字面量契约：SA-2.11 的 scripts/gate_literals.* 落地后自动接管。
+# 当前探测 scripts/gate_literals.txt（每行一条字面量，# 注释与空行忽略）；
+# 不存在 → 内置 grep -F 字面量（任务规约：VerifyError / APPLICATION_ERROR / Exception）。
+load_gate_literals() {
+  GATE_LITERALS=(VerifyError APPLICATION_ERROR Exception)
+  local f="scripts/gate_literals.txt" line
+  if [ -f "$f" ]; then
+    local -a parsed=()
+    while IFS= read -r line; do
+      line="${line%%#*}"
+      line="${line#"${line%%[![:space:]]*}"}"
+      line="${line%"${line##*[![:space:]]}"}"
+      [ -n "$line" ] && parsed+=("$line")
+    done < "$f"
+    if [ "${#parsed[@]}" -gt 0 ]; then
+      GATE_LITERALS=("${parsed[@]}")
+      log "gate literals: 采用 $f（${#GATE_LITERALS[@]} 条）"
+      return 0
+    fi
+  fi
+  log "gate literals: scripts/gate_literals.txt 未落地（SA-2.11 契约），使用内置 grep -F: ${GATE_LITERALS[*]}"
+}
+
 # ---------------------------------------------------------------- 槽位规划
 # 读取 MANIFEST_ROWS → SLOTS 数组（并行结构），并写 slots.csv + 打印计划表
 plan_slots() {
@@ -397,38 +516,129 @@ plan_slots() {
   }
 }
 
-# ---------------------------------------------------------------- 槽位执行
-# dry-run 或未提供 --verify-cmd：仅占位命令（echo 排队行，不启动任何 JVM）
-run_slot() {
-  local id="$1" jar="$2"
-  local out="$SLOTS_DIR/${id}.out"
-  if [ "$DRY_RUN" -eq 1 ] || [ -z "$VERIFY_CMD" ]; then
-    printf '[MODPACK-SLOT] %s queued\n' "$jar" > "$out"
-  else
-    # shellcheck disable=SC2086
-    $VERIFY_CMD "$jar" > "$out" 2>&1
+# ---------------------------------------------------------------- 槽位选择（--wave/--limit）
+# 基于全量清单的原编号选择：wave=(idx/JOBS)+1 不因选择而重排（可复现可对账）
+is_selected() {  # $1 = 0 起始槽位下标
+  local x
+  for x in ${SELECTED_IDX[@]+"${SELECTED_IDX[@]}"}; do
+    [ "$x" -eq "$1" ] && return 0
+  done
+  return 1
+}
+
+wave_has_selected() {  # $1..$2 = 1 起始槽位号闭区间
+  local s
+  for (( s = $1; s <= $2; s++ )); do
+    is_selected $((s - 1)) && return 0
+  done
+  return 1
+}
+
+slot_jar() { printf '%s' "${SLOTS[$1]}" | cut -d, -f6; }
+
+slot_name_by_id() {  # SLOT-0001 → manifest 名（失败明细用）
+  local n=$(( 10#"$(basename "$1" .rc | sed 's/^SLOT-//')" ))
+  if [ "$n" -ge 1 ] && [ "$n" -le "$SLOT_COUNT" ]; then
+    printf '%s' "${SLOTS[$((n - 1))]}" | cut -d, -f1
   fi
-  printf '%s\n' "$?" > "$SLOTS_DIR/${id}.rc"
+}
+
+select_slots() {
+  SELECTED_IDX=()
+  local idx w n=0
+  for idx in "${!SLOTS[@]}"; do
+    if [ "$WAVE_ONLY" -gt 0 ]; then
+      w=$(( idx / JOBS + 1 ))
+      [ "$w" -eq "$WAVE_ONLY" ] || continue
+    fi
+    SELECTED_IDX+=("$idx")
+    n=$((n + 1))
+    [ "$LIMIT" -gt 0 ] && [ "$n" -ge "$LIMIT" ] && break
+  done
+  if [ "$WAVE_ONLY" -gt 0 ] || [ "$LIMIT" -gt 0 ]; then
+    local desc=""
+    [ "$WAVE_ONLY" -gt 0 ] && desc="--wave $WAVE_ONLY"
+    [ "$LIMIT" -gt 0 ] && desc="${desc:+$desc }--limit $LIMIT"
+    if [ "${#SELECTED_IDX[@]}" -gt 0 ]; then
+      local first="${SELECTED_IDX[0]}" last="${SELECTED_IDX[${#SELECTED_IDX[@]}-1]}" range
+      printf -v range 'SLOT-%04d..SLOT-%04d' "$((first + 1))" "$((last + 1))"
+      log "选择过滤（$desc）: 选中 ${#SELECTED_IDX[@]}/$SLOT_COUNT 槽位（原编号 $range）"
+    else
+      warn "选择过滤（$desc）: 0 个槽位命中（wave 超出总波数?）"
+    fi
+  fi
+}
+
+# ---------------------------------------------------------------- 槽位执行
+# dry-run ⇒ 占位 echo（绝不启动任何 JVM）；真实模式 ⇒ render_verify_cmd 后 shell 执行
+run_slot() {
+  local id="$1" jar="$2" idx="$3"
+  local out="$SLOTS_DIR/${id}.out"
+  if [ "$DRY_RUN" -eq 1 ]; then
+    printf '[MODPACK-SLOT] %s queued\n' "$jar" > "$out"
+    printf '0\n' > "$SLOTS_DIR/${id}.rc"
+    return 0
+  fi
+  # cwd=槽位工作目录：ClientHarness 把 client-harness-report.json / nexus-loader.log
+  # 写到进程 cwd（master_v8 [8/8] `cd "$RDIR/client" &&` 同构，避免污染仓库根）
+  local wd="$SLOTS_DIR/${id}.wd"
+  mkdir -p "$wd"
+  local cmd rc=0 t0=$SECONDS
+  cmd="$(render_verify_cmd "$id" "$idx" "$jar")"
+  printf '%s\n' "$cmd" > "$SLOTS_DIR/${id}.cmd"
+  if [ "$SLOT_TIMEOUT" -gt 0 ]; then
+    # timeout 以独立子进程组整体收尸（master_v8 GUI 槽位 -k 同款语义）：挂死 JVM 由 TERM
+    # →(15s)→ KILL 组杀终止；超时 rc=124（timeout(1) 惯例）。前台串行，无孤儿/锁泄漏。
+    ( cd "$wd" && exec timeout -k 15 "$SLOT_TIMEOUT" bash -c "$cmd" ) > "$out" 2>&1 || rc=$?
+  else
+    ( cd "$wd" && exec bash -c "$cmd" ) > "$out" 2>&1 || rc=$?
+  fi
+  case "$rc" in 143|137|134|132) rc=124 ;; esac   # 被信号终止 → 统一记 124
+  printf '%s\n' "$rc" > "$SLOTS_DIR/${id}.rc"
+  local dur=$((SECONDS - t0))
+  if [ "$rc" -eq 0 ]; then
+    log "$id FUNCTIONAL (rc=0, ${dur}s): $(basename "$jar")"
+  else
+    warn "$id FAILED (rc=$rc, ${dur}s): $(basename "$jar")"
+  fi
 }
 
 execute_slots() {
   [ "$SLOT_COUNT" -gt 0 ] || { log "无槽位可执行"; return 0; }
-  local i=1 w=1 end s total_waves
-  total_waves=$(( (SLOT_COUNT + JOBS - 1) / JOBS ))
-  while [ "$i" -le "$SLOT_COUNT" ]; do
-    end=$(( i + JOBS - 1 ))
-    [ "$end" -gt "$SLOT_COUNT" ] && end=$SLOT_COUNT
-    if [ "$DRY_RUN" -eq 1 ]; then
-      log "wave $w/$total_waves: 占位排队 slot#$i..#$end（dry-run, 无 JVM）"
-    else
-      log "wave $w/$total_waves: 执行 slot#$i..#$end（verify-cmd: ${VERIFY_CMD:-<placeholder>}）"
-    fi
-    for (( s = i; s <= end; s++ )); do
-      ( run_slot "$(printf 'SLOT-%04d' "$s")" "$(printf '%s' "${SLOTS[$((s-1))]}" | cut -d, -f6)" ) &
+  local n_sel=${#SELECTED_IDX[@]}
+  [ "$n_sel" -gt 0 ] || { log "选择过滤（--wave/--limit）后无槽位可执行"; return 0; }
+  local total_waves=$(( (SLOT_COUNT + JOBS - 1) / JOBS ))
+  if [ "$DRY_RUN" -eq 1 ]; then
+    # dry-run：占位排队（R1-14 相同 wave 结构；仅选中槽位落盘排队行）
+    local i=1 w=1 end s
+    while [ "$i" -le "$SLOT_COUNT" ]; do
+      end=$(( i + JOBS - 1 ))
+      [ "$end" -gt "$SLOT_COUNT" ] && end=$SLOT_COUNT
+      if wave_has_selected "$i" "$end"; then
+        log "wave $w/$total_waves: 占位排队 slot#$i..#$end（dry-run, 无 JVM）"
+      fi
+      for (( s = i; s <= end; s++ )); do
+        is_selected $((s - 1)) || continue
+        ( run_slot "$(printf 'SLOT-%04d' "$s")" "$(slot_jar $((s - 1)))" "$s" ) &
+      done
+      wait
+      i=$(( end + 1 )); w=$(( w + 1 ))
     done
-    wait
-    i=$(( end + 1 )); w=$(( w + 1 ))
-  done
+  else
+    # 真实模式：本轮串行实现（-j 仅用于 wave/seat 排布与摘要；并发实现见 REQUESTS）
+    if [ "$JOBS" -gt 1 ]; then
+      warn "真实模式为串行实现：-j $JOBS 仅影响 wave/seat 排布与摘要，不并行启动 JVM（并发实现见 REQUESTS）"
+    fi
+    local idx w prev_w=0
+    for idx in "${SELECTED_IDX[@]}"; do
+      w=$(( idx / JOBS + 1 ))
+      if [ "$w" -ne "$prev_w" ]; then
+        log "wave $w/$total_waves: 串行执行选中槽位（共 $n_sel 个）"
+        prev_w=$w
+      fi
+      run_slot "$(printf 'SLOT-%04d' $((idx + 1)))" "$(slot_jar "$idx")" "$((idx + 1))"
+    done
+  fi
   # dry-run：把每槽位占位输出回显（即规定的 `echo "[MODPACK-SLOT] <jar> queued"`）
   if [ "$DRY_RUN" -eq 1 ]; then
     cat "$SLOTS_DIR"/SLOT-*.out 2>/dev/null
@@ -436,21 +646,47 @@ execute_slots() {
 }
 
 # ---------------------------------------------------------------- FAILED 归纳
+# 每槽位输出 grep gate 字面量（SA-2.11 gate_literals 契约优先；未落地 → 内置 grep -F）
 summarize_failures() {
+  load_gate_literals
   local out="$SUMMARY_DIR/failed_summary.txt"
   mkdir -p "$SUMMARY_DIR"
-  local failed=0
-  if compgen -G "$SLOTS_DIR/SLOT-*.rc" > /dev/null; then
-    failed=$(( $(cat "$SLOTS_DIR"/SLOT-*.rc | awk '$1!=0{n++} END{print n+0}') ))
-  fi
+  local -a gargs=() rc_files=()
+  local lit f
+  for lit in "${GATE_LITERALS[@]}"; do gargs+=(-e "$lit"); done
+  for f in "$SLOTS_DIR"/SLOT-*.rc; do [ -f "$f" ] && rc_files+=("$f"); done
+  local failed=0 total=0 rcv id first_hit
+  for f in ${rc_files[@]+"${rc_files[@]}"}; do
+    total=$((total + 1))
+    rcv="$(cat "$f" 2>/dev/null)"
+    [ "$rcv" != "0" ] && failed=$((failed + 1))
+  done
   {
-    printf '=== FAILED 归纳 (top %d) | 槽位失败 %d/%d ===\n' "$TOPN" "$failed" "$SLOT_COUNT"
+    printf '=== FAILED 归纳 (top %d) | 槽位失败 %d/%d | literals: %s ===\n' \
+      "$TOPN" "$failed" "$total" "${GATE_LITERALS[*]}"
+    if [ "$failed" -gt 0 ]; then
+      printf -- '--- per-slot 失败明细 ---\n'
+      for f in ${rc_files[@]+"${rc_files[@]}"}; do
+        rcv="$(cat "$f" 2>/dev/null)"
+        [ "$rcv" = "0" ] && continue
+        id="$(basename "$f" .rc)"
+        first_hit="$(grep -hm1 -F "${gargs[@]}" "$SLOTS_DIR/${id}.out" 2>/dev/null | head -n 1 | cut -c1-160 | tr -d '\r')"
+        printf '%s rc=%s  %s\n     first-hit: %s\n' \
+          "$id" "$rcv" "$(slot_name_by_id "$id")" "${first_hit:-<无字面量命中，见 .out 全文>}"
+      done
+    fi
     if compgen -G "$SLOTS_DIR/SLOT-*.out" > /dev/null; then
-      grep -hE 'VerifyError|APPLICATION_ERROR|Exception' "$SLOTS_DIR"/SLOT-*.out 2>/dev/null \
+      printf -- '--- 字面量命中 top %d（跨槽位汇总） ---\n' "$TOPN"
+      grep -hF "${gargs[@]}" "$SLOTS_DIR"/SLOT-*.out 2>/dev/null \
         | sed 's/^[[:space:]]*//' | cut -c1-200 | LC_ALL=C sort | uniq -c | sort -rn | head -n "$TOPN"
+      printf -- '--- 退出码统计 ---\n'
+      for f in ${rc_files[@]+"${rc_files[@]}"}; do cat "$f"; done \
+        | LC_ALL=C sort | uniq -c | awk '{printf "  rc=%s ×%d\n", $2, $1}'
     fi
   } > "$out"
   cat "$out"
+  EXECUTED_COUNT=$total
+  FAILED_COUNT=$failed
   [ "$failed" -eq 0 ] || warn "有 $failed 个槽位退出码非 0（详见 $out）"
 }
 
@@ -630,7 +866,7 @@ PY
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v9 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v9.6 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
 
@@ -693,19 +929,22 @@ main() {
     exit 2
   fi
 
-  # ---- 槽位规划 + 计划表
+  # ---- 槽位规划 + 计划表 + 选择过滤
   plan_slots
+  select_slots
 
-  # ---- 槽位执行（dry-run ⇒ 占位命令 echo，绝不启动 JVM）
+  # ---- 模式说明 + 前置检查（dry-run ⇒ 占位命令 echo，绝不启动 JVM）
   if [ "$DRY_RUN" -eq 1 ]; then
     [ -n "$VERIFY_CMD" ] && warn "dry-run 忽略 --verify-cmd（占位命令仅打印排队行，不启动任何 JVM）"
     log "dry-run: 槽位仅占位排队（echo），不启动任何 JVM"
   else
-    if [ -z "$VERIFY_CMD" ]; then
-      warn "未提供 --verify-cmd（主代理验证入口）：槽位以占位命令排队，不启动任何 JVM"
+    prepare_real_mode
+    if [ -n "$VERIFY_CMD" ]; then
+      log "真实模式: 每槽位执行 template: $VERIFY_CMD"
     else
-      log "真实模式: 每槽位调用验证入口: $VERIFY_CMD <jar>"
+      log "真实模式: 缺省验证入口（nexus 内核单模组探测 ClientHarness，参数逐字取自 master_v8 [8/8]）"
     fi
+    log "单槽位超时 ${SLOT_TIMEOUT}s（--slot-timeout 可调，0=不限）"
   fi
   execute_slots
 
@@ -721,10 +960,24 @@ main() {
       "$( [ $volume_ok -eq 1 ] && echo extracted || echo not-extracted )" "${MODS_DIR:-none}"
     printf 'manifest_entries=%d duplicates=%d slots=%d waves=%d\n' \
       "${#MANIFEST_ROWS[@]}" "${#DUP_ROWS[@]}" "$SLOT_COUNT" "$(( (SLOT_COUNT + JOBS - 1) / JOBS ))"
+    if [ "$DRY_RUN" -eq 1 ]; then
+      printf 'dry_run_jvm_started=0（本轮基础设施建设；真实测试由主代理统一调度）\n'
+    else
+      printf 'selected=%d/%d (limit=%s wave=%s) executed=%d functional=%d failed=%d\n' \
+        "${#SELECTED_IDX[@]}" "$SLOT_COUNT" "$LIMIT" "$WAVE_ONLY" \
+        "$EXECUTED_COUNT" "$(( EXECUTED_COUNT - FAILED_COUNT ))" "$FAILED_COUNT"
+      printf 'verify=%s\n' "${VERIFY_CMD:-<default: nexus.load.ClientHarness 单模组探测>}"
+      printf 'jvm_slots=%d serial=1(-j %d 仅排布) slot_timeout=%ss\n' \
+        "$EXECUTED_COUNT" "$JOBS" "$SLOT_TIMEOUT"
+    fi
     printf 'stamp_dir=%s\n' "$STAMPDIR"
-    printf 'dry_run_jvm_started=0（本轮基础设施建设；真实测试由主代理统一调度）\n'
   } | tee "$STAMPDIR/summary.txt"
   log "完成: 结果目录 $STAMPDIR（LATEST 指针已更新）"
+  # V9.2 红线 5 同构：真实模式存在失败槽位 → 非零退出（dry-run 保持恒 0 占位语义）
+  if [ "$DRY_RUN" -eq 0 ] && [ "$FAILED_COUNT" -gt 0 ]; then
+    warn "真实模式存在 $FAILED_COUNT 个失败槽位 → exit 1（详见 $SUMMARY_DIR/failed_summary.txt）"
+    exit 1
+  fi
 }
 
 # ---------------------------------------------------------------- 入口

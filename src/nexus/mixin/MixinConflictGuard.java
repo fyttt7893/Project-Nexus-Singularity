@@ -50,6 +50,12 @@ import nexus.core.NexusLogger;
  *     -Dnexus.mixin.conflict=auto（默认）按内建优先 > priority > 登记序保留
  *     首方并持久化禁用败方；strict 直接抛 MixinConflictException（列出双方
  *     与目标，用户接管 fail-fast）；user 移交交互/菜单决策。
+ *  5. R2-10 会话内执行面 + 重装场景清理：analyze() 首先对账持久化禁用表
+ *     （pruneStaleDisables：mod 已不在当前扫描的配置级禁用即清除；目标级
+ *     决策的对手方全部离场时经 isDisabled 精化判定自动解禁唯一幸存者），
+ *     并暴露 isDisabledConfig(configName)（配置插件/注册钩子按配置名单查）
+ *     ——MixinSupport/NexusMixinService 侧接线见 progress/round_2_agent_10.md
+ *     REQUESTS（SA-2.1 领地）。
  *
  * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
  * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
@@ -149,6 +155,10 @@ public final class MixinConflictGuard {
     private static volatile int lastCoExistTargets;
     private static volatile int lastMethodLevelConflicts;
     private static volatile int lastOpaqueConflicts;
+    /** R2-10：上次对账清除的陈旧配置级禁用条数（重装/卸载场景；报告面）。 */
+    private static volatile int lastStaleDisabledPruned;
+    /** R2-10：上次对账发现但暂无删除 API 可清除的陈旧目标级决策条数。 */
+    private static volatile int lastStaleTargetDecisions;
 
     private MixinConflictGuard() {
     }
@@ -184,6 +194,158 @@ public final class MixinConflictGuard {
             NexusLogger.warn("MixinConflictGuard: cannot read " + jar.getFileName() + ": "
                     + t.getClass().getSimpleName() + ": " + t.getMessage());
         }
+    }
+
+    /**
+     * 配置入矩阵（parseConfig 与 R2-10 selfTest 合成注册共用登记面；幂等性由
+     * 调用方保证——parseConfig 按 jar 内唯一配置名登记，selfTest 用全新合成名）。
+     */
+    static void register(MixinConfig cfg) {
+        BY_NAME.put(cfg.configName, cfg);
+        for (String t : cfg.targets) {
+            MATRIX.computeIfAbsent(t, k -> new ArrayList<>()).add(cfg);
+        }
+    }
+
+    /**
+     * R2-10 自检专用：清空矩阵/登记表/禁用缓存（纯 JVM selfTest 隔离生产状态；
+     * 生产路径禁用——矩阵只能由 collect() 从真实 mod jar 构建）。
+     */
+    static void resetMatrixForSelfTest() {
+        MATRIX.clear();
+        BY_NAME.clear();
+        DISABLED_CACHE.clear();
+        matrixBuilt = false;
+        lastCoExistTargets = 0;
+        lastMethodLevelConflicts = 0;
+        lastOpaqueConflicts = 0;
+    }
+
+    /**
+     * 当前扫描在册的全部 modId（目标级决策精化判定的在场依据）。
+     * BY_NAME 按配置名键可能被同名配置遮蔽（后注册覆盖），故并入 MATRIX 侧
+     * 全量并集——"在当前扫描"以任一登记面出现为准。
+     */
+    private static Set<String> registeredModIds() {
+        Set<String> out = new TreeSet<>();
+        for (MixinConfig c : BY_NAME.values()) {
+            out.add(c.modId);
+        }
+        for (List<MixinConfig> cs : MATRIX.values()) {
+            for (MixinConfig c : cs) {
+                out.add(c.modId);
+            }
+        }
+        return out;
+    }
+
+    /** 当前扫描在册的 (modId::configName) 对（配置级禁用陈旧判定用；含 MATRIX 侧并集）。 */
+    private static Set<String> registeredConfigKeys() {
+        Set<String> out = new TreeSet<>();
+        for (MixinConfig c : BY_NAME.values()) {
+            out.add(c.modId + "::" + c.configName);
+        }
+        for (List<MixinConfig> cs : MATRIX.values()) {
+            for (MixinConfig c : cs) {
+                out.add(c.modId + "::" + c.configName);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * R2-10 重装场景清理：持久化禁用表与当前扫描对账（analyze() 首步调用，
+     * 先于一切 isDisabled 消费）。清理语义：
+     *  <ul>
+     *   <li><b>配置级键</b>（disableMixin 写入 {@code MIXIN_TARGET|mixin:&lt;configName&gt;|&lt;modId&gt;}）
+     *       ——主体 (modId, configName) 不在当前扫描（mod 已卸载/配置已改名）即
+     *       经 enableMixin 清除 + RESULT 日志：重装后的会话不再被旧决策压制；</li>
+     *   <li><b>目标级键</b>（resolve 写入 {@code MIXIN_TARGET|mixin:&lt;target&gt;|&lt;parties&gt;}）
+     *       ——全部当事 mod 离场时条目陈旧但 ConflictResolver 暂无按指纹删除 API
+     *       （R2-10 REQUESTS），仅计数 + 单次聚合 warn；其禁用效果由
+     *       {@link #isDisabled} 精化判定自动失效（对手方全部离场 = 不再压制）。</li>
+     *  </ul>
+     * 契约：清理发生在启动对账时——卸载后至少启动一次，陈旧禁用即被清除；
+     * 卸载与重装之间未启动则旧决策保留（auto 幂等仲裁语义所需，非缺陷）。
+     * 幂等；纯 JVM（ConflictResolver 未 init）下 persist 落盘自动跳过。
+     *
+     * @return 本次清除的陈旧配置级禁用条数
+     */
+    public static int pruneStaleDisables() {
+        Map<String, ConflictResolver.Decision> snapshot = ConflictResolver.persistedSnapshot();
+        lastStaleDisabledPruned = 0;
+        lastStaleTargetDecisions = 0;
+        if (snapshot.isEmpty()) {
+            return 0;
+        }
+        Set<String> configKeys = registeredConfigKeys();
+        Set<String> modIds = registeredModIds();
+        int pruned = 0;
+        int staleTargets = 0;
+        for (Map.Entry<String, ConflictResolver.Decision> e : snapshot.entrySet()) {
+            String key = e.getKey();
+            ConflictResolver.Decision d = e.getValue();
+            if (!key.startsWith("MIXIN_TARGET|mixin:") || !"DISABLE_MIXIN".equals(d.action)) {
+                continue; // 非混入禁用决策（KEEP_FIRST 等不产生禁用效果）：不动
+            }
+            String rest = key.substring("MIXIN_TARGET|mixin:".length());
+            int bar = rest.lastIndexOf('|');
+            if (bar <= 0) {
+                continue; // 键形不符（人工编辑的文件等）：保守不动
+            }
+            String xName = rest.substring(0, bar);
+            String partiesField = rest.substring(bar + 1);
+            // 配置级键形（disableMixin 写入）：xName=configName、parties=单一 modId。
+            // 识别面：.json 后缀（目标类名不可能）+ decidedBy 标签（user-menu/
+            // reconcile-auto——后者是 R1-10 REQ2 落地后的预期标签，见 REQUESTS）。
+            boolean configShaped = xName.endsWith(".json")
+                    || "user-menu".equals(d.decidedBy) || "reconcile-auto".equals(d.decidedBy);
+            if (configShaped) {
+                String modId = partiesField;
+                if (!modId.isEmpty() && !configKeys.contains(modId + "::" + xName)) {
+                    ConflictResolver.enableMixin(modId, xName);
+                    pruned++;
+                    NexusLogger.result("MIXIN-DISABLE-PRUNED(stale): " + modId + " :: " + xName
+                            + " not in current scan (mod removed or config renamed on"
+                            + " reinstall) -> persisted decision cleared");
+                }
+            } else {
+                // 目标级键形（resolve 持久化）：全部当事 mod 离场 = 永不再现的陈旧决策
+                boolean anyPresent = false;
+                for (String p : partiesField.split(",")) {
+                    if (modIds.contains(p)) {
+                        anyPresent = true;
+                        break;
+                    }
+                }
+                if (!anyPresent) {
+                    staleTargets++;
+                }
+            }
+        }
+        if (pruned > 0) {
+            refreshDisabled();
+        }
+        if (staleTargets > 0) {
+            NexusLogger.warn("MixinConflictGuard: " + staleTargets
+                    + " stale target-level mixin decision(s) (all parties absent from"
+                    + " current scan) cannot be deleted — ConflictResolver lacks a"
+                    + " per-fingerprint removal API (R2-10 REQUEST); they stay inert"
+                    + " (isDisabled refinement never matches an absent party)");
+        }
+        lastStaleDisabledPruned = pruned;
+        lastStaleTargetDecisions = staleTargets;
+        return pruned;
+    }
+
+    /**
+     * R2-10 会话内执行面查询（SA-2.1 配置插件/注册钩子接线用）：按配置名单查
+     * 禁用态。IMixinConfigPlugin 侧只有配置名上下文（onLoad 注入），modId 由
+     * 注册表补齐。未知配置名返回 false（放行，交由上游防线）。
+     */
+    public static boolean isDisabledConfig(String configName) {
+        MixinConfig c = configName == null ? null : BY_NAME.get(configName);
+        return c != null && isDisabled(c.modId, c.configName);
     }
 
     /**
@@ -257,10 +419,7 @@ public final class MixinConflictGuard {
                 }
             }
             if (!cfg.targets.isEmpty()) {
-                BY_NAME.put(name, cfg);
-                for (String t : cfg.targets) {
-                    MATRIX.computeIfAbsent(t, k -> new ArrayList<>()).add(cfg);
-                }
+                register(cfg);
                 NexusLogger.info("MixinGuard: " + modId + " config=" + name
                         + " priority=" + priority + " targets=" + cfg.targets.size()
                         + " methodWeaves=" + countWeaves(cfg)
@@ -500,6 +659,10 @@ public final class MixinConflictGuard {
      * 不再入 PENDING —— 重启后不重复报告/询问。
      */
     public static List<ConflictResolver.Conflict> analyze() {
+        // R2-10 重装场景清理（先于一切 isDisabled 消费）：持久化禁用表与当前
+        // 扫描对账——mod 已不在/配置已改名的陈旧禁用即刻清除，绝不压制重装后
+        // 的新会话；目标级陈旧决策计数 + 精化判定（见 pruneStaleDisables）。
+        pruneStaleDisables();
         List<ConflictResolver.Conflict> conflicts = new ArrayList<>();
         int coExist = 0;
         int methodLevel = 0;
@@ -652,11 +815,14 @@ public final class MixinConflictGuard {
         boolean disabled = ConflictResolver.mixinDisabled(modId, configName);
         if (!disabled) {
             // v9.1-t3M 修复：自动仲裁键按 target 持久化（与 configName 键断裂）——
-            // 该 config 覆盖的任一 target 上本 mod 仲裁败诉即视为禁用
+            // 该 config 覆盖的任一 target 上本 mod 仲裁败诉即视为禁用。
+            // R2-10 精化：改走 disabledByTargetDecision——对手方全部离场（卸载/
+            // 重装）的陈旧目标级决策不再压制唯一幸存者（原 mixinDisabledByTarget
+            // 盲信持久化条目，败方会被早已卸载的对手方永久禁用）。
             for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {
                 for (MixinConfig c : e.getValue()) {
                     if (configName.equals(c.configName) && modId.equals(c.modId)
-                            && ConflictResolver.mixinDisabledByTarget(modId, e.getKey())) {
+                            && disabledByTargetDecision(modId, e.getKey())) {
                         disabled = true;
                         break;
                     }
@@ -668,6 +834,44 @@ public final class MixinConflictGuard {
         }
         DISABLED_CACHE.put(key, disabled);
         return disabled;
+    }
+
+    /**
+     * R2-10 目标级禁用精化判定（替代直调 {@link ConflictResolver#mixinDisabledByTarget}
+     * 的盲信持久化条目）。一条 {@code MIXIN_TARGET|mixin:<target>|<parties>} 禁用决策
+     * 对 modId 生效的前提 = 决策的<b>其他</b>当事 mod 至少一个仍在当前扫描（冲突
+     * 仍可能再现）。败方成为唯一幸存者（对手方全部卸载/重装消失）时自动解禁——
+     * 不再被早已离开的对手方留下的决策永久压制。决策不存在或无其他当事方在
+     * 场时返回 false。语义与原 mixinDisabledByTarget 在"对手方在场"时完全一致
+     * （严格子集收紧：仅解除对手方全离场场景）。
+     */
+    private static boolean disabledByTargetDecision(String modId, String target) {
+        String prefix = "MIXIN_TARGET|mixin:" + target + "|";
+        Set<String> present = registeredModIds();
+        for (Map.Entry<String, ConflictResolver.Decision> e
+                : ConflictResolver.persistedSnapshot().entrySet()) {
+            String key = e.getKey();
+            if (!key.startsWith(prefix)) {
+                continue;
+            }
+            ConflictResolver.Decision d = e.getValue();
+            if (!"DISABLE_MIXIN".equals(d.action) || modId.equals(d.winner)) {
+                continue;
+            }
+            boolean self = false;
+            boolean otherPresent = false;
+            for (String p : key.substring(prefix.length()).split(",")) {
+                if (modId.equals(p)) {
+                    self = true;
+                } else if (present.contains(p)) {
+                    otherPresent = true;
+                }
+            }
+            if (self && otherPresent) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** 菜单 / 交互路径改写后刷新缓存。 */
@@ -823,6 +1027,9 @@ public final class MixinConflictGuard {
         m.put("conflictPolicy", MixinConflictHandler.policy().name());
         m.put("pipelineDegraded", pipelineDegraded);
         m.put("transformFailureClasses", FAILED_CLASSES.size());
+        // R2-10：重装场景对账结果（陈旧禁用清理面）
+        m.put("staleDisabledPruned", lastStaleDisabledPruned);
+        m.put("staleTargetDecisions", lastStaleTargetDecisions);
         m.put("reconciler", MixinConflictHandler.describeMap());
         List<Map<String, Object>> matrix = new ArrayList<>();
         int shown = 0;

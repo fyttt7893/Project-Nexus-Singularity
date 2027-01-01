@@ -14,8 +14,14 @@ import os
 import re
 import sys
 
+# R2-11：特征日志字面量统一契约（scripts/gate_literals.sh 单一来源）
+import gate_literals as gates
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
+
+# acceptance_v8.sh 的缺省验收宿主版本（仅供聚合展示维度引用，非门禁）
+DEFAULT_V8_HOST = "1.21.1"
 
 HEAVY_FILES = {
     "MITE-1.6.4-R196-dropin.jar", "BTWMod4-B0000003-dropin.jar",
@@ -103,10 +109,11 @@ def main():
             master = open("results/master_v8.log", errors="replace").read() \
                 if os.path.isfile("results/master_v8.log") else ""
             acceptance[name] = {
-                "side_detection_confirmed": "SIDE-DETECTION-CONFIRMED: env=server-dedicated" in (acc_log + master),
-                "base_game_version": ("baseGameVersion=1.21.1" in (acc_log + master)),
-                "no_standalone": "env=standalone" not in acc_log,
-                "spoof_gateway_e2e": "SPOOF-NAME True" in open("logs/f10_e2e.out", errors="replace").read()
+                "side_detection_confirmed": gates.SIDE_DETECTION in (acc_log + master),
+                "base_game_version": (gates.BASE_GAME_VERSION_PREFIX + DEFAULT_V8_HOST)
+                                     in (acc_log + master),
+                "no_standalone": gates.ENV_STANDALONE not in acc_log,
+                "spoof_gateway_e2e": gates.SPOOF_NAME_OK in open("logs/f10_e2e.out", errors="replace").read()
                 if os.path.isfile("logs/f10_e2e.out") else False,
             }
 
@@ -120,11 +127,13 @@ def main():
     if os.path.isfile("results/master_v8.log"):
         master_log = open("results/master_v8.log", errors="replace").read()
     neg_gate = "UNKNOWN (master_v8.log absent)"
-    m = re.search(r"NEGATIVE-GATE: (OK|TRIPPED[^\n]*)", master_log)
+    # R2-11：字面前缀 re.escape（契约字面量），仅状态 token 保留正则交替
+    m = re.search(re.escape(gates.NEGATIVE_GATE_LINE_PREFIX)
+                  + r"(OK|TRIPPED[^\n]*)", master_log)
     if m:
         neg_gate = m.group(1).strip()
     neg_gate_failures = sum(1 for line in master_log.splitlines()
-                            if "[NEGATIVE-GATE]" in line)
+                            if gates.NEGATIVE_GATE_FATAL in line)
 
     summary = dict(
         rounds=len(per_round), total_slots=total,
@@ -141,7 +150,7 @@ def main():
         json.dump(summary, f, indent=1, ensure_ascii=False)
 
     print("=== v8 MASTER AGGREGATE ===")
-    print("NEGATIVE-GATE: %s (events=%d)" % (neg_gate, neg_gate_failures))
+    print("%s%s (events=%d)" % (gates.NEGATIVE_GATE_LINE_PREFIX, neg_gate, neg_gate_failures))
     print("rounds completed: %d / 16" % len(per_round))
     print("slots: total=%d FUNCTIONAL=%d LOADED=%d FAILED=%d" % (total, functional, loaded, failed))
     print("verdict counts: %s" % verdict_count)

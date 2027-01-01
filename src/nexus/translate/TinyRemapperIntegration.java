@@ -22,6 +22,7 @@ import net.fabricmc.tinyremapper.TinyRemapper;
 import net.fabricmc.tinyremapper.TinyUtils;
 
 import nexus.core.NexusLogger;
+import nexus.translate.nsme.NsmeBridgeFabricMember;
 
 /**
  * TinyRemapperIntegration（v3 生态补全，用户指令 Fix 1）：
@@ -115,6 +116,9 @@ public final class TinyRemapperIntegration {
      * 否则原样返回输入路径。失败返回原路径（真实错误在加载期暴露，绝不吞掉）。
      */
     public static Path remapForHost(Path modJar, Path home, List<String> minecraftRefSample) {
+        // R2-6 接线（R1-5 REQUEST #4）：先于一切早退——非 intermediary mod 的
+        // 混合批次同样需要桥数据（成员残留诊断不止来自带 class_ 引用的 jar）。
+        wireFabricMemberTinyBridge(home);
         boolean hasIntermediary = false;
         for (String ref : minecraftRefSample) {
             if (ref.startsWith("net.minecraft.class_")) {
@@ -280,6 +284,58 @@ public final class TinyRemapperIntegration {
     /** 已重映射的 mod 数（报告用）。 */
     public int remappedCount() {
         return cache.size();
+    }
+
+    // ================= R2-6：NsmeBridgeFabricMember tiny 数据源接线 =================
+
+    /** 已记跳过日志的宿主版（每版一行，防逐 mod 重复刷屏）。 */
+    private static volatile String nsmeTinySkipLoggedHost;
+
+    /**
+     * R2-6（R1-5 REQUEST #4）：把宿主版已 staged 的官方 intermediary tiny 透传
+     * NsmeBridgeFabricMember.tinyMappings（幂等；类级缓存此后即可被桥消费）。
+     * 宿主无该文件：跳过 + 每版一行日志（桥保持冷态，NSFE/NSME 诊断保持真实）。
+     * 在 remapForHost 进入即调用（无 server.jar 依赖——桥只需映射数据）。
+     */
+    private static void wireFabricMemberTinyBridge(Path home) {
+        try {
+            TranslationEngine engine = TranslationEngine.get();
+            if (engine == null || home == null) {
+                return; // 翻译引擎未起：无宿主版可定位（主链路同样降级）
+            }
+            Path tinyFile = stagedFabricTiny(home);
+            if (tinyFile == null) {
+                String hv = engine.hostVersion();
+                if (!hv.equals(nsmeTinySkipLoggedHost)) {
+                    nsmeTinySkipLoggedHost = hv;
+                    NexusLogger.warn("TinyRemapperIntegration: no staged intermediary tiny for "
+                            + hv + " — NsmeBridgeFabricMember stays cold "
+                            + "(fabric member NSFE/NSME diagnostics stay REAL)");
+                }
+                return;
+            }
+            NsmeBridgeFabricMember.tinyMappings(tinyFile);
+        } catch (Throwable t) {
+            NexusLogger.warn("TinyRemapperIntegration: nsme tiny wire-up failed: " + t);
+        }
+    }
+
+    /**
+     * R2-6：宿主版已 staged 的 intermediary tiny 路径（不存在/引擎未起返回 null）。
+     * srgChainFor 同构物：供 BridgeContext 构造方（内核 runProbes 消费点，见
+     * progress/round_2_agent_6.md ## REQUESTS）以官方 Path 而非类级副作用挂载数据。
+     */
+    public static Path stagedFabricTiny(Path home) {
+        if (home == null) {
+            return null;
+        }
+        TranslationEngine engine = TranslationEngine.get();
+        if (engine == null) {
+            return null;
+        }
+        Path tinyFile = home.resolve("data").resolve("mappings")
+                .resolve("fabric_intermediary_" + engine.hostVersion() + ".tiny");
+        return Files.isRegularFile(tinyFile) ? tinyFile : null;
     }
 
     // ================= Forge SRG 链（三段映射） =================

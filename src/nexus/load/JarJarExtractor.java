@@ -15,6 +15,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.zip.ZipException;
@@ -50,6 +51,9 @@ public final class JarJarExtractor {
 
     /** 槽位内容注册表：目标绝对路径 -> 已落盘内容 SHA-256（hex，小写）。 */
     private static final ConcurrentHashMap<String, String> SLOT_SHA = new ConcurrentHashMap<>();
+
+    /** 成功提取的槽位计数（R2-12 自检面；含同内容去重复用）。 */
+    private static final AtomicInteger EXTRACTED = new AtomicInteger();
 
     private JarJarExtractor() {
     }
@@ -218,6 +222,7 @@ public final class JarJarExtractor {
             if (existingSha.equals(sha)) {
                 deleteQuietly(tmp); // 内容相同：复用首个（等价于去重，非冲突）
                 out.add(target);
+                EXTRACTED.incrementAndGet();
                 NexusLogger.result("[JARJAR] extracted " + target.toAbsolutePath()
                         + " (" + Files.size(target) + " bytes)");
                 return;
@@ -236,9 +241,15 @@ public final class JarJarExtractor {
         }
         SLOT_SHA.put(slotKey(target), sha);
         out.add(target);
+        EXTRACTED.incrementAndGet();
         // R1-8：提取清单行（测试断言锚点）
         NexusLogger.result("[JARJAR] extracted " + target.toAbsolutePath()
                 + " (" + bytes + " bytes)");
+    }
+
+    /** 成功提取的内嵌依赖槽位计数（R2-12 V8SelfTest 汇总面；含去重复用）。 */
+    public static int extractedCount() {
+        return EXTRACTED.get();
     }
 
     /** 槽位内容 SHA-256（注册表缓存；未命中则读盘计算并回填）。 */

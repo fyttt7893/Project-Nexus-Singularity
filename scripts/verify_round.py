@@ -5,6 +5,10 @@ import json
 import os
 import sys
 
+# R2-11：特征日志字面量统一契约（scripts/gate_literals.sh 单一来源）
+from gate_literals import (LOADED_SUCCESSFULLY_PREFIX, RCON_ECHO_PREFIX,
+                           RCON_UNKNOWN_COMMAND, RCON_UNKNOWN_INCOMPLETE)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -51,15 +55,15 @@ def main(round_no):
             # RCON 分发证据（Round 2 修正：vanilla 未知命令在 RCON 响应中的
             # 真实文案是 "Unknown or incomplete command"，且响应为多行）：
             # ">>> cmd" 出现 + 响应无未知命令文案 + 响应非空。
-            marker = ">>> %s" % s["cmd"]
+            marker = RCON_ECHO_PREFIX + s["cmd"]
             pos = log_all.find(marker)
             if pos >= 0:
                 seg = log_all[pos:pos + 1600]
                 body = seg.split("\n", 1)[1].split("-" * 60)[0] if "\n" in seg else ""
-                cmd_ok = ("Unknown or incomplete" not in seg
-                          and "Unknown command" not in seg
+                cmd_ok = (RCON_UNKNOWN_INCOMPLETE not in seg
+                          and RCON_UNKNOWN_COMMAND not in seg
                           and len(body.strip()) > 0)
-        loaded_ok = ("Loaded successfully: " + fname) in log_all
+        loaded_ok = (LOADED_SUCCESSFULLY_PREFIX + fname) in log_all
         # V9.5：收紧三处假通过——(1) NEXUS_LOADED 必须有 RCON 证据才是 FUNCTIONAL；
         # (2) “Loaded successfully” 日志不再掩盖 FAILED_DIAGNOSED 等崩溃判定（仅当
         # 报告缺失该槽位时才允许日志回退）；(3) drop-in 沙箱通过态保持。

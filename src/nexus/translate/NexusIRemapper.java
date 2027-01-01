@@ -282,6 +282,115 @@ public final class NexusIRemapper implements IRemapper {
         return entryCount;
     }
 
+    // ---------------- R2-1 任务 C：纯 JVM 自检 ----------------
+
+    /**
+     * R2-1 任务 C：纯 JVM 静态自检（不挂载、不触碰 MixinEnvironment，任何类路径可跑）。
+     * 断言面：
+     * <ul>
+     *   <li>内置表可加载（R2-1 任务 B 扩容后 ≥150 条类+成员）；</li>
+     *   <li>正向 {@code map(TitleScreen)=fof} 与反向 {@code unmap(fof)=TitleScreen}
+     *       双向一致（fof → TitleScreen → fof 往返闭合）；</li>
+     *   <li>{@code mapDesc/unmapDesc} 描述符双向（含 1.21.1 服务端 DedicatedServer/apn）；</li>
+     *   <li>未知名/未知成员/未知描述符<strong>绝抛不出异常</strong>：一律原名直通
+     *       （map/unmap/mapDesc/unmapDesc/mapMethodName/mapFieldName 含 null/空输入）；</li>
+     *   <li>owner 作用域成员消歧（fof::init→aT_、doy::init→b、DedicatedServer::initServer→e）
+     *       与 desc 不匹配回退。</li>
+     * </ul>
+     * 打印并返回单行 {@code [NEXUS] IRemapper selftest PASS/FAIL: <详情>}。
+     */
+    public static String selfTest() {
+        java.util.List<String> fails = new ArrayList<>();
+        int entries = 0;
+        try {
+            NexusIRemapper r = load("1.21.1");
+            entries = r.entryCount;
+            if (entries < 150) {
+                fails.add("entryCount=" + entries + " (<150, expected R2-1 expanded table)");
+            }
+            // fof -> TitleScreen -> fof 往返（反向 unmap + 正向 map，双形态名）。
+            // 形态语义：输入无点号的短 obf 名按 internal（斜杠）形态返回 mojmap 名
+            // （Mixin 变换器域工作名即 internal 形态；unmapDesc 内部亦按此拼装）。
+            String moj = r.unmap("fof");
+            if (!"net/minecraft/client/gui/screens/TitleScreen".equals(moj)) {
+                fails.add("unmap(fof)=" + moj);
+            }
+            String back = r.map("net.minecraft.client.gui.screens.TitleScreen");
+            if (!"fof".equals(back)) {
+                fails.add("map(TitleScreen)=" + back);
+            }
+            String internalBack = r.map("net/minecraft/client/gui/screens/TitleScreen");
+            if (!"fof".equals(internalBack)) {
+                fails.add("map(TitleScreen internal-form)=" + internalBack);
+            }
+            // desc 双向（客户端 TitleScreen + 服务端 DedicatedServer）
+            String d1 = r.mapDesc("(Lnet/minecraft/client/gui/screens/TitleScreen;)V");
+            if (!"(Lfof;)V".equals(d1)) {
+                fails.add("mapDesc=" + d1);
+            }
+            String d2 = r.unmapDesc("(Lfof;)V");
+            if (!"(Lnet/minecraft/client/gui/screens/TitleScreen;)V".equals(d2)) {
+                fails.add("unmapDesc(fof)=" + d2);
+            }
+            String d3 = r.unmapDesc("(Lapn;)V");
+            if (!"(Lnet/minecraft/server/dedicated/DedicatedServer;)V".equals(d3)) {
+                fails.add("unmapDesc(apn)=" + d3);
+            }
+            // 未知名直通（绝不抛异常，原名返回）
+            if (!"com/example/NoSuchClass".equals(r.map("com/example/NoSuchClass"))) {
+                fails.add("map(unknown) not passthrough");
+            }
+            if (!"zzz_not_a_known_obf".equals(r.unmap("zzz_not_a_known_obf"))) {
+                fails.add("unmap(unknown) not passthrough");
+            }
+            if (!"(Ljava/lang/String;)V".equals(r.mapDesc("(Ljava/lang/String;)V"))) {
+                fails.add("mapDesc(unknown) not passthrough");
+            }
+            if (!"noSuchMethod".equals(r.mapMethodName(
+                    "net/minecraft/whatever/Unknown", "noSuchMethod", "()V"))) {
+                fails.add("mapMethodName(unknown) not passthrough");
+            }
+            if (!"noSuchField".equals(r.mapFieldName(
+                    "net/minecraft/whatever/Unknown", "noSuchField", "I"))) {
+                fails.add("mapFieldName(unknown) not passthrough");
+            }
+            // null/空输入安全（红线：任何输入不抛异常）
+            if (r.map(null) != null || !"".equals(r.unmap("")) || r.mapDesc(null) != null
+                    || r.mapMethodName(null, null, null) != null) {
+                fails.add("null/empty handling wrong");
+            }
+            // owner 作用域成员消歧（R1 断言面回归）
+            if (!"aT_".equals(r.mapMethodName(
+                    "net.minecraft.client.gui.screens.TitleScreen", "init", "()V"))) {
+                fails.add("mapMethodName(TitleScreen,init)!=" + r.mapMethodName(
+                        "net.minecraft.client.gui.screens.TitleScreen", "init", "()V"));
+            }
+            if (!"b".equals(r.mapMethodName("doy", "init", "()V"))) {
+                fails.add("mapMethodName(doy,init)!=" + r.mapMethodName("doy", "init", "()V"));
+            }
+            if (!"e".equals(r.mapMethodName(
+                    "net.minecraft.server.dedicated.DedicatedServer", "initServer", "()Z"))) {
+                fails.add("mapMethodName(DedicatedServer,initServer)!=" + r.mapMethodName(
+                        "net.minecraft.server.dedicated.DedicatedServer", "initServer", "()Z"));
+            }
+            // desc 不匹配：宁可不映射，绝不映射错
+            if (!"init".equals(r.mapMethodName("fof", "init", "(I)V"))) {
+                fails.add("desc-mismatch should passthrough, got "
+                        + r.mapMethodName("fof", "init", "(I)V"));
+            }
+        } catch (Throwable t) {
+            fails.add("unexpected exception: " + t);
+        }
+        String line = fails.isEmpty()
+                ? "[NEXUS] IRemapper selftest PASS: entries=" + entries
+                        + ", fof<->TitleScreen roundtrip ok, desc map/unmap ok (fof/apn),"
+                        + " unknown passthrough ok, owner-scoped members ok (fof.aT_/doy.b/apn.e)"
+                : "[NEXUS] IRemapper selftest FAIL: entries=" + entries
+                        + "; " + String.join("; ", fails);
+        System.out.println(line);
+        return line;
+    }
+
     // ---------------- IRemapper（方向：map* = mojmap→obf；unmap* = obf→mojmap） ----------------
 
     @Override

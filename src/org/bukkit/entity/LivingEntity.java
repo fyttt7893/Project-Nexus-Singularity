@@ -38,9 +38,13 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
         return null;
     }
 
+    /** R2-7：真实持久化容器（每实例稳定，NamespacedKey 键）。 */
+    private final org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer __nexus_pdc =
+            new org.bukkit.craftbukkit.persistence.CraftPersistentDataContainer();
+
     public org.bukkit.persistence.PersistentDataContainer getPersistentDataContainer() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.getPersistentDataContainer", "getPersistentDataContainer()");
-        return null;
+        return __nexus_pdc;
     }
 
     public boolean getRemoveWhenFarAway() {
