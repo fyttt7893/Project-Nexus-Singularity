@@ -20,6 +20,10 @@ JAVABIN="$JDK/bin/java"
 # R3-1：F12-GL-MATRIX 自检 main 的独立 JVM（服务端主链路仍用 $JAVABIN；
 # 自检按约定走 tools/jdk21，可用环境变量 JDK_GL 覆盖）
 JDK_GL="${JDK_GL:-/home/z/my-project/tools/jdk21}"
+# V9.6 R5 加固：tools/jdk21 随沙箱回收/误删丢失时回退到主 JDK（同 JVM 版本面）。
+if [ ! -x "$JDK_GL/bin/java" ]; then
+  JDK_GL="$JDK"
+fi
 JAVABIN_GL="$JDK_GL/bin/java"
 F12_GL_MATRIX_OUT="logs/f12_gl_matrix.out"
 HOST="${1:-1.21.1}"
