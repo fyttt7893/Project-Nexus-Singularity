@@ -1,5 +1,5 @@
 #   file                                         loader    mc       report-verdict         cmd        status
-1   Clumps-6.0.0.28.jar                          forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
+1   Clumps-6.0.0.28.jar                          forge     1.16.5   NEXUS_LOADED           -          FUNCTIONAL
 2   spark-1.10.37-forge.jar                      forge     1.19.2   NEXUS_LOADED           spark:     FUNCTIONAL
 3   Clumps-forge-1.20.1-12.0.0.4.jar             forge     1.20.1   NEXUS_LOADED           -          FUNCTIONAL
 4   spark-1.10.58-forge.jar                      forge     1.20.4   NEXUS_LOADED           spark:     FUNCTIONAL
@@ -73,4 +73,4 @@
 72  fixture-autocontent.jar                      fabric    1.20.4   ISOLATED_PROBED        -          FAILED
 73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
 
-FUNCTIONAL 32 / LOADED 0 / FAILED 41 / TOTAL 73
+FUNCTIONAL 33 / LOADED 0 / FAILED 40 / TOTAL 73

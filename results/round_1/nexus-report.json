@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T01:50:06.816Z",
+  "generatedAt": "2027-01-01T01:53:36.031Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
@@ -228,8 +228,8 @@
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 32,
-    "isolatedProbed": 25,
+    "nexusLoaded": 33,
+    "isolatedProbed": 24,
     "recognizedIsolated": 14,
     "timeout": 0,
     "unreadable": 0
@@ -1295,7 +1295,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: NoClassDefFoundError: org/json/simple/JSONObject | nexus-probe-CoreProtect//net.coreprotect.utility.ErrorReporter.<clinit>(ErrorReporter.java:37) | nexus-probe-CoreProtect//net.coreprotect.config.ConfigHandler.performInitialization(ConfigHandler.java:944) | nexus-probe-CoreProtect//net.coreprotect.services.PluginInitializationService.initializePlugin(PluginInitializationService.java:70) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onEnable(CoreProtect.java:47) <- ClassNotFoundException: org.json.simple.JSONObject (nexus bay nexus-probe-CoreProtect: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | nexus-probe-CoreProtect//net.coreprotect.utility.ErrorReporter.<clinit>(ErrorReporter.java:37) | nexus-probe-CoreProtect//net.coreprotect.config.ConfigHandler.performInitialization(ConfigHandler.java:944)",
+      "diagnostic": "load failed: NoClassDefFoundError: org/bukkit/plugin/IllegalPluginAccessException | nexus-probe-CoreProtect//net.coreprotect.listener.player.ContainerTransactionDispatcher.<clinit>(ContainerTransactionDispatcher.java:23) | nexus-probe-CoreProtect//net.coreprotect.listener.player.InventoryChangeListener.flushPendingTransactionsForShutdown(InventoryChangeListener.java:114) | nexus-probe-CoreProtect//net.coreprotect.services.ShutdownService.safeShutdown(ShutdownService.java:79) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onDisable(CoreProtect.java:58) <- ClassNotFoundException: org.bukkit.plugin.IllegalPluginAccessException (nexus bay nexus-probe-CoreProtect: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | nexus-probe-CoreProtect//net.coreprotect.listener.player.ContainerTransactionDispatcher.<clinit>(ContainerTransactionDispatcher.java:23) | nexus-probe-CoreProtect//net.coreprotect.listener.player.InventoryChangeListener.flushPendingTransactionsForShutdown(InventoryChangeListener.java:114)",
       "quarantined": true
     },
     {
@@ -1487,8 +1487,8 @@
         "com.blamejared.clumps.Clumps"
       ],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: bsr | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) <- java.lang.ClassNotFoundException: bsr (nexus bay nexus-probe-clumps: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {

@@ -321,4 +321,9 @@ if [ -s results/failures.txt ]; then
   echo "MASTER: FAILURES PRESENT ($(wc -l < results/failures.txt) 条)，退出码 1"
   exit 1
 fi
+FAILED_ROWS=$(python3 -c "import csv;print(sum(1 for r in csv.DictReader(open('results/summary.csv')) if r.get('status')=='FAILED'))" 2>/dev/null || echo 0)
+if [ "${FAILED_ROWS:-0}" -gt 0 ]; then
+  echo "MASTER: FAILED mod rows=$FAILED_ROWS，退出码 1"
+  exit 1
+fi
 exit 0

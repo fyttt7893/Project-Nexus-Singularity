@@ -15,20 +15,20 @@ PASS F10: spoof gateway E2E (1.21.1/767 -> presented 1.16.5/753)
 === ACCEPTANCE SUMMARY: PASS=9 FAIL=0 ===
 ACCEPTANCE_V8: ALL PASS
 v8 blocking acceptance: PASS
-[F9-TEST] fake .minecraft at /tmp/nexus-f9-M6CQbC (with versions/1.21.1)
+[F9-TEST] fake .minecraft at /tmp/nexus-f9-b6bFwo (with versions/1.21.1)
 [F9-TEST] PASS: --help 输出用法（含 installClient 约定）
 [F9-TEST] PASS: HMCL 约定调用 --installClient <dir> 退出码 0
-    [校验] 依赖在位 30/30（存在性 + SHA1）
-    [完成] /tmp/nexus-f9-M6CQbC/versions/NexusLoader/NexusLoader.json
-    [完成] sidecar /tmp/nexus-f9-M6CQbC/versions/NexusLoader/nexus-installer.json
-    [完成] install_profile /tmp/nexus-f9-M6CQbC/versions/NexusLoader/install_profile.json (install.minecraft=1.21.1, install.target=2.0.0)
-    [完成] 依赖 30 项已就位（SHA1 校验通过）
+    [校验] 依赖在位 31/31（存在性 + SHA1）
+    [完成] /tmp/nexus-f9-b6bFwo/versions/NexusLoader/NexusLoader.json
+    [完成] sidecar /tmp/nexus-f9-b6bFwo/versions/NexusLoader/nexus-installer.json
+    [完成] install_profile /tmp/nexus-f9-b6bFwo/versions/NexusLoader/install_profile.json (install.minecraft=1.21.1, install.target=2.0.0)
+    [完成] 依赖 31 项已就位（SHA1 校验通过）
     [完成] 启动: HMCL 中选择版本 "NexusLoader"（继承 1.21.1）
 [F9-TEST] PASS: 生成 versions/NexusLoader/NexusLoader.json
-STRUCTURE_OK 30 libs verified
+STRUCTURE_OK 31 libs verified
 [F9-TEST] PASS: version JSON 结构（id/inheritsFrom/jvmArguments/SHA1 全库校验）
 [F9-TEST] PASS: nexus-loader.jar 部署至 libraries（maven 布局）
-[F9-TEST] PASS: 全部 30 项依赖文件真实存在（30 项验证通过）
+[F9-TEST] PASS: 全部 31 项依赖文件真实存在（31 项验证通过）
 [F9-TEST] PASS: install_profile（运行期+内嵌）全库在位且 SHA1 一致；universal 自包含 asm/gson/fabric-loader
 [F9-TEST] PASS: sidecar nexus-installer.json（启动器发现面）生成
 [F9-TEST] PASS: 幂等重装（已存在跳过，退出码 0）
@@ -106,13 +106,13 @@ F9 installer verification: PASS
 [64/64] paper     paper     1.18.2  LuckPerms-Bukkit-5.5.95.jar                    cached+sha1-verified+already-placed sha1=4d774054d760
 [65/DEP] dependency forge     1.20.1  balm-forge-1.20.1-7.3.44.jar                   sha1=dae7e647fc54
 [66/DEP] dependency neoforge  1.21.1  balm-neoforge-1.21.1-21.0.68.jar               sha1=be8a1146d9d5
-[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=79a3e2902f50
-[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=7ca07a7516ab
-[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=3c5a1c70deb4
-[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=c86aea708b67
-[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=1e1af180e64d
-[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=7c2d1308ebd1
-[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=7c8348a79d6d
+[67/SC] dropin    none      pre-classic-era fixture-dropin.jar                             sha1=9e7069808f4e
+[68/SC] fabric    fabric    *       fixture-mixina.jar                             sha1=331391e3f714
+[69/SC] fabric    fabric    *       fixture-mixinb.jar                             sha1=9019b4a1fc54
+[70/SC] unknown   none      *       fixture-sharedlib-v1.jar                       sha1=248f7d1762f8
+[71/SC] unknown   none      *       fixture-sharedlib-v2.jar                       sha1=f7c751369d55
+[72/SC] fabric    fabric    1.20.4  fixture-autocontent.jar                        sha1=e43d64e3e5c1
+[73/SC] fabric    fabric    1.20.4  fixture-sideclient.jar                         sha1=26d5e55fb42f
 /home/z/my-project/nexus-main/scripts/fetch_round_v8.py:418: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   generatedAt=__import__("datetime").datetime.utcnow().isoformat() + "Z",
 FETCH OK: 64 quota slots (8 local-heavy) + 7 scenario fixtures -> data/round_v4_01{.json,_manifest.csv}
