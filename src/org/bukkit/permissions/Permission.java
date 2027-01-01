@@ -18,6 +18,20 @@ public final class Permission {
         public String getLabel() {
             return label;
         }
+
+        /** V9.5-R2：PermissionDefault（桩静态域可空）-> 枚举级映射。 */
+        public static DefaultPermissionLevel fromPermissionDefault(
+                org.bukkit.permissions.PermissionDefault d) {
+            if (d == null) {
+                return TRUE;
+            }
+            switch (String.valueOf(d)) {
+                case "FALSE": return FALSE;
+                case "OP": return OP;
+                case "NOT_OP": return NOT_OP;
+                default: return TRUE;
+            }
+        }
     }
 
     private final String name;
@@ -26,6 +40,14 @@ public final class Permission {
 
     public Permission(String name) {
         this(name, null, null);
+    }
+
+    /** V9.5-R2：LuckPerms performFinalSetup 真实签名。 */
+    public Permission(String name,
+            org.bukkit.permissions.PermissionDefault defaultValue) {
+        this.name = name != null ? name : "unknown";
+        this.description = "";
+        this.defaultLevel = DefaultPermissionLevel.fromPermissionDefault(defaultValue);
     }
 
     public Permission(String name, String description) {

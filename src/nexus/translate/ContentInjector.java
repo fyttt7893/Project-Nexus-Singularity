@@ -313,7 +313,7 @@ public final class ContentInjector {
                 return null;
             }
             // 已存在则跳过（幂等）
-            if (registryContainsKey(registry, resourceKey, key)) {
+            if (registryContainsKey(bridge, registry, resourceKey, key)) {
                 NexusLogger.info("AUTO-CONTENT-INJECT: " + key + " already present (idempotent)");
                 return true;
             }
@@ -502,13 +502,7 @@ public final class ContentInjector {
                 return false;
             }
             String path = key.startsWith("minecraft:") ? key.substring(10) : key;
-            Object keySet = null;
-            for (Method m : registry.getClass().getMethods()) {
-                if (m.getName().equals("keySet") && m.getParameterCount() == 0) {
-                    keySet = m.invoke(registry);
-                    break;
-                }
-            }
+            Object keySet = keySetOf(bridge, registry);
             if (keySet instanceof Iterable) {
                 int seen = 0;
                 for (Object k : (Iterable<?>) keySet) {
@@ -532,21 +526,74 @@ public final class ContentInjector {
         return false;
     }
 
-    private static boolean registryContainsKey(Object registry, Object resourceKey,
-            String key) {
+    /** V9.5-R2：keySet() 多策略解析——混淆宿主上 keySet 名已混淆（字面名永不命中）。
+     * 桥接映射 -> 具名扫描（未混淆宿主）-> 签名扫描（0 参返回 java.util.Set）。 */
+    private static Object keySetOf(HostBridge bridge, Object registry) {
+        java.util.List<Method> candidates = new java.util.ArrayList<>();
         try {
-            Method containsKey = null;
-            for (Method m : registry.getClass().getMethods()) {
-                if (m.getName().equals("containsKey") && m.getParameterCount() == 1) {
-                    containsKey = m;
-                    break;
+            Method mapped = bridge.mcMethod("net.minecraft.core.Registry", "keySet", "");
+            if (mapped != null) {
+                candidates.add(mapped);
+            }
+        } catch (Throwable ignoredBridge) {
+            // 落到具名/签名扫描
+        }
+        for (Method m : registry.getClass().getMethods()) {
+            if (m.getName().equals("keySet") && m.getParameterCount() == 0) {
+                candidates.add(m);
+            }
+        }
+        for (Method m : registry.getClass().getMethods()) {
+            if (m.getParameterCount() == 0 && java.util.Set.class.isAssignableFrom(m.getReturnType())) {
+                candidates.add(m);
+            }
+        }
+        for (Method m : candidates) {
+            try {
+                Object ks = m.invoke(registry);
+                if (ks instanceof Iterable) {
+                    return ks;
                 }
+            } catch (Throwable ignoredInvoke) {
+                // 下一候选
             }
-            if (containsKey != null) {
-                Object r = containsKey.invoke(registry, resourceKey);
-                return Boolean.TRUE.equals(r);
+        }
+        return null;
+    }
+
+    /** V9.5-R2：containsKey 多策略解析（桥接映射 -> 具名 -> 签名，参数类型可接受
+     * resourceKey 且非 Object 型，排除 containsValue 误配）。 */
+    private static boolean registryContainsKey(HostBridge bridge, Object registry,
+            Object resourceKey, String key) {
+        java.util.List<Method> candidates = new java.util.ArrayList<>();
+        try {
+            Method mapped = bridge.mcMethod("net.minecraft.core.Registry", "containsKey",
+                    "net.minecraft.resources.ResourceLocation");
+            if (mapped != null) {
+                candidates.add(mapped);
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable ignoredBridge) {
+            // 落到具名/签名扫描
+        }
+        for (Method m : registry.getClass().getMethods()) {
+            if (m.getName().equals("containsKey") && m.getParameterCount() == 1
+                    && m.getReturnType() == boolean.class) {
+                candidates.add(m);
+            }
+        }
+        for (Method m : registry.getClass().getMethods()) {
+            if (m.getParameterCount() == 1 && m.getReturnType() == boolean.class
+                    && m.getParameterTypes()[0].isAssignableFrom(resourceKey.getClass())
+                    && m.getParameterTypes()[0] != Object.class) {
+                candidates.add(m);
+            }
+        }
+        for (Method m : candidates) {
+            try {
+                return Boolean.TRUE.equals(m.invoke(registry, resourceKey));
+            } catch (Throwable ignoredInvoke) {
+                // 下一候选
+            }
         }
         return registryContains(key);
     }

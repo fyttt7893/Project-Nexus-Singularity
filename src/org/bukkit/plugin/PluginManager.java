@@ -39,6 +39,9 @@ public interface PluginManager {
 
     void addPermission(Permission perm);
 
+    /** V9.5-R2：LuckPerms performFinalSetup 紧随其后的真实调用。 */
+    void removePermission(Permission perm);
+
     Permission getPermission(String name);
 
     org.bukkit.command.PluginCommand getPluginCommand(String pluginName, String commandName);

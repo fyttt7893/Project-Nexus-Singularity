@@ -242,10 +242,28 @@ public final class EntrypointInvoker {
                         break;
                     }
                 }
+                boolean serverInit = false;
                 if (onInit != null) {
                     onInit.invoke(instance);
                     invoked++;
                     notes.add(entry + " -> onInitialize OK");
+                } else if (nexus.load.SideDetector.env()
+                        == nexus.load.SideDetector.Env.SERVER_DEDICATED) {
+                    // V9.5-R2：DedicatedServerModInitializer.onInitializeServer 此前从不
+                    // 被调用（fabric.mod.json "server" 键入口类通常只实现该接口）。
+                    for (Method m : clazz.getMethods()) {
+                        if (m.getName().equals("onInitializeServer")
+                                && m.getParameterCount() == 0
+                                && Modifier.isPublic(m.getModifiers())) {
+                            m.invoke(instance);
+                            invoked++;
+                            notes.add(entry + " -> onInitializeServer OK (dedicated env)");
+                            serverInit = true;
+                            break;
+                        }
+                    }
+                }
+                if (onInit != null || serverInit) {
                     continue;
                 }
                 // v3 生态补全：Quilt QSL ModInitializer（onInitialize(ModContainer)，真实签名）

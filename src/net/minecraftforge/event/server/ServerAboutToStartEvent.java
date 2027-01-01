@@ -13,7 +13,8 @@ public final class ServerAboutToStartEvent extends Event {
         this.server = server;
     }
 
-    public Object getServer() {
-        return server;
+    /** V9.5：JEI 生命周期处理器真实签名（Object 导致 NSMD 描述符失配）。 */
+    public net.minecraft.server.MinecraftServer getServer() {
+        return (net.minecraft.server.MinecraftServer) server;
     }
 }

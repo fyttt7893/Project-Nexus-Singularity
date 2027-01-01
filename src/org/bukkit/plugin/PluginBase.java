@@ -21,6 +21,11 @@ public abstract class PluginBase implements Plugin {
     private FileConfiguration newConfig;
     private PluginDescriptionFile description;
 
+    /** V9.5-R2：构造期注入通道——真实 Bukkit 由 PluginClassLoader 在 JavaPlugin 构造
+     *  前注入 description；Slimefun 构造器内即调用 getDescription()。 */
+    public static final ThreadLocal<PluginDescriptionFile> PENDING_DESCRIPTION =
+            new ThreadLocal<>();
+
     @Override
     public final String getName() {
         return description == null ? "unknown" : description.getName();

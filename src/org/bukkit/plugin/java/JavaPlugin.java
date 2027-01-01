@@ -21,6 +21,21 @@ public abstract class JavaPlugin extends PluginBase {
 
     protected JavaPlugin() {
         BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.<init>", "<init>()");
+        // V9.5-R2：消费构造期 pending description（BukkitKernel 在 newInstance 前
+        // 注入）——插件构造器内 getDescription() 不再返回 null（Slimefun 根因）。
+        org.bukkit.plugin.PluginDescriptionFile pending =
+                org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.get();
+        if (pending != null) {
+            init(pending);
+            org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.remove();
+        }
+    }
+
+    /** V9.5-R2：Slimefun UpdaterService 真实调用面。 */
+    public java.io.File getFile() {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.getFile", "getFile()");
+        return new java.io.File(getDataFolder().getParentFile(),
+                (getDescription() == null ? "plugin" : getDescription().getName()) + ".jar");
     }
 
     public static JavaPlugin getPlugin(Class<? extends JavaPlugin> clazz) {

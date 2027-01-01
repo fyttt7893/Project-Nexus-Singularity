@@ -4,3 +4,8 @@
 08 verify-error-crash host=1.16.5
 09 verify-error-crash host=1.18.2
 10 verify-error-crash host=1.20.4
+13 verify-error-crash host=1.16.5
+14 verify-error-crash host=1.18.2
+15 verify-error-crash host=1.20.4
+16 verify-error-crash host=1.21.1
+16 verify-round-failed host=1.21.1

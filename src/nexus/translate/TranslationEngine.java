@@ -295,17 +295,36 @@ public final class TranslationEngine {
 
         @Override
         public String mapFieldName(String owner, String name, String desc) {
-            if (!owner.startsWith("net/minecraft/") || isLegacyProvided(owner)) {
+            if (isLegacyProvided(owner)) {
                 return name;
             }
-            String obf = hostMappings.memberToObf.get(ProguardMappings.memberKey(
-                    owner.replace('/', '.'), name, ""));
-            return obf != null ? obf : name;
+            if (owner.startsWith("net/minecraft/")) {
+                String obf = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                        owner.replace('/', '.'), name, ""));
+                if (obf != null) {
+                    return obf;
+                }
+            }
+            // V9.5-R2：SRG member-id 回退——未走 jar 级 SRG 重映射的依赖 jar 残留
+            // field_/f_ 引用按全局部键（srg 名 + 字段类型 desc）解析。
+            ForgeSrgRemapper srg = session.srgChain();
+            if (srg != null && ForgeSrgRemapper.isSrgMemberName(name)) {
+                String host = srg.fieldGlobalKeys.get(name + desc);
+                if (host != null) {
+                    return host;
+                }
+            }
+            return name;
         }
 
         @Override
         public String mapMethodName(String owner, String name, String desc) {
-            if (!owner.startsWith("net/minecraft/") || isLegacyProvided(owner)) {
+            if (isLegacyProvided(owner)) {
+                return name;
+            }
+            // V9.5-R2：非 MC owner 的 srg 形成员名（mod 子类 owner 的继承引用）也需
+            // 解析——srg id 全局唯一，全局部键与 owner 无关。
+            if (!owner.startsWith("net/minecraft/") && !ForgeSrgRemapper.isSrgMemberName(name)) {
                 return name;
             }
             String cacheKey = owner + "/" + name + desc;
@@ -330,6 +349,15 @@ public final class TranslationEngine {
             String walked = walkHierarchy(owner, name, argsOnly, new java.util.HashSet<>());
             if (walked != null) {
                 return walked;
+            }
+            // V9.5-R2：SRG member-id 回退——jar 级重映射覆盖不到的 func_/m_ 引用按
+            // 全局键（srg 名 + 完整 desc，含返回类型）解析（balm/waystones 实证）。
+            ForgeSrgRemapper srg = session.srgChain();
+            if (srg != null && ForgeSrgRemapper.isSrgMemberName(name)) {
+                String host = srg.methodGlobalKeys.get(name + desc);
+                if (host != null) {
+                    return host;
+                }
             }
             session.recordUnmapped(owner + "." + name);
             return name;
@@ -478,6 +506,18 @@ public final class TranslationEngine {
 
         public IsolatedLoaderApi loader() {
             return loader;
+        }
+
+        /** V9.5-R2：会话附加的 Forge SRG 链（加载期成员名回退数据源；null = 不生效）。 */
+        private volatile ForgeSrgRemapper srgChain;
+
+        /** 构造后回填（NexusKernel srgEra 块在 jar 级重映射建链后挂载）。 */
+        public void attachSrgChain(ForgeSrgRemapper srgChain) {
+            this.srgChain = srgChain;
+        }
+
+        public ForgeSrgRemapper srgChain() {
+            return srgChain;
         }
 
         void recordTranslation(String cls, String owner, String name, String desc) {

@@ -715,6 +715,10 @@ public final class NexusKernel {
                                 .remapForgeSrgForHost(jarJarExtras.get(i), home, modVersion));
                         extras.set(jarJarBase + i, jarJarExtras.get(i));
                     }
+                    // V9.5-R2：SRG 链挂到会话——加载期 NamespaceRemapper 对残留
+                    // func_/m_、field_/f_ 引用按全局部键回退解析。
+                    session.attachSrgChain(
+                            nexus.translate.TinyRemapperIntegration.srgChainFor(modVersion));
                 }
             }
         }

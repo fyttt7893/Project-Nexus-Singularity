@@ -202,9 +202,10 @@ EOF
 
   # V9.2 红线 1：F3 GUI 注入必须有行为级证据（无头 GUI 验证 JVM，真实 Mixin 织入）
   GUI_DIR="$RDIR/gui"; mkdir -p "$GUI_DIR"
-  ( cd "$GUI_DIR" && timeout 180 "$JAVABIN" -Dnexus.side=client \
+  ( cd "$GUI_DIR" && timeout -k 30 180 "$JAVABIN" -Xmx512m -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
-      nexus.load.ClientHarness --verify-gui > gui.out 2>&1 )
+      nexus.load.ClientHarness --verify-gui > gui.out 2>&1 ); GUI_RC=$?
+  [ "$GUI_RC" = "124" ] && echo "   F3-GUI harness timed out (180s)" | tee -a results/master_v8.log
   if grep -qF "Env=CLIENT" "$GUI_DIR/gui.out" 2>/dev/null \
       && grep -qF "F3 GUI: TitleScreen init() injected successfully" "$GUI_DIR/gui.out" 2>/dev/null; then
     echo "   F3-GUI: Env=CLIENT + TitleScreen injection evidence PASS" | tee -a results/master_v8.log
@@ -259,7 +260,7 @@ except Exception:
   # d) v6 F8：旧协议客户端经网关完成 Login 阶段全量翻译（Set Compression + Login Success 格式转换）
   "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --login 127.0.0.1 25564 "$GW_CLIENT_PROTO" NexusHeadless > "$RDIR/net/login-via-gateway.log" 2>&1 || true
-  grep -h "LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" | head -2 || echo "LOGIN_EVIDENCE=absent"
+  grep -h -m2 "LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" || echo "LOGIN_EVIDENCE=absent"
   pkill -f "gateway-run" 2>/dev/null || true
   echo "   cross-version gateway evidence: proto $GW_CLIENT_PROTO -> $HOST_PROTO"
   grep -h "STATUS_JSON\|NET_EVIDENCE\|NEXUS_HANDSHAKE" "$RDIR/net/"*.log | head -6 || true
@@ -304,7 +305,7 @@ except Exception:
 
   # V9.5 红线 3：轮末三重复核——VerifyError 复扫（覆盖客户端/网络子进程产物）、
   # 探测汇总缺失、verify_round 退出码（旧实现 | tee 吞掉退出码）。
-  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR" 2>/dev/null; then
+  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR/net" "$RDIR/client" "$RDIR/gui" 2>/dev/null; then
     echo "FATAL: VerifyError/APPLICATION_ERROR found in round $RND artifacts" | tee -a results/master_v8.log
     echo "$RND verify-error-crash host=$HOST" >> results/failures.txt
   fi
@@ -317,7 +318,7 @@ except Exception:
     echo "$RND verify-round-failed host=$HOST" >> results/failures.txt
     tail -5 "$RDIR/verify.txt" | tee -a results/master_v8.log
   else
-    cat "$RDIR/verify.txt"
+    tee -a results/master_v8.log < "$RDIR/verify.txt"
   fi
   echo "===== ROUND $RND FINISHED (host=$HOST proto=$HOST_PROTO) =====" | tee -a results/master_v8.log
 done

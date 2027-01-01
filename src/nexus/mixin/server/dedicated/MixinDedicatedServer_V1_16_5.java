@@ -1,0 +1,23 @@
+package nexus.mixin.server.dedicated;
+
+import nexus.hooks.NexusHooks;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/**
+ * V9.5：1.16.5 混淆宿主 DedicatedServer（zg）构造器捕获，取代
+ * HostWeaver.DedicatedServerHook 的手写 ASM 注入（红线 1：MC 类只允许 Mixin）。
+ * 注入点 @At("RETURN")——构造器完成时 this 已完全初始化，验证器安全。
+ */
+@Mixin(targets = "zg", remap = false)
+public abstract class MixinDedicatedServer_V1_16_5 {
+
+    @Inject(method = "<init>", at = @At("RETURN"), remap = false, require = 0)
+    private void nexus$captureServer(CallbackInfo ci) {
+        NexusHooks.onDedicatedServerCtor(this);
+        nexus.load.SideDetector.noteServerLoaded(
+                "MixinDedicatedServer_V1_16_5.<init>");
+    }
+}

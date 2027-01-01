@@ -49,6 +49,8 @@ MOVABLE_PREFIXES = (
 
 # 内核按字符串/真实类消费、且 MC-free 的注解/枚举：强制留在 agent jar
 FORCE_KEEP = (
+    # V9.5：ForgeKernel 直接投递（内核域引用面）；getServer() 返回 MinecraftServer
+    "net/minecraftforge/event/server/ServerAboutToStartEvent",
     "net/minecraftforge/api/distmarker/OnlyIn",
     "net/minecraftforge/api/distmarker/Dist",
     "net/neoforged/api/distmarker/OnlyIn",

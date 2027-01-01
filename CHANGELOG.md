@@ -26,6 +26,25 @@
 - **负向断言**：master/dual 新增 `VerifyError|APPLICATION_ERROR` 即 FAILED 的
   硬断言，任何客户端崩溃直接判失败，不再以进程退出码掩盖。
 
+## v9.5 Round 1/2（256+ 迭代子代理调度·首批 32 个已完成）
+
+- **Round 1（16 子代理）**：Forge 生命周期根修（`postSetup` 精确匹配吞异常——
+  FMLCommonSetupEvent 从未投递；`registerStatic` 真实通道）；JarJar SRG 重映射
+  no-op 修复（extras 未同步）；ichunutil `createLogger`（Morph/PortalGun×3 槽）、
+  `ForgeRegistries.SOUND_EVENTS`、`ConfigurationScreen(ModContainer,Screen)`、
+  `PermissionRemovedExecutor`、`EntitiesLoadEvent`、`CookingRecipe`、
+  `NamespacedKey(Plugin)`、`scheduleSyncDelayedTask`；verify_round 三处假通过收紧；
+  轮末三重复核（VerifyError 复扫/汇总缺失/verify_round 退出码）+ GUI 验证超时。
+- **Round 2（16 子代理）**：DedicatedServer 构造捕获整体迁移版本化 Mixin
+  （`server.dedicated.MixinDedicatedServer_*`，删除 HostWeaver 手写 ASM 注入——
+  红线 1 全面合规）；SRG member-id 运行时回退（balm/waystones/create 实证链）；
+  ContentInjector 混淆宿主 keySet/containsKey 多策略解析；Fabric
+  `onInitializeServer` 真实调用；c2me `class_6575 <: class_5819` 层次边；
+  `Permission(String,PermissionDefault)`/`removePermission`/`JavaPlugin.getFile`
+  /构造期 description 注入；`ServerAboutToStartEvent.getServer` 类型化 +
+  `NetworkRegistry.newEventChannel`；registerStatic 引擎解包修复；master 脚本
+  timeout -k/复扫范围/verify 输出持久化。
+
 ## v9.4（2027-01-01，真实客户端崩溃根除）
 
 - **Mixin 环境**：`NexusMixinService.getSideName()` 不再硬编码 `SERVER`，按

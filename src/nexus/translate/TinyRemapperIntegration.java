@@ -287,6 +287,15 @@ public final class TinyRemapperIntegration {
     private static final java.util.Map<String, Path> FORGE_CACHE =
             new java.util.concurrent.ConcurrentHashMap<>();
 
+    /** V9.5-R2：已构建的 SRG 链（modVersion -> 链），供 TranslationSession 挂链。 */
+    private static final java.util.Map<String, ForgeSrgRemapper> SRG_CHAINS =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** modVersion 对应的 SRG 链（未构建返回 null——回退不生效）。 */
+    public static ForgeSrgRemapper srgChainFor(String modVersion) {
+        return SRG_CHAINS.get(modVersion);
+    }
+
     /**
      * Forge 1.20.1- 生产 mod（SRG 成员名 + 时代对应类命名空间）的三段链重映射：
      * mod 命名空间 -> obf(宿主)（类：SRG/mojmap -> obf；成员：srg -> obf(宿主)）。
@@ -325,6 +334,7 @@ public final class TinyRemapperIntegration {
                 }
                 chain = ForgeSrgRemapper.build(tsrg,
                         ProguardMappings.loadCached(modProguard), engine.hostMappings());
+                SRG_CHAINS.put(modVersion, chain);
                 NexusLogger.info("ForgeSrgRemapper chain armed for " + pairKey
                         + " (" + chain.classMap.size() + " classes, "
                         + chain.methods.size() + " methods, "

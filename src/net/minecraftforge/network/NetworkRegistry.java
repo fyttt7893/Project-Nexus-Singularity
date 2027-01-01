@@ -4,5 +4,14 @@ package net.minecraftforge.network;
 
 public class NetworkRegistry {
 
+    /** V9.5：JEI NetworkHandler 真实调用面。 */
+    public static net.minecraftforge.network.event.EventNetworkChannel newEventChannel(
+            net.minecraft.resources.ResourceLocation name,
+            java.util.function.Supplier<java.lang.String> networkProtocolVersion,
+            java.util.function.Predicate<java.lang.String> clientAcceptedVersions,
+            java.util.function.Predicate<java.lang.String> serverAcceptedVersions) {
+        return new net.minecraftforge.network.event.EventNetworkChannel();
+    }
+
     public static net.minecraftforge.network.ServerStatusPing$ChannelData ABSENT = null;
 }

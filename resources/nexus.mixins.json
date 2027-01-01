@@ -11,7 +11,12 @@
     "client.titlescreen.MixinTitleScreen_V1_18_2",
     "client.titlescreen.MixinTitleScreen_V1_20_4",
     "client.titlescreen.MixinTitleScreen_V1_21_1",
-    "client.titlescreen.MixinTitleScreen_V24W06A"
+    "client.titlescreen.MixinTitleScreen_V24W06A",
+    "server.dedicated.MixinDedicatedServer_V1_16_5",
+    "server.dedicated.MixinDedicatedServer_V1_18_2",
+    "server.dedicated.MixinDedicatedServer_V1_20_4",
+    "server.dedicated.MixinDedicatedServer_V1_21_1",
+    "server.dedicated.MixinDedicatedServer_V24W06A"
   ],
   "injectors": {
     "defaultRequire": 0

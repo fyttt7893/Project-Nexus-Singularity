@@ -153,24 +153,30 @@ public final class MixinSupport {
     }
 
     /**
-     * V9.3：解析当前宿主版本对应的混淆 TitleScreen 类名/init() 名并加入白名单。
-     * 映射来源：仓库内嵌 Mojang client mappings 摘要（nexus/obf/titlescreen.properties）。
+     * V9.5：当前宿主版本（显式属性优先，回退 VersionDetector；无解析返回 null）。
+     */
+    private static String hostVersion() {
+        String version = System.getProperty("nexus.baseGameVersion");
+        if (version == null || version.isEmpty()) {
+            version = nexus.core.VersionDetector.detect();
+        }
+        return (version == null || version.isEmpty() || "unresolved".equals(version))
+                ? null : version;
+    }
+
+    /**
+     * V9.3/V9.5：当前宿主对应的混淆 TitleScreen / DedicatedServer 目标类注册白名单。
+     * 统一经 TitleScreenMappings / DedicatedServerMappings 读取（消除并行解析漂移）；
+     * 织入本体由版本化 Mixin（TitleScreenConfigPlugin 门控）完成。
      */
     private static void registerObfuscatedTitleScreen() {
         try {
-            String version = System.getProperty("nexus.baseGameVersion");
-            if (version == null || version.isEmpty()) {
-                version = nexus.core.VersionDetector.detect();
+            String version = hostVersion();
+            if (version == null) {
+                return;
             }
-            java.util.Properties props = new java.util.Properties();
-            try (java.io.InputStream in = MixinSupport.class
-                    .getResourceAsStream("/nexus/obf/titlescreen.properties")) {
-                if (in != null) {
-                    props.load(in);
-                }
-            }
-            String target = props.getProperty(version + ".target");
-            String init = props.getProperty(version + ".init");
+            String target = TitleScreenMappings.target(version);
+            String init = TitleScreenMappings.init(version);
             if (target != null && init != null) {
                 obfTitleScreen = target;
                 obfInit = init;
@@ -179,8 +185,15 @@ public final class MixinSupport {
                         + "." + obfInit + "() for " + version
                         + " (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)");
             }
+            String dsTarget = DedicatedServerMappings.target(version);
+            if (dsTarget != null) {
+                TRANSFORM_TARGETS.add(dsTarget);
+                NexusLogger.info("DedicatedServer target registered: " + dsTarget
+                        + " for " + version
+                        + " (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)");
+            }
         } catch (Throwable t) {
-            NexusLogger.warn("F3 GUI obfuscated target resolution failed: " + t);
+            NexusLogger.warn("obfuscated target resolution failed: " + t);
         }
     }
 

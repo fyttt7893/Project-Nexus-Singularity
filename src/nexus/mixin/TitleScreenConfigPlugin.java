@@ -53,6 +53,19 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        // V9.5：版本化 DedicatedServer mixin（server.dedicated.MixinDedicatedServer_*）
+        // 与 TitleScreen 系同构门控——仅当前宿主版本的 obf 目标类可见时应用。
+        if (mixinClassName != null && mixinClassName.contains(".dedicated.MixinDedicatedServer_")) {
+            String dsVersion = hostVersion();
+            String dsTarget = dsVersion == null ? null
+                    : nexus.mixin.DedicatedServerMappings.target(dsVersion);
+            boolean applies = targetClassName != null
+                    && targetClassName.equals(dsTarget)
+                    && hostResourceVisible(dsTarget.replace('.', '/') + ".class");
+            NexusLogger.info("Mixin gate: " + mixinClassName + " target="
+                    + targetClassName + " -> " + (applies ? "APPLY" : "skip"));
+            return applies;
+        }
         if (mixinClassName == null || !mixinClassName.contains("MixinTitleScreen")) {
             return true; // Sentinel 等非 F3 GUI mixin 一律放行
         }
@@ -88,17 +101,27 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
         NexusLogger.info("F3 GUI mixin applied: " + mixinClassName + " -> " + targetClassName);
     }
 
-    // ==================== 宿主可见性 ====================
-
-    /** 当前宿主版本对应的 obf TitleScreen 类名（无映射返回 null）。 */
-    private static String obfTargetForCurrentHost() {
+    /** 当前宿主版本（显式属性优先，回退 VersionDetector）。 */
+    private static String hostVersion() {
         try {
             String version = System.getProperty("nexus.baseGameVersion");
             if (version == null || version.isEmpty()) {
                 version = nexus.core.VersionDetector.detect();
             }
-            if (version == null || version.isEmpty()
-                    || "unresolved".equals(version)) {
+            return (version == null || version.isEmpty() || "unresolved".equals(version))
+                    ? null : version;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    // ==================== 宿主可见性 ====================
+
+    /** 当前宿主版本对应的 obf TitleScreen 类名（无映射返回 null）。 */
+    private static String obfTargetForCurrentHost() {
+        try {
+            String version = hostVersion();
+            if (version == null) {
                 return null;
             }
             String target = TitleScreenMappings.target(version);

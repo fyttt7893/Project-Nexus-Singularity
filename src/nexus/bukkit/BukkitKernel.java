@@ -103,7 +103,13 @@ public final class BukkitKernel {
                 return new PluginLoadResult(null, "", "main class " + desc.getMain()
                         + " does not extend org.bukkit.plugin.java.JavaPlugin");
             }
-            JavaPlugin plugin = (JavaPlugin) clazz.getDeclaredConstructor().newInstance();
+            org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.set(desc);
+            JavaPlugin plugin;
+            try {
+                plugin = (JavaPlugin) clazz.getDeclaredConstructor().newInstance();
+            } finally {
+                org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.remove();
+            }
             plugin.init(desc);
             pluginManager.register(plugin);
             plugin.onLoad();
@@ -461,6 +467,13 @@ public final class BukkitKernel {
         @Override
         public void addPermission(Permission perm) {
             permissions.put(perm.getName(), perm);
+        }
+
+        @Override
+        public void removePermission(Permission perm) {
+            if (perm != null) {
+                permissions.remove(perm.getName());
+            }
         }
 
         @Override

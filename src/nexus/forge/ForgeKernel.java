@@ -249,7 +249,10 @@ public final class ForgeKernel {
             // V9.5 修复：旧实现以 register(Object) 传 Class 对象，ForgeEventBus 扫描
             // java.lang.Class 的方法 -> 0 handlers。改走真正的 registerStatic 通道。
             int added;
-            if (bus instanceof ForgeEventBus feb) {
+            // V9.5-R2：四种总线对象均为 API 包装类（私有 engine 字段持有
+            // ForgeEventBus），instanceof ForgeEventBus 永不匹配——先解包再注册。
+            Object eng = bus.getClass().getMethod("engine").invoke(bus);
+            if (eng instanceof ForgeEventBus feb) {
                 added = feb.registerStatic(subClass, currentModId());
             } else {
                 java.lang.reflect.Method register = bus.getClass()
