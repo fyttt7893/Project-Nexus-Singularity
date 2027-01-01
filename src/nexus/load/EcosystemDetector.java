@@ -30,6 +30,27 @@ import nexus.scan.MiniYaml;
  * <p>每个识别分支都真实读取 jar 结构（条目枚举）/ 清单（MANIFEST.MF 主属性）/
  * 入口文件（根级 JSON/YAML/TOML 元数据），不做任何基于文件名的猜测。</p>
  *
+ * <p><b>与 ModScanner 的双层判定语义边界</b>（v9.6 R3-11，R2-9 REQUEST 固化）：</p>
+ * <table border="1">
+ *   <tr><th>层</th><th>职责</th><th>顺序与置信度传递</th></tr>
+ *   <tr><td>第一层 nexus.scan.ModScanner.scanDeep（主链）</td>
+ *       <td>元数据识别 + ASM 内省 + 生态细分（refineFabricFamily），产出完整 ModArtifact</td>
+ *       <td><b>先跑</b>。主链命中（fabric/quilt/forge/bukkit/历史加载器）时本类不参与，
+ *           两层识别链同序（bukkit→fish(fml.mod.json)→fabric(+细分)→quilt→…），保证同源判定。</td></tr>
+ *   <tr><td>第二层 EcosystemDetector.detect（本类，统一兑底）</td>
+ *       <td>独立识别器：① ModScanner 主链判 UNKNOWN / 异常时由
+ *           ModScanner.backfillFromEcosystemDetector 兑底；② nexus.load 侧直调（独立
+ *           调用方）</td>
+ *       <td><b>后跑</b>。置信度单向传递：仅 <code>VERIFIED</code> 且非 UNKNOWN 的 Detection
+ *           才回填 ModArtifact（CANDIDATE / UNKNOWN 一律不回填，保持 UNKNOWN 不臆造）；
+ *           回灌成功 source 带 " [EcosystemDetector backfill]" 尾标。直调方则拿到全部
+ *           CANDIDATE/VERIFIED 结果自行决策。</td></tr>
+ * </table>
+ * <p>双层职责分工：主链可读元数据时绝不依赖本类（避免双重收集）；本类仅覆盖主链不可达的
+ * 形态（如 mods.toml 损坏表头的容忍回退、fml.mod.json 等主链未直读的入口）。两层
+ * fabric 家族细分规则保持同口径（键归一化 equals + 版本上界比较），差异仅在本类多出
+ * 置信度分级。</p>
+ *
  * <p><b>指纹库</b>（置信度：verified=真实样本已验证 / candidate=源码或派生线索核实、
  * 待语料闭环；数据来源逐条注明）：</p>
  * <table border="1">
@@ -68,23 +89,62 @@ import nexus.scan.MiniYaml;
  *       <td>candidate</td><td>FyberOptic/Meddle 源码核实（T2-D 记录：
  *       Meddle.java:151/181 attr.getValue("TweakClass")/("TransformerClass")），
  *       语料 0 件（T3-H 实证），分支由合成样本结构测试</td></tr>
- *   <tr><td>FishModLoader</td><td>fabric.mod.json 且 depends 引用 loader modid
- *       fishmodloader（连字符归一化 equals）；或 fabric.mod.json id == fishmodloader（加载器本体 jar）</td>
- *       <td>candidate</td><td>Ecosystem.java T2-D 源码核实线索：FishModLoader v2+
- *       复用 fabric-loader 发现机制、Constants.MOD_ID="fishmodloader"。仓库无样本
- *       （MITE 1.6.4 R196.zip 为 2017 年原始 class 分发，先于 FishModLoader；
- *       component_pool depends 键清单无 fishmodloader——T3-H 实证）</td></tr>
+ *   <tr><td>FishModLoader</td><td><b>根 fml.mod.json</b>（加载器 fork 将 fabric.mod.json 改名
+ *       fml.mod.json——ModDiscoverer.computeJarFile 源码核实 zf.getEntry("fml.mod.json")）
+ *       且 depends 引用 loader modid <code>fishmodloader</code>（连字符归一化 equals）
+ *       → verified；fml.mod.json 无该键（fork 专属入口名，无样本）→ candidate；
+ *       旧线 fabric.mod.json + depends.fishmodloader（v2 时代形态，T2-D 源码核实）→ candidate。
+ *       加载器自描述 fabric.mod.json id==fishmodloader 探针已由真实加载器 jar 证伪移除
+ *       （见下）</td>
+ *       <td>verified（fml.mod.json+depends 键）/ candidate（其余两臂）</td>
+ *       <td>R3-11 真实语料闭环：MITE-ITE/mite-renewed libs 下的 jeffy-lib-1.0.0.jar、
+ *       OhMyCommands-3.0.jar（真实编译 jar，depends.fishmodloader ">=3.4.0"/">=3.4.1"、
+ *       depends.minecraft "1.6.4-mite"）+ mite-renewed/spark-mite fml.mod.json 源模板
+ *       （">=3.4.2"）；XiaoYuOvO/FishModLoader HEAD 源码（Constants.MOD_ID、
+ *       discovery 三处 fml.mod.json、ChangeLogCN v3.3.3 “MITE 的 modid 修改为 minecraft，
+ *       版本修改为 1.6.4-mite”）。</td></tr>
+ *   <tr><td>FishModLoader 加载器本体</td><td>fabric.mod.json id==fishmodloader 探针
+ *       <b>已证伪删除</b>：真实 FishModLoader-v3.4.3.jar 根 fabric.mod.json 是内嵌
+ *       Manningham Mills（id "mm"，depends fabricloader &gt;=0.7.0），加载器自身以 builtin
+ *       方式注册（FishModLoader.java BuiltinModMetadata.Builder(MOD_ID,...)），
+ *       不携带自描述元数据文件</td><td>—（移除）</td>
+ *       <td>R3-11：mite-renewed/libs/FishModLoader-v3.4.3.jar 实测（295 件
+ *       net/xiaoyu233/fml/ 类条目；fml.mod.json 不存在）</td></tr>
+ *   <tr><td>Cursed Fabric</td><td>fabric.mod.json depends 键 <code>legacy-api-base</code>
+ *       （Cursed Legacy API 基座模块 modid，与 Legacy Fabric 的 legacy-fabric-api-base
+ *       归一化后不碰撞）→ verified；cursed-* 键（T2-D 源码核实，真实 mod depends
+ *       fabricloader，0 语料）→ candidate；minecraft 精确/上界 beta 两段尾
+ *       （"1.0.0-beta.7.3"）或 b1./a1./c0. 前缀 → verified（beta 尾）/ candidate（前缀）</td>
+ *       <td>verified / candidate 分级如左</td><td>R3-11 真实语料：minecraft-cursed-legacy
+ *       /Cursed-Legacy-API 16 份 manifest（minecraft 全部 "1.0.0-beta.7.3"，13 个
+ *       legacy-* 模块键）+ Example-Mod 模板；/tmp/nexus_modpack BetaHorizonsPack 16 件
+ *       Babric/StationAPI jar 同形态（1.0.0-beta.7.3）——Babric 无独立 Ecosystem 常量，
+ *       归 CURSED_FABRIC 家族（与 ModScanner 同口径）。</td></tr>
+ *   <tr><td>Legacy Fabric</td><td>fabric.mod.json depends 键 <code>legacy-fabric</code> /
+ *       <code>legacy-fabric-api</code>（官方 API modid）→ verified；id 归一化 equals
+ *       legacy-fabric-api / legacy-fabric（官方 API 聚合 jar 自描述，其 depends 仅
+ *       fabricloader+osl、无 minecraft 键，键/版本探针均不可达）→ verified；
+ *       minecraft 正式版号上界 ≤1.13.2（如 ">=1.3 &lt;=1.13.2"）→ verified</td>
+ *       <td>verified</td><td>R3-11 真实语料：Modrinth legacy-fabric-api-1.25.0.jar
+ *       （外层 id=legacy-fabric-api，depends {fabricloader ">=0.18.4", osl
+ *       ">=0.27.0-alpha.7"}）+ 内嵌 legacy-fabric-api-base-2.2.0.jar（depends.minecraft
+ *       ">=1.3 &lt;=1.13.2"、provides 字段）；Legacy-Fabric/fabric-example-mod-kotlin 模板
+ *       （depends fabricloader ">=0.16.0" + minecraft "1.8.9"）。</td></tr>
  * </table>
  *
  * <p><b>识别链优先级</b>（与 nexus/scan/ModScanner.scanDeep 对齐——多生态打包 jar
  * Bukkit 优先，vanilla 宿主上 BukkitKernel 才能提供真实功能；历史加载器先于
  * 旧 Forge 兜底，避免 Rift 等形态被 mcmod.info 吞掉）：
- * bukkit → fabric(+FishModLoader 细分) → quilt → neoforge.mods.toml → mods.toml
- * → liteloader → rift → meddle → 旧 Forge(mcmod.info) → FML 包前缀 → UNKNOWN。</p>
+ * bukkit → fml.mod.json(FishModLoader) → fabric(+Cursed/Legacy/Fish 细分) → quilt
+ * → neoforge.mods.toml → mods.toml → liteloader → rift → meddle → 旧 Forge(mcmod.info)
+ * → FML 包前缀 → UNKNOWN。fml.mod.json 先于 fabric.mod.json：该入口名为加载器
+ * fork 专属（ModDiscoverer 仅识别 fml.mod.json），携带它的 jar 以 FishModLoader
+ * 生态为先。</p>
  *
  * <p>不可读 jar 不抛异常：返回 UNKNOWN + source="unreadable: ..."（交由内核判定
- * UNREADABLE 语义）。Fabric 家族中 Cursed/Legacy Fabric 的版本约束细分归
- * ModScanner.refineFabricFamily（T3-H 修复面），本类不重复实现，见 ## REQUESTS。</p>
+ * UNREADABLE 语义）。fabric.mod.json 的 Cursed/Legacy Fabric 细分与 ModScanner.
+ * refineFabricFamily 同口径（R1-11 REQUEST #3 落地；差异：本类带置信度分级，且新增
+ * R3-11 语料确证的 legacy-api-base 键与 legacy-fabric-api id 探针）。</p>
  */
 public final class EcosystemDetector {
 
@@ -183,6 +243,7 @@ public final class EcosystemDetector {
         Builder b = new Builder(jar);
         try (JarFile jf = new JarFile(jar.toFile())) {
             if (!readBukkit(jf, b)
+                    && !readFishModLoader(jf, b)
                     && !readFabric(jf, b)
                     && !readQuilt(jf, b)
                     && !readForgeToml(jf, "META-INF/neoforge.mods.toml", b)
@@ -249,11 +310,22 @@ public final class EcosystemDetector {
         return s;
     }
 
-    // ---------- FABRIC + FishModLoader 细分 ----------
+    // ---------- FISH MOD LOADER（fml.mod.json verified / 旧线 fabric 形态 candidate） ----------
 
-    /** Fabric：根 fabric.mod.json（id/name/version/depends/entrypoints/mixins 全量实读）。 */
-    private static boolean readFabric(JarFile jf, Builder b) throws IOException {
-        JarEntry e = jf.getJarEntry("fabric.mod.json");
+    /**
+     * FishModLoader（v3.3.3+）：根 fml.mod.json（加载器 fork 将 fabric.mod.json 改名——
+     * XiaoYuOvO/FishModLoader ModDiscoverer.computeJarFile zf.getEntry("fml.mod.json")
+     * 源码核实；真实编译 jar jeffy-lib-1.0.0 / OhMyCommands-3.0 实测同形态）。
+     * depends 引用 loader modid fishmodloader（Constants.MOD_ID，连字符归一化 equals）
+     * → VERIFIED（4 件真实样本：jeffy-lib ">=3.4.0"、OhMyCommands ">=3.4.1"、
+     * mite-renewed/spark-mite 模板 ">=3.4.2"）；depends 无该键但入口名存在 →
+     * CANDIDATE（fork 专属入口名，源码核实，无不含该键样本）。
+     * depends.minecraft 真实形态 "1.6.4-mite"（ChangeLogCN v3.3.3，jeffy-lib 实测）。
+     * 注意：加载器本体 jar 无 fml.mod.json，根 fabric.mod.json 是内嵌 Manningham
+     * Mills（id "mm"）——id==fishmodloader 自描述探针已由真实加载器 jar 证伪移除。
+     */
+    private static boolean readFishModLoader(JarFile jf, Builder b) throws IOException {
+        JarEntry e = jf.getJarEntry("fml.mod.json");
         if (e == null) {
             return false;
         }
@@ -261,21 +333,20 @@ public final class EcosystemDetector {
         if (o == null) {
             return false;
         }
-        b.ecosystem = Ecosystem.FABRIC;
-        b.source = "fabric.mod.json";
+        b.ecosystem = Ecosystem.FISH_MOD_LOADER;
         b.modId = str(o, "id");
         b.name = str(o, "name", b.modId);
         b.version = str(o, "version");
         JsonObject depends = obj(o, "depends");
+        if (depends != null && hasDependsKey(depends, "fishmodloader", "fish-mod-loader")) {
+            b.confidence = Confidence.VERIFIED;
+            b.source = "fml.mod.json depends fishmodloader";
+        } else {
+            b.confidence = Confidence.CANDIDATE;
+            b.source = "fml.mod.json (no loader depends) [candidate]";
+        }
         if (depends != null) {
             addVersionSpec(b, depends.get("minecraft"));
-        }
-        // R1-11 FishModLoader 细分（candidate）：depends 引用 loader modid fishmodloader
-        // 或 fabric.mod.json id 即加载器本体（Constants.MOD_ID）
-        if (isFishModLoader(o, depends)) {
-            b.ecosystem = Ecosystem.FISH_MOD_LOADER;
-            b.confidence = Confidence.CANDIDATE;
-            b.source = "fabric.mod.json depends fishmodloader [candidate]";
         }
         JsonObject entrypoints = obj(o, "entrypoints");
         if (entrypoints != null) {
@@ -306,24 +377,250 @@ public final class EcosystemDetector {
         return true;
     }
 
+    // ---------- FABRIC + Cursed/Legacy/Fish 细分 ----------
+
+    /** Fabric：根 fabric.mod.json（id/name/version/depends/entrypoints/mixins 全量实读）。
+     *  Cursed/Legacy/Fish 家族细分见 refineFabricFamily（R3-11 与 ModScanner 同口径 +
+     *  语料新增键/id 探针 + 置信度分级）。 */
+    private static boolean readFabric(JarFile jf, Builder b) throws IOException {
+        JarEntry e = jf.getJarEntry("fabric.mod.json");
+        if (e == null) {
+            return false;
+        }
+        JsonObject o = parseJsonObject(jf.getInputStream(e));
+        if (o == null) {
+            return false;
+        }
+        b.ecosystem = Ecosystem.FABRIC;
+        b.source = "fabric.mod.json";
+        b.modId = str(o, "id");
+        b.name = str(o, "name", b.modId);
+        b.version = str(o, "version");
+        JsonObject depends = obj(o, "depends");
+        JsonElement mc = depends == null ? null : depends.get("minecraft");
+        if (mc != null) {
+            addVersionSpec(b, mc);
+        }
+        // R3-11：Cursed/Legacy/Fish 家族细分（与 ModScanner.refineFabricFamily 同口径
+        // + R3-11 语料新增探针，带置信度分级）
+        refineFabricFamily(b, depends, mc, b.modId);
+        JsonObject entrypoints = obj(o, "entrypoints");
+        if (entrypoints != null) {
+            for (String ep : stringList(entrypoints.get("main"))) {
+                b.entrypoints.add(ep);
+            }
+            for (String ep : stringList(entrypoints.get("server"))) {
+                b.entrypoints.add(ep);
+                b.serverEntrypoints.add(ep);
+            }
+            for (String ep : stringList(entrypoints.get("client"))) {
+                b.clientEntrypoints.add(ep);
+            }
+        }
+        JsonElement mixins = o.get("mixins");
+        if (mixins != null && mixins.isJsonArray()) {
+            for (JsonElement me : mixins.getAsJsonArray()) {
+                if (me.isJsonPrimitive()) {
+                    b.mixinConfigs.add(me.getAsString());
+                } else if (me.isJsonObject()) {
+                    String cfg = str(me.getAsJsonObject(), "config");
+                    if (cfg != null && !cfg.isEmpty()) {
+                        b.mixinConfigs.add(cfg);
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     /**
-     * FishModLoader 清单特征（candidate，数据来源：Ecosystem.java T2-D 源码核实——
-     * FishModLoader v2+ 复用 fabric-loader 发现机制，mod 携带 fabric.mod.json 且
-     * depends 引用 loader modid "fishmodloader"（Constants.MOD_ID））：
-     *   1. depends 键（连字符归一化 equals）== fishmodloader / fish-mod-loader；
-     *   2. fabric.mod.json id == fishmodloader（加载器本体 jar 的自描述）。
-     * 仓库无真实样本（MITE zip 为 2017 原始分发；component_pool depends 键无该键——T3-H 实证）。
+     * fabric 家族细分（R3-11；规则与 ModScanner.refineFabricFamily 同口径 + 置信度分级
+     * + 语料新增探针）。仅当细分命中时改写 b.ecosystem/source/confidence：
+     * <ol>
+     *   <li>depends 键精确匹配（连字符/下划线归一化 equals，不用 contains——两个 fork
+     *       的 API 模块均以 legacy- 前缀命名，contains 会交叉误伤）：
+     *       legacy-fabric / legacy-fabric-api（Legacy Fabric 官方 API modid，T2-D 源码
+     *       核实；真实构建 jar legacy-fabric-api-1.25.0 外层 id 同名）→ LEGACY_FABRIC
+     *       VERIFIED；legacy-api-base（Cursed Legacy API 基座，16 份真实 manifest 实证）
+     *       → CURSED_FABRIC VERIFIED；cursed-fabric-loader / cursed-*（T2-D 源码核实；
+     *       真实加载器自描述 id=fabricloader，mod depends 不出现该键，0 语料）
+     *       → CURSED_FABRIC CANDIDATE；fishmodloader / fish-mod-loader（v2 旧线形态，
+     *       T2-D 源码核实，现役 fml.mod.json 语料 0）→ FISH_MOD_LOADER CANDIDATE。</li>
+     *   <li>id 归一化 equals legacy-fabric-api / legacy-fabric（官方 API 聚合 jar 自描述，
+     *       其 depends 仅 fabricloader+osl 无 minecraft 键——键/版本探针均不可达）
+     *       → LEGACY_FABRIC VERIFIED（真实构建 jar 实证）。</li>
+     *   <li>minecraft 版本约束（上界/精确值）：beta 两段尾（"1.0.0-beta.7.3"，Cursed
+     *       Legacy/Babric 真实形态，16+16 件实证）→ CURSED_FABRIC VERIFIED；
+     *       b1./a1./c0. 前缀（fabric semver 旧版编码，T2-D 源码核实，0 语料）→
+     *       CURSED_FABRIC CANDIDATE；预发布下界（">=1.19-beta.1"，现代 fabric semver，
+     *       PlaceholderAPI 2.1.4+1.20.1 语料实证）与单段 beta 尾（"1.19-beta.1"）
+     *       一律不细分；正式版号上界 ≤1.13.2（真实样本 legacy-fabric-api-base
+     *       ">=1.3 &lt;=1.13.2"）→ LEGACY_FABRIC VERIFIED；单独下界（">=x"）不构成信号
+     *       （保守）；仅比较以数字开头的正式版号（"24w06a" 快照码 / "*" 通配跳过；
+     *       "1.6.4-mite" 含非数字尾段亦跳过上界比较）。</li>
+     * </ol>
      */
-    private static boolean isFishModLoader(JsonObject fabricMod, JsonObject depends) {
+    private static void refineFabricFamily(Builder b, JsonObject depends, JsonElement mc, String modId) {
         if (depends != null) {
-            for (String key : depends.keySet()) {
-                String k = key.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
-                if (k.equals("fishmodloader")) {
+            if (hasDependsKey(depends, "legacy-fabric", "legacy-fabric-api")) {
+                b.ecosystem = Ecosystem.LEGACY_FABRIC;
+                b.confidence = Confidence.VERIFIED;
+                b.source = "fabric.mod.json depends legacy-fabric(-api)";
+                return;
+            }
+            if (hasDependsKey(depends, "legacy-api-base")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                b.confidence = Confidence.VERIFIED;
+                b.source = "fabric.mod.json depends legacy-api-base";
+                return;
+            }
+            if (hasDependsKey(depends, "cursed-fabric-loader", "cursed-fabric", "cursedlegacy", "cursed-legacy")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                b.confidence = Confidence.CANDIDATE;
+                b.source = "fabric.mod.json depends cursed-fabric [candidate]";
+                return;
+            }
+            if (hasDependsKey(depends, "fishmodloader", "fish-mod-loader")) {
+                b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+                b.confidence = Confidence.CANDIDATE;
+                b.source = "fabric.mod.json depends fishmodloader (v2 legacy form) [candidate]";
+                return;
+            }
+        }
+        String normId = modId == null ? "" : modId.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
+        if (normId.equals("legacyfabricapi") || normId.equals("legacyfabric")) {
+            b.ecosystem = Ecosystem.LEGACY_FABRIC;
+            b.confidence = Confidence.VERIFIED;
+            b.source = "fabric.mod.json id legacy-fabric-api";
+            return;
+        }
+        for (String spec : flattenVersionSpecs(mc)) {
+            // beta/b1. 判定仅对上界/精确值生效（v9 T3-H 误报修复口径）；
+            // Cursed/Babric 真实形态是精确 "1.0.0-beta.7.3"（两段尾），
+            // 现代预发布下界 ">=1.19-beta.1"（单段尾）不构成信号。
+            String u = upperBoundOf(spec);
+            if (u == null) {
+                continue;
+            }
+            String s = u.trim().toLowerCase(Locale.ROOT);
+            if (CURSED_BETA_TAIL.matcher(s).find()) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                b.confidence = Confidence.VERIFIED;
+                b.source = "fabric.mod.json minecraft " + s + " (beta tail)";
+                return;
+            }
+            if (s.startsWith("b1.") || s.startsWith("a1.") || s.startsWith("c0.")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
+                b.confidence = Confidence.CANDIDATE;
+                b.source = "fabric.mod.json minecraft " + s + " (semver old prefix) [candidate]";
+                return;
+            }
+        }
+        for (String spec : flattenVersionSpecs(mc)) {
+            String upper = upperBoundOf(spec);
+            // 仅对形如 "1.12.2" / "1.12.x" 的纯数字点分版号应用上界比较（快照码 /
+            // "*" / "1.6.4-mite" 等含非数字尾段规格一律跳过，避免误细分；
+            // 与 ModScanner.refineFabricFamily 同口径：上界 1.13.2）
+            if (upper != null && upper.matches("\\d+(\\.\\d+)*(\\.x)?")
+                    && compareMcLoose(upper, "1.13.2") <= 0) {
+                b.ecosystem = Ecosystem.LEGACY_FABRIC;
+                b.confidence = Confidence.VERIFIED;
+                b.source = "fabric.mod.json minecraft upper bound " + upper;
+                return;
+            }
+        }
+    }
+
+    /** Cursed Legacy 版本尾段形态："-beta.\d+.\d+"（两段式 beta 尾 = Beta 1.7.3）。
+     *  单段尾 "-beta.1" 为现代 MC 预发布（fabric semver 1.19-beta.1），不匹配。 */
+    private static final java.util.regex.Pattern CURSED_BETA_TAIL =
+            java.util.regex.Pattern.compile("-beta\\.\\d+\\.\\d+");
+
+    /** depends 键匹配（大小写与连字符归一化后 equals，避免 legacy- 前缀 API 模块交叉误伤）。 */
+    private static boolean hasDependsKey(JsonObject depends, String... markers) {
+        for (String key : depends.keySet()) {
+            String k = key.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
+            for (String marker : markers) {
+                if (k.equals(marker.toLowerCase(Locale.ROOT).replace("-", ""))) {
                     return true;
                 }
             }
         }
-        return "fishmodloader".equalsIgnoreCase(str(fabricMod, "id"));
+        return false;
+    }
+
+    /** fabric 版本规格展平：字符串 / 字符串数组 / {"compatible"|"equals"|"version": "..."} 形态。 */
+    private static List<String> flattenVersionSpecs(JsonElement e) {
+        List<String> out = new ArrayList<>();
+        if (e == null) {
+            return out;
+        }
+        if (e.isJsonPrimitive()) {
+            out.add(e.getAsString());
+        } else if (e.isJsonArray()) {
+            for (JsonElement el : e.getAsJsonArray()) {
+                if (el.isJsonPrimitive()) {
+                    out.add(el.getAsString());
+                }
+            }
+        } else if (e.isJsonObject()) {
+            JsonObject o = e.getAsJsonObject();
+            for (String key : new String[] {"compatible", "equals", "version"}) {
+                JsonElement el = o.get(key);
+                if (el != null && el.isJsonPrimitive()) {
+                    out.add(el.getAsString());
+                }
+            }
+        }
+        return out;
+    }
+
+    /**
+     * 取规格的版本上界：精确版本与 <=x、<x 均构成上界；组合区间（空格分隔，
+     * Legacy Fabric 真实形态 ">=1.3 &lt;=1.13.2"——R3-11 真实 jar 实证）取其中的
+     * &lt;=/&lt; 上界 token；单独下界（">=x"）返回 null 不构成信号。
+     */
+    private static String upperBoundOf(String spec) {
+        String s = spec.trim();
+        if (s.isEmpty()) {
+            return null;
+        }
+        for (String token : s.split("\\s+")) {
+            String t = token.trim();
+            if (t.startsWith("<=")) {
+                return t.substring(2).trim();
+            }
+            if (t.startsWith("<")) {
+                return t.substring(1).trim();
+            }
+        }
+        if (s.startsWith(">=") || s.startsWith(">") || s.startsWith("~")) {
+            return null;
+        }
+        return s;
+    }
+
+    /** MC 版本宽松比较（点分数字逐段；非数字段按 -1 处理，beta/alpha 标记自然小于正式版）。 */
+    private static int compareMcLoose(String a, String b) {
+        String[] pa = a.split("[._+-]");
+        String[] pb = b.split("[._+-]");
+        int n = Math.max(pa.length, pb.length);
+        for (int i = 0; i < n; i++) {
+            int va = i < pa.length ? looseVal(pa[i]) : -1;
+            int vb = i < pb.length ? looseVal(pb[i]) : -1;
+            if (va != vb) {
+                return Integer.compare(va, vb);
+            }
+        }
+        return 0;
+    }
+
+    private static int looseVal(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
     }
 
     // ---------- QUILT（verified） ----------
@@ -407,11 +704,13 @@ public final class EcosystemDetector {
         for (Map<String, String> dep : toml.tables("dependencies." + b.modId)) {
             collectForgeDependency(dep, b);
         }
-        // 容忍回退路径（表头损坏）下 dependencies.<modId> 键不可知：遍历全部
-        // dependencies.* 表收集 minecraft 区间与同生态依赖，避免丢失真实声明
+        // 容忍回退路径（表头损坏）下 modId 由容忍定位回退而来：轮询全部 dependencies.*
+        // 表补收其余 mod 的依赖声明。v9.6 R3-11（R2-9 REQUEST #2 修复）：跳过已由上方
+        // dependencies.<modId> 直接收集过的表头，消除 [ichunutil, ichunutil] 双收。
         if (toml.firstTable("mods") == null) {
+            String directHeader = "dependencies." + b.modId;
             for (String header : toml.arrayTables.keySet()) {
-                if (header.startsWith("dependencies.")) {
+                if (header.startsWith("dependencies.") && !header.equals(directHeader)) {
                     for (Map<String, String> dep : toml.tables(header)) {
                         collectForgeDependency(dep, b);
                     }
@@ -421,17 +720,22 @@ public final class EcosystemDetector {
         return true;
     }
 
-    /** mods.toml 单个依赖表项收集：minecraft→versionRange；其他 modId→modDependencies。 */
+    /**
+     * mods.toml 单个依赖表项收集：minecraft→versionRange；其他 modId→modDependencies。
+     * v9.6 R3-11：双收防御——modDependencies/versionRanges 仅在不含同值时追加（容忍路径
+     * 多表头轮询与直接收集的防御性去重，正常单表头路径零影响）。
+     */
     private static void collectForgeDependency(Map<String, String> dep, Builder b) {
         String depMod = dep.get("modId");
         if ("minecraft".equals(depMod)) {
             String range = dep.get("versionRange");
-            if (range != null && !range.isEmpty()) {
+            if (range != null && !range.isEmpty() && !b.versionRanges.contains(range)) {
                 b.versionRanges.add(range);
             }
         } else if (depMod != null && !depMod.isEmpty()
                 && !"forge".equals(depMod) && !"neoforge".equals(depMod)
-                && !"java".equals(depMod)) {
+                && !"java".equals(depMod)
+                && !b.modDependencies.contains(depMod)) {
             b.modDependencies.add(depMod);
         }
     }

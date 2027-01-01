@@ -173,13 +173,13 @@ public class Sign implements org.bukkit.block.BlockState {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.block.Sign.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.block.Sign.getWorld", "getWorld()");
         return null;
     }

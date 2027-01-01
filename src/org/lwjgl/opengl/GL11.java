@@ -10,6 +10,7 @@ import java.nio.ByteBuffer;
 import java.nio.DoubleBuffer;
 import java.nio.FloatBuffer;
 import java.nio.IntBuffer;
+import java.nio.ShortBuffer;
 
 /**
  * F12/R2-2: LWJGL2 org.lwjgl.opengl.GL11 影子垫片（mod 舱可见面）。
@@ -705,6 +706,23 @@ public class GL11 implements LWJGL2Shim {
     }
 
     public static void glCallLists(int n, int type, ByteBuffer lists) {
+        GLListBridge.glCallLists(n, type, lists);
+    }
+
+    /** R3-3 补面：glCallLists 缓冲族变体（LWJGL2 同签名，字形批次整型名最常用）。 */
+    public static void glCallLists(int n, int type, ShortBuffer lists) {
+        GLListBridge.glCallLists(n, type, lists);
+    }
+
+    public static void glCallLists(int n, int type, IntBuffer lists) {
+        GLListBridge.glCallLists(n, type, lists);
+    }
+
+    public static void glCallLists(int n, int type, FloatBuffer lists) {
+        GLListBridge.glCallLists(n, type, lists);
+    }
+
+    public static void glCallLists(int n, int type, DoubleBuffer lists) {
         GLListBridge.glCallLists(n, type, lists);
     }
 

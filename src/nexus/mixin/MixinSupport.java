@@ -5,6 +5,10 @@ import java.lang.instrument.Instrumentation;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.ProtectionDomain;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -49,6 +53,13 @@ import nexus.load.NexusClassLoader;
  *   <li><b>任务 D 应用日志</b>：织入真实发生（字节码被改写）时打印
  *       {@code [NEXUS] Mixin applied to <目标类名>}（如 fof），供测试 grep。</li>
  * </ul>
+ *
+ * <p>R3-10 织入跳过接线（R1-10 REQ1 / R2-10 REQUESTS 1 的 MixinSupport 侧落地）：
+ * {@link #addConfig} 是全仓唯一 {@code Mixins.addConfiguration} 注册入口，在注册
+ * 之前咨询 {@link MixinConflictGuard#isRegistrationBlocked}——被冲突决策（持久化
+ * auto 败方 / 菜单 disableMixin / 目标级仲裁）禁用的配置直接跳过注册并打一行
+ * {@code MIXIN-SKIP(<config>)} RESULT 日志，绝不进入 sponge transformer 会话。
+ * 时序契约（boot 次序约束）见 {@link #addConfig} 方法注释。</p>
  */
 public final class MixinSupport {
 
@@ -56,8 +67,16 @@ public final class MixinSupport {
     private static volatile boolean active;
     private static volatile boolean booted;
 
-    /** R1-1 任务 A：已注册 mixin 配置（防重复注册）。 */
+    /** R1-1 任务 A：已注册 mixin 配置（防重复注册；R3-10 起仅记注册成功面）。 */
     private static final Set<String> REGISTERED_CONFIGS = ConcurrentHashMap.newKeySet();
+
+    /**
+     * R3-10：已被冲突决策跳过注册的配置（MIXIN-SKIP 面）。与 REGISTERED_CONFIGS
+     * 分账——注册成功 / 决策跳过各记各的，两账并集即幂等防重入面（跳过语义
+     * 会话内粘滞：菜单 enable 回滚后下一启动生效——与 Guard 重装清理
+     * 「卸载后至少启动一次即清除」契约一致）。
+     */
+    private static final Set<String> SKIPPED_CONFIGS = ConcurrentHashMap.newKeySet();
 
     /**
      * R1-1 任务 C：Sentinel 首次真实织入静态标记位。置位条件 = transform 完成
@@ -206,7 +225,9 @@ public final class MixinSupport {
 
             active = true;
             NexusLogger.info("Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService "
-                    + "(standalone service, shards=" + REGISTERED_CONFIGS + ")");
+                    + "(standalone service, shards=" + REGISTERED_CONFIGS
+                    + (SKIPPED_CONFIGS.isEmpty() ? "" : ", skipped=" + SKIPPED_CONFIGS)
+                    + ")");
         } catch (Throwable t) {
             active = false;
             NexusLogger.error("Mixin subsystem boot FAILED (degraded to isolation-only mode)", t);
@@ -221,16 +242,67 @@ public final class MixinSupport {
         }
     }
 
-    /** R1-1 任务 A：注册配置（幂等，绝不重复注册；失败降级为告警）。 */
-    private static void addConfig(String name) {
-        if (!REGISTERED_CONFIGS.add(name)) {
+    /**
+     * R1-1 任务 A：注册配置（幂等，绝不重复注册；失败降级为告警）。
+     *
+     * <p>R3-10 织入跳过门禁——<b>时序契约：判定必须发生在
+     * {@code Mixins.addConfiguration} 之前</b>，本方法即唯一注册入口：</p>
+     * <ul>
+     *   <li><b>注册即入场</b>：addConfiguration 使配置进入 sponge transformer
+     *       会话（PREPARE 随后发生）；已被仲裁/菜单禁用的配置一旦注册，会话内
+     *       无配置粒度摘除面——门禁必须前置于注册点，被禁配置在此直接 return；</li>
+     *   <li><b>boot 次序</b>（NexusKernel，不可调换的时序约束）：L88
+     *       ConflictResolver.init 先装载上一会话持久化决策 → L113
+     *       MixinSupport.boot()/本方法 → L141 扫描 → L151-155 Guard.collect/
+     *       analyze + Handler.reconcile。因此本门禁在注册时刻可见的是<b>上一会话
+     *       持久化决策</b>（含菜单 disableMixin 与历次 auto 仲裁败方——正是
+     *       「下次启动自动退出」语义的注册面兑现）；首轮会话内新产生的 auto
+     *       败方此刻尚不可见（矩阵未建、analyze 未跑），其退出面在 Guard.isDisabled
+     *       的消费方（analyze/detectCollisions 当事方排除）与 SA 侧第三方注册
+     *       接线（经同一门禁复检，见 progress/round_2_agent_10.md REQUESTS 1）；</li>
+     *   <li><b>矩阵未知配置</b>（内核分片：内核 jar 不经 mods/ 扫描，永不入
+     *       Guard 矩阵；或 boot 早期矩阵未建）：isRegistrationBlocked 按持久化
+     *       配置级键直查（任意当事 modId）——内核分片的菜单禁用由此生效。</li>
+     * </ul>
+     */
+    static void addConfig(String name) {
+        if (REGISTERED_CONFIGS.contains(name) || SKIPPED_CONFIGS.contains(name)) {
+            return; // 已成功注册 / 已按决策跳过：幂等（防重复注册与重复 MIXIN-SKIP 日志）
+        }
+        if (MixinConflictGuard.isRegistrationBlocked(name)) {
+            SKIPPED_CONFIGS.add(name);
+            NexusLogger.result("MIXIN-SKIP(" + name + "): conflict decision active"
+                    + " (MixinConflictGuard.isRegistrationBlocked) — config NOT registered"
+                    + " into transformer session; re-enable via menu/GUI then reboot");
             return;
         }
         try {
             Mixins.addConfiguration(name);
+            REGISTERED_CONFIGS.add(name);
         } catch (Throwable t) {
             NexusLogger.warn("mixin config registration failed: " + name + ": " + t);
         }
+    }
+
+    /** R3-10：被冲突决策跳过注册的配置清单（报告/GUI 面，排序副本）。 */
+    public static List<String> skippedConfigs() {
+        List<String> out = new ArrayList<>(SKIPPED_CONFIGS);
+        Collections.sort(out);
+        return out;
+    }
+
+    /** R3-10 自检专用：注册账本快照（纯 JVM selfTest 断言用；生产禁调）。 */
+    static Set<String> registeredConfigsSnapshot() {
+        return new HashSet<>(REGISTERED_CONFIGS);
+    }
+
+    /**
+     * R3-10 自检专用：清空注册/跳过账本（同 JVM 连续自检隔离；生产路径禁调——
+     * boot 幂等面由此复位，与 Guard.resetMatrixForSelfTest 同型）。
+     */
+    static void resetRegistrationForSelfTest() {
+        REGISTERED_CONFIGS.clear();
+        SKIPPED_CONFIGS.clear();
     }
 
     /** 当前侧别是否注册 presence 分片（客户端：mojmap Minecraft 可见；服务端：mojmap DedicatedServer 可见）。 */

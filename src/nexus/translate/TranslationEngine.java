@@ -258,6 +258,37 @@ public final class TranslationEngine {
         }
     }
 
+    /**
+     * R3-6：Fabric intermediary 名形态判定（Fabric 惯例：class_/field_/method_ + 纯数字 id，
+     * 无尾下划线——与 Forge TSRG1 SRG 形 field_256750_ / m_137492_（尾下划线）区分；
+     * com.mojang 生态走 mojmap 名不经此判定）。成员名门用于 mapFieldName /
+     * resolveMethodName 的 Fabric 回退；class_ 形态供 owner 侧判定复用（owner 的
+     * 双形态解析在 NsmeBridgeFabricMember.resolveIntermediaryMember 内部完成）。
+     */
+    static boolean isIntermediaryName(String name) {
+        if (name == null) {
+            return false;
+        }
+        String digits;
+        if (name.startsWith("class_") || name.startsWith("field_")) {
+            digits = name.substring(6);
+        } else if (name.startsWith("method_")) {
+            digits = name.substring(7);
+        } else {
+            return false;
+        }
+        if (digits.isEmpty()) {
+            return false;
+        }
+        for (int i = 0; i < digits.length(); i++) {
+            char c = digits.charAt(i);
+            if (c < '0' || c > '9') {
+                return false; // 含尾下划线（SRG 形）或非数字均排除
+            }
+        }
+        return true;
+    }
+
     /** v5：内核 API 面 owner 判定（调用/字段描述符直通——见 remapNamespace 注释）。 */
     static boolean isKernelApiOwner(String owner) {
         return owner != null && (owner.startsWith("net/minecraftforge/")
@@ -315,6 +346,20 @@ public final class TranslationEngine {
                     return host;
                 }
             }
+            // R3-6（R2-6 REQUEST #1 落地）：Fabric intermediary 成员名回退（SRG 之后——
+            // 字段链序 ProGuard→SRG→Fabric）。carpet 实证面：TinyRemapperIntegration
+            // 预重映射把 owner 类名译到宿主 obf（dga）但成员名残留 intermediary 形
+            // （field_10369——tiny-remapper 对类模型外 owner 静默丢成员改名）。
+            // R2-6 已挂载宿主版 tiny 双向表：owner（obf / class_ / net.minecraft.class_
+            // 形态）类内按 intermediary id 取宿主 obf 成员名（id 跨版本稳定）。
+            // 未挂载/未命中返回 null → 原样返回（保留真实 NSFE 诊断，可被内核重试面消费）。
+            if (isIntermediaryName(name)) {
+                String host = nexus.translate.nsme.NsmeBridgeFabricMember
+                        .resolveIntermediaryMember(hostMappings, owner, name, desc);
+                if (host != null) {
+                    return host;
+                }
+            }
             return name;
         }
 
@@ -325,7 +370,10 @@ public final class TranslationEngine {
             }
             // V9.5-R2：非 MC owner 的 srg 形成员名（mod 子类 owner 的继承引用）也需
             // 解析——srg id 全局唯一，全局部键与 owner 无关。
-            if (!owner.startsWith("net/minecraft/") && !ForgeSrgRemapper.isSrgMemberName(name)) {
+            // R3-6：intermediary 形成员名同样放行（owner 为宿主 obf / class_ 形态时
+            // mapFieldName 的 ProGuard/SRG 链均不适用，Fabric 回退在 resolveMethodName 内）。
+            if (!owner.startsWith("net/minecraft/") && !ForgeSrgRemapper.isSrgMemberName(name)
+                    && !isIntermediaryName(name)) {
                 return name;
             }
             String cacheKey = owner + "/" + name + desc;
@@ -364,6 +412,18 @@ public final class TranslationEngine {
                         .resolveMethodName(srg, hostMappings, owner, name, desc);
                 if (bridged != null) {
                     return bridged;
+                }
+            }
+            // R3-6（R2-6 REQUEST #1 落地）：Fabric intermediary 成员名回退（链序
+            // ProGuard→walkHierarchy→SRG→Fabric→recordUnmapped）。同 mapFieldName 注释：
+            // 类链已译 owner 而成员名残留 intermediary 形时，经 R2-6 挂载的宿主版
+            // tiny 双向表解析（resolveIntermediaryMember 内部按 owner 形态自适应：
+            // 宿主 obf / class_ / net.minecraft.class_）。
+            if (isIntermediaryName(name)) {
+                String host = nexus.translate.nsme.NsmeBridgeFabricMember
+                        .resolveIntermediaryMember(hostMappings, owner, name, desc);
+                if (host != null) {
+                    return host;
                 }
             }
             session.recordUnmapped(owner + "." + name);

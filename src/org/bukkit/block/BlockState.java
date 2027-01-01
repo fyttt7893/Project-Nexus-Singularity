@@ -169,75 +169,62 @@ public interface BlockState extends org.bukkit.inventory.InventoryHolder {
     }
 
 
-    @Override
-    public default Object getLocation() {
+    public default org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getLocation", "getLocation()");
         return null;
     }
 
-    @Override
-    public default Object getWorld() {
+    public default org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getWorld", "getWorld()");
         return null;
     }
 
-    @Override
     public default java.util.UUID getUniqueId() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getUniqueId", "getUniqueId()");
         return null;
     }
 
-    @Override
     public default String getName() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getName", "getName()");
         return null;
     }
 
-    @Override
     public default String getDisplayName() {
         BehaviorProbe.record("org.bukkit.block.BlockState.getDisplayName", "getDisplayName()");
         return null;
     }
 
-    @Override
     public default void setDisplayName(String a0) {
         BehaviorProbe.record("org.bukkit.block.BlockState.setDisplayName", "setDisplayName(String)");
     }
 
-    @Override
     public default boolean isOnline() {
         BehaviorProbe.record("org.bukkit.block.BlockState.isOnline", "isOnline()");
         return false;
     }
 
-    @Override
     public default boolean hasPlayedBefore() {
         BehaviorProbe.record("org.bukkit.block.BlockState.hasPlayedBefore", "hasPlayedBefore()");
         return false;
     }
 
-    @Override
     public default void sendPluginMessage(org.bukkit.plugin.Plugin a0, String a1, byte[] a2) {
         BehaviorProbe.record("org.bukkit.block.BlockState.sendPluginMessage", "sendPluginMessage(org.bukkit.plugin.Plugin,String,byte[])");
     }
 
-    @Override
     public default void sendMessage(String a0) {
         BehaviorProbe.record("org.bukkit.block.BlockState.sendMessage", "sendMessage(String)");
     }
 
-    @Override
     public default void sendMessage(String[] a0) {
         BehaviorProbe.record("org.bukkit.block.BlockState.sendMessage", "sendMessage(String[])");
     }
 
-    @Override
     public default boolean hasPermission(String a0) {
         BehaviorProbe.record("org.bukkit.block.BlockState.hasPermission", "hasPermission(String)");
         return false;
     }
 
-    @Override
     public default boolean isOp() {
         BehaviorProbe.record("org.bukkit.block.BlockState.isOp", "isOp()");
         return false;

@@ -11,13 +11,13 @@ public final class WorldInitEvent extends Event {
 
     private static final HandlerList handlerList = new HandlerList();
 
-    private final Object world;
+    private final org.bukkit.World world;
 
-    public WorldInitEvent(Object world) {
+    public WorldInitEvent(org.bukkit.World world) {
         this.world = world;
     }
 
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         return world;
     }
 

@@ -50,7 +50,7 @@ public final class HostCommandBridge {
         waiter.start();
     }
 
-    /** 等待 DedicatedServer 捕获（HostWeaver ctor 钩子）+ Commands 就绪后真实注册。 */
+    /** 等待 DedicatedServer 捕获（版本化 server Mixin ctor 捕获链）+ Commands 就绪后真实注册。 */
     private void awaitServer() {
         for (int i = 0; i < 600 && !brigadierReady; i++) { // 最多 600s
             try {

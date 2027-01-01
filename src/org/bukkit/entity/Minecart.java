@@ -9,13 +9,13 @@ public class Minecart extends org.bukkit.entity.Vehicle {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.Minecart.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.Minecart.getWorld", "getWorld()");
         return null;
     }

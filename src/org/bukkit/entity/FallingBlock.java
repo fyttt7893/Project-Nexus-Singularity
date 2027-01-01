@@ -5,6 +5,12 @@ package org.bukkit.entity;
 import nexus.runtime.BehaviorProbe;
 
 public class FallingBlock {
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.entity.FallingBlock.getLocation", "getLocation()");
+        // 桩无坐标状态，返 null（调用方按可空语义处理）
+        return null;
+    }
+
     private boolean __nexus_dropItem;
 
     public org.bukkit.block.data.BlockData getBlockData() {

@@ -57,6 +57,11 @@ public class PlayerDeathEvent extends org.bukkit.event.Event {
         return __nexus_droppedExp;
     }
 
+    public java.util.List<org.bukkit.inventory.ItemStack> getDrops() {
+        BehaviorProbe.record("org.bukkit.event.entity.PlayerDeathEvent.getDrops", "getDrops()");
+        return new java.util.ArrayList<>();
+    }
+
     public org.bukkit.entity.Player getEntity() {
         BehaviorProbe.record("org.bukkit.event.entity.PlayerDeathEvent.getEntity", "getEntity()");
         return null;

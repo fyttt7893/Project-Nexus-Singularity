@@ -29,13 +29,13 @@ public class CraftPlayer extends org.bukkit.craftbukkit.v1_20_R3.entity.CraftHum
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_20_R3.entity.CraftPlayer.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_20_R3.entity.CraftPlayer.getWorld", "getWorld()");
         return null;
     }

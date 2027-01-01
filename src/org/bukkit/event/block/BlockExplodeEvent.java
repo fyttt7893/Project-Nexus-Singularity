@@ -6,6 +6,21 @@ package org.bukkit.event.block;
 import nexus.runtime.BehaviorProbe;
 
 public class BlockExplodeEvent extends org.bukkit.event.Event implements org.bukkit.event.Cancellable {
+    private final java.util.List<org.bukkit.block.Block> blockList = new java.util.ArrayList<>();
+
+    public BlockExplodeEvent(org.bukkit.block.Block what, org.bukkit.block.BlockState blockState,
+                             java.util.List<org.bukkit.block.Block> blocks, float yield,
+                             org.bukkit.ExplosionResult result) {
+        if (blocks == null) {
+            throw new IllegalArgumentException("Blocks cannot be null");
+        }
+        this.blockList.addAll(blocks);
+    }
+
+    public java.util.List<org.bukkit.block.Block> blockList() {
+        BehaviorProbe.record("org.bukkit.event.block.BlockExplodeEvent.blockList", "blockList()");
+        return blockList;
+    }
 
     public org.bukkit.block.Block getBlock() {
         BehaviorProbe.record("org.bukkit.event.block.BlockExplodeEvent.getBlock", "getBlock()");

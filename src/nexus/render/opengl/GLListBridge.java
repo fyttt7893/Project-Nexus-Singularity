@@ -73,6 +73,28 @@ public final class GLListBridge {
         GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", n, type, lists);
     }
 
+    // ==================== R3-3 补面：glCallLists 缓冲族变体（LWJGL2 同签名）====================
+
+    /** 批量重放（短整型列表名缓冲）。 */
+    public static void glCallLists(int n, int type, java.nio.ShortBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", n, type, lists);
+    }
+
+    /** 批量重放（整型列表名缓冲——字形批次最常用形态）。 */
+    public static void glCallLists(int n, int type, java.nio.IntBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", n, type, lists);
+    }
+
+    /** 批量重放（浮点列表名缓冲）。 */
+    public static void glCallLists(int n, int type, java.nio.FloatBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", n, type, lists);
+    }
+
+    /** 批量重放（双精度列表名缓冲）。 */
+    public static void glCallLists(int n, int type, java.nio.DoubleBuffer lists) {
+        GLDispatch.call(GLDispatch.PROFILE_GL11, "glCallLists", n, type, lists);
+    }
+
     /** 设置 glCallLists 的列表名基准偏移。 */
     public static void glListBase(int base) {
         GLDispatch.call(GLDispatch.PROFILE_GL11, "glListBase", base);

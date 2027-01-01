@@ -4,7 +4,12 @@ package org.bukkit.event.inventory;
 
 import nexus.runtime.BehaviorProbe;
 
-public class CraftItemEvent {
+public class CraftItemEvent extends org.bukkit.event.inventory.InventoryClickEvent {
+
+    public org.bukkit.inventory.CraftingInventory getInventory() {
+        BehaviorProbe.record("org.bukkit.event.inventory.CraftItemEvent.getInventory", "getInventory()");
+        return null;
+    }
 
     public org.bukkit.inventory.Recipe getRecipe() {
         BehaviorProbe.record("org.bukkit.event.inventory.CraftItemEvent.getRecipe", "getRecipe()");

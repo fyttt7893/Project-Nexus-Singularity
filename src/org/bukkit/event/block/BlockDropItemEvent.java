@@ -6,6 +6,12 @@ package org.bukkit.event.block;
 import nexus.runtime.BehaviorProbe;
 
 public class BlockDropItemEvent extends org.bukkit.event.Event {
+    private final java.util.List<org.bukkit.entity.Item> drops = new java.util.ArrayList<>();
+
+    public java.util.List<org.bukkit.entity.Item> getItems() {
+        BehaviorProbe.record("org.bukkit.event.block.BlockDropItemEvent.getItems", "getItems()");
+        return drops;
+    }
 
     public org.bukkit.block.Block getBlock() {
         BehaviorProbe.record("org.bukkit.event.block.BlockDropItemEvent.getBlock", "getBlock()");

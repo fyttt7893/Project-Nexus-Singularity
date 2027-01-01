@@ -14,6 +14,82 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
     private boolean __nexus_collidable;
     private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
+    /** R3-7：真实生命值/药水状态（set-get 真往返）。 */
+    private double __nexus_health = 20.0d;
+    private final java.util.Map<org.bukkit.potion.PotionEffectType,
+            org.bukkit.potion.PotionEffect> __nexus_potionEffects = new java.util.LinkedHashMap<>();
+
+    public double getHealth() {
+        return __nexus_health;
+    }
+
+    public void setHealth(double health) {
+        if (health < 0.0d) {
+            throw new IllegalArgumentException("Health must be greater than or equal to 0");
+        }
+        __nexus_health = health;
+    }
+
+    public void damage(double amount) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.damage", "damage(double)");
+        if (amount < 0.0d) {
+            throw new IllegalArgumentException("Damage amount must be non-negative");
+        }
+        __nexus_health = Math.max(0.0d, __nexus_health - amount);
+    }
+
+    public boolean addPotionEffect(org.bukkit.potion.PotionEffect effect) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.addPotionEffect",
+                "addPotionEffect(org.bukkit.potion.PotionEffect)");
+        if (effect == null) {
+            throw new IllegalArgumentException("Potion effect cannot be null");
+        }
+        __nexus_potionEffects.put(effect.getType(), effect);
+        return true;
+    }
+
+    public boolean hasPotionEffect(org.bukkit.potion.PotionEffectType type) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.hasPotionEffect",
+                "hasPotionEffect(org.bukkit.potion.PotionEffectType)");
+        return type != null && __nexus_potionEffects.containsKey(type);
+    }
+
+    public void removePotionEffect(org.bukkit.potion.PotionEffectType type) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.removePotionEffect",
+                "removePotionEffect(org.bukkit.potion.PotionEffectType)");
+        if (type != null) {
+            __nexus_potionEffects.remove(type);
+        }
+    }
+
+    public org.bukkit.attribute.AttributeInstance getAttribute(
+            org.bukkit.attribute.Attribute attribute) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getAttribute", "getAttribute(org.bukkit.attribute.Attribute)");
+        return null;
+    }
+
+    public org.bukkit.inventory.EntityEquipment getEquipment() {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getEquipment", "getEquipment()");
+        return null;
+    }
+
+    public org.bukkit.Location getEyeLocation() {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getEyeLocation", "getEyeLocation()");
+        org.bukkit.Location loc = getLocation();
+        return loc == null ? null : loc.clone().add(0.0d, 1.62d, 0.0d);
+    }
+
+    public org.bukkit.entity.Player getKiller() {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getKiller", "getKiller()");
+        return null;
+    }
+
+    public java.util.List<org.bukkit.entity.Entity> getNearbyEntities(double x, double y, double z) {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getNearbyEntities",
+                "getNearbyEntities(double,double,double)");
+        return java.util.Collections.emptyList();
+    }
+
     public org.bukkit.util.BoundingBox getBoundingBox() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.getBoundingBox", "getBoundingBox()");
         return null;
@@ -61,11 +137,6 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
         return false;
     }
 
-    public boolean hasMetadata(java.lang.String p0) {
-        BehaviorProbe.record("org.bukkit.entity.LivingEntity.hasMetadata", "hasMetadata(java.lang.String)");
-        return false;
-    }
-
     public boolean isCollidable() {
         return __nexus_collidable;
     }
@@ -88,10 +159,6 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
     public boolean isValid() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.isValid", "isValid()");
         return false;
-    }
-
-    public void removeMetadata(java.lang.String p0, org.bukkit.plugin.Plugin p1) {
-        BehaviorProbe.record("org.bukkit.entity.LivingEntity.removeMetadata", "removeMetadata(java.lang.String,org.bukkit.plugin.Plugin)");
     }
 
     public void setAI(boolean p0) {
@@ -137,10 +204,6 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
     public boolean isInsideVehicle() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.isInsideVehicle", "isInsideVehicle()");
         return false;
-    }
-
-    public void setMetadata(java.lang.String p0, org.bukkit.metadata.MetadataValue p1) {
-        BehaviorProbe.record("org.bukkit.entity.LivingEntity.setMetadata", "setMetadata(java.lang.String,org.bukkit.metadata.MetadataValue)");
     }
 
     public boolean eject() {
@@ -192,13 +255,13 @@ public class LivingEntity extends org.bukkit.entity.ZombieVillager implements or
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.getWorld", "getWorld()");
         return null;
     }

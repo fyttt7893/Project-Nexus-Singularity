@@ -53,6 +53,9 @@ LIT_ENV_STANDALONE='env=standalone'
 # F11/F12 启动证据（NexusKernel.java:84 / OpenGLRendererBridge.java:58）
 LIT_F11_TRANSPILER='F11-TRANSPILER'
 LIT_F12_OPENGL_BRIDGE='F12-OPENGL-BRIDGE'
+# F12 GL 矩阵/列表族自检证据行（acceptanceLine() + main 自检双处打印，
+# OpenGLRendererBridge.java:112/261；R3-1 acceptance_v8.sh F12 段断言目标）
+LIT_F12_GL_MATRIX='[F12-GL-MATRIX]' # 方括号=正则元字符，必须 grep -F
 # 存在性 Mixin 安装证据（MixinSupport.java:183）
 LIT_PRESENCE_MIXINS='presence mixins INSTALLED'
 # BASE-VERSION 逐条证据行（NexusKernel.java:900）
@@ -69,6 +72,20 @@ LIT_RCON_UNKNOWN_INCOMPLETE='Unknown or incomplete'
 LIT_RCON_UNKNOWN_COMMAND='Unknown command'
 # per-mod 成功装载日志前缀（NexusKernel.java:421/464 "Loaded successfully: <file>"）
 LIT_LOADED_SUCCESSFULLY_PREFIX='Loaded successfully: ' # 注意保留尾随空格
+
+# ---------- master_test_runner_v8.sh / dual_end_judge.py 特征串（R3-1 接入） ----------
+# 探测完成汇总行（NexusKernel.java:524 "NEXUS-ROUND-SUMMARY: total=…"）
+LIT_ROUND_SUMMARY='NEXUS-ROUND-SUMMARY'
+# F8 网络探针证据行前缀（HeadlessClient.java:229/230/239/244）
+LIT_NET_STATUS_JSON='STATUS_JSON='
+LIT_NET_EVIDENCE='NET_EVIDENCE' # 仅展示面 grep（无 -q 断言）
+LIT_NET_LOGIN_EVIDENCE='LOGIN_EVIDENCE='
+LIT_NET_NEXUS_HANDSHAKE='NEXUS_HANDSHAKE='
+# 客户端 harness 判定/环境行（ClientHarness.java:109/74）
+LIT_CLIENT_VERDICT_PREFIX='CLIENT-HARNESS verdict='
+LIT_CLIENT_ENV_LINE='CLIENT-HARNESS env=client'
+# 客户端侧别确认行（SideDetector.java:249 "SIDE-DETECTION-CONFIRMED: env=client …"）
+LIT_SIDE_DETECTION_CLIENT='SIDE-DETECTION-CONFIRMED: env=client'
 
 # ---------- 组合列表（数组；与 gate_literals.py 的同名元组保持一致） ----------
 # GUI 槽位 4 标记（master_test_runner_v8.sh / dual_end_judge.py 断言顺序同构）

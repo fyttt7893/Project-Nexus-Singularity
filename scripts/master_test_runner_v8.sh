@@ -31,6 +31,9 @@ PROTO_1_20_4=765
 PROTO_1_21_1=767
 
 cd "$ROOT"
+# R3-1（R2-11 REQUEST 落地）：特征日志字面量契约单一来源
+# （scripts/gate_literals.sh；全部特征 grep 改 grep -qF "$LIT_*"，语义不变）
+source "$ROOT/scripts/gate_literals.sh"
 mkdir -p logs server mods plugins data results
 export JDK
 
@@ -97,8 +100,9 @@ NEG_GATE_TRIPPED=0
 neg_trip() {  # neg_trip "<原因>"
   NEG_GATE_TRIPPED=1
   local reason="$1"
-  echo "FATAL [NEGATIVE-GATE]: $reason" | tee -a results/master_v8.log
-  echo "NEGATIVE-GATE: TRIPPED ($reason)" | tee -a results/master_v8.log
+  # R3-1：门禁行改契约字面量拼接（输出与旧内联逐字一致）
+  echo "FATAL ${LIT_NEGATIVE_GATE_FATAL}: $reason" | tee -a results/master_v8.log
+  echo "${LIT_NEGATIVE_GATE_TRIPPED_PREFIX} ($reason)" | tee -a results/master_v8.log
   echo "${RND:--} negative-gate: $reason host=${HOST:--}" >> results/failures.txt
   { [ -d "${RDIR:-}" ] && cp logs/round_${RND:-X}_run.out "$RDIR/run.out" 2>/dev/null; } || true
   pkill -9 -f "server.jar" 2>/dev/null || true
@@ -212,7 +216,7 @@ EOF
   echo "-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）"
   DONE=0
   for i in $(seq 1 300); do
-    if grep -q "Done (" logs/round_${RND}_run.out logs/latest.log 2>/dev/null; then DONE=1; break; fi
+    if grep -qF "$LIT_SERVER_DONE" logs/round_${RND}_run.out logs/latest.log 2>/dev/null; then DONE=1; break; fi
     if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
     sleep 2
   done
@@ -227,10 +231,14 @@ EOF
   echo "   server Done after ~$((i*2))s"
 
   # V9.2 红线 1：BASE-VERSION 必须精确等于宿主版本（禁止 4.5.13 之类误报蒙混过关）
-  BV=$(grep -h -m1 -o 'BASE-VERSION: [^ ]*' logs/round_${RND}_run.out 2>/dev/null | head -1 | cut -d' ' -f2)
+  # R3-1：提取改契约前缀 + 参数展开字面剥离（与 acceptance_v8.sh 同构；
+  # 旧 `grep -o 'BASE-VERSION: [^ ]*'` 是正则形态）
+  BV_LINE=$(grep -hF -m1 "$LIT_BASE_VERSION_PREFIX" logs/round_${RND}_run.out 2>/dev/null | head -1)
+  BV="${BV_LINE#*"$LIT_BASE_VERSION_PREFIX"}"
+  BV="${BV%% *}"
   if [ "$BV" != "$HOST" ]; then
     echo "FATAL: BASE-VERSION mismatch: detected='${BV:-<absent>}' expected='$HOST'" | tee -a results/master_v8.log
-    grep -h "BASE-VERSION-EVIDENCE" logs/round_${RND}_run.out 2>/dev/null | head -12 | tee -a results/master_v8.log
+    grep -hF "$LIT_BASE_VERSION_EVIDENCE" logs/round_${RND}_run.out 2>/dev/null | head -12 | tee -a results/master_v8.log
     echo "$RND base-version-mismatch detected=${BV:-absent} host=$HOST" >> results/failures.txt
     pkill -9 -f "server.jar" 2>/dev/null || true
     continue
@@ -247,8 +255,12 @@ EOF
   ( cd "$GUI_DIR" && timeout -k 30 180 "$JAVABIN" -Xmx512m -Dnexus.side=client \
       -cp "$ROOT/dist/nexus-loader-fat.jar" \
       nexus.load.ClientHarness --verify-gui > gui.out 2>&1 ); GUI_RC=$?
-  if grep -q "VerifyError" "$GUI_DIR/gui.out" 2>/dev/null \
-      || grep -q "APPLICATION_ERROR" "$GUI_DIR/gui.out" 2>/dev/null; then
+  # R3-1：负面标记改走 NEGATIVE_MARKERS 契约数组（旧两行逐字面量 grep -q）
+  GUI_NEG_HIT=""
+  for NEG in "${NEGATIVE_MARKERS[@]}"; do
+    grep -qF "$NEG" "$GUI_DIR/gui.out" 2>/dev/null && { GUI_NEG_HIT="$NEG"; break; }
+  done
+  if [ -n "$GUI_NEG_HIT" ]; then
     neg_trip "round $RND GUI slot: VerifyError/APPLICATION_ERROR in gui.out (client crashed)"
   fi
   CRN=$(crash_reports_nonempty "$GUI_DIR/crash-reports" 2>/dev/null) \
@@ -261,10 +273,8 @@ EOF
     echo "$RND gui-harness-rc=$GUI_RC host=$HOST" >> results/failures.txt
   fi
   GUI_MARKERS_OK=1
-  for MARKER in "Env=CLIENT" \
-      "F3 GUI: TitleScreen init() injected successfully" \
-      "[NEXUS-GUI-PROOF]" \
-      "Mixin applied to"; do
+  # R3-1：4 标记改走 GUI_PROOF_MARKERS 契约数组（顺序/值与旧内联一致）
+  for MARKER in "${GUI_PROOF_MARKERS[@]}"; do
     if grep -qF "$MARKER" "$GUI_DIR/gui.out" 2>/dev/null; then
       echo "   F3-GUI evidence: $MARKER" | tee -a results/master_v8.log
     else
@@ -279,7 +289,7 @@ EOF
 
   SUMMARY=0
   for j in $(seq 1 450); do
-    if grep -q "NEXUS-ROUND-SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi
+    if grep -qF "$LIT_ROUND_SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi
     if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
     sleep 2
   done
@@ -289,11 +299,11 @@ EOF
   # a) 真实 MC 协议 status + ping + login 探测
   "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --status 127.0.0.1 25565 765 login > "$RDIR/net/status-direct.log" 2>&1 || true
-  # 真实协议号（从 status JSON 提取）
+  # 真实协议号（从 status JSON 提取；R3-1：startswith 前缀改契约字面量）
   HOST_PROTO=$(python3 -c "
 import json,re
 try:
-    line=[l for l in open('$RDIR/net/status-direct.log') if l.startswith('STATUS_JSON=')][0]
+    line=[l for l in open('$RDIR/net/status-direct.log') if l.startswith('$LIT_NET_STATUS_JSON')][0]
     print(json.loads(line.split('=',1)[1])['version']['protocol'])
 except Exception:
     print('765')" )
@@ -312,27 +322,33 @@ except Exception:
   # d) v6 F8：旧协议客户端经网关完成 Login 阶段全量翻译（Set Compression + Login Success 格式转换）
   "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --login 127.0.0.1 25564 "$GW_CLIENT_PROTO" NexusHeadless > "$RDIR/net/login-via-gateway.log" 2>&1 || true
-  grep -h -m2 "LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" || echo "LOGIN_EVIDENCE=absent"
+  grep -hF -m2 "$LIT_NET_LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" || echo "LOGIN_EVIDENCE=absent"
   pkill -f "gateway-run" 2>/dev/null || true
   echo "   cross-version gateway evidence: proto $GW_CLIENT_PROTO -> $HOST_PROTO"
-  grep -h "STATUS_JSON\|NET_EVIDENCE\|NEXUS_HANDSHAKE" "$RDIR/net/"*.log | head -6 || true
+  # R3-1：展示面 grep 改 -e 多模式固定字符串（旧 BRE 交替 "A\|B\|C"）
+  grep -hF -e "$LIT_NET_STATUS_JSON" -e "$LIT_NET_EVIDENCE" -e "$LIT_NET_NEXUS_HANDSHAKE" "$RDIR/net/"*.log | head -6 || true
 
   # V9.6 收紧（历史宽松分支）：网络证据原先只打印不判定（命令 || true +
   # “|| echo absent” 兜底），现改为硬断言——四类证据任一缺失即记 FAILED。
-  grep -q "STATUS_JSON=" "$RDIR/net/status-direct.log" 2>/dev/null \
+  grep -qF "$LIT_NET_STATUS_JSON" "$RDIR/net/status-direct.log" 2>/dev/null \
     || { echo "   FAIL net: STATUS_JSON absent in status-direct.log" | tee -a results/master_v8.log
          echo "$RND net-status-direct-evidence-missing host=$HOST" >> results/failures.txt; }
-  grep -q "NEXUS_HANDSHAKE=" "$RDIR/net/nexus-handshake.log" 2>/dev/null \
+  grep -qF "$LIT_NET_NEXUS_HANDSHAKE" "$RDIR/net/nexus-handshake.log" 2>/dev/null \
     || { echo "   FAIL net: NEXUS_HANDSHAKE absent in nexus-handshake.log" | tee -a results/master_v8.log
          echo "$RND net-nexus-handshake-evidence-missing host=$HOST" >> results/failures.txt; }
-  grep -q "STATUS_JSON=" "$RDIR/net/status-via-gateway.log" 2>/dev/null \
+  grep -qF "$LIT_NET_STATUS_JSON" "$RDIR/net/status-via-gateway.log" 2>/dev/null \
     || { echo "   FAIL net: STATUS_JSON absent in status-via-gateway.log" | tee -a results/master_v8.log
          echo "$RND net-gateway-status-evidence-missing host=$HOST" >> results/failures.txt; }
-  grep -q "LOGIN_EVIDENCE=" "$RDIR/net/login-via-gateway.log" 2>/dev/null \
+  grep -qF "$LIT_NET_LOGIN_EVIDENCE" "$RDIR/net/login-via-gateway.log" 2>/dev/null \
     || { echo "   FAIL net: LOGIN_EVIDENCE absent in login-via-gateway.log" | tee -a results/master_v8.log
          echo "$RND net-login-evidence-missing host=$HOST" >> results/failures.txt; }
   # V9.6 红线 3：网络子进程产物负面门禁（立即 exit 1）
-  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR/net" 2>/dev/null; then
+  # R3-1：旧 grep -qRE 交替改 NEGATIVE_MARKERS 逐字面量 -qRF
+  NET_NEG_HIT=""
+  for NEG in "${NEGATIVE_MARKERS[@]}"; do
+    grep -qRF "$NEG" "$RDIR/net" 2>/dev/null && { NET_NEG_HIT="$NEG"; break; }
+  done
+  if [ -n "$NET_NEG_HIT" ]; then
     neg_trip "round $RND net slots: VerifyError/APPLICATION_ERROR in net artifacts"
   fi
 
@@ -367,17 +383,21 @@ except Exception:
       nexus.load.ClientHarness "$ROOT/dist/fixtures/fixture-sideclient.jar" \
       "$ROOT/versions/1.20.4/client-1.20.4.jar" > harness-sideclient.out 2>&1 ) || true
   # V9.6 红线 3：客户端槽位负面门禁（立即 exit 1；旧实现仅轮末计数）
-  if grep -qE "VerifyError|APPLICATION_ERROR" "$RDIR/client/harness-sideclient.out" 2>/dev/null; then
-    neg_trip "round $RND client slot fixture-sideclient: VerifyError/APPLICATION_ERROR in harness-sideclient.out"
-  fi
+  # R3-1：旧 grep -qE 交替改 NEGATIVE_MARKERS 逐字面量 grep -qF
+  for NEG in "${NEGATIVE_MARKERS[@]}"; do
+    grep -qF "$NEG" "$RDIR/client/harness-sideclient.out" 2>/dev/null \
+        && neg_trip "round $RND client slot fixture-sideclient: VerifyError/APPLICATION_ERROR in harness-sideclient.out"
+  done
   QSL_JAR=$(ls "$ROOT/data/components/" | grep -E "^qfapi" | sed -n '1p')
   if [ -n "$QSL_JAR" ]; then
     ( cd "$RDIR/client" && "$JAVABIN" -Dnexus.side=client -Dnexus.home="$ROOT" -cp "$HARNESS_CP" \
         nexus.load.ClientHarness "$ROOT/data/components/$QSL_JAR" \
         "$ROOT/versions/1.20.4/client-1.20.4.jar" > harness-qsl-real.out 2>&1 ) || true
-    if grep -qE "VerifyError|APPLICATION_ERROR" "$RDIR/client/harness-qsl-real.out" 2>/dev/null; then
-      neg_trip "round $RND client slot $QSL_JAR: VerifyError/APPLICATION_ERROR in harness-qsl-real.out"
-    fi
+    # R3-1：旧 grep -qE 交替改 NEGATIVE_MARKERS 逐字面量 grep -qF
+    for NEG in "${NEGATIVE_MARKERS[@]}"; do
+      grep -qF "$NEG" "$RDIR/client/harness-qsl-real.out" 2>/dev/null \
+          && neg_trip "round $RND client slot $QSL_JAR: VerifyError/APPLICATION_ERROR in harness-qsl-real.out"
+    done
   fi
   # V9.6 红线 3：客户端实例 crash-reports 非空即 FAILED（立即 exit 1）
   CRN=$(crash_reports_nonempty "$RDIR/client/crash-reports" 2>/dev/null) \
@@ -396,7 +416,13 @@ except Exception:
   # 产物）升级为负面门禁（立即 exit 1；旧实现仅记 failures 后继续）；服务端
   # nexus-loader.log/run.out 中的 per-mod FAILED_DIAGNOSED 诊断串属 verify_round
   # 计数面，不在门禁 grep 面（与槽位级崩溃区分）。
-  if grep -qRE "VerifyError|APPLICATION_ERROR" "$RDIR/net" "$RDIR/client" "$RDIR/gui" 2>/dev/null; then
+  # R3-1：旧 grep -qRE 交替改 NEGATIVE_MARKERS 逐字面量 -qRF
+  ROUND_NEG_HIT=""
+  for NEG in "${NEGATIVE_MARKERS[@]}"; do
+    grep -qRF "$NEG" "$RDIR/net" "$RDIR/client" "$RDIR/gui" 2>/dev/null \
+        && { ROUND_NEG_HIT="$NEG"; break; }
+  done
+  if [ -n "$ROUND_NEG_HIT" ]; then
     neg_trip "round $RND: VerifyError/APPLICATION_ERROR in round artifacts (net/client/gui)"
   fi
   if [ "$SUMMARY" != "1" ]; then
@@ -437,9 +463,9 @@ PY
 # V9.6 红线 3：运行结束摘要新增负面门禁行（触发路径在 neg_trip 内以
 # “NEGATIVE-GATE: TRIPPED (<原因>)” 提前 exit 1，此处只可能为 OK）
 if [ "$NEG_GATE_TRIPPED" = "0" ]; then
-  echo "NEGATIVE-GATE: OK" | tee -a results/master_v8.log
+  echo "$LIT_NEGATIVE_GATE_OK" | tee -a results/master_v8.log
 else
-  echo "NEGATIVE-GATE: TRIPPED (see FATAL [NEGATIVE-GATE] above)" | tee -a results/master_v8.log
+  echo "${LIT_NEGATIVE_GATE_TRIPPED_PREFIX} (see FATAL ${LIT_NEGATIVE_GATE_FATAL} above)" | tee -a results/master_v8.log
 fi
 echo "end:    $(date -u +%FT%TZ)"
 echo "===== MASTER TEST RUNNER v8 COMPLETE ====="

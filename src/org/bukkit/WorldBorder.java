@@ -20,4 +20,10 @@ public interface WorldBorder {
     double getMaxSize();
 
     int getWarningDistance();
+
+    default boolean isInside(org.bukkit.Location location) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.WorldBorder.isInside",
+                "isInside(Location)");
+        return location != null;
+    }
 }

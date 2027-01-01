@@ -5,7 +5,7 @@ package org.bukkit.event.inventory;
 
 import nexus.runtime.BehaviorProbe;
 
-public class InventoryClickEvent extends org.bukkit.event.inventory.CraftItemEvent {
+public class InventoryClickEvent extends org.bukkit.event.Event {
     private org.bukkit.inventory.ItemStack __nexus_currentItem;
     private org.bukkit.inventory.ItemStack __nexus_cursor;
 
@@ -26,6 +26,12 @@ public class InventoryClickEvent extends org.bukkit.event.inventory.CraftItemEve
 
     public org.bukkit.inventory.ItemStack getCurrentItem() {
         return __nexus_currentItem;
+    }
+
+    @Override
+    public org.bukkit.event.HandlerList getHandlers() {
+        BehaviorProbe.record("org.bukkit.event.inventory.InventoryClickEvent.getHandlers", "getHandlers()");
+        return null;
     }
 
     public org.bukkit.inventory.ItemStack getCursor() {

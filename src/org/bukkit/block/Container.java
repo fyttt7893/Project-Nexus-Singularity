@@ -121,13 +121,13 @@ public class Container implements org.bukkit.block.BlockState {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.block.Container.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.block.Container.getWorld", "getWorld()");
         return null;
     }

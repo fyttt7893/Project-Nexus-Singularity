@@ -5,6 +5,18 @@ package org.bukkit.entity;
 import nexus.runtime.BehaviorProbe;
 
 public class Zombie {
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.entity.Zombie.getLocation", "getLocation()");
+        // 桩无坐标状态，返 null（调用方按可空语义处理）
+        return null;
+    }
+
+    public org.bukkit.World getWorld() {
+        BehaviorProbe.record("org.bukkit.entity.Zombie.getWorld", "getWorld()");
+        // 桩无世界引用，返 null（调用方按可空语义处理）
+        return null;
+    }
+
     private boolean __nexus_baby;
 
     public boolean isBaby() {

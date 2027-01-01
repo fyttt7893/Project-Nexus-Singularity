@@ -9,13 +9,13 @@ public class Wither implements org.bukkit.entity.Entity {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.Wither.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.Wither.getWorld", "getWorld()");
         return null;
     }

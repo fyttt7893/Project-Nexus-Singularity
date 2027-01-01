@@ -14,13 +14,13 @@ public class CraftEntity implements org.bukkit.entity.Entity {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R5.entity.CraftEntity.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R5.entity.CraftEntity.getWorld", "getWorld()");
         return null;
     }

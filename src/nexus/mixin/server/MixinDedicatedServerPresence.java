@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  *  - 现代宿主无 main 方法：该注入点静默不适用
  *  - 混淆宿主（DedicatedServer 为 obf 短名）：目标类不匹配 -> 静默不适用
  *  - 客户端进程：DedicatedServer 永不加载 -> 静默不适用
- *  - HostWeaver（织入钩子经官方映射解析 obf 目标）为运行时兜底通道
+ *  - 版本化 server Mixin（nexus-server-obf.mixins.json 按 obf 短名直配目标）为运行时兜底通道
  */
 @Mixin(targets = "net.minecraft.server.dedicated.DedicatedServer", remap = false)
 public abstract class MixinDedicatedServerPresence {

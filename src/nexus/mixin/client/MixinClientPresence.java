@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * 容错语义（nexus-presence.mixins.json defaultRequire=0）：
  *  - 混淆宿主（类名 obf 短名）：目标类不匹配 -> 静默不适用，绝无崩溃
  *  - dedicated 服务端：目标类永不加载 -> 静默不适用
- *  - 任何注入失败：按 require=0 容忍，其余检测通道（启动参数/HostWeaver）兜底
+ *  - 任何注入失败：按 require=0 容忍，其余检测通道（启动参数/类存在性探测）兜底
  */
 @Mixin(targets = "net.minecraft.client.Minecraft", remap = false)
 public abstract class MixinClientPresence {

@@ -7,6 +7,11 @@ import nexus.runtime.BehaviorProbe;
 
 public class EntityExplodeEvent extends org.bukkit.event.Event implements org.bukkit.event.Cancellable {
 
+    public java.util.List<org.bukkit.block.Block> blockList() {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityExplodeEvent.blockList", "blockList()");
+        return new java.util.ArrayList<>();
+    }
+
     public org.bukkit.entity.Entity getEntity() {
         BehaviorProbe.record("org.bukkit.event.entity.EntityExplodeEvent.getEntity", "getEntity()");
         return null;

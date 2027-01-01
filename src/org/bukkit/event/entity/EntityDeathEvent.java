@@ -7,6 +7,17 @@ import nexus.runtime.BehaviorProbe;
 
 public class EntityDeathEvent extends org.bukkit.event.Event implements org.bukkit.event.Cancellable {
     private int __nexus_droppedExp;
+    private final java.util.List<org.bukkit.inventory.ItemStack> drops = new java.util.ArrayList<>();
+
+    public java.util.List<org.bukkit.inventory.ItemStack> getDrops() {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityDeathEvent.getDrops", "getDrops()");
+        return drops;
+    }
+
+    public org.bukkit.entity.LivingEntity getEntity() {
+        BehaviorProbe.record("org.bukkit.event.entity.EntityDeathEvent.getEntity", "getEntity()");
+        return null;
+    }
 
     public org.bukkit.damage.DamageSource getDamageSource() {
         BehaviorProbe.record("org.bukkit.event.entity.EntityDeathEvent.getDamageSource", "getDamageSource()");

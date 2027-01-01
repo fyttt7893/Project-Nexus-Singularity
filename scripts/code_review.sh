@@ -685,13 +685,19 @@ for dirpath, _, files in os.walk(src_dir):
                            'path': path, 'targets': targets})
 
 # ---------- V2：解析 resources/*.mixins.json 注册表 ----------
+# R3-15 加固：os.listdir → os.walk 递归收集（当前 5 分片全在根层，行为不变；
+# 未来分片若落子目录不再漏扫——原实现漏扫时其 @Mixin 会误报"未注册"）。
 problems = []
 registered = {}   # fqcn -> config file
 configs = []
 res_dir = os.path.join(root, 'resources')
-for fn in sorted(os.listdir(res_dir)) if os.path.isdir(res_dir) else []:
-    if not fn.endswith('.mixins.json'):
-        continue
+cfg_files = []
+if os.path.isdir(res_dir):
+    for dirpath, _, files in os.walk(res_dir):
+        for fn in sorted(files):
+            if fn.endswith('.mixins.json'):
+                cfg_files.append(os.path.relpath(os.path.join(dirpath, fn), res_dir))
+for fn in cfg_files:
     try:
         with open(os.path.join(res_dir, fn), encoding='utf-8') as f:
             cfg = json.load(f)
@@ -706,7 +712,10 @@ for fn in sorted(os.listdir(res_dir)) if os.path.isdir(res_dir) else []:
     configs.append({'name': fn, 'cfg': cfg, 'entries': entries})
     for fq in entries:
         if fq in registered:
-            problems.append('%s: %s 重复注册（%s 与 %s）' % (fn, fq, registered[fq], fn))
+            if registered[fq] == fn:
+                problems.append('%s: %s 同文件内重复注册' % (fn, fq))
+            else:
+                problems.append('%s: %s 重复注册（%s 与 %s）' % (fn, fq, registered[fq], fn))
         else:
             registered[fq] = fn
 if not configs:

@@ -24,13 +24,13 @@ public class Vehicle implements org.bukkit.entity.Entity {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.Vehicle.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.Vehicle.getWorld", "getWorld()");
         return null;
     }

@@ -41,13 +41,13 @@ public class AbstractArrow extends org.bukkit.entity.Arrow {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.AbstractArrow.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.AbstractArrow.getWorld", "getWorld()");
         return null;
     }

@@ -21,7 +21,9 @@ import nexus.core.NexusLogger;
  *
  * 修复：shouldApplyMixin 门控——目标类对 mixin 服务不可见时跳过该 mixin
  * （= "absent targets tolerated"），可见时（未混淆/共享类路径宿主）正常应用。
- * HostWeaver（经官方映射解析 obf 目标的运行时钩子）承担混淆宿主侧的
+ * 混淆宿主侧由版本化 server Mixin（nexus-server-obf.mixins.json →
+ * MixinDedicatedServer_V*，按 obf 短名直配目标；HostWeaver 已删——R1-1 #2 /
+ * R1-15 #5 措辞同步）承担
  * DedicatedServer 捕获兜底。
  */
 public class PresenceConfigPlugin implements IMixinConfigPlugin {
@@ -48,7 +50,8 @@ public class PresenceConfigPlugin implements IMixinConfigPlugin {
         } catch (Throwable notVisible) {
             NexusLogger.info("presence mixin " + mixinClassName + " SKIPPED (target "
                     + targetClassName + " not visible to mixin service: obfuscated host "
-                    + "or dedicated env — HostWeaver runtime capture remains the channel)");
+                    + "or dedicated env — versioned server mixins (nexus-server-obf) "
+                    + "remain the capture channel)");
             return false;
         }
     }

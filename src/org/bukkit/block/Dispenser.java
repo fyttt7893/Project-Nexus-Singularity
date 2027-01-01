@@ -6,6 +6,11 @@ import nexus.runtime.BehaviorProbe;
 
 public class Dispenser {
 
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.block.Dispenser.getLocation", "getLocation()");
+        return null;
+    }
+
     public org.bukkit.block.Block getBlock() {
         BehaviorProbe.record("org.bukkit.block.Dispenser.getBlock", "getBlock()");
         return null;

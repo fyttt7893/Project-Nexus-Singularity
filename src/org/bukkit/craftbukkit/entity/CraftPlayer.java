@@ -20,6 +20,16 @@ public class CraftPlayer implements org.bukkit.entity.Player {
         BehaviorProbe.record("org.bukkit.craftbukkit.entity.CraftPlayer.<init>", "<init>()");
     }
 
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.craftbukkit.entity.CraftPlayer.getLocation", "getLocation()");
+        return null;
+    }
+
+    public org.bukkit.World getWorld() {
+        BehaviorProbe.record("org.bukkit.craftbukkit.entity.CraftPlayer.getWorld", "getWorld()");
+        return null;
+    }
+
     public boolean getAffectsSpawning() {
         return __nexus_affectsSpawning;
     }

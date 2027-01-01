@@ -1,5 +1,7 @@
 package org.bukkit;
 
+import nexus.runtime.BehaviorProbe;
+
 /**
  * org.bukkit.Material（V9.2 全量常量面）。
  *
@@ -2315,5 +2317,94 @@ public enum Material {
     LEGACY_RECORD_10,
     LEGACY_RECORD_11,
     LEGACY_RECORD_12,
-    LEGACY_PREFIX
+    LEGACY_PREFIX;
+
+    /** R3-7：legacy 数据面（真实 Bukkit 为构造期 MaterialData 类型；无注册表——null 为 ABSENT 语义）。 */
+    public transient java.lang.Class<?> data;
+
+    public static Material getMaterial(String name) {
+        if (name == null) {
+            return null;
+        }
+        for (Material m : values()) {
+            if (m.name().equals(name)) {
+                return m;
+            }
+        }
+        return null;
+    }
+
+    public static Material matchMaterial(String name) {
+        if (name == null) {
+            return null;
+        }
+        String filtered = name.startsWith("minecraft:") ? name.substring("minecraft:".length()) : name;
+        filtered = filtered.replace(' ', '_');
+        Material result = getMaterial(filtered.toUpperCase(java.util.Locale.ROOT));
+        if (result == null) {
+            filtered = filtered.startsWith("LEGACY_") ? filtered.substring("LEGACY_".length()) : filtered;
+            result = getMaterial(filtered.toUpperCase(java.util.Locale.ROOT));
+        }
+        return result;
+    }
+
+    public boolean isAir() {
+        return this == AIR || this == CAVE_AIR || this == VOID_AIR;
+    }
+
+    public boolean isLegacy() {
+        return name().startsWith("LEGACY_");
+    }
+
+    /** 探针期语义默认值（无方块注册表——false 不改变插件控制流安全性）。 */
+    public boolean isBlock() {
+        BehaviorProbe.record("org.bukkit.Material.isBlock", "isBlock(): " + name());
+        return false;
+    }
+
+    public boolean isItem() {
+        BehaviorProbe.record("org.bukkit.Material.isItem", "isItem(): " + name());
+        return !isLegacy();
+    }
+
+    public boolean isSolid() {
+        BehaviorProbe.record("org.bukkit.Material.isSolid", "isSolid(): " + name());
+        return false;
+    }
+
+    public boolean isFuel() {
+        BehaviorProbe.record("org.bukkit.Material.isFuel", "isFuel(): " + name());
+        return false;
+    }
+
+    public boolean isInteractable() {
+        BehaviorProbe.record("org.bukkit.Material.isInteractable", "isInteractable(): " + name());
+        return false;
+    }
+
+    public short getMaxDurability() {
+        BehaviorProbe.record("org.bukkit.Material.getMaxDurability", "getMaxDurability(): " + name());
+        return 0;
+    }
+
+    public int getMaxStackSize() {
+        BehaviorProbe.record("org.bukkit.Material.getMaxStackSize", "getMaxStackSize(): " + name());
+        return 64;
+    }
+
+    public org.bukkit.block.data.BlockData createBlockData() {
+        BehaviorProbe.record("org.bukkit.Material.createBlockData", "createBlockData(): " + name());
+        return new org.bukkit.block.data.BlockData(this);
+    }
+
+    public org.bukkit.block.data.BlockData createBlockData(
+            java.util.function.Consumer<? super org.bukkit.block.data.BlockData> consumer) {
+        BehaviorProbe.record("org.bukkit.Material.createBlockData",
+                "createBlockData(Consumer): " + name());
+        org.bukkit.block.data.BlockData data = createBlockData();
+        if (consumer != null) {
+            consumer.accept(data);
+        }
+        return data;
+    }
 }

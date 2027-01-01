@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1 完成，Round 2 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2 完成，Round 3 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -38,7 +38,8 @@
   每轮 16 并行子代理完成后主代理集成（指标重算 + `tools/verify_docs.py`
   复跑 + 构建/双端真测 + commit/push），通过后开下一轮；v9.5 首批 2 轮 32 个
   已完成；v9.6 Round 1（SA-1.1..SA-1.16）完成并集成推送（commit 83d3bf18），
-  Round 2（SA-2.1..SA-2.16）进行中。
+  Round 2（SA-2.1..SA-2.16）完成并集成推送（commit 0b701b2b），
+  Round 3（SA-3.1..SA-3.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -50,9 +51,41 @@
   改返回 Object + 内核链加载器反射构造桩类；（2）门禁 2 UOE 零容忍——
   `src/org/bukkit/UnsafeValues.java` 三处 NBT 编解码降级抛出改专用异常
   NbtCodecUnavailableException（IllegalStateException 形态，语义不变、
-  UOE 文本面归零）。Round 2（SA-2.1..SA-2.16）进行中；文档成员计数以
-  集成期 `tools/verify_docs.py` 复算为准（本条目由 SA-1.16 入档、
-  SA-2.16 收尾）。
+  UOE 文本面归零）。本条目由 SA-1.16 入档、SA-2.16 收尾。
+- **状态：Round 2 完成（16/16 子代理集成，commit 0b701b2b）**：门禁 7/7 PASS、
+  构建 OK（双端真测集成期在跑）。`resources/nexus/obf/runtime_mappings.tiny`
+  44 → 203 条（官方 ProGuard 五宿主逐行确证，SA-2.1；mojmap `MixinTitleScreen`
+  处理器统一路由 `TitleScreenHook` + 真实 1.21.1 客户端 JVM 级全链验证：fof
+  织入 + `Mixin applied to` + 零 PREPARE 毒化）；LWJGL2 GL11/GL13/GL20
+  垫片 187 方法（`src/org/lwjgl/opengl/` 影子面，Bridge +86、
+  GLConstants 267 常量、Display 窗口面委托 DisplayBridge、LWJGL2Shim
+  防自转发守卫，SA-2.2）与显示列表族
+  `src/nexus/render/opengl/GLListBridge.java`
+  + `[F12-GL-MATRIX]` 验收行（SA-2.14）；
+  `src/net/minecraftforge/fml/common/ObfuscationReflectionHelper.java` 接
+  SRG 链（findField/findMethod 行为级，SA-2.3）；NSME 五亚族诊断接线
+  （NexusKernel nsmeFamilyCounts，R1-5 REQUEST 落地，SA-2.4——其 progress
+  档案未建档，树内 `R2-4` 注释实证）；`NetworkRegistry.newEventChannel`
+  Object 容忍重载（SA-2.5）；Fabric tiny v2 真实解析 7774 类/73034 成员
+  ——修正 R1-5 假想序解析对真实 staged 文件零命中的缺陷并接线
+  `NsmeBridgeFabricMember`（SA-2.6）；Bukkit 第二波：PersistentDataContainer
+  全链（12 常量真单例/字节往返/14 持有者真容器）+ NamespacedKey/
+  AttributeModifier/SimpleServicesManager/get*List 族等 71 方法（SA-2.7）；
+  DropInDetector this_class 级主判据（MITE=2/BTW=1 原始 zip 实证，SA-2.8）；
+  ModScanner EcosystemDetector 兜底回灌 + `${file.jarVersion}` 回填——揭穿
+  R1-11 记载的「[ods]] 损坏表头」实为沙箱显示层吞字伪影（SA-2.9）；Mixin
+  冲突调和会话内执行面（查询 API + 陈旧禁用对账清理 + 23 断言自检，
+  SA-2.10）；验收字面量契约 `scripts/gate_literals.sh` / `scripts/gate_literals.py`
+  26 项单一来源（SA-2.11）；V8SelfTest 新计数面 `[V8-SELFTEST]` + 集成期
+  NexusKernel boot `F11-TRANSPILER` 切 nexus.load 规范实现（SA-2.12 REQUEST
+  落地）；`scripts/modpack_test_runner.sh` v9.6：`--verify-cmd` 模板占位符
+  （{JAR}/{MODDIR}/{HOST}/{IDX}…）+ `--limit`/`--wave`/`--slot-timeout` +
+  失败归纳（真跑验证，R1-14 REQUEST 落地，SA-2.13）；门禁 4 WARN 复核归档
+  （4 条 W?-OK 标记）+ 混淆名三源合并 + OBF_DESC 精确正则（SA-2.15）；文档
+  Round 1 完成态收尾 + progress/INDEX.md 索引建档（SA-2.16）。文档指标
+  Round 2 集成值 29213/1426/25123/2664/7718（`tools/verify_docs.py` 复算
+  一致）；Round 3（SA-3.1..SA-3.16）进行中——成员计数以集成期复算为准
+  （本段由 SA-3.16 入档）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

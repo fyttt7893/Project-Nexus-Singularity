@@ -5,5 +5,7 @@ public enum Effect {
     PARTICLE_SMOKE,
     SMOKE,
     PORTAL_TRAVEL,
-    ENDER_SIGNAL
+    ENDER_SIGNAL,
+    MOBSPAWNER_FLAMES,
+    STEP_SOUND
 }

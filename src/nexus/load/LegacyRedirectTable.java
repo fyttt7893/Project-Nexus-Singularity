@@ -44,8 +44,18 @@ import nexus.translate.TranslationEngine;
  *       同名桩（P4 守卫亦拒收，跨界类型分裂防线）。</li>
  *   <li><b>LiteLoader</b>（.litemod）：{@code com.mumfrey.liteloader.&#42;}（含
  *       {@code LiteMod} 入口接口）。</li>
- *   <li><b>Rift</b>：{@code net.rift.&#42;} 与 {@code rift.&#42;}（1.13 时代监听器）。</li>
- *   <li><b>Meddle</b>：{@code meddle.&#42;} 与 {@code net.fybertech.meddle.&#42;}。</li>
+ *   <li><b>Rift</b>（1.13/1.13.2 时代，2018）：{@code net.rift.&#42;} / {@code rift.&#42;}
+ *       （candidate，未在真实加载器源码面发现）与<b>真实形态</b>
+ *       {@code org.dimdev.rift.&#42;} / {@code org.dimdev.riftloader.&#42;}
+ *       （R3-9 源码确证：DimensionalDevelopment/Rift v1.0.4-106 源码 jar +
+ *       Fabricated-Rift 移植 + 实际模组 PlayGround-1.13.2 三方交叉验证。
+ *       入口监听接口 {@code org.dimdev.riftloader.listener.InitializationListener}
+ *       ——riftmod.json "listeners" 指名的实现面；精确名单见 KNOWN_INTERFACES）。</li>
+ *   <li><b>Meddle</b>（1.9/1.10 时代，2016）：{@code meddle.&#42;}（candidate）、
+ *       {@code net.fybertech.meddle.&#42;}（含入口注解 {@code @MeddleMod}，源码确证）
+ *       与 {@code net.fybertech.meddleapi.&#42;}（MeddleAPI 独立 mod 的包，
+ *       FyberOptic/MeddleAPI + 实际模组 Blastproof/HeavyMeddle 引用面实证；
+ *       任务规格名 {@code meddle.api.&#42;} 经检索不存在于真实生态——见进度文件）。</li>
  * </ul>
  *
  * <h2>行为（全部真实，无空壳）</h2>
@@ -83,8 +93,8 @@ public final class LegacyRedirectTable {
         MOD_ENTRY_CONVENTION,   // mod_<Name> 默认包约定（入口类自身）
         MCP_ERA_NAMESPACE,      // net.minecraft.src.*（记账，不生成桩）
         LITELOADER,             // com.mumfrey.liteloader.*
-        RIFT,                   // net.rift.* / rift.*
-        MEDDLE,                 // meddle.* / net.fybertech.meddle.*
+        RIFT,                   // org.dimdev.rift.* / org.dimdev.riftloader.*（确证）+ net.rift.* / rift.*（candidate）
+        MEDDLE,                 // meddle.*（candidate）+ net.fybertech.meddle.* / net.fybertech.meddleapi.*（确证）
         MODERN                  // 不在表内
     }
 
@@ -97,7 +107,14 @@ public final class LegacyRedirectTable {
         ENUM            // 真枚举（Side 形态）
     }
 
-    /** 已知注解名（1.6.4/1.7.10 时代真实注解面；命中时优先按注解形态生成）。 */
+    /**
+     * 已知注解名（真实注解面；命中时优先按注解形态生成）。1.6.4/1.7.10 时代 +
+     * Meddle 时代（R3-9 源码确证：Meddle 入口注解 @MeddleMod = RUNTIME @interface
+     * {id, name, author, version, depends}，来源 FyberOptic/Meddle
+     * src/net/fybertech/meddle/MeddleMod.java + 实际模组 Blastproof/HeavyMeddle
+     * 的 @MeddleMod(id=...) 声明；MeddleAPI 侧注解 ClientOnly/ServerOnly 来源
+     * FyberOptic/MeddleAPI side/ 包，均为 RUNTIME @interface）。
+     */
     private static final Set<String> KNOWN_ANNOTATIONS = new HashSet<>(Arrays.asList(
             "cpw/mods/fml/common/Mod",
             "cpw/mods/fml/common/Mod$EventHandler",
@@ -105,7 +122,9 @@ public final class LegacyRedirectTable {
             "cpw/mods/fml/common/Mod$InstanceFactory",
             "cpw/mods/fml/common/Mod$Metadata",
             "cpw/mods/fml/relauncher/SideOnly",
-            "net/fybertech/meddle/MeddleMod"));
+            "net/fybertech/meddle/MeddleMod",
+            "net/fybertech/meddleapi/side/ClientOnly",
+            "net/fybertech/meddleapi/side/ServerOnly"));
 
     /** 已知枚举名。 */
     private static final Set<String> KNOWN_ENUMS = new HashSet<>(Arrays.asList(
@@ -115,9 +134,74 @@ public final class LegacyRedirectTable {
     private static final Set<String> KNOWN_ABSTRACT_CLASSES = new HashSet<>(Arrays.asList(
             "BaseMod", "net/minecraft/src/BaseMod"));
 
-    /** 已知标记接口（.litemod 入口）。 */
+    /**
+     * 已知标记接口（精确名单，R3-9 语料/源码闭环——R1-9 REQUEST #5 落地）。
+     * 全部为真实 interface 形态，每个名字有独立来源（见 progress/round_3_agent_9.md 来源表）。
+     * <ul>
+     *   <li><b>LiteLoader</b>：.litemod 入口接口（R1-9 既有）。</li>
+     *   <li><b>Rift</b>（2018 1.13/1.13.2，Runemoro/DimensionalDevelopment）：入口监听
+     *       接口 {@code org.dimdev.riftloader.listener.InitializationListener}（riftmod.json
+     *       "listeners" 指名的实现面；三方实证：Rift v1.0.4-106 sources jar +
+     *       Fabricated-Rift + 实际模组 Ivan-Alone/PlayGround-1.13.2 的
+     *       "implements InitializationListener"）与同包 Instantiator；API 监听器
+     *       {@code org.dimdev.rift.listener.&#42;}（29 个）+ {@code client/&#42;}（9 个），
+     *       全部经 Rift-1.0.4-106-sources.jar 逐文件核实为 interface。</li>
+     *   <li><b>Meddle</b>（2016 1.9/1.10，FyberOptic）：入口为 @MeddleMod 注解
+     *       （见 KNOWN_ANNOTATIONS）；MeddleAPI 监听/处理器接口为 MeddleClient
+     *       嵌套形态（来源 FyberOptic/MeddleAPI MeddleClient.java 逐行核实）。
+     *       任务规格名 {@code meddle.api.&#42;} 包经检索不存在于真实生态——未闭环不补。</li>
+     * </ul>
+     */
     private static final Set<String> KNOWN_INTERFACES = new HashSet<>(Arrays.asList(
-            "com/mumfrey/liteloader/LiteMod"));
+            // LiteLoader：.litemod 入口
+            "com/mumfrey/liteloader/LiteMod",
+            // Rift 入口监听（riftmod.json "listeners" 实现面）
+            "org/dimdev/riftloader/listener/InitializationListener",
+            "org/dimdev/riftloader/listener/Instantiator",
+            // Rift API 监听器（org.dimdev.rift.listener.*，v1.0.4-106 全量 29 个）
+            "org/dimdev/rift/listener/ArgumentTypeAdder",
+            "org/dimdev/rift/listener/BiomeAdder",
+            "org/dimdev/rift/listener/BlockAdder",
+            "org/dimdev/rift/listener/BootstrapListener",
+            "org/dimdev/rift/listener/BurnTimeProvider",
+            "org/dimdev/rift/listener/ChunkEventListener",
+            "org/dimdev/rift/listener/ChunkGeneratorReplacer",
+            "org/dimdev/rift/listener/CommandAdder",
+            "org/dimdev/rift/listener/DataPackFinderAdder",
+            "org/dimdev/rift/listener/DimensionTypeAdder",
+            "org/dimdev/rift/listener/DispenserBehaviorAdder",
+            "org/dimdev/rift/listener/EnchantmentAdder",
+            "org/dimdev/rift/listener/EntityTypeAdder",
+            "org/dimdev/rift/listener/FluidAdder",
+            "org/dimdev/rift/listener/ItemAdder",
+            "org/dimdev/rift/listener/MessageAdder",
+            "org/dimdev/rift/listener/MinecraftStartListener",
+            "org/dimdev/rift/listener/MobEffectAdder",
+            "org/dimdev/rift/listener/PacketAdder",
+            "org/dimdev/rift/listener/ParticleTypeAdder",
+            "org/dimdev/rift/listener/RecipeAdder",
+            "org/dimdev/rift/listener/RecipeSerializerAdder",
+            "org/dimdev/rift/listener/ResourcePackFinderAdder",
+            "org/dimdev/rift/listener/ServerTickable",
+            "org/dimdev/rift/listener/SoundAdder",
+            "org/dimdev/rift/listener/StructureAdder",
+            "org/dimdev/rift/listener/TileEntityTypeAdder",
+            "org/dimdev/rift/listener/ToolEfficiencyProvider",
+            "org/dimdev/rift/listener/WorldChanger",
+            // Rift API 监听器（client 子包，9 个）
+            "org/dimdev/rift/listener/client/AmbientMusicTypeProvider",
+            "org/dimdev/rift/listener/client/ClientTickable",
+            "org/dimdev/rift/listener/client/EntityRendererAdder",
+            "org/dimdev/rift/listener/client/GameGuiAdder",
+            "org/dimdev/rift/listener/client/KeyBindingAdder",
+            "org/dimdev/rift/listener/client/KeybindHandler",
+            "org/dimdev/rift/listener/client/OverlayRenderer",
+            "org/dimdev/rift/listener/client/TextureAdder",
+            "org/dimdev/rift/listener/client/TileEntityRendererAdder",
+            // Meddle：MeddleAPI 监听/处理器接口（MeddleClient 嵌套形态）
+            "net/fybertech/meddleapi/MeddleClient$IDisplayGui",
+            "net/fybertech/meddleapi/MeddleClient$IKeyBindingState",
+            "net/fybertech/meddleapi/MeddleClient$ICustomBlockRenderer"));
 
     /** 注解成员引用的枚举闭包（生成 SideOnly 桩时连带生成 Side）。 */
     private static final Map<String, String[]> SHAPE_DEPENDENCIES = new HashMap<>();
@@ -181,10 +265,19 @@ public final class LegacyRedirectTable {
         if (binaryClassName.startsWith("com.mumfrey.liteloader.")) {
             return Kind.LITELOADER;
         }
-        if (binaryClassName.startsWith("net.rift.") || binaryClassName.startsWith("rift.")) {
+        // Rift 真实包形态（R3-9 源码确证）：加载器核心 org.dimdev.riftloader.* +
+        // API org.dimdev.rift.*（Runemoro/DimensionalDevelopment Rift v1.0.4-106；
+        // candidate 前缀 net.rift.*/rift.* 保留——真实加载器源码面未发现，见进度文件）
+        if (binaryClassName.startsWith("net.rift.") || binaryClassName.startsWith("rift.")
+                || binaryClassName.startsWith("org.dimdev.rift.")
+                || binaryClassName.startsWith("org.dimdev.riftloader.")) {
             return Kind.RIFT;
         }
-        if (binaryClassName.startsWith("meddle.") || binaryClassName.startsWith("net.fybertech.meddle.")) {
+        // Meddle 真实包形态（R3-9 源码确证）：加载器 net.fybertech.meddle.* +
+        // MeddleAPI 独立 mod 包 net.fybertech.meddleapi.*（FyberOptic/Meddle +
+        // MeddleAPI + 实际模组 Blastproof/HeavyMeddle 引用面）
+        if (binaryClassName.startsWith("meddle.") || binaryClassName.startsWith("net.fybertech.meddle.")
+                || binaryClassName.startsWith("net.fybertech.meddleapi.")) {
             return Kind.MEDDLE;
         }
         return Kind.MODERN;

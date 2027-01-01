@@ -6,6 +6,12 @@ package org.bukkit.event.block;
 import nexus.runtime.BehaviorProbe;
 
 public class BlockPistonExtendEvent implements org.bukkit.event.Cancellable {
+    private final java.util.List<org.bukkit.block.Block> blocks = new java.util.ArrayList<>();
+
+    public java.util.List<org.bukkit.block.Block> getBlocks() {
+        BehaviorProbe.record("org.bukkit.event.block.BlockPistonExtendEvent.getBlocks", "getBlocks()");
+        return blocks;
+    }
 
     public org.bukkit.block.Block getBlock() {
         BehaviorProbe.record("org.bukkit.event.block.BlockPistonExtendEvent.getBlock", "getBlock()");

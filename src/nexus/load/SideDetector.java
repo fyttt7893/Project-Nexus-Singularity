@@ -16,12 +16,13 @@ import nexus.core.NexusLogger;
  *     net.minecraft.client.Minecraft.&lt;init&gt; -> {@link #noteClientLoaded}
  *     net.minecraft.server.dedicated.DedicatedServer.&lt;init&gt; -> {@link #noteServerLoaded}
  *     （nexus-presence.mixins.json，defaultRequire=0：混淆宿主上目标类名不匹配时
- *     静默容忍，绝不崩溃——HostWeaver 兜底通道继续工作）
+ *     静默容忍，绝不崩溃——版本化 server Mixin 兜底通道继续工作）
  *  3. 【启动参数解析】sun.java.command / Application CommandLine：
  *     nogui / --universe / --world / server.jar 家族 -> SERVER；
  *     --accessToken / --assetIndex / --username / --versionType 家族 -> CLIENT
  *  4. 类存在性探测（仅当 1-3 全部无证据）：宿主加载器 + 内核链双链探测
- *  5. HostWeaver 运行时捕获（engine.bridge().dedicatedServer()）补判
+ *  5. 版本化 Mixin 运行时捕获（nexus-server-obf.mixins.json →
+ *     MixinDedicatedServer_V* → NexusHooks → engine.bridge().dedicatedServer()）补判
  *
  * 任一通道命中即 reconfirm：输出 SIDE-DETECTION-CONFIRMED（一次性）与
  * SIDE-DETECTION 状态行——env=standalone 只在全部通道确实无证据时出现。
@@ -213,13 +214,13 @@ public final class SideDetector {
         }
         current = Env.STANDALONE;
         evidence = "no client/server probe class resolvable (obfuscated host + no launch-arg "
-                + "evidence yet; HostWeaver runtime capture remains active)";
+                + "evidence yet; versioned server-mixin runtime capture remains active)";
         NexusLogger.warn("SIDE-DETECTION: env=standalone evidence=" + evidence
                 + " (passive channels pending)");
         return current;
     }
 
-    /** 宿主 DedicatedServer 捕获后的补判（HostWeaver/引擎捕获线程调用，幂等）。 */
+    /** 宿主 DedicatedServer 捕获后的补判（内核启动序列/捕获链调用，幂等）。 */
     public static Env refreshFromRuntime() {
         if (current == Env.CLIENT) {
             return current; // 客户端 harness 声明优先

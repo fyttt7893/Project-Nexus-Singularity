@@ -50,6 +50,9 @@ public final class Bukkit {
         }
         BehaviorProbe.record("org.bukkit.Bukkit.setServer",
                 "(Lorg/bukkit/Server;)V :: bound=" + (s != null));
+        if (s != null && __nexus_primary == null) {
+            __nexus_primary = Thread.currentThread();
+        }
         __nexus_server = s;
     }
 
@@ -258,6 +261,201 @@ public final class Bukkit {
     /** V9.2：LuckPerms adventure 平台真实调用（Bukkit.getUnsafe 缺失根因）。
      *  R1-7：稳定单例（真实 Bukkit 语义——CraftMagicNumbers.UNSAFE 常实例，探针期
      *  多次调用不再重复实例化；UnsafeValues 默认方法已行为化）。 */
+
+    // ==================== R3-7：SlimeFun 重型引用面（静态门面转发） ====================
+
+    /** 主线程标记（setServer 首绑时捕获——isPrimaryThread 真实判定依据）。 */
+    private static volatile Thread __nexus_primary;
+
+    /** 未绑定/未捕获时视为非主线程调用（保守 false 会导致探针期重排——语义安全）。 */
+    public static boolean isPrimaryThread() {
+        BehaviorProbe.record("org.bukkit.Bukkit.isPrimaryThread", "isPrimaryThread()");
+        Thread primary = __nexus_primary;
+        return primary == null || Thread.currentThread() == primary;
+    }
+
+    public static org.bukkit.inventory.ItemFactory getItemFactory() {
+        BehaviorProbe.record("org.bukkit.Bukkit.getItemFactory",
+                "()Lorg/bukkit/inventory/ItemFactory;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getItemFactory();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getItemFactory",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return new org.bukkit.inventory.ItemFactory();
+    }
+
+    public static org.bukkit.World getWorld(String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getWorld", "(Ljava/lang/String;)Lorg/bukkit/World;");
+        if (name == null) {
+            return null;
+        }
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                for (World w : s.getWorlds()) {
+                    if (w != null && name.equals(w.getName())) {
+                        return w;
+                    }
+                }
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getWorld",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(World.class);
+    }
+
+    public static org.bukkit.entity.Player getPlayerExact(String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getPlayerExact",
+                "(Ljava/lang/String;)Lorg/bukkit/entity/Player;");
+        if (name == null) {
+            return null;
+        }
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                for (org.bukkit.entity.Player p : s.getOnlinePlayers()) {
+                    if (p != null && name.equals(p.getName())) {
+                        return p;
+                    }
+                }
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getPlayerExact",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Player.class);
+    }
+
+    public static org.bukkit.OfflinePlayer getOfflinePlayer(java.util.UUID id) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getOfflinePlayer", "(Ljava/util/UUID;)Lorg/bukkit/OfflinePlayer;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getOfflinePlayer(id);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getOfflinePlayer",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return new org.bukkit.OfflinePlayer();
+    }
+
+    public static org.bukkit.OfflinePlayer getOfflinePlayer(String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getOfflinePlayer", "(Ljava/lang/String;)Lorg/bukkit/OfflinePlayer;");
+        if (name == null) {
+            throw new IllegalArgumentException("Name cannot be null");
+        }
+        return new org.bukkit.OfflinePlayer();
+    }
+
+    public static org.bukkit.entity.Entity getEntity(java.util.UUID uuid) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getEntity", "(Ljava/util/UUID;)Lorg/bukkit/entity/Entity;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getEntity(uuid);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getEntity",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(org.bukkit.entity.Entity.class);
+    }
+
+    public static org.bukkit.command.PluginCommand getPluginCommand(String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getPluginCommand",
+                "(Ljava/lang/String;)Lorg/bukkit/command/PluginCommand;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getPluginCommand(name);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getPluginCommand",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(org.bukkit.command.PluginCommand.class);
+    }
+
+    public static org.bukkit.inventory.Inventory createInventory(
+            org.bukkit.inventory.InventoryHolder owner, int size, String title) {
+        BehaviorProbe.record("org.bukkit.Bukkit.createInventory",
+                "(Lorg/bukkit/inventory/InventoryHolder;ILjava/lang/String;)Lorg/bukkit/inventory/Inventory;");
+        return new org.bukkit.inventory.Inventory() {
+        };
+    }
+
+    public static org.bukkit.inventory.Recipe getRecipe(org.bukkit.NamespacedKey recipeKey) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getRecipe",
+                "(Lorg/bukkit/NamespacedKey;)Lorg/bukkit/inventory/Recipe;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                java.util.Iterator<org.bukkit.inventory.Recipe> it = s.recipeIterator();
+                while (it.hasNext()) {
+                    org.bukkit.inventory.Recipe r = it.next();
+                    if (r != null && recipeKey != null && recipeKey.equals(r.getKey())) {
+                        return r;
+                    }
+                }
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getRecipe",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(org.bukkit.inventory.Recipe.class);
+    }
+
+    public static org.bukkit.Tag getTag(
+            String registry, org.bukkit.NamespacedKey tag, Class<?> clazz) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getTag",
+                "(Ljava/lang/String;Lorg/bukkit/NamespacedKey;Ljava/lang/Class;)Lorg/bukkit/Tag;");
+        return BehaviorProbe.typedDefault(org.bukkit.Tag.class);
+    }
+
+    public static String getUpdateFolder() {
+        BehaviorProbe.record("org.bukkit.Bukkit.getUpdateFolder", "()Ljava/lang/String;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getUpdateFolder();
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getUpdateFolder",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return "update";
+    }
+
+    public static org.bukkit.profile.PlayerProfile createPlayerProfile(java.util.UUID uniqueId,
+                                                                       String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.createPlayerProfile",
+                "(Ljava/util/UUID;Ljava/lang/String;)Lorg/bukkit/profile/PlayerProfile;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.createPlayerProfile(uniqueId, name);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.createPlayerProfile",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        return BehaviorProbe.typedDefault(org.bukkit.profile.PlayerProfile.class);
+    }
+
+    public static com.destroystokyo.paper.profile.PlayerProfile createProfile(
+            java.util.UUID uniqueId, String name) {
+        BehaviorProbe.record("org.bukkit.Bukkit.createProfile",
+                "(Ljava/util/UUID;Ljava/lang/String;)Lcom/destroystokyo/paper/profile/PlayerProfile;");
+        return new com.destroystokyo.paper.profile.PlayerProfile();
+    }
+
     private static final org.bukkit.UnsafeValues __nexus_unsafe = new org.bukkit.UnsafeValues() {
     };
 

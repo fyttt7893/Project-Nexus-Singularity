@@ -145,13 +145,13 @@ public class ProjectileSource extends org.bukkit.entity.LivingEntity implements 
     }
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.projectiles.ProjectileSource.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.projectiles.ProjectileSource.getWorld", "getWorld()");
         return null;
     }

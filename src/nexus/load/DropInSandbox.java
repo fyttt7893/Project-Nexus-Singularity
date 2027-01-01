@@ -194,8 +194,11 @@ public final class DropInSandbox {
      * <ul>
      *   <li>默认包 mod_&lt;Name&gt; 约定类（Risugami 时代入口）；</li>
      *   <li>BaseMod 子类（ModLoader mod 入口）；</li>
-     *   <li>实现 LiteMod（.litemod）/ rift.* / net.rift.* / meddle.* /
-     *       net.fybertech.meddle.* / cpw.mods.fml.* 监听接口的类；</li>
+     *   <li>实现 LiteMod（.litemod）/ Rift（org.dimdev.rift.&#42; /
+     *       org.dimdev.riftloader.&#42; 确证 + net.rift.&#42; / rift.&#42; candidate）/
+     *       Meddle（net.fybertech.meddle.&#42; / net.fybertech.meddleapi.&#42; 确证 +
+     *       meddle.&#42; candidate）/ cpw.mods.fml.&#42; 监听接口的类
+     *       （R3-9 精确名单见 LegacyRedirectTable.KNOWN_INTERFACES）；</li>
      * </ul>
      * 返回去重排序的内部名（斜线形态）。原版替换类证据（net.minecraft.** 条目，
      * 如 MITE 的 net/minecraft/server/MinecraftServer）经

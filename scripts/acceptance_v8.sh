@@ -3,12 +3,19 @@
 # 用法: bash scripts/acceptance_v8.sh <hostVersion>   （缺省 1.21.1）
 # R2-11：特征日志断言统一引用 scripts/gate_literals.sh 契约字面量，
 #        并全部改为固定字符串匹配（grep -qF，防正则误匹配）。
+# R3-1（R2-14 REQUEST 落地）：F12 段新增 OpenGLRendererBridge 自检 main 真实
+#        运行 + [F12-GL-MATRIX] 证据断言（java 缺失/类缺失 => FAILED，不 SKIP）。
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/gate_literals.sh"
 JDK="${JDK:-/home/z/my-project/jdk17/jdk-17.0.21.1+2}"
 JAVABIN="$JDK/bin/java"
+# R3-1：F12-GL-MATRIX 自检 main 的独立 JVM（服务端主链路仍用 $JAVABIN；
+# 自检按约定走 tools/jdk21，可用环境变量 JDK_GL 覆盖）
+JDK_GL="${JDK_GL:-/home/z/my-project/tools/jdk21}"
+JAVABIN_GL="$JDK_GL/bin/java"
+F12_GL_MATRIX_OUT="logs/f12_gl_matrix.out"
 HOST="${1:-1.21.1}"
 cd "$ROOT"
 mkdir -p server versions results logs
@@ -57,7 +64,7 @@ echo "$HOST" > server/BASE_VERSION
 rm -rf server/world server/world_nether server/world_the_end server/libraries \
     server/logs server/usercache.json
 rm -rf nexus-quarantine
-rm -f nexus-report.json nexus-loader.log logs/acceptance_run.out
+rm -f nexus-report.json nexus-loader.log logs/acceptance_run.out "$F12_GL_MATRIX_OUT"
 
 # ---------- [3] 启动真实服务端（不设 -Dnexus.side：检验启动参数通道） ----------
 echo "-- launching real server (no -Dnexus.side: launch-arg channel under test)"
@@ -84,7 +91,9 @@ echo "   server Done after ~$((i*2))s"
 # R2-11：check 改 grep -qF 固定字符串匹配（旧 grep -q 的 "." 等会当正则通配，
 #        如 sun.java.command / baseGameVersion=1.21.1 里的点可被任意字符蒙混）。
 A=0; B=0
-check() { if grep -qF "$1" logs/acceptance_run.out nexus-loader.log 2>/dev/null; then echo "PASS $2"; A=$((A+1)); else echo "FAIL $2"; B=$((B+1)); fi; }
+# R3-1：check 新增可选第 3 参 = 附加 grep 目标文件（F12-GL-MATRIX 自检产物）；
+# 不传时目标集与旧版完全一致（logs/acceptance_run.out nexus-loader.log）。
+check() { if grep -qF "$1" logs/acceptance_run.out nexus-loader.log ${3:+"$3"} 2>/dev/null; then echo "PASS $2"; A=$((A+1)); else echo "FAIL $2"; B=$((B+1)); fi; }
 check "$LIT_SIDE_DETECTION" "F7: SIDE-DETECTION-CONFIRMED env=server-dedicated"
 check "$LIT_LAUNCH_ARG_EVIDENCE" "F7: launch-arg channel (nogui/server.jar family)"
 check "${LIT_BASE_GAME_VERSION_PREFIX}${HOST}" "F7: baseGameVersion=$HOST (dual-channel)"
@@ -102,6 +111,16 @@ fi
 if grep -qF "$LIT_ENV_STANDALONE" logs/acceptance_run.out nexus-loader.log 2>/dev/null; then echo "FAIL F7: env=standalone present"; B=$((B+1)); else echo "PASS F7: no env=standalone"; A=$((A+1)); fi
 check "$LIT_F11_TRANSPILER" "F11: transpiler boot evidence"
 check "$LIT_F12_OPENGL_BRIDGE" "F12: OpenGL bridge boot evidence"
+# R3-1（R2-14 REQUEST 落地）：F12-GL-MATRIX 自检 main 真实运行一次（独立 JVM，
+# 输出捕获到 logs/f12_gl_matrix.out），再断言 [F12-GL-MATRIX] 证据行；
+# java 不存在 / 类缺失 → 输出无证据行 → check 判 FAILED（不 SKIP）。
+if [ -x "$JAVABIN_GL" ]; then
+  "$JAVABIN_GL" -cp "dist/nexus-loader.jar:dist/lib/*" \
+      nexus.render.opengl.OpenGLRendererBridge > "$F12_GL_MATRIX_OUT" 2>&1 || true
+else
+  echo "F12: GL-MATRIX self-test java absent: $JAVABIN_GL" > "$F12_GL_MATRIX_OUT"
+fi
+check "$LIT_F12_GL_MATRIX" "F12: GL matrix + list-family self-test evidence" "$F12_GL_MATRIX_OUT"
 check "$LIT_PRESENCE_MIXINS" "F7: presence mixins installed"
 
 # ---------- [4b] V9.6 红线 3：负面门禁（零容忍，固定字符串匹配） ----------
@@ -200,7 +219,7 @@ pkill -f "server.jar" 2>/dev/null || true
 sleep 2
 pkill -9 -f "server.jar" 2>/dev/null || true
 mkdir -p results/acceptance_v8
-cp logs/acceptance_run.out logs/f10_gateway.out logs/f10_e2e.out nexus-loader.log \
+cp logs/acceptance_run.out logs/f10_gateway.out logs/f10_e2e.out "$F12_GL_MATRIX_OUT" nexus-loader.log \
     results/acceptance_v8/ 2>/dev/null || true
 echo ""
 echo "=== ACCEPTANCE SUMMARY: PASS=$A FAIL=$B ==="

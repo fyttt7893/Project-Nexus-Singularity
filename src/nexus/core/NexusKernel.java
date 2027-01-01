@@ -369,6 +369,25 @@ public final class NexusKernel {
                                     + "] " + diagnostic;
                         }
                     }
+                    // R3-6（R2-6 REQUEST #1 落地）：Fabric 成员 NSFE/NSME 反射重试消费点。
+                    // 面板：ISOLATED_PROBED + 诊断含 NoSuchFieldError/NoSuchMethodError
+                    // + Fabric 会话（buildLoader 对 !fabricHost 的 fabric-like mod 建
+                    // FABRIC_CHAIN_TINYREMAPPER 会话）→ NsmeBridgeFabricMember 解析后
+                    // 反射重试一次。成功改判 RECOGNIZED_ISOLATED（成员级桥验证成功 ≠
+                    // 整舱功能验证，FUNCTIONAL_VERIFIED 保留给整舱真实执行面——诚实
+                    // 边界）+ 诊断附桥证据；失败保持原诊断（不吞证据）；全程 try/catch
+                    // 不扩散。叠加于 annotateNsmeSubfamily 之前——后者对增强后诊断仍
+                    // 按原文解析计数（前缀无引号/"Class "，不扰动 parse），不替换其逻辑。
+                    if (verdict == CompatVerdict.ISOLATED_PROBED && !isVerifier
+                            && loader != null && isFabricSession(loader)
+                            && (diagnostic.contains("NoSuchFieldError")
+                                    || diagnostic.contains("NoSuchMethodError"))) {
+                        NsmeRetryOutcome retry = nsmeFabricMemberRetry(diagnostic, loader);
+                        if (retry.upgraded) {
+                            verdict = CompatVerdict.RECOGNIZED_ISOLATED;
+                            diagnostic = retry.diagnostic;
+                        }
+                    }
                 }
             } catch (Throwable t) {
                 verdict = CompatVerdict.FAILED_DIAGNOSED;
@@ -582,6 +601,99 @@ public final class NexusKernel {
                 return "MODLIB_API";
             default:
                 return "UNKNOWN";
+        }
+    }
+
+    // ================= R3-6：Fabric 成员 NSFE/NSME 反射重试（R2-6 REQUEST #1 落地） =================
+
+    /** 重试结果：upgraded + 诊断（未升级时 diagnostic 原样返回，不吞证据）。 */
+    static final class NsmeRetryOutcome {
+        final boolean upgraded;
+        final String diagnostic;
+
+        NsmeRetryOutcome(boolean upgraded, String diagnostic) {
+            this.upgraded = upgraded;
+            this.diagnostic = diagnostic;
+        }
+    }
+
+    /** R3-6：隔离舱会话是否为 Fabric 会话（buildLoader 对 !fabricHost 的 fabric-like
+     * mod 建 mode=FABRIC_CHAIN_TINYREMAPPER 会话，与 TranslationEngine
+     * .newFabricSession 同步；fabricHost 上版本不匹配的 fabric mod 无会话，不含）。 */
+    static boolean isFabricSession(NexusClassLoader loader) {
+        try {
+            nexus.translate.TranslationEngine.TranslationSession session = loader.session();
+            return session != null && "FABRIC_CHAIN_TINYREMAPPER".equals(session.mode);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * R3-6：Fabric 成员 NSFE/NSME 反射重试（诊断原文 → 桥解析 → 反射定位，一次）。
+     *
+     * 链：NsmeBridgeFabricMember.resolveDiagnostic（parse + dispatch，tiny 源自动
+     * 携带——R2-6 已由 TinyRemapperIntegration.remapForHost 挂载宿主版数据）→
+     * BridgePlan.resolved 时 Class.forName(plan.hostOwner, loader)（舱 host 回退链
+     * 解析宿主类）+ getDeclaredField（NSFE 面）/ 方法名扫描（NSME 面）+ setAccessible。
+     * 成员定位成功 → upgraded=true + "[NSME-BRIDGE <id> owner.member retry-verified
+     * via reflection]" 前缀诊断（原诊断保留在后——不吞证据；前缀无引号与 "Class "，
+     * 不扰动 annotateNsmeSubfamily 的 parse）。未解析 / 定位失败 / 异常 → upgraded=false
+     * + 原诊断。全程 try/catch，绝不向探测循环扩散。
+     */
+    static NsmeRetryOutcome nsmeFabricMemberRetry(String diagnostic, NexusClassLoader loader) {
+        try {
+            if (diagnostic == null || loader == null) {
+                return new NsmeRetryOutcome(false, diagnostic);
+            }
+            nexus.translate.nsme.NsmeBridgeRegistry.MissingSymbol symbol =
+                    nexus.translate.nsme.NsmeBridgeRegistry.parse(diagnostic);
+            nexus.translate.nsme.NsmeBridgeRegistry.BridgePlan plan =
+                    nexus.translate.nsme.NsmeBridgeFabricMember.resolveDiagnostic(diagnostic);
+            if (plan == null || !plan.resolved()) {
+                return new NsmeRetryOutcome(false, diagnostic);
+            }
+            Class<?> hostClass = Class.forName(
+                    plan.hostOwner.replace('/', '.'), false, loader);
+            boolean located;
+            if (symbol != null && symbol.field) {
+                try {
+                    java.lang.reflect.Field field =
+                            hostClass.getDeclaredField(plan.hostMemberName);
+                    field.setAccessible(true); // 反射型 mod 路径可用的访问面（R2-6 REQUEST (b)）
+                    located = true;
+                } catch (NoSuchFieldException notLocated) {
+                    located = false;
+                }
+            } else {
+                located = false;
+                for (java.lang.reflect.Method m : hostClass.getDeclaredMethods()) {
+                    if (m.getName().equals(plan.hostMemberName)) {
+                        m.setAccessible(true);
+                        located = true;
+                        break;
+                    }
+                }
+            }
+            if (located) {
+                NexusLogger.info("NSME-FABRIC-RETRY: member " + plan.hostOwner + "."
+                        + plan.hostMemberName + " located via bridge " + plan.bridgeId
+                        + " (" + plan.resolutionPath + ")"
+                        + " -> verdict ISOLATED_PROBED -> RECOGNIZED_ISOLATED");
+                return new NsmeRetryOutcome(true,
+                        "[NSME-BRIDGE " + plan.bridgeId + " " + plan.hostOwner + "."
+                                + plan.hostMemberName + " retry-verified via reflection] "
+                                + diagnostic);
+            }
+            NexusLogger.info("NSME-FABRIC-RETRY: bridge resolved " + plan.hostOwner + "."
+                    + plan.hostMemberName + " but member not located on host"
+                    + " (diagnostic kept)");
+            return new NsmeRetryOutcome(false, diagnostic);
+        } catch (Throwable retryFailure) {
+            // 重试失败：保持原诊断（不吞证据、不扩散）
+            NexusLogger.info("NSME-FABRIC-RETRY: skipped ("
+                    + retryFailure.getClass().getSimpleName() + ")");
+            return new NsmeRetryOutcome(false, diagnostic);
         }
     }
 

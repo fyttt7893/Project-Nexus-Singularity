@@ -1,22 +1,34 @@
 package org.lwjgl.input;
 
+import nexus.render.input.InputBridge;
 import nexus.runtime.BehaviorProbe;
-
-import java.lang.reflect.Method;
 
 /**
  * F12: LWJGL2 Keyboard 影子垫片（宿主零修改）。
  *
  * 旧 mod 通过 org.lwjgl.input.Keyboard 读取键盘事件；LWJGL3 已删除该类
- * （GLFW 回调取代轮询模型）。桥接：GLFW 键码 -> LWJGL2 键码映射 +
- * glfwGetKey 直询实现 isKeyDown；事件队列语义（next/getEventKey/...）
- * 以 GLFW 当前状态快照驱动（每帧 update 时 Display.update 触发 pollEvents）。
- *
- * 无头后端：全部查询返回安全缺省（无按键），循环不中断。
+ * （GLFW 回调取代轮询模型）。桥接（R3-13 起经 nexus.render.input.InputBridge，
+ * 与 R2-2 GLDispatch 同构的 MethodHandle 转发/降级语义）：
+ *   - isKeyDown(int)：LWJGL2 键码 → GLFW 键码映射后转发宿主 glfwGetKey；
+ *     无宿主/无窗口恒 false + 一次性 F12-INPUT-DEGRADE 日志（静默降级）。
+ *   - 事件轮询面（next/getEventKey/getEventKeyState/getEventCharacter/
+ *     getEventNanoseconds/isRepeatEvent）：快照模型——宿主侧无回调面时
+ *     next() 恒 false（无事件），调用方 while 循环自然退出，绝不死循环
+ *     或 NPE；getEvent* 返回安全缺省（KEY_NONE/false/CHAR_NONE/0）。
+ *   - 键码常量 = 真实 LWJGL2 键码表（与 LWJGL 官方 master
+ *     org.lwjgl.input.Keyboard 逐键核对一致，见 progress/round_3_agent_13.md）。
  */
 public final class Keyboard {
 
     // ==================== LWJGL2 官方键码常量（完整保留 mod 字节码引用面） ====================
+    // 来源核对：github.com/LWJGL/lwjgl/blob/master/src/java/org/lwjgl/input/Keyboard.java
+    // （131 键全量比对一致；R3-13 补齐缺失的 KEY_F19=0x71，其余保持原值零改动）
+
+    /** LWJGL2 事件缓冲单事件字节数（键盘事件布局）。 */
+    public static final int EVENT_SIZE = 4 + 1 + 4 + 8 + 1;
+
+    /** 无字符翻译事件标记。 */
+    public static final char CHAR_NONE = '\0';
 
     public static final int KEY_NONE = 0x00;
     public static final int KEY_ESCAPE = 0x01;
@@ -111,6 +123,7 @@ public final class Keyboard {
     public static final int KEY_F17 = 0x68;
     public static final int KEY_F18 = 0x69;
     public static final int KEY_KANA = 0x70;
+    public static final int KEY_F19 = 0x71;
     public static final int KEY_CONVERT = 0x79;
     public static final int KEY_NOCONVERT = 0x7B;
     public static final int KEY_YEN = 0x7D;
@@ -154,6 +167,7 @@ public final class Keyboard {
     public static final int KEYBOARD_SIZE = 0x100;
 
     private static boolean created;
+    private static boolean repeatEventsEnabled;
 
     private Keyboard() {
     }
@@ -179,40 +193,38 @@ public final class Keyboard {
     }
 
     public static void enableRepeatEvents(boolean enable) {
-        BehaviorProbe.record("org.lwjgl.input.Keyboard.enableRepeatEvents", "enableRepeatEvents(boolean)");
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.enableRepeatEvents", "enableRepeatEvents(" + enable + ")");
+        repeatEventsEnabled = enable;
+    }
+
+    public static boolean areRepeatEventsEnabled() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.areRepeatEventsEnabled", "areRepeatEventsEnabled()");
+        return repeatEventsEnabled;
     }
 
     // ==================== 查询 ====================
 
-    /** GLFW 键状态查询（GLFW_PRESS=1/GLFW_RELEASE=0）经反射桥。 */
+    /**
+     * 键状态查询（LWJGL2 键码）：键码译为 GLFW 键码后转发宿主 glfwGetKey
+     * （GLFW_PRESS=1/GLFW_RELEASE=0）。无宿主/无窗口恒 false + InputBridge
+     * 一次性降级日志；未映射到 GLFW 桌面布局的键恒 false（不臆造状态）。
+     */
     public static boolean isKeyDown(int lwjgl2Key) {
-        try {
-            Class<?> glfw = Class.forName("org.lwjgl.glfw.GLFW");
-            long window = currentWindow();
-            if (window < 0) {
-                return false;
-            }
-            int glfwKey = toGlfwKey(lwjgl2Key);
-            if (glfwKey < 0) {
-                return false;
-            }
-            Method m = glfw.getMethod("glfwGetKey", long.class, int.class);
-            Object state = m.invoke(null, window, glfwKey);
-            return state instanceof Integer && (Integer) state == 1;
-        } catch (Throwable t) {
-            return false;
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.isKeyDown", "isKeyDown(" + lwjgl2Key + ")");
+        int glfwKey = toGlfwKey(lwjgl2Key);
+        if (glfwKey < 0) {
+            return false; // 无 GLFW 对应键（Mac/日式专用键等）——安全缺省，非降级
         }
+        return InputBridge.isKeyDown(glfwKey);
     }
 
-    private static long currentWindow() {
-        try {
-            Class<?> glfw = Class.forName("org.lwjgl.glfw.GLFW");
-            Method m = glfw.getMethod("glfwGetCurrentContext");
-            Object handle = m.invoke(null);
-            return handle instanceof Long ? (Long) handle : -1L;
-        } catch (Throwable t) {
-            return -1L;
-        }
+    /**
+     * 状态快照更新（LWJGL2 poll 语义）：GLFW 侧即询即得，仅需泵事件。
+     * 无宿主空转 + InputBridge 一次性降级日志。
+     */
+    public static void poll() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.poll", "poll()");
+        InputBridge.pollEvents();
     }
 
     /** LWJGL2 键码 -> GLFW 键码（主键区映射；未映射返回 -1）。 */
@@ -326,34 +338,46 @@ public final class Keyboard {
 
     // ==================== 事件队列（轮询模型 -> 快照模型） ====================
 
-    private static boolean lastEventPolled = true;
-
     /**
-     * 事件轮询：GLFW 轮询模型下每帧至多一个合成事件（当前为空队列语义）。
-     * 无事件返回 false——调用方循环自然退出，游戏循环不空转。
+     * 事件轮询：快照模型下无排队事件，恒返回 false——调用方循环
+     * （while (Keyboard.next())）首轮即自然退出，无死循环、无 NPE。
      */
     public static boolean next() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.next", "next()");
         return false;
     }
 
+    /** 当前事件键（无事件安全缺省 KEY_NONE）。 */
     public static int getEventKey() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventKey", "getEventKey()");
         return KEY_NONE;
     }
 
+    /** 当前事件按下态（无事件安全缺省 false）。 */
     public static boolean getEventKeyState() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventKeyState", "getEventKeyState()");
         return false;
     }
 
+    /** 当前事件字符（无事件安全缺省 CHAR_NONE）。 */
     public static char getEventCharacter() {
-        return '\0';
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventCharacter", "getEventCharacter()");
+        return CHAR_NONE;
     }
 
+    /** 当前事件时间戳（无事件安全缺省 0）。 */
     public static long getEventNanoseconds() {
         BehaviorProbe.record("org.lwjgl.input.Keyboard.getEventNanoseconds", "getEventNanoseconds()");
         return 0L;
     }
+
+    /** 未读事件数（快照模型恒 0——事件队列恒空）。 */
+    public static int getNumKeyboardEvents() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getNumKeyboardEvents", "getNumKeyboardEvents()");
+        return 0;
+    }
+
+    // ==================== 键名 ====================
 
     /** QWERTY 键名表（LWJGL2 真实布局：Q=0x10..P=0x19、A=0x1E..L=0x26、Z=0x2C..M=0x32）。 */
     private static final String[] KEY_NAMES = buildKeyNames();
@@ -420,19 +444,25 @@ public final class Keyboard {
         n[KEY_LMENU] = "LMENU";
         n[KEY_SPACE] = "SPACE";
         n[KEY_CAPITAL] = "CAPITAL";
-        for (int f = 1; f <= 12; f++) {
+        // F1..F10 连续（0x3B..0x44）；F11/F12 有跳档（0x57/0x58）——
+        // 旧版 12 连号循环会错写 NUMLOCK/SCROLL 位且漏掉真 F11/F12。
+        for (int f = 1; f <= 10; f++) {
             n[KEY_F1 + f - 1] = "F" + f;
         }
+        n[KEY_F11] = "F11";
+        n[KEY_F12] = "F12";
+        for (int f = 13; f <= 18; f++) {
+            n[KEY_F13 + f - 13] = "F" + f; // 0x64..0x69 连续
+        }
+        n[KEY_F19] = "F19";
         n[KEY_NUMLOCK] = "NUMLOCK";
         n[KEY_SCROLL] = "SCROLL";
         n[KEY_NUMPAD7] = "NUMPAD7";
         n[KEY_NUMPAD8] = "NUMPAD8";
         n[KEY_NUMPAD9] = "NUMPAD9";
-        n[KEY_SUBTRACT] = "SUBTRACT";
         n[KEY_NUMPAD4] = "NUMPAD4";
         n[KEY_NUMPAD5] = "NUMPAD5";
         n[KEY_NUMPAD6] = "NUMPAD6";
-        n[KEY_ADD] = "ADD";
         n[KEY_NUMPAD1] = "NUMPAD1";
         n[KEY_NUMPAD2] = "NUMPAD2";
         n[KEY_NUMPAD3] = "NUMPAD3";
@@ -468,27 +498,29 @@ public final class Keyboard {
         return KEY_NAMES[key];
     }
 
-    /** 键名查找（mod 设置键位持久化）。 */
+    /**
+     * 键名查找（mod 设置键位持久化）。
+     * 全表扫描（QWERTY 字母/数字键码不连续——W=0x11、A=0x1E、Z=0x2C、
+     * 0=0x0B、1=0x02——旧版"KEY_A + 偏移"快捷算法在 W/X/M/1/0 上算错键，
+     * R3-13 修正为键名表精确反查）。
+     */
     public static int getKeyIndex(String name) {
         if (name == null || name.isEmpty()) {
             return KEY_NONE;
         }
         String up = name.toUpperCase();
-        if (up.length() == 1) {
-            char c = up.charAt(0);
-            if (c >= 'A' && c <= 'Z') {
-                return KEY_A + (c - 'A');
-            }
-            if (c >= '0' && c <= '9') {
-                return KEY_0 + (c - '0');
-            }
-        }
         for (int k = 0; k < KEYBOARD_SIZE; k++) {
             if (getKeyName(k).equals(up)) {
                 return k;
             }
         }
         return KEY_NONE;
+    }
+
+    /** 支持键位数（快照桩给出键码空间全幅）。 */
+    public static int getKeyCount() {
+        BehaviorProbe.record("org.lwjgl.input.Keyboard.getKeyCount", "getKeyCount()");
+        return KEYBOARD_SIZE;
     }
 
     public static boolean isKeyDown(String name) {

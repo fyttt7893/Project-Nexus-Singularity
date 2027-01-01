@@ -220,6 +220,14 @@ public final class GL20 extends GL13 {
         GL20Bridge.glUniformMatrix4(location, transpose, matrices);
     }
 
+    /**
+     * R3-3 补面：宿主名形态（LWJGL3 GL20C 命名；LWJGL2 mod 惯用
+     * glUniformMatrix4，本垫片两名齐备），一行委托 GL20Bridge 同名方法。
+     */
+    public static void glUniformMatrix4fv(int location, boolean transpose, FloatBuffer matrices) {
+        GL20Bridge.glUniformMatrix4fv(location, transpose, matrices);
+    }
+
     // ==================== 顶点属性 ====================
 
     public static void glEnableVertexAttribArray(int index) {

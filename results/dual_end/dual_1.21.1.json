@@ -1,12 +1,12 @@
 {
  "host": "1.21.1",
- "generatedAt": "2027-01-01T02:55:36+00:00",
- "slots": 2,
- "modsetSource": "quota:round_v4_01.json (前 2 槽)",
+ "generatedAt": "2027-01-01T11:59:52+00:00",
+ "slots": 4,
+ "modsetSource": "quota:round_v4_01.json (前 4 槽)",
  "loaderJar": "dist/nexus-loader.jar",
  "server": {
   "reachedDone": true,
-  "roundSummary": true,
+  "roundSummary": false,
   "stoppedClean": true,
   "baseVersion": {
    "expected": "1.21.1",
@@ -33,23 +33,33 @@
    ]
   },
   "verdictCounts": {
-   "NEXUS_LOADED": 2
+   "ABSENT_FROM_REPORT": 4
   },
   "artifacts": [
    {
     "file": "Clumps-6.0.0.28.jar",
-    "verdict": "NEXUS_LOADED",
-    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0"
+    "verdict": "ABSENT_FROM_REPORT",
+    "diagnostic": ""
    },
    {
     "file": "spark-1.10.37-forge.jar",
-    "verdict": "NEXUS_LOADED",
-    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0"
+    "verdict": "ABSENT_FROM_REPORT",
+    "diagnostic": ""
+   },
+   {
+    "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+    "verdict": "ABSENT_FROM_REPORT",
+    "diagnostic": ""
+   },
+   {
+    "file": "spark-1.10.58-forge.jar",
+    "verdict": "ABSENT_FROM_REPORT",
+    "diagnostic": ""
    }
   ]
  },
  "client": {
-  "clientJar": "versions/1.20.4/client-1.20.4.jar",
+  "clientJar": "versions/1.21.1/client-1.21.1.jar",
   "perMod": [
    {
     "file": "Clumps-6.0.0.28.jar",
@@ -57,6 +67,7 @@
     "exitCode": 0,
     "envClient": true,
     "crashed": false,
+    "negativeGateHit": [],
     "diagnostic": "com.blamejared.clumps.Clumps -> instantiated (no onInitialize method)",
     "harnessDir": "client/01"
    },
@@ -66,12 +77,33 @@
     "exitCode": 0,
     "envClient": true,
     "crashed": false,
+    "negativeGateHit": [],
     "diagnostic": "me.lucko.spark.forge.ForgeSparkMod -> instantiated (no onInitialize method)",
     "harnessDir": "client/02"
+   },
+   {
+    "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+    "verdict": "NEXUS_LOADED",
+    "exitCode": 0,
+    "envClient": true,
+    "crashed": false,
+    "negativeGateHit": [],
+    "diagnostic": "com.blamejared.clumps.Clumps -> instantiated (no onInitialize method)",
+    "harnessDir": "client/03"
+   },
+   {
+    "file": "spark-1.10.58-forge.jar",
+    "verdict": "NEXUS_LOADED",
+    "exitCode": 0,
+    "envClient": true,
+    "crashed": false,
+    "negativeGateHit": [],
+    "diagnostic": "me.lucko.spark.forge.ForgeSparkMod -> instantiated (no onInitialize method)",
+    "harnessDir": "client/04"
    }
   ],
   "verdictCounts": {
-   "NEXUS_LOADED": 2
+   "NEXUS_LOADED": 4
   }
  },
  "mods": [
@@ -80,25 +112,59 @@
    "file": "Clumps-6.0.0.28.jar",
    "eco": "forge",
    "mc": "1.16.5",
-   "serverVerdict": "NEXUS_LOADED",
+   "serverVerdict": "ABSENT_FROM_REPORT",
    "clientVerdict": "NEXUS_LOADED",
    "clientCrashed": false,
-   "joint": "DUAL_OK"
+   "negativeGateHit": [],
+   "joint": "CLIENT_ONLY"
   },
   {
    "idx": 2,
    "file": "spark-1.10.37-forge.jar",
    "eco": "forge",
    "mc": "1.19.2",
-   "serverVerdict": "NEXUS_LOADED",
+   "serverVerdict": "ABSENT_FROM_REPORT",
    "clientVerdict": "NEXUS_LOADED",
    "clientCrashed": false,
-   "joint": "DUAL_OK"
+   "negativeGateHit": [],
+   "joint": "CLIENT_ONLY"
+  },
+  {
+   "idx": 3,
+   "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+   "eco": "forge",
+   "mc": "1.20.1",
+   "serverVerdict": "ABSENT_FROM_REPORT",
+   "clientVerdict": "NEXUS_LOADED",
+   "clientCrashed": false,
+   "negativeGateHit": [],
+   "joint": "CLIENT_ONLY"
+  },
+  {
+   "idx": 4,
+   "file": "spark-1.10.58-forge.jar",
+   "eco": "forge",
+   "mc": "1.20.4",
+   "serverVerdict": "ABSENT_FROM_REPORT",
+   "clientVerdict": "NEXUS_LOADED",
+   "clientCrashed": false,
+   "negativeGateHit": [],
+   "joint": "CLIENT_ONLY"
   }
  ],
  "jointCounts": {
-  "DUAL_OK": 2
+  "CLIENT_ONLY": 4
  },
  "baseVersionAssertOk": true,
+ "negativeGate": {
+  "tripped": false,
+  "reasons": [],
+  "slotHits": {}
+ },
+ "guiProof": {
+  "runnerFlagOk": true,
+  "assertOk": true,
+  "missingMarkers": []
+ },
  "verdict": "HOST_OK"
 }

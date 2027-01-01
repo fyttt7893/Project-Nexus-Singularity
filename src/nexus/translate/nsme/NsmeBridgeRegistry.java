@@ -46,7 +46,11 @@ public final class NsmeBridgeRegistry {
 
         @Override
         public String toString() {
-            return (field ? "FIELD " : "METHOD ") + owner + "." + name + desc;
+            // R2-4②：字段形态 name 与 desc 之间补空格分隔（对齐 JVM 真实消息 B
+            // "… member field 'akq f_256750_'"——name/desc 以空格分词）；
+            // 方法形态 name 后即 '('，天然分隔，保持原样。
+            return (field ? "FIELD " : "METHOD ") + owner + "." + name
+                    + (field ? " " : "") + desc;
         }
     }
 

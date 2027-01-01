@@ -62,13 +62,13 @@ public class TextDisplay implements org.bukkit.entity.Entity {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.TextDisplay.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.TextDisplay.getWorld", "getWorld()");
         return null;
     }

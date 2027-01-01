@@ -126,13 +126,13 @@ public class Chest implements org.bukkit.block.BlockState {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.block.Chest.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.block.Chest.getWorld", "getWorld()");
         return null;
     }

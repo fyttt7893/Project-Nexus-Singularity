@@ -31,13 +31,13 @@ public class ThrownPotion extends org.bukkit.craftbukkit.entity.CraftEntity impl
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.ThrownPotion.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.ThrownPotion.getWorld", "getWorld()");
         return null;
     }

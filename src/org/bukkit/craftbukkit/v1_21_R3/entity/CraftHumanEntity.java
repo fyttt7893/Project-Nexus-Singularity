@@ -25,13 +25,13 @@ public class CraftHumanEntity extends org.bukkit.entity.HumanEntity {
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R3.entity.CraftHumanEntity.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.craftbukkit.v1_21_R3.entity.CraftHumanEntity.getWorld", "getWorld()");
         return null;
     }

@@ -10,6 +10,21 @@ import org.bukkit.plugin.Plugin;
 
 public class OfflinePlayer implements org.bukkit.permissions.Permissible, org.bukkit.entity.Player, org.bukkit.entity.AnimalTamer {
 
+    public org.bukkit.entity.Player getPlayer() {
+        BehaviorProbe.record("org.bukkit.OfflinePlayer.getPlayer", "getPlayer()");
+        return null;
+    }
+
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.OfflinePlayer.getLocation", "getLocation()");
+        return null;
+    }
+
+    public org.bukkit.World getWorld() {
+        BehaviorProbe.record("org.bukkit.OfflinePlayer.getWorld", "getWorld()");
+        return null;
+    }
+
     public java.util.UUID getUniqueId() {
         BehaviorProbe.record("org.bukkit.OfflinePlayer.getUniqueId", "getUniqueId()");
         return null;

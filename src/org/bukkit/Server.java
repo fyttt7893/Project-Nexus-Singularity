@@ -57,6 +57,53 @@ public interface Server {
 
     int broadcastMessage(String message);
 
+    // ==================== R3-7：SlimeFun 重型引用面 ====================
+
+    default org.bukkit.inventory.ItemFactory getItemFactory() {
+        return new org.bukkit.inventory.ItemFactory();
+    }
+
+    default org.bukkit.OfflinePlayer getOfflinePlayer(UUID id) {
+        return new org.bukkit.OfflinePlayer();
+    }
+
+    default org.bukkit.entity.Entity getEntity(UUID uuid) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getEntity",
+                "getEntity(java.util.UUID)");
+        // 查找语义：隔离桩无实体注册表，未命中返 null（Bukkit API 契约）
+        return null;
+    }
+
+    default String getUpdateFolder() {
+        return "update";
+    }
+
+    default int getMaxChainedNeighborUpdates() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getMaxChainedNeighborUpdates",
+                "getMaxChainedNeighborUpdates()");
+        // Spigot 默认值 1000000（server.properties 默认）
+        return 1000000;
+    }
+
+    default java.util.Iterator<org.bukkit.inventory.Recipe> recipeIterator() {
+        return java.util.Collections.emptyIterator();
+    }
+
+    default org.bukkit.profile.PlayerProfile createPlayerProfile(UUID uniqueId, String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.createPlayerProfile",
+                "createPlayerProfile(java.util.UUID,java.lang.String)");
+        // 桩环境无 Mojang profile 服务，返 null（调用方按可选语义处理）
+        return null;
+    }
+
+    default org.bukkit.command.PluginCommand getPluginCommand(String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getPluginCommand",
+                "getPluginCommand(java.lang.String)");
+        // 查找语义：按名取插件命令，桩无注册表未命中返 null
+        return null;
+    }
+
+
     /** 热修复 #21（Round 5：Chunky 真实调用）。 */
     org.bukkit.plugin.ServicesManager getServicesManager();
 }

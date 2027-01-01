@@ -13,6 +13,11 @@ public abstract class PlayerEvent extends Event {
         this.player = player;
     }
 
+    protected PlayerEvent(Player player, boolean async) {
+        super(async);
+        this.player = player;
+    }
+
     public Player getPlayer() {
         return player;
     }

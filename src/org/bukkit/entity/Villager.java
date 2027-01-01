@@ -5,6 +5,12 @@ package org.bukkit.entity;
 import nexus.runtime.BehaviorProbe;
 
 public class Villager {
+    public org.bukkit.Location getLocation() {
+        BehaviorProbe.record("org.bukkit.entity.Villager.getLocation", "getLocation()");
+        // 桩无坐标状态，返 null（调用方按可空语义处理）
+        return null;
+    }
+
     private org.bukkit.entity.Villager$Profession __nexus_profession;
     private int __nexus_villagerExperience;
     private int __nexus_villagerLevel;

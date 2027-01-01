@@ -1,12 +1,42 @@
 package org.bukkit.entity;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
+import nexus.runtime.BehaviorProbe;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.FluidCollisionMode;
+import org.bukkit.GameMode;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
+import org.bukkit.block.BlockFace;
 import org.bukkit.command.CommandSender;
+import org.bukkit.inventory.EntityEquipment;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryView;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.permissions.Permissible;
+import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 
-/** Bukkit Player 抽象（跨宿主版本经 HostBridge 映射驱动实现）。 */
-public interface Player extends CommandSender {
+/**
+ * Bukkit Player 抽象（跨宿主版本经 HostBridge 映射驱动实现）。
+ *
+ * R3-7：SlimeFun 重型面全量落位（52 引用点）——per-player 真状态舱（血量/饥饿/
+ * 饱和/等级/火刻/冻刻 set-get 真往返）、真玩家背包/末影箱实例（槽位真存储）、
+ * 药水族（聚合添加/查询/移除经 LivingEntity 侧真实现覆盖）、视线/目标方块（ABSENT
+ * 语义）、spigot() 扩展门面（bungeecord 组件消息面）。
+ */
+public interface Player extends CommandSender, Entity {
 
     String getDisplayName();
 
@@ -20,7 +50,312 @@ public interface Player extends CommandSender {
 
     void sendPluginMessage(Plugin source, String channel, byte[] message);
 
-    /** Spigot 扩展面（Chunky 引用；bungeecord-chat 组件面不在内核内）。 */
-    class Spigot {
+    /** R3-7：per-player 真状态舱（set/get 真往返——行为级，非探针假值）。 */
+    final class __NexusState {
+        private static final java.util.Map<Player, State> STATES =
+                java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+        static final class State {
+            double health = 20.0D;
+            int fireTicks;
+            int freezeTicks;
+            int foodLevel = 20;
+            float saturation = 5.0F;
+            int level;
+            GameMode gameMode = GameMode.SURVIVAL;
+            PlayerInventory inventory;
+            Inventory enderChest;
+        }
+
+        static State of(Player player) {
+            return STATES.computeIfAbsent(player, p -> new State());
+        }
+    }
+
+    default PlayerInventory getInventory() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getInventory", "getInventory()");
+        __NexusState.State s = __NexusState.of(this);
+        if (s.inventory == null) {
+            s.inventory = new PlayerInventory() {
+            };
+        }
+        return s.inventory;
+    }
+
+    default Inventory getEnderChest() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getEnderChest", "getEnderChest()");
+        __NexusState.State s = __NexusState.of(this);
+        if (s.enderChest == null) {
+            s.enderChest = new Inventory() {
+            };
+        }
+        return s.enderChest;
+    }
+
+    default EntityEquipment getEquipment() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getEquipment", "getEquipment()");
+        return null;
+    }
+
+    default double getHealth() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getHealth", "getHealth()");
+        return __NexusState.of(this).health;
+    }
+
+    default void setHealth(double health) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setHealth", "setHealth(double)");
+        if (health < 0.0D) {
+            throw new IllegalArgumentException("Health must be greater than or equal to 0");
+        }
+        __NexusState.of(this).health = health;
+    }
+
+    default void damage(double amount) {
+        BehaviorProbe.record("org.bukkit.entity.Player.damage", "damage(double)");
+        if (amount < 0.0D) {
+            throw new IllegalArgumentException("Damage amount must be non-negative");
+        }
+        __NexusState.State s = __NexusState.of(this);
+        s.health = Math.max(0.0D, s.health - amount);
+    }
+
+    default int getFireTicks() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getFireTicks", "getFireTicks()");
+        return __NexusState.of(this).fireTicks;
+    }
+
+    default void setFireTicks(int ticks) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setFireTicks", "setFireTicks(int)");
+        __NexusState.of(this).fireTicks = ticks;
+    }
+
+    default int getFreezeTicks() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getFreezeTicks", "getFreezeTicks()");
+        return __NexusState.of(this).freezeTicks;
+    }
+
+    default void setFreezeTicks(int ticks) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setFreezeTicks", "setFreezeTicks(int)");
+        __NexusState.of(this).freezeTicks = ticks;
+    }
+
+    default void setFallDistance(float distance) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setFallDistance", "setFallDistance(float)");
+    }
+
+    default int getFoodLevel() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getFoodLevel", "getFoodLevel()");
+        return __NexusState.of(this).foodLevel;
+    }
+
+    default void setFoodLevel(int foodLevel) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setFoodLevel", "setFoodLevel(int)");
+        if (foodLevel < 0) {
+            throw new IllegalArgumentException("Food level must be non-negative");
+        }
+        __NexusState.of(this).foodLevel = foodLevel;
+    }
+
+    default float getSaturation() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getSaturation", "getSaturation()");
+        return __NexusState.of(this).saturation;
+    }
+
+    default void setSaturation(float saturation) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setSaturation", "setSaturation(float)");
+        __NexusState.of(this).saturation = Math.max(0.0F, saturation);
+    }
+
+    default int getLevel() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getLevel", "getLevel()");
+        return __NexusState.of(this).level;
+    }
+
+    default void setLevel(int level) {
+        BehaviorProbe.record("org.bukkit.entity.Player.setLevel", "setLevel(int)");
+        __NexusState.of(this).level = Math.max(0, level);
+    }
+
+    default GameMode getGameMode() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getGameMode", "getGameMode()");
+        return __NexusState.of(this).gameMode;
+    }
+
+    default org.bukkit.attribute.AttributeInstance getAttribute(
+            org.bukkit.attribute.Attribute attribute) {
+        BehaviorProbe.record("org.bukkit.entity.Player.getAttribute", "getAttribute(Attribute)");
+        return null;
+    }
+
+    default Location getEyeLocation() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getEyeLocation", "getEyeLocation()");
+        Location loc = getLocation();
+        return loc == null ? null : loc.clone().add(0, 1.62D, 0);
+    }
+
+    default List<org.bukkit.entity.Entity> getNearbyEntities(double x, double y, double z) {
+        BehaviorProbe.record("org.bukkit.entity.Player.getNearbyEntities",
+                "getNearbyEntities(double,double,double)");
+        return Collections.<org.bukkit.entity.Entity>emptyList();
+    }
+
+    default BlockFace getFacing() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getFacing", "getFacing()");
+        return BlockFace.SELF;
+    }
+
+    default List<org.bukkit.block.Block> getLineOfSight(Set<org.bukkit.Material> transparent,
+                                                        int maxDistance) {
+        BehaviorProbe.record("org.bukkit.entity.Player.getLineOfSight",
+                "getLineOfSight(Set,int)");
+        return Collections.<org.bukkit.block.Block>emptyList();
+    }
+
+    default org.bukkit.block.Block getTargetBlock(Set<org.bukkit.Material> transparent,
+                                                  int maxDistance) {
+        BehaviorProbe.record("org.bukkit.entity.Player.getTargetBlock", "getTargetBlock(Set,int)");
+        return null;
+    }
+
+    default org.bukkit.block.Block getTargetBlockExact(int maxDistance,
+                                                      FluidCollisionMode fluidCollisionMode) {
+        BehaviorProbe.record("org.bukkit.entity.Player.getTargetBlockExact",
+                "getTargetBlockExact(int,FluidCollisionMode)");
+        return null;
+    }
+
+    default boolean isBlocking() {
+        BehaviorProbe.record("org.bukkit.entity.Player.isBlocking", "isBlocking()");
+        return false;
+    }
+
+    default boolean isGliding() {
+        BehaviorProbe.record("org.bukkit.entity.Player.isGliding", "isGliding()");
+        return false;
+    }
+
+    default boolean isSneaking() {
+        BehaviorProbe.record("org.bukkit.entity.Player.isSneaking", "isSneaking()");
+        return false;
+    }
+
+    default boolean isDead() {
+        BehaviorProbe.record("org.bukkit.entity.Player.isDead", "isDead()");
+        return getHealth() <= 0.0D;
+    }
+
+    default boolean addPotionEffect(PotionEffect effect) {
+        BehaviorProbe.record("org.bukkit.entity.Player.addPotionEffect",
+                "addPotionEffect(PotionEffect)");
+        return false;
+    }
+
+    default boolean addPotionEffects(Collection<PotionEffect> effects) {
+        BehaviorProbe.record("org.bukkit.entity.Player.addPotionEffects",
+                "addPotionEffects(Collection)");
+        if (effects == null) {
+            throw new IllegalArgumentException("Effects cannot be null");
+        }
+        boolean all = true;
+        for (PotionEffect effect : effects) {
+            all &= addPotionEffect(effect);
+        }
+        return all;
+    }
+
+    default boolean hasPotionEffect(PotionEffectType type) {
+        BehaviorProbe.record("org.bukkit.entity.Player.hasPotionEffect",
+                "hasPotionEffect(PotionEffectType)");
+        return false;
+    }
+
+    default void removePotionEffect(PotionEffectType type) {
+        BehaviorProbe.record("org.bukkit.entity.Player.removePotionEffect",
+                "removePotionEffect(PotionEffectType)");
+    }
+
+    default <T extends Projectile> T launchProjectile(Class<T> projectile) {
+        BehaviorProbe.record("org.bukkit.entity.Player.launchProjectile", "launchProjectile(Class)");
+        return null;
+    }
+
+    default boolean hasDiscoveredRecipe(NamespacedKey recipe) {
+        BehaviorProbe.record("org.bukkit.entity.Player.hasDiscoveredRecipe",
+                "hasDiscoveredRecipe(NamespacedKey)");
+        return false;
+    }
+
+    default void chat(String msg) {
+        BehaviorProbe.record("org.bukkit.entity.Player.chat", "chat(String)");
+    }
+
+    default void closeInventory() {
+        BehaviorProbe.record("org.bukkit.entity.Player.closeInventory", "closeInventory()");
+    }
+
+    default InventoryView openInventory(Inventory inventory) {
+        BehaviorProbe.record("org.bukkit.entity.Player.openInventory", "openInventory(Inventory)");
+        return null;
+    }
+
+    default InventoryView openWorkbench(Location location, boolean force) {
+        BehaviorProbe.record("org.bukkit.entity.Player.openWorkbench",
+                "openWorkbench(Location,boolean)");
+        return null;
+    }
+
+    default Location getBedSpawnLocation() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getBedSpawnLocation",
+                "getBedSpawnLocation()");
+        return null;
+    }
+
+    default Location getPotentialBedLocation() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getPotentialBedLocation",
+                "getPotentialBedLocation()");
+        return null;
+    }
+
+    default void playSound(Location location, Sound sound, float volume, float pitch) {
+        BehaviorProbe.record("org.bukkit.entity.Player.playSound",
+                "playSound(Location,Sound,float,float)");
+    }
+
+    default void playSound(Location location, Sound sound, SoundCategory category,
+                           float volume, float pitch) {
+        BehaviorProbe.record("org.bukkit.entity.Player.playSound",
+                "playSound(Location,Sound,SoundCategory,float,float)");
+    }
+
+    default void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
+        BehaviorProbe.record("org.bukkit.entity.Player.sendTitle",
+                "sendTitle(String,String,int,int,int)");
+    }
+
+    default void swingMainHand() {
+        BehaviorProbe.record("org.bukkit.entity.Player.swingMainHand", "swingMainHand()");
+    }
+
+    default void swingOffHand() {
+        BehaviorProbe.record("org.bukkit.entity.Player.swingOffHand", "swingOffHand()");
+    }
+
+    default Player.Spigot spigot() {
+        BehaviorProbe.record("org.bukkit.entity.Player.spigot", "spigot()");
+        return new Player.Spigot();
+    }
+
+    /** Spigot 扩展门面（R3-7：public 化 + bungeecord 组件消息面——SlimeFun 引用）。 */
+    public class Spigot extends org.bukkit.command.CommandSender$Spigot {
+        public void sendMessage(net.md_5.bungee.api.chat.BaseComponent... components) {
+            BehaviorProbe.record("org.bukkit.entity.Player$Spigot.sendMessage",
+                    "sendMessage(BaseComponent[])");
+        }
+
+        public void sendMessage(net.md_5.bungee.api.ChatMessageType position,
+                                net.md_5.bungee.api.chat.BaseComponent... components) {
+            BehaviorProbe.record("org.bukkit.entity.Player$Spigot.sendMessage",
+                    "sendMessage(ChatMessageType,BaseComponent[])");
+        }
     }
 }

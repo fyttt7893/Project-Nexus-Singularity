@@ -11,6 +11,23 @@ import org.bukkit.plugin.Plugin;
 public class HumanEntity extends org.bukkit.craftbukkit.entity.CraftPlayer implements org.bukkit.entity.Player, org.bukkit.command.CommandSender, org.bukkit.inventory.InventoryHolder, org.bukkit.entity.Entity {
     private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
+    @Override
+    public org.bukkit.inventory.PlayerInventory getInventory() {
+        BehaviorProbe.record("org.bukkit.entity.HumanEntity.getInventory", "getInventory()");
+        org.bukkit.entity.Player.__NexusState.State s = org.bukkit.entity.Player.__NexusState.of(this);
+        if (s.inventory == null) {
+            s.inventory = new org.bukkit.inventory.PlayerInventory() {
+            };
+        }
+        return s.inventory;
+    }
+
+    public org.bukkit.block.Block getTargetBlockExact(int maxDistance) {
+        BehaviorProbe.record("org.bukkit.entity.HumanEntity.getTargetBlockExact",
+                "getTargetBlockExact(int)");
+        return null;
+    }
+
     public org.bukkit.inventory.ItemStack getItemOnCursor() {
         BehaviorProbe.record("org.bukkit.entity.HumanEntity.getItemOnCursor", "getItemOnCursor()");
         return null;
@@ -26,18 +43,9 @@ public class HumanEntity extends org.bukkit.craftbukkit.entity.CraftPlayer imple
         return false;
     }
 
-    public void setMetadata(java.lang.String p0, org.bukkit.metadata.MetadataValue p1) {
-        BehaviorProbe.record("org.bukkit.entity.HumanEntity.setMetadata", "setMetadata(java.lang.String,org.bukkit.metadata.MetadataValue)");
-    }
-
     public int getEntityId() {
         BehaviorProbe.record("org.bukkit.entity.HumanEntity.getEntityId", "getEntityId()");
         return 0;
-    }
-
-    public boolean hasMetadata(java.lang.String p0) {
-        BehaviorProbe.record("org.bukkit.entity.HumanEntity.hasMetadata", "hasMetadata(java.lang.String)");
-        return false;
     }
 
     public boolean hasPermission(org.bukkit.permissions.Permission p0) {
@@ -114,10 +122,6 @@ public class HumanEntity extends org.bukkit.craftbukkit.entity.CraftPlayer imple
         return false;
     }
 
-    public void removeMetadata(java.lang.String p0, org.bukkit.plugin.Plugin p1) {
-        BehaviorProbe.record("org.bukkit.entity.HumanEntity.removeMetadata", "removeMetadata(java.lang.String,org.bukkit.plugin.Plugin)");
-    }
-
     public boolean eject() {
         BehaviorProbe.record("org.bukkit.entity.HumanEntity.eject", "eject()");
         return false;
@@ -143,13 +147,13 @@ public class HumanEntity extends org.bukkit.craftbukkit.entity.CraftPlayer imple
 
 
     @Override
-    public Object getLocation() {
+    public org.bukkit.Location getLocation() {
         BehaviorProbe.record("org.bukkit.entity.HumanEntity.getLocation", "getLocation()");
         return null;
     }
 
     @Override
-    public Object getWorld() {
+    public org.bukkit.World getWorld() {
         BehaviorProbe.record("org.bukkit.entity.HumanEntity.getWorld", "getWorld()");
         return null;
     }

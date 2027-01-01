@@ -187,7 +187,7 @@ public final class ModScanner {
             addVersionSpec(b, mc);
         }
         // V9.4：无 depends 的 fabric.mod.json 仍需按版本约束细分 cursed/legacy/fish
-        refineFabricFamily(b, depends, mc);
+        refineFabricFamily(b, depends, mc, b.modId);
         JsonObject entrypoints = obj(o, "entrypoints");
         if (entrypoints != null) {
             // 热修复 #5（Round 1 真实案例：carpet 的入口在 "server" 键 +
@@ -447,9 +447,9 @@ public final class ModScanner {
      *   MEDDLE         MANIFEST.MF TweakClass/TransformerClass    candidate（源码核实+黑名单）
      *                  meddle.json / .meddle / meddle/ 包         candidate
      *   KAOLIN         extension.toml                             candidate
-     *   CURSED_FABRIC  depends 键 cursed-* / minecraft 含 beta     candidate（键与版本形态已源码核实）
-     *   LEGACY_FABRIC  depends 键 legacy-fabric* / mc 约束 ≤1.12.2 candidate（键已源码核实）
-     *   FISH_MOD_LOADER depends 键 fishmodloader                  candidate（键已源码核实）
+     *   CURSED_FABRIC  depends 键 cursed-* / legacy-api-base / minecraft 含 beta     candidate（键与版本形态已源码/语料核实）
+     *   LEGACY_FABRIC  depends 键 legacy-fabric* / id legacy-fabric(-api) / mc 约束 ≤1.12.2 candidate（键已源码核实；id/上界已 R3-11 真实语料实证）
+     *   FISH_MOD_LOADER depends 键 fishmodloader                  candidate（键已源码核实；现役 fml.mod.json 形态归 EcosystemDetector）
      *
      * fabric 家族（cursed/legacy/fish）复用 readFabric 完整解析后细分——仅当细分命中
      * （ecosystem 被 refine 为历史子类型）才返回 true；现代 FABRIC 原样返回 false，
@@ -473,22 +473,35 @@ public final class ModScanner {
      *      两个 fork 的 API 模块均以 legacy- 前缀命名，如 Cursed Legacy 的
      *      legacy-attached-data/legacy-commands，contains 会交叉误伤）：
      *      legacy-fabric / legacy-fabric-api    Legacy Fabric 官方 API modid（源码核实）
+     *      legacy-api-base                      Cursed Legacy API 基座模块（v9.6 R3-11
+     *                                           新增：16 份真实 manifest 实证；与
+     *                                           Legacy Fabric 的 legacy-fabric-api-base
+     *                                           归一化后不碰撞）
      *      cursed-fabric-loader / cursed-*      Cursed Legacy loader modid（源码核实）
      *      fishmodloader                       FishModLoader Constants.MOD_ID（源码核实）
-     *   2. minecraft 版本约束（candidate）：上界/精确值为 Cursed 尾段形态
+     *   2. id 精确匹配（v9.6 R3-11 新增，真实语料实证）：id 归一化 equals
+     *      legacy-fabric-api / legacy-fabric —— 官方 API 聚合 jar 自描述（真实构建
+     *      legacy-fabric-api-1.25.0.jar 外层 id=legacy-fabric-api，其 depends 仅
+     *      fabricloader+osl、无 minecraft 键，键/版本探针均不可达）。
+     *   3. minecraft 版本约束（candidate）：上界/精确值为 Cursed 尾段形态
      *      （"1.0.0-beta.7.3"，beta 尾段两段式 = Beta 1.7.3；Cursed Legacy 语料
      *      形态）或 b1./a1./c0. 前缀（fabric semver 旧版编码）-> CURSED_FABRIC；
      *      预发布下界（">=1.19-beta.1"，现代 fabric semver，PlaceholderAPI
      *      2.1.4+1.20.1 语料实证）与单段 beta 尾（"1.19-beta.1"）一律不细分；
      *      精确/上界正式版号 ≤1.12.2（任务保守线；Legacy Fabric 真实上界 1.13.2，
      *      1.13.x 精确约束暂不细分，待语料闭环）-> LEGACY_FABRIC。仅比较以数字
-     *      开头的正式版号（"24w06a" 快照码 / "*" 通配一律跳过）；
-     *      单独下界（">=x"）不构成信号（保守）。
+     *      开头的正式版号（"24w06a" 快照码 / "*" 通配一律跳过）；组合区间
+     *      ">=1.3 <=1.13.2"（Legacy Fabric 真实形态，R3-11 真实 jar 实证）取其中
+     *      <=/< 上界 token 参与比较；单独下界（">=x"）不构成信号（保守）。
      */
-    private static void refineFabricFamily(ModArtifact.Builder b, JsonObject depends, JsonElement mc) {
+    private static void refineFabricFamily(ModArtifact.Builder b, JsonObject depends, JsonElement mc, String modId) {
         if (depends != null) {
             if (hasDependsKey(depends, "legacy-fabric", "legacy-fabric-api")) {
                 b.ecosystem = Ecosystem.LEGACY_FABRIC;
+                return;
+            }
+            if (hasDependsKey(depends, "legacy-api-base")) {
+                b.ecosystem = Ecosystem.CURSED_FABRIC;
                 return;
             }
             if (hasDependsKey(depends, "cursed-fabric-loader", "cursed-fabric", "cursedlegacy", "cursed-legacy")) {
@@ -499,6 +512,11 @@ public final class ModScanner {
                 b.ecosystem = Ecosystem.FISH_MOD_LOADER;
                 return;
             }
+        }
+        String normId = modId == null ? "" : modId.toLowerCase(Locale.ROOT).replace("-", "").replace("_", "");
+        if (normId.equals("legacyfabricapi") || normId.equals("legacyfabric")) {
+            b.ecosystem = Ecosystem.LEGACY_FABRIC;
+            return;
         }
         for (String spec : flattenVersionSpecs(mc)) {
             // v9 T3-H（真实语料误报修复）：beta/b1. 判定仅对上界/精确值生效。
@@ -573,17 +591,24 @@ public final class ModScanner {
         return out;
     }
 
-    /** 取规格的版本上界（精确版本与 <=x、<x 均构成上界；单独下界返回 null 不构成信号）。 */
+    /**
+     * 取规格的版本上界：精确版本与 <=x、<x 均构成上界；组合区间（空格分隔，
+     * Legacy Fabric 真实形态 ">=1.3 &lt;=1.13.2"——R3-11 真实 jar 实证）取其中的
+     * &lt;=/&lt; 上界 token；单独下界（">=x"）返回 null 不构成信号。
+     */
     private static String upperBoundOf(String spec) {
         String s = spec.trim();
         if (s.isEmpty()) {
             return null;
         }
-        if (s.startsWith("<=")) {
-            return s.substring(2).trim();
-        }
-        if (s.startsWith("<")) {
-            return s.substring(1).trim();
+        for (String token : s.split("\\s+")) {
+            String t = token.trim();
+            if (t.startsWith("<=")) {
+                return t.substring(2).trim();
+            }
+            if (t.startsWith("<")) {
+                return t.substring(1).trim();
+            }
         }
         if (s.startsWith(">=") || s.startsWith(">") || s.startsWith("~")) {
             return null;

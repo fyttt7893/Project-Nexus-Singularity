@@ -53,9 +53,13 @@ import nexus.core.NexusLogger;
  *  5. R2-10 会话内执行面 + 重装场景清理：analyze() 首先对账持久化禁用表
  *     （pruneStaleDisables：mod 已不在当前扫描的配置级禁用即清除；目标级
  *     决策的对手方全部离场时经 isDisabled 精化判定自动解禁唯一幸存者），
- *     并暴露 isDisabledConfig(configName)（配置插件/注册钩子按配置名单查）
- *     ——MixinSupport/NexusMixinService 侧接线见 progress/round_2_agent_10.md
- *     REQUESTS（SA-2.1 领地）。
+ *     并暴露 isDisabledConfig(configName)（配置插件/注册钩子按配置名单查）。
+ *  6. R3-10 织入侧接线：isRegistrationBlocked(configName) 供 MixinSupport.addConfig
+ *     在 Mixins.addConfiguration 之前判定（矩阵已知走 isDisabled 全语义；矩阵
+ *     未知——内核分片——按持久化配置级键直查，时序契约见 MixinSupport.addConfig）；
+ *     pruneStaleDisables 的全当事方离场目标级陈旧决策经
+ *     MixinConflictHandler.removeDecisionByFingerprint 按指纹物理删除
+ *     （R2-10 REQUESTS 3a/3b 落地，删除面不可用时回退计数+告警旧语义）。
  *
  * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
  * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
@@ -159,6 +163,8 @@ public final class MixinConflictGuard {
     private static volatile int lastStaleDisabledPruned;
     /** R2-10：上次对账发现但暂无删除 API 可清除的陈旧目标级决策条数。 */
     private static volatile int lastStaleTargetDecisions;
+    /** R3-10：上次对账经 Handler.removeDecisionByFingerprint 物理删除的陈旧目标级决策条数。 */
+    private static volatile int lastStaleTargetRemoved;
 
     private MixinConflictGuard() {
     }
@@ -261,9 +267,11 @@ public final class MixinConflictGuard {
      *       ——主体 (modId, configName) 不在当前扫描（mod 已卸载/配置已改名）即
      *       经 enableMixin 清除 + RESULT 日志：重装后的会话不再被旧决策压制；</li>
      *   <li><b>目标级键</b>（resolve 写入 {@code MIXIN_TARGET|mixin:&lt;target&gt;|&lt;parties&gt;}）
-     *       ——全部当事 mod 离场时条目陈旧但 ConflictResolver 暂无按指纹删除 API
-     *       （R2-10 REQUESTS），仅计数 + 单次聚合 warn；其禁用效果由
-     *       {@link #isDisabled} 精化判定自动失效（对手方全部离场 = 不再压制）。</li>
+     *       ——全部当事 mod 离场时条目陈旧：R3-10 起经
+     *       {@link MixinConflictHandler#removeDecisionByFingerprint} 按指纹物理删除
+     *       （+ RESULT 日志，持久化文件不再只增不减）；删除面不可用时回退旧语义
+     *       （仅计数 + 单次聚合 warn）。其禁用效果由 {@link #isDisabled}
+     *       精化判定自动失效（对手方全部离场 = 不再压制）。</li>
      *  </ul>
      * 契约：清理发生在启动对账时——卸载后至少启动一次，陈旧禁用即被清除；
      * 卸载与重装之间未启动则旧决策保留（auto 幂等仲裁语义所需，非缺陷）。
@@ -275,6 +283,7 @@ public final class MixinConflictGuard {
         Map<String, ConflictResolver.Decision> snapshot = ConflictResolver.persistedSnapshot();
         lastStaleDisabledPruned = 0;
         lastStaleTargetDecisions = 0;
+        lastStaleTargetRemoved = 0;
         if (snapshot.isEmpty()) {
             return 0;
         }
@@ -282,6 +291,7 @@ public final class MixinConflictGuard {
         Set<String> modIds = registeredModIds();
         int pruned = 0;
         int staleTargets = 0;
+        int staleRemoved = 0;
         for (Map.Entry<String, ConflictResolver.Decision> e : snapshot.entrySet()) {
             String key = e.getKey();
             ConflictResolver.Decision d = e.getValue();
@@ -320,21 +330,31 @@ public final class MixinConflictGuard {
                 }
                 if (!anyPresent) {
                     staleTargets++;
+                    // R3-10（R2-10 REQUESTS 3b 落地）：全部当事方离场 = 永不再现的
+                    // 陈旧决策，经 Handler.removeDecisionByFingerprint 按指纹物理
+                    // 删除（重装清理精细面）——持久化文件不再只增不减；删除面
+                    // 不可用（反射桥失效等）时回退旧计数+告警语义。
+                    if (MixinConflictHandler.removeDecisionByFingerprint(key) > 0) {
+                        staleRemoved++;
+                        NexusLogger.result("MIXIN-DECISION-REMOVED(stale-target): " + key
+                                + " (all parties absent from current scan; removed by fingerprint)");
+                    }
                 }
             }
         }
         if (pruned > 0) {
             refreshDisabled();
         }
-        if (staleTargets > 0) {
-            NexusLogger.warn("MixinConflictGuard: " + staleTargets
+        if (staleTargets > staleRemoved) {
+            NexusLogger.warn("MixinConflictGuard: " + (staleTargets - staleRemoved)
                     + " stale target-level mixin decision(s) (all parties absent from"
-                    + " current scan) cannot be deleted — ConflictResolver lacks a"
-                    + " per-fingerprint removal API (R2-10 REQUEST); they stay inert"
-                    + " (isDisabled refinement never matches an absent party)");
+                    + " current scan) could NOT be deleted (fingerprint removal"
+                    + " unavailable — see MixinConflictHandler.removeDecisionByFingerprint);"
+                    + " they stay inert (isDisabled refinement never matches an absent party)");
         }
         lastStaleDisabledPruned = pruned;
         lastStaleTargetDecisions = staleTargets;
+        lastStaleTargetRemoved = staleRemoved;
         return pruned;
     }
 
@@ -346,6 +366,51 @@ public final class MixinConflictGuard {
     public static boolean isDisabledConfig(String configName) {
         MixinConfig c = configName == null ? null : BY_NAME.get(configName);
         return c != null && isDisabled(c.modId, c.configName);
+    }
+
+    /**
+     * R3-10 织入跳过门禁（MixinSupport.addConfig 在 Mixins.addConfiguration
+     * 之前调用；boot 次序时序契约见 MixinSupport.addConfig 注释）。语义：
+     *  <ul>
+     *   <li><b>矩阵已知配置</b>（当前扫描在册）→ {@link #isDisabled} 全语义：
+     *       持久化配置级禁用 + 目标级决策（对手方在场的精化判定）；</li>
+     *   <li><b>矩阵未知配置</b>（内核分片——内核 jar 不经 mods/ 扫描，永不入
+     *       矩阵；或 boot 早期矩阵未建）→ 持久化配置级键直查
+     *       （{@code MIXIN_TARGET|mixin:<configName>|<modId>}，任意当事 modId，
+     *       action=DISABLE_MIXIN）。目标级键以目标类名为键、无法从配置名反查，
+     *       矩阵未知时不判定（返回 false 放行）——内核分片恒为仲裁胜方
+     *       （MixinConflictHandler 内建优先序），从不产生目标级败诉键。</li>
+     *  </ul>
+     * 未知/空/非 .json 键形配置名返回 false（放行，交由上游防线）。实时语义：
+     *  菜单 enableMixin 回滚即刻生效（R2-10 契约）。
+     */
+    public static boolean isRegistrationBlocked(String configName) {
+        if (configName == null || configName.isEmpty()) {
+            return false;
+        }
+        MixinConfig known = BY_NAME.get(configName);
+        if (known != null) {
+            return isDisabled(known.modId, known.configName);
+        }
+        if (!configName.endsWith(".json")) {
+            return false; // 配置名键形不符（目标类名形）：无矩阵上下文不猜
+        }
+        String prefix = "MIXIN_TARGET|mixin:" + configName + "|";
+        for (Map.Entry<String, ConflictResolver.Decision> e
+                : ConflictResolver.persistedSnapshot().entrySet()) {
+            String key = e.getKey();
+            if (!key.startsWith(prefix) || !"DISABLE_MIXIN".equals(e.getValue().action)) {
+                continue;
+            }
+            String modId = key.substring(prefix.length());
+            // 只认配置级键形：当事方字段必须是单一 modId（无 '|'、无 ','——
+            // 目标级键形 MIXIN_TARGET|mixin:<target>|<parties> 的 parties 含
+            // 逗号，且目标类名不以 .json 结尾，天然被双重排除）。
+            if (!modId.isEmpty() && modId.indexOf('|') < 0 && modId.indexOf(',') < 0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -1030,6 +1095,9 @@ public final class MixinConflictGuard {
         // R2-10：重装场景对账结果（陈旧禁用清理面）
         m.put("staleDisabledPruned", lastStaleDisabledPruned);
         m.put("staleTargetDecisions", lastStaleTargetDecisions);
+        // R3-10：按指纹物理删除面 + 织入跳过账本（MixinSupport 侧）
+        m.put("staleTargetDecisionsRemoved", lastStaleTargetRemoved);
+        m.put("registrationSkipped", MixinSupport.skippedConfigs());
         m.put("reconciler", MixinConflictHandler.describeMap());
         List<Map<String, Object>> matrix = new ArrayList<>();
         int shown = 0;

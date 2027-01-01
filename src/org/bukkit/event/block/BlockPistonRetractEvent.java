@@ -4,4 +4,9 @@
 package org.bukkit.event.block;
 
 public class BlockPistonRetractEvent extends org.bukkit.event.block.BlockPistonEvent implements org.bukkit.event.Cancellable {
+
+    public java.util.List<org.bukkit.block.Block> getBlocks() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.event.block.BlockPistonRetractEvent.getBlocks", "getBlocks()");
+        return new java.util.ArrayList<>();
+    }
 }

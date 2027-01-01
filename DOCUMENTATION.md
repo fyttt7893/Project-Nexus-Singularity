@@ -80,6 +80,11 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 与 org.bukkit 内核面同构装载、舱内父链解析），内核侧 `DisplayBridge` 仅当宿主有
 `org.lwjgl.glfw.GLFW` 才反射转发，否则窗口语义桩化 + 每操作一次
 F12-GLFW-DEGRADE。常量面 `GLConstants` 直接转发 + `verifyAgainstHost` 装配核对。
+（3）**GL 输入桥（Round 3 在建，SA-3-13）**：`src/org/lwjgl/input/` 下
+`Keyboard`/`Mouse` 垫片行为级强化（isKeyDown / 事件轮询面 / 键码表），新建
+`nexus.render.input.InputBridge`（GLFW 反射 + MethodHandle 转发引擎，零 LWJGL
+硬依赖，复用 GLDispatch 的降级日志语义）——落地前输入面为桩语义 + 降级日志，
+落地后宿主 GLFW 键鼠事件真实转发。
 
 ## 3. 构建
 
@@ -179,8 +184,9 @@ java -cp dist/nexus-loader.jar nexus.selftest.V8SelfTest f11 <workDir>
 # F12 OpenGL 桥无头端到端验收（窗口/输入生命周期 + 固定管线 GL 矩阵 + 舱内影子解析）
 java -cp dist/nexus-loader.jar nexus.render.opengl.OpenGLRendererBridge
 # 证据行：[F12-GL-MATRIX] survived=<bool> constOk=<bool> 与
-# [F12-GL-MATRIX] forwarded=<n> degraded=<n>（稳定格式，acceptance_v8.sh 可 grep；
-# 无宿主环境 degraded≥矩阵覆盖面 / forwarded=0，有宿主 forwarded 随帧增长）
+# [F12-GL-MATRIX] forwarded=<n> degraded=<n>（稳定格式；无宿主环境 degraded≥矩阵
+# 覆盖面 / forwarded=0，有宿主 forwarded 随帧增长。acceptance_v8.sh 对该行的断言
+# 接入与 master/judge 共享字面量契约由 Round 3（R3-1）承接，落地前以本节命令手工验收）
 
 # 引擎端到端预验证（官方映射 + 真实服务端 jar 类路径，不启动完整服务端）
 java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifierJar> [base]
@@ -191,6 +197,15 @@ java -cp dist/nexus-loader.jar nexus.selftest.EngineSelfTest <mappings> <verifie
 `scripts/master_test_runner_v4.sh`（16×64 + fixture）/ `scripts/master_test_runner_v8.sh`
 （+ 重型远古模组维度与 acceptance_v8）/ `scripts/test_installer.sh`（F9 安装断言；v9.6 Round 1 集成实测 12/12）。
 产物：`results_v4_16rounds/`、`results_v8_0/`（16 轮日志/报告/清单/RCON/网络三通道）。
+
+**整合包模组级验证入口（v9.6 Round 2，R2-13）**：`scripts/modpack_test_runner.sh`
+`--verify-cmd "<template>"` —— 每槽位替换 `{JAR}`/`{MODDIR}`/`{HOST}`/`{IDX}`（另
+`{SLOT}`/`{JAVA}`/`{NEXUS_HOME}`/`{LOADER}`/`{LOADER_CP}`）后 shell 执行，rc=0 即
+FUNCTIONAL；缺省 template 为最小单模组探测（ClientHarness + `dist/nexus-loader.jar`
+与 dist/lib 显式 classpath）。配套 `--limit N`/`--wave W`（基于全量清单原编号，
+可对账）、`--slot-timeout S`（timeout -k 整体收尸）；失败归纳逐槽位输出首命中字面量
+行 + 跨槽位 top-N（当前内置 grep -F 三条，SA-2.11 契约对齐由 R3 承接）；真跑产物
+slots/SLOT-XXXX.{cmd,out,rc,wd/} 目录隔离。R1-14 调度 REQUEST 由此落地（真跑验证）。
 
 ## 6. 审查门禁与文档查证用法
 
@@ -246,4 +261,4 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7718 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29213 |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7728 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || 方法总数 | <!--VERIFY:metric=methods.total--> 29567 |

@@ -58,6 +58,11 @@ import re
 import sys
 from datetime import datetime
 
+# R3-1（R2-11 REQUEST 落地）：特征日志字面量契约单一来源
+# （scripts/gate_literals.sh，经同目录 gate_literals.py 解析；旧内联
+# GUI_PROOF_MARKERS / NEG_PATTERNS 拷贝移除，固定字符串语义不变）
+import gate_literals as gates
+
 VERDICT_RANK = {
     "FUNCTIONAL_VERIFIED": 6,
     "NEXUS_LOADED": 5,
@@ -73,20 +78,20 @@ VERDICT_RANK = {
 }
 RECOGNIZED = VERDICT_RANK["RECOGNIZED_ISOLATED"]
 
-BASE_LINE = re.compile(r"BASE-VERSION:\s*([^\s(]+)\s*\(from\s+([^)]*)\)")
-BASE_EVIDENCE = re.compile(r"BASE-VERSION-EVIDENCE:\s*(.+)")
-CLIENT_VERDICT_LINE = re.compile(r"CLIENT-HARNESS verdict=([A-Z_]+)")
+# BASE-VERSION 行（NexusKernel.java:958 "BASE-VERSION: <v> (from <src>)"）：
+# R3-1 改契约字面前缀 re.escape 拼接（仅捕获组保留正则；同构 aggregate_v8.py）
+BASE_LINE = re.compile(re.escape(gates.BASE_VERSION_PREFIX)
+                       + r"([^\s(]+)\s*\(from\s+([^)]*)\)")
+# BASE-VERSION 逐条证据行（NexusKernel.java:962）
+BASE_EVIDENCE = re.compile(re.escape(gates.BASE_VERSION_EVIDENCE) + r":\s*(.+)")
+# 客户端 harness 判定行（ClientHarness.java:109 "CLIENT-HARNESS verdict=<label>"）
+CLIENT_VERDICT_LINE = re.compile(re.escape(gates.CLIENT_VERDICT_PREFIX) + r"([A-Z_]+)")
 
-# V9.6 红线 3：负面门禁模式（槽位输出出现即零容忍 FAILED）
-NEG_PATTERNS = ("VerifyError", "APPLICATION_ERROR")
+# V9.6 红线 3：负面门禁模式（槽位输出出现即零容忍 FAILED）→ 契约 NEGATIVE_MARKERS
+NEG_PATTERNS = gates.NEGATIVE_MARKERS
 # V9.6 红线 1：GUI 特征日志（与 master_test_runner_v8.sh 同构；任一缺失即
-# HOST_GUI_INJECTION_MISSING）
-GUI_PROOF_MARKERS = (
-    "Env=CLIENT",
-    "F3 GUI: TitleScreen init() injected successfully",
-    "[NEXUS-GUI-PROOF]",
-    "Mixin applied to",
-)
+# HOST_GUI_INJECTION_MISSING）→ 契约 GUI_PROOF_MARKERS
+GUI_PROOF_MARKERS = gates.GUI_PROOF_MARKERS
 
 
 def rank(label):
@@ -155,8 +160,8 @@ def client_results(stage):
             vm = CLIENT_VERDICT_LINE.search(harness_out)
             verdict = vm.group(1) if vm else None
         env_client = ((report or {}).get("env") == "client"
-                      or "CLIENT-HARNESS env=client" in harness_out
-                      or "SIDE-DETECTION-CONFIRMED: env=client" in harness_out)
+                      or gates.CLIENT_ENV_LINE in harness_out
+                      or gates.SIDE_DETECTION_CLIENT in harness_out)
         exit_txt = read_text(os.path.join(d, "exit.code")).strip()
         try:
             exit_code = int(exit_txt) if exit_txt != "" else None
@@ -431,11 +436,12 @@ def main():
     if not gui_ok:
         print("GUI-PROOF: MISSING %s (runner --gui-ok=%s)"
               % (gui_missing, args.gui_ok))
-    # V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构）
+    # V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构；
+    # R3-1 改契约字面量，输出与旧内联逐字一致）
     if neg_reasons:
-        print("NEGATIVE-GATE: TRIPPED (%s)" % "; ".join(neg_reasons))
+        print("%s (%s)" % (gates.NEGATIVE_GATE_TRIPPED_PREFIX, "; ".join(neg_reasons)))
     else:
-        print("NEGATIVE-GATE: OK")
+        print(gates.NEGATIVE_GATE_OK)
     # V9.6 红线 3/红线 5：任何 FAILED 判定非零退出（负面门禁专用退出码 10；
     # 旧实现恒 return 0，judge 层从未反馈失败——宽松分支投递修正）
     if host_verdict != "HOST_OK":
