@@ -50,6 +50,14 @@ if [ ! -s "$LIB/gson.jar" ]; then
   echo "   gson 2.11.0"
   curl -fsSL -o "$LIB/gson.jar" "$GSON_URL"
 fi
+if [ ! -s "$LIB/snakeyaml.jar" ]; then
+  echo "   snakeyaml 2.2"
+  curl -fsSL -o "$LIB/snakeyaml.jar" "https://maven.aliyun.com/repository/public/org/yaml/snakeyaml/2.2/snakeyaml-2.2.jar"
+fi
+if [ ! -s "$LIB/json-simple.jar" ]; then
+  echo "   json-simple 1.1.1"
+  curl -fsSL -o "$LIB/json-simple.jar" "https://maven.aliyun.com/repository/public/com/googlecode/json-simple/json-simple/1.1.1/json-simple-1.1.1.jar"
+fi
 if [ ! -s "$LIB/sponge-mixin.jar" ]; then
   echo "   net.fabricmc:sponge-mixin (latest release)"
   MIXVER=$(curl -fsSL "$FABRIC_MAVEN/net/fabricmc/sponge-mixin/maven-metadata.xml" | sed -n 's/.*<release>\([^<]*\)<\/release>.*/\1/p')
@@ -115,7 +123,7 @@ fetch_adv adventure-logger-slf4j "net/kyori/adventure-text-logger-slf4j/4.17.0/a
 # 里供编译，换真品后必须独立补齐）
 fetch_adv examination "net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar" || exit 1
 
-CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/adventure-legacy.jar:$LIB/adventure-logger-slf4j.jar:$LIB/examination.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/asm-analysis.jar:$LIB/gson.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
+CP="$LIB/nightconfig-core.jar:$LIB/nightconfig-toml.jar:$LIB/joml.jar:$LIB/datafixerupper.jar:$LIB/authlib.jar:$LIB/guava.jar:$LIB/netty.jar:$LIB/fastutil.jar:$LIB/commons-lang3.jar:$LIB/maven-artifact.jar:$LIB/adventure-api.jar:$LIB/adventure-key.jar:$LIB/adventure-text.jar:$LIB/adventure-legacy.jar:$LIB/adventure-logger-slf4j.jar:$LIB/examination.jar:$LIB/asm.jar:$LIB/asm-tree.jar:$LIB/asm-commons.jar:$LIB/asm-util.jar:$LIB/asm-analysis.jar:$LIB/gson.jar:$LIB/snakeyaml.jar:$LIB/json-simple.jar:$LIB/sponge-mixin.jar:$LIB/tiny-remapper.jar:$LIB/mapping-io.jar:$LIB/brigadier.jar:$LIB/slf4j-api.jar:$LIB/log4j-api.jar:$LIB/fabric-loader.jar"
 
 echo "== [2/6] 编译全部内核源码 (javac, 含 nexus.translate / nexus.bukkit / org.bukkit 内核)"
 rm -rf "$BUILD/classes"
@@ -207,7 +215,7 @@ mkdir -p "$BUILD/brigadier"
 cp -r "$BUILD/brigadier/com" "$BUILD/classes/"
 "$JDK/bin/jar" cfm "$DIST/nexus-loader.jar" "$BUILD/MANIFEST.MF" -C "$BUILD/classes" .
 cp "$LIB"/nightconfig-core.jar "$LIB"/nightconfig-toml.jar "$LIB"/joml.jar "$LIB"/datafixerupper.jar "$LIB"/authlib.jar "$LIB"/guava.jar "$LIB"/netty.jar "$LIB"/fastutil.jar "$LIB"/commons-lang3.jar "$LIB"/maven-artifact.jar "$LIB"/adventure-api.jar "$LIB"/adventure-key.jar "$LIB"/adventure-text.jar "$LIB"/adventure-legacy.jar "$LIB"/adventure-logger-slf4j.jar "$LIB"/examination.jar "$LIB"/asm.jar "$LIB"/asm-tree.jar "$LIB"/asm-commons.jar "$LIB"/asm-util.jar "$LIB"/asm-analysis.jar \
-   "$LIB"/gson.jar "$LIB"/sponge-mixin.jar "$LIB"/fabric-loader.jar \
+   "$LIB"/gson.jar "$LIB"/snakeyaml.jar "$LIB"/json-simple.jar "$LIB"/sponge-mixin.jar "$LIB"/fabric-loader.jar \
    "$LIB"/tiny-remapper.jar "$LIB"/mapping-io.jar "$LIB"/slf4j-api.jar "$LIB"/log4j-api.jar "$DIST/lib/"
 
 echo "== [6/6] 产物"
@@ -244,6 +252,8 @@ TABLE = {
     "asm-util.jar":       ("org.ow2.asm", "asm-util", CENTRAL, "9.11.1"),
     "asm-analysis.jar":   ("org.ow2.asm", "asm-analysis", CENTRAL, "9.11.1"),
     "gson.jar":           ("com.google.code.gson", "gson", CENTRAL, "2.11.0"),
+    "snakeyaml.jar":      ("org.yaml", "snakeyaml", CENTRAL, "2.2"),
+    "json-simple.jar":    ("com.googlecode.json-simple", "json-simple", CENTRAL, "1.1.1"),
     "sponge-mixin.jar":   ("net.fabricmc", "sponge-mixin", FABRIC, None),
     "fabric-loader.jar":  ("net.fabricmc", "fabric-loader", FABRIC, None),
     "tiny-remapper.jar":  ("net.fabricmc", "tiny-remapper", FABRIC, None),

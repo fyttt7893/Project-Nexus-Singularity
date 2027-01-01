@@ -8,6 +8,7 @@ public abstract class Command {
     private String usageMessage;
     private String permission;
     private String permissionMessage;
+    private final java.util.List<String> aliases = new java.util.ArrayList<>();
 
     protected Command(String name) {
         this.name = name;
@@ -16,6 +17,16 @@ public abstract class Command {
 
     public String getName() {
         return name;
+    }
+
+    /** V9.2：Bukkit 真实 API（LuckPerms commodore 真实调用）。 */
+    public String getLabel() {
+        return name;
+    }
+
+    /** V9.2：Bukkit 真实 API（LuckPerms commodore 真实调用）。 */
+    public java.util.List<String> getAliases() {
+        return aliases;
     }
 
     public String getDescription() {

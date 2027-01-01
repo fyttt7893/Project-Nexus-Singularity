@@ -316,3 +316,9 @@ PY
 [ -f results/failures.txt ] && { echo "FAILURES:"; cat results/failures.txt; }
 echo "end:    $(date -u +%FT%TZ)"
 echo "===== MASTER TEST RUNNER v8 COMPLETE ====="
+# V9.2 红线 5：存在任何失败即非零退出（旧实现恒 0，掩盖 40/73 FAILED）
+if [ -s results/failures.txt ]; then
+  echo "MASTER: FAILURES PRESENT ($(wc -l < results/failures.txt) 条)，退出码 1"
+  exit 1
+fi
+exit 0

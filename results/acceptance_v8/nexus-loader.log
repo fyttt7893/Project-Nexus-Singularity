@@ -1,50 +1,50 @@
-[2027-01-01 01:26:31.028Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
-[2027-01-01 01:26:31.031Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/server/versions/1.21.1（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.21.1] 按字典序取首）
-[2027-01-01 01:26:31.032Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
-[2027-01-01 01:26:31.033Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
-[2027-01-01 01:26:31.034Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-01 01:26:31.034Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-01 01:26:31.038Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
-[2027-01-01 01:26:31.039Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
-[2027-01-01 01:26:31.039Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
-[2027-01-01 01:26:31.106Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 2 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
-[2027-01-01 01:26:31.112Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 01:26:31.112Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 01:26:31.112Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-01 01:26:31.118Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
-[2027-01-01 01:26:31.121Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
-[2027-01-01 01:26:31.122Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
-[2027-01-01 01:26:31.233Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[2027-01-01 01:26:31.237Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
-[2027-01-01 01:26:31.240Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
-[2027-01-01 01:26:31.279Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
-[2027-01-01 01:26:31.313Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 01:26:31.338Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 01:26:31.339Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 01:26:31.345Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[2027-01-01 01:26:31.346Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 01:26:31.349Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
-[2027-01-01 01:26:31.350Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 01:26:31.435Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
-[2027-01-01 01:26:31.437Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 01:26:31.438Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 01:26:31.438Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 01:26:31.438Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2027-01-01 01:26:31.438Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
-[2027-01-01 01:26:31.438Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, nexus.core.Sentinel, net.minecraft.server.dedicated.DedicatedServer, net.minecraft.client.gui.screens.TitleScreen])
-[2027-01-01 01:26:31.475Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
-[2027-01-01 01:26:31.475Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
-[2027-01-01 01:26:31.498Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 01:26:31.499Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 01:26:31.504Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 01:26:31.505Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 01:26:31.510Z] [ERROR] [NexusLoader] Mixin transform failed for nexus.core.Sentinel (degraded: original bytes kept) :: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [nexus.mixins.json:client.MixinTitleScreen from mod (unknown)] from phase [DEFAULT] in config [nexus.mixins.json] FAILED during PREPARE
+[2027-01-01 01:48:50.928Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
+[2027-01-01 01:48:50.931Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
+[2027-01-01 01:48:50.931Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
+[2027-01-01 01:48:50.931Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
+[2027-01-01 01:48:50.931Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
+[2027-01-01 01:48:50.932Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
+[2027-01-01 01:48:50.932Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
+[2027-01-01 01:48:50.932Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/server/versions/1.21.1（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.21.1] 按字典序取首）
+[2027-01-01 01:48:50.932Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
+[2027-01-01 01:48:50.932Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
+[2027-01-01 01:48:50.933Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-01 01:48:50.933Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-01 01:48:50.938Z] [RESULT] [NexusLoader] F11-TRANSPILER jvmMaxClassFile=65 transpiled=0 rejected=0 highestIncoming=none
+[2027-01-01 01:48:50.939Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/Keyboard/Mouse online; backend=headless (dedicated-server-safe deterministic backend)
+[2027-01-01 01:48:50.939Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, zero GL surface)
+[2027-01-01 01:48:51.008Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 56 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
+[2027-01-01 01:48:51.013Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 01:48:51.013Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 01:48:51.014Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-01 01:48:51.020Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2027-01-01 01:48:51.023Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2027-01-01 01:48:51.024Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-01 01:48:51.121Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-01 01:48:51.124Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-01 01:48:51.127Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-01 01:48:51.178Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-01 01:48:51.204Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-01 01:48:51.214Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-01 01:48:51.214Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-01 01:48:51.221Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-01 01:48:51.221Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-01 01:48:51.225Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-01 01:48:51.225Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-01 01:48:51.312Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; absent targets tolerated on obfuscated hosts, HostWeaver fallback active)
+[2027-01-01 01:48:51.313Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-01 01:48:51.313Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-01 01:48:51.313Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-01 01:48:51.313Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-01 01:48:51.313Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, config nexus.mixins.json)
+[2027-01-01 01:48:51.314Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.server.dedicated.DedicatedServer, net.minecraft.client.gui.screens.TitleScreen, net.minecraft.client.Minecraft, nexus.core.Sentinel])
+[2027-01-01 01:48:51.320Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[2027-01-01 01:48:51.320Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
+[2027-01-01 01:48:51.343Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 01:48:51.343Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 01:48:51.348Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-01 01:48:51.349Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-01 01:48:51.379Z] [ERROR] [NexusLoader] Mixin transform failed for nexus.core.Sentinel (degraded: original bytes kept) :: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [nexus.mixins.json:client.MixinTitleScreen from mod (unknown)] from phase [DEFAULT] in config [nexus.mixins.json] FAILED during PREPARE
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:685)
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinPrepareError(MixinProcessor.java:632)
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinProcessor.prepareConfigs(MixinProcessor.java:590)
@@ -70,7 +70,7 @@
     at java.base/java.lang.reflect.Method.invoke(Method.java:580)
     at java.instrument/sun.instrument.InstrumentationImpl.loadClassAndStartAgent(InstrumentationImpl.java:560)
     at java.instrument/sun.instrument.InstrumentationImpl.loadClassAndCallPremain(InstrumentationImpl.java:572)
-[2027-01-01 01:26:31.511Z] [ERROR] [NexusLoader] Mixin transform failed for nexus.core.Sentinel (degraded: original bytes kept) :: org.spongepowered.asm.mixin.transformer.throwables.ReEntrantTransformerError: Re-entrance error.
+[2027-01-01 01:48:51.380Z] [ERROR] [NexusLoader] Mixin transform failed for nexus.core.Sentinel (degraded: original bytes kept) :: org.spongepowered.asm.mixin.transformer.throwables.ReEntrantTransformerError: Re-entrance error.
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinProcessor.lockAndSelect(MixinProcessor.java:430)
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinProcessor.couldTransformClass(MixinProcessor.java:397)
     at nexus-kernel//org.spongepowered.asm.mixin.transformer.MixinTransformer.couldTransformClass(MixinTransformer.java:265)
@@ -97,12 +97,19 @@
     at java.base/java.lang.reflect.Method.invoke(Method.java:580)
     at java.instrument/sun.instrument.InstrumentationImpl.loadClassAndStartAgent(InstrumentationImpl.java:560)
     at java.instrument/sun.instrument.InstrumentationImpl.loadClassAndCallPremain(InstrumentationImpl.java:572)
-[2027-01-01 01:26:31.512Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
-[2027-01-01 01:26:31.512Z] [WARN] [NexusLoader] Sentinel beat executed but injected marker MISSING: Mixin transform was not applied (plain beat only)
-[2027-01-01 01:26:31.512Z] [RESULT] [NexusLoader] MIXIN-PIPELINE OFFLINE (boot failed or transform not applied, isolation-only mode)
-[2027-01-01 01:26:31.513Z] [WARN] [NexusLoader] TranslationEngine unavailable (mappings missing for 1.21.1): cross-version rewrite DISABLED, calls fail with REAL errors
-[2027-01-01 01:26:31.514Z] [WARN] [NexusLoader] HostWeaver: engine unavailable, host weaving skipped
-[2027-01-01 01:26:31.518Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
-[2027-01-01 01:26:31.519Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
-[2027-01-01 01:26:31.527Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
-[2027-01-01 01:26:31.533Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json
+[2027-01-01 01:48:51.381Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2027-01-01 01:48:51.381Z] [WARN] [NexusLoader] Sentinel beat executed but injected marker MISSING: Mixin transform was not applied (plain beat only)
+[2027-01-01 01:48:51.381Z] [RESULT] [NexusLoader] MIXIN-PIPELINE OFFLINE (boot failed or transform not applied, isolation-only mode)
+[2027-01-01 01:48:51.886Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2027-01-01 01:48:51.887Z] [INFO] [NexusLoader] HostWeaver installed: will inject ctor hook into apn (net.minecraft.server.dedicated.DedicatedServer)
+[2027-01-01 01:48:51.888Z] [INFO] [NexusLoader] HostWeaver: HostAccessPatcher registered for akr (net.minecraft.resources.ResourceLocation ctors -> public)
+[2027-01-01 01:48:51.896Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-01 01:48:51.896Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2027-01-01 01:48:51.919Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2027-01-01 01:48:51.928Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json
+[2027-01-01 01:48:53.032Z] [RESULT] [NexusLoader] HOST-PATCH: akr.<init>(Ljava/lang/String;Ljava/lang/String;)V access -> public (Forge-patch semantics, cross-loader ctor calls unblocked)
+[2027-01-01 01:49:00.750Z] [INFO] [NexusLoader] HostWeaver: hook class defined into host loader java.net.URLClassLoader
+[2027-01-01 01:49:00.775Z] [INFO] [NexusLoader] HostWeaver: injected DedicatedServer ctor hook (19288B -> 19378B)
+[2027-01-01 01:49:00.913Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[2027-01-01 01:49:00.918Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[2027-01-01 01:49:00.919Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag mixin channels conflicts)

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T15:47:38.630Z",
+  "generatedAt": "2027-01-01T01:50:06.816Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
-  "mixinPipeline": "ONLINE",
+  "mixinPipeline": "OFFLINE",
   "javaVersion": "21.0.13.1",
   "sideDetection": "server-dedicated (DedicatedServer instance captured at runtime); mixin=null; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
   "channels": {
@@ -51,199 +51,166 @@
   "conflicts": {
     "autoMode": true,
     "interactive": false,
-    "persistedDecisions": 1,
-    "pending": 1,
-    "resolved": 1,
-    "pendingConflicts": [
-      {
-        "type": "MIXIN_TARGET",
-        "key": "mixin:net.minecraft.server.MinecraftServer",
-        "parties": [
-          "fixture-mixinb",
-          "fixture-mixina"
-        ],
-        "detail": "target=net.minecraft.server.MinecraftServer priorities=fixture-mixinb(1200) fixture-mixina(1100) "
-      }
-    ]
+    "persistedDecisions": 56,
+    "pending": 0,
+    "resolved": 0,
+    "pendingConflicts": []
   },
   "mixinMatrix": {
-    "targetsTracked": 1669,
+    "targetsTracked": 622,
     "configs": 35,
-    "conflictsFound": 1,
+    "conflictsFound": 0,
+    "coExistTargets": 0,
+    "methodLevelConflicts": 0,
+    "opaqueConflicts": 0,
     "transformFailures": [],
     "conflictMatrix": [
       {
-        "target": "alternate/current/mixin/CommandsMixin",
+        "target": "com.mojang.blaze3d.platform.GlStateManager",
         "tenants": [
-          "alternate-current:alternate-current.mixins.json(1000)",
-          "alternate-current:alternate-current.mixins.json(1000)"
+          "sodium:sodium.mixins.json(1000)[DISABLED]",
+          "sodium:sodium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "alternate/current/mixin/MinecraftServerMixin",
+        "target": "com.mojang.blaze3d.platform.TextureUtil",
         "tenants": [
-          "alternate-current:alternate-current.mixins.json(1000)",
-          "alternate-current:alternate-current.mixins.json(1000)"
+          "memoryleakfix:memoryleakfix.mixins.json(1000)[DISABLED]",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)[DISABLED]",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)[DISABLED]",
+          "memoryleakfix:memoryleakfix-16.mixins.json(1000)[DISABLED]",
+          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)[DISABLED]",
+          "memoryleakfix:memoryleakfix.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "alternate/current/mixin/RedStoneWireBlockMixin",
+        "target": "com.mojang.blaze3d.systems.RenderSystem",
         "tenants": [
-          "alternate-current:alternate-current.mixins.json(1000)",
-          "alternate-current:alternate-current.mixins.json(1000)"
+          "sodium:sodium.mixins.json(1000)[DISABLED]",
+          "sodium:sodium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "alternate/current/mixin/ServerLevelMixin",
+        "target": "net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.DefaultFluidRenderer",
         "tenants": [
-          "alternate-current:alternate-current.mixins.json(1000)",
-          "alternate-current:alternate-current.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/biomeTemperatureLeak/Biome_threadLocalMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.block.blocks.FrameBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/drownedNavigationLeak/Drowned_navigationMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.block.blocks.NetheriteDoorBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/drownedNavigationLeak/ServerLevel_navigationMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.block.blocks.NetheriteTrapdoorBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/Brain_clearMemoriesMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.block.blocks.PlanterBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/Entity_clearMemoriesMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.block.blocks.SafeBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/entityMemoriesLeak/LivingEntity_clearMemoriesMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.fluids.FlammableLiquidBlock",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/hugeScreenshotLeak/Minecraft_screenshotMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.fluids.LumiseneFluid",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/readResourcesLeak/TextureUtil_freeBufferMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.items.SlingshotItem",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/tagKeyLeak/TagKey_internerMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.items.SoapItem",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "ca/fxco/memoryleakfix/mixin/targetEntityLeak/Minecraft_targetClearMixin",
+        "target": "net.mehvahdjukaar.supplementaries.common.items.WrenchItem",
         "tenants": [
-          "memoryleakfix:memoryleakfix.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-16.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix-fabric.mixins.json(1000)",
-          "memoryleakfix:memoryleakfix.mixins.json(1000)"
+          "supplementaries:supplementaries-common.mixins.json(1000)[DISABLED]",
+          "supplementaries:supplementaries.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/BarrierBlock_updateSuppressionBlockMixin",
+        "target": "net.minecraft.SystemReport",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "create:create.mixins.json(1100)[DISABLED]",
+          "create:create.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/BlockItem_creativeNoClipMixin",
+        "target": "net.minecraft.block.ComposterBlock$ComposterInventory",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/BlockItem_scarpetEventMixin",
+        "target": "net.minecraft.block.ComposterBlock$DummyInventory",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/ChunkHolder_scarpetChunkCreationMixin",
+        "target": "net.minecraft.block.ComposterBlock$FullComposterInventory",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]",
+          "lithium:lithium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/DebugRenderer_scarpetRenderMixin",
+        "target": "net.minecraft.class_1011",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "sodium:sodium.mixins.json(1000)[DISABLED]",
+          "sodium:sodium.mixins.json(1000)[DISABLED]"
         ]
       },
       {
-        "target": "carpet/mixins/DirectionMixin",
+        "target": "net.minecraft.class_1041",
         "tenants": [
-          "carpet:carpet.mixins.json(1000)",
-          "carpet:carpet.mixins.json(1000)"
+          "dynamic_fps:dynamic_fps-common.mixins.json(1000)[DISABLED]",
+          "sodium:sodium.mixins.json(1000)[DISABLED]",
+          "sodium:sodium.mixins.json(1000)[DISABLED]"
         ]
       }
     ]
@@ -261,8 +228,8 @@
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 33,
-    "isolatedProbed": 24,
+    "nexusLoaded": 32,
+    "isolatedProbed": 25,
     "recognizedIsolated": 14,
     "timeout": 0,
     "unreadable": 0
@@ -499,8 +466,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "NEXUS_LOADED",
-      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup; carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup",
+      "verdict": "ISOLATED_PROBED",
+      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027)",
       "quarantined": true
     },
     {
@@ -534,7 +501,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "ISOLATED_PROBED",
-      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:205) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) <- java.lang.NoSuchFieldError: Class dga does not have member field 'dfy field_10369' | nexus-probe-carpet//carpet.CarpetSettings.<clinit>(CarpetSettings.java:58) | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:205) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) <- java.lang.NoClassDefFoundError: Could not initialize class carpet.CarpetSettings | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78) | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) <- java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchFieldError: Class dga does not have member field 'dfy field_10369' [in thread \"nexus-probe-carpet\"] | nexus-probe-carpet//carpet.CarpetSettings.<clinit>(CarpetSettings.java:58) | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)",
+      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:158) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> instantiated (no onInitialize method)",
       "quarantined": true
     },
     {
@@ -764,7 +731,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-baseline/dist/lib/nexus-api.jar!/net/minecraft/client/main/Main.class",
+      "diagnostic": "net.example.sideclient.SideClientProbe -> NexusMod.onNexusLoad OK: side=(unset) clientMainClass=net.minecraft.client.main.Main@jar:file:/home/z/my-project/nexus-main/dist/lib/nexus-api.jar!/net/minecraft/client/main/Main.class",
       "quarantined": true
     },
     {
@@ -1328,7 +1295,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: VerifyError: Bad type on operand stack | nexus-probe-CoreProtect//net.coreprotect.services.VersionCheckService.performVersionChecks(VersionCheckService.java:76) | nexus-probe-CoreProtect//net.coreprotect.services.PluginInitializationService.initializePlugin(PluginInitializationService.java:53) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onEnable(CoreProtect.java:47) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:36)",
+      "diagnostic": "load failed: NoClassDefFoundError: org/json/simple/JSONObject | nexus-probe-CoreProtect//net.coreprotect.utility.ErrorReporter.<clinit>(ErrorReporter.java:37) | nexus-probe-CoreProtect//net.coreprotect.config.ConfigHandler.performInitialization(ConfigHandler.java:944) | nexus-probe-CoreProtect//net.coreprotect.services.PluginInitializationService.initializePlugin(PluginInitializationService.java:70) | nexus-probe-CoreProtect//net.coreprotect.CoreProtect.onEnable(CoreProtect.java:47) <- ClassNotFoundException: org.json.simple.JSONObject (nexus bay nexus-probe-CoreProtect: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | nexus-probe-CoreProtect//net.coreprotect.utility.ErrorReporter.<clinit>(ErrorReporter.java:37) | nexus-probe-CoreProtect//net.coreprotect.config.ConfigHandler.performInitialization(ConfigHandler.java:944)",
       "quarantined": true
     },
     {
@@ -1376,7 +1343,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: NoSuchMethodError: 'int org.bukkit.scheduler.BukkitScheduler.scheduleSyncDelayedTask(org.bukkit.plugin.Plugin, java.lang.Runnable)' | me.lucko.luckperms.bukkit.BukkitSchedulerAdapter.lambda$new$0(BukkitSchedulerAdapter.java:40) | me.lucko.luckperms.bukkit.BukkitSchedulerAdapter.executeSync(BukkitSchedulerAdapter.java:44) | me.lucko.luckperms.bukkit.LPBukkitPlugin.setupPlatformHooks(LPBukkitPlugin.java:209) | me.lucko.luckperms.common.plugin.AbstractLuckPermsPlugin.enable(AbstractLuckPermsPlugin.java:237)",
+      "diagnostic": "load failed: IncompatibleClassChangeError: class me.lucko.luckperms.bukkit.inject.permissible.PermissibleMonitoringInjector$CommandBlockServerOperator can not implement org.bukkit.permissions.ServerOpera | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150) | java.base/java.net.URLClassLoader.defineClass(URLClassLoader.java:524)",
       "quarantined": true
     },
     {
@@ -1428,7 +1395,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:104) <- NoSuchMethodError: 'java.util.logging.Logger org.bukkit.plugin.Plugin.getLogger()' | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.libraries.dough.config.Config.<init>(Config.java:51) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.lambda$new$0(SlimefunConfigManager.java:78) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.getConfig(SlimefunConfigManager.java:86) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.config.SlimefunConfigManager.<init>(SlimefunConfigManager.java:78)",
+      "diagnostic": "load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:106) <- NoSuchMethodError: 'void org.bukkit.NamespacedKey.<init>(org.bukkit.plugin.Plugin, java.lang.String)' | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.core.services.CustomItemDataService.<init>(CustomItemDataService.java:46) | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.implementation.Slimefun.<init>(Slimefun.java:181) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)",
       "quarantined": true
     },
     {
@@ -1459,7 +1426,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: VerifyError: Bad type on operand stack | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.BukkitServerInterface.<init>(BukkitServerInterface.java:70) | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.onLoad(WorldEditPlugin.java:136) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:107) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:315)",
+      "diagnostic": "load failed: VerifyError: Instruction type does not match stack map | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:423) | java.base/java.lang.Class.forName(Class.java:414) | nexus-probe-WorldEdit//com.sk89q.wepif.PermissionsResolverManager.loadConfig(PermissionsResolverManager.java:227)",
       "quarantined": true
     },
     {
@@ -1490,7 +1457,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: VerifyError: Bad type on operand stack | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.BukkitServerInterface.<init>(BukkitServerInterface.java:71) | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.onLoad(WorldEditPlugin.java:135) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:107) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:315)",
+      "diagnostic": "load failed: VerifyError: Instruction type does not match stack map | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:423) | java.base/java.lang.Class.forName(Class.java:414) | nexus-probe-WorldEdit//com.sk89q.wepif.PermissionsResolverManager.loadConfig(PermissionsResolverManager.java:227)",
       "quarantined": true
     },
     {
@@ -1520,8 +1487,8 @@
         "com.blamejared.clumps.Clumps"
       ],
       "eventBusSubscriberClasses": [],
-      "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "verdict": "FAILED_DIAGNOSED",
+      "diagnostic": "load failed: java.lang.NoClassDefFoundError: bsr | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) <- java.lang.ClassNotFoundException: bsr (nexus bay nexus-probe-clumps: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
       "quarantined": true
     },
     {
@@ -1709,7 +1676,7 @@
         "mekanism.common.recipe.MekanismRecipeType"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.ClassNotFoundException: mekanism.common.Mekanism (nexus bay nexus-probe-mekanism: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcs; @3: areturn;  Reason:;    Type 'mekanism/common/item/predicate/FullCanteenItemPredicate' (current frame, stack[0]) is not assignable to 'cs' (from method signature);  Current Frame:;    bci: @3;    flags: { };    locals: { 'com/google/gson/JsonObject' };    stack: { 'mekanism/common/item/predicate/FullCanteenItemPredicate' };  Bytecode:;    0000000: b205 10b0                              ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | ",
       "quarantined": true
     },
     {
@@ -1741,7 +1708,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.NoSuchMethodError: 'void net.neoforged.neoforge.client.gui.ConfigurationScreen.<init>(net.neoforged.fml.ModContainer, net.minecraft.client.gui.screens.Screen)' | nexus-probe-mekanism//mekanism.client.MekanismClient.<init>(MekanismClient.java:35) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'void net.neoforged.neoforge.client.gui.ConfigurationScreen.<init>(net.neoforged.fml.ModContainer, net.minecraft.client.gui.screens.Screen)' | nexus-probe-mekanism//mekanism.client.MekanismClient.<init>(MekanismClient.java:35) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | ",
       "quarantined": true
     },
     {
@@ -1770,7 +1737,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<clinit>(Morph.java:44) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<clinit>(Morph.java:44) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | ",
       "quarantined": true
     },
     {
@@ -1799,7 +1766,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.IncompatibleClassChangeError: Expected static method 'int me.ichun.mods.ichunutil.common.util.IOUtil.extractFiles(java.nio.file.Path, java.io.InputStream, boolean)' | nexus-probe-morph//me.ichun.mods.morph.common.resource.ResourceHandler.extractFiles(ResourceHandler.java:65) | nexus-probe-morph//me.ichun.mods.morph.common.resource.ResourceHandler.setupEnv(ResourceHandler.java:48) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchFieldError: Class net.minecraftforge.registries.ForgeRegistries does not have member field 'net.minecraftforge.registries.IForgeRegistry SOUND_EVENTS' | nexus-probe-morph//me.ichun.mods.morph.common.Morph$Sounds.<clinit>(Morph.java:309) | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<init>(Morph.java:93) | ",
       "quarantined": true
     },
     {
@@ -1828,7 +1795,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | ",
       "quarantined": true
     },
     {
@@ -1857,7 +1824,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:42) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:42) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | ",
       "quarantined": true
     },
     {
@@ -1895,8 +1862,8 @@
         "com.dhanantry.scapeandrunparasites.init.SRPSpawning$DimensionHandler",
         "com.dhanantry.scapeandrunparasites.util.handlers.SRPRegisterModels"
       ],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'void net.minecraftforge.fluids.FluidRegistry.enableUniversalBucket()' | nexus-probe-srparasites//com.dhanantry.scapeandrunparasites.SRPMain.<clinit>(SRPMain.java:35) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.dhanantry.scapeandrunparasites.SRPMain (instance real); EventBusSubscriber classes=7; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1946,7 +1913,7 @@
         "slimeknights.tconstruct.TConstruct"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.lambda$missingFluids$2(Ljava/lang/String;)Lepd; @146: areturn;  Reason:;    Type 'net/minecraftforge/fluids/ForgeFlowingFluid' (current frame, stack[0]) is not assignable to 'epd' (from method signature);  Current Frame:;    bci: @146;    flags: { };    locals: { 'java/lang/String', 'java/lang/String', integer };    stack: { 'net/minecraftforge/fluids/ForgeFlowingFluid' };  Bytecode:;    0000000: 2a4c 023d 2bb6 0108 ab00 0000 0000 0065;    0000010: 0000 0004 8a9e 046a 0000 002c bece 26c1;    0000020: 0000 0059 f870 f49f 0000 003b 7243 1056;    0000030: 0000 004a 2b13 022f b601 0e99 0032 033d;    0000040: a7 | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:228) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.lambda$missingFluids$2(Ljava/lang/String;)Lepd; @146: areturn;  Reason:;    Type 'net/minecraftforge/fluids/ForgeFlowingFluid' (current frame, stack[0]) is not assignable to 'epd' (from method signature);  Current Frame:;    bci: @146;    flags: { };    locals: { 'java/lang/String', 'java/lang/String', integer };    stack: { 'net/minecraftforge/fluids/ForgeFlowingFluid' };  Bytecode:;    0000000: 2a4c 023d 2bb6 0107 ab00 0000 0000 0065;    0000010: 0000 0004 8a9e 046a 0000 002c bece 26c1;    0000020: 0000 0059 f870 f49f 0000 003b 7243 1056;    0000030: 0000 004a 2b13 022f b601 0d99 0032 033d;    0000040: a7 | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | ",
       "quarantined": true
     },
     {
@@ -2006,7 +1973,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.NoSuchMethodError: 'java.lang.String akr.m_135827_()' | nexus-probe-balm//net.blay09.mods.balm.api.BalmRuntime.initializeModule(BalmRuntime.java:105) | nexus-probe-balm//net.blay09.mods.balm.common.CommonBalmRuntime.registerModule(CommonBalmRuntime.java:51) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'java.lang.String akr.m_135827_()' | nexus-probe-balm//net.blay09.mods.balm.api.BalmRuntime.initializeModule(BalmRuntime.java:105) | nexus-probe-balm//net.blay09.mods.balm.common.CommonBalmRuntime.registerModule(CommonBalmRuntime.java:51) | ",
       "quarantined": true
     },
     {
@@ -2038,7 +2005,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking.isMessageSupportedByServer(Laaj;)Z @21: invokestatic;  Reason:;    Type 'abu' (current frame, stack[0]) is not assignable to 'net/neoforged/neoforge/common/extensions/ICommonPacketListener';  Current Frame:;    bci: @21;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking', 'aaj', 'abu' };    stack: { 'abu', 'akr' };  Bytecode:;    0000000: b800 f4b6 0241 4d2c c600 172c 2bb9 0244;    0000010: 0100 b602 47b8 024a 9900 0704 a700 0403;    0000020: ac                                     ;  Stackmap Table:;    append_frame(@31,Object[#589] | nexus-probe-balm//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) | nexus-probe-balm//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntimeFactory.create(NeoForgeBalmRuntimeFactory.java:9) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/NeoForgeBalm.<init>(Lnet/neoforged/bus/api/IEventBus;)V @162: invokevirtual;  Reason:;    Type 'net/neoforged/neoforge/capabilities/BlockCapability' (current frame, stack[2]) is not assignable to 'net/neoforged/neoforge/capabilities/BaseCapability';  Current Frame:;    bci: @162;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/NeoForgeBalm', 'net/neoforged/bus/api/IEventBus', 'net/blay09/mods/balm/neoforge/provider/NeoForgeBalmProviders', 'net/blay09/mods/balm/neoforge/capability/NeoForgeBalmCapabilities' };    stack: { 'net/blay09/mods/balm/neoforge/capability/NeoForgeBalmCapabilities', 'ak | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | ",
       "quarantined": true
     },
     {
@@ -2162,7 +2129,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    com/simibubi/create/foundation/data/CreateRegistrate.lambda$paletteStoneBlock$7(Lcom/tterrag/registrate/providers/DataGenContext;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;)V @34: invokevirtual;  Reason:;    Type 'net/neoforged/neoforge/client/model/generators/ModelBuilder' (current frame, stack[2]) is not assignable to 'net/neoforged/neoforge/client/model/generators/ModelFile';  Current Frame:;    bci: @34;    flags: { };    locals: { 'com/tterrag/registrate/providers/DataGenContext', 'com/tterrag/registrate/providers/RegistrateBlockstateProvider', 'java/lang/String' };    stack: { 'com/tterrag/registrate/provi | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    com/simibubi/create/foundation/data/CreateRegistrate.lambda$paletteStoneBlock$7(Lcom/tterrag/registrate/providers/DataGenContext;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;)V @34: invokevirtual;  Reason:;    Type 'net/neoforged/neoforge/client/model/generators/ModelBuilder' (current frame, stack[2]) is not assignable to 'net/neoforged/neoforge/client/model/generators/ModelFile';  Current Frame:;    bci: @34;    flags: { };    locals: { 'com/tterrag/registrate/providers/DataGenContext', 'com/tterrag/registrate/providers/RegistrateBlockstateProvider', 'java/lang/String' };    stack: { 'com/tterrag/registrate/provi | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | ",
       "quarantined": true
     },
     {
@@ -2213,7 +2180,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.NoClassDefFoundError: net/mezzdev/config/api/Configs | nexus-probe-jei//mezz.jei.common.config.ServerConfig.register(ServerConfig.java:25) | nexus-probe-jei//mezz.jei.forge.config.ServerConfig.register(ServerConfig.java:18) <- java.lang.ClassNotFoundException: net.mezzdev.config.api.Configs (nexus bay nexus-probe-jei: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:241) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'net.minecraftforge.network.event.EventNetworkChannel net.minecraftforge.network.NetworkRegistry.newEventChannel(akr, java.util.function.Supplier, java.util.function.Predicate, java.util.function.Predicate)' | nexus-probe-jei//mezz.jei.forge.network.NetworkHandler.createChannel(NetworkHandler.java:32) | nexus-probe-jei//mezz.jei.forge.network.NetworkHandler.<init>(NetworkHandler.java:27) | ",
       "quarantined": true
     },
     {
@@ -2333,19 +2300,19 @@
       "quarantined": true
     },
     {
-      "file": "supplementaries-1.21.1-4.1.9-neoforge.jar",
+      "file": "supplementaries-1.21.1-4.1.10-neoforge.jar",
       "ecosystem": "neoforge",
       "source": "META-INF/neoforge.mods.toml",
       "modId": "supplementaries",
       "name": "Supplementaries",
-      "version": "1.21.1-4.1.9",
+      "version": "1.21.1-4.1.10",
       "declaredMcVersions": [],
       "versionRanges": [
         "1.21.1"
       ],
       "entrypoints": [],
       "mixinConfigs": [],
-      "classCount": 1250,
+      "classCount": 1251,
       "minecraftRefCount": 810,
       "minecraftRefSample": [
         "net.minecraft.network.chat.Component",
@@ -2360,7 +2327,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IncompatibleClassChangeError: Expected static method 'net.neoforged.neoforge.registries.DeferredRegister net.neoforged.neoforge.registries.DeferredRegister.create(akq, java.lang.String)' | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.platform.SupplementariesForge.<clinit>(SupplementariesForge.java:28) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) | ",
+      "diagnostic": "load failed: java.lang.NoClassDefFoundError: net/mehvahdjukaar/supplementaries/platform/ReplaceRopeByConfigModifier | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.platform.SupplementariesForge.<clinit>(SupplementariesForge.java:30) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.ClassNotFoundException: net.mehvahdjukaar.supplementaries.platform.ReplaceRopeByConfigModifier (java.lang.NoClassDefFoundError: net/neoforged/neoforge/common/loot/LootModifier) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.NoClassDefFoundError: net/neoforged/neoforge/common/loot/LootModifier | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) <- java.lang.ClassNotFoundException: net.neoforged.neoforge.common.loot.LootModifier (nexus bay nexus-probe-supplementaries: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | ",
       "quarantined": true
     },
     {
@@ -2391,7 +2358,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.NoSuchMethodError: 'vw vw.m_130070_(java.lang.String)' | nexus-probe-waystones//net.blay09.mods.balm.common.codec.ByteBufCodecs.<clinit>(ByteBufCodecs.java:17) | nexus-probe-waystones//net.blay09.mods.balm.api.config.PrimitiveConfigCodecs.streamCodec(PrimitiveConfigCodecs.java:43) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'vw vw.m_130070_(java.lang.String)' | nexus-probe-waystones//net.blay09.mods.balm.common.codec.ByteBufCodecs.<clinit>(ByteBufCodecs.java:17) | nexus-probe-waystones//net.blay09.mods.balm.api.config.PrimitiveConfigCodecs.streamCodec(PrimitiveConfigCodecs.java:43) | ",
       "quarantined": true
     },
     {
@@ -2423,7 +2390,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:329) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking.isMessageSupportedByServer(Laaj;)Z @21: invokestatic;  Reason:;    Type 'abu' (current frame, stack[0]) is not assignable to 'net/neoforged/neoforge/common/extensions/ICommonPacketListener';  Current Frame:;    bci: @21;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking', 'aaj', 'abu' };    stack: { 'abu', 'akr' };  Bytecode:;    0000000: b800 f4b6 0241 4d2c c600 172c 2bb9 0244;    0000010: 0100 b602 47b8 024a 9900 0704 a700 0403;    0000020: ac                                     ;  Stackmap Table:;    append_frame(@31,Object[#589] | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntimeFactory.create(NeoForgeBalmRuntimeFactory.java:9) | ",
+      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking.isMessageSupportedByServer(Laaj;)Z @21: invokestatic;  Reason:;    Type 'abu' (current frame, stack[0]) is not assignable to 'net/neoforged/neoforge/common/extensions/ICommonPacketListener';  Current Frame:;    bci: @21;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking', 'aaj', 'abu' };    stack: { 'abu', 'akr' };  Bytecode:;    0000000: b800 f4b6 0241 4d2c c600 172c 2bb9 0244;    0000010: 0100 b602 47b8 024a 9900 0704 a700 0403;    0000020: ac                                     ;  Stackmap Table:;    append_frame(@31,Object[#589] | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntimeFactory.create(NeoForgeBalmRuntimeFactory.java:9) | ",
       "quarantined": true
     }
   ]

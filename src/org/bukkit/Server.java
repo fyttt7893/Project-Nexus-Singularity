@@ -28,6 +28,12 @@ public interface Server {
     /** v5：真实 Bukkit API 面（LuckPerms BukkitAudiencesImpl 真实调用，v4 轮 NSME）。 */
     ConsoleCommandSender getConsoleSender();
 
+    /** V9.2：WorldEdit CommandRegistration 真实调用（getHelpMap 缺失根因）。 */
+    default org.bukkit.help.HelpMap getHelpMap() {
+        return new org.bukkit.help.HelpMap() {
+        };
+    }
+
     String getBukkitVersion();
 
     Logger getLogger();

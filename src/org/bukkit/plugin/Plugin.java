@@ -44,4 +44,8 @@ public interface Plugin extends CommandExecutor {
     String getName();
 
     List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args);
+    /** V9.2：WorldEdit ClassSourceValidator 真实调用（Plugin.getLogger 缺失根因）。 */
+    default java.util.logging.Logger getLogger() {
+        return java.util.logging.Logger.getLogger(getName());
+    }
 }

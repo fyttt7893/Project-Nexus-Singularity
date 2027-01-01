@@ -4,44 +4,44 @@ package org.bukkit;
 
 import nexus.runtime.BehaviorProbe;
 
-public class UnsafeValues {
+public interface UnsafeValues {
 
-    public org.bukkit.entity.Entity deserializeEntity(byte[] p0, org.bukkit.World p1) {
+    default org.bukkit.entity.Entity deserializeEntity(byte[] p0, org.bukkit.World p1) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.deserializeEntity", "deserializeEntity(byte[],org.bukkit.World)");
         return null;
     }
 
-    public org.bukkit.block.data.BlockData fromLegacy(org.bukkit.Material p0, byte p1) {
+    default org.bukkit.block.data.BlockData fromLegacy(org.bukkit.Material p0, byte p1) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.fromLegacy", "fromLegacy(org.bukkit.Material,byte)");
         return null;
     }
 
-    public org.bukkit.Material fromLegacy(org.bukkit.material.MaterialData p0) {
+    default org.bukkit.Material fromLegacy(org.bukkit.material.MaterialData p0) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.fromLegacy", "fromLegacy(org.bukkit.material.MaterialData)");
         return null;
     }
 
-    public org.bukkit.NamespacedKey getBiomeKey(org.bukkit.RegionAccessor p0, int p1, int p2, int p3) {
+    default org.bukkit.NamespacedKey getBiomeKey(org.bukkit.RegionAccessor p0, int p1, int p2, int p3) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.getBiomeKey", "getBiomeKey(org.bukkit.RegionAccessor,int,int,int)");
         return null;
     }
 
-    public int getDataVersion() {
+    default int getDataVersion() {
         BehaviorProbe.record("org.bukkit.UnsafeValues.getDataVersion", "getDataVersion()");
         return 0;
     }
 
-    public int getProtocolVersion() {
+    default int getProtocolVersion() {
         BehaviorProbe.record("org.bukkit.UnsafeValues.getProtocolVersion", "getProtocolVersion()");
         return 0;
     }
 
-    public org.bukkit.inventory.ItemStack modifyItemStack(org.bukkit.inventory.ItemStack p0, java.lang.String p1) {
+    default org.bukkit.inventory.ItemStack modifyItemStack(org.bukkit.inventory.ItemStack p0, java.lang.String p1) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.modifyItemStack", "modifyItemStack(org.bukkit.inventory.ItemStack,java.lang.String)");
         return null;
     }
 
-    public byte[] serializeEntity(org.bukkit.entity.Entity p0) {
+    default byte[] serializeEntity(org.bukkit.entity.Entity p0) {
         BehaviorProbe.record("org.bukkit.UnsafeValues.serializeEntity", "serializeEntity(org.bukkit.entity.Entity)");
         return null;
     }

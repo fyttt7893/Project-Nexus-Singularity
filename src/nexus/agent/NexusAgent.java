@@ -25,7 +25,7 @@ public final class NexusAgent {
      *  fabric-loader 必须在列：sponge-mixin fork 的 GlobalProperties 硬连其 FabricLauncherBase；
      *  内核加载器与宿主 app classpath 隔离，不会触发宿主 verifyClasspath 的重复类检查。 */
     private static final String[] KERNEL_LIBS = {
-            "asm.jar", "asm-tree.jar", "asm-commons.jar", "asm-util.jar", "asm-analysis.jar", "gson.jar",
+            "asm.jar", "asm-tree.jar", "asm-commons.jar", "asm-util.jar", "asm-analysis.jar", "gson.jar", "snakeyaml.jar", "json-simple.jar",
             "sponge-mixin.jar", "fabric-loader.jar",
             "tiny-remapper.jar", "mapping-io.jar", // v3：TinyRemapper 链式重映射
             "slf4j-api.jar", "log4j-api.jar", // v3 生态补全：mod 日志依赖

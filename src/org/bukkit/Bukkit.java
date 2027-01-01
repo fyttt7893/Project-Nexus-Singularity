@@ -255,4 +255,9 @@ public final class Bukkit {
         }
         return BehaviorProbe.typedDefault(java.util.List.class);
     }
+    /** V9.2：LuckPerms adventure 平台真实调用（Bukkit.getUnsafe 缺失根因）。 */
+    public static org.bukkit.UnsafeValues getUnsafe() {
+        return new org.bukkit.UnsafeValues() {
+        };
+    }
 }

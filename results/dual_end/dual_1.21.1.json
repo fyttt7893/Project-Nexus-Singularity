@@ -1,8 +1,8 @@
 {
  "host": "1.21.1",
- "generatedAt": "2026-12-31T17:23:17+00:00",
- "slots": 16,
- "modsetSource": "quota:round_v4_01.json (前 16 槽)",
+ "generatedAt": "2027-01-01T01:33:41+00:00",
+ "slots": 2,
+ "modsetSource": "quota:round_v4_01.json (前 2 槽)",
  "loaderJar": "dist/nexus-loader.jar",
  "server": {
   "reachedDone": true,
@@ -17,8 +17,8 @@
     "L1 系统属性 nexus.baseGameVersion: 未命中（未设置）",
     "L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）",
     "L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server-1.21.1.jar nogui）",
-    "L4 classpath 文件名: 命中 server-1.21.1.jar -> 1.21.1",
-    "L5 version 清单: 命中 /home/z/my-project/nexus-baseline/results/dual_end/work/1.21.1/server/version.json -> 1.21.1",
+    "L4 classpath 文件名: 命中 server-1.21.1.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）",
+    "L5 version 清单: 命中 /home/z/my-project/nexus-main/results/dual_end/work/1.21.1/server/version.json -> 1.21.1",
     "L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）",
     "L7 versions 目录: 未命中（cwd/上级无 versions 目录或子目录名非版本形态）",
     "L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）",
@@ -26,16 +26,14 @@
     "L1 系统属性 nexus.baseGameVersion: 未命中（未设置）",
     "L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）",
     "L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server-1.21.1.jar nogui）",
-    "L4 classpath 文件名: 命中 server-1.21.1.jar -> 1.21.1",
-    "L5 version 清单: 命中 /home/z/my-project/nexus-baseline/results/dual_end/work/1.21.1/server/version.json -> 1.21.1",
+    "L4 classpath 文件名: 命中 server-1.21.1.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）",
+    "L5 version 清单: 命中 /home/z/my-project/nexus-main/results/dual_end/work/1.21.1/server/version.json -> 1.21.1",
     "L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）",
     "L7 versions 目录: 未命中（cwd/上级无 versions 目录或子目录名非版本形态）"
    ]
   },
   "verdictCounts": {
-   "FAILED_DIAGNOSED": 9,
-   "NEXUS_LOADED": 5,
-   "RECOGNIZED_ISOLATED": 2
+   "NEXUS_LOADED": 2
   },
   "artifacts": [
    {
@@ -47,76 +45,6 @@
     "file": "spark-1.10.37-forge.jar",
     "verdict": "NEXUS_LOADED",
     "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0"
-   },
-   {
-    "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
-    "verdict": "NEXUS_LOADED",
-    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0"
-   },
-   {
-    "file": "spark-1.10.58-forge.jar",
-    "verdict": "NEXUS_LOADED",
-    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0"
-   },
-   {
-    "file": "create-1.20.1-6.0.8.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.NoSuchFieldError: Class ctb does not have member field 'akq f_256750_' | nexus-probe-create//com.tterrag.registrate.AbstractRegistrate.<init>(AbstractRegistrate.java:181) | nexus-probe-create//com.simibubi.create.foundation.data.CreateRegistrate.<init>(CreateRegistrate.java:72) | nexus-probe-create//com.simibubi.create.foundation.data.CreateRegistrate.create(CreateRegistrate.java:76) | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | "
-   },
-   {
-    "file": "MITE-1.6.4-R196-dropin.jar",
-    "verdict": "RECOGNIZED_ISOLATED",
-    "diagnostic": "no entrypoint in metadata (recognized, isolated)"
-   },
-   {
-    "file": "BTWMod4-B0000003-dropin.jar",
-    "verdict": "RECOGNIZED_ISOLATED",
-    "diagnostic": "no entrypoint in metadata (recognized, isolated)"
-   },
-   {
-    "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | "
-   },
-   {
-    "file": "PortalGun-1.12.2-7.1.0.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:42) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | "
-   },
-   {
-    "file": "Morph-1.12.2-7.2.1.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<clinit>(Morph.java:44) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | "
-   },
-   {
-    "file": "Morph-1.16.5-10.2.1.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchFieldError: Class net.minecraftforge.registries.ForgeRegistries does not have member field 'net.minecraftforge.registries.IForgeRegistry SOUND_EVENTS' | nexus-probe-morph//me.ichun.mods.morph.common.Morph$Sounds.<clinit>(Morph.java:309) | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<init>(Morph.java:93) | "
-   },
-   {
-    "file": "SRParasites-1.12.2v1.9.21.jar",
-    "verdict": "NEXUS_LOADED",
-    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.dhanantry.scapeandrunparasites.SRPMain (instance real); EventBusSubscriber classes=7; setup handlers invoked=0"
-   },
-   {
-    "file": "TConstruct-1.16.5-3.3.4.335.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'org.apache.commons.lang3.tuple.Pair net.minecraftforge.common.ForgeConfigSpec$Builder.configure(java.util.function.Function)' | nexus-probe-tconstruct//slimeknights.tconstruct.common.config.Config.<clinit>(Config.java:386) | nexus-probe-tconstruct//slimeknights.tconstruct.TConstruct.<init>(TConstruct.java:91) | "
-   },
-   {
-    "file": "Mekanism-1.20.1-10.4.16.80.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcs; @3: areturn;  Reason:;    Type 'mekanism/common/item/predicate/FullCanteenItemPredicate' (current frame, stack[0]) is not assignable to 'cs' (from method signature);  Current Frame:;    bci: @3;    flags: { };    locals: { 'com/google/gson/JsonObject' };    stack: { 'mekanism/common/item/predicate/FullCanteenItemPredicate' };  Bytecode:;    0000000: b205 10b0                              ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:229) | "
-   },
-   {
-    "file": "waystones-forge-1.20.1-14.1.21.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/Balm | nexus-probe-waystones//net.blay09.mods.waystones.ForgeWaystones.<init>(ForgeWaystones.java:21) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.Balm (nexus bay nexus-probe-waystones: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | "
-   },
-   {
-    "file": "jei-1.20.1-forge-15.75.0.244.jar",
-    "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:330) <- java.lang.NoSuchMethodError: 'net.minecraftforge.network.event.EventNetworkChannel net.minecraftforge.network.NetworkRegistry.newEventChannel(akr, java.util.function.Supplier, java.util.function.Predicate, java.util.function.Predicate)' | nexus-probe-jei//mezz.jei.forge.network.NetworkHandler.createChannel(NetworkHandler.java:32) | nexus-probe-jei//mezz.jei.forge.network.NetworkHandler.<init>(NetworkHandler.java:27) | "
    }
   ]
  },
@@ -140,138 +68,10 @@
     "crashed": false,
     "diagnostic": "me.lucko.spark.forge.ForgeSparkMod -> instantiated (no onInitialize method)",
     "harnessDir": "client/02"
-   },
-   {
-    "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
-    "verdict": "NEXUS_LOADED",
-    "exitCode": 0,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "com.blamejared.clumps.Clumps -> instantiated (no onInitialize method)",
-    "harnessDir": "client/03"
-   },
-   {
-    "file": "spark-1.10.58-forge.jar",
-    "verdict": "NEXUS_LOADED",
-    "exitCode": 0,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "me.lucko.spark.forge.ForgeSparkMod -> instantiated (no onInitialize method)",
-    "harnessDir": "client/04"
-   },
-   {
-    "file": "create-1.20.1-6.0.8.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "com.simibubi.create.Create -> classload failed: java.lang.NoClassDefFoundError: com/simibubi/create/foundation/data/CreateRegistrate | client-harness-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:215) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) <- java.lang.ClassNotFoundException: com.simibubi.create.foundation.data.CreateRegistrate (java.lang.NoClassDefFoundError: com/tterrag/registrate/AbstractRegistrate) | nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.NoClassDefFoundError: com/tterrag/registrate/AbstractRegistrate | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) <- java.lang.ClassNotFoundException: com.tterrag.registrate.AbstractRegistrate (nexus bay client-harness-create: not in own jars, kernel chain, or host loader) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027)",
-    "harnessDir": "client/05"
-   },
-   {
-    "file": "MITE-1.6.4-R196-dropin.jar",
-    "verdict": "RECOGNIZED_ISOLATED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "no entrypoint in metadata (recognized, isolated)",
-    "harnessDir": "client/06"
-   },
-   {
-    "file": "BTWMod4-B0000003-dropin.jar",
-    "verdict": "RECOGNIZED_ISOLATED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "no entrypoint in metadata (recognized, isolated)",
-    "harnessDir": "client/07"
-   },
-   {
-    "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "me.ichun.mods.portalgun.common.PortalGun -> classload failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | client-harness-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:215) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64)",
-    "harnessDir": "client/08"
-   },
-   {
-    "file": "PortalGun-1.12.2-7.1.0.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "me.ichun.mods.portalgun.common.PortalGun -> classload failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | client-harness-portalgun//me.ichun.mods.portalgun.common.PortalGun.<clinit>(PortalGun.java:42) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:215) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64)",
-    "harnessDir": "client/09"
-   },
-   {
-    "file": "Morph-1.12.2-7.2.1.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "me.ichun.mods.morph.common.Morph -> classload failed: java.lang.NoSuchMethodError: 'me.ichun.mods.ichunutil.common.core.Logger me.ichun.mods.ichunutil.common.core.Logger.createLogger(java.lang.String)' | client-harness-morph//me.ichun.mods.morph.common.Morph.<clinit>(Morph.java:44) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:215) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64)",
-    "harnessDir": "client/10"
-   },
-   {
-    "file": "Morph-1.16.5-10.2.1.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "me.ichun.mods.morph.common.Morph -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NoSuchFieldError: Class net.minecraftforge.registries.ForgeRegistries does not have member field 'net.minecraftforge.registries.IForgeRegistry SOUND_EVENTS' | client-harness-morph//me.ichun.mods.morph.common.Morph$Sounds.<clinit>(Morph.java:309) | client-harness-morph//me.ichun.mods.morph.common.Morph.<init>(Morph.java:93)",
-    "harnessDir": "client/11"
-   },
-   {
-    "file": "SRParasites-1.12.2v1.9.21.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "com.dhanantry.scapeandrunparasites.SRPMain -> init failed: java.lang.NoClassDefFoundError: net/minecraftforge/fml/common/event/FMLPostInitializationEvent | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3578) | java.base/java.lang.Class.privateGetPublicMethods(Class.java:3603) | java.base/java.lang.Class.getMethods(Class.java:2185) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:235) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) <- java.lang.ClassNotFoundException: net.minecraftforge.fml.common.event.FMLPostInitializationEvent (nexus bay client-harness-srparasites: not in own jars, kernel chain, or host loader) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)",
-    "harnessDir": "client/12"
-   },
-   {
-    "file": "TConstruct-1.16.5-3.3.4.335.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "slimeknights.tconstruct.TConstruct -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NoSuchMethodError: 'org.apache.commons.lang3.tuple.Pair net.minecraftforge.common.ForgeConfigSpec$Builder.configure(java.util.function.Function)' | client-harness-tconstruct//slimeknights.tconstruct.common.config.Config.<clinit>(Config.java:386) | client-harness-tconstruct//slimeknights.tconstruct.TConstruct.<init>(TConstruct.java:91)",
-    "harnessDir": "client/13"
-   },
-   {
-    "file": "Mekanism-1.20.1-10.4.16.80.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "mekanism.common.Mekanism -> classload failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    mekanism/common/Mekanism.addReloadListenersLowest(Lnet/minecraftforge/event/AddReloadListenerEvent;)V @5: invokevirtual;  Reason:;    Type 'mekanism/common/ReloadListener' (current frame, stack[1]) is not assignable to 'net/minecraft/server/packs/resources/PreparableReloadListener';  Current Frame:;    bci: @5;    flags: { };    locals: { 'mekanism/common/Mekanism', 'net/minecraftforge/event/AddReloadListenerEvent' };    stack: { 'net/minecraftforge/event/AddReloadListenerEvent', 'mekanism/common/ReloadListener' };  Bytecode:;    0000000: 2b2a b602 b6b6 02bb b1                 ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:534) | java.base/java.lang.Class.forName(Class.java:513) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:215) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)",
-    "harnessDir": "client/14"
-   },
-   {
-    "file": "waystones-forge-1.20.1-14.1.21.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "net.blay09.mods.waystones.ForgeWaystones -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NoClassDefFoundError: net/blay09/mods/balm/api/Balm | client-harness-waystones//net.blay09.mods.waystones.ForgeWaystones.<init>(ForgeWaystones.java:21) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) <- java.lang.ClassNotFoundException: net.blay09.mods.balm.api.Balm (nexus bay client-harness-waystones: not in own jars, kernel chain, or host loader) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526)",
-    "harnessDir": "client/15"
-   },
-   {
-    "file": "jei-1.20.1-forge-15.75.0.244.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
-    "envClient": true,
-    "crashed": false,
-    "diagnostic": "mezz.jei.forge.JustEnoughItems -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:233) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.NoSuchMethodError: 'net.minecraftforge.network.event.EventNetworkChannel net.minecraftforge.network.NetworkRegistry.newEventChannel(net.minecraft.resources.ResourceLocation, java.util.function.Supplier, java.util.function.Predicate, java.util.function.Predicate)' | client-harness-jei//mezz.jei.forge.network.NetworkHandler.createChannel(NetworkHandler.java:32) | client-harness-jei//mezz.jei.forge.network.NetworkHandler.<init>(NetworkHandler.java:27)",
-    "harnessDir": "client/16"
    }
   ],
   "verdictCounts": {
-   "ISOLATED_PROBED": 10,
-   "NEXUS_LOADED": 4,
-   "RECOGNIZED_ISOLATED": 2
+   "NEXUS_LOADED": 2
   }
  },
  "mods": [
@@ -294,152 +94,10 @@
    "clientVerdict": "NEXUS_LOADED",
    "clientCrashed": false,
    "joint": "DUAL_OK"
-  },
-  {
-   "idx": 3,
-   "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "serverVerdict": "NEXUS_LOADED",
-   "clientVerdict": "NEXUS_LOADED",
-   "clientCrashed": false,
-   "joint": "DUAL_OK"
-  },
-  {
-   "idx": 4,
-   "file": "spark-1.10.58-forge.jar",
-   "eco": "forge",
-   "mc": "1.20.4",
-   "serverVerdict": "NEXUS_LOADED",
-   "clientVerdict": "NEXUS_LOADED",
-   "clientCrashed": false,
-   "joint": "DUAL_OK"
-  },
-  {
-   "idx": 5,
-   "file": "create-1.20.1-6.0.8.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 6,
-   "file": "MITE-1.6.4-R196-dropin.jar",
-   "eco": "forge",
-   "mc": "1.6.4",
-   "serverVerdict": "RECOGNIZED_ISOLATED",
-   "clientVerdict": "RECOGNIZED_ISOLATED",
-   "clientCrashed": false,
-   "joint": "DUAL_OK"
-  },
-  {
-   "idx": 7,
-   "file": "BTWMod4-B0000003-dropin.jar",
-   "eco": "forge",
-   "mc": "1.5.2",
-   "serverVerdict": "RECOGNIZED_ISOLATED",
-   "clientVerdict": "RECOGNIZED_ISOLATED",
-   "clientCrashed": false,
-   "joint": "DUAL_OK"
-  },
-  {
-   "idx": 8,
-   "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
-   "eco": "forge",
-   "mc": "1.10.2",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 9,
-   "file": "PortalGun-1.12.2-7.1.0.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 10,
-   "file": "Morph-1.12.2-7.2.1.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 11,
-   "file": "Morph-1.16.5-10.2.1.jar",
-   "eco": "forge",
-   "mc": "1.16.5",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 12,
-   "file": "SRParasites-1.12.2v1.9.21.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "serverVerdict": "NEXUS_LOADED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "SERVER_ONLY"
-  },
-  {
-   "idx": 13,
-   "file": "TConstruct-1.16.5-3.3.4.335.jar",
-   "eco": "forge",
-   "mc": "1.16.5",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 14,
-   "file": "Mekanism-1.20.1-10.4.16.80.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 15,
-   "file": "waystones-forge-1.20.1-14.1.21.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
-  },
-  {
-   "idx": 16,
-   "file": "jei-1.20.1-forge-15.75.0.244.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "joint": "BOTH_FAIL"
   }
  ],
  "jointCounts": {
-  "BOTH_FAIL": 9,
-  "DUAL_OK": 6,
-  "SERVER_ONLY": 1
+  "DUAL_OK": 2
  },
  "baseVersionAssertOk": true,
  "verdict": "HOST_OK"

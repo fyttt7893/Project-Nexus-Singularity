@@ -11,11 +11,11 @@ There are 0 of a max of 5 players online:
 Unknown or incomplete command, see below for errordiag<--[HERE]
 ------------------------------------------------------------
 >>> chunky
-Error executing: chunky (java.lang.NoClassDefFoundError: org/popcraft/chunky/platform/BukkitSender)
+I'm sorry, but you do not have permission to perform this command.
 ------------------------------------------------------------
 >>> luckperms
 Unknown or incomplete command, see below for errorluckperms<--[HERE]
 ------------------------------------------------------------
 >>> serverredirect
-Usage: /serverredirect <Player> <Server Address>
+I'm sorry, but you do not have permission to perform this command.
 ------------------------------------------------------------
