@@ -4,8 +4,8 @@
 3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c,@Mod 构造 + SRG 三段链（1.20.1 生产 mod）,,,cached+sha1-verified
 4,spark-1.10.58-forge.jar,forge,1.20.4,ffeba48e7245d8762d80a3645bf827fb9d48f153,/spark 注册（mojmap 运行时）+ RCON 分发,spark,,cached+sha1-verified
 5,create-1.20.1-6.0.8.jar,forge,1.20.1,b13d912b9247a38d66d11598c121442585a1c1e9,HEAVY: Create @Mod 构造 + 注册管线 + mixin 配置矩阵,,heavy,cached+sha1-verified
-6,MITE-1.6.4-R196-dropin.jar,forge,1.6.4,80e7e8dd3c944a07df29e13b63141850a64cebc9,HEAVY-远古: MITE R196 1.6.4 installer class/ 提取 -> drop-in 替换类沙箱（obf 短名零污染）,,heavy drop-in-ancient,heavy-pool+cached
-7,BTWMod4-B0000003-dropin.jar,forge,1.5.2,4fd5a8190cd979d46da311f42eeb25e301e99e61,HEAVY-远古: BTW B0000003 1.5.2 server-jar 补丁类 -> drop-in 替换类沙箱,,heavy drop-in-ancient,heavy-pool+cached
+6,MITE-1.6.4-R196-dropin.jar,forge,1.6.4,4378a1d52fa9d7c5ce16d726a5de5dcc56351c37,HEAVY-远古: MITE R196 1.6.4 installer class/ 提取 -> drop-in 替换类沙箱（obf 短名零污染）,,heavy drop-in-ancient,heavy-pool+cached
+7,BTWMod4-B0000003-dropin.jar,forge,1.5.2,856ad9161bf963491eff22d62e0107c38079dbf8,HEAVY-远古: BTW B0000003 1.5.2 server-jar 补丁类 -> drop-in 替换类沙箱,,heavy drop-in-ancient,heavy-pool+cached
 8,PortalGun-1.10.2-6.0.1-fix-1.jar,forge,1.10.2,bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5,HEAVY-远古: PortalGun 1.10.2 mcmod.info 时代 forge mod 跨版本加载,,heavy ancient-forge,heavy-pool+cached
 9,PortalGun-1.12.2-7.1.0.jar,forge,1.12.2,2796a6f3723be6fddfdc547a59cc4420a34d823d,HEAVY-远古: PortalGun 1.12.2（ic2 家族依赖面）跨版本加载,,heavy ancient-forge,heavy-pool+cached
 10,Morph-1.12.2-7.2.1.jar,forge,1.12.2,523e25e2ccd2f7fda2695f703406e6a2d49f65ab,HEAVY-远古: Morph 1.12.2（iChun 形态系）跨版本加载,,heavy ancient-forge,heavy-pool+cached
@@ -65,10 +65,10 @@
 64,LuckPerms-Bukkit-5.5.95.jar,paper,1.18.2,4d774054d760035aaaad6756c9c2c6d69f1bf69e,LuckPerms 1.18.2 onEnable,luckperms,shared-multiversion,cached+sha1-verified+already-placed
 65,balm-forge-1.20.1-7.3.44.jar,forge,1.20.1,dae7e647fc54609e66e4f910931be65776352b72,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones,cached+sha1-verified
 66,balm-neoforge-1.21.1-21.0.68.jar,neoforge,1.21.1,be8a1146d9d551edb115096c3045711360775fb0,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones-neoforge,cached+sha1-verified
-67,fixture-dropin.jar,none,pre-classic-era,7c0a3332fb39b99b7e4fc9009837c8ac978d50f8,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
-68,fixture-mixina.jar,fabric,*,122f86280841da385503d320e238f9f0ef2bcd5f,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
-69,fixture-mixinb.jar,fabric,*,7cd0d175bad09e240c6351e98dde8701ffec6e8c,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
-70,fixture-sharedlib-v1.jar,none,*,0c6b097276985372ca98b92a29324d462ee3f8d1,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
-71,fixture-sharedlib-v2.jar,none,*,40bc5e49f62bba2b41ba98da5c17f702e03e2a37,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
-72,fixture-autocontent.jar,fabric,1.20.4,8a939340619b1cd37f81a941ceef2dfa85e654f4,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
-73,fixture-sideclient.jar,fabric,1.20.4,ce466973346fafe7e433385b72fcff7ed3fd494d,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture
+67,fixture-dropin.jar,none,pre-classic-era,d35d1026aa6941d31ca4562c916707808db006c0,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
+68,fixture-mixina.jar,fabric,*,47bf87f89ae9a9f164241bc851ceb0813ee9e6a0,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
+69,fixture-mixinb.jar,fabric,*,134b563b5600b37a4e6ccfdb7d92382defc66aa7,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
+70,fixture-sharedlib-v1.jar,none,*,4d50dc20ba46e7fca55d43f70307bf0cbc80ce11,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
+71,fixture-sharedlib-v2.jar,none,*,57cf58019edbb6616a3b162bbcb01eb9d4dd35ca,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
+72,fixture-autocontent.jar,fabric,1.20.4,e518fccf05ab93905f12a357811137b562c58328,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
+73,fixture-sideclient.jar,fabric,1.20.4,69105b0f5c12f13ce4b26bf46fdd818f78c33ab7,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture

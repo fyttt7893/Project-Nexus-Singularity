@@ -42,7 +42,33 @@ public final class DropInDetector {
                 && !artifact.source.startsWith("ASM heuristic")) {
             return false; // 有真实元数据 = 有生态归属
         }
-        return !patchedVanillaClasses(artifact.file).isEmpty();
+        if (!patchedVanillaClasses(artifact.file).isEmpty()) {
+            return true;
+        }
+        // V9.4：1.7.2 之前 obf 时代 jar-mod（BTW/MITE）替换类全部位于默认包，
+        // 不含 net/minecraft/** 条目；以“大量默认包类”作为补充判据。
+        return defaultPackageClassCount(artifact.file) >= 32;
+    }
+
+    /** jar 根（无 '/'）类文件数量——远古 obf 时代 jar-mod 的替换类形态。 */
+    public static int defaultPackageClassCount(Path jar) {
+        if (jar == null || !Files.isRegularFile(jar)) {
+            return 0;
+        }
+        int n = 0;
+        try (JarFile jf = new JarFile(jar.toFile())) {
+            Enumeration<JarEntry> entries = jf.entries();
+            while (entries.hasMoreElements()) {
+                JarEntry je = entries.nextElement();
+                String name = je.getName();
+                if (!je.isDirectory() && name.endsWith(".class") && name.indexOf('/') < 0) {
+                    n++;
+                }
+            }
+        } catch (IOException e) {
+            NexusLogger.warn("DropInDetector: cannot open " + jar.getFileName() + ": " + e);
+        }
+        return n;
     }
 
     /** jar 内直接包含的 net/minecraft/** 类清单（替换意图证据）。 */
