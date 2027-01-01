@@ -10,7 +10,7 @@
 9   PortalGun-1.12.2-7.1.0.jar                   forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
 10  Morph-1.12.2-7.2.1.jar                       forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
 11  Morph-1.16.5-10.2.1.jar                      forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
-12  SRParasites-1.12.2v1.9.21.jar                forge     1.12.2   FAILED_DIAGNOSED       -          FAILED
+12  SRParasites-1.12.2v1.9.21.jar                forge     1.12.2   NEXUS_LOADED           -          FUNCTIONAL
 13  TConstruct-1.16.5-3.3.4.335.jar              forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
 14  Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 15  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
@@ -23,12 +23,12 @@
 22  Jade-1.21.1-NeoForge-15.11.0.jar             neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 23  appleskin-neoforge-mc1.21-3.0.9.jar          neoforge  1.21.1   NEXUS_LOADED           -          FUNCTIONAL
 24  spark-1.10.124-neoforge.jar                  neoforge  1.21.1   NEXUS_LOADED           spark:     FUNCTIONAL
-25  supplementaries-1.21.1-4.1.9-neoforge.jar    neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
+25  supplementaries-1.21.1-4.1.10-neoforge.jar   neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 26  Mekanism-1.21.1-10.7.20.86.jar               neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 27  waystones-neoforge-1.21.1-21.1.48.jar        neoforge  1.21.1   FAILED_DIAGNOSED       -          FAILED
 28  Clumps-neoforge-1.20.4-15.0.0.2.jar          neoforge  1.20.4   NEXUS_LOADED           -          FUNCTIONAL
 29  memoryleakfix-fabric-pre1.17-1.1.5.jar       fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
-30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
+30  fabric-carpet-1.16.5-1.4.44+v210714.jar      fabric    1.16.5   ISOLATED_PROBED        -          FAILED
 31  lithium-fabric-mc1.16.5-0.6.6.jar            fabric    1.16.5   NEXUS_LOADED           -          FUNCTIONAL
 32  lithium-fabric-mc1.20.4-0.12.1.jar           fabric    1.20.4   NEXUS_LOADED           -          FUNCTIONAL
 33  krypton-0.2.3.jar                            fabric    1.20.1   NEXUS_LOADED           -          FUNCTIONAL

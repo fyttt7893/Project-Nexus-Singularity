@@ -1,0 +1,10 @@
+[2027-01-01 03:11:31.032Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 765 translation)
+GATEWAY_RUNNING port=25564 -> 127.0.0.1:25565 proto 753 -> 765
+[2027-01-01 03:11:33.900Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 765, host=127.0.0.1, port=25564, nextState=1
+[2027-01-01 03:11:33.904Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 765 (nextState=1, 16B -> 16B)
+[2027-01-01 03:11:33.908Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 129B): {"version":{"name":"1.20.4","protocol":765},"description":"NexusLoader v4 Singularity Round 05","players":{"max":5,"online":0}}
+[2027-01-01 03:11:33.915Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)
+[2027-01-01 03:11:34.306Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 765, host=127.0.0.1, port=25564, nextState=2
+[2027-01-01 03:11:34.315Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 765 (nextState=2, 16B -> 16B)
+[2027-01-01 03:11:34.335Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN LoginStart forwarded (15B, client proto 753 -> server proto 765)
+[2027-01-01 03:11:34.391Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN Disconnect relayed (real server reason: {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: java.lang.IndexOutOfBoundsException: readerIndex(1)

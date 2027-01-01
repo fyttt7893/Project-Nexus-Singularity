@@ -7,6 +7,15 @@ import java.nio.file.Paths;
 import java.security.ProtectionDomain;
 import java.util.Set;
 
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.InsnList;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
+import org.objectweb.asm.tree.VarInsnNode;
 import org.spongepowered.asm.launch.MixinBootstrap;
 import org.spongepowered.asm.mixin.Mixins;
 import org.spongepowered.asm.mixin.transformer.IMixinTransformer;
@@ -39,12 +48,20 @@ public final class MixinSupport {
      *    mojmap 类名定义这些类时命中（现代未混淆宿主）；混淆宿主上类名
      *    不匹配 -> 不适用（defaultRequire=0 容忍，HostWeaver 兜底）。
      */
-    private static final Set<String> TRANSFORM_TARGETS = Set.of(
-            nexus.core.Sentinel.class.getName(),
-            "net.minecraft.client.Minecraft",
-            "net.minecraft.server.dedicated.DedicatedServer",
-            // V9.2 F3 GUI：TitleScreen init() 注入目标（MixinTitleScreen）
-            "net.minecraft.client.gui.screens.TitleScreen");
+    private static final Set<String> TRANSFORM_TARGETS =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /** V9.3：混淆宿主 TitleScreen 的类名与 init() 名（按宿主版本解析）。 */
+    private static volatile String obfTitleScreen;
+    private static volatile String obfInit;
+
+    static {
+        TRANSFORM_TARGETS.add(nexus.core.Sentinel.class.getName());
+        TRANSFORM_TARGETS.add("net.minecraft.client.Minecraft");
+        TRANSFORM_TARGETS.add("net.minecraft.server.dedicated.DedicatedServer");
+        // V9.2 F3 GUI：mojmap 宿主 TitleScreen init() 注入目标（MixinTitleScreen）
+        TRANSFORM_TARGETS.add("net.minecraft.client.gui.screens.TitleScreen");
+    }
 
     private MixinSupport() {
     }
@@ -55,6 +72,7 @@ public final class MixinSupport {
             return;
         }
         booted = true;
+        registerObfuscatedTitleScreen();
         // v9 真实修复（fat-jar selftest 两次运行真实堆栈驱动）：
         // MixinEnvironment 的「当前环境兼容级别」在 mixin.env.compatLevel 未显式
         // 设置时默认 JAVA_13，而内核自有配置 nexus.mixins.json 声明 JAVA_17 ->
@@ -144,6 +162,79 @@ public final class MixinSupport {
     }
 
     /**
+     * V9.3：解析当前宿主版本对应的混淆 TitleScreen 类名/init() 名并加入白名单。
+     * 映射来源：仓库内嵌 Mojang client mappings 摘要（nexus/obf/titlescreen.properties）。
+     */
+    private static void registerObfuscatedTitleScreen() {
+        try {
+            String version = System.getProperty("nexus.baseGameVersion");
+            if (version == null || version.isEmpty()) {
+                version = nexus.core.VersionDetector.detect();
+            }
+            java.util.Properties props = new java.util.Properties();
+            try (java.io.InputStream in = MixinSupport.class
+                    .getResourceAsStream("/nexus/obf/titlescreen.properties")) {
+                if (in != null) {
+                    props.load(in);
+                }
+            }
+            String target = props.getProperty(version + ".target");
+            String init = props.getProperty(version + ".init");
+            if (target != null && init != null) {
+                obfTitleScreen = target;
+                obfInit = init;
+                TRANSFORM_TARGETS.add(obfTitleScreen);
+                NexusLogger.info("F3 GUI obfuscated target registered: " + obfTitleScreen
+                        + "." + obfInit + "() for " + version);
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("F3 GUI obfuscated target resolution failed: " + t);
+        }
+    }
+
+    /**
+     * V9.3：混淆宿主 TitleScreen 直注入（ASM，TAIL 调用 TitleScreenHook.onInit）。
+     * Mixin 的 mojmap 目标名在混淆宿主不存在，故绕过 Mixin 直接织入。
+     */
+    private static byte[] injectObfuscatedTitleScreen(byte[] bytes) {
+        if (obfTitleScreen == null || obfInit == null) {
+            return bytes;
+        }
+        ClassReader cr = new ClassReader(bytes);
+        ClassNode cn = new ClassNode();
+        cr.accept(cn, 0);
+        boolean injected = false;
+        for (MethodNode mn : cn.methods) {
+            if (!obfInit.equals(mn.name) || !"()V".equals(mn.desc)) {
+                continue;
+            }
+            InsnList call = new InsnList();
+            call.add(new VarInsnNode(Opcodes.ALOAD, 0));
+            call.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                    "nexus/gui/TitleScreenHook", "onInit",
+                    "(Ljava/lang/Object;)V", false));
+            AbstractInsnNode last = mn.instructions.getLast();
+            if (last != null && last.getOpcode() == Opcodes.RETURN) {
+                mn.instructions.insertBefore(last, call);
+            } else {
+                mn.instructions.add(call);
+            }
+            injected = true;
+            break;
+        }
+        if (!injected) {
+            NexusLogger.warn("F3 GUI obfuscated target " + obfTitleScreen + "." + obfInit
+                    + "() not found; original bytes kept");
+            return bytes;
+        }
+        ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
+        cn.accept(cw);
+        NexusLogger.info("F3 GUI obfuscated injection applied: " + obfTitleScreen
+                + "." + obfInit + "() -> TitleScreenHook.onInit");
+        return cw.toByteArray();
+    }
+
+    /**
      * 织入（含降级语义：非目标类直通；织入异常回退原始字节码，
      * 对应 MixinApplicatorStandard 对非 required mixin 的 suppress 处理）。
      */
@@ -152,6 +243,9 @@ public final class MixinSupport {
             return bytes;
         }
         try {
+            if (className.equals(obfTitleScreen)) {
+                return injectObfuscatedTitleScreen(bytes);
+            }
             byte[] out = transformer.transformClassBytes(className, className, bytes);
             byte[] result = out != null ? out : bytes;
             NexusLogger.info("Mixin transform " + className + ": " + bytes.length + "B -> " + result.length

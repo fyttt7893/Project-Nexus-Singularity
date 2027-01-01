@@ -4,8 +4,8 @@
 3,Clumps-forge-1.20.1-12.0.0.4.jar,forge,1.20.1,8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c,@Mod 构造 + SRG 三段链（1.20.1 生产 mod）,,,cached+sha1-verified
 4,spark-1.10.58-forge.jar,forge,1.20.4,ffeba48e7245d8762d80a3645bf827fb9d48f153,/spark 注册（mojmap 运行时）+ RCON 分发,spark,,cached+sha1-verified
 5,create-1.20.1-6.0.8.jar,forge,1.20.1,b13d912b9247a38d66d11598c121442585a1c1e9,HEAVY: Create @Mod 构造 + 注册管线 + mixin 配置矩阵,,heavy,cached+sha1-verified
-6,MITE-1.6.4-R196-dropin.jar,forge,1.6.4,bb281be33df89ddaa535798ed036ba80f391e7e1,HEAVY-远古: MITE R196 1.6.4 installer class/ 提取 -> drop-in 替换类沙箱（obf 短名零污染）,,heavy drop-in-ancient,heavy-pool+cached
-7,BTWMod4-B0000003-dropin.jar,forge,1.5.2,fa1ddadce19bd9dabc9f7b0dcdb5c8b3cf0e1d6e,HEAVY-远古: BTW B0000003 1.5.2 server-jar 补丁类 -> drop-in 替换类沙箱,,heavy drop-in-ancient,heavy-pool+cached
+6,MITE-1.6.4-R196-dropin.jar,forge,1.6.4,80e7e8dd3c944a07df29e13b63141850a64cebc9,HEAVY-远古: MITE R196 1.6.4 installer class/ 提取 -> drop-in 替换类沙箱（obf 短名零污染）,,heavy drop-in-ancient,heavy-pool+cached
+7,BTWMod4-B0000003-dropin.jar,forge,1.5.2,4fd5a8190cd979d46da311f42eeb25e301e99e61,HEAVY-远古: BTW B0000003 1.5.2 server-jar 补丁类 -> drop-in 替换类沙箱,,heavy drop-in-ancient,heavy-pool+cached
 8,PortalGun-1.10.2-6.0.1-fix-1.jar,forge,1.10.2,bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5,HEAVY-远古: PortalGun 1.10.2 mcmod.info 时代 forge mod 跨版本加载,,heavy ancient-forge,heavy-pool+cached
 9,PortalGun-1.12.2-7.1.0.jar,forge,1.12.2,2796a6f3723be6fddfdc547a59cc4420a34d823d,HEAVY-远古: PortalGun 1.12.2（ic2 家族依赖面）跨版本加载,,heavy ancient-forge,heavy-pool+cached
 10,Morph-1.12.2-7.2.1.jar,forge,1.12.2,523e25e2ccd2f7fda2695f703406e6a2d49f65ab,HEAVY-远古: Morph 1.12.2（iChun 形态系）跨版本加载,,heavy ancient-forge,heavy-pool+cached
@@ -23,7 +23,7 @@
 22,Jade-1.21.1-NeoForge-15.11.0.jar,neoforge,1.21.1,10a85359f85e38b8e6fcbff4717c5c2a7c9494bf,Jade NeoForge 构造,,,cached+sha1-verified
 23,appleskin-neoforge-mc1.21-3.0.9.jar,neoforge,1.21.1,81cf0e668f991f83ac8820c386fbd6c9c3602246,AppleSkin NeoForge 构造,,,cached+sha1-verified
 24,spark-1.10.124-neoforge.jar,neoforge,1.21.1,9430cc2ab64ff89d698be593769fb9f9ee4efae6,/spark 1.21.1 NeoForge 注册,spark,,cached+sha1-verified
-25,supplementaries-1.21.1-4.1.9-neoforge.jar,neoforge,1.21.1,7a0eb451f03bf61cea8b35b2b206cce3969e3f8d,Supplementaries NeoForge @Mod 构造,,,cached+sha1-verified
+25,supplementaries-1.21.1-4.1.10-neoforge.jar,neoforge,1.21.1,7bc1443114a509957e685eaddff7feef46961e29,Supplementaries NeoForge @Mod 构造,,,cached+sha1-verified
 26,Mekanism-1.21.1-10.7.20.86.jar,neoforge,1.21.1,31b576663b23fd42173eae2bb1a934d928d8adac,HEAVY: Mekanism NeoForge 构造,,heavy,cached+sha1-verified
 27,waystones-neoforge-1.21.1-21.1.48.jar,neoforge,1.21.1,0ae4ae9ae6622e9dfca22cf611f995b0d5468919,Waystones NeoForge 构造,,,cached+sha1-verified
 28,Clumps-neoforge-1.20.4-15.0.0.2.jar,neoforge,1.20.4,ae0efae788a0f292a9ae42f15401f11ca282b8db,Clumps NeoForge 1.20.4 构造,,,cached+sha1-verified
@@ -65,10 +65,10 @@
 64,LuckPerms-Bukkit-5.5.95.jar,paper,1.18.2,4d774054d760035aaaad6756c9c2c6d69f1bf69e,LuckPerms 1.18.2 onEnable,luckperms,shared-multiversion,cached+sha1-verified+already-placed
 65,balm-forge-1.20.1-7.3.44.jar,forge,1.20.1,dae7e647fc54609e66e4f910931be65776352b72,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones,cached+sha1-verified
 66,balm-neoforge-1.21.1-21.0.68.jar,neoforge,1.21.1,be8a1146d9d551edb115096c3045711360775fb0,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones-neoforge,cached+sha1-verified
-67,fixture-dropin.jar,none,pre-classic-era,fbc6b3d30301ffcbe0094ea3083431f8c30b294c,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
-68,fixture-mixina.jar,fabric,*,f0bf56123139739b7349166ae1da38277e16147e,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
-69,fixture-mixinb.jar,fabric,*,1ff3605f7ba23242802d1f4f04977227499f3c44,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
-70,fixture-sharedlib-v1.jar,none,*,d87112d4e50ecc555b21dd2b6d1d34eb845190f6,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
-71,fixture-sharedlib-v2.jar,none,*,dbc42e751390af5c191822b81118a4ff683cf83d,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
-72,fixture-autocontent.jar,fabric,1.20.4,9b7c239060a86bf04d4e2fe1fdab2ae42bf0a529,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
-73,fixture-sideclient.jar,fabric,1.20.4,48d09940e0c1aa25c23d5b999ff739463d7c94a2,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture
+67,fixture-dropin.jar,none,pre-classic-era,7c0a3332fb39b99b7e4fc9009837c8ac978d50f8,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
+68,fixture-mixina.jar,fabric,*,122f86280841da385503d320e238f9f0ef2bcd5f,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
+69,fixture-mixinb.jar,fabric,*,7cd0d175bad09e240c6351e98dde8701ffec6e8c,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
+70,fixture-sharedlib-v1.jar,none,*,0c6b097276985372ca98b92a29324d462ee3f8d1,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
+71,fixture-sharedlib-v2.jar,none,*,40bc5e49f62bba2b41ba98da5c17f702e03e2a37,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
+72,fixture-autocontent.jar,fabric,1.20.4,8a939340619b1cd37f81a941ceef2dfa85e654f4,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
+73,fixture-sideclient.jar,fabric,1.20.4,ce466973346fafe7e433385b72fcff7ed3fd494d,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture
