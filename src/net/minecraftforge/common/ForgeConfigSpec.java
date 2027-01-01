@@ -170,6 +170,35 @@ public class ForgeConfigSpec implements IConfigSpec {
             spec.loadFromDisk();
             return spec;
         }
+
+        /**
+         * 真实 Forge API 面（1.16.x 真成员；TConstruct-1.16.5 Config.&lt;clinit&gt;
+         * NSME ×4 宿主——V9.6 R6-1 消账 R4-2 REQUEST #R4-2-1）。
+         *
+         * 擦除 desc 与 NsmeBridgeConfigSpec.stubSignatureSpec() 逐字一致：
+         * {@code (Ljava/util/function/Function;)Lorg/apache/commons/lang3/tuple/Pair;}
+         * （Pair 形态勘验：TConstruct 真实 NSME 消息即 commons-lang3 Pair——
+         * results/dual_end/dual_1.16.5.json 实录；mojang datafixers Pair 在
+         * lib/datafixerupper.jar 为 1.18+ Forge 形态，本 1.16.5 槽不适用）。
+         *
+         * 行为：委托 NsmeBridgeConfigSpec.configureBridge（apply 消费者 →
+         * build() 封口 → commons-lang3 Pair.of），桥的 Object 容忍返回在此
+         * 收窄回真实泛型 Pair；桥不可达（返回 null，已 warn 落盘）时按真实
+         * Forge 语义就地兜底 Pair.of(consumer.apply(this), build())——消费者
+         * 异常自然上抛（与真实成员一致；define 面 putIfAbsent 幂等）。
+         */
+        public <T> org.apache.commons.lang3.tuple.Pair<T, ForgeConfigSpec> configure(
+                java.util.function.Function<Builder, T> consumer) {
+            Object bridged = nexus.translate.nsme.NsmeBridgeConfigSpec.configureBridge(
+                    this, b -> consumer.apply((Builder) b));
+            if (bridged instanceof org.apache.commons.lang3.tuple.Pair) {
+                @SuppressWarnings("unchecked")
+                org.apache.commons.lang3.tuple.Pair<T, ForgeConfigSpec> typed =
+                        (org.apache.commons.lang3.tuple.Pair<T, ForgeConfigSpec>) bridged;
+                return typed;
+            }
+            return org.apache.commons.lang3.tuple.Pair.of(consumer.apply(this), build());
+        }
     }
 
     public static class ConfigValue<T> {

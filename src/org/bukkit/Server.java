@@ -63,8 +63,13 @@ public interface Server {
         return new org.bukkit.inventory.ItemFactory();
     }
 
+    /** R6-12 继承链归一：OfflinePlayer 已定形为接口（纯查找语义——同 R3 集成模式）。 */
     default org.bukkit.OfflinePlayer getOfflinePlayer(UUID id) {
-        return new org.bukkit.OfflinePlayer();
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getOfflinePlayer",
+                "getOfflinePlayer(java.util.UUID)");
+        // 查找语义：隔离桩无玩家档案注册表，未命中返 null（Bukkit API 契约；
+        // OfflinePlayer 为接口不可实例化，历史 new 已按查找语义收敛）
+        return null;
     }
 
     default org.bukkit.entity.Entity getEntity(UUID uuid) {

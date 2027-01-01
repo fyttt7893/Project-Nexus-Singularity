@@ -1,0 +1,64 @@
+===== NEXUS 双端联合测试 RUNNER (T2-L dual_end) =====
+root:   /home/z/my-project/nexus-main
+jdk:    /home/z/my-project/tools/jdk21 (openjdk version "21.0.13.1" 2026-11-17 LTS)
+hosts:  1.16.5 1.18.2 1.20.4 1.21.1 24w06a | slots/host=16 | client-host=1.20.4 | dry-run=1
+start:  2027-01-01T14:16:05Z
+-- [0/3] 计划构建 + 资产就位校验（dual_end_plan.py）
+===== NEXUS 双端联合测试计划（T2-L dual_end） =====
+root: /home/z/my-project/nexus-main
+hosts(5): 1.16.5,1.18.2,1.20.4,1.21.1,24w06a
+slots/host: 16 | modset source: quota:round_v4_01.json (前 16 槽) | mods: 16
+client harness host: 1.20.4（真实 client.jar，launcher mainClass 不可混淆）
+
+-- 资产就位（硬性）
+  version-manifest : data/version_manifest.json
+  server jar 1.16.5 : versions/1.16.5/server-1.16.5.jar [OK sha1-OK]
+  server jar 1.18.2 : versions/1.18.2/server-1.18.2.jar [OK sha1-OK]
+  server jar 1.20.4 : versions/1.20.4/server-1.20.4.jar [OK sha1-OK]
+  server jar 1.21.1 : versions/1.21.1/server-1.21.1.jar [OK sha1-OK]
+  server jar 24w06a : versions/24w06a/server-24w06a.jar [OK sha1-OK]
+  loader jar       : dist/nexus-loader.jar
+  client jar       : versions/1.20.4/client-1.20.4.jar
+-- 模组集（16 项，双端同集）
+  [01] Clumps-6.0.0.28.jar                            forge    1.16.5   -> stage/mods    OK sha1-OK
+  [02] spark-1.10.37-forge.jar                        forge    1.19.2   -> stage/mods    OK sha1-OK
+  [03] Clumps-forge-1.20.1-12.0.0.4.jar               forge    1.20.1   -> stage/mods    OK sha1-OK
+  [04] spark-1.10.58-forge.jar                        forge    1.20.4   -> stage/mods    OK sha1-OK
+  [05] create-1.20.1-6.0.8.jar                        forge    1.20.1   -> stage/mods    OK sha1-OK
+  [06] MITE-1.6.4-R196-dropin.jar                     forge    1.6.4    -> stage/mods    OK sha1-OK
+  [07] BTWMod4-B0000003-dropin.jar                    forge    1.5.2    -> stage/mods    OK sha1-OK
+  [08] PortalGun-1.10.2-6.0.1-fix-1.jar               forge    1.10.2   -> stage/mods    OK sha1-OK
+  [09] PortalGun-1.12.2-7.1.0.jar                     forge    1.12.2   -> stage/mods    OK sha1-OK
+  [10] Morph-1.12.2-7.2.1.jar                         forge    1.12.2   -> stage/mods    OK sha1-OK
+  [11] Morph-1.16.5-10.2.1.jar                        forge    1.16.5   -> stage/mods    OK sha1-OK
+  [12] SRParasites-1.12.2v1.9.21.jar                  forge    1.12.2   -> stage/mods    OK sha1-OK
+  [13] TConstruct-1.16.5-3.3.4.335.jar                forge    1.16.5   -> stage/mods    OK sha1-OK
+  [14] Mekanism-1.20.1-10.4.16.80.jar                 forge    1.20.1   -> stage/mods    OK sha1-OK
+  [15] waystones-forge-1.20.1-14.1.21.jar             forge    1.20.1   -> stage/mods    OK sha1-OK
+  [16] jei-1.20.1-forge-15.75.0.244.jar               forge    1.20.1   -> stage/mods    OK sha1-OK
+-- 每宿主槽位计划
+  host 1.16.5 : server=versions/1.16.5/server-1.16.5.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+  host 1.18.2 : server=versions/1.18.2/server-1.18.2.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+  host 1.20.4 : server=versions/1.20.4/server-1.20.4.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+  host 1.21.1 : server=versions/1.21.1/server-1.21.1.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+  host 24w06a : server=versions/24w06a/server-24w06a.jar 双端判定（server 端 javaagent 启动 + ClientHarness 客户端端 16 mods）mappings=yes
+
+资产齐备：dry-run PASS（未启动任何游戏进程）
+   资产门禁: PASS
+   WARN dep-unresolved: create-1.20.1-6.0.8.jar declares flywheel (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: create-1.20.1-6.0.8.jar declares ponder (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: create-1.20.1-6.0.8.jar declares jei (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Morph-1.16.5-10.2.1.jar declares ichunutil (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: TConstruct-1.16.5-3.3.4.335.jar declares mantle (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: TConstruct-1.16.5-3.3.4.335.jar declares crafttweaker (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Mekanism-1.20.1-10.4.16.80.jar declares crafttweaker (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Mekanism-1.20.1-10.4.16.80.jar declares curios (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Mekanism-1.20.1-10.4.16.80.jar declares jei (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Mekanism-1.20.1-10.4.16.80.jar declares jsonthings (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   WARN dep-unresolved: Mekanism-1.20.1-10.4.16.80.jar declares wthit (forge) — 依赖池无同生态 jar，仅记录（与内核 'not present in batch' 同态，不阻断）
+   dep-resolve: waystones-forge-1.20.1-14.1.21.jar -> balm-forge-1.20.1-7.3.44.jar (dep=balm, forge, sha1=dae7e647fc54)
+   依赖解析: 16 jar 扫描, 1 依赖 jar 定位 -> /home/z/my-project/nexus-main/results/dual_end/stage_deps.json
+-- dry-run 模式：不启动任何游戏进程，计划与资产校验完成。
+-- dry-run staging 模拟（R6-11 依赖同批并入）: modset 16 + dep jars 1
+   DEP-STAGED(sim) balm-forge-1.20.1-7.3.44.jar                   (for waystones-forge-1.20.1-14.1.21.jar, dep=balm, forge, sha1=dae7e647fc54)
+===== DUAL-END DRY-RUN COMPLETE（资产齐备） =====

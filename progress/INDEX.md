@@ -1,7 +1,7 @@
 # progress/INDEX — 子代理进度文件总索引
 
-> 更新时间：**2027-01-01 13:20 UTC**（SA-5.16 / Task R5-16 滚动维护；R2-16 建档、
-> R3-16/R4-16 前维护）。
+> 更新时间：**2027-01-01 14:10 UTC**（SA-6.16 / Task R6-16 滚动维护；R2-16 建档、
+> R3-16/R4-16/R5-16 前维护）。
 > Round 1 集成 commit 83d3bf18、Round 2 集成 commit 0b701b2b（门禁 7/7、构建 OK）。
 > **Round 3 集成 commit 647dd9e8**（15+1/16——SA-3.7 超时由主代理接管收尾；门禁
 > 7/7、构建 OK、双端强化测试全绿：五宿主 HOST_OK / GUI_SHOT=OK 54079B /
@@ -11,10 +11,17 @@
 > 29962/1508/25341/3113/7770）。混沌两度 FATAL 根因链完整：首度 12:35 =
 > acceptance_v8.sh JDK 硬编码（R4 集成修复）；二度 13:08 = bundler 宿主
 > DedicatedServer 捕获失效（内层 jar 资源不可见 → presence/server-obf 分片恒
-> skip）→ SA-5.1 修复中。
-> Round 5 各进度文件由子代理**自建**，本索引"跑到哪索引到哪"——快照后新建或
+> skip）→ **R5 集成已根治**（SA-5.1 内层 jar 查找 + bootstrap hooks 通道 +
+> setVerifierLoader 门控 + presence 语义门，acceptance 12/12 实测，见 DOCUMENTATION.md
+> §2 bundler 小节）。
+> **Round 5 集成 commit 3204734d + a59cd6b6**（15+1/16——SA-5.5 遗留改动 41 处
+> 编译错误整体回滚、转 Round 6 重做；门禁 7/7、指标 30062/1508/25341/3213/7771；
+> 后者为沙箱事故后 scripts/tools 重建提交——git 操作误在父仓库执行连删两目录，
+> 教训：git 必须在目标仓库 cwd 执行）。混沌主线 13:58 重启已过 acceptance 门
+> （R01 host=1.21.1 探测中）。
+> Round 6 各进度文件由子代理**自建**，本索引"跑到哪索引到哪"——快照后新建或
 > 状态翻转的文件以集成阶段复扫为准。状态列：DONE=子代理自报完成；
-> IN_PROGRESS=进行中。「REQUESTS 消账」判定依据 = 集成 commit `fae2b9aa`
+> IN_PROGRESS=进行中。「REQUESTS 消账」判定依据 = 集成 commit `3204734d`+`a59cd6b6`
 > 后树内实测（接线点 / 日志面 / 制品打包逐项 grep 复核，非自报）。
 
 ## 索引表（progress/round_*_agent_*.md）
@@ -98,35 +105,63 @@ R3-14 快照后由 IN_PROGRESS 翻 DONE——末段 STATUS: DONE 在档）。
 接管收尾，partial-integrated；未竟项分别移交 SA-5.1/SA-5.2，以树内实测 +
 集成横幅为准）。
 
-### Round 5（在建，快照 13:20 UTC）
+### Round 5（终态，集成 commit 3204734d + a59cd6b6，15+1/16；R6-16 终态化）
 
-| 轮次 | 代理 | 文件 | 标题 | 状态 | 备注 |
+| 轮次 | 代理 | 文件 | 标题 | 状态 | 关键 REQUESTS 消账 |
 |---|---|---|---|---|---|
-| R5 | SA-5.1 | （未建档） | bundler 宿主资源可见性根修（DedicatedServer 捕获） | IN_PROGRESS（派发在途） | 承接 R4-1 移交：内层 jar META-INF/versions 资源查找接入 hostResourceVisible/宿主回退链；混沌二度 FATAL（FAIL F7 presence mixins installed）主攻；架构说明见 DOCUMENTATION.md §2 bundler 小节 |
-| R5 | SA-5.2 | `round_5_agent_2.md` | GLFW 输入事件流验证与收尾 | IN_PROGRESS | 承接 R4-10 移交：fakehost 3 键+2 点击+2 移动自测 + headless 100 次回归 |
-| R5 | SA-5.3 | `round_5_agent_3.md` | NSME 桥运行期消费接线 | IN_PROGRESS | R4-2 产物 NsmeBridgeConfigSpec/NsmeBridgeForgeLazy 运行期消费；与 R4-7 接线项汇流 |
-| R5 | SA-5.5 | `round_5_agent_5.md` | Bukkit 第四波收尾 | IN_PROGRESS | R4-4 REQUESTS 三项：嵌套枚举 values()/继承链归一/raid 族 |
-| R5 | SA-5.6 | `round_5_agent_6.md` | data/external 库挂载接线 | IN_PROGRESS | R4-5 REQUEST #1：8 jar 入 component_pool/KERNEL_LIBS 挂载链 |
-| R5 | SA-5.7 | `round_5_agent_7.md` | modpack 下一批 16 槽真跑 | IN_PROGRESS | R4-14 派发清单执行 |
-| R5 | SA-5.8 | `round_5_agent_8.md` | RCON CMDS 引号修复 + V4SelfTest 端口竞争 | IN_PROGRESS | R4-13 REQUESTS #1/#2 |
-| R5 | SA-5.9 | `round_5_agent_9.md` | acceptance_v8.sh 断言健壮性复核 | IN_PROGRESS | 产出 SA-5.1 修复落地后一次通过 checklist |
-| R5 | SA-5.10 | `round_5_agent_10.md` | R4-12 生态决策项确证落地 | IN_PROGRESS | EcosystemDetector 名下 |
-| R5 | SA-5.11 | `round_5_agent_11.md` | GL 求值器族按需评估 + Bridge 面收口 | IN_PROGRESS | R4-11 REQUEST #1 |
-| R5 | SA-5.12 | `round_5_agent_12.md` | modpack REQUESTS 消账与闭环 | IN_PROGRESS | R4-6 REQUESTS 5 条 |
-| R5 | SA-5.13 | `round_5_agent_13.md` | 双端 BOTH_FAIL 报表 + Round 6 派发清单 | IN_PROGRESS | chaos_monitor --dispatch 增强；产物 results/round6_dispatch_plan.md |
-| R5 | SA-5.14 | `round_5_agent_14.md` | HostBridge 状态自检面 + nexus-verify 环境项复核 | IN_PROGRESS | R4-13 REQUEST ③ 延伸 |
-| R5 | SA-5.15 | `round_5_agent_15.md` | 门禁巡检（并行在途盯梢） | DONE | 门禁 7/7+[8][9] 全绿、verify_docs checked=180 missing=0；SA-5.1 catch(Throwable) 边界复核（2 处异常吞噬风险）在录 |
-| R5 | SA-5.16 | `round_5_agent_16.md` | 文档 Round 4 完成态收尾 | IN_PROGRESS | 本索引维护者（R4 终态 + R5 快照 + 台账更新） |
+| R5 | SA-5.1 | `round_5_agent_1.md` | bundler 宿主 DedicatedServer 捕获根修 | DONE | 消账：`NexusMixinService.lookupResourceAnywhere`（classpath jar 直读 + `META-INF/versions` 内层条目）+ `hostResourceVisible` 接入 + 捕获日志——树内 grep 实证；第二堵墙（bundler URLClassLoader 隔离）经 REQUESTS #1 由集成落地 `NexusAgent.appendBootstrapHooks`（JDK-only 最小 hooks jar 上 bootstrap search）；真实 1.21.1 服务端冒烟捕获成功，acceptance 12/12；客户端同型收益（REQUESTS #3）转后续回归 |
+| R5 | SA-5.2 | `round_5_agent_2.md` | GLFW 输入事件流验证与收尾 | DONE | 消账：R4-10 移交代码三处疑似缺口确证已完备、零补码；fakehost-A 40/40 + fakehost-B 9/9 + headless 100 轮 7/7（零降级零崩溃）；滚轮/字符面/真机持有者三项 REQUESTS 转后续（非阻塞） |
+| R5 | SA-5.3 | `round_5_agent_3.md` | NSME 桥运行期消费接线 | DONE | 消账：`NsmeBridgeConsumption`（learnFromDiagnostic→LEARNED_GAPS→predefineInto 双舱拓扑）+ NexusKernel 两消费点入树；TConstruct Builder.configure / create Lazy.of 伪场景双 PASS；同舱即时重试缝（#1）/落盘学习（#2）REQUESTS 转主代理；桩成员本体转 R6-2/R6-3（R4-2-1/-2 维持未消账） |
+| R5 | SA-5.4 | `round_5_agent_4.md` | 数据源台账统一 + version_details 回填 | DONE | 消账：`scripts/assets_ledger.py` 四模式 + `data/assets_ledger.json` 195 条目（sha1 OK=136/MISMATCH=0）+ version_details 8/8 回填（dual_end dry-run WARN=0）+ SRG 数据源全量核验无缺口；24w06a NeoForm 替代坐标（#1）与 assets_ledger 落账衔接（#2）转 R5-6/主代理 |
+| R5 | SA-5.5 | `round_5_agent_5.md` | Bukkit 第四波收尾 | DONE (reverted，R6 重做) | 子代理超时中断；遗留改动（OfflinePlayer/CraftHumanEntity 族 + Raid 等）41 处编译错误（AnimalTamer 接口化成员冲突 / Server.getOfflinePlayer null 语义 / __NexusState 跨类型错位三类）整体回滚至 R4-4 完整态 39 类——错误清单归档为 Round 6 重做输入；R4-4 三项 REQUESTS 维持开放 |
+| R5 | SA-5.6 | `round_5_agent_6.md` | data/external 库挂载接线 | DONE | 消账：`findPoolDependency` 双池（external index 同生态严格占优 → components 回落，17/17 池查询 + 6/6 鲁棒性）+ `data/external/index.json`（5 modId + zencode）+ 补拉 CraftTweaker×2/cloth-config forge；piston-core Maven Central 429 未闭合（#1）；staging 同步（#3）主代理集成项 |
+| R5 | SA-5.7 | `round_5_agent_7.md` | modpack 下一批 16 槽真跑 | DONE | 消账：98 槽标准清单 16 槽全真执行（FUNCTIONAL 3/FAILED 13，零 RECOGNIZED_ISOLATED）；六大静态根因（FabricLauncher 桩/Bukkit 桩双补/FML 事件桩/Stub 层级/宿主类路径）→ R6 攻坚清单；ENOSPC 静默降级（#1）转 runner owner |
+| R5 | SA-5.8 | `round_5_agent_8.md` | RCON CMDS 引号修复 + V4SelfTest 端口竞争 | DONE | 消账：CMDS bash 数组化（"nexus diag" 单条下发）+ V4-02 空闲端口探测（25999 竞争根除）；nexus-verify CNFE 真实根因 = verifierLoader 覆写（REQUESTS #1 → R5-14/集成修为仅 isVerifier）；v4/master 同款未引号（#2/#3）转各脚本 owner |
+| R5 | SA-5.9 | `round_5_agent_9.md` | acceptance_v8.sh F7/全段断言健壮性复核 | DONE | 消账：全段断言矩阵回放（11 绿 + presence 唯一红耦合 SA-5.1）+ check() 诊断增强 + Done 等待 90×2s + crash-reports 前清 + F10 探针重试——树内 R5-9 标注实证；R5-1 落地后 acceptance 12/12 全绿；RCON 呼应项由 SA-5.8 同轮消账 |
+| R5 | SA-5.10 | `round_5_agent_10.md` | R4-12 生态决策项确证落地 | DONE | 消账：BABRIC 常量三形态定论（真实 jar 实拉 35/35）+ loader 本体 version 含 `-babric.` 新探针臂 + inherited-member 层级 BFS 兜底（21/21）——R4-12 两主代理决策项确证落地；依赖树 javac exit 0 无 SA-5.3 冲突 |
+| R5 | SA-5.11 | `round_5_agent_11.md` | GL 求值器族按需评估 + Bridge 面收口 | DONE | 消账：求值器配套零语料引用不补（360 容器两次独立取证）；GL11/GL13/GL20/GLListBridge 对照 LWJGL2 官方 javadoc 修 26 方法（452 签名全量 diff）；F12-GL-MATRIX 计数面与 R4-11 逐字节一致 |
+| R5 | SA-5.12 | `round_5_agent_12.md` | modpack REQUESTS 消账与闭环 | DONE | 消账：R4-6 全 5 条——runner v9.9 `[预期FAILED:缺依赖]`/`[NO-ENTRYPOINT]` 分口径 + `--depscan-strict` 门禁（exit 3 fail-closed）+ F2 跨文件可达性/连通分量组包建议 + zip 数对账定案（98 槽口径）；dry-run 98/98 exit 0 |
+| R5 | SA-5.13 | `round_5_agent_13.md` | 双端 BOTH_FAIL 报表 + Round 6 派发清单 | DONE | 消账：`scripts/chaos_monitor.py` `--dual` 三维矩阵 + `nsme_subfamily`（9/9 单测）；`results/round6_dispatch_plan.md` 十六任务派发表 + DUAL_OK 24→65/68（95.6%）推演；R4-2 "共 16" 勘误 20 槽；R4-2-1/-2 未消账复核在档（→R6-2/R6-3） |
+| R5 | SA-5.14 | `round_5_agent_14.md` | HostBridge 状态自检面 + nexus-verify 环境项复核 | DONE | 消账：`HostBridge.captureDiagnostics()` 六层自检 + `/nexus diag` 接线（全量 javac 7770 文件通过）；R4-13 REQUEST ③ 结论修正——CNFE 根因 = runProbes 对非 verifier 构件逐个覆写 verifierLoader（集成修为 `if (isVerifier)`，NexusKernel 树内在案） |
+| R5 | SA-5.15 | `round_5_agent_15.md` | 门禁巡检（并行在途盯梢） | DONE | 消账：门禁 7/7+[8][9] 全绿、AST/coverage 在途快照（files 7770→7771、total 29962→29991 漂移在录）；SA-5.1 catch(Throwable) 边界只读复核（2 处异常吞噬风险）转写其 REQUESTS |
+| R5 | SA-5.16 | `round_5_agent_16.md` | 文档 Round 4 完成态收尾 | DONE | 消账：CHANGELOG/DOCUMENTATION/INDEX R4 完成态 + R5 快照 + bundler 小节（在建版）+ verify_docs 复核；REQ#1 指标重算由 R5 集成落地（30062 批）；REQ#2 acceptance/混沌复跑由集成+R6-14 承接；REQ#3 INDEX 复扫由 R6-16 本轮落地 |
 
-**尚未建档的 Round 5 代理**（快照 13:20 UTC 时点）：SA-5.4——文件由子代理
-自建，建档后由下轮 INDEX 或集成阶段补录。
+**Round 5 终态：16/16 文件全部 DONE**（计 15+1/16——SA-5.5 改动 reverted、
+Round 6 重做；bundler 捕获链/NSME 桥消费/GLFW 事件流/资产台账/R6 派发计划
+均已集成横幅实证）。
 
-## REQUESTS 总消账台账（Round 1/2 全量 + Round 3/4 消账态；基准树 = commit fae2b9aa）
+### Round 6（在建，快照 14:13 UTC；派发表 = `results/round6_dispatch_plan.md`）
+
+| 轮次 | 代理 | 文件 | 标题（对应 dispatch 任务号） | 状态 | 备注 |
+|---|---|---|---|---|---|
+| R6 | SA-6.1 | `round_6_agent_1.md` | TConfigure 桩成员（dispatch R6-2） | IN_PROGRESS | `ForgeConfigSpec$Builder.configure` 委托 NsmeBridgeConfigSpec.configureBridge |
+| R6 | SA-6.2 | `round_6_agent_2.md` | Lazy.of 桩成员（dispatch R6-3） | IN_PROGRESS | 规格 = NsmeBridgeForgeLazy.stubSignatureSpec |
+| R6 | SA-6.3 | `round_6_agent_3.md` | NSME 桥消费链端到端验收（dispatch R6-4） | IN_PROGRESS | SA-5.3 交接：消费链实证 + 伪场景双舱 |
+| R6 | SA-6.4 | `round_6_agent_4.md` | create client jarjar 链根因（dispatch R6-5） | IN_PROGRESS | CreateRegistrate/AbstractRegistrate 未入 bay |
+| R6 | SA-6.5 | `round_6_agent_5.md` | mcp_config 1.20.4 补拉（dispatch R6-6） | IN_PROGRESS | create @1.20.4 f_256750_ 解锁 |
+| R6 | SA-6.6 | `round_6_agent_6.md` | 24w06a 跨版 SRG 两段链（dispatch R6-7） | IN_PROGRESS | 快照无 mcp_config，mojmap 名跨版稳定 |
+| R6 | SA-6.7 | `round_6_agent_7.md` | Mekanism client 继承链 VE（dispatch R6-8） | IN_PROGRESS | ReloadListener→PreparableReloadListener |
+| R6 | SA-6.8 | `round_6_agent_8.md` | Mekanism SRG 链复跑取证（dispatch R6-9） | IN_PROGRESS | R4-3 数据源落位后复跑 |
+| R6 | SA-6.10 | `round_6_agent_10.md` | waystones 依赖 stage（dispatch R6-11） | IN_PROGRESS | balm 已在 components，runner stage 特性缺 |
+| R6 | SA-6.11 | `round_6_agent_11.md` | FMLPostInitializationEvent 桩（dispatch R6-12） | IN_PROGRESS | SRParasites ×4 SERVER_ONLY 消账 |
+| R6 | SA-6.13 | `round_6_agent_13.md` | 混沌主线首轮盯梢（dispatch R6-14 后续） | IN_PROGRESS | 混沌 R01 盯梢与家族归纳 |
+| R6 | SA-6.14 | `round_6_agent_14.md` | BUKKIT_API 亚族 12 例证据预研 | IN_PROGRESS | 混沌面（v95）亚族，双端报表外 |
+| R6 | SA-6.15 | `round_6_agent_15.md` | 门禁巡检（并行在途盯梢） | IN_PROGRESS | 沿 R5-15 口径 |
+| R6 | SA-6.16 | `round_6_agent_16.md` | 文档 Round 5 完成态收尾 | DONE | 本索引维护者（R5 终态 + R6 快照 + 台账更新） |
+
+**尚未建档的 Round 6 代理**（快照 14:13 UTC 时点）：SA-6.9（dispatch R6-10
+FullCanteenItemPredicate 跨命名空间桥）/SA-6.12（dispatch R6-13 1.21.1 复跑
+扩面）——文件由子代理自建，建档后由下轮 INDEX 或集成阶段补录（快照后新建的
+SA-6.5/SA-6.13 已补录）。dispatch R6-1（dist 重建+复跑收割 +20）与 R6-14（混沌
+主线重启）为主代理独占——混沌 13:58 重启已过 acceptance 门，R01 host=1.21.1
+探测中（SA-6.13 盯梢）。
+
+## REQUESTS 总消账台账（Round 1/2 全量 + Round 3/4/5 消账态；基准树 = commit 3204734d + a59cd6b6）
 
 > 状态口径：**已落地（X）**=树内实测在案（X=落地轮次/代理）；**部分**=部分落地；
 > **待落地**=有明确承接方；**主代理决策**=需主代理裁决/调度；**事实归档**=无需代码
-> 变更的说明性条目。判定基准树 = commit `fae2b9aa` + R5-16 本轮 grep 复核
-> （Round 4 消账态：R4 各代理交付以树内实测 + 引擎 fae2b9aa 集成横幅为准）。
+> 变更的说明性条目。判定基准树 = commit `3204734d`+`a59cd6b6` + R6-16 本轮 grep 复核
+> （Round 5 消账态：R5 各代理交付以树内实测 + 引擎集成横幅为准）。
 
 ### Round 1
 
@@ -292,15 +327,44 @@ dist 重建 + 双端/混沌复跑（主代理集成）；R4-5 CraftTweaker/pisto
 shedaniel-math 数据源拉取（主代理数据面）。R4 代理自身 REQUESTS 细节见
 各 progress 文件。
 
+### Round 5（已集成，commit 3204734d + a59cd6b6；消账态以 R6-16 本轮复扫为准）
+
+R5 全 16 文件 DONE（15+1/16，SA-5.5 reverted → R6 重做）。
+**R4 遗留消账**：bundler 捕获链四件套（R4-1 → SA-5.1 + 集成 bootstrap hooks
+通道，混沌二度 FATAL 根治，acceptance 12/12）；R4-2 消费接线（SA-5.3
+NsmeBridgeConsumption 双舱拓扑；桩成员本体 Builder.configure/Lazy.of 仍未
+消账 → SA-6.1/SA-6.2 在途 = dispatch R6-2/R6-3）；R4-5 #1 挂载链（SA-5.6 双池 +
+index.json + 补拉 3 jar；CraftTweaker 已闭合，piston-core Maven Central 429
+仍缺）；R4-6 五条（SA-5.12 runner v9.9 全消）；R4-13 #1/#2（SA-5.8 CMDS 数组
+化 + V4-02 空闲端口）与 #3（SA-5.14 结论修正 + setVerifierLoader 门控集成
+修复）；R4-12 两项决策确证（SA-5.10）；R4-11 REQUEST #1（SA-5.11 求值器
+零引用不补 + 官方 javadoc 对照修 26 方法）；R4-14 派发 16 槽真跑（SA-5.7，
+新四大缺口清单 → R6 攻坚）。R4-4 三项（SA-5.5）**未落地**（reverted，R6 重做
+——错误三类归档在案）。新增治理面：资产台账（SA-5.4）、R6 派发计划
+（SA-5.13 `results/round6_dispatch_plan.md`）、acceptance 断言健壮性（SA-5.9）、
+GLFW 事件流验证（SA-5.2）、HostBridge 六层诊断（SA-5.14）。
+
+**Round 5 仍开放项（转 Round 6/主代理）**：R4-2-1/-2 桩成员（dispatch
+R6-2/R6-3，SA-6.1/SA-6.2 在途）+ R4-2-3 FMLPostInitializationEvent 桩
+（dispatch R6-12，SA-6.11 在途）；R6-1 dist 重建+复跑收割 +20 槽（主代理
+独占首动作）；SA-5.3 同舱重试缝/落盘学习（主代理决策）；SA-5.6 staging
+同步 + components 生态无感路径收紧决策；SA-5.7 ENOSPC 静默降级（runner
+owner）+ 四大缺口（FabricLauncher 桩/Bukkit 桩双补/FML 事件桩/Stub
+层级——R6 派发表参照）；SA-5.8 v4/master 同款未引号（各脚本 owner）；
+SA-5.2 滚轮/字符面（后续轮）；Bukkit 第四波重做（SA-5.5 错误清单为输入，
+dispatch 表内承接）；1.21.1 复跑扩面（dispatch R6-13）；混沌主线 BUKKIT_API
+亚族 ×12 单独派发（R6-14 后）。R5 代理自身 REQUESTS 细节见各 progress 文件。
+
 ## 备注
 
-1. **文档指标（Round 4 集成值锚点）**：29962 / 1508 / 25341 / 3113 / 7770
-   （methods.total/stateful/recorded/handwritten/files.scanned）于 Round 4 集成
-   （commit fae2b9aa）回填，门禁 7/7。R5-16 于 13:15 UTC 复跑
-   `tools/verify_docs.py`：**checked=180 references, missing=0**（指标 13 项
-   复算全部一致，文件引用面 180/180 PASS）。**Round 5 在途漂移注记**：R5
-   子代理并行落码后成员计数将漂移（R5-15 巡检在录），verify_docs 会如实报
-   missing——**成员计数集成时重算回填，不在轮中预改**。
+1. **文档指标（Round 5 集成值锚点）**：30062 / 1508 / 25341 / 3213 / 7771
+   （methods.total/stateful/recorded/handwritten/files.scanned）于 Round 5 集成
+   （commit 3204734d + a59cd6b6）回填，门禁 7/7。R6-16 于 14:10 UTC 复跑
+   `tools/verify_docs.py`：**checked=194 references, missing=6**——文件引用面
+   全 PASS（修正本轮自引 `scripts/tools` 假引用一处），余 6 项均为 R6 在途指标
+   漂移（复算 total=30066 / recorded=25344 / handwritten=3214 / files=7773，
+   系 SA-6.1/6.2 桩成员等在途新增）——锚点维持 Round 5 集成值不预改，
+   **成员计数 Round 6 集成时重算回填**。
 2. Round 1 集成（commit 83d3bf18）：门禁 7/7、构建 OK、安装器 12/12，集成期修正
    KernelConflicts（NsmeBridgeForgeNetwork 反射化）与门禁 2 UOE（→
    NbtCodecUnavailableException）；Round 2 集成（commit 0b701b2b）：门禁 7/7、
@@ -308,15 +372,15 @@ shedaniel-math 数据源拉取（主代理数据面）。R4 代理自身 REQUEST
    双端强化测试全绿（五宿主 HOST_OK / GUI_SHOT=OK 54079B /
    [NEXUS-GUI-PROOF]+Mixin applied to PASS / NEGATIVE-GATE: OK / BASE-VERSION
    5/5 PASS，产物 `results/dual_end/summary.json`；验收标准见 DOCUMENTATION.md
-   §5.4）；**Round 4 集成（commit fae2b9aa，14+2/16）**：门禁 7/7、verify_docs
-   checked=180 missing=0——五轮明细见 `CHANGELOG.md` v9.6 条目。混沌主线
-   16×64：R3 集成后首启（12:35 UTC，引擎 647dd9e8）即 FATAL——根因 =
-   acceptance_v8.sh JDK 硬编码（R4 集成修复：候选路径探测）；13:08 UTC 二度
-   重启后仍 FATAL 于 [0.6/8] 阻塞式验收门（FAIL F7 presence mixins installed
-   = bundler 宿主 DedicatedServer 捕获失效 → SA-5.1）——当前段状态以 R5-15
-   盯梢记录为准。
+   §5.4）；Round 4 集成（commit fae2b9aa，14+2/16）：门禁 7/7、verify_docs
+   checked=180 missing=0；**Round 5 集成（commit 3204734d + a59cd6b6，15+1/16）**：
+   门禁 7/7、bundler 捕获链闭环（acceptance 12/12）——六轮明细见 `CHANGELOG.md`
+   v9.6 条目。混沌主线 16×64：12:35 首启 FATAL（JDK 硬编码，R4 集成修复）；
+   13:08 二度 FATAL（bundler 捕获失效 → R5 集成根治）；**13:58 第三次重启已过
+   acceptance 验收门**（R01 host=1.21.1 探测中，主代理盯梢——本索引不干预）。
 3. SA-2.4 的 progress 文件始终未建档（唯一缺档代理）：其交付以树内 `R2-4` 注释
    （NexusKernel nsmeFamilyCounts/annotateNsmeSubfamily）与集成 commit 消息
    实证入账；REQUESTS 经主代理派发转达（MissingSymbol.toString 分隔符 → R3-2）。
 4. 本索引不覆盖 `progress/` 内历史文件（`MAIN.md`、`T2-*`、`T3-*`——v9.1
-   重建波次与 v9.5 两轮子代理的档案，自成体系）与 `assets_inventory.json`。
+   重建波次与 v9.5 两轮子代理的档案，自成体系）与 `assets_inventory.json`
+   （R5-4 后权威资产台账为 `data/assets_ledger.json`）。

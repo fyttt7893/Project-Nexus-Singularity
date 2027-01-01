@@ -14,11 +14,16 @@
 #
 # 流程（真实执行时，每宿主依次）:
 #   [0] dual_end_plan.py：模组集解析 + 资产就位硬门禁（缺失即退出 2）
+#   [0b] R6-11 依赖解析：模组集 mods.toml/neoforge.mods.toml dependencies 声明
+#       （ModScanner 同口径）-> data/components 池 modId+生态双实证定位依赖 jar
+#       （waystones->balm；依赖槽在配额窗口外 = ×4 NCDFE 根因）-> stage_deps.json
 #   [1] 服务端端：宿主 server jar（保留版本化文件名 server-<host>.jar，
 #       供 VersionDetector L4 classpath 通道真实命中）+ nexus-loader javaagent 启动，
 #       等待 "Done (" + NEXUS-ROUND-SUMMARY，采集 nexus-report.json per-mod 判定
+#       （R6-11：[0b] 依赖 jar 同批并入 stage/mods，内核 BY_MODID 挂载链获得候选）
 #   [2] 客户端端：nexus.load.ClientHarness 无头驱动（-Dnexus.side=client + 真实
 #       client.jar 隔离舱类路径），同一模组集逐 mod 采集客户端判定
+#       （R6-11：声明依赖 jar 经 extras 参数传入舱内，双端依赖可见性一致）
 #   [2b] V9.6 R1-2（SA-1.2）GUI 双重验证：虚拟显示（xvfb-run，损坏时直启 Xvfb）下
 #       启动 ClientHarness --verify-gui（-Djava.awt.headless=false）+ sleep 10 +
 #       真实截图（scrot -> xwd -> Java AWT Robot 兜底；>10240 字节 -> GUI_SHOT=OK），
@@ -151,8 +156,169 @@ else
   exit "$RC"
 fi
 
+# ---------------- [0b] R6-11：mods.toml 依赖解析 + 同批依赖定位（waystones->balm） ----------------
+# 根因（R6-11，t3c_forge_failures.json 实证）：dual_end 模组集 = 配额 manifest 前 N 槽，
+# waystones 在窗口内（idx 15/27）而其 mods.toml 声明依赖 balm 落在窗口外（idx 65/66，
+# tag dependency-of:waystones）-> balm 从未进入 stage/{mods,plugins} ->
+# 内核 BY_MODID 同批挂载（NexusKernel.buildLoader v6 F5）无候选 ->
+# waystones ×4 NCDFE/CNFE net.blay09.mods.balm.api.Balm。内核挂载链完好，缺的是
+# stage 段的依赖同批组装：此处对模组集逐 jar 解析 META-INF/mods.toml /
+# neoforge.mods.toml 的 [[dependencies.<modId>]] 声明（ModScanner.readForgeToml
+# 同口径：platform 项剔除 + 损坏 [[mods]] 表头容忍回退 + dependencies.* 轮询），
+# 从 data/components 依赖池按 modId+生态实证定位依赖 jar，写入 stage_deps.json
+# 供 [1] 服务端 stage 同批并入 + [2] 客户端 harness extras 传入。
+DEPS_JSON="$RESULTS_DIR/stage_deps.json"
+if ! python3 - "$PLAN_JSON" "$DEPS_JSON" <<'PY'
+import json, os, re, sys, zipfile
+
+PLAN_JSON, OUT = sys.argv[1], sys.argv[2]
+ROOT = os.getcwd()
+PLATFORM_DEPS = {"minecraft", "forge", "neoforge", "java"}   # ModScanner 剔除面同构
+TOML_ENTRIES = (("META-INF/mods.toml", "forge"),
+                ("META-INF/neoforge.mods.toml", "neoforge"))
+POOL_DIRS = ["data/components", "data/component_pool", "data/heavy_pool"]
+
+
+def parse_mini_toml(txt):
+    """MiniToml 最小同构：表头 -> 标量 kv；''' 多行块按出现奇偶翻页（关闭行不泄漏）。"""
+    tables, in_ml = [], False
+    for line in txt.splitlines():
+        s = line.strip()
+        if s.count("'''") % 2 == 1:
+            in_ml = not in_ml
+        if in_ml or s.count("'''") % 2 == 1:
+            continue
+        m = re.match(r"^\[\[(.*?)\]\]\s*$", s) or re.match(r"^\[(.*?)\]\s*$", s)
+        if m:
+            tables.append([m.group(1).strip(), []])
+            continue
+        if not tables:
+            continue
+        kv = re.match(r'^([A-Za-z0-9_.\-]+)\s*=\s*"([^"]*)"', s)
+        if kv:
+            tables[-1][1].append((kv.group(1), kv.group(2)))
+    return tables
+
+
+def scan_forge(jarpath):
+    """(modId, eco, deps) —— ModScanner.readForgeToml / EcosystemDetector 容忍回退同口径。"""
+    try:
+        with zipfile.ZipFile(jarpath) as z:
+            names = set(z.namelist())
+            for entry, eco in TOML_ENTRIES:
+                if entry not in names:
+                    continue
+                tables = parse_mini_toml(z.read(entry).decode("utf-8", "replace"))
+                mods_tbl = next((kv for h, kv in tables
+                                 if h == "mods" and any(k == "modId" for k, _ in kv)), None)
+                tolerant = mods_tbl is None
+                if mods_tbl is None:   # 损坏 [[mods]] 表头：首个非 dependencies.* 且含 modId 的表
+                    mods_tbl = next((kv for h, kv in tables
+                                     if not h.startswith("dependencies")
+                                     and any(k == "modId" for k, _ in kv)), None)
+                if mods_tbl is None:
+                    return ("", eco, [])
+                modid = next((v for k, v in mods_tbl if k == "modId"), "")
+                deps = []
+                for h, kvs in tables:
+                    if not h.startswith("dependencies."):
+                        continue
+                    if not tolerant and h != "dependencies." + modid:
+                        continue
+                    dm = next((v for k, v in kvs if k == "modId"), None)
+                    if dm and dm.lower() not in PLATFORM_DEPS and dm not in deps:
+                        deps.append(dm)
+                return (modid, eco, deps)
+    except Exception:
+        pass
+    return None
+
+
+def main():
+    plan = json.load(open(PLAN_JSON))
+    modset = [m for m in plan.get("modset", []) if m.get("path")]
+    # 配额 manifest sha1 记账面（依赖槽依赖文件名附带 sha1；缺 manifest 时降级为 None）
+    quota_sha1 = {}
+    for cand in ("data/round_v4_01.json", "data/round_v3_01.json"):
+        p = os.path.join(ROOT, cand)
+        if os.path.isfile(p):
+            try:
+                for s in json.load(open(p)).get("slots", []):
+                    if s.get("file") and s.get("sha1"):
+                        quota_sha1[s["file"]] = s["sha1"]
+            except Exception:
+                pass
+            break
+    staged_files = {m["file"] for m in modset}
+    by_mod, stage_files = {}, []
+    for m in modset:
+        r = scan_forge(os.path.join(ROOT, m["path"]))
+        if not r:
+            continue    # 非 forge/neoforge 元数据（bukkit/fabric/远古）不在本解析面
+        _, eco, deps = r
+        for dep in deps:
+            key = dep.lower().replace("_", "-")
+            hit = None
+            for d in POOL_DIRS:
+                if not os.path.isdir(os.path.join(ROOT, d)):
+                    continue
+                for fn in sorted(os.listdir(os.path.join(ROOT, d))):
+                    if not fn.endswith(".jar"):
+                        continue
+                    n = fn.lower()
+                    if not (n.startswith(key + "-") or key + "-" in n):
+                        continue    # 内核 findPoolDependency 文件名前缀探测同构
+                    if fn in staged_files:
+                        continue    # 已在模组集内（同批挂载由内核 BY_MODID 完成）
+                    c = os.path.join(ROOT, d, fn)
+                    cr = scan_forge(c)
+                    if cr and cr[0] == dep and cr[1] == eco:
+                        hit = c     # modId + 生态双实证（内核 buildLoader 精确生态同构）
+                        break
+                if hit:
+                    break
+            if hit:
+                fn = os.path.basename(hit)
+                staged_files.add(fn)
+                rec = dict(dep=dep, file=fn, path=os.path.relpath(hit, ROOT),
+                           eco=eco, sha1=quota_sha1.get(fn))
+                by_mod.setdefault(m["file"], []).append(rec)
+                stage_files.append(dict(file=fn, path=rec["path"], eco=eco, dep=dep,
+                                        sha1=rec["sha1"], **{"for": m["file"]}))
+                print("   dep-resolve: %s -> %s (dep=%s, %s, sha1=%s)"
+                      % (m["file"], fn, dep, eco,
+                         rec["sha1"][:12] if rec["sha1"] else "unverified"))
+            else:
+                print("   WARN dep-unresolved: %s declares %s (%s) — 依赖池无同生态 jar，"
+                      "仅记录（与内核 'not present in batch' 同态，不阻断）"
+                      % (m["file"], dep, eco))
+    json.dump(dict(generatedAt=__import__("datetime").datetime.now()
+                   .astimezone().isoformat(timespec="seconds"),
+                   modsetCount=len(modset), byMod=by_mod, stageFiles=stage_files),
+              open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("   依赖解析: %d jar 扫描, %d 依赖 jar 定位 -> %s" % (len(modset), len(stage_files), OUT))
+
+
+main()
+PY
+then
+  echo "WARN: [0b] 依赖解析失败（继续，依赖并入降级为空集）" >&2
+  printf '{"modsetCount":0,"byMod":{},"stageFiles":[]}' > "$DEPS_JSON"
+fi
+
 if [ "$DRY_RUN" = "1" ]; then
   echo "-- dry-run 模式：不启动任何游戏进程，计划与资产校验完成。"
+  python3 -c "
+import json
+d = json.load(open('$DEPS_JSON'))
+sf = d.get('stageFiles', [])
+print('-- dry-run staging 模拟（R6-11 依赖同批并入）: modset %d + dep jars %d'
+      % (d.get('modsetCount', 0), len(sf)))
+for s in sf:
+    print('   DEP-STAGED(sim) %-46s (for %s, dep=%s, %s, sha1=%s)'
+          % (s['file'], s['for'], s['dep'], s['eco'],
+             (s.get('sha1') or 'unverified')[:12]))
+"
   echo "===== DUAL-END DRY-RUN COMPLETE（资产齐备） ====="
   exit 0
 fi
@@ -267,10 +433,17 @@ sync-chunk-writes=false
 EOF
 
   # 模组集放置（bukkit 家族 -> plugins/，其余 -> mods/；镜像 fetch_round_v8 规则）
-  python3 - "$PLAN_JSON" "$STAGE" <<'PY'
+  # R6-11：[0b] 解析出的 mods.toml 声明依赖（waystones->balm）同批并入 stage/mods
+  # （内核 buildLoader BY_MODID 同批挂载链因此获得候选；依赖槽在配额窗口外是
+  # NCDFE/CNFE net.blay09.mods.balm.api.Balm ×4 的根因）
+  python3 - "$PLAN_JSON" "$STAGE" "$DEPS_JSON" <<'PY'
 import json, os, shutil, sys
 plan = json.load(open(sys.argv[1]))
 stage = sys.argv[2]
+try:
+    stage_deps = json.load(open(sys.argv[3])).get("stageFiles", [])
+except Exception:
+    stage_deps = []
 staged = 0
 for m in plan["modset"]:
     if not m.get("path"):
@@ -278,7 +451,18 @@ for m in plan["modset"]:
     dest = os.path.join(stage, m.get("stageDir", "mods"), m["file"])
     shutil.copyfile(m["path"], dest)   # path 相对 ROOT（脚本 cwd = ROOT）
     staged += 1
-print("modset staged: %d files -> %s/{mods,plugins}" % (staged, stage))
+dep_staged = 0
+for d in stage_deps:
+    if not os.path.isfile(d["path"]):
+        continue
+    # 依赖均为 forge/neoforge 生态（[0b] 解析面），统一落 mods/
+    shutil.copyfile(d["path"], os.path.join(stage, "mods", d["file"]))
+    dep_staged += 1
+print("modset staged: %d files + %d dep jars -> %s/{mods,plugins}"
+      % (staged, dep_staged, stage))
+for d in stage_deps:
+    print("   DEP-STAGED: %s (for %s, dep=%s)"
+          % (d["file"], d["for"], d["dep"]))
 PY
 
   # 官方映射（TranslationEngine；缺失仅降级跨版本转译，非阻塞）
@@ -366,28 +550,42 @@ PY
   if [ "$DONE" = "1" ]; then
     echo "   -- 客户端端（ClientHarness + 真实 client.jar: $CLIENT_JAR）"
     N=0
-    while IFS=$'\t' read -r IDX FILE RELPATH; do
+    while IFS=$'\t' read -r IDX FILE RELPATH MODDEPS; do
       N=$((N+1))
       NN=$(printf "%02d" "$N")
       CDIR="$STAGE/client/$NN"
       mkdir -p "$CDIR"
       echo "$FILE" > "$CDIR/mod.txt"
       MOD_ABS="$ROOT/$RELPATH"
+      # R6-11：mods.toml 声明依赖 jar 作为 ClientHarness extras 传入（舱内
+      # jar URL 装载，依赖类在客户端端同样可见——服务端 stage 同批并入的镜像）
+      DEP_LIST=()
+      if [ -n "${MODDEPS:-}" ] && [ "${MODDEPS:-}" != "-" ]; then
+        IFS=':' read -ra DEP_LIST <<< "$MODDEPS"
+      fi
       # cwd=$CDIR：ClientHarness 把 client-harness-report.json 写到进程 cwd
       # （master_v8 [8/8] 同构：cd "$RDIR/client" 再启动）
       ( cd "$CDIR" && timeout "$TIMEOUT_CLIENT" "$JAVABIN" -Dnexus.side=client \
           -Dnexus.home="$STAGE" -cp "$HARNESS_CP" \
-          nexus.load.ClientHarness "$MOD_ABS" "$CLIENT_JAR_ABS" > harness.out 2>&1 )
+          nexus.load.ClientHarness "$MOD_ABS" "${DEP_LIST[@]}" "$CLIENT_JAR_ABS" > harness.out 2>&1 )
       RC=$?
       echo "$RC" > "$CDIR/exit.code"
       CV=$(grep -o "CLIENT-HARNESS verdict=[A-Z_]*" "$CDIR/harness.out" | head -1 | cut -d= -f2)
       ENVOK=$(grep -c "CLIENT-HARNESS env=client" "$CDIR/harness.out" || true)
-      echo "     [$NN] $FILE -> ${CV:-NO_VERDICT} (exit=$RC env=$ENVOK)"
+      echo "     [$NN] $FILE -> ${CV:-NO_VERDICT} (exit=$RC env=$ENVOK deps=${#DEP_LIST[@]})"
     done < <(python3 -c "
-import json
+import json, os
 plan = json.load(open('$PLAN_JSON'))
+deps = {}
+try:
+    deps = json.load(open('$DEPS_JSON')).get('byMod', {})
+except Exception:
+    pass
 for m in plan['modset']:
-    print('%s\t%s\t%s' % (m['idx'], m['file'], m['path']))
+    ds = deps.get(m['file']) or []
+    print('%s\t%s\t%s\t%s' % (
+        m['idx'], m['file'], m['path'],
+        ':'.join(os.path.abspath(d['path']) for d in ds) or '-'))
 ")
     echo "   客户端端完成: $N mods"
   else

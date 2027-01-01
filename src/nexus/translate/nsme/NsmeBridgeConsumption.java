@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,7 +42,9 @@ import nexus.translate.TranslationEngine;
  *       唯一可解析）→ BridgePlan resolved 且属于可预定义族 → 记入学习集；</li>
  *   <li><b>预定义</b>：后续隔离舱 buildLoader define 时
  *       {@link #predefineInto(TranslationEngine.IsolatedLoaderApi)}——对每个已学习
- *       缺员生成「影子类」（内核桩字节码副本 + 真实签名缺员成员）经
+ *       缺员生成「影子类」（内核桩字节码副本 + 真实签名缺员成员；嵌套类缺员时
+ *       巢完整性要求其原巢 NestHost 宿主 + NestMembers 兄弟一并整巢复制进舱，
+ *       R6-3——否则跨加载器 nestmate 私有访问 IllegalAccessError）经
  *       IsolatedLoaderApi.defineGenerated 注入舱内 generated 缓存
  *       （NxAdapters 模式：NexusClassLoader.loadClass 的 generatedClasses 查询先于
  *       net.minecraftforge.* 父优先委派——影子优先于内核桩，舱内一致）；</li>
@@ -249,7 +254,33 @@ public final class NsmeBridgeConsumption {
                 if (shadow == null) {
                     continue;
                 }
-                bay.defineGenerated(def.ownerInternal, shadow);
+                // R6-3 巢完整性（拓扑序）：影子 owner 为嵌套类时，其原巢（NestHost
+                // 宿主 + 全部 NestMembers 兄弟）的桩字节与影子统一按「直接父类/
+                // 接口先定义」序注入舱。两层原因（R6-3 双实证）：
+                //  a) 巢完整性：影子副本定义在舱，而巢宿主在父链时，跨加载器
+                //     nestmate 私有访问 IllegalAccessError（影子 Builder.define
+                //     → ForgeConfigSpec.putDefault 私有巢成员调用）；整巢同舱定义
+                //     后巢属性在舱内自洽。
+                //  b) 定义序：defineClass 会经舱解析并记账直接父类/接口——若子类
+                //     先定义（NestMembers 属性逆序迭代即触发），其父类经父链记账
+                //     即毒化舱字典，findLoadedClass 守卫使命后父类副本被永久跳过
+                //     （EnumValue 先定义 → 父 ConfigValue 走父加载器 → 副本静默
+                //     跳过 → 巢内私有访问仍破缺）。
+                int nestCopies = defineShadowCluster(def.ownerInternal, shadow, bay);
+                // 装载实证（R6-3）：defineGenerated 的 findLoadedClass 守卫对
+                // 「舱已先载父链副本」静默跳过（防御性边界——生产序 predefine 先于
+                // 任何舱加载，仅异常形态触达）。静默跳过时影子未生效，不得计数：
+                // 经舱解析 owner 并核对定义加载器（定义在先，本查询命中舱内
+                // generated，绝不新增父链记账——R5-3 毒化教训的对偶安全序）。
+                Class<?> defined = Class.forName(
+                        def.ownerInternal.replace('/', '.'), false, bayLoader);
+                if (defined.getClassLoader() != bayLoader) {
+                    NexusLogger.warn("NsmeBridgeConsumption: shadow not effective"
+                            + " for " + def.ownerInternal.replace('/', '.')
+                            + " (bay dictionary already holds parent copy);"
+                            + " not counted");
+                    continue;
+                }
                 installed++;
                 installedNames.add(def.ownerInternal.replace('/', '.')
                         + "+" + def.memberName);
@@ -264,6 +295,164 @@ public final class NsmeBridgeConsumption {
                     + " (learned gaps: " + LEARNED_GAPS + ")");
         }
         return installed;
+    }
+
+    /**
+     * 影子+巢集群拓扑序定义（R6-3 巢完整性修复）：owner 影子与其原巢（宿主 +
+     * 全部 NestMembers 兄弟）按直接父类/接口先定义的顺序注入舱。返回巢副本数
+     * （owner 影子除外；0 = 顶层类无巢 / 宿主字节不可达仅影子）。owner 影子定义
+     * 失败向上抛（predefineInto per-gap catch 兜底）；巢成员单败静默让位。
+     */
+    private static int defineShadowCluster(String ownerInternal, byte[] ownerShadow,
+            TranslationEngine.IsolatedLoaderApi bay) throws Exception {
+        String host = nestHostOf(ownerInternal);
+        if (host == null || host.equals(ownerInternal)) {
+            bay.defineGenerated(ownerInternal, ownerShadow); // 顶层类（Lazy 形态）
+            return 0;
+        }
+        Map<String, byte[]> cluster = new LinkedHashMap<>();
+        byte[] hostBytes = readStub(host);
+        if (hostBytes != null) {
+            cluster.put(host, hostBytes);
+        }
+        for (String member : nestMembersOf(host)) {
+            if (member.equals(ownerInternal)) {
+                continue; // owner 由影子字节（含缺员成员）定义，不覆盖
+            }
+            byte[] memberBytes = readStub(member);
+            if (memberBytes != null) {
+                cluster.put(member, memberBytes);
+            }
+        }
+        cluster.put(ownerInternal, ownerShadow);
+        int copies = 0;
+        for (String name : topologicallyByCluster(cluster)) {
+            if (name.equals(ownerInternal)) {
+                bay.defineGenerated(name, cluster.get(name));
+            } else if (defineNestCopy(bay, name, cluster.get(name))) {
+                copies++;
+            }
+        }
+        if (copies > 0) {
+            NexusLogger.info("NsmeBridgeConsumption: nest cluster copied into bay: "
+                    + copies + " class(es) of nest " + host.replace('/', '.')
+                    + " (nest integrity for " + ownerInternal.replace('/', '.')
+                    + " shadow, superclass-first order)");
+        }
+        return copies;
+    }
+
+    /**
+     * 集群拓扑序：直接父类/接口（在簇内者）先于本类（不动点迭代；环/异常形态
+     * 兜底任意序）。定义序错误会毒化舱字典——defineClass 经舱解析并记账直接
+     * 父类/接口（R6-3 实证，见 predefineInto 注释 b）。
+     */
+    private static List<String> topologicallyByCluster(Map<String, byte[]> cluster) {
+        List<String> order = new ArrayList<>(cluster.size());
+        Set<String> defined = new HashSet<>();
+        boolean progress = true;
+        while (order.size() < cluster.size() && progress) {
+            progress = false;
+            for (Map.Entry<String, byte[]> entry : cluster.entrySet()) {
+                if (defined.contains(entry.getKey())) {
+                    continue;
+                }
+                String sup = superNameOf(entry.getValue());
+                if (sup != null && cluster.containsKey(sup) && !defined.contains(sup)) {
+                    continue;
+                }
+                boolean interfacesReady = true;
+                for (String iface : interfaceNamesOf(entry.getValue())) {
+                    if (cluster.containsKey(iface) && !defined.contains(iface)) {
+                        interfacesReady = false;
+                        break;
+                    }
+                }
+                if (interfacesReady) {
+                    order.add(entry.getKey());
+                    defined.add(entry.getKey());
+                    progress = true;
+                }
+            }
+        }
+        for (String name : cluster.keySet()) {
+            if (!defined.contains(name)) {
+                order.add(name); // 环/不可解析形态兜底（类文件不可能环，防御性）
+            }
+        }
+        return order;
+    }
+
+    private static String superNameOf(byte[] bytes) {
+        try {
+            return new ClassReader(bytes).getSuperName();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 单巢成员副本定义（字节原样；已定义/失败均静默让位——防御性）。 */
+    private static boolean defineNestCopy(TranslationEngine.IsolatedLoaderApi bay,
+            String internalName, byte[] bytes) {
+        try {
+            if (bytes == null) {
+                return false;
+            }
+            bay.defineGenerated(internalName, bytes);
+            return true;
+        } catch (Throwable perMember) {
+            NexusLogger.warn("NsmeBridgeConsumption: nest copy failed for "
+                    + internalName + ": " + perMember);
+            return false;
+        }
+    }
+
+    private static List<String> interfaceNamesOf(byte[] bytes) {
+        try {
+            return Arrays.asList(new ClassReader(bytes).getInterfaces());
+        } catch (Throwable t) {
+            return Collections.emptyList();
+        }
+    }
+
+    /** 巢宿主（NestHost 属性；无属性返回 null——顶层类/无巢）。 */
+    private static String nestHostOf(String internalName) {
+        byte[] bytes = readStub(internalName);
+        if (bytes == null) {
+            return null;
+        }
+        try {
+            String[] host = {null};
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public void visitNestHost(String nestHost) {
+                    host[0] = nestHost;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+            return host[0];
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** 巢成员清单（宿主的 NestMembers 属性；无属性返回空）。 */
+    private static List<String> nestMembersOf(String hostInternal) {
+        byte[] bytes = readStub(hostInternal);
+        if (bytes == null) {
+            return new ArrayList<>();
+        }
+        List<String> members = new ArrayList<>();
+        try {
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public void visitNestMember(String nestMember) {
+                    members.add(nestMember);
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+        } catch (Throwable t) {
+            // 宿主无 NestMembers（防御性）：仅复制宿主自身
+        }
+        return members;
     }
 
     /**
@@ -332,6 +521,17 @@ public final class NsmeBridgeConsumption {
                     + " (no fabricated container)");
             return null;
         }
+        // R6-3 重复成员守卫：桩字节已含同签名成员（真成员落地/desc 对齐形态）时
+        // 拒绝注入桥成员——否则副本出现同名同描述符双方法，defineClass 时
+        // ClassFormatError（R6-3 实证：真桩 Lazy/Builder 字节生成影子 of/configure
+        // 计数=2）。此形态由 memberResolvable 真类优先 gate 常规拦截，本守卫为其
+        // desc 漂移/竞态下的纵深防线。返回 null = 拒装（拒装优于坏装）。
+        if (stubHasMember(stubBytes, def)) {
+            NexusLogger.warn("NsmeBridgeConsumption: stub bytes already contain "
+                    + def.ownerInternal.replace('/', '.') + "." + def.memberName
+                    + def.memberDesc + "; shadow refused (duplicate member guard)");
+            return null;
+        }
         boolean[] sawNoArgCtor = {false};
         ClassReader reader = new ClassReader(stubBytes);
         ClassWriter writer = new ClassWriter(reader, ClassWriter.COMPUTE_MAXS);
@@ -368,6 +568,26 @@ public final class NsmeBridgeConsumption {
                     stubDomainLoader());
             return true;
         } catch (Throwable unreachable) {
+            return false;
+        }
+    }
+
+    /** 桩字节是否已含缺员成员（name + desc 精确；SKIP_CODE 扫描）。 */
+    private static boolean stubHasMember(byte[] stubBytes, GapDef def) {
+        try {
+            boolean[] found = {false};
+            new ClassReader(stubBytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    if (def.memberName.equals(name) && def.memberDesc.equals(desc)) {
+                        found[0] = true;
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+            return found[0];
+        } catch (Throwable t) {
             return false;
         }
     }
@@ -482,13 +702,22 @@ public final class NsmeBridgeConsumption {
         GapDef lazyDef = GAP_DEFS.get("forge-lazy-of");
         byte[] lazyStub = readStub(lazyDef.ownerInternal);
         if (lazyStub != null) {
-            byte[] shadow = generateShadow(lazyDef, lazyStub,
-                    NsmeBridgeConsumption.class.getClassLoader());
-            generationOk = shadow != null && shadow.length > lazyStub.length
-                    && new ClassReader(shadow).getClassName()
-                            .equals(lazyDef.ownerInternal);
-            generationNote = generationOk ? "exercised (real Lazy stub shadow)"
-                    : "failed (shadow generation)";
+            if (stubHasMember(lazyStub, lazyDef)) {
+                // R6-3 重复成员守卫命中（真桩已含 of——R6-2 后常态）：拒装即正确行为。
+                generationOk = generateShadow(lazyDef, lazyStub,
+                        NsmeBridgeConsumption.class.getClassLoader()) == null;
+                generationNote = generationOk
+                        ? "exercised (duplicate-member guard: stub already has of)"
+                        : "failed (guard should refuse stub with real member)";
+            } else {
+                byte[] shadow = generateShadow(lazyDef, lazyStub,
+                        NsmeBridgeConsumption.class.getClassLoader());
+                generationOk = shadow != null && shadow.length > lazyStub.length
+                        && new ClassReader(shadow).getClassName()
+                                .equals(lazyDef.ownerInternal);
+                generationNote = generationOk ? "exercised (gap-form Lazy stub shadow)"
+                        : "failed (shadow generation)";
+            }
         }
         return "NsmeBridgeConsumption self-test: " + (dispatchOk && registered
                 && generationOk ? "PASS" : "FAIL") + " (dispatch=" + dispatchOk

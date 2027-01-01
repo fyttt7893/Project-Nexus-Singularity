@@ -67,6 +67,16 @@ import nexus.core.NexusLogger;
  *     旧守卫整类丢弃是 R3-5 的 114 条 RESOLVER_FORM_MISS 根因；
  *   - resolveMethod ⑤ 级回退 resolveRecordAccessor：方法行缺失/build 期宿主
  *     未解的残余形态按组件 mojmap 名查宿主 record accessor（Java record 语义）。
+ * R6-5（mcp_config 1.20.4 补拉，dispatch_plan R6-6）：
+ *   - 数据源版本登记：tsrg 面扩至 1.20.4（scripts/fetch_srg_1204.sh 落
+ *     data/mappings/mcp_config_1.20.4.zip，1.20.4-20231207.112700，内层
+ *     config/joined.tsrg 224,400 行：m_ 50,945 / f_ 字段 32,991 / f_ accessor
+ *     方法行 1,625）——findTsrg 命名约定 mcp_config_<ver>.zip 自动命中，
+ *     加载逻辑零改动（本版仅此登记注释）。
+ *   - create @1.20.4 NSFE 槽实证（f_256750_ = CreativeModeTabs.SEARCH）：
+ *     1.20.4 tsrg 行 73480（owner clf = C_243506_，field g），1.20.1 对照行
+ *     66056（owner ceg，同 id 256750 跨版稳定）；1.20.4→1.20.4 与 1.20.1→1.20.4
+ *     链实测 f_256750_ → 宿主 obf 'g'（/home/z/r6a5_selftest，8 checks PASS）。
  */
 
 public final class ForgeSrgRemapper {
@@ -105,6 +115,15 @@ public final class ForgeSrgRemapper {
      * 行逆译，build 期入表，与宿主可解析性无关）。Java record 语义：组件名即
      * accessor 方法名——mod 字节码以组件 id（f_ 前缀）调 accessor 时的回退解析源。 */
     final Map<String, String> srgFieldToMojmap = new HashMap<>();
+    /** R6-6：srg 方法名 -> mojmap 方法名（tsrg 方法行逆译，build 期入表，与宿主
+     * 可解析性无关——跨版两段链方法侧回退解析源；record accessor 的 f_ 形
+     * 方法行（R4-3 放行）同入此表）。 */
+    final Map<String, String> srgMethodToMojmap = new HashMap<>();
+    /** R6-6：build 期回填的映射目录（跨版桥静态登记的数据源定位）。 */
+    private volatile Path bridgeMappingsDir;
+    /** R6-6：mod 版 ProGuard 回填（两段链的 desc/owner mojmap 翻译源——mod 版
+     * obf 形态：R1-6 实证的语料 desc 内嵌 obf 名噪声形态）。 */
+    private volatile ProguardMappings modMappingsRef;
     /** R1-6：mod 命名空间类(internal /) -> mojmap internal（/）——mojmap 回退
      * 阶段的 owner/desc 翻译源（TSRG1: SRG 类名->mojmap；TSRG2: 恒等）。 */
     public final Map<String, String> modClassToMojmap = new HashMap<>();
@@ -256,6 +275,8 @@ public final class ForgeSrgRemapper {
         // R1-6：运行时回退阶段数据源回填（mojmap 阶段 + 时代标记）。
         out.tsrg2Era = tsrg2;
         out.hostMappingsRef = hostMappings;
+        out.bridgeMappingsDir = modTsrg.toAbsolutePath().getParent();
+        out.modMappingsRef = modMappings;
         // ---- 成员链逆索引：(mojmapOwner, obfMember, mojmapDesc) -> mojmapName ----
         Map<String, String> modMemberReverse = new HashMap<>(modMappings.memberToObf.size() + 16);
         for (Map.Entry<String, String> e : modMappings.memberToObf.entrySet()) {
@@ -354,6 +375,11 @@ public final class ForgeSrgRemapper {
                         String argsOnlyMojmap = argsOnly(mojmapDesc);
                         String mojmapName = modMemberReverse.get(
                                 curMojmapOwner + "/" + first + argsOnlyMojmap);
+                        // R6-6：方法侧 srg->mojmap 名表（跨版两段链回退源；与宿主
+                        // 可解析性无关——hostMember miss 的行同样入表）。
+                        if (mojmapName != null) {
+                            out.srgMethodToMojmap.putIfAbsent(srgName, mojmapName);
+                        }
                         String hostMember = null;
                         if (mojmapName != null) {
                             hostMember = hostMappings.memberToObf.get(ProguardMappings.memberKey(
@@ -610,7 +636,10 @@ public final class ForgeSrgRemapper {
      *    mod 字节码中已是 mojmap 形态的成员名）
      * ⑤ R4-3 L4 record-accessor 桥：f_ 形方法名 + tsrg 字段行（组件）命中时按
      *    组件 mojmap 名查宿主 record accessor（Java record 语义：组件名即
-     *    accessor 名）——覆盖方法行缺失/build 期宿主未解的残余形态 */
+     *    accessor 名）——覆盖方法行缺失/build 期宿主未解的残余形态
+     * ⑥ R6-6 跨版两段链（尾部）：srg id ->（1.20.1 tsrg 逆译）mojmap 名
+     *    ->（宿主 ProGuard）obf——覆盖本链 tsrg 代际外的 id（无 tsrg 版本的
+     *    残余 SRG 形态）与 build 期宿主键 miss 的重试 */
     public String resolveMethod(String owner, String name, String desc) {
         try {
             String d = desc == null ? "" : desc;
@@ -628,6 +657,10 @@ public final class ForgeSrgRemapper {
                 mapped = resolveRecordAccessor(owner, name, d);
             }
             if (mapped == null && isSrgMemberName(name)) {
+                // R6-6：跨版两段链（回退链尾部——直连键/⑤ 级未及的残余 SRG 形态）
+                mapped = resolveViaCrossVersionMethod(owner, name, d);
+            }
+            if (mapped == null && isSrgMemberName(name)) {
                 recordMiss("method", owner, name, desc);
             }
             return mapped;
@@ -638,7 +671,8 @@ public final class ForgeSrgRemapper {
         }
     }
 
-    /** R1-6 运行时字段名解析全链（语义同 resolveMethod）。 */
+    /** R1-6 运行时字段名解析全链（语义同 resolveMethod：①-④ 后接 R6-6 跨版
+     * 两段链尾部）。 */
     public String resolveField(String owner, String name, String desc) {
         try {
             String d = desc == null ? "" : desc;
@@ -651,6 +685,10 @@ public final class ForgeSrgRemapper {
             }
             if (mapped == null) {
                 mapped = resolveViaMojmapField(owner, name);
+            }
+            if (mapped == null && isSrgMemberName(name)) {
+                // R6-6：跨版两段链（回退链尾部）
+                mapped = resolveViaCrossVersionField(owner, name);
             }
             if (mapped == null && isSrgMemberName(name)) {
                 recordMiss("field", owner, name, desc);
@@ -735,6 +773,325 @@ public final class ForgeSrgRemapper {
         }
         return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
                 mojmapOwner.replace('/', '.'), name, ""));
+    }
+
+    // ==================== R6-6：跨版 SRG 两段链（dispatch_plan R6-7） ====================
+    //
+    // 场景：SRG 数据源按版本登记（mcp_config_<ver>.zip），但快照版（24w06a 等）
+    // 永无 MCPConfig——无 tsrg 的版本上 SRG id 无法经产线直连链解析。然而 SRG
+    // id 体系跨版稳定（MCP 指派、不复用），同 id 在任意 tsrg 代际逆译出的 mojmap
+    // 名一致（勘验：f_256750_ = CreativeModeTabs.SEARCH / m_137492_ =
+    // Util.makeDescriptionId——1.20.1 tsrg 逆译与 24w06a server 映射的 mojmap
+    // 名逐字相同，24w06a_server_mappings.txt 58351/628 行）。故走两段链：
+    //   SRG id --(1.20.1 tsrg + 1.20.1 client ProGuard 逆译)--> mojmap 名
+    //         --(宿主 ProGuard memberToObf)--> obf(宿主)
+    // 挂载位：resolveMethod/resolveField 回退链尾部（⑥ 级）——直连键命中的成员
+    // 零参与（优先级不变）；两段链数据源链 = 本链自身表（tsrg 在位时）或静态
+    // 跨版桥（1.20.1 tsrg 锚定，按 mappings 目录懒构建缓存，无链场景可独立解析）。
+
+    /** R6-6：resolveMethod 回退链尾部——本链两段链 → 跨版桥链。绝不抛异常。 */
+    private String resolveViaCrossVersionMethod(String owner, String name, String desc) {
+        try {
+            String mapped = twoStageMethod(owner, name, desc, this);
+            if (mapped == null) {
+                ForgeSrgRemapper bridge = crossVersionBridge();
+                if (bridge != null && bridge != this) {
+                    mapped = twoStageMethod(owner, name, desc, bridge);
+                }
+            }
+            return mapped;
+        } catch (Throwable t) {
+            return null; // 回退链绝不抛（R1-6 容错语义）
+        }
+    }
+
+    /** R6-6：resolveField 回退链尾部（语义同 resolveViaCrossVersionMethod）。 */
+    private String resolveViaCrossVersionField(String owner, String name) {
+        try {
+            String mapped = twoStageField(owner, name, this);
+            if (mapped == null) {
+                ForgeSrgRemapper bridge = crossVersionBridge();
+                if (bridge != null && bridge != this) {
+                    mapped = twoStageField(owner, name, bridge);
+                }
+            }
+            return mapped;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** R6-6：两段链方法侧（src = 数据源链——本链或跨版桥链）。SRG id（m_/func_，
+     * 含 record accessor 的 f_ 形）→ mojmap 名 → 宿主 obf。desc 缺失时仅 f_ 形
+     * accessor 的字段名兜底可命中（方法表按 args 键，无 desc 不解析——防跨重载
+     * 误配）。owner/desc 各取双候选形态（宿主 obf 优先 / mod 版 obf 优先——
+     * 全链一致命名空间翻译，候选间均为精确键查找，错候选只 miss 不错配）。 */
+    private String twoStageMethod(String owner, String name, String desc,
+            ForgeSrgRemapper src) {
+        if (src.hostMappingsRef == null || owner == null) {
+            return null;
+        }
+        String mojmapName = src.srgMethodToMojmap.get(name);
+        boolean accessorForm = name.startsWith("f_") || name.startsWith("field_");
+        if (mojmapName == null && accessorForm) {
+            // record accessor：组件 id 的方法行缺失时以字段组件名充任（Java record 语义）
+            mojmapName = src.srgFieldToMojmap.get(name);
+        }
+        if (mojmapName == null) {
+            return null;
+        }
+        for (String mojmapOwner : src.ownerCandidates(owner)) {
+            String ownerDot = mojmapOwner.replace('/', '.');
+            if (desc != null) {
+                String a1 = argsOnly(src.descToMojmap(desc, false)); // 宿主 obf 优先
+                String hostObf = src.hostMappingsRef.memberToObf.get(
+                        ProguardMappings.memberKey(ownerDot, mojmapName, a1));
+                if (hostObf != null) {
+                    return hostObf;
+                }
+                String a2 = argsOnly(src.descToMojmap(desc, true)); // mod 版 obf 优先
+                if (!a2.equals(a1)) {
+                    hostObf = src.hostMappingsRef.memberToObf.get(
+                            ProguardMappings.memberKey(ownerDot, mojmapName, a2));
+                    if (hostObf != null) {
+                        return hostObf;
+                    }
+                }
+            }
+            if (accessorForm) {
+                // 末级兜底：宿主 record 字段 obf 名即 accessor 方法名（R4-3 ② 同型）
+                String hostObf = src.hostMappingsRef.memberToObf.get(
+                        ProguardMappings.memberKey(ownerDot, mojmapName, ""));
+                if (hostObf != null) {
+                    return hostObf;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** R6-6：两段链字段侧（owner 双候选，同 twoStageMethod）。 */
+    private String twoStageField(String owner, String name, ForgeSrgRemapper src) {
+        if (src.hostMappingsRef == null || owner == null) {
+            return null;
+        }
+        String mojmapName = src.srgFieldToMojmap.get(name);
+        if (mojmapName == null) {
+            // 同 id 的 accessor 方法行兜底（组件 id 双行登记，R4-3）
+            mojmapName = src.srgMethodToMojmap.get(name);
+        }
+        if (mojmapName == null) {
+            return null;
+        }
+        for (String mojmapOwner : src.ownerCandidates(owner)) {
+            String hostObf = src.hostMappingsRef.memberToObf.get(
+                    ProguardMappings.memberKey(mojmapOwner.replace('/', '.'),
+                            mojmapName, ""));
+            if (hostObf != null) {
+                return hostObf;
+            }
+        }
+        return null;
+    }
+
+    /** R6-6：owner 的 mojmap 候选形态（序：① 本链 mod 命名空间表——TSRG2=mojmap
+     * 恒等/TSRG1=SRG 类名，确定性命中；② 宿主 obf 表（二遍扫描残留的宿主 obf
+     * owner 形态）；③ mod 版 obf 表（语料噪声形态）；④ mojmap 直通（快照代
+     * mod 的类引用即 mojmap——NeoForm 运行时））。 */
+    private java.util.List<String> ownerCandidates(String owner) {
+        java.util.List<String> out = new java.util.ArrayList<>(3);
+        String viaModNs = modClassToMojmap.get(owner);
+        if (viaModNs != null) {
+            out.add(viaModNs);
+        }
+        if (hostMappingsRef != null) {
+            String viaHost = hostMappingsRef.obfToClass.get(owner);
+            if (viaHost != null) {
+                addCandidate(out, viaHost.replace('/', '.'));
+            }
+        }
+        if (modMappingsRef != null) {
+            String viaModObf = modMappingsRef.obfToClass.get(owner);
+            if (viaModObf != null) {
+                addCandidate(out, viaModObf);
+            }
+        }
+        if (out.isEmpty() && owner.startsWith("net/minecraft/")) {
+            out.add(owner);
+        }
+        return out;
+    }
+
+    /** 候选去重入表（点号形态统一）。 */
+    private static void addCandidate(java.util.List<String> out, String mojmapDots) {
+        if (mojmapDots == null || out.contains(mojmapDots)) {
+            return;
+        }
+        out.add(mojmapDots);
+    }
+
+    /** R6-6：desc 整体的 mojmap 形态翻译（全链单一命名空间优先序——不逐名混序，
+     * 防跨命名空间拼出实不存在的中问形态；未映射 L 名保留原名——java/lang 等
+     * 两侧同名，安全）。modObfFirst：mod 版 obf 表先于宿主 obf 表（两候选各译
+     * 一遍，由 twoStage* 逐候选精确键查找）。 */
+    private String descToMojmap(String desc, boolean modObfFirst) {
+        if (desc == null || desc.indexOf('L') < 0) {
+            return desc;
+        }
+        StringBuilder sb = new StringBuilder(desc.length());
+        for (int i = 0; i < desc.length();) {
+            char ch = desc.charAt(i);
+            if (ch == 'L') {
+                int end = desc.indexOf(';', i);
+                if (end < 0) {
+                    return desc;
+                }
+                String internal = desc.substring(i + 1, end);
+                String mojmap = modClassToMojmap.get(internal);
+                if (mojmap == null) {
+                    String obf = null;
+                    if (modObfFirst) {
+                        obf = modMappingsRef != null
+                                ? modMappingsRef.obfToClass.get(internal) : null;
+                        if (obf == null && hostMappingsRef != null) {
+                            obf = hostMappingsRef.obfToClass.get(internal);
+                        }
+                    } else if (hostMappingsRef != null) {
+                        obf = hostMappingsRef.obfToClass.get(internal);
+                        if (obf == null && modMappingsRef != null) {
+                            obf = modMappingsRef.obfToClass.get(internal);
+                        }
+                    }
+                    mojmap = obf != null ? obf : internal;
+                }
+                sb.append('L').append(mojmap.replace('.', '/')).append(';');
+                i = end + 1;
+            } else {
+                sb.append(ch);
+                i++;
+            }
+        }
+        return sb.toString();
+    }
+
+    /** R6-6：跨版桥缓存（key = mappings 目录 + 宿主 ProGuard 身份）。 */
+    private static final java.util.Map<String, ForgeSrgRemapper> CROSS_BRIDGES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    /** R6-6：桥数据源缺失/构建失败的防重复告警（同 key 只试一次）。 */
+    private static final java.util.Set<String> CROSS_BRIDGE_FAILED =
+            java.util.Collections.newSetFromMap(
+                    new java.util.concurrent.ConcurrentHashMap<>());
+
+    /** R6-6：跨版桥数据源定位。优先 1.20.1（SRG id→mojmap 名锚定版；可经
+     * -Dnexus.srgBridgeVersion 覆盖），缺则取目录内字典序最新的 mcp_config_<ver>.zip；
+     * 且要求配对的 <ver>_client_mappings.txt 在位（tsrg 与 ProGuard 必须同版——
+     * obf 名逐版不同，跨版配对会使阶段一逆译全 miss）。返回 [tsrg, proguard]
+     * 或 null。 */
+    static Path[] locateBridgeSources(Path mappingsDir) {
+        try {
+            if (mappingsDir == null || !Files.isDirectory(mappingsDir)) {
+                return null;
+            }
+            java.util.TreeSet<String> versions = new java.util.TreeSet<>();
+            try (java.util.stream.Stream<Path> s = Files.list(mappingsDir)) {
+                for (Path p : (Iterable<Path>) s::iterator) {
+                    String fn = p.getFileName().toString();
+                    if (fn.startsWith("mcp_config_") && fn.endsWith(".zip")) {
+                        versions.add(fn.substring("mcp_config_".length(),
+                                fn.length() - ".zip".length()));
+                    }
+                }
+            }
+            if (versions.isEmpty()) {
+                return null;
+            }
+            java.util.List<String> ordered = new java.util.ArrayList<>(versions);
+            java.util.Collections.reverse(ordered); // 新 → 旧（字典序）
+            String pinned = System.getProperty("nexus.srgBridgeVersion", "1.20.1");
+            ordered.remove(pinned);
+            ordered.add(0, pinned); // 锚定版优先（任务规格：1.20.1 tsrg）
+            for (String v : ordered) {
+                Path tsrg = mappingsDir.resolve("mcp_config_" + v + ".zip");
+                Path proguard = mappingsDir.resolve(v + "_client_mappings.txt");
+                if (Files.isRegularFile(tsrg) && Files.isRegularFile(proguard)) {
+                    return new Path[] {tsrg, proguard};
+                }
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** R6-6：跨版桥链（(mappingsDir, 宿主 ProGuard) 懒构建缓存；数据源缺失返回
+     * null）。桥链 = 完整 ForgeSrgRemapper（1.20.1 tsrg + 1.20.1 client ProGuard
+     * + 宿主 ProGuard；同输入组合与产线 1.20.1 链共享 CHAIN_CACHE 实例）——
+     * 两段链只消费其 srg*ToMojmap 名表 + 宿主表，不依赖桥链直连键。 */
+    public static ForgeSrgRemapper crossVersionBridge(Path mappingsDir,
+            ProguardMappings hostMappings) {
+        if (mappingsDir == null || hostMappings == null) {
+            return null;
+        }
+        String key = mappingsDir.toAbsolutePath() + "@"
+                + System.identityHashCode(hostMappings);
+        ForgeSrgRemapper hit = CROSS_BRIDGES.get(key);
+        if (hit != null) {
+            return hit;
+        }
+        if (CROSS_BRIDGE_FAILED.contains(key)) {
+            return null;
+        }
+        try {
+            Path[] src = locateBridgeSources(mappingsDir);
+            if (src == null) {
+                CROSS_BRIDGE_FAILED.add(key);
+                NexusLogger.warn("ForgeSrgRemapper: cross-version SRG bridge UNAVAILABLE"
+                        + " (no paired mcp_config_<ver>.zip + <ver>_client_mappings.txt in "
+                        + mappingsDir + ")");
+                return null;
+            }
+            ForgeSrgRemapper bridge = build(src[0],
+                    ProguardMappings.loadCached(src[1]), hostMappings);
+            CROSS_BRIDGES.put(key, bridge);
+            NexusLogger.info("ForgeSrgRemapper: cross-version SRG bridge armed"
+                    + " (tsrg=" + src[0].getFileName() + " proguard=" + src[1].getFileName()
+                    + " -> host obf)");
+            return bridge;
+        } catch (Throwable t) {
+            CROSS_BRIDGE_FAILED.add(key);
+            NexusLogger.warn("ForgeSrgRemapper: cross-version SRG bridge build failed"
+                    + " (" + t + ")");
+            return null;
+        }
+    }
+
+    /** R6-6：本链的跨版桥（build 期回填的 mappings 目录 + 本链宿主 ProGuard）。 */
+    private ForgeSrgRemapper crossVersionBridge() {
+        return crossVersionBridge(bridgeMappingsDir, hostMappingsRef);
+    }
+
+    /** R6-6：无链场景的独立解析面（伪场景/后续挂载面消费）：SRG id 两段链解析为
+     * 宿主 obf 名。methodForm=false 为字段语义；返回 null = 未解析（不抛异常）。
+     * 伪场景验证靶（宿主=24w06a，grep 交叉核对）：
+     *   f_256750_（owner mojmap CreativeModeTabs / obf cou）→ 'g'（SEARCH）
+     *   m_137492_（owner mojmap Util / obf ac，desc 双形态）→ 'a'（makeDescriptionId） */
+    public static String resolveSrgCrossVersion(Path mappingsDir,
+            ProguardMappings hostMappings, String owner, String name,
+            String desc, boolean methodForm) {
+        if (name == null || !isSrgMemberName(name)) {
+            return null;
+        }
+        ForgeSrgRemapper bridge = crossVersionBridge(mappingsDir, hostMappings);
+        if (bridge == null) {
+            return null;
+        }
+        try {
+            return methodForm
+                    ? bridge.twoStageMethod(owner, name, desc, bridge)
+                    : bridge.twoStageField(owner, name, bridge);
+        } catch (Throwable t) {
+            return null;
+        }
     }
 
     /** desc 内部类名自 mod 命名空间译为 mojmap（Lnet/minecraft/...; 内部名替换；

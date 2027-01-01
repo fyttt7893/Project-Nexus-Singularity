@@ -21,7 +21,6 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.permissions.Permissible;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
@@ -35,8 +34,12 @@ import org.bukkit.util.Vector;
  * 饱和/等级/火刻/冻刻 set-get 真往返）、真玩家背包/末影箱实例（槽位真存储）、
  * 药水族（聚合添加/查询/移除经 LivingEntity 侧真实现覆盖）、视线/目标方块（ABSENT
  * 语义）、spigot() 扩展门面（bungeecord 组件消息面）。
+ *
+ * R6-12 继承链归一：真实 API 形态 Player extends HumanEntity（HumanEntity extends
+ * LivingEntity, AnimalTamer, InventoryHolder；Entity 经 LivingEntity 传递继承）。
+ * hasPermission 等权限面单点声明归 Permissible 链（本接口 extends CommandSender）。
  */
-public interface Player extends CommandSender, Entity {
+public interface Player extends HumanEntity, CommandSender {
 
     String getDisplayName();
 

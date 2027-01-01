@@ -1,6 +1,6 @@
-[2027-01-01 13:58:20.195Z] [RESULT] [NexusLoader] F10-PROTOCOL-SPOOFING armed: status responses will present version name="1.16.5" protocol=<client-proto> (MOTD/players/favicon passthrough untouched)
+[2027-01-01 14:39:24.560Z] [RESULT] [NexusLoader] F10-PROTOCOL-SPOOFING armed: status responses will present version name="1.16.5" protocol=<client-proto> (MOTD/players/favicon passthrough untouched)
 [F10] spoofing gateway 127.0.0.1:25564 -> 127.0.0.1:25565 (client expects 1.16.5 / proto 753)
 [F10] SPOOF-GATEWAY ONLINE
 [F10] handshake translated protocol 753 -> 767 (nextState=1)
-[2027-01-01 13:58:23.264Z] [RESULT] [NexusLoader] F10-STATUS-SPOOFED real=1.21.1/767 -> presented=1.16.5/753 (117B JSON, rest passthrough)
+[2027-01-01 14:39:27.629Z] [RESULT] [NexusLoader] F10-STATUS-SPOOFED real=1.21.1/767 -> presented=1.16.5/753 (117B JSON, rest passthrough)
 [F10] session ended: EOFException: null

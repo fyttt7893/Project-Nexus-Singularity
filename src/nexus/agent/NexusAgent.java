@@ -98,8 +98,12 @@ public final class NexusAgent {
     /**
      * 最小 hooks jar 上 bootstrap（幂等语义由 JVM 保证：重复追加同一资源无副作用）。
      * 白名单：NexusHooks + SideDetector（含嵌套）+ NexusLogger（含嵌套）+
-     * ModArtifact（含嵌套）+ nexus/obf/dedicatedserver.properties——全部 JDK-only
-     * （R5-1 实验端到端验证的类单）。
+     * nexus/obf/dedicatedserver.properties——全部 JDK-only 且注入代码执行路径可达
+     * （R6-13 复盘：v1 白名单含 ModArtifact，其 Builder 初始化引用 nexus/core/Ecosystem
+     * ——bootstrap 副本解析不到 → 混沌 73 mod 场景 ModScanner 触发 ModArtifact 装载
+     * 时 NCDFE 中断 boot（R01/R02 全灭实证）。ModArtifact 现由内核加载器自副本解析，
+     * Ecosystem 随内核链可见；SideDetector 对 ModArtifact 的引用仅 filterForEnv
+     * 非注入路径，懒解析永不触发）。
      */
     private static void appendBootstrapHooks(Path selfJar, Instrumentation inst) {
         try {
@@ -109,7 +113,6 @@ public final class NexusAgent {
                     "nexus/hooks/.+\\.class"
                     + "|nexus/load/SideDetector(\\$.+)?\\.class"
                     + "|nexus/core/NexusLogger(\\$.+)?\\.class"
-                    + "|nexus/core/ModArtifact(\\$.+)?\\.class"
                     + "|nexus/obf/dedicatedserver\\.properties");
             int entries = 0;
             try (java.util.jar.JarFile src = new java.util.jar.JarFile(selfJar.toFile());

@@ -20,4 +20,38 @@ public class ItemPredicate {
         BehaviorProbe.record("net.minecraft.advancements.critereon.ItemPredicate.test", "test(net.minecraft.world.item.ItemStack)");
         return false;
     }
+
+    /**
+     * V9.6 R6-9（SA-6.9，dispatch_plan R6-10）：跨命名空间类形桥 —— mod 真实调用面
+     * （Mekanism-1.20.1 Mekanism.class 常量池 #1281，
+     * invokestatic net/minecraft/advancements/critereon/ItemPredicate.register
+     * :(Lnet/minecraft/resources/ResourceLocation;Ljava/util/function/Function;)V，
+     * commonSetup 两处：FullCanteenItemPredicate + MaxedModuleContainerItemPredicate）。
+     *
+     * 形态判定（按引用证据定形，class 不改 interface）：
+     *  - mod 侧父链 CustomItemPredicate extends ItemPredicate（supers 位，javap 实证）
+     *    → 桩必须保持 class（interface 化将抛 ICCE "has interface as super class"）；
+     *  - 宿主侧 1.20.4 `ca` / 24w06a `cc` / 1.21.1 `cs` 均
+     *    `public final class ... extends java.lang.Record`（javap 实证）→ final record
+     *    不可被 mod 父链继承（FinalSuperclassBreaker 降级为 Object 后 lambda
+     *    `lambda$commonSetup$4(JsonObject)Lca/Lcc;` areturn 断言 VE）；
+     *    本桩 = mod 父链的 Object 容忍形态（非 final class，承载 extends + 全调用面），
+     *    供引擎侧（NamespaceRemapper 对宿主 final 化类重定向到 bay 桩形态）消费。
+     *  - 1.20.1 Proguard 映射 ItemPredicate 无 register 成员（Forge 补丁成员），
+     *    桩缺员则 bay 面 NSME；此处按调用面精确补齐。
+     */
+    public static void register(net.minecraft.resources.ResourceLocation p0, java.util.function.Function p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemPredicate.register",
+                "register(net.minecraft.resources.ResourceLocation,java.util.function.Function)");
+    }
+
+    /**
+     * V9.6 R6-9：Object 容忍重载（R2-5 newEventChannel 同型）——调用方 desc 经宿主
+     * 命名空间翻译（ResourceLocation -> obf 类）后与 mojmap 桩签名错配的 NSME 面；
+     * 第一参数 Object 动态接收任意命名空间 ResourceLocation 实例。绝不错配、绝不抛错。
+     */
+    public static void register(Object p0, java.util.function.Function p1) {
+        BehaviorProbe.record("net.minecraft.advancements.critereon.ItemPredicate.register",
+                "register(java.lang.Object,java.util.function.Function)");
+    }
 }

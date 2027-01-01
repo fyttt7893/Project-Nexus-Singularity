@@ -343,7 +343,7 @@ public final class Bukkit {
                         "forward failed: " + t.getClass().getSimpleName());
             }
         }
-        return new org.bukkit.OfflinePlayer();
+        return null;
     }
 
     public static org.bukkit.OfflinePlayer getOfflinePlayer(String name) {
@@ -351,7 +351,8 @@ public final class Bukkit {
         if (name == null) {
             throw new IllegalArgumentException("Name cannot be null");
         }
-        return new org.bukkit.OfflinePlayer();
+        // 查找语义：隔离桩无玩家档案注册表，未命中返 null（R6-12，OfflinePlayer 已接口化）
+        return null;
     }
 
     public static org.bukkit.entity.Entity getEntity(java.util.UUID uuid) {

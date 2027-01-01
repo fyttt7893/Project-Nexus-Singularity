@@ -1,0 +1,18 @@
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusLoader] nexus-verifier mod not loaded: translation check unavailable
+------------------------------------------------------------
+>>> nexus diag
+Incorrect argument for commandnexus diag<--[HERE]
+------------------------------------------------------------
+>>> chunky
+Unknown or incomplete command, see below for errorchunky<--[HERE]
+------------------------------------------------------------
+>>> luckperms
+Unknown or incomplete command, see below for errorluckperms<--[HERE]
+------------------------------------------------------------
+>>> serverredirect
+Unknown or incomplete command, see below for errorserverredirect<--[HERE]
+------------------------------------------------------------

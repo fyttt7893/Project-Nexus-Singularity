@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4 完成，Round 5 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5 完成，Round 6 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -42,7 +42,9 @@
   Round 3（SA-3.1..SA-3.16）完成并集成推送（commit 647dd9e8，15+1/16——
   SA-3.7 超时由主代理接管收尾），Round 4（SA-4.1..SA-4.16）完成并集成推送
   （commit fae2b9aa，14+2/16——SA-4.1/4.10 超时由主代理接管收尾），Round 5
-  （SA-5.1..SA-5.16）进行中。
+  （SA-5.1..SA-5.16）完成并集成推送（commit 3204734d + a59cd6b6，15+1/16——
+  SA-5.5 遗留改动 41 处编译错误整体回滚、转 Round 6 重做），Round 6
+  （SA-6.1..SA-6.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -160,7 +162,55 @@
   missing=0）。Round 5（SA-5.1..SA-5.16）进行中——主攻 bundler 宿主资源可见性
   根修（SA-5.1）+ R4 REQUESTS 消账（GLFW 事件流自测收尾、NSME 桥运行期消费
   接线、Bukkit 第四波、RCON CMDS 引号、data/external 挂载链、modpack 下一批
-  16 槽真跑等）。
+  16 槽真跑等）。Round 6（SA-6.1..SA-6.16）进行中——主攻 BOTH_FAIL 36 槽收割
+  与桩成员消账（派发表 `results/round6_dispatch_plan.md`，SA-5.13 产出）。
+- **状态：Round 5 完成（15+1/16 子代理集成，commit 3204734d + a59cd6b6；本段由
+  SA-6.16 入档）**：**bundler 捕获链闭环**（混沌二度 FATAL 根治，acceptance
+  12/12 实测）——① 内层 jar 查找：`src/nexus/mixin/NexusMixinService.java`
+  新增 `lookupResourceAnywhere`（加载器链 → java.class.path 各 jar 直读 →
+  `META-INF/versions/<v>/*.jar` 内层条目，临时提取 + 句柄缓存），
+  `TitleScreenConfigPlugin.hostResourceVisible` 接入后 obf 门控由恒 skip 转
+  `target=apn -> APPLY`；② bootstrap 最小 hooks 通道：`NexusAgent
+  .appendBootstrapHooks` 按 JDK-only 类单（NexusHooks + SideDetector +
+  NexusLogger + ModArtifact + dedicatedserver.properties）提取最小 jar
+  `appendToBootstrapClassLoaderSearch`——bundler ServerMain 跑在 parent=
+  Platform 的 URLClassLoader 上，注入代码原解析不到 AppClassLoader 的 nexus
+  类（不配此步会从「无捕获」变构造器崩溃）；③ setVerifierLoader 门控
+  （R5-14 修正：仅 `isVerifier` 工件可设置，旧实现对每个 bukkit/fabric/forge
+  构件覆写致 /nexus-verify 查错 bay CNFE）；④ presence 语义门：obf 宿主
+  打印 `presence mixins SKIPPED (versioned capture shard active)`（与
+  `nexus-server-obf` 版本化分片等价捕获，acceptance 断言双通道兼容）；诊断面
+  `src/nexus/translate/HostBridge.java` `captureDiagnostics()` 六层自检
+  （/nexus diag 接线）。实测：真实 1.21.1 bundler 服务端
+  `[NEXUS] DedicatedServer captured via MixinDedicatedServer_V1_21_1 (class=apn)`
+  + `Done (0.979s)`，`scripts/acceptance_v8.sh` 12/12（R5-9 健壮性复核后唯一
+  红项转绿）。**GLFW 输入事件流 40/40**（SA-5.2：fakehost-A 官方包装类 40/40
+  + fakehost-B 裸代理 9/9 + headless 100 轮 7/7，R4-10 移交代码零补码确证）。
+  **NSME 桥运行期消费接线**（SA-5.3：`src/nexus/translate/nsme/
+  NsmeBridgeConsumption.java`——learn→predefine 双舱拓扑，NSME/ICCE 诊断学习
+  缺口、后续舱 ASM 影子预定义，TConstruct Builder.configure / create Lazy.of
+  伪场景双 PASS）。**资产台账**（SA-5.4：`scripts/assets_ledger.py` 四模式 +
+  `data/assets_ledger.json` 195 条目——sha1 OK=136 / MISMATCH=0，
+  version_details 8/8 回填，SRG 数据源全量核验无缺口）。**Round 6 派发计划**
+  （SA-5.13：`results/round6_dispatch_plan.md`——BOTH_FAIL 36 槽三维矩阵 +
+  DUAL_OK 24→65/68（95.6%）现实推演 + R6-1..R6-16 十六任务表；R4-2 「共 16
+  槽」勘误为 20）。其余：SA-5.6 data/external 双池挂载（`findPoolDependency`
+  external 索引同生态优先 + index.json + 补拉 3 jar）；SA-5.7 modpack 16 槽真跑
+  （FUNCTIONAL 3 / FAILED 13，全部真执行——FabricLauncher 桩 / Bukkit 桩双补 /
+  FML 事件桩 / Stub 层级四大缺口清单）；SA-5.8 RCON CMDS 数组化 + V4-02 空闲
+  端口探测；SA-5.10 BABRIC 三形态定论（35/35）+ inherited-member BFS（21/21）；
+  SA-5.11 GL 求值器族零语料引用不补 + Bridge 对照 LWJGL2 官方 javadoc 修 26
+  方法；SA-5.12 runner v9.9（`[预期FAILED:缺依赖]`/`[NO-ENTRYPOINT]` 分口径 +
+  `--depscan-strict` 门禁 + F2 跨 zip 依赖图）；SA-5.14 HostBridge 六层诊断 +
+  verifierLoader 覆写根因（修正 R4-13 REQUEST ③ 结论）；SA-5.15 门禁 7/7+
+  [8][9] 全绿巡检。**SA-5.5 Bukkit 第四波 reverted**：遗留改动 41 处编译错误
+  （AnimalTamer 接口化成员冲突等三类）整体回滚至 R4-4 完整态，错误清单归档为
+  Round 6 重做输入。**沙箱事故**：git 操作误在父仓库执行（提交后 reset --hard
+  连删 `scripts/` 与 `tools/` 两个目录，已重建）——教训固化：git 操作必须在目标
+  仓库 cwd 执行。
+  门禁 7/7、文档指标 Round 5 集成值 30062/1508/25341/3213/7771
+  （`tools/verify_docs.py` 复算一致）；混沌主线重启已过 acceptance 验收门
+  （R01 host=1.21.1 探测中）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 
