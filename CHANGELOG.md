@@ -1,4 +1,4 @@
-# CHANGELOG — NexusLoader（v1 → v9.1）
+# CHANGELOG — NexusLoader（v1 → v9.4）
 
 > **口径声明**：以下全部条目取自仓库内存世的真实证据——`README.md`、
 > `REPORT_v2.md` … `REPORT_v6.md`、`REVIEW_REPORT.md`、`REVIEW_REPORT_v3.md`、
@@ -7,6 +7,26 @@
 > **不虚构任何数字**；无存证的内容以"未存证"明示。
 
 ---
+
+## v9.4（2027-01-01，真实客户端崩溃根除 · 当前）
+
+- **Mixin 环境**：`NexusMixinService.getSideName()` 不再硬编码 `SERVER`，按
+  `-Dnexus.side`、启动命令行、宿主类特征判定；真实 1.21.1 客户端日志实测
+  `Env=CLIENT`。`findClass`/`getResourceAsStream`/`readClassBytes` 全部增加宿主
+  加载器回退，`TitleScreen` 等宿主目标可解析。
+- **混淆客户端 F3 菜单**：新增 ASM 直注入，按五宿主 Mojang client mappings 解析
+  `TitleScreen`/`init`（1.16.5 doy/b、1.18.2 eeb/b、1.20.4 fdg/aN_、1.21.1 fof/aT_、
+  24w06a fhk/aO_），在 `init()` TAIL 调用 `TitleScreenHook`。`COMPUTE_FRAMES`
+  重算 StackMapTable，真实 `fof` 类实测 `VERIFY-OK`；移除混淆宿主必失败的
+  `client.MixinTitleScreen` 注册，避免 FATAL prepare 毒化 transformer。
+- **安装器**：`version.json` 与内嵌 `install_profile.json` 均只声明自包含 loader
+  一项；universal jar 内含 asm/gson/fabric-loader 且剔除 `net/minecraft` 桩类。
+  单文件安装器可从自身内嵌 universal 提取，离线安装成功（11/11 断言）。
+- **主线**：Bukkit 权限层级接口化（`ServerOperator`/`Permissible`/`CommandSender`）、
+  `IllegalPluginAccessException`、`NamespacedKey(Plugin,String)`、
+  `BukkitScheduler.scheduleSyncDelayedTask`；JarJar 递归提取并对内嵌库执行 SRG
+  重映射；drop-in 沙箱通过态 `SANDBOXED`；历史加载器 `.litemod`/RIFT/Meddle 入口
+  与 1.13.2 边界修复。单轮 73 槽 FUNCTIONAL 33→38、FAILED 40→35。
 
 ## v9.1（2026-12-31，重建波次 · 当前）
 

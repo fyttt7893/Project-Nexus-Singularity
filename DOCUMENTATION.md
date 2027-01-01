@@ -16,7 +16,9 @@ F2 冲突询问与持久化、F3 内置 UI 菜单与 GUI、F4 Mixin 冲突不崩
 
 制品（`dist/`）：`dist/nexus-loader.jar`（agent + 内核）、
 `dist/nexus-verifier.jar`（轮次验收 mod）、`dist/nexus-installer.jar`（F9）、
-`dist/nexus-loader-fat.jar`（自包含 fat jar）。
+`dist/nexus-loader-fat.jar`（自包含 fat jar，自测用）、
+`dist/nexus-loader-universal.jar`（安装器用自包含 jar，剔除 `net/minecraft` 桩类，
+避免启动器 classpath 首位遮蔽真实宿主类）。
 
 ## 2. 架构（src/nexus 各子包，实测目录）
 
@@ -77,7 +79,8 @@ jdk21 约定 → `/home/z/my-project/tools/jdk21` → 历史路径 → PATH 上�
 | `[5/6]` | 打 manifest（Premain-Class `nexus.agent.NexusAgent`、Main-Class `nexus.selftest.SelfTest`、 brigadier 并入单副本）与 agent jar |
 | `[6/6]` | 产物清单（dist/lib 依赖面就位） |
 | `[7/7]` | F9 `dist/nexus-installer.jar`（install_profile.json + 内嵌依赖清单（真实 SHA1）+ universal jar 内嵌 + `dist/maven` 布局导出 + fabric-loader 历史假版本目录剔除） |
-| `[8/8]` | Fat Jar：`scripts/build_fatjar.py` → `dist/nexus-loader-fat.jar` |
+| `[6.5/7]` | Fat Jar（自测）+ Universal Jar（安装器，`--universal` 剔除 MC 桩） |
+| `[8/8]` | （历史编号）Fat Jar 构建 |
 
 阶段编号沿用脚本历史原文（`[1/6]`..`[6/6]` + `[7/7]` + `[8/8]`）。
 

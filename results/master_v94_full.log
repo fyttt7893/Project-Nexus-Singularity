@@ -1,0 +1,22 @@
+===== NEXUS MASTER TEST RUNNER v8 (16x64 SINGULARITY CHAOS + HEAVY ANCIENT MODS) =====
+engine: 328a594 v9.4-advance: BukkitScheduler.scheduleSyncDelayedTask(LuckPerms)+单轮FUNCTIONAL 33->38(FAILED 40->35,CoreProtect FUNCTIONAL,WorldEdit双版本NEXUS_LOADED) / loader=70a7d937b957
+start:  2027-01-01T04:49:54Z
+-- [0/8] 资产预取（映射/清单/1.16.5 服务端/1.20.4 客户端）
+== [1/4] Mojang 版本清单
+== [2/4] 版本详情 + ProGuard 官方映射（1.16.5, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.21.1, 24w06a）
+== [3/4] FabricMC intermediary（宿主池）
+== [4/4] Forge MCPConfig joined.tsrg（SRG 三段链数据源）
+ASSETS READY
+server 1.16.5 cached sha1-OK
+server 1.18.2 cached sha1-OK
+server 1.20.4 cached sha1-OK
+server 1.21.1 cached sha1-OK
+server 24w06a cached sha1-OK
+client 1.20.4 cached sha1-OK
+-- [0.6/8] v8 阻塞式验收门禁（F7 侧别 + F10 伪装网关 + F11 转译 + F12 桥）
+v8 blocking acceptance: PASS
+-- [0.5/8] F9 安装器真实验收（模拟 HMCL 命令行调用）
+F9 installer verification: PASS
+
+===== ROUND 01 (host=1.21.1) =====
+-- [1/8] 64 严格配额槽位 + 7 场景 fixture
