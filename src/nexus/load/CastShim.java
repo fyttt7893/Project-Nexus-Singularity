@@ -73,6 +73,106 @@ public final class CastShim {
     }
 
     /**
+     * R8-6 lambda 返回桥（SA-8.6）：lambda$* 实现方法的 areturn 前置
+     * checkcast &lt;方法声明返回型&gt; —— 跨版本返回型适配的主动管线补丁。
+     *
+     * 真实案例（v8/v9 B 簇，16 轮在案）：
+     *  - Mekanism-1.20.1 `lambda$commonSetup$4(JsonObject)Lcs;`：FullCanteenItemPredicate
+     *    （超类链被 FinalSuperclassBreaker 因宿主 final 化 ItemPredicate 降级为 Object）
+     *    areturn 到 `cs` → "Bad return type"；
+     *  - TConstruct-1.16.5 `lambda$missingFluids$2(String)Lepd/eim;`：ForgeFlowingFluid
+     *    （parent-first 内核桩，mojmap 桩链）areturn 到宿主 obf `epd/eim`（命名空间分裂）。
+     *
+     * 关键接线事实：该 VerifyError 家族发生在 Class.forName 链接期（ForgeKernel.loadMod
+     * L137），defineClass 期不验证 —— 下方 apply() 的 define 失败重试钩子对延迟验证
+     * 永不触发；故必须在管线期（define 之前）主动补桥。
+     *
+     * 语义（与 apply() 同一降级哲学）：对已合法代码恒为无操作（栈顶值必为声明返回型的
+     * 实例，checkcast 免费通过）；跨版本断链时装载通过、该执行路径降级为真实
+     * ClassCastException（NEXUS_LOADED 而非 FAILED_DIAGNOSED）。
+     *
+     * 触发面（证据约束）：javac/ecj 合成的 lambda 实现方法（ACC_SYNTHETIC + 名字前缀
+     * lambda$），声明返回型为对象类型且属跨版本命名空间（宿主 obf 短名 / net.minecraft
+     * mojmap 面 / 平台 API 面）。
+     *
+     * @return 补丁后字节码；无需补桥（无候选方法）返回 null，调用方保持原字节。
+     */
+    public static byte[] bridgeLambdaReturns(String className, byte[] bytes) {
+        try {
+            ClassReader scan = new ClassReader(bytes);
+            final boolean[] candidate = {false};
+            scan.accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public MethodVisitor visitMethod(int access, String mname, String mdesc,
+                        String signature, String[] exceptions) {
+                    if (isLambdaBridgeTarget(mname, mdesc, access)) {
+                        candidate[0] = true;
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_FRAMES);
+            if (!candidate[0]) {
+                return null;
+            }
+            ClassReader reader = new ClassReader(bytes);
+            // 不用 COMPUTE_FRAMES：帧重算经 getCommonSuperClass 有递归定义风险（v6 教训）；
+            // checkcast 弹 1 压 1 引用，栈形不变，原 StackMapTable 复用合法（ASM 写出时
+            // 自动重算帧偏移）。
+            ClassWriter writer = new ClassWriter(0);
+            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                public MethodVisitor visitMethod(int access, String mname, String mdesc,
+                        String signature, String[] exceptions) {
+                    MethodVisitor parent = super.visitMethod(access, mname, mdesc,
+                            signature, exceptions);
+                    if (!isLambdaBridgeTarget(mname, mdesc, access)) {
+                        return parent;
+                    }
+                    final String declaredReturn = org.objectweb.asm.Type
+                            .getReturnType(mdesc).getInternalName();
+                    return new MethodVisitor(Opcodes.ASM9, parent) {
+                        @Override
+                        public void visitInsn(int opcode) {
+                            if (opcode == Opcodes.ARETURN) {
+                                visitTypeInsn(Opcodes.CHECKCAST, declaredReturn);
+                            }
+                            super.visitInsn(opcode);
+                        }
+                    };
+                }
+            }, 0);
+            return writer.toByteArray();
+        } catch (Throwable t) {
+            nexus.core.NexusLogger.warn("CastShim: lambda return bridge skipped for "
+                    + className + ": " + t);
+            return null; // 补桥失败保持原字节（现状行为，不引入新失败面）
+        }
+    }
+
+    /** 候选判定：合成 lambda$ 方法 + 对象返回型 + 跨版本命名空间面。 */
+    private static boolean isLambdaBridgeTarget(String mname, String mdesc, int access) {
+        if (mname == null || mdesc == null || !mname.startsWith("lambda$")) {
+            return false;
+        }
+        if ((access & Opcodes.ACC_SYNTHETIC) == 0) {
+            return false;
+        }
+        org.objectweb.asm.Type ret = org.objectweb.asm.Type.getReturnType(mdesc);
+        if (ret.getSort() != org.objectweb.asm.Type.OBJECT) {
+            return false;
+        }
+        String internal = ret.getInternalName();
+        if ("java/lang/Object".equals(internal)) {
+            return false; // Object 返回型 areturn 恒合法
+        }
+        // 宿主 obf 短名（cs/epd/eim/ca/cc，无包）或 mojmap/平台命名空间——跨版本面
+        return internal.indexOf('/') < 0
+                || internal.startsWith("net/minecraft/")
+                || internal.startsWith("net/neoforged/")
+                || internal.startsWith("net/minecraftforge/");
+    }
+
+    /**
      * 应用补丁：目标方法内
      *  - areturn 场景：每条 areturn 前插 checkcast 期望类型（方法声明返回类型即期望类型）
      *  - put 场景：每条值类型为期望类型的 putfield/putstatic 前插 checkcast

@@ -66,6 +66,25 @@ public class ModContainer {
                 + " (" + type + ") recorded for " + modId);
     }
 
+    /**
+     * R8-6（SA-8.6）补员：registerExtensionPoint(Class&lt;T&gt;, T)。
+     * 缺员证据：Mekanism-1.21.1 MekanismClient.&lt;init&gt; L12 / balm-neoforge-1.21.1
+     * NeoForgeBalmConfig.initializeConfigurationScreen L9
+     * invokevirtual ModContainer.registerExtensionPoint:(Ljava/lang/Class;
+     * Lnet/neoforged/fml/IExtensionPoint;)V —— 实参为 IConfigScreenFactory lambda
+     * （R8-6 已 interface 化并 extends IExtensionPoint）。
+     * 泛型形态与真实 NeoForge 一致（&lt;T extends IExtensionPoint&gt;）：lambda 目标型
+     * 经 token 类推断为 IConfigScreenFactory（非泛型签名会把目标型钉死在
+     * IExtensionPoint 上，javac 报 "no abstract method"）。
+     */
+    public <T extends net.neoforged.fml.IExtensionPoint> void registerExtensionPoint(
+            Class<T> point, T extension) {
+        nexus.runtime.BehaviorProbe.record("net.neoforged.fml.ModContainer.registerExtensionPoint",
+                "registerExtensionPoint(java.lang.Class,net.neoforged.fml.IExtensionPoint)");
+        nexus.core.NexusLogger.info("NeoForge ModContainer.registerExtensionPoint: "
+                + (point == null ? "?" : point.getSimpleName()) + " on " + modId);
+    }
+
     /** 已注册配置面（F3 诊断菜单可见）。 */
     public static List<ModConfig> registeredConfigs() {
         synchronized (REGISTERED_CONFIGS) {

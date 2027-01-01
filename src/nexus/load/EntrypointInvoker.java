@@ -52,16 +52,40 @@ public final class EntrypointInvoker {
             NexusContext context, long timeoutMs, java.nio.file.Path selfJar) {
         List<String> entries = entriesFor(artifact);
         if (entries.isEmpty()) {
+            // R8-1（A 簇 11 槽/轮，本轮最大收益）：无 entrypoint 不再直判
+            // RECOGNIZED_ISOLATED——mixin-only 模组（starlight/ferritecore/
+            // lazydfu/sodium 服务端视角等：元数据无 entrypoints 但声明
+            // mixins）的装载语义 = 装载 mixin 配置本身：真实注册
+            // （MixinSupport.registerThirdPartyConfig 统一注册面）+ 配置资源
+            // 解析验证 + plugin 预载，按验证深度分档，见 invokeMixinOnlyLoad。
+            if (!artifact.mixinConfigs.isEmpty()) {
+                return runWatchdog(artifact,
+                        () -> invokeMixinOnlyLoad(artifact, loader), timeoutMs);
+            }
+            // 真纯库/容器 jar（无 entrypoints 亦无 mixins 声明：qfapi 库聚合 /
+            // fixture-sharedlib 类库场景位）保持原语义，诊断附分类依据。
             return new ProbeResult(CompatVerdict.RECOGNIZED_ISOLATED,
-                    "no entrypoint in metadata (recognized, isolated)");
+                    "no entrypoint in metadata (recognized, isolated; "
+                            + "no mixins declared — library/container jar)");
         }
+        return runWatchdog(artifact,
+                () -> invoke(artifact, entries, loader, context, selfJar), timeoutMs);
+    }
+
+    /**
+     * R8-1：看门狗探测统一面（原 probe 内联 executor 逻辑提取，行为等价）——
+     * 专线程 + 超时即放弃（守护线程留存但宿主进程无恙）。entrypoint 探测与
+     * mixin-only 装载探测同走本面（plugin onLoad 可能阻塞，同需看门狗）。
+     */
+    private static ProbeResult runWatchdog(ModArtifact artifact,
+            Callable<ProbeResult> task, long timeoutMs) {
         ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
             Thread t = new Thread(r, "nexus-probe-" + artifact.modId);
             t.setDaemon(true);
             return t;
         });
         try {
-            Future<ProbeResult> future = executor.submit((Callable<ProbeResult>) () -> invoke(artifact, entries, loader, context, selfJar));
+            Future<ProbeResult> future = executor.submit(task);
             return future.get(timeoutMs, TimeUnit.MILLISECONDS);
         } catch (TimeoutException te) {
             return new ProbeResult(CompatVerdict.TIMEOUT,
@@ -115,29 +139,19 @@ public final class EntrypointInvoker {
             // 注意：server 键入口在 v3 曾并入 entrypoints 主列表（carpet 案例语义）；
             // v4 语义修正：主列表保留（服务端探测路径），客户端环境跳过由上面 env 判定
         }
-        return out;
+        // R8-1：去重保序——server 键入口同时入 entrypoints 主列表与
+        // serverEntrypoints 侧别账（v4 F7 记账双通路），SERVER_DEDICATED 环境
+        // 叠加后会致同一入口二次 invoke（krypton 双入口 jar 实测形态：
+        // main KryptonSharedInitializer + server KryptonServerInitializer →
+        // server 入口双计）。LinkedHashSet 去重后单一入口单次调用，与
+        // Fabric Loader 环境语义一致（每个 entrypoint 恰一次）。
+        return new ArrayList<>(new java.util.LinkedHashSet<>(out));
     }
 
     private static ProbeResult invoke(ModArtifact artifact, List<String> entries,
             URLClassLoader loader, NexusContext context, java.nio.file.Path selfJar) throws Exception {
         Thread.currentThread().setContextClassLoader(loader);
-        // v5 修复：真实 fabric-loader 的 ModContainer 注入（lithium/carpet/c2me 的
-        // getModContainer(id).orElseThrow() 空容器 NPE —— v4 轮真实堆栈）
-        if (artifact.ecosystem.isFabricLike()) {
-            try {
-                String hostVer = null;
-                nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
-                if (engine != null) {
-                    hostVer = engine.hostVersion();
-                }
-                nexus.load.FabricModRegistry.registerHost(hostVer);
-                nexus.load.FabricModRegistry.register(artifact.modId, artifact.version,
-                        artifact.file);
-            } catch (Throwable injectFailed) {
-                nexus.core.NexusLogger.warn("FabricModRegistry inject skipped: "
-                        + injectFailed.getClass().getSimpleName());
-            }
-        }
+        prepareFabricRegistry(artifact, loader);
         preloadMixinPlugins(artifact, loader);
         // v5 取证：入口调用前在 mod 上下文读回容器（区分注入丢失 vs 上下文差异）
         if (artifact.ecosystem.isFabricLike()) {
@@ -319,6 +333,178 @@ public final class EntrypointInvoker {
     }
 
     /**
+     * v5（R8-1 提取面）：真实 fabric-loader 的 ModContainer 注入
+     * （lithium/carpet/c2me 的 getModContainer(id).orElseThrow() 空容器
+     * NPE —— v4 轮真实堆栈）。invoke 与 invokeMixinOnlyLoad 共用。
+     *
+     * <p>R8-1 增补：FabricLoaderImpl.gameDir/configDir 回填——真实 fabric
+     * loader 在启动 init 时必置两字段（mod 契约面：ferritecore
+     * ConfigFileHandler.finish 直接 Files.exists(getConfigDir())，null 即
+     * NPE）；内核注入面此前只置 modMap/mods，configDir 恒 null → 服务端
+     * ferritecore 类 mixin 插件构造即 NPE。现按 nexus.home（> cwd 回退）
+     * 幂等回填 gameDir 与 configDir（best-effort 建目录），与真实 loader
+     * 保证的契约对齐，mod 读写真实配置文件。</p>
+     */
+    private static void prepareFabricRegistry(ModArtifact artifact, URLClassLoader loader) {
+        if (artifact.ecosystem.isFabricLike()) {
+            try {
+                String hostVer = null;
+                nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
+                if (engine != null) {
+                    hostVer = engine.hostVersion();
+                }
+                nexus.load.FabricModRegistry.registerHost(hostVer);
+                nexus.load.FabricModRegistry.register(artifact.modId, artifact.version,
+                        artifact.file);
+            } catch (Throwable injectFailed) {
+                nexus.core.NexusLogger.warn("FabricModRegistry inject skipped: "
+                        + injectFailed.getClass().getSimpleName());
+            }
+            backfillFabricLoaderDirs();
+        }
+    }
+
+    /** R8-1：FabricLoaderImpl.gameDir/configDir 幂等回填（null 时才置，绝不覆盖既有值）。 */
+    private static void backfillFabricLoaderDirs() {
+        try {
+            Class<?> impl = Class.forName("net.fabricmc.loader.impl.FabricLoaderImpl",
+                    true, EntrypointInvoker.class.getClassLoader());
+            Object inst = impl.getField("INSTANCE").get(null);
+            if (inst == null) {
+                return;
+            }
+            java.nio.file.Path home = java.nio.file.Paths.get(
+                    System.getProperty("nexus.home",
+                            java.nio.file.Paths.get("").toAbsolutePath().toString()));
+            java.lang.reflect.Field gameDir = findFieldUpChain(impl, "gameDir");
+            java.lang.reflect.Field configDir = findFieldUpChain(impl, "configDir");
+            if (gameDir != null && gameDir.get(inst) == null) {
+                gameDir.set(inst, home);
+            }
+            if (configDir != null && configDir.get(inst) == null) {
+                java.nio.file.Path cfg = home.resolve("config");
+                configDir.set(inst, cfg);
+                try {
+                    java.nio.file.Files.createDirectories(cfg);
+                } catch (Throwable dirFailed) {
+                    nexus.core.NexusLogger.warn("fabric config dir create failed: "
+                            + dirFailed.getClass().getSimpleName());
+                }
+                nexus.core.NexusLogger.info("FabricLoaderImpl dirs backfilled: gameDir="
+                        + home + ", configDir=" + cfg);
+            }
+        } catch (Throwable t) {
+            nexus.core.NexusLogger.warn("FabricLoaderImpl dir backfill skipped: "
+                    + t.getClass().getSimpleName());
+        }
+    }
+
+    /** R8-1：字段沿类层级查找（FabricModRegistry.findField 同型，本类私有副本）。 */
+    private static java.lang.reflect.Field findFieldUpChain(Class<?> c, String name) {
+        for (Class<?> k = c; k != null; k = k.getSuperclass()) {
+            try {
+                java.lang.reflect.Field f = k.getDeclaredField(name);
+                f.setAccessible(true);
+                return f;
+            } catch (NoSuchFieldException deeper) {
+                // 继续向上
+            }
+        }
+        return null;
+    }
+
+    /**
+     * R8-1（A 簇 11 槽/轮·核心）：mixin-only 模组的真实装载执行器。
+     *
+     * <p>装载语义（与 Fabric Loader 真实行为对齐）：fabric.mod.json 无
+     * entrypoints 但声明 mixins 的模组（starlight / ferritecore / lazydfu /
+     * sodium 服务端视角等），其全部功能由 mixin 配置承载——装载 = 注册 mixin
+     * 配置进 transformer 会话 + 配置资源真实解析 + plugin 类 onLoad 预载。</p>
+     *
+     * <p>验证深度分档（诚实边界，绝不虚记 LOADED）：</p>
+     * <ul>
+     *   <li><b>NEXUS_LOADED</b>：mixin 会话在线（MixinSupport.isActive：boot
+     *       成功且 transformer 已捕获），每个声明配置均注册成功或按冲突决策
+     *       门禁跳过（MIXIN-SKIP 是仲裁决策非失败），且配置资源全部可读、
+     *       JSON 可解析，plugin 预载无异常——装载 mixin 配置即该模组的全部
+     *       装载语义，真实执行完毕；</li>
+     *   <li><b>RECOGNIZED_ISOLATED</b>：mixin 会话不在线（宿主委托 /
+     *       管线离线降级），配置资源验证通过但无法真实注册——识别即隔离
+     *       （不虚记装载，保持原 RECOGNIZED_ISOLATED 家族语义）；</li>
+     *   <li><b>ISOLATED_PROBED</b>：任一配置资源缺失 / 不可解析 / plugin
+     *       预载真实抛错——完整失败证据保留。</li>
+     * </ul>
+     */
+    private static ProbeResult invokeMixinOnlyLoad(ModArtifact artifact,
+            URLClassLoader loader) throws Exception {
+        Thread.currentThread().setContextClassLoader(loader);
+        // ModContainer 注入面与 entrypoint 探测同构（plugin onLoad 可能回查容器）
+        prepareFabricRegistry(artifact, loader);
+        int total = artifact.mixinConfigs.size();
+        int registered = 0;
+        int gated = 0;
+        List<String> problems = new ArrayList<>();
+        for (String configName : artifact.mixinConfigs) {
+            // (1) 配置资源真实读取 + JSON 解析验证（配置面即模组面）
+            String problem = verifyMixinConfigResource(loader, configName);
+            if (problem != null) {
+                problems.add(problem);
+                continue;
+            }
+            // (2) 统一注册面（与 preloadMixinPlugins 同一注册点；幂等 +
+            //     MIXIN-SKIP 冲突门禁语义一致）
+            nexus.mixin.MixinSupport.registerThirdPartyConfig(configName);
+            if (nexus.mixin.MixinSupport.skippedConfigs().contains(configName)) {
+                gated++;
+            } else {
+                registered++;
+            }
+        }
+        // (3) plugin 类 onLoad 真实预载（热修复 #7 同链路：lithium
+        //     "The mixin plugin did not initialize the config!"）
+        MixinPluginPreload preload = preloadMixinPlugins(artifact, loader);
+        problems.addAll(preload.failures);
+        if (!problems.isEmpty()) {
+            return new ProbeResult(CompatVerdict.ISOLATED_PROBED,
+                    "MIXIN-ONLY load failed (real evidence): "
+                            + String.join("; ", problems));
+        }
+        if (!nexus.mixin.MixinSupport.isActive()) {
+            return new ProbeResult(CompatVerdict.RECOGNIZED_ISOLATED,
+                    "MIXIN-ONLY recognized: " + total + " mixin config(s) validated"
+                            + " readable+parseable; mixin subsystem inactive"
+                            + " (host delegation / offline pipeline) — registration"
+                            + " left to host loader (recognized, isolated)");
+        }
+        return new ProbeResult(CompatVerdict.NEXUS_LOADED,
+                "MIXIN-ONLY load OK: " + total + " mixin config(s) declared -> "
+                        + "registered=" + registered + ", conflict-gated=" + gated
+                        + ", plugins-preloaded=" + preload.pluginsOk
+                        + "; no entrypoints in metadata (mixin config load IS the"
+                        + " mod's load path — R8-1)");
+    }
+
+    /** R8-1：mixin 配置资源验证——可读 + JSON 对象可解析（null = 通过）。 */
+    private static String verifyMixinConfigResource(URLClassLoader loader, String configName) {
+        try (java.io.InputStream in = loader.getResourceAsStream(configName)) {
+            if (in == null) {
+                return "mixin config resource not found in jar: " + configName;
+            }
+            String json = new String(in.readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8);
+            com.google.gson.JsonElement parsed =
+                    com.google.gson.JsonParser.parseString(json);
+            if (parsed == null || !parsed.isJsonObject()) {
+                return "mixin config not a JSON object: " + configName;
+            }
+            return null;
+        } catch (Throwable t) {
+            return "mixin config unreadable/unparseable: " + configName
+                    + " -> " + diagnosticOf(t);
+        }
+    }
+
+    /**
      * V9（T2-E）：Quilt ModContainer 垫片回调 —— 留痕 + 语义默认值，绝不抛 UOE。
      *
      * 语义分层：
@@ -450,8 +636,13 @@ public final class EntrypointInvoker {
      * Handler.reconcile（NexusKernel boot 先扫描分析后启动探测线程），门禁对
      * 第三方同时可见持久化决策与本会话首轮仲裁败方；fabric 宿主委托形态由
      * 包装内 booted 判定自守（不重复注册宿主自管配置）。</p>
+     *
+     * <p>R8-1：返回 {@link MixinPluginPreload} 结果面（日志输出与既有行为完全
+     * 一致）——entrypoint 探测路径（invoke）忽略返回值，行为不变；mixin-only
+     * 装载路径（invokeMixinOnlyLoad）消费 pluginsOk/failures 作为验证深度依据。</p>
      */
-    private static void preloadMixinPlugins(ModArtifact artifact, URLClassLoader loader) {
+    private static MixinPluginPreload preloadMixinPlugins(ModArtifact artifact, URLClassLoader loader) {
+        MixinPluginPreload result = new MixinPluginPreload();
         for (String configName : artifact.mixinConfigs) {
             // R4-9：第三方 mixin 配置统一注册（addConfig 门禁 + MIXIN-SKIP 败方真跳过）
             nexus.mixin.MixinSupport.registerThirdPartyConfig(configName);
@@ -470,38 +661,58 @@ public final class EntrypointInvoker {
                     continue;
                 }
                 Class<?> pluginClass = Class.forName(m.group(1), true, loader);
+                // R8-1：onLoad 沿类层级查找（ferritecore 实测形态：Config 子类仅
+                // 声明构造器，onLoad(String) 在抽象基类 FerriteMixinConfig——
+                // 旧版只查 getDeclaredMethods() 首层，继承形态静默漏载）。静态
+                // 优先语义不变（热修复 #6/#7 同链），实例方法用具体类构造。
                 java.lang.reflect.Method onLoad = null;
-                for (Method mm : pluginClass.getDeclaredMethods()) {
-                    if (mm.getName().equals("onLoad") && mm.getParameterCount() == 1
-                            && Modifier.isStatic(mm.getModifiers())) {
-                        onLoad = mm;
-                        break;
+                for (Class<?> c = pluginClass; c != null && onLoad == null;
+                        c = c.getSuperclass()) {
+                    for (Method mm : c.getDeclaredMethods()) {
+                        if (mm.getName().equals("onLoad") && mm.getParameterCount() == 1
+                                && Modifier.isStatic(mm.getModifiers())) {
+                            onLoad = mm;
+                            break;
+                        }
                     }
                 }
                 Object target = null;
                 if (onLoad == null) {
-                    for (Method mm : pluginClass.getDeclaredMethods()) {
-                        if (mm.getName().equals("onLoad") && mm.getParameterCount() == 1) {
-                            onLoad = mm;
-                            if (!Modifier.isStatic(mm.getModifiers())) {
-                                target = pluginClass.getDeclaredConstructor().newInstance();
+                    for (Class<?> c = pluginClass; c != null && onLoad == null;
+                            c = c.getSuperclass()) {
+                        for (Method mm : c.getDeclaredMethods()) {
+                            if (mm.getName().equals("onLoad") && mm.getParameterCount() == 1) {
+                                onLoad = mm;
+                                if (!Modifier.isStatic(mm.getModifiers())) {
+                                    target = pluginClass.getDeclaredConstructor().newInstance();
+                                }
+                                break;
                             }
-                            break;
                         }
                     }
                 }
                 if (onLoad != null) {
                     onLoad.setAccessible(true);
                     onLoad.invoke(target, configName);
+                    result.pluginsOk++;
                     System.out.println("[NexusLoader] MixinPlugin preloaded for real: "
                             + pluginClass.getName() + ".onLoad(" + configName + ") static="
                             + Modifier.isStatic(onLoad.getModifiers()));
                 }
             } catch (Throwable t) {
+                result.failures.add("mixin plugin preload failed: " + configName
+                        + " -> " + diagnosticOf(t));
                 System.out.println("[NexusLoader] MixinPlugin preload diagnostic (real state): "
                         + configName + " -> " + diagnosticOf(t));
             }
         }
+        return result;
+    }
+
+    /** R8-1：preloadMixinPlugins 结果面（pluginsOk=onLoad 真实预载成功数；failures=真实抛错清单）。 */
+    private static final class MixinPluginPreload {
+        int pluginsOk;
+        final List<String> failures = new ArrayList<>();
     }
 
     /**

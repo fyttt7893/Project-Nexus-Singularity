@@ -106,7 +106,14 @@ public final class BukkitKernel {
             org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.set(desc);
             JavaPlugin plugin;
             try {
-                plugin = (JavaPlugin) clazz.getDeclaredConstructor().newInstance();
+                // R8-10：对齐真实 Bukkit JavaPluginLoader 构造语义——
+                // asSubclass(JavaPlugin.class) + getDeclaredConstructor() +
+                // setAccessible(true)（真实装载器注释原文："Some plugins require this"）：
+                // 非 public 主类/构造器此前将 IllegalAccessException（反射构造链缺参面）。
+                java.lang.reflect.Constructor<? extends JavaPlugin> ctor =
+                        clazz.asSubclass(JavaPlugin.class).getDeclaredConstructor();
+                ctor.setAccessible(true);
+                plugin = ctor.newInstance();
             } finally {
                 org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.remove();
             }
@@ -155,6 +162,57 @@ public final class BukkitKernel {
         return pluginManager;
     }
 
+    // ================= 快照宿主版本面（R8-14） =================
+
+    /** 快照 id 形态：24w06a 等（与 VersionDetector SNAPSHOT_PATTERN 同构）。 */
+    private static final java.util.regex.Pattern SNAPSHOT_ID =
+            java.util.regex.Pattern.compile("(?:2\\d)w\\d{2}[a-z]");
+
+    /**
+     * 已知快照序列 → 目标发布版（保守表：仅收录官方序列，未知快照保持原值）。
+     * 发布版编码 v = major*10000 + minor*100 + patch（10202=1.20.2，12100=1.21）。
+     * 23w31-35→1.20.2；23w41-45→1.20.3；23w51、24w03-14→1.20.5；
+     * 24w18-21→1.21；24w33-40→1.21.2；24w44-45→1.21.4。
+     */
+    private static final int[][] SNAPSHOT_SERIES = {
+            {2331, 2335, 12002}, {2341, 2345, 12003}, {2351, 2351, 12005},
+            {2403, 2414, 12005}, {2418, 2421, 12100}, {2433, 2440, 12102},
+            {2444, 2445, 12104},
+    };
+
+    private static volatile boolean snapshotTranslateLogged;
+
+    /** 快照 id -> 目标发布版（版本串契约面）；非快照/未知快照原值返回。 */
+    static String snapshotToRelease(String hostVersion) {
+        if (hostVersion == null || !SNAPSHOT_ID.matcher(hostVersion).matches()) {
+            return hostVersion;
+        }
+        try {
+            // "24w06a"：year=前 2 位（24），week=去 'w' 后 2 位（06）
+            int year = Integer.parseInt(hostVersion.substring(0, 2));
+            int week = Integer.parseInt(hostVersion.substring(3, 5));
+            int key = year * 100 + week;
+            for (int[] s : SNAPSHOT_SERIES) {
+                if (key >= s[0] && key <= s[1]) {
+                    int v = s[2];
+                    String release = (v / 10000) + "." + (v / 100 % 100)
+                            + (v % 100 == 0 ? "" : "." + (v % 100));
+                    if (!snapshotTranslateLogged) {
+                        snapshotTranslateLogged = true;
+                        NexusLogger.info("BukkitKernel version surface: snapshot host "
+                                + hostVersion + " reported as target release " + release
+                                + " (Bukkit consumers parse release format only; "
+                                + "unknown snapshots keep raw id)");
+                    }
+                    return release;
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // 解析失败：保守返回原值
+        }
+        return hostVersion;
+    }
+
     // ================= Server 实现 =================
 
     final class NexusServerImpl implements Server {
@@ -168,12 +226,17 @@ public final class BukkitKernel {
         public String getVersion() {
             // v5：真实宿主版本（WorldEdit PaperLib.getMinecraftVersion 解析本值，
             // 判定 minor < 13 会抛 ISE —— v4 轮 WorldEditPlugin.<clinit> 真实堆栈）
+            // R8-14：快照宿主（24w06a）翻译为目标发布版。PaperLib Environment 以正则
+            // "\(MC: (\d)\.(\d+)\.?(\d+?)?..." 只识别发布版三段式，快照 id 不匹配 →
+            // minecraftVersion=0 → 0<13 → WorldEditPlugin.<clinit> ISE（R02 worldedit×2
+            // host 相关根因；消息以 \n 开头被诊断首行截断显示为空）。Bukkit 桥的版本串
+            // 契约是"可解析的发布版面"（v5 Round 3 定案），而真实 CraftBukkit 仅随发布版
+            // 构建，快照宿主上的 Bukkit API 等级即其目标发布版，故在版本串面映射
+            // （24w06a -> 1.20.5），未知快照保守保持原值（按真实面失败，不猜测映射）。
             try {
                 TranslationEngine engine = TranslationEngine.get();
                 if (engine != null && engine.hostVersion() != null) {
-                    // 真实 Bukkit 格式契约：WorldEdit 内嵌 PaperLib Environment 以
-                    // 正则 "\(MC: (\d)\.(\d+)..." 解析本值（v5 Round 3 破案）
-                    return "NexusLoader (MC: " + engine.hostVersion() + ")";
+                    return "NexusLoader (MC: " + snapshotToRelease(engine.hostVersion()) + ")";
                 }
             } catch (Throwable ignored) {
             }

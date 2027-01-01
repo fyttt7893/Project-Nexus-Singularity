@@ -75,12 +75,13 @@ public final class ModScanner {
                 if (fmj != null) {
                     JsonObject o = parseJsonObject(jf.getInputStream(fmj));
                     if (o != null) {
-                        JsonObject entrypoints = obj(o, "entrypoints");
-                        if (entrypoints != null) {
-                            for (String ep : stringList(entrypoints.get("main"))) {
-                                b.entrypoints.add(ep);
-                            }
-                        }
+                        // R8-1（A 簇 11 槽/轮，无 entrypoint 族）：双生态分支此前
+                        // 只读 "main" 键——entrypoints 解析面完善：main/client/server
+                        // 三键 + mixins 声明全量并入（与 readFabric 主链同构，helper
+                        // 复用），内核路由 / Guard.collect 冲突矩阵对双生态 jar 可见
+                        // 完整元数据面。
+                        applyFabricEntrypoints(obj(o, "entrypoints"), b);
+                        applyFabricMixins(o.get("mixins"), b);
                     }
                 }
             } else if (!readFabric(jf, b) && !readQuilt(jf, b) && !readForgeToml(jf, "META-INF/neoforge.mods.toml", b)
@@ -188,36 +189,64 @@ public final class ModScanner {
         }
         // V9.4：无 depends 的 fabric.mod.json 仍需按版本约束细分 cursed/legacy/fish
         refineFabricFamily(b, depends, mc, b.modId);
-        JsonObject entrypoints = obj(o, "entrypoints");
-        if (entrypoints != null) {
-            // 热修复 #5（Round 1 真实案例：carpet 的入口在 "server" 键 +
-            // "carpet.CarpetServer::SERVER_INITIALIZER" 方法引用形态）
-            for (String ep : stringList(entrypoints.get("main"))) {
-                b.entrypoints.add(ep);
-            }
-            for (String ep : stringList(entrypoints.get("server"))) {
-                b.entrypoints.add(ep);
-                b.serverEntrypoints.add(ep); // v4 F7：服务端侧入口单独记账
-            }
-            // v4 F7：client 入口独立记账（双端加载：客户端环境才生效）
-            for (String ep : stringList(entrypoints.get("client"))) {
-                b.clientEntrypoints.add(ep);
-            }
+        // R8-1：entrypoints 三键（main/client/server）与 mixins 声明解析收敛为
+        // applyFabricEntrypoints / applyFabricMixins 单一实现（与上方双生态分支
+        // 共用；语义与 v4 F7 / 热修复 #5 完全一致，行为不变）。
+        applyFabricEntrypoints(obj(o, "entrypoints"), b);
+        applyFabricMixins(o.get("mixins"), b);
+        return true;
+    }
+
+    /**
+     * R8-1：fabric.mod.json entrypoints 三键全解析（main/client/server），
+     * readFabric 主链与 Bukkit 优先双生态分支的唯一实现。
+     * <ul>
+     *   <li>main → entrypoints 主列表（两端环境均探测）；</li>
+     *   <li>server → entrypoints 主列表（服务端探测路径，热修复 #5 carpet 案例
+     *       语义）+ serverEntrypoints 侧别账（v4 F7）；</li>
+     *   <li>client → clientEntrypoints 侧别账（v4 F7，客户端环境才生效）；</li>
+     *   <li>值形态：字符串 / 字符串数组 / 对象数组（取 value 字段，见
+     *       {@link #stringList}——含 "adapter" 包装形态）。</li>
+     * </ul>
+     */
+    private static void applyFabricEntrypoints(JsonObject entrypoints, ModArtifact.Builder b) {
+        if (entrypoints == null) {
+            return;
         }
-        JsonElement mixins = o.get("mixins");
-        if (mixins != null && mixins.isJsonArray()) {
-            for (JsonElement me : mixins.getAsJsonArray()) {
-                if (me.isJsonPrimitive()) {
-                    b.mixinConfigs.add(me.getAsString());
-                } else if (me.isJsonObject()) {
-                    String cfg = str(me.getAsJsonObject(), "config");
-                    if (cfg != null && !cfg.isEmpty()) {
-                        b.mixinConfigs.add(cfg);
-                    }
+        for (String ep : stringList(entrypoints.get("main"))) {
+            b.entrypoints.add(ep);
+        }
+        for (String ep : stringList(entrypoints.get("server"))) {
+            b.entrypoints.add(ep);
+            b.serverEntrypoints.add(ep); // v4 F7：服务端侧入口单独记账
+        }
+        // v4 F7：client 入口独立记账（双端加载：客户端环境才生效）
+        for (String ep : stringList(entrypoints.get("client"))) {
+            b.clientEntrypoints.add(ep);
+        }
+    }
+
+    /**
+     * R8-1：fabric.mod.json mixins 声明解析——字符串与 {"config": ...} 对象双
+     * 形态（真实语料：starlight 字符串形 / sodium 对象形），readFabric 主链与
+     * 双生态分支共用。注：对象形可携带 "environment": "client"/"server" 键
+     * （真实 Fabric Loader 侧别门），ModArtifact 暂无侧别账字段，此记录面留待
+     * REQUESTS（当前全量入 mixinConfigs，与既有行为一致）。
+     */
+    private static void applyFabricMixins(JsonElement mixins, ModArtifact.Builder b) {
+        if (mixins == null || !mixins.isJsonArray()) {
+            return;
+        }
+        for (JsonElement me : mixins.getAsJsonArray()) {
+            if (me.isJsonPrimitive()) {
+                b.mixinConfigs.add(me.getAsString());
+            } else if (me.isJsonObject()) {
+                String cfg = str(me.getAsJsonObject(), "config");
+                if (cfg != null && !cfg.isEmpty()) {
+                    b.mixinConfigs.add(cfg);
                 }
             }
         }
-        return true;
     }
 
     // ---------- QUILT ----------

@@ -178,4 +178,18 @@ public interface Server {
         return new io.papermc.paper.threadedregions.scheduler.RegionScheduler() {
         };
     }
+
+    // ==================== R8-3：P0 permissions 运行时族补齐（bukkit_gap_report.md §4-11） ====================
+
+    /** R8-3（P0 #11）：真实 Bukkit 面——OP 集合（描述符
+     *  {@code ()Ljava/util/Set;}，元素 OfflinePlayer；LuckPerms LPBukkitPlugin
+     *  performFinalSetup 真实调用，performFinalSetup 链 v9.5-R2 之后的下一级缺口）。
+     *  javap 证据（luckperms-bukkit.jarinjar LPBukkitPlugin 常量池）：
+     *  // Method org/bukkit/Server.getOperators:()Ljava/util/Set; */
+    default java.util.Set<org.bukkit.OfflinePlayer> getOperators() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getOperators",
+                "getOperators()");
+        // 查找语义：隔离桩无 op 状态注册表，空集（LuckPerms 按集合遍历处理）
+        return new java.util.HashSet<>();
+    }
 }

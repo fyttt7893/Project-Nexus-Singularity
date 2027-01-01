@@ -375,6 +375,7 @@ public final class HostCommandBridge {
                 if (engine != null) {
                     try {
                         HostBridge bridge = engine.bridge();
+                        // 现代面（1.19+）：Component.literal(String) + sendSystemMessage(Component)
                         Method literal = bridge.mcMethod(
                                 "net.minecraft.network.chat.Component", "literal", "java.lang.String");
                         Method send = bridge.mcMethod(
@@ -383,6 +384,28 @@ public final class HostCommandBridge {
                         if (literal != null && send != null) {
                             Object component = literal.invoke(null, message);
                             send.invoke(source, component);
+                            return;
+                        }
+                        // R8-14 legacy 分支（1.16.5/1.18.2）：Component.literal /
+                        // sendSystemMessage 均为 1.19+ API，在 1.16.5 映射面不存在 →
+                        // 原实现直接落 System.out.println，宿主 RCON 响应面拿不到任何
+                        // 输出（R03 nexus-verify/chunky/serverredirect 全空响应根因）。
+                        // 1.16.5/1.18.2 等价面（官方映射 + obf jar 实证）：
+                        //   字面量组件 = new TextComponent(String)（1.16.5 obf oe 类
+                        //   有 public oe(String) 构造器；Component.nullToEmpty 在
+                        //   obf nr 接口上无真实方法面，不可用）
+                        //   发送 = CommandSource.sendMessage(Component, UUID)
+                        //   （接口 da.a(nr, UUID)，CommandSourceStack 经 db->dd->da
+                        //   层级真实实现；RCON CommandSource 回收到响应缓冲）
+                        Class<?> textComponent = bridge.mcClass(
+                                "net.minecraft.network.chat.TextComponent");
+                        Method legacySend = bridge.mcMethod(
+                                "net.minecraft.commands.CommandSource", "sendMessage",
+                                "net.minecraft.network.chat.Component,java.util.UUID");
+                        if (textComponent != null && legacySend != null) {
+                            Object component = textComponent
+                                    .getConstructor(String.class).newInstance(message);
+                            legacySend.invoke(source, component, (Object) null);
                             return;
                         }
                     } catch (Throwable t) {

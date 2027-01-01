@@ -1,7 +1,7 @@
 # progress/INDEX — 子代理进度文件总索引
 
-> 更新时间：**2027-01-01（SA-7.15 / Task R7-15 滚动维护；R2-16 建档、
-> R3-16/R4-16/R5-16/R6-16 前维护）**。
+> 更新时间：**2027-01-01（SA-8.16 / Task R8-16 滚动维护；R2-16 建档、
+> R3-16/R4-16/R5-16/R6-16/R7-15 前维护）**。
 > Round 1 集成 commit 83d3bf18、Round 2 集成 commit 0b701b2b（门禁 7/7、构建 OK）。
 > **Round 3 集成 commit 647dd9e8**（15+1/16——SA-3.7 超时由主代理接管收尾；门禁
 > 7/7、构建 OK、双端强化测试全绿：五宿主 HOST_OK / GUI_SHOT=OK 54079B /
@@ -26,12 +26,24 @@
 > ModArtifact → Ecosystem 解析不可达 → NCDFE → kernel 扫描链未执行，而
 > F3-GUI/F8/RCON 全绿并存 = 验收面盲区）→ 集成剔除 ModArtifact 后混沌主线
 > 复活（R01/R02 F8/L29/X36；Round 7 派发表 `results/round7_dispatch_plan.md`）。
-> Round 7 进行中（R7-15 本轮快照）。
-> Round 7 各进度文件由子代理**自建**，本索引"跑到哪索引到哪"——快照后新建或
+> **Round 7 集成 commit cbb80828**（15+1/16——SA-7.11 P0 permissions
+> 超时零产出，主代理裁定转 Round 8 重派；门禁 7/7+[8][9][10]、指标
+> 30288/1584/25435/3269/7778）。关键成果：**TitleScreen bootstrap
+> trampoline**（R7-13 CRITICAL 落地，白名单闭包零扩大）+ **SRG 跨版桥生产
+> 接线**（R6-6/R7-16 CRITICAL，TinyRemapperIntegration:394）+ **观测面
+> 五件套**（nexus-boot-failed.txt / NEXUS-PROBE-BEAT / /nexus diag / verify_round
+> ABSENT 分级 / HARNESS-WIPEOUT 识别+主控早停）+ 验收第 13 门 kernel-scan
+> + 白名单门禁 [10] + ClientHarness jarjar 装配；**混沌三家族消失验证 PASS**
+> （R01-R03 FAILED 逐槽零命中；R01/R02/R03/R05 F8/L29-36/X29-36/T73，
+> R04 1.18.2 spawn 卡死 ABORTED 转 R8-11）。
+> Round 8 进行中（R8-16 本轮快照；派发表 `results/round8_dispatch_plan.md`
+> SA-7.8 产出——主攻混沌恒定核心 29 槽八簇）。
+> Round 7/8 各进度文件由子代理**自建**，本索引"跑到哪索引到哪"——快照后新建或
 > 状态翻转的文件以集成阶段复扫为准。状态列：DONE=子代理自报完成；
-> IN_PROGRESS=进行中。「REQUESTS 消账」判定依据 = 集成 commit `e6901639`
+> IN_PROGRESS=进行中。「REQUESTS 消账」判定依据 = 集成 commit `cbb80828`
 > 后树内实测（接线点 / 日志面 / 制品打包逐项 grep 复核，非自报；R5 及以前
-> 消账态以 R6-16 于 commit `3204734d`+`a59cd6b6` 后的复扫为准）。
+> 消账态以 R6-16 于 commit `3204734d`+`a59cd6b6` 后、R6 以 R7-15 于
+> commit `e6901639` 后的复扫为准）。
 
 ## 索引表（progress/round_*_agent_*.md）
 
@@ -165,30 +177,64 @@ Round 6 重做；bundler 捕获链/NSME 桥消费/GLFW 事件流/资产台账/R6
 复活 R01/R02 F8/L29/X36，SUMMARY 行 total=71 loaded=40/34 实测在
 `logs/round_01_run.out`/`round_02_run.out`）。
 
-### Round 7（在建，快照 R7-15；派发表 = `results/round7_dispatch_plan.md`（SA-6.13 产出）+ 主代理 round7_plan）
+### Round 7（终态，集成 commit cbb80828，15+1/16；R8-16 终态化；派发表 = `results/round7_dispatch_plan.md`（SA-6.13 产出）+ 主代理 round7_plan）
+
+| 轮次 | 代理 | 文件 | 标题 | 状态 | 关键 REQUESTS 消账 |
+|---|---|---|---|---|---|
+| R7 | SA-7.1 | `round_7_agent_1.md` | bootstrap 白名单闭包门禁（round7_plan R7-1） | DONE | 消账：`tools/bootstrap_whitelist_check.py` 入树 + code_review.sh 附加门禁 [10]（白名单类常量池闭包 ⊆ 白名单∪JDK 四态判定，WARN 3 条人工核不阻断）——R6-13 防再犯固化 |
+| R7 | SA-7.2 | `round_7_agent_2.md` | acceptance 第 13 门 kernel-scan（round7_plan R7-3） | DONE（静态交付，复跑转主代理） | 消账：[5c] 第 13 门落地（fixture-dropin 预置 + NEXUS-MOD≥1 + nexus-report.json 可解析 + premain 栈定位诊断）——R6-13 验收盲区补齐；bash -n + 离线重放 PASS/FAIL 双路；全验收复跑因混沌 25565 占用转主代理（REQ#1） |
+| R7 | SA-7.3 | `round_7_agent_3.md` | 主控 harness 自毁早停（round7_plan R7-4） | DONE | 消账：master_test_runner_v8.sh [5/8] 早停（premain failed 栈 OR NEXUS-MOD=0 且 >300s → HARNESS-WIPEOUT + break）+ 连续 2 轮自毁整体 abort |
+| R7 | SA-7.4 | `round_7_agent_4.md` | premain 失败可见化 + nexus-probes 心跳（round7_plan R7-6/R7-7） | DONE | 消账：NexusAgent premain 兜底 `nexus-boot-failed.txt` + NexusKernel probeThread 15s `NEXUS-PROBE-BEAT` + finally 终态行（观测面五件套①②） |
+| R7 | SA-7.5 | `round_7_agent_5.md` | /nexus diag 回显 boot-failed + 六层捕获诊断 | DONE | 消账：[BOOT]/[CAPTURE] 聚合（HostBridge 六层捕获 + nexus-boot-failed.txt 回显，观测面五件套③） |
+| R7 | SA-7.6 | `round_7_agent_6.md` | verify_round ABSENT×N 分级记账（round7_plan R7-8） | DONE | 消账：absent≥50% → HARNESS-WIPEOUT 独立计数（不逐槽计 FAILED）+ aggregate_v8 回溯去污染 + chaos_monitor 零改动兼容（6 轮重放矩阵，观测面五件套④）；boot-failed 归档 REQ 转主代理 |
+| R7 | SA-7.7 | `round_7_agent_7.md` | chaos_monitor HARNESS-WIPEOUT 识别（round7_plan R7-13） | DONE | 消账：快照单轮级自灭判定（probes=0 且 absent≥50% 且 NEXUS-MOD=0）+ 家族聚类去污染（观测面五件套⑤） |
+| R7 | SA-7.8 | `round_7_agent_8.md` | 混沌盯梢 + v95 同比回填（round7_plan R7-11） | DONE | 消账：R01/R02/R03/R05 完成态台账 F8/L29-36/X29-36/T73 + v95 同比（装载成功面 F+L 39→43）+ **三家族消失验证 PASS**（R01-R03 FAILED 逐槽 grep createLogger/SOUND_EVENTS/newEventChannel 零命中）+ `results/round8_dispatch_plan.md` 产出 |
+| R7 | SA-7.9 | `round_7_agent_9.md` | ClientHarness jarjar 装配修复（R6-4 REQUEST #1 落地） | DONE | 消账：6 行 patch（JarJarExtractor.collectJarJar→extras + nexus.home 提取根）——create client AbstractRegistrate NCDFE/CNFE 清零、CreateRegistrate 装载执行（T2 复现→T3 修复）；REQ#2 extras 装配两处分叉转 NexusKernel owner |
+| R7 | SA-7.10 | `round_7_agent_10.md` | dual_end runner .nexus-meta sidecar 拷贝修复（R6-8 REQUEST#1 落地） | DONE | 消账：staging/dry-run 段 sidecar 拷贝（R6-8 REQ#1 端到端生效）+ master_v8 零改动排查结论归档 |
+| R7 | SA-7.11 | `round_7_agent_11.md` | LuckPerms P0 permissions 运行时族 | DONE (no-output，R8 重派) | 主代理集成裁定：超时零产出（git 状态 permissions 域无改动）→ Round 8 重新派发（SA-8.3 在途） |
+| R7 | SA-7.12 | `round_7_agent_12.md` | LuckPerms P1 login 事件族 + P2 server/Folia 杂项 | DONE (partial, integrated) | 消账：bukkit_gap_report #12-30（login 事件族 5 项 + server/Folia 杂项 14 项）入树全量编译 0 error；消账核验与 LuckPerms 回归留 Round 8 |
+| R7 | SA-7.13 | `round_7_agent_13.md` | bootstrap 白名单方案对比归档 + v2 完备性勘验（round7_plan R7-9 治理面） | DONE | 消账：v1/v2 对比 + javap 闭包勘验矩阵全 PASS（DOCUMENTATION §2 归档段）；REQ#1 TitleScreenHook 注入面缺口（CRITICAL）trampoline 修法定案——**R7 集成落地**（NexusHooks.onTitleScreenInit）；REQ#2 hooks 开区间断言转 SA-7.1 面 |
+| R7 | SA-7.14 | `round_7_agent_14.md` | code_review 门禁巡检 | DONE | 消账：7 门禁 + [8][9] + SA-7.1 新 [10] 兼容巡检；R7-15 验收面语义边界代落 code_review.sh 头注释 |
+| R7 | SA-7.15 | `round_7_agent_15.md` | 文档 Round 6 完成态收尾 + 验收面语义标注 | DONE | 消账：CHANGELOG/DOCUMENTATION/INDEX R6 终态 + R7 快照 + §5.4 语义边界 + §2 白名单 v2 段 + 指标 R6 锚点 |
+| R7 | SA-7.16 | `round_7_agent_16.md` | ForgeSrgRemapper 三段并行改动整体回归 | DONE | 消账：零改动回归（SelfTestR7A16 36/0 + SrgGapReport 15 checks + 全池复扫 NO_TSRG −98.4% / RESOLVER_FORM_MISS −100%）；CRITICAL REQUEST 跨版桥生产接线 → **集成落地**（TinyRemapperIntegration:394）；REQ#2-5（SrgGapReport 链候选集硬编码等）转后续 |
+
+**Round 7 终态：16/16 文件全部 DONE**（计 15+1/16——SA-7.11 P0 permissions
+超时零产出转 Round 8 重派；trampoline / 跨版桥生产接线 / 观测面五件套 / 验收
+第 13 门 / 白名单门禁 [10] 均集成横幅实证，commit cbb80828）。
+
+### Round 8（在建，快照 R8-16；派发表 = `results/round8_dispatch_plan.md`（SA-7.8 产出）+ 主代理 round8_plan）
 
 | 轮次 | 代理 | 文件 | 标题 | 状态 | 备注 |
 |---|---|---|---|---|---|
-| R7 | SA-7.1 | `round_7_agent_1.md` | bootstrap 白名单闭包门禁（round7_plan R7-1） | DONE（自报） | 白名单类常量池外部引用 ⊆ 白名单 ∪ JDK 四态判定（PASS/WARN/FAIL）+ code_review.sh 附加门禁段——快照时点树内工具文件未见，以集成复扫为准 |
-| R7 | SA-7.3 | `round_7_agent_3.md` | 主控 harness 自毁早停 | DONE | master_test_runner_v8.sh [5/8] 早停判定（premain failed 栈 OR NEXUS-MOD=0 且 >300s → HARNESS-WIPEOUT + break）+ 连续 2 轮自毁整体 abort；bash -n + 离线重放验证 |
-| R7 | SA-7.9 | `round_7_agent_9.md` | ClientHarness jarjar 装配修复（R6-4 REQUEST #1 落地） | IN_PROGRESS | R6-4 定案 6 行 patch（extras += JarJarExtractor.collectJarJar + honor -Dnexus.home）；+12 行已入树（R7-15 verify_docs 漂移观测：total=30229 / handwritten=3252） |
-| R7 | SA-7.13 | `round_7_agent_13.md` | bootstrap 白名单方案对比归档 + v2 完备性勘验（round7_plan R7-9 治理面） | DONE（15:03 UTC） | v1（加 Ecosystem）vs v2（剔除）对比 + javap 闭包勘验矩阵全 PASS（v2 为准）+ DOCUMENTATION §2 归档段（与 R7-15 架构段互补不重复）；REQ#1 **TitleScreenHook 注入面缺口（v2 残留 CRITICAL，v1 同有非回归）**——真实 bundler 客户端 NCDFE，修法建议 JDK-only trampoline（勿直加白名单）；REQ#2 hooks 开区间断言转 SA-7.1 |
-| R7 | SA-7.14 | `round_7_agent_14.md` | code_review 门禁巡检 | IN_PROGRESS | 7 门禁 + [8][9] + SA-7.1 附加段巡检；R7-15 验收面语义边界已由其代落注 scripts/code_review.sh 头注释 |
-| R7 | SA-7.15 | `round_7_agent_15.md` | 文档 Round 6 完成态收尾 + 验收面语义标注 | DONE | 本索引维护者（R6 终态 + R7 快照 + 台账；DOCUMENTATION §5.4 语义边界 + §2 白名单 v2 段 + 指标 R6 锚点；CHANGELOG Round 6 完成态） |
+| R8 | SA-8.1 | `round_8_agent_1.md` | Fabric 无 entrypoint 族复活（A 簇 11 槽/轮） | IN_PROGRESS | ModScanner/EntrypointInvoker 独占——mixin-only 型无入口装载语义（隔离探测而非直判 FAILED） |
+| R8 | SA-8.2 | `round_8_agent_2.md` | carpet ClassFormatError 根修（F 簇 2 槽） | IN_PROGRESS | 1.16.5 MinecraftServer Duplicate method name "T"——双段 SRG 链桥接类去重 |
+| R8 | SA-8.3 | `round_8_agent_3.md` | LuckPerms adventure 注入 + P0 permissions 补齐（E 簇 3 槽；R7-11 重派） | IN_PROGRESS | org/bukkit permissions 域独占——jarinjar adventure 检测 + P0 11 项 |
+| R8 | SA-8.4 | `round_8_agent_4.md` | create-1.20.1 registrate 跨 loader 访问桥（C 簇 1 槽） | IN_PROGRESS | IllegalAccessError——unnamed module 间 private 字段 `ctb.i` 访问桥 |
+| R8 | SA-8.5 | `round_8_agent_5.md` | create-1.21.1 / aeronautics neoforge 面（C 簇 2 槽） | IN_PROGRESS | 1.21.1 VerifyError（simibubi 段）+ bundled @Mod entry 定位 |
+| R8 | SA-8.6 | `round_8_agent_6.md` | VerifyError/ITE 翻译桥（B 簇 4 槽） | IN_PROGRESS | lambda 返回类型跨版适配 + capabilities 继承链（javap 定形 + 桥方法） |
+| R8 | SA-8.7 | `round_8_agent_7.md` | waystones+balm 构造链深挖（D 簇 3 槽） | IN_PROGRESS | SRG_MEMBER 缺口（yt.m_135827_/ad.m_214686_）+ balm neoforge VE |
+| R8 | SA-8.8 | `round_8_agent_8.md` | supplementaries platform 内部类（H 簇 1 槽） | IN_PROGRESS | NCDFE platform/ReplaceRopeByConfigModifier |
+| R8 | SA-8.9 | `round_8_agent_9.md` | Morph$1 匿名内部类 bay 可见性（G 簇 1 槽） | IN_PROGRESS | 合成类未入 bay 索引——合成关系桥 |
+| R8 | SA-8.10 | `round_8_agent_10.md` | slimefun BukkitKernel ITE（H 簇 1 槽） | IN_PROGRESS | loadPlugin 反射构造失败根因（MODLIB_API 面） |
+| R8 | SA-8.11 | `round_8_agent_11.md` | R04 宿主 1.18.2 spawn 卡死排查（R04 整轮 73 槽记账面） | IN_PROGRESS | Preparing spawn area 0% 卡死（Chunky 嫌疑）——探测相健康非 harness 自灭 |
+| R8 | SA-8.12 | `round_8_agent_12.md` | jei@1.21.1 残余 ITE（host 相关 1 槽） | IN_PROGRESS | 1.21.1 个体差异面（1.16.5/24w06a 均 LOADED） |
+| R8 | SA-8.13 | `round_8_agent_13.md` | Clumps@24w06a obf 缺类（host 相关 4 槽） | IN_PROGRESS | NCDFE: bow——snapshot obf 命名漂移补段映射 |
+| R8 | SA-8.14 | `round_8_agent_14.md` | worldedit@24w06a IllegalState + fixture 版本门控（R8-14/15 合并，host 相关 2 槽 + 观测面） | IN_PROGRESS | host 版本分支 + cherry_log 门控 + R03 nexus-verify 空响应勘验 |
+| R8 | SA-8.15 | `round_8_agent_15.md` | 混沌终局盯梢（R04-R16 记账面，原派发 R8-16 任务） | IN_PROGRESS | 每轮 F/L/X/S + 家族分布台账（round8_dispatch_plan §0 格式） |
+| R8 | SA-8.16 | `round_8_agent_16.md` | 门禁巡检 + 文档 Round 7 收尾（本索引维护者） | IN_PROGRESS | 双拍巡检：首拍（15:31Z）7/7+[8][9][10] 全绿 exit 0；次拍（15:40Z）[4/7] FAIL（TranslationEngine R8-12 在途点名字面，归属 SA-8.12 记录不代修）+ [6/7] 漂移 missing=8（集成值锚点维持）；CHANGELOG/DOCUMENTATION/INDEX R7 终态 + R8 快照 |
 
-**尚未建档的 Round 7 代理**（快照时点）：第 13 验收门 kernel-scan（R7-2 在建）、
-premain 失败可见化、nexus-probes 心跳、verify_round ABSENT 分级、bukkit
-P0/P1/P2、修复后混沌复跑 v95 同比回填等任务在途——文件由子代理自建，建档后由
-下轮 INDEX 或集成阶段补录。第 13 门落地前，验收面语义边界以 DOCUMENTATION.md
-§5.4（R7-15 标注）与 scripts/code_review.sh 头注释为准。
+**Round 8 快照注记**：16 文件全部建档（15:28Z 集体启动）；状态以集成阶段复扫
+为准。混沌主线在跑（盯梢面 = SA-8.15）。org/bukkit permissions 域当前由
+SA-8.3 独占修改中——本轮门禁巡检对其域内违例仅记录归属不代修。
 
-## REQUESTS 总消账台账（Round 1/2 全量 + Round 3/4/5/6 消账态；基准树 = commit e6901639）
+## REQUESTS 总消账台账（Round 1/2 全量 + Round 3/4/5/6/7 消账态；基准树 = commit cbb80828）
 
 > 状态口径：**已落地（X）**=树内实测在案（X=落地轮次/代理）；**部分**=部分落地；
 > **待落地**=有明确承接方；**主代理决策**=需主代理裁决/调度；**事实归档**=无需代码
-> 变更的说明性条目。判定基准树 = commit `e6901639` + R7-15 本轮 grep 复核
-> （Round 6 消账态：R6 各代理交付以树内实测 + 引擎集成横幅为准；Round 5 及
-> 以前消账态以 R6-16 于 commit `3204734d`+`a59cd6b6` 后的复扫为准）。
+> 变更的说明性条目。判定基准树 = commit `cbb80828` + R8-16 本轮 grep 复核
+> （Round 7 消账态：R7 各代理交付以树内实测 + 引擎集成横幅为准；Round 5 及
+> 以前消账态以 R6-16 于 commit `3204734d`+`a59cd6b6` 后、R6 以 R7-15 于
+> commit `e6901639` 后的复扫为准）。
 
 ### Round 1
 
@@ -406,19 +452,41 @@ ClientHarness predefineInto（R6-3 REQ，随 SA-7.9 同文件落地）；三家�
 证据同比（ichunutil/SOUND_EVENTS/newEventChannel，待修复后复跑数据）。R6
 代理自身 REQUESTS 细节见各 progress 文件。
 
+### Round 7（已集成，commit cbb80828；消账态以 R8-16 本轮复扫为准）
+
+R7 全 16 文件 DONE（15+1/16，SA-7.11 no-output 转 R8 重派）。
+**R6 遗留消账**：create client jarjar 6 行 patch（R6-4 → SA-7.9 落地，
+create client NCDFE/CNFE 清零）；跨版桥生产接线（R6-6/R7-16 CRITICAL →
+集成落地 TinyRemapperIntegration:394，无 tsrg 版残余 SRG 兜底）；acceptance
+第 13 门 kernel-scan（R7-2）+ 验收面语义标注（R7-15 文档面/code_review.sh
+头注）；白名单闭包门禁（R7-1 → 附加门禁 [10]）与方案对比归档（R7-13）；
+主控自毁早停（R7-3）；premain 可见化 / nexus-probes 心跳（R7-4/R7-5）；
+verify_round ABSENT 分级（R7-6）+ HARNESS-WIPEOUT 识别（R7-7）；dual_end
+sidecar（R6-8 REQ#1 → SA-7.10）；bukkit P1/P2（SA-7.12 partial，P0 重派
+SA-8.3）；三家族修复证据同比（SA-7.8 零命中定案）+ Round 8 派发表产出。
+R7-13 REQ#1 TitleScreenHook 注入面缺口 → **trampoline 集成落地**
+（NexusHooks.onTitleScreenInit，白名单闭包零扩大）。
+
+**Round 7 仍开放项（转 Round 8/主代理）**：SA-7.2 REQ#1 混沌收尾后
+acceptance 13 门全验收复跑 + REQ#2 字面量晋升 gate_literals；SA-7.9 REQ#2
+extras 装配两处分叉（NexusKernel owner）；R7-16 REQ#1-5（SrgGapReport 链
+候选集硬编码 / spark srgEra 门放行 / TSRG1 owner 第 5 候选 / DataComponents
+适配 1.18.2 扩面等）；SA-7.12 LuckPerms 消账核验与回归；SA-7.13 REQ#2 hooks
+开区间断言（SA-7.1 面后续）；R7-6 REQ nexus-boot-failed.txt 归档进
+results/round_N/。R7 代理自身 REQUESTS 细节见各 progress 文件。
+
 ## 备注
 
-1. **文档指标（Round 6 集成值锚点）**：30221 / 1584 / 25393 / 3244 / 7777
-   （methods.total/stateful/recorded/handwritten/files.scanned）于 Round 6 集成
-   （commit e6901639）回填，门禁 7/7、acceptance 12/12 复验。R7-15 本轮复跑
-   `tools/verify_docs.py`：**checked=211 references**——文件引用面全 PASS
-   （含本轮 DOCUMENTATION 终态指标表恢复多行结构并补 stateful/recorded/
-   handwritten 三锚点行），missing 全部为 R7 在途指标漂移且持续增长（收工时点
-   复算 total=30262 / stateful=1585 / recorded=25415 / handwritten=3262 /
-   files=7778——SA-7.9 ClientHarness 装配、premain 可见化、bukkit P0/P1 等
-   多代理并行落码叠加）——锚点维持 Round 6 集成值不预改，**成员计数 Round 7
-   集成时重算回填**。（上轮注记：R6-16 曾记 checked=194/missing=6 在途态，
-   R6 集成回填后归零。）
+1. **文档指标（Round 7 集成值锚点）**：30288 / 1584 / 25435 / 3269 / 7778
+   （methods.total/stateful/recorded/handwritten/files.scanned）于 Round 7
+   集成（commit cbb80828）回填，门禁 7/7+[8][9][10]。R8-16 双拍巡检
+   `tools/verify_docs.py`：首拍（15:31Z）**checked=211, missing=0**——与
+   集成值完全一致；次拍（15:40Z）**checked=215, missing=8**（四文档指标
+   锚点 ×2：files 7778→7779 / total 30288→30311 / recorded 25435→25442 /
+   handwritten 3269→3285）——R8 在途落码所致（SA-8.12 TranslationEngine
+   A2 RL 构造器桥新文件等，stateful 1584 未动）——锚点维持 Round 7 集成值
+   不预改，**成员计数 Round 8 集成时重算回填（主代理同步）**。（上轮注记：
+   R7-15 曾记 R7 在途 30262/1585/25415/3262/7778 漂移态，R7 集成回填后归零。）
 2. Round 1 集成（commit 83d3bf18）：门禁 7/7、构建 OK、安装器 12/12，集成期修正
    KernelConflicts（NsmeBridgeForgeNetwork 反射化）与门禁 2 UOE（→
    NbtCodecUnavailableException）；Round 2 集成（commit 0b701b2b）：门禁 7/7、
@@ -430,7 +498,10 @@ ClientHarness predefineInto（R6-3 REQ，随 SA-7.9 同文件落地）；三家�
    checked=180 missing=0；Round 5 集成（commit 3204734d + a59cd6b6，15+1/16）：
    门禁 7/7、bundler 捕获链闭环（acceptance 12/12）；**Round 6 集成（commit
    e6901639，15+1/16）**：门禁 7/7、acceptance 12/12 复验、bootstrap 白名单
-   v2 根修（R6-13 归因）——七轮明细见 `CHANGELOG.md` v9.6 条目。混沌主线
+   v2 根修（R6-13 归因）；**Round 7 集成（commit cbb80828，15+1/16）**：门禁
+   7/7+[8][9][10]——TitleScreen trampoline + SRG 跨版桥生产接线 + 观测面
+   五件套 + 验收第 13 门 kernel-scan；混沌三家族消失验证 PASS（R01/R02/
+   R03/R05 F8/L29-36/X29-36/T73）——七轮明细见 `CHANGELOG.md` v9.6 条目。混沌主线
    16×64：12:35 首启 FATAL（JDK 硬编码，R4 集成修复）；13:08 二度 FATAL
    （bundler 捕获失效 → R5 集成根治）；13:58 第三次重启过 acceptance 门后
    R01/R02 因 v1 白名单 NCDFE 全灭（HARNESS-WIPEOUT，R6-13 归因）；**R6 集成

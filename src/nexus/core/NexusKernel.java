@@ -43,6 +43,18 @@ public final class NexusKernel {
     private static boolean mixinOnline;
     private static String homeDir = "unknown";
 
+    /**
+     * R8-11：探测相存活标志（HOST-RESOURCE-WATCHDOG 生命周期锚点——
+     * 探测线程启动前置 true、finally 清零，看门狗据此退场）。
+     */
+    static final AtomicBoolean PROBES_LIVE = new AtomicBoolean(false);
+
+    /**
+     * R8-11：看门狗置位的探测节流标志（hostResourceGate 读取）。置位时探测
+     * 线程在工件之间让出调度窗口（CPU/GC/宿主 worldgen 缓冲），清除即恢复。
+     */
+    static volatile boolean probeThrottleEngaged;
+
     private NexusKernel() {
     }
 
@@ -246,6 +258,11 @@ public final class NexusKernel {
             }, "nexus-probes-beat");
             beat.setDaemon(true);
             beat.start();
+            // R8-11 HOST-RESOURCE-WATCHDOG：探测相资源压力看门狗（启动/退场随
+            // 探测相；详见 startHostResourceWatchdog 注释——R04 1.18.2 spawn
+            // 卡死根因承接：探测相重映射峰值 × 外部 javac → 全局 OOM 杀宿主）。
+            PROBES_LIVE.set(true);
+            Thread resourceWatchdog = startHostResourceWatchdog();
             Throwable fatal = null;
             try {
                 Map<String, Object> report = runProbes(home, hostFinal, quarantineFinal, unreadableFinal);
@@ -258,6 +275,9 @@ public final class NexusKernel {
             } catch (Throwable t) {
                 fatal = t;
             } finally {
+                PROBES_LIVE.set(false);
+                probeThrottleEngaged = false;
+                resourceWatchdog.interrupt();
                 beat.interrupt();
                 // R7-4 终态行：正常 = runProbes 尾部既有 NEXUS-ROUND-SUMMARY（不重复发）；
                 // 异常 = 同前缀 ERROR 行，harness 对 NEXUS-ROUND-SUMMARY 的 grep 仍命中，
@@ -328,6 +348,7 @@ public final class NexusKernel {
             NexusLogger.result("NEXUS-MOD " + describe(a) + " -> UNREADABLE");
         }
         for (ModArtifact a : quarantined) {
+            hostResourceGate(); // R8-11：看门狗压力置位时工件间让出调度窗口
             CompatVerdict verdict = CompatVerdict.ISOLATED_PROBED;
             String diagnostic = "";
             NexusClassLoader loader = null;
@@ -758,6 +779,139 @@ public final class NexusKernel {
             NexusLogger.info("NSME-FABRIC-RETRY: skipped ("
                     + retryFailure.getClass().getSimpleName() + ")");
             return new NsmeRetryOutcome(false, diagnostic);
+        }
+    }
+
+    /**
+     * R8-11：探测相资源节流门（看门狗置位时让出调度窗口）。
+     *
+     * <p>R04（1.18.2）实锤链：2 核/4GB 无 swap 沙箱，探测相 71 舱重映射与宿主
+     * spawn worldgen 并发 → JVM anon-rss 2.6GB 顶格 + 并行 javac 触发全局 OOM
+     * → 宿主被 SIGKILL（dmesg 14:53:19Z == run.out 末行 14:53:18）→ harness
+     * Done-watch 以进程死亡提前 FATAL。每工件之间最多让出 4×750ms，健康轮次
+     * 标志不置位时零开销直接返回。</p>
+     */
+    static void hostResourceGate() {
+        if (!probeThrottleEngaged) {
+            return;
+        }
+        for (int i = 0; i < 4 && probeThrottleEngaged && PROBES_LIVE.get(); i++) {
+            try {
+                Thread.sleep(750L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
+    }
+
+    /**
+     * R8-11 HOST-RESOURCE-WATCHDOG：探测相期间的宿主资源压力看门狗。
+     *
+     * <p>每 15s 采样 heap 占用与 /proc/meminfo MemAvailable（Linux；不可读跳过）：</p>
+     * <ul>
+     *   <li>首拍越线（heap ≥ 90% max 或 OS 可用 &lt; 400MB）→ NEXUS-RESOURCE-WARN
+     *       结果行 + 探测节流置位（hostResourceGate 生效）；</li>
+     *   <li>连续 2 拍越线 → 一次性 NEXUS-RESOURCE-DIAG + 全线程栈 dump
+     *       （R04 式「spawn 0% 静默卡死 + 外部 OOM-kill」复发即有证据面）；</li>
+     *   <li>探测相结束（PROBES_LIVE 清零/中断）即退场；健康轮次零输出。</li>
+     * </ul>
+     */
+    static Thread startHostResourceWatchdog() {
+        Thread t = new Thread(() -> {
+            int breachStreak = 0;
+            boolean dumpTaken = false;
+            while (PROBES_LIVE.get() && !Thread.currentThread().isInterrupted()) {
+                try {
+                    Thread.sleep(15_000L);
+                } catch (InterruptedException e) {
+                    return;
+                }
+                if (!PROBES_LIVE.get()) {
+                    return;
+                }
+                java.lang.management.MemoryUsage heap =
+                        java.lang.management.ManagementFactory.getMemoryMXBean()
+                                .getHeapMemoryUsage();
+                long heapPct = heap.getMax() > 0L
+                        ? Math.max(0L, Math.min(100L, heap.getUsed() * 100L / heap.getMax()))
+                        : 0L;
+                long osAvailMb = osMemAvailableMb();
+                boolean breach = heapPct >= 90L || (osAvailMb >= 0L && osAvailMb < 400L);
+                if (breach) {
+                    breachStreak++;
+                    probeThrottleEngaged = true;
+                    NexusLogger.result("NEXUS-RESOURCE-WARN: probe phase under memory "
+                            + "pressure (heap=" + heapPct + "% of " + (heap.getMax() >> 20)
+                            + "MB, osAvailable=" + (osAvailMb < 0L ? "n/a" : osAvailMb + "MB")
+                            + ") — probe throttling engaged; host spawn worldgen may "
+                            + "stall and JVM is at OOM-kill risk (R8-11: R04 1.18.2 form)");
+                    if (breachStreak >= 2 && !dumpTaken) {
+                        dumpTaken = true;
+                        dumpAllThreadsOnce();
+                    }
+                } else {
+                    breachStreak = 0;
+                    probeThrottleEngaged = false;
+                }
+            }
+        }, "nexus-hostgen-watchdog");
+        t.setDaemon(true);
+        t.setPriority(Thread.NORM_PRIORITY - 1);
+        t.start();
+        return t;
+    }
+
+    /** /proc/meminfo MemAvailable（MB）；非 Linux/不可读返回 -1（不参与判定）。 */
+    static long osMemAvailableMb() {
+        try (java.io.BufferedReader reader = new java.io.BufferedReader(
+                new java.io.InputStreamReader(java.nio.file.Files.newInputStream(
+                        java.nio.file.Paths.get("/proc/meminfo")),
+                        java.nio.charset.StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.startsWith("MemAvailable:")) {
+                    String[] parts = line.split("\\s+");
+                    if (parts.length >= 2) {
+                        return Long.parseLong(parts[1]) / 1024L; // kB -> MB
+                    }
+                    break;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 非 Linux 或不可读：不参与判定（返回 -1）
+        }
+        return -1L;
+    }
+
+    /**
+     * R8-11 一次性全线程栈 dump（资源压力持续 2 拍时触发；每 JVM 一次）。
+     * 每线程 ≤12 帧，输出前缀 NEXUS-RESOURCE-DIAG-*，供轮次复盘直接定位
+     * 阻塞者（R04 形态复发时不再依赖 dmesg 反推）。
+     */
+    static void dumpAllThreadsOnce() {
+        try {
+            java.lang.management.ThreadInfo[] infos =
+                    java.lang.management.ManagementFactory.getThreadMXBean()
+                            .dumpAllThreads(true, true);
+            NexusLogger.result("NEXUS-RESOURCE-DIAG: sustained memory pressure during "
+                    + "probe phase — full thread dump (" + infos.length + " threads) follows");
+            for (java.lang.management.ThreadInfo info : infos) {
+                StringBuilder sb = new StringBuilder(96);
+                sb.append("NEXUS-RESOURCE-DIAG-THREAD: \"").append(info.getThreadName())
+                        .append("\" ").append(info.getThreadState());
+                if (info.getLockName() != null) {
+                    sb.append(" on lock ").append(info.getLockName());
+                }
+                NexusLogger.result(sb.toString());
+                StackTraceElement[] frames = info.getStackTrace();
+                for (int i = 0; i < frames.length && i < 12; i++) {
+                    NexusLogger.result("NEXUS-RESOURCE-DIAG-FRAME:     at " + frames[i]);
+                }
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("NEXUS-RESOURCE-DIAG: thread dump failed ("
+                    + t.getClass().getSimpleName() + ")");
         }
     }
 

@@ -162,6 +162,163 @@ public final class TranslationEngine {
         return null;
     }
 
+    // ================= [A2] ResourceLocation 构造器桥（R8-12） =================
+
+    /** mod（mojmap）侧 ResourceLocation owner（internal 形态）。 */
+    static final String RL_OWNER = "net/minecraft/resources/ResourceLocation";
+
+    /**
+     * R8-12（results/round_1/run.out:4392 逐行归档）：jei@1.21.1 ITE 根因 =
+     * `mezz.jei.api.recipe.RecipeType.create` → `new ResourceLocation(String,String)`
+     * 经 [B] NamespaceRemapper 译为 1.21.1 obf `akr.<init>(String,String)` 后
+     * IllegalAccessError——1.20.5+ Mojang 把 ResourceLocation 构造器私有化 +
+     * 静态工厂化（fromNamespaceAndPath/parse）；1.16.5(vk)/24w06a(ajh)/1.20.4(ahg)
+     * 均公有构造器形态（jei 三宿主 NEXUS_LOADED 唯 1.21.1 IAE，个体差异面）。
+     * 门控判据（映射驱动，不加载宿主类）：宿主官方映射含
+     * `fromNamespaceAndPath(String,String)` 成员 = 1.20.5+ 工厂化形态铁证；
+     * 旧形态宿主无此成员 → 门控关闭，零扰动（balm/waystones@1.21.1 同签名共害顺带覆盖）。
+     */
+    private volatile Boolean rlCtorBridgeArmed;
+
+    /** 宿主是否为 RL 构造器私有形态（1.20.5+ 工厂化；懒判定一次性缓存；自验证面公开）。 */
+    public boolean rlCtorBridgeNeeded() {
+        Boolean armed = rlCtorBridgeArmed;
+        if (armed == null) {
+            String factory = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                    RL_OWNER.replace('/', '.'), "fromNamespaceAndPath",
+                    "(Ljava/lang/String;Ljava/lang/String;)"));
+            armed = factory != null;
+            rlCtorBridgeArmed = armed;
+            if (armed) {
+                NexusLogger.info("RL-CTOR-BRIDGE armed: host ResourceLocation is 1.20.5+ "
+                        + "private-ctor/factory form (fromNamespaceAndPath -> " + factory
+                        + "); mod-side 'new ResourceLocation(...)' calls rewritten to "
+                        + "NxAdapters factory bridge (R8-12 jei@1.21.1 ITE root cause)");
+            }
+        }
+        return armed;
+    }
+
+    /** 可桥的 RL 构造器形态 → NxAdapters 适配方法（仅 NEW 型构造调用可桥；super() 调用点不可桥，保持原样）。 */
+    static final class RlCtorBridge {
+        final String adapterName;
+        final String adapterDesc;
+        RlCtorBridge(String adapterName, String adapterDesc) {
+            this.adapterName = adapterName;
+            this.adapterDesc = adapterDesc;
+        }
+    }
+
+    /** mod 形态 RL 构造器描述符 → 适配方法；不可桥形态返回 null。 */
+    static RlCtorBridge rlCtorBridgeFor(String initDesc) {
+        if ("(Ljava/lang/String;Ljava/lang/String;)V".equals(initDesc)) {
+            return new RlCtorBridge("resourceLocationOf$0",
+                    "(Ljava/lang/String;Ljava/lang/String;)" + "Lnet/minecraft/resources/ResourceLocation;");
+        }
+        if ("(Ljava/lang/String;)V".equals(initDesc)) {
+            return new RlCtorBridge("resourceLocationParse$0",
+                    "(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;");
+        }
+        return null;
+    }
+
+    /**
+     * 类内 RL 构造调用形态预扫（门控开启时才付此开销）：
+     * 收集全部 `RL.<init>` 描述符 + 校验每个 `NEW RL` 后紧跟 `DUP`（javac 构造调用
+     * 恒定形态；非该形态 → 本类保守不桥，报真实可诊断错误）。仅当全部形态可桥
+     * 且 NEW/DUP 配对成立时才返回可桥标记。
+     */
+    private static boolean scanRlCtorCallsBridgeable(byte[] bytes) {
+        boolean[] bridgeable = {true};
+        try {
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    return new MethodVisitor(Opcodes.ASM9) {
+                        boolean expectDupAfterNewRl = false;
+
+                        void sawCodeInstruction() {
+                            // NEW RL 之后除紧随 DUP 外出现任何实际指令 → 配对破裂（保守不桥）
+                            if (expectDupAfterNewRl) {
+                                expectDupAfterNewRl = false;
+                                bridgeable[0] = false;
+                            }
+                        }
+
+                        @Override
+                        public void visitTypeInsn(int opcode, String type) {
+                            sawCodeInstruction();
+                            if (opcode == Opcodes.NEW && RL_OWNER.equals(type)) {
+                                expectDupAfterNewRl = true;
+                            }
+                        }
+
+ @Override
+                        public void visitInsn(int opcode) {
+                            if (expectDupAfterNewRl) {
+                                expectDupAfterNewRl = false;
+                                if (opcode != Opcodes.DUP) {
+                                    bridgeable[0] = false;
+                                }
+                            }
+                        }
+
+                        @Override
+                        public void visitIntInsn(int opcode, int operand) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitVarInsn(int opcode, int var) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitFieldInsn(int opcode, String owner, String name,
+                                String desc) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitMethodInsn(int opcode, String owner, String name,
+                                String desc, boolean isInterface) {
+                            sawCodeInstruction();
+                            if (RL_OWNER.equals(owner) && "<init>".equals(name)
+                                    && rlCtorBridgeFor(desc) == null) {
+                                bridgeable[0] = false; // 不支持的构造器形态（如 (String[])）
+                            }
+                        }
+
+                        @Override
+                        public void visitJumpInsn(int opcode, org.objectweb.asm.Label label) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitLdcInsn(Object value) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitInvokeDynamicInsn(String name, String desc,
+                                org.objectweb.asm.Handle bsm, Object... bsmArgs) {
+                            sawCodeInstruction();
+                        }
+
+                        @Override
+                        public void visitMultiANewArrayInsn(String desc, int dims) {
+                            sawCodeInstruction();
+                        }
+                    };
+                }
+            }, 0);
+        } catch (Throwable t) {
+            return false; // 预扫失败：保守不桥（保持原样，真实报错可诊断）
+        }
+        return bridgeable[0];
+    }
+
     // ================= [A] 调用点重写 =================
 
     /** 对隔离舱 mod 字节码执行 [A] 配方拦截 + [B] 命名空间重映射。session=null 直通。 */
@@ -176,19 +333,73 @@ public final class TranslationEngine {
     private byte[] rewriteCalls(String className, byte[] bytes, TranslationSession session) {
         try {
             boolean[] touched = {false};
+            // R8-12：宿主为 1.20.5+ RL 私有构造器形态时，先预扫本类——全部构造调用
+            // 可桥且 NEW/DUP 配对成立才启用（否则本类保持原样，真实报错可诊断）。
+            // 无 RL 引用的类字节级快扫直跳（零改写零 ASM 预扫开销）。
+            boolean rlBridge = false;
+            if (rlCtorBridgeNeeded() && referencesResourceLocation(bytes)) {
+                rlBridge = scanRlCtorCallsBridgeable(bytes);
+            }
             ClassReader reader = new ClassReader(bytes);
             nexus.load.LoaderAwareClassWriter writer = new nexus.load.LoaderAwareClassWriter(
                     reader, session.loader() == null ? null : session.loader().asClassLoader(),
                     ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
+            final boolean rlBridgeActive = rlBridge;
+            int[] rlBridged = {0};
             reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
                 @Override
                 public MethodVisitor visitMethod(int access, String mname, String mdesc,
                         String signature, String[] exceptions) {
                     MethodVisitor parent = super.visitMethod(access, mname, mdesc, signature, exceptions);
                     return new MethodVisitor(Opcodes.ASM9, parent) {
+                        // R8-12 RL 构造器桥状态（本方法内）：NEW 吞计数 + 刚吞 NEW 标记
+                        int rlPendingNew = 0;
+                        boolean rlJustNew = false;
+
+                        @Override
+                        public void visitTypeInsn(int opcode, String type) {
+                            if (rlBridgeActive && opcode == Opcodes.NEW && RL_OWNER.equals(type)) {
+                                // 吞 NEW：引用由工厂 INVOKESTATIC 产出（INVOKESPECIAL 处配对改写）
+                                rlPendingNew++;
+                                rlJustNew = true;
+                                return;
+                            }
+                            rlJustNew = false;
+                            super.visitTypeInsn(opcode, type);
+                        }
+
+                        @Override
+                        public void visitInsn(int opcode) {
+                            if (rlJustNew && opcode == Opcodes.DUP) {
+                                // 吞紧随被吞 NEW 的 DUP（NEW+DUP+args+<init> 净栈效与工厂一致）
+                                rlJustNew = false;
+                                return;
+                            }
+                            rlJustNew = false;
+                            super.visitInsn(opcode);
+                        }
+
                         @Override
                         public void visitMethodInsn(int opcode, String owner, String iname,
                                 String idesc, boolean isInterface) {
+                            if (rlBridgeActive && opcode == Opcodes.INVOKESPECIAL
+                                    && rlPendingNew > 0 && RL_OWNER.equals(owner)
+                                    && "<init>".equals(iname)) {
+                                RlCtorBridge rlBridgeMethod = rlCtorBridgeFor(idesc);
+                                if (rlBridgeMethod != null) {
+                                    // new RL(args) → RL 工厂（宿主形态适配在引擎方法内反射完成）。
+                                    // super() 调用点（rlPendingNew==0）不进入本分支，保持原样。
+                                    rlPendingNew--;
+                                    super.visitMethodInsn(Opcodes.INVOKESTATIC,
+                                            "nexus/translate/generated/NxAdapters",
+                                            rlBridgeMethod.adapterName,
+                                            rlBridgeMethod.adapterDesc, false);
+                                    session.recordTranslation(className, owner, iname, idesc);
+                                    rlBridged[0]++;
+                                    touched[0] = true;
+                                    return;
+                                }
+                            }
                             Recipe recipe = match(owner, iname, idesc);
                             if (recipe != null && opcode != Opcodes.INVOKESTATIC) {
                                 // 栈上：[receiver]（INVOKEVIRTUAL/INTERFACE）
@@ -205,6 +416,10 @@ public final class TranslationEngine {
                     };
                 }
             }, 0);
+            if (rlBridged[0] > 0) {
+                NexusLogger.info("RL-CTOR-BRIDGE: " + className + " " + rlBridged[0]
+                        + " 'new ResourceLocation(...)' call(s) rewritten to factory bridge");
+            }
             if (touched[0]) {
                 byte[] out = writer.toByteArray();
                 NexusLogger.info("CallSiteRewriter: " + className + " legacy calls intercepted -> "
@@ -243,8 +458,17 @@ public final class TranslationEngine {
                     reader, session.loader() == null ? null : session.loader().asClassLoader(),
                     ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
             NamespaceRemapper nsRemapper = new NamespaceRemapper(session);
+            // R8-2（F 簇 carpet 根修）：桥接生成成员去重（同签名唯一桥）。桥接桩
+            // （nexus-api.jar 下沉面）按各命名系统引用面生成——同一方法多形态共存
+            // （obf 直名 / mojmap / SRG m_ / intermediary method_，如 MinecraftServer 的
+            // H / getServerVersion / method_3827）。重映射（含双段 SRG 链跨版桥）逐
+            // 形态译名后全部塌缩到同一宿主 obf 名+描述符 -> 同签名多方法 ->
+            // defineClass ClassFormatError "Duplicate method name"（Round 3 实证：
+            // MinecraftServer "H"；round_15 "a(GameProfile)Z"）。合法类文件本无同名
+            // 同描述符双成员（JVMS 4.7 禁止），去重只救不改：首见桥保留，后见丢弃。
+            ClassVisitor deduped = new BridgeMemberDedup(writer, className);
             org.objectweb.asm.commons.ClassRemapper remapper =
-                    new org.objectweb.asm.commons.ClassRemapper(writer, nsRemapper);
+                    new org.objectweb.asm.commons.ClassRemapper(deduped, nsRemapper);
             reader.accept(remapper, 0);
             byte[] out = writer.toByteArray();
             if (session.recordRemap(className)) {
@@ -476,6 +700,55 @@ public final class TranslationEngine {
         }
     }
 
+    /**
+     * R8-2 桥接生成成员去重（同签名唯一桥）：ClassRemapper 输出侧拦截。
+     * 同名同描述符成员只保留首见（调用点解析按 name+desc 绑定，幸存桥服务
+     * 全部别名调用面；桩成员体等价）。重复仅在重映射塌缩时产生——丢弃重复 =
+     * 拒绝发射坏字节码，不改语义。字段同规（同族 "Duplicate field name" 面）。
+     */
+    static final class BridgeMemberDedup extends ClassVisitor {
+        private final String className;
+        private final java.util.Set<String> seenMethods = new java.util.HashSet<>();
+        private final java.util.Set<String> seenFields = new java.util.HashSet<>();
+        private final List<String> dropped = new ArrayList<>();
+
+        BridgeMemberDedup(ClassVisitor downstream, String className) {
+            super(Opcodes.ASM9, downstream);
+            this.className = className;
+        }
+
+        @Override
+        public MethodVisitor visitMethod(int access, String name, String desc,
+                String signature, String[] exceptions) {
+            if (!seenMethods.add(name + desc)) {
+                dropped.add(name + desc);
+                return null; // 重复桥丢弃（首见已发射，调用面同键绑定幸存桥）
+            }
+            return super.visitMethod(access, name, desc, signature, exceptions);
+        }
+
+        @Override
+        public org.objectweb.asm.FieldVisitor visitField(int access, String name,
+                String desc, String signature, Object value) {
+            if (!seenFields.add(name + desc)) {
+                dropped.add(name + desc);
+                return null;
+            }
+            return super.visitField(access, name, desc, signature, value);
+        }
+
+        @Override
+        public void visitEnd() {
+            if (!dropped.isEmpty()) {
+                NexusLogger.info("BridgeDedup: " + className + " collapsed "
+                        + dropped.size() + " duplicate bridge member(s) to unique "
+                        + "signatures, first kept, e.g. " + dropped.get(0)
+                        + " (multi-namespace alias forms collapsed by remap)");
+            }
+            super.visitEnd();
+        }
+    }
+
     /** 字节级快扫：是否引用 net/minecraft/*（mojmap/官方）或 class_XXXX（intermediary）。 */
     static boolean referencesMinecraft(byte[] bytes) {
         return indexOf(bytes, NET_MC) >= 0 || indexOf(bytes, INTERMEDIARY) >= 0;
@@ -483,6 +756,13 @@ public final class TranslationEngine {
 
     private static final byte[] NET_MC = "net/minecraft".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
     private static final byte[] INTERMEDIARY = "class_".getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+    /** R8-12：RL 引用快扫（预扫/改写前的零成本门；无引用的类不付 ClassReader 预扫开销）。 */
+    private static final byte[] RL_REF_BYTES =
+            RL_OWNER.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+
+    static boolean referencesResourceLocation(byte[] bytes) {
+        return indexOf(bytes, RL_REF_BYTES) >= 0;
+    }
 
     private static int indexOf(byte[] data, byte[] pattern) {
         outer:
@@ -538,6 +818,32 @@ public final class TranslationEngine {
             mv.visitMaxs(2, 1);
             mv.visitEnd();
         }
+        // R8-12：RL 构造器桥适配方法（引擎方法反射适配宿主工厂/构造器形态后
+        // checkcast 回 mod 期望类型；本类经 rewriteGenerated 走同一 [B] 重映射，
+        // desc/checkcast 的 RL 与改写后调用点同步译为宿主 obf 形态）
+        RlCtorBridge rlOf = rlCtorBridgeFor("(Ljava/lang/String;Ljava/lang/String;)V");
+        RlCtorBridge rlParse = rlCtorBridgeFor("(Ljava/lang/String;)V");
+        org.objectweb.asm.MethodVisitor mvOf = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                rlOf.adapterName, rlOf.adapterDesc, null, null);
+        mvOf.visitCode();
+        mvOf.visitVarInsn(Opcodes.ALOAD, 0);
+        mvOf.visitVarInsn(Opcodes.ALOAD, 1);
+        mvOf.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/LegacyApiBridge",
+                "resourceLocationOf", "(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;", false);
+        mvOf.visitTypeInsn(Opcodes.CHECKCAST, "net/minecraft/resources/ResourceLocation");
+        mvOf.visitInsn(Opcodes.ARETURN);
+        mvOf.visitMaxs(2, 2);
+        mvOf.visitEnd();
+        org.objectweb.asm.MethodVisitor mvParse = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                rlParse.adapterName, rlParse.adapterDesc, null, null);
+        mvParse.visitCode();
+        mvParse.visitVarInsn(Opcodes.ALOAD, 0);
+        mvParse.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/LegacyApiBridge",
+                "resourceLocationParse", "(Ljava/lang/String;)Ljava/lang/Object;", false);
+        mvParse.visitTypeInsn(Opcodes.CHECKCAST, "net/minecraft/resources/ResourceLocation");
+        mvParse.visitInsn(Opcodes.ARETURN);
+        mvParse.visitMaxs(1, 1);
+        mvParse.visitEnd();
         org.objectweb.asm.MethodVisitor init = cw.visitMethod(Opcodes.ACC_PRIVATE, "<init>", "()V", null, null);
         init.visitCode();
         init.visitVarInsn(Opcodes.ALOAD, 0);

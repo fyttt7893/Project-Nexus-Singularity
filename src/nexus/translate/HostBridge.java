@@ -240,8 +240,16 @@ public final class HostBridge {
             // 钩子调用点来自 nexus-server-obf.mixins.json 的版本化 Mixin，
             // NexusHooks 按宿主（bundler）加载器可见链解析；宿主加载器在首次
             // 捕获后由服务端实例的真实加载器自动接管（见下）。
-            ClassLoader hostLoader = null;
-            ClassLoader hooksLoader = hostLoader != null ? hostLoader : ClassLoader.getSystemClassLoader();
+            // R8-13：原实现此处声明局部变量 ClassLoader hostLoader = null 遮蔽了
+            // 同名字段——首次捕获时 hostLoader = real 只写局部，字段从未切换
+            // （NexusClassLoader.hostFallback() 注释承诺的"捕获 DedicatedServer 后
+            // 自动切换为宿主（bundler）加载器"落空；字段唯一正确更新点 commands()
+            // 依赖 awaitAndFire ≥1s 轮询——needsHostCapture 门以 dedicatedServer()
+            // !=null 放行后字段可能仍为 system CL，Clumps@24w06a NCDFE: bow/cis
+            // 家族即此窗口：obf 类经 hostFallback 解析到 system CL 必 CNFE）。
+            // 改为以字段为真源：首次捕获即切换字段（hooks 解析仍走 system CL
+            // 可见链，bundler 子加载器双亲委派下同一 NexusHooks 类，语义不变）。
+            ClassLoader hooksLoader = ClassLoader.getSystemClassLoader();
             Class<?> hooks = Class.forName("nexus.hooks.NexusHooks", true, hooksLoader);
             // 字段为 private（getField 只查公共字段 —— Round 1 真实案例
             // NoSuchFieldException: dedicatedServer）：改走公共 getter 方法

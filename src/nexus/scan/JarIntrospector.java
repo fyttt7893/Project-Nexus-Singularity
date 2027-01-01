@@ -29,6 +29,15 @@ import nexus.core.ModArtifact;
  *  - 统计类总数
  *  - 收集引用的 net/minecraft.* 与 com/mojang.* 类（父子名/接口/字段描述符/方法描述符/注解描述符）
  *  - 收集 @cpw.mods.fml.common.Mod / @net.neoforged.fml.common.Mod 标注类（Forge 入口探测依据）
+ *
+ * <p><b>R8-5（C 簇 aeronautics 槽）：bundled jar-in-jar @Mod 扫描深度段。</b>
+ * 真实案例 create-aeronautics-bundled-1.21.1-1.3.3.jar：外层为 lowcodefml 壳
+ * （mods.toml 声明 aeronautics_bundled、0 个 class），@Mod 实体位于内层
+ * META-INF/jarjar/dev.eriksonn.aeronautics.aeronautics-neoforge-1.21.1-1.3.3.jar
+ * 的 dev/eriksonn/aeronautics/neoforge/AeronauticsNeoForge（R01 实栈
+ * “no @Mod annotated class found (mods.toml parsed, but no entry class)” 根因）。
+ * 本类在外层扫描 0 个 @Mod 时下钻一级 jarjar 内嵌 jar（真实 FML jar-in-jar 语义：
+ * 内嵌 jar 即独立 mod）；外层已有 @Mod 的常规 mod 不受影响（外层优先、行为不变）。
  */
 public final class JarIntrospector {
 
@@ -95,65 +104,111 @@ public final class JarIntrospector {
                 if (bytes == null) {
                     continue;
                 }
-                try {
-                    ClassReader reader = new ClassReader(bytes);
-                    final String className = reader.getClassName();
-                    stats.classCount++;
-                    reader.accept(new ClassVisitor(Opcodes.ASM9) {
-                        @Override
-                        public void visit(int version, int access, String name, String signature,
-                                String superName, String[] interfaces) {
-                            stats.addRef(superName);
-                            if (interfaces != null) {
-                                for (String i : interfaces) {
-                                    stats.addRef(i);
-                                }
-                            }
-                        }
-
-                        @Override
-                        public org.objectweb.asm.AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
-                            if (FORGE_MOD_DESC.equals(descriptor) || MODERN_FORGE_MOD_DESC.equals(descriptor)
-                                    || NEOFORGE_MOD_DESC.equals(descriptor)) {
-                                stats.modAnnotatedClasses.add(className.replace('/', '.'));
-                            }
-                            if (FORGE_EBUS_DESC.equals(descriptor) || NEOFORGE_EBUS_DESC.equals(descriptor)
-                                    || NEOFORGE_EBUS_DESC_TOP.equals(descriptor)) {
-                                stats.eventBusSubscriberClasses.add(className.replace('/', '.'));
-                            }
-                            stats.scanDescriptor(descriptor);
-                            return null;
-                        }
-
-                        @Override
-                        public FieldVisitor visitField(int access, String name, String descriptor,
-                                String signature, Object value) {
-                            stats.scanDescriptor(descriptor);
-                            stats.scanDescriptor(signature);
-                            return null;
-                        }
-
-                        @Override
-                        public MethodVisitor visitMethod(int access, String name, String descriptor,
-                                String signature, String[] exceptions) {
-                            stats.scanDescriptor(descriptor);
-                            stats.scanDescriptor(signature);
-                            if (exceptions != null) {
-                                for (String ex : exceptions) {
-                                    stats.addRef(ex);
-                                }
-                            }
-                            return null;
-                        }
-                    }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
-                } catch (RuntimeException ignored) {
-                    // 个别畸形类（或过新 class 版本）跳过，不影响整体统计
-                }
+                scanClassBytes(bytes, stats);
+            }
+            // R8-5：外层 0 个 @Mod → 下钻 bundled jar-in-jar 内嵌 jar（深度 1）。
+            // 真实 FML 语义：内嵌 jar 是独立 mod（aeronautics_bundled 壳内
+            // aeronautics/offroad/simulated 三 mod）；扫描顺序=外层条目序，首个
+            // @Mod 即外层 mods.toml 语义下最自然的主 entry（aeronautics 内
+            // AeronauticsNeoForge 先于 *Client——zip 条目序实证）。
+            if (stats.modAnnotatedClasses.isEmpty()) {
+                scanBundledJarJar(jf, stats);
             }
         } catch (IOException ignored) {
             // 打不开的 jar：返回空统计，ModScanner 侧会标 UNREADABLE
         }
         return stats;
+    }
+
+    /**
+     * R8-5：扫描外层 jar 内 META-INF/jarjar/ 下全部内嵌 jar（深度 1，不再递归——
+     * 真实 jarjar 语料无二层嵌套；JarJarExtractor 负责装载期提取入 bay，本段只
+     * 负责扫描期 @Mod entry 定位）。类数/mc 引用/@Mod/@EventBusSubscriber 同并入
+     * 同一 Stats（SCAN 行 classes/mcrefs 反映 bundled 真实体量）。
+     */
+    private static void scanBundledJarJar(JarFile jf, Stats stats) {
+        Enumeration<JarEntry> entries = jf.entries();
+        while (entries.hasMoreElements()) {
+            JarEntry entry = entries.nextElement();
+            String name = entry.getName();
+            if (!name.startsWith("META-INF/jarjar/") || !name.endsWith(".jar")) {
+                continue;
+            }
+            try (java.util.jar.JarInputStream inner =
+                    new java.util.jar.JarInputStream(jf.getInputStream(entry))) {
+                java.util.jar.JarEntry innerEntry;
+                while ((innerEntry = inner.getNextJarEntry()) != null) {
+                    if (innerEntry.isDirectory() || !innerEntry.getName().endsWith(".class")) {
+                        continue;
+                    }
+                    byte[] bytes = readAll(inner);
+                    if (bytes == null) {
+                        continue;
+                    }
+                    scanClassBytes(bytes, stats);
+                }
+            } catch (IOException | RuntimeException ignored) {
+                // 单个内嵌 jar 损坏：跳过（不阻断其余内嵌 jar 与外层统计）
+            }
+        }
+    }
+
+    /** 单个 class 的 ASM 内省（R8-5 从外层循环体提炼；外层/内嵌 jar 共用同一路径）。 */
+    private static void scanClassBytes(byte[] bytes, Stats stats) {
+        try {
+            ClassReader reader = new ClassReader(bytes);
+            final String className = reader.getClassName();
+            stats.classCount++;
+            reader.accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public void visit(int version, int access, String name, String signature,
+                        String superName, String[] interfaces) {
+                    stats.addRef(superName);
+                    if (interfaces != null) {
+                        for (String i : interfaces) {
+                            stats.addRef(i);
+                        }
+                    }
+                }
+
+                @Override
+                public org.objectweb.asm.AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
+                    if (FORGE_MOD_DESC.equals(descriptor) || MODERN_FORGE_MOD_DESC.equals(descriptor)
+                            || NEOFORGE_MOD_DESC.equals(descriptor)) {
+                        stats.modAnnotatedClasses.add(className.replace('/', '.'));
+                    }
+                    if (FORGE_EBUS_DESC.equals(descriptor) || NEOFORGE_EBUS_DESC.equals(descriptor)
+                            || NEOFORGE_EBUS_DESC_TOP.equals(descriptor)) {
+                        stats.eventBusSubscriberClasses.add(className.replace('/', '.'));
+                    }
+                    stats.scanDescriptor(descriptor);
+                    return null;
+                }
+
+                @Override
+                public FieldVisitor visitField(int access, String name, String descriptor,
+                        String signature, Object value) {
+                    stats.scanDescriptor(descriptor);
+                    stats.scanDescriptor(signature);
+                    return null;
+                }
+
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String descriptor,
+                        String signature, String[] exceptions) {
+                    stats.scanDescriptor(descriptor);
+                    stats.scanDescriptor(signature);
+                    if (exceptions != null) {
+                        for (String ex : exceptions) {
+                            stats.addRef(ex);
+                        }
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+        } catch (RuntimeException ignored) {
+            // 个别畸形类（或过新 class 版本）跳过，不影响整体统计
+        }
     }
 
     private static byte[] readAll(InputStream in) throws IOException {

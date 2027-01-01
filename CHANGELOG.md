@@ -8,7 +8,7 @@
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6 完成，Round 7 进行中）
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6/7 完成，Round 8 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。
@@ -45,7 +45,9 @@
   （SA-5.1..SA-5.16）完成并集成推送（commit 3204734d + a59cd6b6，15+1/16——
   SA-5.5 遗留改动 41 处编译错误整体回滚、转 Round 6 重做），Round 6
   （SA-6.1..SA-6.16）完成并集成推送（commit e6901639，15+1/16——SA-6.12
-  超时由主代理接管，本轮 0 编译错误），Round 7（SA-7.1..SA-7.16）进行中。
+  超时由主代理接管，本轮 0 编译错误），Round 7（SA-7.1..SA-7.16）完成并集成
+  推送（commit cbb80828，15+1/16——SA-7.11 P0 permissions 超时零产出，主代理
+  裁定转 Round 8 重派），Round 8（SA-8.1..SA-8.16）进行中。
 - **状态：Round 1 完成（16/16 子代理集成，commit 83d3bf18）**：上列分片
   （`resources/nexus.mixins.json` core + title-obf / title-mojmap /
   server-obf 三分片）、`src/nexus/translate/NexusIRemapper.java`、
@@ -255,6 +257,46 @@
   kernel-scan（R7-2 在建）/ bootstrap 白名单闭包门禁 / 主控 harness 自毁
   早停 / premain 失败可见化 / nexus-probes 心跳 / ClientHarness jarjar
   装配（R6-4 patch 落地）等（派发表 SA-6.13 产出）。
+- **状态：Round 7 完成（15+1/16 子代理集成，commit cbb80828；本段由 SA-8.16
+  入档）**：SA-7.11 P0 permissions 运行时族超时零产出（git 状态 permissions
+  域无改动），主代理裁定转 Round 8 重派（SA-8.3 在途）。关键成果：**TitleScreen
+  bootstrap trampoline（R7-13 CRITICAL 落地）**——`src/nexus/hooks/
+  NexusHooks.java` 新增 JDK-only `onTitleScreenInit`（在 bootstrap 白名单
+  v2 闭包内对 bundler 加载器可见），版本化 title mixin init 尾部改经其纯反射
+  children 计数 + `[NEXUS-GUI-PROOF]` 特征日志，再 best-effort 反射委托
+  `nexus/gui/TitleScreenHook.onInit`（不可见时降级日志绝不崩溃）——真实
+  bundler 客户端 TitleScreen NCDFE 根除且白名单闭包零扩大；**SRG 跨版桥
+  生产接线（R6-6/R7-16 CRITICAL 落地）**——`TinyRemapperIntegration
+  .remapForgeSrgForHost` 在 mod 版 tsrg/ProGuard 缺失时不再裸退，改挂
+  `ForgeSrgRemapper.crossVersionBridge` 桥链（SRG_CHAINS + warn-once），
+  无 tsrg 版（create-1.18.2 等）残余 SRG 引用经 resolve* 链兜底；**观测面
+  五件套**——① premain 兜底落 `nexus-boot-failed.txt`（NexusAgent）②
+  `NEXUS-PROBE-BEAT` 15s 心跳 + finally 终态行（NexusKernel，SA-7.4）③
+  `/nexus diag` 聚合 [BOOT]/[CAPTURE] 六层捕获（SA-7.5）④ verify_round
+  ABSENT×N 分级记账（absent≥50% → HARNESS-WIPEOUT 独立计数 + 聚合回溯
+  去污染，SA-7.6）⑤ chaos_monitor HARNESS-WIPEOUT 识别（SA-7.7）+ 主控
+  自毁早停（[5/8] premain 栈 OR NEXUS-MOD=0 且 >300s，连续 2 轮整体
+  abort，SA-7.3）；**验收第 13 门 kernel-scan**（acceptance_v8 [5c]：
+  fixture-dropin 预置 + NEXUS-MOD≥1 + nexus-report.json 可解析 + premain
+  栈定位诊断——R6-13 验收盲区补齐，SA-7.2）；**bootstrap 白名单闭包门禁
+  [10]**（`tools/bootstrap_whitelist_check.py` 入 code_review.sh 附加门禁，
+  SA-7.1）；**ClientHarness jarjar 装配**（6 行 patch collectJarJar→extras
+  ——create client AbstractRegistrate NCDFE/CNFE 清零、CreateRegistrate
+  装载执行，SA-7.9）+ dual_end `.nexus-meta` sidecar 拷贝修复（R6-8 REQ#1，
+  SA-7.10）；**混沌三家族消失验证 PASS**（R01-R03 FAILED 逐槽 grep
+  `Logger.createLogger`/`ForgeRegistries.SOUND_EVENTS`/
+  `NetworkRegistry.newEventChannel` 零命中，仅存 3 处 createLogger 均为
+  BehaviorProbe 正向成功证据，SA-7.8）——R01/R02/R03/R05 完成 F8/L29-36/
+  X29-36/T73（装载成功面 F+L 43 vs v95 同比 39），R04（1.18.2）spawn 卡死
+  ABORTED 非 harness 面转 R8-11；LuckPerms P1 login 事件族 + P2 server/
+  Folia 杂项 19 项入树（partial integrated，SA-7.12）；ForgeSrgRemapper
+  三段合并整体回归零改动 + SrgGapReport 全池复扫（NO_TSRG_FOR_MOD_VERSION
+  −98.4%、RESOLVER_FORM_MISS −100%，SA-7.16）。门禁 7/7+[8][9][10] 全绿、
+  文档指标 Round 7 集成值 30288/1584/25435/3269/7778（`tools/verify_docs.py`
+  复算一致）。Round 8（SA-8.1..SA-8.16）进行中——主攻混沌恒定核心 29 槽八簇
+  （Fabric entrypoint A 簇 11 槽 / VerifyError-ITE 翻译桥 / 跨 loader 访问桥 /
+  waystones+balm / LuckPerms adventure / carpet ClassFormatError / R04
+  spawn 卡死排查等，派发表 `results/round8_dispatch_plan.md` SA-7.8 产出）。
 
 ## v9.5（2027-01-01，全面回归 Mixin）
 

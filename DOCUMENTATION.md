@@ -104,6 +104,12 @@ TitleScreen 解析 NCDFE（混沌桩客户端不可见，v1 同有，非 v2 回�
 trampoline（勿直接加白名单——其 ASM/TitleScreenMappings 引用会静默降级）。
 详细矩阵：progress/round_7_agent_13.md。
 
+**TitleScreen bootstrap trampoline（v9.6 Round 7 已集成，commit cbb80828；上节残留缺口落地）**：
+title mixin init 尾部改调 `NexusHooks.onTitleScreenInit`（白名单 v2 闭包内、JDK-only——
+纯反射 children 计数 + `[NEXUS-GUI-PROOF]` 特征日志），再 best-effort 反射委托
+`TitleScreenHook.onInit`（不可见时降级日志不崩溃）——真实 bundler 客户端 NCDFE 根除
+且白名单零扩大（`src/nexus/hooks/NexusHooks.java` §R7-13）。
+
 **GL 垫片架构（F12，v9.6 Round 1 已集成）**：跨版本渲染系 mod 断点分两层——
 （1）GL 固定管线面：`nexus.render.opengl` 的 `GL11Bridge`/`GL13Bridge`/
 `GL20Bridge` + `GLDispatch` 以 MethodHandle 转发宿主 GL11C/GL13C/GL20C
@@ -322,21 +328,21 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **Round 6 集成值**（commit e6901639，2027-01-01
-> 集成批回填，含白名单 v2 根修后全量重算）。**Round 7 在途漂移注记**
-> （R7-15 记）：R7 子代理并行落码中（ClientHarness jarjar 装配、premain 失败
-> 可见化、bukkit P0/P1、验收第 13 门等），复算持续漂移（收工时点观测
-> total=30262 / stateful=1585 / recorded=25415 / handwritten=3262 /
-> files=7778，多代理在途叠加）——锚点值不在轮中预改，**成员计数
-> Round 7 集成时重算回填**（verify_docs 会如实报 missing，属预期在途态；
-> 文件引用面不受影响）。
+> **锚点口径**：下表为 **Round 7 集成值**（commit cbb80828，2027-01-01
+> 集成批回填——trampoline / 跨版桥生产接线 / 观测面五件套 / 验收第 13 门等
+> 全量重算）。**Round 8 在途漂移注记**（R8-16 双拍巡检）：R8 子代理并行落码中
+> （LuckPerms adventure + P0 permissions、八簇翻译桥/继承链修复等）——首拍
+> （15:31Z）missing=0 与集成值一致；次拍（15:40Z）missing=8（files=7779 /
+> total=30311 / recorded=25442 / handwritten=3285，在途落码所致）——锚点值
+> 不在轮中预改，**成员计数 Round 8 集成时重算回填**（verify_docs 会如实报
+> missing，属预期在途态；文件引用面不受影响）。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7778 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7782 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30288 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30397 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1584 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25435 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3269 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25459 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3354 | `tools/coverage_checker.py` |

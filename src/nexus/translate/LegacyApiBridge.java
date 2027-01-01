@@ -102,6 +102,124 @@ public final class LegacyApiBridge {
         return m.invoke(hostBlock);
     }
 
+    // ================= R8-12：ResourceLocation 构造器形态桥 =================
+
+    private static final String RL_MOJMAP = "net.minecraft.resources.ResourceLocation";
+
+    /**
+     * R8-12 引擎方法：mod 侧 `new ResourceLocation(namespace, path)` 的版本无关桥。
+     *
+     * 归档实证（results/round_1/run.out:4392）：jei@1.21.1 ITE 首触点
+     * `mezz.jei.api.recipe.RecipeType.create`——1.20.5+ 宿主 RL 构造器私有
+     * （`akr.<init>(String,String)` IAE），静态工厂化（fromNamespaceAndPath）。
+     * 策略链（全反射，宿主形态无关；ContentInjector 同型策略）：
+     *  1) 宿主映射具名工厂 fromNamespaceAndPath（obf 宿主：官方映射出宿主 obf 名）；
+     *  2) 具名 fromNamespaceAndPath 直取（mojmap 未混淆宿主）；
+     *  3) 签名扫描：静态 (String,String) 返回 RL 兼容型（名字无关）；
+     *  4) declared 构造器 (String,String) setAccessible（unnamed module 私有构造器可开）；
+     *  5) 全 miss 抛真实可诊断异常（不吞证据）。
+     */
+    public static Object resourceLocationOf(String namespace, String path) throws Exception {
+        nexus.runtime.BehaviorProbe.record("nexus.translate.LegacyApiBridge.resourceLocationOf",
+                "resourceLocationOf(String,String)");
+        HostBridge b = engine().bridge();
+        Class<?> rl = b.mcClass(RL_MOJMAP);
+        if (rl == null) {
+            throw new IllegalStateException(
+                    "host ResourceLocation not resolvable via mappings (namespace="
+                            + namespace + " path=" + path + ")");
+        }
+        // 1) 映射具名工厂（obf 宿主）
+        Method mapped = b.mcMethod(RL_MOJMAP, "fromNamespaceAndPath",
+                "java.lang.String,java.lang.String");
+        if (mapped != null && java.lang.reflect.Modifier.isStatic(mapped.getModifiers())) {
+            return mapped.invoke(null, namespace, path);
+        }
+        // 2) 具名工厂（mojmap 宿主）
+        try {
+            Method named = rl.getMethod("fromNamespaceAndPath", String.class, String.class);
+            if (java.lang.reflect.Modifier.isStatic(named.getModifiers())) {
+                return named.invoke(null, namespace, path);
+            }
+        } catch (NoSuchMethodException notMojmapHost) {
+            // 落到签名扫描
+        }
+        // 3) 签名扫描：静态 (String,String) → RL 兼容型
+        for (Method m : rl.getMethods()) {
+            if (java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                    && m.getParameterCount() == 2
+                    && m.getParameterTypes()[0] == String.class
+                    && m.getParameterTypes()[1] == String.class
+                    && rl.isAssignableFrom(m.getReturnType())) {
+                return m.invoke(null, namespace, path);
+            }
+        }
+        // 4) declared 构造器（私有构造器宿主：unnamed module 可 setAccessible）
+        for (java.lang.reflect.Constructor<?> c : rl.getDeclaredConstructors()) {
+            if (c.getParameterCount() == 2
+                    && c.getParameterTypes()[0] == String.class
+                    && c.getParameterTypes()[1] == String.class) {
+                c.setAccessible(true);
+                return c.newInstance(namespace, path);
+            }
+        }
+        throw new IllegalStateException("host ResourceLocation has no (String,String) "
+                + "factory/constructor form (namespace=" + namespace + " path=" + path + ")");
+    }
+
+    /**
+     * R8-12 引擎方法：mod 侧 `new ResourceLocation("ns:path")` 单串形态桥。
+     * 1.20.1 语义："ns:path" 分解、无冒号默认 minecraft 命名空间。
+     * 策略链：映射具名 parse → 具名 parse → 签名扫描 (String)→RL →
+     * declared (String) 构造器 → 拆分回退 resourceLocationOf。
+     */
+    public static Object resourceLocationParse(String combined) throws Exception {
+        nexus.runtime.BehaviorProbe.record("nexus.translate.LegacyApiBridge.resourceLocationParse",
+                "resourceLocationParse(String)");
+        HostBridge b = engine().bridge();
+        Class<?> rl = b.mcClass(RL_MOJMAP);
+        if (rl == null) {
+            throw new IllegalStateException(
+                    "host ResourceLocation not resolvable via mappings (combined=" + combined + ")");
+        }
+        // 1) 映射具名工厂 parse（obf 宿主）
+        Method mapped = b.mcMethod(RL_MOJMAP, "parse", "java.lang.String");
+        if (mapped != null && java.lang.reflect.Modifier.isStatic(mapped.getModifiers())) {
+            return mapped.invoke(null, combined);
+        }
+        // 2) 具名 parse（mojmap 宿主）
+        try {
+            Method named = rl.getMethod("parse", String.class);
+            if (java.lang.reflect.Modifier.isStatic(named.getModifiers())
+                    && rl.isAssignableFrom(named.getReturnType())) {
+                return named.invoke(null, combined);
+            }
+        } catch (NoSuchMethodException notMojmapHost) {
+            // 落到签名扫描
+        }
+        // 3) 签名扫描：静态 (String) → RL 兼容型
+        for (Method m : rl.getMethods()) {
+            if (java.lang.reflect.Modifier.isStatic(m.getModifiers())
+                    && m.getParameterCount() == 1
+                    && m.getParameterTypes()[0] == String.class
+                    && rl.isAssignableFrom(m.getReturnType())) {
+                return m.invoke(null, combined);
+            }
+        }
+        // 4) declared 构造器 (String)
+        for (java.lang.reflect.Constructor<?> c : rl.getDeclaredConstructors()) {
+            if (c.getParameterCount() == 1 && c.getParameterTypes()[0] == String.class) {
+                c.setAccessible(true);
+                return c.newInstance(combined);
+            }
+        }
+        // 5) 拆分回退（1.20.1 语义；无冒号默认 minecraft 命名空间）
+        int colon = combined == null ? -1 : combined.indexOf(':');
+        String namespace = colon < 0 ? "minecraft" : combined.substring(0, colon);
+        String path = colon < 0 ? String.valueOf(combined) : combined.substring(colon + 1);
+        return resourceLocationOf(namespace, path);
+    }
+
     private static final String BlockStateBaseOwner =
             "net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase";
 

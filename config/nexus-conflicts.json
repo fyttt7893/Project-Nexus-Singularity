@@ -412,5 +412,11 @@
     "winner": "create",
     "decidedBy": "auto-mode-default",
     "decidedAt": 1798814630128
+  },
+  "MIXIN_TARGET|mixin:selftest-target|modA,modB": {
+    "action": "DISABLE_MIXIN",
+    "winner": "modA",
+    "decidedBy": "non-interactive-default",
+    "decidedAt": 1798818952906
   }
 }

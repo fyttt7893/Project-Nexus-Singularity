@@ -32,7 +32,18 @@ public final class NexusAgent {
             // v5 全量 API 面依赖（宿主优先解析：父委派先到宿主；独立 harness 时内核自备）
             "joml.jar", "datafixerupper.jar", "authlib.jar",
             "guava.jar", "netty.jar", "fastutil.jar",
-            "nightconfig-core.jar", "nightconfig-toml.jar"
+            "nightconfig-core.jar", "nightconfig-toml.jar",
+            // R8-3（E 簇 LuckPerms×3）：adventure 族内核挂载。根因——内核 org.bukkit API 面
+            // 82 处 net.kyori 签名引用（CommandSender.sendMessage(Component) 等），插件舱
+            // registerEvents getDeclaredMethods 反射解析签名时经 nexus-kernel URLClassLoader
+            // 找不到 net/kyori/adventure/text/Component（R1/R5 NEXUS-MOD 栈：
+            // getDeclaredMethods0 → getMethodsRecursive → CNFE）。真实 Paper 语义：
+            // adventure 由服务端提供（build.sh 已装配 dist/lib 六件，本表此前漏挂）。
+            // LuckPerms jarinjar 实测零内嵌（外层 310 条目 + 内层 709 类均无 net/kyori、
+            // 无嵌套 jar）→ 唯一供给面即本挂载。examination 为 Component extends Examinable
+            // 的链接硬依赖（adventure-api 4.17.0 编译面）。
+            "adventure-api.jar", "adventure-key.jar", "adventure-text.jar",
+            "adventure-legacy.jar", "adventure-logger-slf4j.jar", "examination.jar"
     };
 
     private NexusAgent() {

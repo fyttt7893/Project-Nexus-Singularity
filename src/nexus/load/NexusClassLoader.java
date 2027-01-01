@@ -62,6 +62,13 @@ public final class NexusClassLoader extends URLClassLoader
             "com.mojang.logging.",
             "com.google.common.", // guava：宿主服务端真实提供（热修复 #18：ViaVersion NCDFE）
             "com.mojang.brigadier.",
+            // R8-3（E 簇）：net.kyori.adventure 为服务器保留前缀——真实 Paper
+            // PluginClassLoader 对 org.bukkit./net.kyori.adventure./io.papermc.paper. 一律
+            // 委派服务端加载器（插件不得 shade 遮蔽）。内核 KERNEL_LIBS 已挂 adventure 族
+            // （NexusAgent R8-3），parent-first 保证跨舱单一 Class 身份（内核 org.bukkit
+            // 签名面与插件实参解析到同一 Component，防 NoSuchMethodError 分裂）。组件池
+            // 38 jar 实测零 net/kyori 打包——无既有遮蔽方。
+            "net.kyori.adventure.",
     };
 
     /** 引擎生成类：定义在本加载器（绝不能被父优先委派吞掉）。 */
@@ -85,6 +92,19 @@ public final class NexusClassLoader extends URLClassLoader
     /** v4 F6：沙箱重定向记录（每类一次）。 */
     private final java.util.Set<String> sandboxRedirectLog =
             java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
+    /** R8-9①：$ 合成类直读回退留痕（每类一次，闭环可观测）。 */
+    private final java.util.Set<String> syntheticDirectReadLog =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
+    /** R8-9②：InnerClasses 引导预载在途标记（防递归环：A -> A$1 -> A$1$1 级联互引）。 */
+    private static final java.util.Set<String> SYNTHETIC_PRELOAD_IN_FLIGHT =
+            java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<>());
+    /** R8-9②：单外类预载上限（病态 InnerClasses 表防护）。 */
+    private static final int SYNTHETIC_PRELOAD_MAX = 32;
+    /** R8-4（SA-8.4）：HostFieldBridge 跨 loader 非公有字段访问桥的每舱判定缓存
+     * （owner|name|desc -> 是否桥接）。生命周期与本舱绑定（每舱 jar 面独立），
+     * 避免跨舱/跨轮串账。 */
+    final java.util.Map<String, Boolean> hostFieldBridgeDecisions =
+            new java.util.concurrent.ConcurrentHashMap<>();
 
     public NexusClassLoader(Path jar, Path... extraJars) {
         this("nexus-isolated", jar, null, extraJars);
@@ -144,7 +164,10 @@ public final class NexusClassLoader extends URLClassLoader
         return false;
     }
 
-    private static boolean isParentFirst(String name) {
+    /** R8-4（SA-8.4）：放宽为包私有（HostFieldBridge 探测用，单一策略源）——
+     * parent-first 名运行时经父链解析，其宿主副本 ≠ 运行时副本，跨 loader 字段
+     * 桥判定面对此类名必须失真放行（不改写）。 */
+    static boolean isParentFirst(String name) {
         if (isSelfDefined(name)) {
             return false;
         }
@@ -191,6 +214,8 @@ public final class NexusClassLoader extends URLClassLoader
                 byte[] bytes = resource == null ? null : readResourceWithRetry(resource);
                 if (bytes != null) {
                     Class<?> viaPipeline = defineThroughPipeline(name, resource, bytes);
+                    // R8-9②：外类 define 成功即引导装载其匿名/合成内部类（趁舱开放）。
+                    preloadSyntheticInnerClasses(name, bytes);
                     return resolve ? resolveAndReturn(viaPipeline) : viaPipeline;
                 }
                 // 宿主类回退：翻译会话激活时，重映射后的宿主 obf 类
@@ -237,6 +262,8 @@ public final class NexusClassLoader extends URLClassLoader
                 byte[] bytes = readResourceWithRetry(resource);
                 if (bytes != null) {
                     Class<?> viaPipeline = defineThroughPipeline(name, resource, bytes);
+                    // R8-9②：第二定义路径同构引导（内核链缺失的 mod 侧扩展类面）。
+                    preloadSyntheticInnerClasses(name, bytes);
                     return resolve ? resolveAndReturn(viaPipeline) : viaPipeline;
                 }
             }
@@ -288,6 +315,13 @@ public final class NexusClassLoader extends URLClassLoader
             if (engine != null) {
                 transformed = engine.rewrite(name, transformed, session);
             }
+            // R8-4（SA-8.4）：跨 loader 非公有字段访问桥——真实案例 create-1.20.1
+            // AbstractRegistrate:181 GETSTATIC ctb.i（宿主 obf CreativeModeTabs.SEARCH，
+            // vanilla 宿主无 Forge AT，官方映射即 private static final）在 unnamed
+            // module 跨加载器边界抛 IllegalAccessError。翻译重映射后（owner 已是宿主
+            // 运行时名）统一改写为 HostFieldBridge 反射访问（setAccessible），
+            // bay 自有类与 parent-first 面零影响。
+            transformed = HostFieldBridge.rewrite(name, transformed, this);
         }
         // v6 插桩：API 面类（forge/neoforge/bukkit）经管线定义时记录来源 URL 与
         // 是否被重映射改写（supplementaries Keys 描述符之谜的决定性证据）。
@@ -297,6 +331,15 @@ public final class NexusClassLoader extends URLClassLoader
             nexus.core.NexusLogger.info("API-DEFINE: " + name + " @ " + getName()
                     + " from " + (src == null ? "?" : src.toString())
                     + " remapChanged=" + remapChanged);
+        }
+        // R8-6 lambda 返回桥（v6 CastShim 的主动形态）：lambda$* areturn 跨版本返回型
+        // VE 家族的管线期预防。该家族的 VerifyError 延迟到 Class.forName 链接期才抛出
+        // （ForgeKernel.loadMod L137），defineClass 期 catch 内的 CastShim.apply 重试
+        // 永不触发——必须 define 之前补桥（对合法代码 checkcast 声明返回型恒无操作；
+        // 断链路径降级为真实 CCE，装载优先）。
+        byte[] lambdaBridged = CastShim.bridgeLambdaReturns(name, transformed);
+        if (lambdaBridged != null) {
+            transformed = lambdaBridged;
         }
         try {
             Class<?> defined = defineClass(name, transformed, 0, transformed.length,
@@ -401,7 +444,151 @@ public final class NexusClassLoader extends URLClassLoader
             Thread.currentThread().interrupt();
             return null;
         }
-        return readResource(resource);
+        byte[] second = readResource(resource);
+        if (second != null) {
+            return second;
+        }
+        // R8-9①（G 簇 Morph$1 家族根修，查找面段）：$ 合成类条目在 URLClassPath
+        // 查找两次失败后，按本舱 URL 直开 JarFile 读字节兜底。
+        // 真实缺陷面（R01-R05 五轮 ×9 CNFE 实证）：舱 unload() 后泄漏的 MOD 总线
+        // lambda 惰性触发 `new Outer$1` -> 已关闭 URLClassPath 的 findResource 恒
+        // null（JDK21 实证），条目明明在舱 URL jar 内却报 "not in own jars"。
+        // 语义边界：仅限 $ 合成类名（外类/普通类保持原语义——关舱后不服务是
+        // 预期卸载序）；每类首例留痕可观测。
+        if (resource.indexOf('$') >= 0) {
+            return readSyntheticEntryDirect(resource);
+        }
+        return null;
+    }
+
+    /**
+     * R8-9①：$ 合成类条目直读——绕过（可能已关闭的）URLClassPath，按本舱 URL
+     * 逐 jar 以 JarFile 直开定位 entry 读字节。坏 jar/坏条目跳过（不阻断后续 URL）。
+     */
+    private byte[] readSyntheticEntryDirect(String resource) {
+        for (URL url : getURLs()) {
+            if (!"file".equalsIgnoreCase(url.getProtocol())) {
+                continue;
+            }
+            try {
+                Path jarPath = Path.of(url.toURI());
+                if (!java.nio.file.Files.isRegularFile(jarPath)) {
+                    continue;
+                }
+                try (java.util.jar.JarFile jar = new java.util.jar.JarFile(jarPath.toFile())) {
+                    java.util.jar.JarEntry entry = jar.getJarEntry(resource);
+                    if (entry == null) {
+                        continue;
+                    }
+                    byte[] bytes;
+                    try (InputStream in = jar.getInputStream(entry)) {
+                        bytes = in.readAllBytes();
+                    }
+                    if (bytes.length > 0 && syntheticDirectReadLog.add(resource)) {
+                        nexus.core.NexusLogger.warn("SYNTHETIC-DIRECT-READ: " + resource
+                                + " served by direct jar read in bay " + getName()
+                                + " (URLClassPath lookup unavailable; entry in "
+                                + jarPath.getFileName() + ")");
+                    }
+                    return bytes;
+                }
+            } catch (Throwable unreadable) {
+                // 下一个 URL（直读兜底永不抛出：失败即 miss）
+            }
+        }
+        return null;
+    }
+
+    /**
+     * R8-9②：InnerClasses 属性引导的合成类装载链。
+     *
+     * 根因背景（G 簇 Morph-1.16.5，R01-R05 五轮在案 ×9）：
+     * `ClassNotFoundException: me.ichun.mods.morph.common.Morph$1 (nexus bay
+     * nexus-probe-morph: not in own jars, kernel chain, or host loader)`——
+     * Morph 构造器经共享 MOD 总线 addListener 注册 `this::onCommonSetup` 后半途
+     * NCDFE，舱被 runProbes finally unload()（jar 句柄全关）；泄漏的 lambda 在
+     * 后续事件投递中惰性触发 `new Morph$1`——匿名合成类此前从未被请求，此刻对
+     * 已关舱做首次装载，own jars（closed ucp）/ kernel chain（split 后合成类
+     * 仅在 nexus-api.jar=舱 URL）/ host 三面全 miss。对照实证：具名内部类
+     * （Morph$Sounds 等）均在舱开放期被业务代码直接触碰，从未失败——受害面
+     * 恰为"仅在 lambda 回调里才实例化的匿名 $N 合成类"。
+     *
+     * 修复语义：外类经管线 define 成功后，轻扫（SKIP_CODE）其 InnerClasses
+     * 属性，把**直接**匿名（innerName==null）或 ACC_SYNTHETIC 的内部类（
+     * inner = outer + "$" + 无嵌套 $ 后缀）趁舱开放 eagerly define——
+     * `new Outer$1` 类惰性请求届时 findLoadedClass 直接命中，不再依赖任何
+     * 资源查找面。best-effort：单类预载失败不阻断外类与其余候选（后续按需
+     * 装载时报真实可诊断错误）；具名非合成嵌套类维持惰性（非失败族，不放大
+     * 预载面）；in-flight 标记 + 32 上限防环防病态表。
+     */
+    private void preloadSyntheticInnerClasses(String outerName, byte[] outerBytes) {
+        if (outerName == null || outerBytes == null || outerBytes.length < 8) {
+            return;
+        }
+        if (!SYNTHETIC_PRELOAD_IN_FLIGHT.add(outerName)) {
+            return; // 预载级联环（A$1 触发 A 装载再触发 A$1）——已在本线程链上覆盖
+        }
+        try {
+            String outerInternal = outerName.replace('.', '/');
+            java.util.List<String> targets = new java.util.ArrayList<>();
+            try {
+                org.objectweb.asm.ClassReader reader =
+                        new org.objectweb.asm.ClassReader(outerBytes);
+                reader.accept(new org.objectweb.asm.ClassVisitor(
+                        org.objectweb.asm.Opcodes.ASM9) {
+                    @Override
+                    public void visitInnerClass(String inner, String outer,
+                            String innerName, int access) {
+                        if (inner == null || targets.size() >= SYNTHETIC_PRELOAD_MAX) {
+                            return;
+                        }
+                        if (!inner.startsWith(outerInternal + "$")) {
+                            return; // 他类内部关系（如 java/lang/invoke/MethodHandles$Lookup）
+                        }
+                        String suffix = inner.substring(outerInternal.length() + 1);
+                        if (suffix.isEmpty() || suffix.indexOf('$') >= 0) {
+                            return; // 仅直接子代（深层由其直接外类装载时覆盖）
+                        }
+                        boolean anonymous = innerName == null;
+                        boolean synthetic =
+                                (access & org.objectweb.asm.Opcodes.ACC_SYNTHETIC) != 0;
+                        if (!anonymous && !synthetic) {
+                            return; // 具名非合成：按需惰性（从未出现在失败族）
+                        }
+                        targets.add(inner.replace('/', '.'));
+                    }
+                }, org.objectweb.asm.ClassReader.SKIP_CODE
+                        | org.objectweb.asm.ClassReader.SKIP_DEBUG
+                        | org.objectweb.asm.ClassReader.SKIP_FRAMES);
+            } catch (Throwable unparsable) {
+                return; // 坏字节：预载跳过（管线定义处已/将报真实错误）
+            }
+            int loaded = 0;
+            StringBuilder names = new StringBuilder();
+            for (String candidate : targets) {
+                try {
+                    if (findLoadedClass(candidate) != null) {
+                        continue;
+                    }
+                    loadClass(candidate, false);
+                    loaded++;
+                    if (names.length() > 0) {
+                        names.append(", ");
+                    }
+                    names.append(candidate);
+                } catch (Throwable preloadFailure) {
+                    // best-effort：单类失败不外溢（按需路径仍会尝试并报真实错误）
+                }
+            }
+            if (loaded > 0) {
+                nexus.core.NexusLogger.result("SYNTHETIC-PRELOAD: " + loaded
+                        + " anonymous/synthetic inner classes of " + outerName
+                        + " defined eagerly in bay " + getName()
+                        + " [" + names + "]");
+            }
+        } finally {
+            SYNTHETIC_PRELOAD_IN_FLIGHT.remove(outerName);
+        }
     }
 
     /**
@@ -469,6 +656,20 @@ public final class NexusClassLoader extends URLClassLoader
 
     public TranslationEngine.TranslationSession session() {
         return session;
+    }
+
+    /** R8-4（SA-8.4）：本舱是否会在自身命名空间定义该类（HostFieldBridge 探测用）。
+     * 含引擎生成类注册面与已定义类——此类字段访问为同 loader 语义，无需跨 loader 桥。 */
+    boolean definesInBay(String binaryName) {
+        String internal = binaryName.replace('.', '/');
+        if (generatedClasses.containsKey(internal)) {
+            return true;
+        }
+        if (findResource(internal + ".class") != null) {
+            return true;
+        }
+        Class<?> already = findLoadedClass(binaryName);
+        return already != null && already.getClassLoader() == this;
     }
 
     private Class<?> resolveAndReturn(Class<?> c) {

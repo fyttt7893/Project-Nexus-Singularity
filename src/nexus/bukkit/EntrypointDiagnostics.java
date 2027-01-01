@@ -19,10 +19,30 @@ final class EntrypointDiagnostics {
             if (sb.length() > 0) {
                 sb.append(" <- ");
             }
-            String msg = String.valueOf(cur.getMessage());
-            int nl = msg.indexOf('\n');
-            if (nl >= 0) {
-                msg = msg.substring(0, nl);
+            // R8-14：消息先剥前导空白/换行、再选首条有实义的行——WorldEdit 版本 ISE
+            // 消息形如 "\n******\n** This Minecraft version (%s) ...\n******"，
+            // 原实现首行截断后显示为空串（"IllegalStateException: " 空消息假象，
+            // R02 worldedit×2 家族定位因此绕路）；banner 行（纯符号）跳过；
+            // 全为符号行时保底取首个非空行。单行输出契约保持
+            // （NEXUS-MOD 行不能内嵌换行）。
+            String raw = String.valueOf(cur.getMessage()).stripLeading();
+            String msg = raw;
+            String fallback = null;
+            for (String line : raw.split("\n")) {
+                String ln = line.strip();
+                if (ln.isEmpty()) {
+                    continue;
+                }
+                if (fallback == null) {
+                    fallback = ln;
+                }
+                if (!ln.replaceAll("[^\\p{Alnum}]", "").isEmpty()) {
+                    msg = ln;
+                    break;
+                }
+            }
+            if (fallback != null && msg == raw) {
+                msg = fallback;
             }
             int cap = depth >= 4 ? 240 : 160; // 越深越可能是根因，保留越多
             if (msg.length() > cap) {

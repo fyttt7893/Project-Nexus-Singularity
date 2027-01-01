@@ -12,6 +12,7 @@ OTHER×73 即此污染；summary.csv/逐槽行保留，标注 absent=true）；�
 import csv
 import json
 import os
+import re
 import sys
 
 # R2-11：特征日志字面量统一契约（scripts/gate_literals.sh 单一来源）
@@ -23,6 +24,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # R7-8：自灭分级阈值（占比 ≥50% 升级 HARNESS-WIPEOUT；与 aggregate_v8.py 同步）
 ABSENT_WIPEOUT_RATIO_NUM = 1   # absent*2 >= total ⇔ 占比 >= 1/2
 ABSENT_WIPEOUT_RATIO_DEN = 2
+
+# R8-15：fixture-autocontent 宿主版本门控（脚本侧，兼容 fixture jar 重建前的
+# 存量轮次；probe 侧同门控见 fixtures/src/autocontent/.../ContentProbe.java）。
+# cherry_log 为 1.19.4+ 原生内容，宿主旧于下限时（1.16.5/1.18.2）donor 注入面
+# 不可用（BlockBehaviour$Properties factory unresolvable）——预期 SKIP 而非 FAILED。
+AUTOCONTENT_FILE = "fixture-autocontent.jar"
+AUTOCONTENT_FLOOR = (1, 19, 4)
+
+
+def _release_tuple(v):
+    """"1.16.5" -> (1,16,5)；快照/未知形态返回 None（不门控，按真实面计数）。"""
+    m = re.match(r"^(\d+)\.(\d+)(?:\.(\d+))?$", (v or "").strip())
+    if not m:
+        return None
+    return (int(m.group(1)), int(m.group(2)),
+            int(m.group(3)) if m.group(3) else 0)
+
+
+def _host_version(rdir):
+    """读 results/round_N/host.txt 的 host= 字段（如 1.16.5 / 24w06a）。"""
+    m = re.search(r"host=(\S+)", read(os.path.join(rdir, "host.txt")))
+    return m.group(1) if m else ""
 
 
 def read(path):
@@ -51,6 +74,7 @@ def main(round_no):
         except Exception:
             report = {}
     report_by_file = {a.get("file"): a for a in report.get("artifacts", [])}
+    host_ver = _host_version(rdir)
 
     log_all = ""
     for name in ("latest.log", "nexus-loader.log", "run.out"):
@@ -78,6 +102,22 @@ def main(round_no):
                           and RCON_UNKNOWN_COMMAND not in seg
                           and len(body.strip()) > 0)
         loaded_ok = (LOADED_SUCCESSFULLY_PREFIX + fname) in log_all
+        # R8-15：fixture-autocontent 宿主版本门控——宿主旧于内容下限且探针真实走了
+        # autocontent 面（missing content / INJECT-FAILED 诊断在场）时按预期跳过记
+        # LOADED（状态面与 probe 侧门控后 NEXUS_LOADED 一致），verdict 列附标注；
+        # 宿主 ≥ 下限（1.19.4+，含快照）不门控，真实缺内容仍计 FAILED。
+        expected_skip = False
+        if fname == AUTOCONTENT_FILE:
+            diag = str(art.get("diagnostic") or "")
+            hv = _release_tuple(host_ver)
+            expected_skip = (hv is not None and hv < AUTOCONTENT_FLOOR
+                             and ("AUTO-CONTENT-INJECT-FAILED" in diag
+                                  or "missing content" in diag))
+            if expected_skip:
+                # 单 token 标注（verify 表行 7 token 布局是 chaos_monitor.RE_SLOT
+                # 契约——含空格会拆列掉槽，故仅用连字符/冒号）
+                verdict = verdict + "[EXPECTED-SKIP:content-floor-1.19.4>host-" \
+                    + host_ver + "]"
         # V9.5：收紧三处假通过——(1) NEXUS_LOADED 必须有 RCON 证据才是 FUNCTIONAL；
         # (2) “Loaded successfully” 日志不再掩盖 FAILED_DIAGNOSED 等崩溃判定（仅当
         # 报告缺失该槽位时才允许日志回退）；(3) drop-in 沙箱通过态保持。
@@ -85,6 +125,10 @@ def main(round_no):
             status = "FUNCTIONAL"
             functional += 1
         elif verdict in ("NEXUS_LOADED", "HOST_DELEGATED"):
+            status = "LOADED"
+            loaded += 1
+        elif expected_skip:
+            # R8-15：预期跳过（宿主旧于内容下限）计入 LOADED（同 probe 侧 SKIP 语义）
             status = "LOADED"
             loaded += 1
         elif verdict == "ABSENT_FROM_REPORT" and loaded_ok:

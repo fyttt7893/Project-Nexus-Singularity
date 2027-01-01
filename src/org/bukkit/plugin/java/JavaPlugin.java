@@ -38,6 +38,19 @@ public abstract class JavaPlugin extends PluginBase {
                 (getDescription() == null ? "plugin" : getDescription().getName()) + ".jar");
     }
 
+    /**
+     * R8-10：真实 Bukkit 面——JavaPlugin.getClassLoader()（真实签名 protected final，
+     * 返回持有本插件的 ClassLoader）。Slimefun.java:227 构造器尾部 MockBukkit 探测
+     * {@code getClassLoader().getClass().getPackageName().startsWith("org.mockbukkit...")}
+     * 真实调用——R01-R16 全 16 轮 {@code NSME Slimefun.getClassLoader()} ITE 根因
+     * （BukkitKernel.loadPlugin:109 newInstance 链终点）。Nexus 语义：装载本插件
+     * 主类的舱加载器（nexus-probe 舱 = 真实 PluginClassLoader 对位）。
+     */
+    protected final ClassLoader getClassLoader() {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.getClassLoader", "getClassLoader()");
+        return getClass().getClassLoader();
+    }
+
     public static JavaPlugin getPlugin(Class<? extends JavaPlugin> clazz) {
         return org.bukkit.Bukkit.getServer().getPluginManager().getPlugin(clazz);
     }
