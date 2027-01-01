@@ -44,12 +44,15 @@ public final class HostWeaver {
                     + engine.hostVersion() + "), weaving skipped");
             return;
         }
-        // V9.5：构造器捕获已整体迁移 Mixin 版本化通道（server.dedicated.MixinDedicatedServer_*，
-        // 红线 1——MC 类方法体织入只允许 Mixin）。MixinSupport.installBridge 的白名单
-        // 已含本 target（DedicatedServerMappings 注册），此处不再重复注册 transformer。
+        // V9.5-R2 复盘：bundler 服务端（server.jar 内嵌 META-INF/libraries/server-*.jar）
+        // 的 obf 类在 Mixin PREPARE 期对 mixin 服务不可见（prepare 需要读目标字节码），
+        // 版本化 MixinDedicatedServer_* 在该宿主上无法 PREPARE——暂以既有单调用静态
+        // 锚点注入维持（语义等同 @Inject <init> TAIL，仅注入一条 INVOKESTATIC）；
+        // Round-3 任务：transformer 缓冲注册表使 Mixin 在 bundler 宿主惰性 PREPARE。
+        inst.addTransformer(new DedicatedServerHook(target), true);
         installed = true;
-        NexusLogger.info("HostWeaver installed: ctor capture handled by Mixin pipeline for "
-                + target + " (net.minecraft.server.dedicated.DedicatedServer)");
+        NexusLogger.info("HostWeaver installed: ctor capture for " + target
+                + " (bundler-host anchor; Mixin migration tracked for round 3)");
         // v6 F1 补充织入：宿主 ResourceLocation 构造器可见性放宽（Forge 式补丁——
         // vanilla 的 package-private/private 构造器在 Forge 运行时是 public；
         // Jade/architectury 等 mojmap mod 直调 (String,String) 构造器真实形态，
@@ -65,6 +68,64 @@ public final class HostWeaver {
         } catch (Throwable patchFailure) {
             NexusLogger.warn("HostWeaver: HostAccessPatcher registration failed: "
                     + patchFailure);
+        }
+    }
+
+    static final class DedicatedServerHook implements ClassFileTransformer {
+        private final String targetInternal;
+
+        DedicatedServerHook(String targetInternal) {
+            this.targetInternal = targetInternal;
+        }
+
+        @Override
+        public byte[] transform(ClassLoader loader, String className, Class<?> classBeingRedefined,
+                ProtectionDomain protectionDomain, byte[] classfileBuffer) {
+            if (className == null || !className.equals(targetInternal)) {
+                return null;
+            }
+            try {
+                defineHookIntoHostLoader(loader);
+                ClassReader reader = new ClassReader(classfileBuffer);
+                org.objectweb.asm.ClassWriter writer = new org.objectweb.asm.ClassWriter(
+                        reader, org.objectweb.asm.ClassWriter.COMPUTE_MAXS);
+                reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                    @Override
+                    public MethodVisitor visitMethod(int access, String name, String descriptor,
+                            String signature, String[] exceptions) {
+                        MethodVisitor parent = super.visitMethod(access, name, descriptor, signature, exceptions);
+                        if (!"<init>".equals(name)) {
+                            return parent;
+                        }
+                        // 修复：super() 构造完成前 this 未初始化，不能作参数传递（VerifyError）。
+                        // 注入点改为首个 super-<init> 调用之后（JLS：构造器首指令必为 super 调用）。
+                        return new MethodVisitor(Opcodes.ASM9, parent) {
+                            private boolean superCtorDone = false;
+
+                            @Override
+                            public void visitMethodInsn(int opcode, String owner, String mname,
+                                    String desc, boolean isInterface) {
+                                super.visitMethodInsn(opcode, owner, mname, desc, isInterface);
+                                if (!superCtorDone && opcode == Opcodes.INVOKESPECIAL
+                                        && "<init>".equals(mname) && !owner.equals(targetInternal)) {
+                                    superCtorDone = true;
+                                    super.visitVarInsn(Opcodes.ALOAD, 0);
+                                    super.visitMethodInsn(Opcodes.INVOKESTATIC,
+                                            "nexus/hooks/NexusHooks", "onDedicatedServerCtor",
+                                            "(Ljava/lang/Object;)V", false);
+                                }
+                            }
+                        };
+                    }
+                }, 0);
+                byte[] out = writer.toByteArray();
+                NexusLogger.info("HostWeaver: injected DedicatedServer ctor hook ("
+                        + classfileBuffer.length + "B -> " + out.length + "B)");
+                return out;
+            } catch (Throwable t) {
+                NexusLogger.error("HostWeaver transform failed (host class kept original)", t);
+                return null;
+            }
         }
     }
 

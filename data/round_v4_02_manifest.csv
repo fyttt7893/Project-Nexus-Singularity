@@ -65,10 +65,10 @@
 64,LuckPerms-Bukkit-5.5.95.jar,paper,1.18.2,4d774054d760035aaaad6756c9c2c6d69f1bf69e,LuckPerms 1.18.2 onEnable,luckperms,shared-multiversion,cached+sha1-verified+already-placed
 65,balm-forge-1.20.1-7.3.44.jar,forge,1.20.1,dae7e647fc54609e66e4f910931be65776352b72,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones,cached+sha1-verified
 66,balm-neoforge-1.21.1-21.0.68.jar,neoforge,1.21.1,be8a1146d9d551edb115096c3045711360775fb0,运行时依赖：@Mod 构造 + 依赖方加载管线可用,,dependency-of:waystones-neoforge,cached+sha1-verified
-67,fixture-dropin.jar,none,pre-classic-era,5f5783d70bbcd5d739300a8771a6b1a8e3d58d4e,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
-68,fixture-mixina.jar,fabric,*,6178b1f05472141f0f5ae4c901dc8003f63ef6b7,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
-69,fixture-mixinb.jar,fabric,*,c8e29052fe560603ea865668d1574eec16071ba9,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
-70,fixture-sharedlib-v1.jar,none,*,54db9162d501e9e0594540b39ec33c568a97306e,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
-71,fixture-sharedlib-v2.jar,none,*,79dc62fe8ce8baf107c87dd2ed93eb21f5068b32,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
-72,fixture-autocontent.jar,fabric,1.20.4,52b95c94318d743eb4fd287e22646d9915600b19,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
-73,fixture-sideclient.jar,fabric,1.20.4,e43a5cc819f4ecb6ea6546135a302b8acd34a310,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture
+67,fixture-dropin.jar,none,pre-classic-era,a7b3637124890310d89142cba1ccc687b283487c,F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）,,SCENARIO drop-in,repo-fixture
+68,fixture-mixina.jar,fabric,*,231f1f30c4a539ec182889ec512612705dc43810,F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）,,SCENARIO mixin-conflict-A,repo-fixture
+69,fixture-mixinb.jar,fabric,*,230aae7032c83a769c2d51c61266e7619f87210a,F4: mixin 冲突方 B,,SCENARIO mixin-conflict-B,repo-fixture
+70,fixture-sharedlib-v1.jar,none,*,91ca56b3503c799e0a47d0d47125aea97f5e6541,F5: 同 FQCN 类库 v1（多依赖共存）,,SCENARIO coexistence-v1,repo-fixture
+71,fixture-sharedlib-v2.jar,none,*,a92959958895541e44ff9e4d8543b19275967f32,F5: 同 FQCN 类库 v2,,SCENARIO coexistence-v2,repo-fixture
+72,fixture-autocontent.jar,fabric,1.20.4,b602308e0f2586043b1f6cbf85324e73ab79c275,F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS,,SCENARIO autocontent,repo-fixture
+73,fixture-sideclient.jar,fabric,1.20.4,29916f9b8ad9b02d35a70553cdc7e650f7c0383c,F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）,,SCENARIO dual-side,repo-fixture

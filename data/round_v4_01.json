@@ -1,6 +1,6 @@
 {
  "round": 1,
- "generatedAt": "2027-01-01T06:40:03.786862Z",
+ "generatedAt": "2027-01-01T07:38:33.911117Z",
  "quota": {
   "forge": 16,
   "neoforge": 12,
@@ -31,7 +31,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/clumps"
   },
   {
@@ -54,7 +54,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/spark"
   },
   {
@@ -77,7 +77,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/clumps"
   },
   {
@@ -100,7 +100,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/spark"
   },
   {
@@ -123,7 +123,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/create"
   },
   {
@@ -133,7 +133,7 @@
    "eco": "forge",
    "loader": "forge",
    "mc": "1.6.4",
-   "version": "local-heavy-extracted(class)",
+   "version": "local-heavy",
    "sha1": "49310392862042b4ae97c7a6b57807046d3b4e61",
    "expect": "HEAVY-远古: MITE R196 1.6.4 installer class/ 提取 -> drop-in 替换类沙箱（obf 短名零污染）",
    "cmd": null,
@@ -146,7 +146,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "heavy-pool+extracted",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/MITE-1.6.4-R196.zip"
   },
   {
@@ -156,7 +156,7 @@
    "eco": "forge",
    "loader": "forge",
    "mc": "1.5.2",
-   "version": "local-heavy-extracted(MINECRAFT_SERVER-JAR)",
+   "version": "local-heavy",
    "sha1": "c8523df48bf7268847bb026ba6923339aff6a887",
    "expect": "HEAVY-远古: BTW B0000003 1.5.2 server-jar 补丁类 -> drop-in 替换类沙箱",
    "cmd": null,
@@ -169,7 +169,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "heavy-pool+extracted",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/BTWMod4-B0000003.zip"
   },
   {
@@ -192,7 +192,7 @@
     "plugin.yml": false,
     "mcmod.info": true
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar"
   },
   {
@@ -215,7 +215,7 @@
     "plugin.yml": false,
     "mcmod.info": true
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/PortalGun-1.12.2-7.1.0.jar"
   },
   {
@@ -238,7 +238,7 @@
     "plugin.yml": false,
     "mcmod.info": true
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/Morph-1.12.2-7.2.1.jar"
   },
   {
@@ -261,7 +261,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/Morph-1.16.5-10.2.1.jar"
   },
   {
@@ -284,7 +284,7 @@
     "plugin.yml": false,
     "mcmod.info": true
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/SRParasites-1.12.2v1.9.21.jar"
   },
   {
@@ -307,7 +307,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/tinkers-construct"
   },
   {
@@ -330,7 +330,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/mekanism"
   },
   {
@@ -353,7 +353,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/waystones"
   },
   {
@@ -376,7 +376,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/jei"
   },
   {
@@ -399,7 +399,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/clumps"
   },
   {
@@ -422,7 +422,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/spark"
   },
   {
@@ -445,7 +445,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/clumps"
   },
   {
@@ -468,7 +468,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/create"
   },
   {
@@ -491,7 +491,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/create-aeronautics"
   },
   {
@@ -514,7 +514,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/jade"
   },
   {
@@ -537,7 +537,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/appleskin"
   },
   {
@@ -560,7 +560,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/spark"
   },
   {
@@ -583,7 +583,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/supplementaries"
   },
   {
@@ -606,7 +606,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/mekanism"
   },
   {
@@ -629,7 +629,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/waystones"
   },
   {
@@ -652,7 +652,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/clumps"
   },
   {
@@ -675,7 +675,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/memoryleakfix"
   },
   {
@@ -698,7 +698,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/carpet"
   },
   {
@@ -721,7 +721,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/lithium"
   },
   {
@@ -744,7 +744,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/lithium"
   },
   {
@@ -767,7 +767,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/krypton"
   },
   {
@@ -790,7 +790,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/starlight"
   },
   {
@@ -813,7 +813,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/ferrite-core"
   },
   {
@@ -836,7 +836,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/lazydfu"
   },
   {
@@ -859,7 +859,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/entityculling"
   },
   {
@@ -882,7 +882,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/c2me-fabric"
   },
   {
@@ -905,7 +905,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/dynamic-fps"
   },
   {
@@ -928,7 +928,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/sodium"
   },
   {
@@ -951,7 +951,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/memoryleakfix"
   },
   {
@@ -974,7 +974,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/noisium"
   },
   {
@@ -997,7 +997,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/carpet"
   },
   {
@@ -1020,7 +1020,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/krypton"
   },
   {
@@ -1043,7 +1043,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/noisium"
   },
   {
@@ -1066,7 +1066,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/sodium"
   },
   {
@@ -1089,7 +1089,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/qsl"
   },
   {
@@ -1112,7 +1112,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/lithium"
   },
   {
@@ -1135,7 +1135,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/alternate-current"
   },
   {
@@ -1158,7 +1158,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/ferrite-core"
   },
   {
@@ -1181,7 +1181,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/lithium"
   },
   {
@@ -1204,7 +1204,7 @@
     "plugin.yml": false,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/alternate-current"
   },
   {
@@ -1227,7 +1227,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/chunky"
   },
   {
@@ -1250,7 +1250,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "heavy-pool",
+   "source": "heavy-pool+cached",
    "url": "local://data/heavy_pool/slimefun-united-4.10-alpha.jar"
   },
   {
@@ -1273,7 +1273,7 @@
     "plugin.yml": true,
     "mcmod.info": true
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/server-redirect"
   },
   {
@@ -1296,7 +1296,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/worldedit"
   },
   {
@@ -1319,7 +1319,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/luckperms"
   },
   {
@@ -1361,7 +1361,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/coreprotect"
   },
   {
@@ -1403,7 +1403,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/chunky"
   },
   {
@@ -1426,7 +1426,7 @@
     "plugin.yml": true,
     "mcmod.info": true
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/literally-nothing"
   },
   {
@@ -1449,7 +1449,7 @@
     "plugin.yml": true,
     "mcmod.info": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/worldedit"
   },
   {
@@ -1487,7 +1487,7 @@
     "META-INF/mods.toml": true,
     "META-INF/neoforge.mods.toml": false
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/balm"
   },
   {
@@ -1506,7 +1506,7 @@
     "META-INF/mods.toml": false,
     "META-INF/neoforge.mods.toml": true
    },
-   "source": "downloaded",
+   "source": "cached+sha1-verified",
    "url": "https://modrinth.com/project/balm"
   },
   {
@@ -1517,7 +1517,7 @@
    "loader": "none",
    "mc": "pre-classic-era",
    "version": "1.0.0",
-   "sha1": "5f5783d70bbcd5d739300a8771a6b1a8e3d58d4e",
+   "sha1": "a7b3637124890310d89142cba1ccc687b283487c",
    "expect": "F6: 无元数据 + net/minecraft 替换类 -> 沙箱重定向（vanilla 零污染）",
    "cmd": null,
    "tag": "SCENARIO drop-in",
@@ -1535,7 +1535,7 @@
    "loader": "fabric",
    "mc": "*",
    "version": "1.0.0",
-   "sha1": "6178b1f05472141f0f5ae4c901dc8003f63ef6b7",
+   "sha1": "231f1f30c4a539ec182889ec512612705dc43810",
    "expect": "F4: mixin 冲突方 A（与 B 同目标 -> 冲突矩阵检出 + 持久化决策）",
    "cmd": null,
    "tag": "SCENARIO mixin-conflict-A",
@@ -1553,7 +1553,7 @@
    "loader": "fabric",
    "mc": "*",
    "version": "1.0.0",
-   "sha1": "c8e29052fe560603ea865668d1574eec16071ba9",
+   "sha1": "230aae7032c83a769c2d51c61266e7619f87210a",
    "expect": "F4: mixin 冲突方 B",
    "cmd": null,
    "tag": "SCENARIO mixin-conflict-B",
@@ -1571,7 +1571,7 @@
    "loader": "none",
    "mc": "*",
    "version": "1.0.0",
-   "sha1": "54db9162d501e9e0594540b39ec33c568a97306e",
+   "sha1": "91ca56b3503c799e0a47d0d47125aea97f5e6541",
    "expect": "F5: 同 FQCN 类库 v1（多依赖共存）",
    "cmd": null,
    "tag": "SCENARIO coexistence-v1",
@@ -1589,7 +1589,7 @@
    "loader": "none",
    "mc": "*",
    "version": "1.0.0",
-   "sha1": "79dc62fe8ce8baf107c87dd2ed93eb21f5068b32",
+   "sha1": "a92959958895541e44ff9e4d8543b19275967f32",
    "expect": "F5: 同 FQCN 类库 v2",
    "cmd": null,
    "tag": "SCENARIO coexistence-v2",
@@ -1607,7 +1607,7 @@
    "loader": "fabric",
    "mc": "1.20.4",
    "version": "1.0.0",
-   "sha1": "52b95c94318d743eb4fd287e22646d9915600b19",
+   "sha1": "b602308e0f2586043b1f6cbf85324e73ab79c275",
    "expect": "F1: 宿主缺失 cherry_log -> 真实触发自动补全注入 -> 二次探测 PASS",
    "cmd": null,
    "tag": "SCENARIO autocontent",
@@ -1625,7 +1625,7 @@
    "loader": "fabric",
    "mc": "1.20.4",
    "version": "1.0.0",
-   "sha1": "e43a5cc819f4ecb6ea6546135a302b8acd34a310",
+   "sha1": "29916f9b8ad9b02d35a70553cdc7e650f7c0383c",
    "expect": "F7: 双端加载（服务端 harness + 客户端 harness 各执行一次，入口侧别选择）",
    "cmd": null,
    "tag": "SCENARIO dual-side",
