@@ -1,0 +1,94 @@
+== Builder define* public methods: 37 ==
+   define([interface java.util.List, boolean]) -> BooleanValue
+   define([interface java.util.List, java.lang.Object, interface java.util.function.Predicate]) -> ConfigValue
+   define([interface java.util.List, java.lang.Object, java.lang.Object, java.lang.Object]) -> ConfigValue
+   define([interface java.util.List, java.lang.Object]) -> ConfigValue
+   define([java.lang.String, boolean, boolean]) -> BooleanValue
+   define([java.lang.String, boolean]) -> BooleanValue
+   define([java.lang.String, java.lang.Object, interface java.util.function.Predicate]) -> ConfigValue
+   define([java.lang.String, java.lang.Object, java.lang.Object, java.lang.Object]) -> ConfigValue
+   define([java.lang.String, java.lang.Object]) -> ConfigValue
+   define0([java.lang.String, java.lang.Object]) -> ConfigValue
+   defineEnum([interface java.util.List, java.lang.Enum, com.electronwill.nightconfig.core.EnumGetMethod]) -> EnumValue
+   defineEnum([interface java.util.List, java.lang.Enum, interface java.util.Collection]) -> EnumValue
+   defineEnum([interface java.util.List, java.lang.Enum, interface java.util.function.Predicate]) -> EnumValue
+   defineEnum([interface java.util.List, java.lang.Enum]) -> EnumValue
+   defineEnum([java.lang.String, java.lang.Enum, [Ljava.lang.Enum;]) -> EnumValue
+   defineEnum([java.lang.String, java.lang.Enum, com.electronwill.nightconfig.core.EnumGetMethod]) -> EnumValue
+   defineEnum([java.lang.String, java.lang.Enum, interface java.util.Collection]) -> EnumValue
+   defineEnum([java.lang.String, java.lang.Enum, interface java.util.function.Predicate]) -> EnumValue
+   defineEnum([java.lang.String, java.lang.Enum]) -> EnumValue
+   defineInList([interface java.util.List, java.lang.Object, interface java.util.Collection]) -> ConfigValue
+   defineInList([java.lang.String, java.lang.Object, interface java.util.Collection]) -> ConfigValue
+   defineInRange([interface java.util.List, double, double, double]) -> DoubleValue
+   defineInRange([interface java.util.List, int, int, int]) -> IntValue
+   defineInRange([interface java.util.List, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Class]) -> ConfigValue
+   defineInRange([interface java.util.List, java.lang.Object, java.lang.Object, java.lang.Object]) -> ConfigValue
+   defineInRange([interface java.util.List, long, long, long]) -> LongValue
+   defineInRange([java.lang.String, double, double, double]) -> DoubleValue
+   defineInRange([java.lang.String, int, int, int]) -> IntValue
+   defineInRange([java.lang.String, java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Class]) -> ConfigValue
+   defineInRange([java.lang.String, java.lang.Object, java.lang.Object, java.lang.Object]) -> ConfigValue
+   defineInRange([java.lang.String, long, long, long]) -> LongValue
+   defineList([interface java.util.List, interface java.util.List, interface java.util.function.Predicate]) -> ConfigValue
+   defineList([java.lang.String, interface java.util.List, interface java.util.function.Predicate]) -> ConfigValue
+   defineListAllowEmpty([interface java.util.List, interface java.util.List, interface java.util.function.Predicate]) -> ConfigValue
+   defineListAllowEmpty([interface java.util.List, interface java.util.function.Supplier, interface java.util.function.Predicate]) -> ConfigValue
+   defineListAllowEmpty([java.lang.String, interface java.util.List, interface java.util.function.Predicate]) -> ConfigValue
+   defineListAllowEmpty([java.lang.String, interface java.util.function.Supplier, interface java.util.function.Predicate]) -> ConfigValue
+PASS MODREF define:(Ljava/lang/String;Ljava/lang/Object;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [Mekanism/IE/FD/balm] :: PRESENT
+PASS MODREF define:(Ljava/lang/String;Ljava/lang/Object;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [Mekanism(NSME Top-2 根修)] :: PRESENT
+PASS MODREF define:(Ljava/lang/String;Z)Lnet/minecraftforge/common/ForgeConfigSpec$BooleanValue; [Mekanism/IE/FD/Botania/balm] :: PRESENT
+PASS MODREF defineInRange:(Ljava/lang/String;III)Lnet/minecraftforge/common/ForgeConfigSpec$IntValue; [Mekanism/IE/Botania] :: PRESENT
+PASS MODREF defineInRange:(Ljava/lang/String;DDD)Lnet/minecraftforge/common/ForgeConfigSpec$DoubleValue; [Mekanism/IE/Botania/FD] :: PRESENT
+PASS MODREF defineInRange:(Ljava/lang/String;JJJ)Lnet/minecraftforge/common/ForgeConfigSpec$LongValue; [Mekanism] :: PRESENT
+PASS MODREF defineEnum:(Ljava/lang/String;Ljava/lang/Enum;)Lnet/minecraftforge/common/ForgeConfigSpec$EnumValue; [Mekanism/IE/balm] :: PRESENT
+PASS MODREF defineEnum:(Ljava/lang/String;Ljava/lang/Enum;Lcom/electronwill/nightconfig/core/EnumGetMethod;)Lnet/minecraftforge/common/ForgeConfigSpec$EnumValue; [balm(BalmForgeConfig)] :: PRESENT
+PASS MODREF defineList:(Ljava/lang/String;Ljava/util/List;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [Botania/IE/FD] :: PRESENT
+PASS MODREF defineListAllowEmpty:(Ljava/lang/String;Ljava/util/function/Supplier;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [Mekanism] :: PRESENT
+PASS MODREF defineListAllowEmpty:(Ljava/util/List;Ljava/util/function/Supplier;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [Mekanism] :: PRESENT
+PASS MODREF defineListAllowEmpty:(Ljava/lang/String;Ljava/util/List;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue; [balm(ConfiguredList/Set)] :: PRESENT
+== mod-linkage alignment: 12/12 ==
+PASS CANONICAL define family (31 forms) :: 31/31
+[2027-01-02 09:12:03.097Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.define :: key=t1 default=default
+PASS T1 define(S,O,Pred) returns ConfigValue w/ default :: get()=default
+PASS T1 validator accepts valid :: get()=ok-value
+PASS T1 validator rejects invalid -> default :: get()=default
+[2027-01-02 09:12:03.098Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.define :: key=t2 default=50
+PASS T2 define(S,T,T,T) rejects out-of-range :: get()=50
+PASS T2 range accepts in-range :: get()=75
+[2027-01-02 09:12:03.098Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineInRange(int) :: key=t3a default=5
+PASS T3 defineInRange(S,III) invalid -> default :: get()=5
+[2027-01-02 09:12:03.098Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineInRange(int) :: key=cat.t3b default=5
+PASS T3 defineInRange(List,III) registers :: get()=5
+[2027-01-02 09:12:03.099Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineInRange(T,Class) :: key=t3c default=2.5
+PASS T3 defineInRange(S,T,T,T,Class) range :: get()=2.5
+[2027-01-02 09:12:03.099Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineInList :: key=t4 default=A
+PASS T4 defineInList accepts member :: get()=B
+PASS T4 defineInList rejects non-member -> default :: get()=A
+[2027-01-02 09:12:03.100Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineEnum(EnumGetMethod) :: key=t5 default=RED
+PASS T5 defineEnum EnumGetMethod NAME_IGNORECASE :: get()=BLUE
+[2027-01-02 09:12:03.103Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineEnum(EnumGetMethod) :: key=t6 default=RED
+PASS T6 defineEnum ORDINAL_OR_NAME ordinal :: get()=BLUE
+PASS T6 defineEnum ORDINAL_OR_NAME name :: get()=GREEN
+[2027-01-02 09:12:03.104Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineEnum(Collection) :: key=t6b default=RED
+PASS T6b defineEnum Collection restricts :: get()=RED
+[2027-01-02 09:12:03.104Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineList :: key=t7 default=[a, b]
+PASS T7 defineList default is List (no CCE) :: get()=[a, b] (List12)
+PASS T7 defineList element validator rejects -> default :: get()=[a, b]
+PASS T7 defineList element validator accepts :: get()=[x, y]
+[2027-01-02 09:12:03.105Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineListAllowEmpty(List) :: key=t8a default=[]
+PASS T8a defineListAllowEmpty(S,List,Pred) empty default :: get()=[]
+[2027-01-02 09:12:03.105Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineListAllowEmpty(Supplier) :: key=t8b default=[s]
+PASS T8b defineListAllowEmpty(S,Supplier,Pred) :: get()=[s]
+[2027-01-02 09:12:03.106Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineListAllowEmpty(Supplier) :: key=nested.t8c default=[n]
+PASS T8c defineListAllowEmpty(List,Supplier,Pred) :: get()=[n]
+PASS BEHAVIOR define 族留痕（BehaviorProbe.recordedCount 增长） :: 0 -> 13
+[2027-01-02 09:12:03.110Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineList :: key=persist.list default=[a, b]
+[2027-01-02 09:12:03.110Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.define :: key=persist.int default=42
+[2027-01-02 09:12:03.124Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.defineList :: key=persist.list default=[x]
+[2027-01-02 09:12:03.124Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraftforge.common.ForgeConfigSpec$Builder.define :: key=persist.int default=7
+PASS P1 list round-trip :: get()=[a, b]
+PASS P2 int round-trip :: get()=42
+== SMOKE SUMMARY: PASS=36 FAIL=0 ==
+SA52-SMOKE: ALL PASS

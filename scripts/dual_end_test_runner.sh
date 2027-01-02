@@ -18,8 +18,8 @@
 #       （ModScanner 同口径）-> data/components 池 modId+生态双实证定位依赖 jar
 #       （waystones->balm；依赖槽在配额窗口外 = ×4 NCDFE 根因）-> stage_deps.json
 #   [0c] V9.7 红线 1（SA-1.4）真实客户端资产版本解析（只读探测，不启动进程）：
-#       real_client/<版本>/classpath.txt 缺失于 $CLIENT_HOST 则回退 1.21.1（当前唯一
-#       就位的真实客户端资产）并打一行说明；dry-run 仅打印 REAL-CLIENT-GUI: DRYRUN
+#       real_client/<版本>/{classpath.txt,launch.properties} 不全于 $CLIENT_HOST 则回退 1.21.1
+#       并说明；[2b-A] 每宿主优先 real_client/<HOST>；dry-run 按宿主逐行打 DRYRUN（同解析函数）
 #   [1] 服务端端：宿主 server jar（保留版本化文件名 server-<host>.jar，
 #       供 VersionDetector L4 classpath 通道真实命中）+ nexus-loader javaagent 启动，
 #       等待 "Done (" + NEXUS-ROUND-SUMMARY，采集 nexus-report.json per-mod 判定
@@ -334,25 +334,40 @@ fi
 
 # ---------------- [0c] V9.7 红线 1（SA-1.4）：真实客户端资产版本解析（只读探测） ----------------
 # [2b-A] 主轨 real_client_gui_test.sh 依赖 real_client/<版本>/classpath.txt +
-# launch.properties（scripts/fetch_real_client.py 产出）。$CLIENT_HOST（缺省 1.20.4）
-# 无该资产则回退 1.21.1（当前唯一就位的真实客户端资产）并打一行说明；两者皆无则
-# 保持 $CLIENT_HOST 交给主轨脚本以退出码 2 报资产缺失（runner 判 FAILED + exit 1）。
+# launch.properties（scripts/fetch_real_client.py 产出）。SA-5.11：两文件同检——子脚本对
+# 缺 classpath.txt 退 2（资产缺失）但对 launch.properties 缺失/不全退 1（FAILED），只探
+# classpath.txt 会把"资产未就位"误报成"注入失败"。
+# 解析（[2b-A] 与 dry-run 共用同一函数，三处版本不漂移）：$CLIENT_HOST（缺省 1.20.4）
+# 资产就位则用 $CLIENT_HOST；否则回退 1.21.1（首个就位的真实客户端资产）并打一行说明；
+# 两者皆无则保持 $CLIENT_HOST 交给主轨脚本以退出码 2 报资产缺失（runner 判 FAILED +
+# exit 1）。[2b-A] 逐宿主再优先 real_client/<HOST>（与被测宿主语义对齐）。
 # 本段只做 [ -f ] 探测，不启动任何进程（dry-run 语义保持）。
+real_client_assets_ready() {
+  [ -f "$ROOT/real_client/$1/classpath.txt" ] && [ -f "$ROOT/real_client/$1/launch.properties" ]
+}
 REAL_GUI_VERSION="$CLIENT_HOST"
-if [ ! -f "$ROOT/real_client/$CLIENT_HOST/classpath.txt" ] && [ "$CLIENT_HOST" != "1.21.1" ] \
-    && [ -f "$ROOT/real_client/1.21.1/classpath.txt" ]; then
+if ! real_client_assets_ready "$CLIENT_HOST" && [ "$CLIENT_HOST" != "1.21.1" ] \
+    && real_client_assets_ready "1.21.1"; then
   REAL_GUI_VERSION="1.21.1"
-  echo "-- [0c] 真实客户端资产: real_client/$CLIENT_HOST/classpath.txt 缺失 -> [2b-A] 主轨回退 1.21.1"
+  echo "-- [0c] 真实客户端资产: real_client/$CLIENT_HOST/{classpath.txt,launch.properties} 不全 -> [2b-A] 主轨回退 1.21.1"
 fi
+REAL_GUI_VERSION_FALLBACK="$REAL_GUI_VERSION"   # [2b-A] 每宿主解析起点（[0c] 解析值）
 
 if [ "$DRY_RUN" = "1" ]; then
   echo "-- dry-run 模式：不启动任何游戏进程，计划与资产校验完成。"
-  # V9.7 红线 1：dry-run 跳过真实客户端段（不启动 Xvfb / java），仅打印资产探测结果
-  if [ -f "$ROOT/real_client/$REAL_GUI_VERSION/classpath.txt" ]; then
-    echo "REAL-CLIENT-GUI: DRYRUN (version=$REAL_GUI_VERSION 资产就位; 真实客户端未启动)"
-  else
-    echo "REAL-CLIENT-GUI: DRYRUN (version=$REAL_GUI_VERSION 资产缺失 real_client/$REAL_GUI_VERSION/classpath.txt; 真实执行前需: python3 scripts/fetch_real_client.py --version $REAL_GUI_VERSION)"
-  fi
+  # V9.7 红线 1：dry-run 跳过真实客户端段（不启动 Xvfb / java），仅打印资产探测结果。
+  # SA-5.11：按宿主逐行打印，解析与 [2b-A] 同口径（real_client/<HOST> 就位 -> version=<HOST>，
+  # 否则 -> [0c] 回退值），使 DRYRUN 行与真实执行启动的客户端版本一致（原先只打 [0c]
+  # 的 $CLIENT_HOST 值，--hosts 1.16.5 的 dry-run 误报 version=1.20.4）。
+  for DRY_HOST in $HOSTS; do
+    DRY_GUI_VERSION="$REAL_GUI_VERSION_FALLBACK"
+    real_client_assets_ready "$DRY_HOST" && DRY_GUI_VERSION="$DRY_HOST"
+    if real_client_assets_ready "$DRY_GUI_VERSION"; then
+      echo "REAL-CLIENT-GUI: DRYRUN (version=$DRY_GUI_VERSION host=$DRY_HOST 资产就位; 真实客户端未启动)"
+    else
+      echo "REAL-CLIENT-GUI: DRYRUN (version=$DRY_GUI_VERSION host=$DRY_HOST 资产缺失 real_client/$DRY_GUI_VERSION/{classpath.txt,launch.properties}; 真实执行前需: python3 scripts/fetch_real_client.py --version $DRY_GUI_VERSION)"
+    fi
+  done
   python3 -c "
 import json
 d = json.load(open('$DEPS_JSON'))
@@ -779,8 +794,11 @@ for m in plan['modset']:
   GUI_REAL_JSON="$GUI_REAL_DIR/real_client_gui.json"
   GUI_REAL_RC=0
   # V9.7 R3：宿主版本资产就位时优先（宿主 1.21.1 轮用 1.21.1 客户端做 GUI 证明，
-  # 与被测宿主语义对齐；无资产回退 [0c] 解析值）
-  if [ -f "$ROOT/real_client/$HOST/classpath.txt" ]; then
+  # 与被测宿主语义对齐；无资产回退 [0c] 解析值）。SA-5.11：每宿主从 [0c] 回退值起算
+  # （不继承上一宿主的解析结果），并复用 [0c]/dry-run 同一判定函数（classpath.txt +
+  # launch.properties 两文件同检），避免 dry-run 与真实执行启动的客户端版本漂移。
+  REAL_GUI_VERSION="$REAL_GUI_VERSION_FALLBACK"
+  if real_client_assets_ready "$HOST"; then
     REAL_GUI_VERSION="$HOST"
   fi
   echo "   -- [2b-A] 真实客户端 GUI 主轨（real_client_gui_test.sh version=$REAL_GUI_VERSION timeout=${TIMEOUT_REAL_GUI}s work=$GUI_REAL_DIR）"

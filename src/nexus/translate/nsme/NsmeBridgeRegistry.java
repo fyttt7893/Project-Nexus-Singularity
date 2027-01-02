@@ -93,26 +93,53 @@ public final class NsmeBridgeRegistry {
         }
     }
 
-    /** 桥接方案：解析出的宿主侧成员（可直接反射定位），或仅诊断结论。 */
+    /**
+     * 桥接方案：解析出的宿主侧成员（可直接反射定位），或仅诊断结论。
+     *
+     * <p>SA-5.5（Dynmap dfy.q NSFE 最后一公里）：新增 {@link #hostDesc}——宿主侧成员的完整
+     * JVM 描述符（宿主命名空间）。字段 NSFE 的真实形态多为「owner/name 已对、desc 异构」
+     * （{@code dfy.q:Lnet/minecraft/core/RegistryBlockID;} 泄漏 Spigot 类名，宿主实为
+     * {@code Ljs;}），消费方（NamespaceRemapper / 内核重试）据此把引用 desc 改写到宿主值；
+     * 旧四参构造器保留（hostDesc=null = 未取到宿主 desc，消费方按旧语义只改 owner/name）。</p>
+     */
     public static final class BridgePlan {
         public final String bridgeId;
         /** 宿主侧成员名（NamespaceRemapper 应改写到的目标名）；null = 未解析。 */
         public final String hostMemberName;
         /** 成员名所在 owner（internal，宿主命名空间）；null = 未解析。 */
         public final String hostOwner;
+        /**
+         * 宿主侧成员完整描述符（宿主命名空间，如 {@code Ljs;}）；null = 桥未取到（旧语义）。
+         * 非空且 ≠ 请求 desc 即 desc 泄漏（见 {@link #hostDescDiffers}），消费方只改 desc、
+         * owner/name 不动。
+         */
+        public final String hostDesc;
         /** 人类可读的解析路径说明（日志/报告用）。 */
         public final String resolutionPath;
 
+        /** 兼容旧构造器（hostDesc = null：桥只解析了 owner/成员名）。 */
         public BridgePlan(String bridgeId, String hostOwner, String hostMemberName,
                 String resolutionPath) {
+            this(bridgeId, hostOwner, hostMemberName, null, resolutionPath);
+        }
+
+        /** 全参构造器（SA-5.5：携带宿主 desc）。 */
+        public BridgePlan(String bridgeId, String hostOwner, String hostMemberName,
+                String hostDesc, String resolutionPath) {
             this.bridgeId = bridgeId;
             this.hostOwner = hostOwner;
             this.hostMemberName = hostMemberName;
+            this.hostDesc = hostDesc;
             this.resolutionPath = resolutionPath;
         }
 
         public boolean resolved() {
             return hostMemberName != null;
+        }
+
+        /** 请求 desc 与宿主 desc 不一致（= 需要改写 desc 才能让 JVM 解析成功）；无宿主 desc 恒 false。 */
+        public boolean hostDescDiffers(String requestedDesc) {
+            return hostDesc != null && requestedDesc != null && !hostDesc.equals(requestedDesc);
         }
     }
 

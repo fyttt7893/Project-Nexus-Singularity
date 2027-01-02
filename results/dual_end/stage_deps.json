@@ -1,6 +1,25 @@
 {
- "generatedAt": "2027-01-02T07:31:47+00:00",
- "modsetCount": 14,
- "byMod": {},
- "stageFiles": []
+ "generatedAt": "2027-01-02T09:04:55+00:00",
+ "modsetCount": 16,
+ "byMod": {
+  "waystones-forge-1.20.1-14.1.21.jar": [
+   {
+    "dep": "balm",
+    "file": "balm-forge-1.20.1-7.3.44.jar",
+    "path": "data/components/balm-forge-1.20.1-7.3.44.jar",
+    "eco": "forge",
+    "sha1": "dae7e647fc54609e66e4f910931be65776352b72"
+   }
+  ]
+ },
+ "stageFiles": [
+  {
+   "file": "balm-forge-1.20.1-7.3.44.jar",
+   "path": "data/components/balm-forge-1.20.1-7.3.44.jar",
+   "eco": "forge",
+   "dep": "balm",
+   "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+   "for": "waystones-forge-1.20.1-14.1.21.jar"
+  }
+ ]
 }

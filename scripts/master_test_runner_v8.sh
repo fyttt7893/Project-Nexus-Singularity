@@ -18,7 +18,10 @@
 #      （真实 Mojang 客户端 + javaagent，TitleScreen 注入 + Xvfb 截图双证据；
 #      资产缺失 → SKIP(assets)；rc!=0 → 记 FAILED 继续不中断整轮）
 #   8. 归档 results/round_N/{latest.log, nexus-loader.log, nexus-report.json, manifest,
-#      rcon.log, net/, client/, verify.txt, summary.txt}
+#      rcon.log, net/, client/, verify.txt, summary.txt, plugins/（非 jar 数据文件，R5-10）,
+#      plugins_manifest.txt（非 jar 清单 size/mtime/path）}
+#      R5-10（SA-5.10）：plugins/ + 锚点文件 -p 保留 mtime → verify_round (c) 类数据文件
+#      证据（LuckPerms H2 / Chunky config.yml）跨轮复核可进行；非 jar 负载 >50MB 退化清单+前 10 文件
 #   8.5 【R4-12 NSME 报告门禁】归档后 nsme_report_slot：scripts/nsme_report.py 对本轮
 #      nexus-loader.log 出 results/round_N/nsme_report.json（[NSME-RESOLVE] 统计）；
 #      无匹配行 exit 0 继续；--fail-on-unresolved 暂不启用（先观察分布，Round 5+ 定点清除）；
@@ -681,8 +684,42 @@ except Exception:
   cp nexus-report.json "$RDIR/nexus-report.json" 2>/dev/null || true
   cp "data/round_v4_${RND}.json" "$RDIR/slots.json" 2>/dev/null || true
   cp "data/round_v4_${RND}_manifest.csv" "$RDIR/manifest.csv" 2>/dev/null || true
-  cp server/server.properties "$RDIR/" 2>/dev/null || true
+  # R5-10（SA-5.10）：-p 保留 mtime——server.properties/eula.txt 是 JVM 启动前落盘的
+  # 启动锚点文件（verify_round.py ANCHOR_FILES 取最早 mtime），(c) 类数据文件证据以
+  # "mtime ≥ 锚点"区分运行期写出与预置/旧轮文件。旧版无 -p → 归档副本 mtime=归档时刻
+  # （晚于全部运行期写出，R16 实测 08:24:42 vs H2 08:24:13）→ 跨轮复核 (c) 恒不成立。
+  cp -p server/server.properties "$RDIR/" 2>/dev/null || true
+  cp -p server/eula.txt "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
+
+  # R5-10（SA-5.10 / SA-4.9 REQUEST #3）：plugins/<id>/ 数据文件归档——verify_round (c) 类
+  # 行为证据（LuckPerms luckperms-h2-v2.mv.db / Chunky config.yml 等运行期写出）要求
+  # <rdir>/plugins/ 在场（verify_round.py 轮模式候选根 rdir/plugins → rdir/server/plugins）。
+  # 旧归档缺此目录 → server_root=None → Bukkit 插件 (c) 恒缺，Chunky/LuckPerms 每轮
+  # [NO-BEHAVIOR] 降级 LOADED。源 = server/plugins/（服务端 CWD=server/）。
+  # 仅归档非 .jar 文件：.jar 为依赖下载非数据文件（DATA_EXTS_EXCLUDED），实测 24MB jar vs
+  # ~4.5MB 数据/轮；-p 保留 mtime 供锚点比较。非 jar 负载 >50MB → 退化为
+  # plugins_manifest.txt 清单 + 前 10 个文件（磁盘保护，16 轮预算）。清单任何路径都写。
+  PLG_SRC="server/plugins"
+  if [ -d "$PLG_SRC" ]; then
+    PLG_BYTES=$(find "$PLG_SRC" -type f ! -name '*.jar' -printf '%s\n' 2>/dev/null \
+        | awk '{s+=$1} END{print s+0}')
+    { echo "# plugins non-jar manifest: bytes=$PLG_BYTES source=$PLG_SRC (size<TAB>mtime_epoch<TAB>path; R5-10)"
+      find "$PLG_SRC" -type f ! -name '*.jar' -printf '%s\t%T@\t%P\n' 2>/dev/null | sort -t "$(printf '\t')" -k3,3
+    } > "$RDIR/plugins_manifest.txt"
+    if [ "$PLG_BYTES" -le 52428800 ]; then
+      cp -rp "$PLG_SRC" "$RDIR/plugins" 2>/dev/null || true
+      find "$RDIR/plugins" -type f -name '*.jar' -delete 2>/dev/null || true
+    else
+      echo "   WARN: plugins non-jar payload ${PLG_BYTES}B > 50MB — archived manifest + first 10 files only (R5-10)" | tee -a results/master_v8.log
+      find "$PLG_SRC" -type f ! -name '*.jar' 2>/dev/null | LC_ALL=C sort | head -10 \
+        | while IFS= read -r f; do
+            rel="${f#"$PLG_SRC"/}"
+            mkdir -p "$RDIR/plugins/$(dirname "$rel")"
+            cp -p "$f" "$RDIR/plugins/$rel" 2>/dev/null || true
+          done || true
+    fi
+  fi
 
   # R4-12（SA-4.12）：NSME 报告门禁——归档后对本轮 nexus-loader.log 出 nsme_report.json
   # （--fail-on-unresolved 暂不启用，先观察分布）；计数进轮末 NSME-ROUND 行与 MASTER SUMMARY。

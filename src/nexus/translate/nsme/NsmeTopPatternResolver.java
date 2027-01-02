@@ -76,6 +76,15 @@ import nexus.translate.ProguardMappings;
  * {@code predefinable-bridge=<id>} 可行动提示（dispatch 命中 NsmeBridgeConsumption 影子族
  * ——FarmersDelight-1.21.1 的 ModConfigSpec$Builder.defineList 实证——学习后下一舱 define
  * 时影子消解；MISS 判定不变，绝不把缺员误报 resolved）。</p>
+ *
+ * <p><b>R5-5 / SA-5.5（Dynmap obf 字段 NSFE 最后一公里：hostDesc 消费）</b>：字段 NSFE 的
+ * 真实形态是「owner/name 已对、desc 异构」——Dynmap 引用 {@code dfy.q:Lnet/minecraft/core/RegistryBlockID;}
+ * （Spigot 类名泄漏），宿主实为 {@code dfy.q:Ljs;}（SA-4.6 实证）。{@link #resolveMojmapOnObf}
+ * 字段面现把 Outcome.hostDesc 从「回传请求 desc」改为「宿主真实 desc」：L1 映射前查命中时经
+ * {@link #fieldHostDesc}（宿主反射 → 映射 fieldDesc → classToObf 前向译）翻译；新增 L2a 字段反射
+ * （SA-4.6 门面 + {@code findHostFieldObfDirect} 身份链）与 L2c 映射 obf 直查（无加载器）；
+ * 真实类型冲突一律不改写。消费入口：{@link #hostFieldDescOverride}（翻译期只改 desc 的咨询面）、
+ * {@link #planOf}（携带 hostDesc 的 BridgePlan）。</p>
  */
 public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
 
@@ -233,8 +242,25 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
         if (out == null || !out.resolved) {
             return null; // API_GAP 不出 resolved 方案（避免消费方误升级）
         }
-        return new NsmeBridgeRegistry.BridgePlan(id(), out.hostOwner, out.hostName,
+        // SA-5.5：方案携带 hostDesc（api-face 面为桩/宿主真实 desc；与旧四参语义兼容）
+        return new NsmeBridgeRegistry.BridgePlan(id(), out.hostOwner, out.hostName, out.hostDesc,
                 "api-face-present: " + out.path + " (stale cabin copy; re-define cabin)");
+    }
+
+    /**
+     * SA-5.5：符号 → 携带 hostDesc 的 {@link NsmeBridgeRegistry.BridgePlan}（解析梯 {@link #resolve}
+     * 的 Outcome 包装；未解析返回 null）。消费方：内核重试 / 翻译期 desc 改写——dispatch 的
+     * BridgeContext 无宿主加载器且 api-face 桥不受理 MC 亚族，Dynmap 形态（dfy.q）需经本入口
+     * （宿主映射与加载器由 {@link HostContext#live} 取自已 boot 的 TranslationEngine）。
+     */
+    public static NsmeBridgeRegistry.BridgePlan planOf(NsmeBridgeRegistry.MissingSymbol symbol,
+            HostContext ctx) {
+        Outcome out = resolve(symbol, ctx);
+        if (out == null || !out.resolved) {
+            return null;
+        }
+        return new NsmeBridgeRegistry.BridgePlan("top-resolver", out.hostOwner, out.hostName,
+                out.hostDesc, out.path);
     }
 
     // ================= 入口 =================
@@ -348,6 +374,20 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
 
     /** 统一解析梯入口（每符号一行日志；绝不抛出）。 */
     public static Outcome resolve(NsmeBridgeRegistry.MissingSymbol symbol, HostContext ctx) {
+        Outcome out = resolveQuiet(symbol, ctx);
+        if (out == null) {
+            return null;
+        }
+        if (out.resolved) {
+            NexusLogger.info(out.toLog(symbol));
+        } else {
+            NexusLogger.warn(out.toLog(symbol));
+        }
+        return out;
+    }
+
+    /** 解析梯主体（无日志；SA-5.5 翻译期咨询面 {@link #hostFieldDescOverride} 复用）。 */
+    static Outcome resolveQuiet(NsmeBridgeRegistry.MissingSymbol symbol, HostContext ctx) {
         if (symbol == null) {
             return null;
         }
@@ -380,11 +420,6 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
         if (out == null) {
             out = new Outcome(tag, ns, false, null, null, null, "exhausted",
                     "no tier produced a result", safeOwners(symbol, c));
-        }
-        if (out.resolved) {
-            NexusLogger.info(out.toLog(symbol));
-        } else {
-            NexusLogger.warn(out.toLog(symbol));
         }
         return out;
     }
@@ -573,6 +608,230 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
         return ownerInternal;
     }
 
+    // ================= SA-5.5：字段宿主 desc（Dynmap dfy.q NSFE 最后一公里） =================
+
+    /**
+     * desc 逐 L-类型 mojmap→obf 前向翻译（宿主 classToObf；IRemapper.mapDesc 兜底）；
+     * 未混淆/未知类型（含 Spigot 类名——映射表不认）原样保留。与
+     * {@link NsmeBridgeSrgMember#backTranslateDesc(ProguardMappings, String)} 互为反向。
+     */
+    static String forwardDesc(String desc, HostContext c) {
+        if (desc == null || desc.isEmpty()) {
+            return desc;
+        }
+        String out = desc;
+        if (c.hostMappings != null && desc.indexOf('L') >= 0) {
+            StringBuilder sb = new StringBuilder(desc.length());
+            boolean wellFormed = true;
+            for (int i = 0; i < desc.length();) {
+                char ch = desc.charAt(i);
+                if (ch == 'L') {
+                    int end = desc.indexOf(';', i);
+                    if (end < 0) {
+                        wellFormed = false;
+                        break;
+                    }
+                    String mojmap = desc.substring(i + 1, end);
+                    String obf = c.hostMappings.classToObf.get(mojmap.replace('/', '.'));
+                    sb.append('L').append(obf != null ? obf : mojmap).append(';');
+                    i = end + 1;
+                } else {
+                    sb.append(ch);
+                    i++;
+                }
+            }
+            if (wellFormed) {
+                out = sb.toString();
+            }
+        }
+        if (out.equals(desc)) {
+            try {
+                NexusIRemapper ir = NexusIRemapper.active();
+                if (ir != null) {
+                    String mapped = ir.mapDesc(desc);
+                    if (mapped != null) {
+                        out = mapped;
+                    }
+                }
+            } catch (Throwable ignored) {
+                // 直通
+            }
+        }
+        return out;
+    }
+
+    /** 完整宿主映射 → 桥视图（NsmeBridgeFabricMember 字段门面用；null 安全）。 */
+    static NsmeBridgeRegistry.ProguardMappingsHost viewOf(ProguardMappings mappings) {
+        return mappings == null ? null : new HostMappingsView(mappings);
+    }
+
+    /** {@link ProguardMappings} 最小只读视图（mojmapOf / hostMemberOf；字段键 args 为空）。 */
+    static final class HostMappingsView implements NsmeBridgeRegistry.ProguardMappingsHost {
+        private final ProguardMappings mappings;
+
+        HostMappingsView(ProguardMappings mappings) {
+            this.mappings = mappings;
+        }
+
+        @Override
+        public String mojmapOf(String obfInternal) {
+            return mappings.obfToClass.get(obfInternal);
+        }
+
+        @Override
+        public String hostMemberOf(String mojmapOwner, String memberName, String argsOnlyDesc) {
+            if (mojmapOwner == null || memberName == null) {
+                return null;
+            }
+            return mappings.memberToObf.get(ProguardMappings.memberKey(mojmapOwner, memberName,
+                    argsOnlyDesc == null ? "" : argsOnlyDesc));
+        }
+    }
+
+    /**
+     * 映射面宿主字段 desc：(a) obf owner → mojmap owner（hint 优先）→(b) obf 名 → mojmap 名
+     * （{@link NsmeBridgeSrgMember#reverseFieldName} 反向索引；hint 优先）→ fieldDesc 取 mojmap
+     * 字段 desc → {@link #forwardDesc} 前向译为宿主 obf desc。任一步缺项返回 null。
+     */
+    static String mappedFieldHostDesc(HostContext c, String obfOwner, String obfName,
+            String mojmapOwnerHint, String mojmapNameHint) {
+        if (c.hostMappings == null || obfOwner == null || obfName == null) {
+            return null;
+        }
+        String mojmapOwner = mojmapOwnerHint != null ? mojmapOwnerHint
+                : NsmeBridgeSrgMember.backTranslateOwner(c.hostMappings, obfOwner);
+        String mojmapName = mojmapNameHint != null ? mojmapNameHint
+                : NsmeBridgeSrgMember.reverseFieldName(c.hostMappings, obfOwner, obfName);
+        if (mojmapOwner == null || mojmapName == null) {
+            return null;
+        }
+        String mojmapDesc = c.hostMappings.fieldDesc.get(ProguardMappings.memberKey(
+                mojmapOwner.replace('/', '.'), mojmapName, ""));
+        return mojmapDesc == null ? null : forwardDesc(mojmapDesc, c);
+    }
+
+    /**
+     * 映射面「请求 desc 是否为命名空间泄漏」（无加载器时的 {@link NsmeBridgeSrgMember#isForeignDescriptor}
+     * 对偶，仅规则②）：引用类型 + 维数一致 + 类型名不同 + 请求名为 MC 命名空间（mojmap/Spigot）
+     * 而宿主真实类型为非 MC 命名空间（obf）→ 泄漏；其余（JDK 类型、同为 MC 命名空间）不改写。
+     */
+    static boolean isForeignDescByMapping(String hostDesc, String requestedDesc) {
+        if (hostDesc == null || requestedDesc == null) {
+            return false;
+        }
+        int dims = 0;
+        while (dims < requestedDesc.length() && requestedDesc.charAt(dims) == '[') {
+            dims++;
+        }
+        int hostDims = 0;
+        while (hostDims < hostDesc.length() && hostDesc.charAt(hostDims) == '[') {
+            hostDims++;
+        }
+        if (dims != hostDims || dims >= requestedDesc.length() || requestedDesc.charAt(dims) != 'L'
+                || hostDims >= hostDesc.length() || hostDesc.charAt(hostDims) != 'L') {
+            return false;
+        }
+        int end = requestedDesc.indexOf(';', dims);
+        int hostEnd = hostDesc.indexOf(';', hostDims);
+        if (end < 0 || hostEnd < 0) {
+            return false;
+        }
+        String wanted = requestedDesc.substring(dims + 1, end);
+        String actual = hostDesc.substring(hostDims + 1, hostEnd);
+        return !wanted.equals(actual)
+                && NsmeBridgeSrgMember.isMinecraftNamespace(wanted)
+                && !NsmeBridgeSrgMember.isMinecraftNamespace(actual);
+    }
+
+    /**
+     * 字段宿主 desc（请求 desc → 宿主命名空间 desc）。序：① 宿主反射（
+     * {@link NsmeBridgeSrgMember#findHostFieldDeep} 精确→容差；容差 pass 自带真实冲突拒绝）
+     * → 字段真实类型；② 宿主映射（{@link #mappedFieldHostDesc}），仅当请求 desc 对该宿主 desc
+     * 判定为泄漏才采信；③ 兜底：请求 desc 逐类型 classToObf 前向翻译（mojmap 类型 → obf；
+     * Spigot 类名映射表不认，保持原样）。绝不臆造：三步均不可得时返回原 desc。
+     */
+    static String fieldHostDesc(HostContext c, String hostOwner, String hostName,
+            String requestedDesc, String mojmapOwnerHint, String mojmapNameHint) {
+        if (requestedDesc == null) {
+            return null;
+        }
+        if (c.hostLoader != null && hostOwner != null && hostName != null) {
+            Field f = NsmeBridgeSrgMember.findHostFieldDeep(c.hostLoader,
+                    java.util.Collections.singletonList(hostOwner), hostName, requestedDesc);
+            if (f != null) {
+                return org.objectweb.asm.Type.getDescriptor(f.getType());
+            }
+        }
+        String mapped = mappedFieldHostDesc(c, hostOwner, hostName, mojmapOwnerHint, mojmapNameHint);
+        if (mapped != null && isForeignDescByMapping(mapped, requestedDesc)) {
+            return mapped;
+        }
+        return forwardDesc(requestedDesc, c);
+    }
+
+    /** desc 改写咨询缓存（有界；"" = 无改写）。 */
+    private static final java.util.Map<String, String> DESC_OVERRIDE_CACHE =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** desc 改写日志去重集（每符号一行；有界）。 */
+    private static final java.util.Set<String> DESC_REWRITE_LOGGED =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * SA-5.5 翻译期消费入口（生产）：字段引用 (owner, name, requestedDesc) 的 requestedDesc 若为
+     * 命名空间泄漏，返回宿主真实 desc（≠ requestedDesc，调用方只改 desc、owner/name 不动）；
+     * 无泄漏 / 无法判定 / 真实类型冲突 → null。宿主映射与加载器取自已 boot 的 TranslationEngine
+     * （{@link HostContext#live}；未 boot 恒 null）。
+     */
+    public static String hostFieldDescOverride(String ownerInternal, String fieldName,
+            String requestedDesc) {
+        return hostFieldDescOverride(HostContext.live(), ownerInternal, fieldName, requestedDesc);
+    }
+
+    /**
+     * {@link #hostFieldDescOverride(String, String, String)} 的显式上下文形态（自检/接线方注入
+     * 宿主加载器）。走 {@link #resolveQuiet}（不写逐符号 [NSME-RESOLVE] 行），命中改写时写一行
+     * 去重 {@code [NSME-RESOLVE] desc-rewrite} 日志；有界缓存；全程吞异常。
+     */
+    public static String hostFieldDescOverride(HostContext ctx, String ownerInternal,
+            String fieldName, String requestedDesc) {
+        try {
+            if (ownerInternal == null || fieldName == null || requestedDesc == null
+                    || requestedDesc.isEmpty()) {
+                return null;
+            }
+            String key = ownerInternal + "." + fieldName + ":" + requestedDesc;
+            String cached = DESC_OVERRIDE_CACHE.get(key);
+            if (cached != null) {
+                return cached.isEmpty() ? null : cached;
+            }
+            String hostDesc = null;
+            // 廉价门：只有 MC 命名空间类型才可能是泄漏（Spigot/mojmap 类名）；JDK/obf desc 直通
+            if (requestedDesc.contains("Lnet/minecraft/") || requestedDesc.contains("Lcom/mojang/")) {
+                Outcome out = resolveQuiet(new NsmeBridgeRegistry.MissingSymbol(ownerInternal, fieldName,
+                        requestedDesc, true), ctx);
+                if (out != null && out.resolved && out.hostDesc != null
+                        && !out.hostDesc.equals(requestedDesc)) {
+                    hostDesc = out.hostDesc;
+                }
+            }
+            if (DESC_OVERRIDE_CACHE.size() < 4096) {
+                DESC_OVERRIDE_CACHE.put(key, hostDesc == null ? "" : hostDesc);
+            }
+            if (hostDesc != null) {
+                String logKey = "F:" + key;
+                if (DESC_REWRITE_LOGGED.size() < 4096 && DESC_REWRITE_LOGGED.add(logKey)) {
+                    NexusLogger.info(LOG_PREFIX + " desc-rewrite FIELD " + ownerInternal + "." + fieldName
+                            + ":" + requestedDesc + " -> " + hostDesc
+                            + " (namespace-leak; rewrite descriptor only, owner/name unchanged)");
+                }
+            }
+            return hostDesc;
+        } catch (Throwable t) {
+            return null; // 咨询面：失败即不改写
+        }
+    }
+
     // ================= 亚族解析 =================
 
     /** TOP1/TOP2（及 MODLIB/UNKNOWN）：桩域 / 宿主域核验 API 面是否精确在位。
@@ -752,7 +1011,17 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
         }
     }
 
-    /** TOP3：mojmap 成员名残留于 obf/异构 owner。 */
+    /**
+     * TOP3：mojmap 成员名残留于 obf/异构 owner。
+     *
+     * <p>SA-5.5（Dynmap dfy.q NSFE 最后一公里）：字段面 hostDesc 不再回传请求 desc，而是宿主
+     * 真实 desc。梯：L1 映射前查（mojmap 名→obf 名；字段 hostDesc 经 {@link #fieldHostDesc} 翻译）
+     * → L2a 字段反射（宿主加载器：{@link NsmeBridgeFabricMember#findHostFieldDeep} 门面 = mojmap 名
+     * 链 B + 纯 obf 直查容差；身份链 {@link NsmeBridgeSrgMember#findHostFieldObfDirect} 给
+     * hostOwner/hostName/hostDesc）→ L2b 方法反射（既有）→ L2c 字段映射 obf 直查（无加载器：
+     * (a) obfToClass 反查 owner、(b) memberToObf 反向索引取 mojmap 名、fieldDesc 取 mojmap desc、
+     * classToObf 前向译；仅请求 desc 判定为泄漏时成立）。真实类型冲突在各层均不改写。</p>
+     */
     private static Outcome resolveMojmapOnObf(NsmeBridgeRegistry.MissingSymbol s, String tag,
             NsmeBridgeRegistry.Namespace ns, HostContext c) {
         List<String> owners = ownerCandidates(s.owner, c);
@@ -762,12 +1031,49 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
             for (String desc : descs) {
                 String obf = memberToObf(owner, s.name, desc, s.field, c);
                 if (obf != null) {
-                    return new Outcome(tag, ns, true, hostObfOwner(owner, c), obf,
-                            s.desc, "mojmap-member-forward", null, owners);
+                    String hostOwner = hostObfOwner(owner, c);
+                    String hostDesc = s.desc;
+                    String path = "mojmap-member-forward";
+                    if (s.field) {
+                        hostDesc = fieldHostDesc(c, hostOwner, obf, s.desc, owner, s.name);
+                        if (hostDesc != null && !hostDesc.equals(s.desc)) {
+                            path += "+desc-rewrite";
+                        }
+                    }
+                    return new Outcome(tag, ns, true, hostOwner, obf, hostDesc, path, null, owners);
                 }
             }
         }
-        // L2：宿主 mojmap 运行时（NeoForge 生产格式）或父类/接口声明——反射深查
+        // L2a（SA-5.5）：字段反射——宿主加载器上 mojmap 名链 B / 纯 obf 直查（SA-4.6 门面），
+        // 身份链给出宿主 desc（Dynmap 实证：dfy.q + 泄漏 desc → hostDesc=Ljs;）
+        if (c.hostLoader != null && s.field) {
+            NsmeBridgeRegistry.ProguardMappingsHost view = viewOf(c.hostMappings);
+            for (String owner : owners) {
+                String obfOwner = hostObfOwner(owner, c);
+                for (String desc : descs) {
+                    Field f = NsmeBridgeFabricMember.findHostFieldDeep(c.hostLoader, view, obfOwner,
+                            s.name, desc);
+                    if (f == null) {
+                        continue;
+                    }
+                    NsmeBridgeSrgMember.ObfDirectField chain = c.hostMappings != null
+                            ? NsmeBridgeSrgMember.findHostFieldObfDirect(c.hostLoader, c.hostMappings,
+                                    obfOwner, f.getName(), desc)
+                            : NsmeBridgeSrgMember.findHostFieldObfDirect(c.hostLoader, view,
+                                    obfOwner, f.getName(), desc);
+                    String hostOwner = chain != null ? chain.hostOwner
+                            : f.getDeclaringClass().getName().replace('.', '/');
+                    String hostName = chain != null ? chain.hostName : f.getName();
+                    String hostDesc = chain != null ? chain.hostDesc
+                            : org.objectweb.asm.Type.getDescriptor(f.getType());
+                    String path = "reflection-field:"
+                            + (chain != null ? chain.path
+                                    : hostDesc.equals(s.desc) ? "exact" : "desc-leak");
+                    return new Outcome(tag, ns, true, hostOwner, hostName, hostDesc, path, null, owners);
+                }
+            }
+        }
+        // L2b：宿主 mojmap 运行时（NeoForge 生产格式）或父类/接口声明——反射深查（方法）
         if (c.hostLoader != null && !s.field) {
             for (String desc : descs) {
                 Method m = NsmeBridgeSrgMember.findHostMethodDeep(c.hostLoader, owners,
@@ -777,6 +1083,18 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
                             m.getDeclaringClass().getName().replace('.', '/'), s.name,
                             org.objectweb.asm.Type.getMethodDescriptor(m),
                             "reflection-hierarchy", null, owners);
+                }
+            }
+        }
+        // L2c（SA-5.5）：字段映射 obf 直查——无加载器时仅凭宿主映射给出宿主 desc（翻译期消费面）；
+        // 仅当请求 desc 对映射宿主 desc 判定为命名空间泄漏才成立（真实冲突不改写）
+        if (s.field && c.hostMappings != null) {
+            for (String owner : owners) {
+                String obfOwner = hostObfOwner(owner, c);
+                String hostDesc = mappedFieldHostDesc(c, obfOwner, s.name, null, null);
+                if (hostDesc != null && isForeignDescByMapping(hostDesc, s.desc)) {
+                    return new Outcome(tag, ns, true, obfOwner, s.name, hostDesc,
+                            "mapping-obf-direct(desc-leak)", null, owners);
                 }
             }
         }
@@ -975,7 +1293,8 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
 
     static String fieldDesc(Field f) {
         try {
-            return "L" + f.getType().getName().replace('.', '/') + ";";
+            // SA-5.5：ASM Type 口径（原/数组维数正确；旧实现恒加 L...; 对 int/数组字段失真）
+            return org.objectweb.asm.Type.getDescriptor(f.getType());
         } catch (Throwable t) {
             return "?";
         }
@@ -1068,6 +1387,54 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
                         ctx);
                 if (o2 == null || !o2.resolved || !"akr".equals(o2.hostOwner)) {
                     fails.add("TOP3 forward-owner: " + (o2 == null ? "null" : o2.toLog(null)));
+                }
+                // SA-5.5（Dynmap dfy.q NSFE 最后一公里）：字段面 hostDesc 消费——无加载器、仅宿主映射
+                // （1.21.1：Block=dfy、BLOCK_STATE_REGISTRY=q、IdMapper=js；泄漏 desc 为 Spigot 类名）
+                String leaked = "Lnet/minecraft/core/RegistryBlockID;";
+                Outcome f1 = resolve(new NsmeBridgeRegistry.MissingSymbol("dfy", "q", leaked, true), ctx);
+                if (f1 == null || !f1.resolved || !"dfy".equals(f1.hostOwner) || !"q".equals(f1.hostName)
+                        || !"Ljs;".equals(f1.hostDesc)) {
+                    fails.add("SA-5.5 obf-direct dfy.q desc-rewrite: "
+                            + (f1 == null ? "null" : f1.toLog(null)));
+                }
+                Outcome f2 = resolve(new NsmeBridgeRegistry.MissingSymbol(
+                        "net/minecraft/world/level/block/Block", "BLOCK_STATE_REGISTRY", leaked, true), ctx);
+                if (f2 == null || !f2.resolved || !"dfy".equals(f2.hostOwner) || !"q".equals(f2.hostName)
+                        || !"Ljs;".equals(f2.hostDesc)) {
+                    fails.add("SA-5.5 mojmap-name BLOCK_STATE_REGISTRY desc-rewrite: "
+                            + (f2 == null ? "null" : f2.toLog(null)));
+                }
+                Outcome f3 = resolve(new NsmeBridgeRegistry.MissingSymbol("dfy", "q",
+                        "Lnet/minecraft/core/IdMapper;", true), ctx);
+                if (f3 == null || !f3.resolved || !"Ljs;".equals(f3.hostDesc)) {
+                    fails.add("SA-5.5 mojmap-desc IdMapper desc-rewrite: "
+                            + (f3 == null ? "null" : f3.toLog(null)));
+                }
+                // 负向：真实类型冲突 / 不存在的字段名——无加载器时映射路径也不得改写（MISS）
+                Outcome f4 = resolve(new NsmeBridgeRegistry.MissingSymbol("dfy", "q",
+                        "Ljava/lang/String;", true), ctx);
+                Outcome f5 = resolve(new NsmeBridgeRegistry.MissingSymbol("dfy", "zz", leaked, true), ctx);
+                if (f4 == null || f4.resolved || f5 == null || f5.resolved) {
+                    fails.add("SA-5.5 genuine conflict / unknown name must stay MISS: "
+                            + (f4 == null ? null : f4.toLog(null)) + " | " + (f5 == null ? null : f5.toLog(null)));
+                }
+                // BridgePlan 携带 hostDesc；旧四参构造器兼容（hostDesc=null）
+                NsmeBridgeRegistry.BridgePlan fp = planOf(new NsmeBridgeRegistry.MissingSymbol(
+                        "dfy", "q", leaked, true), ctx);
+                NsmeBridgeRegistry.BridgePlan legacy = new NsmeBridgeRegistry.BridgePlan(
+                        "x", "o", "n", "p");
+                if (fp == null || !"Ljs;".equals(fp.hostDesc) || !fp.hostDescDiffers(leaked)
+                        || fp.hostDescDiffers("Ljs;") || legacy.hostDesc != null
+                        || legacy.hostDescDiffers(leaked) || !legacy.resolved()) {
+                    fails.add("SA-5.5 BridgePlan hostDesc: " + (fp == null ? "null" : fp.hostDesc)
+                            + " legacy=" + legacy.hostDesc);
+                }
+                // 翻译期咨询入口：泄漏 desc → 宿主 desc；已正确 desc / 真实冲突 → null
+                String override = hostFieldDescOverride(ctx, "dfy", "q", leaked);
+                if (!"Ljs;".equals(override) || hostFieldDescOverride(ctx, "dfy", "q", "Ljs;") != null
+                        || hostFieldDescOverride(ctx, "dfy", "q", "Ljava/lang/String;") != null
+                        || hostFieldDescOverride(ctx, "dfy", "zz", leaked) != null) {
+                    fails.add("SA-5.5 hostFieldDescOverride: " + override);
                 }
                 // TOP1：内核桩域精确在位（resolved 路径 api-face-present:stub:asm）
                 Outcome b = resolveDiagnostic(diags[0], ctx);

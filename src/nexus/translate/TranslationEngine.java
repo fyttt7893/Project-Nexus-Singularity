@@ -32,6 +32,10 @@ import nexus.core.NexusLogger;
  *   [B] NamespaceRemapper：把存活的 net.minecraft.* 引用从 mod 目标命名空间
  *       重映射到宿主运行时命名空间（legacy-mojmap -> 宿主 obf；映射数据全部
  *       来自官方 ProGuard 文件，SHA1 校验）。
+ *   [C] InterfaceKindFilter（SA-5.6）：[A] 链最上游的类头守卫——implements 表中
+ *       重映射目标在宿主解析为 class/record 的接口（跨版 interface→record 形态变化，
+ *       如 1.20.1 ArmorMaterial -> 1.21.1 final record csg）剔除并记
+ *       [INTERFACE_KIND_CHANGE] 诊断，避免 JVM 定义期 ICCE 级联；见下方 [C] 节。
  *
  * 引擎配方当前覆盖（数据源：1.16.5 与宿主版本官方映射对比）：
  *   - getMaterial()Lnet/minecraft/world/level/material/Material;
@@ -379,7 +383,7 @@ public final class TranslationEngine {
                     ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
             final boolean rlBridgeActive = rlBridge;
             int[] rlBridged = {0};
-            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+            ClassVisitor callRewriter = new ClassVisitor(Opcodes.ASM9, writer) {
                 @Override
                 public MethodVisitor visitMethod(int access, String mname, String mdesc,
                         String signature, String[] exceptions) {
@@ -448,14 +452,23 @@ public final class TranslationEngine {
                         }
                     };
                 }
-            }, 0);
+            };
+            // SA-5.6：类头接口表形态守卫挂在本链最上游（零额外 ClassReader 解析——复用本
+            // 预存的 reader/writer；见 InterfaceKindFilter）。剔除命中时 touched 置位，
+            // 走下方同一 toByteArray 出口。
+            int[] kindDropped = {0};
+            reader.accept(new InterfaceKindFilter(callRewriter, className, session, touched,
+                    kindDropped), 0);
             if (rlBridged[0] > 0) {
                 NexusLogger.info("RL-CTOR-BRIDGE: " + className + " " + rlBridged[0]
                         + " 'new ResourceLocation(...)' call(s) rewritten to factory bridge");
             }
             if (touched[0]) {
                 byte[] out = writer.toByteArray();
-                NexusLogger.info("CallSiteRewriter: " + className + " legacy calls intercepted -> "
+                NexusLogger.info("CallSiteRewriter: " + className
+                        + (kindDropped[0] > 0 ? " interface-kind-change: " + kindDropped[0]
+                                + " host-non-interface target(s) dropped from implements table"
+                                : " legacy calls intercepted") + " -> "
                         + bytes.length + "B -> " + out.length + "B");
                 return out;
             }
@@ -473,6 +486,242 @@ public final class TranslationEngine {
             return bytes;
         }
         return remapNamespace(internalName, bytes, session);
+    }
+
+    // ================= [C] INTERFACE_KIND_CHANGE（接口 → class/record 跨版形态适配） =================
+
+    /**
+     * SA-5.6（SA-4.4 REQUESTS #1 承接）：接口形态跨版变化的定义期守卫。
+     *
+     * 实证（Round 4 Botania@1.20.1 → 宿主 1.21.1）：
+     * `vazkii.botania.api.BotaniaAPI$2 implements net.minecraft.world.item.ArmorMaterial`
+     * （1.20.1 interface）经 [B] NamespaceRemapper 正确重映射为宿主 `csg`，但 1.21.1 的
+     * `csg` 已是 `public final class csg extends java.lang.Record`——JVM 定义期抛
+     * `IncompatibleClassChangeError: class BotaniaAPI$2 can not implement csg, because it
+     * is not an interface`，再经 `BotaniaAPI.<clinit>`（`DUMMY_ARMOR_MATERIAL = new BotaniaAPI$2()`）
+     * 级联成 `NoClassDefFoundError: BotaniaAPI$2` 的误报（Tier=`cwi` 仍为 interface，无此问题）。
+     *
+     * 策略（装载优先，语义如实标注）：
+     * <ol>
+     *   <li>类头接口表逐项按 {@link NamespaceRemapper#map} 求宿主目标名——与 [B] 重映射
+     *       <b>完全同一映射函数</b>（mojmap → 宿主 obf；srgEra 预重映射产物 obf 形态原样）；</li>
+     *   <li>仅对宿主命名空间目标（宿主 ProGuard 反向表内的 obf 名 / net.minecraft/* mojmap 名）
+     *       做宿主形态探测——<b>纯字节级</b>读取类头 access/super（不定义、不链接、不初始化，
+     *       与 LoaderAwareClassWriter / 热修复 #28 同一"绝不触发类定义"红线）：
+     *       宿主加载器（bridge.hostLoader，权威解析面）→ 舱加载器（父链含内核桩）→
+     *       NexusMixinService.lookupResourceAnywhere（R5-1 bundler 内层 jar 面）；结果按类名缓存；</li>
+     *   <li>ACC_INTERFACE 置位 = 接口：保留（旧版宿主 / Tier 类恒接口面零扰动）；
+     *       未置位 = class/record：从 implements 表剔除，记一行 {@code [INTERFACE_KIND_CHANGE]}
+     *       诊断，不阻断加载；原实现方法退化为普通方法（接口语义在宿主不可实现——final record
+     *       无法被任何类 implements，不存在"生成桥接内部类实现之"的字节码形态）；</li>
+     *   <li>字节不可见（宿主缺类/资源面全 miss）= 保留原名（真实 NCDFE 可诊断）；主动面未命中时
+     *       由 NexusClassLoader.defineThroughPipeline 的 ICCE 重试兜底（JVM 报文给出精确接口名）。</li>
+     * </ol>
+     * 非 mod 命名空间目标（mod 自带接口、库接口）不探测、不改动、零额外开销。
+     * 过滤器挂在 [A] rewriteCalls 链最上游（复用既有 reader/writer，零额外类解析）；
+     * [B] remapNamespace 的 referencesMinecraft 直通快路不影响本守卫。
+     */
+    final class InterfaceKindFilter extends ClassVisitor {
+        private final String className;
+        private final TranslationSession session;
+        private final boolean[] touched;
+        private final int[] kindDropped;
+
+        InterfaceKindFilter(ClassVisitor downstream, String className,
+                TranslationSession session, boolean[] touched, int[] kindDropped) {
+            super(Opcodes.ASM9, downstream);
+            this.className = className;
+            this.session = session;
+            this.touched = touched;
+            this.kindDropped = kindDropped;
+        }
+
+        @Override
+        public void visit(int version, int access, String name, String signature,
+                String superName, String[] interfaces) {
+            if (interfaces == null || interfaces.length == 0) {
+                super.visit(version, access, name, signature, superName, interfaces);
+                return;
+            }
+            boolean candidate = false;
+            for (String iface : interfaces) {
+                if (isHostNamespaceTarget(iface)) {
+                    candidate = true;
+                    break;
+                }
+            }
+            if (!candidate) {
+                super.visit(version, access, name, signature, superName, interfaces);
+                return;
+            }
+            NamespaceRemapper ns = new NamespaceRemapper(session);
+            ClassLoader bayLoader = session.loader() == null ? null : session.loader().asClassLoader();
+            List<String> kept = new ArrayList<>(interfaces.length);
+            List<String> droppedTargets = new ArrayList<>();
+            for (String iface : interfaces) {
+                String target = ns.map(iface);
+                HostClassForm form = isHostNamespaceTarget(target)
+                        ? hostClassForm(target, bayLoader) : null;
+                if (form != null && !form.isInterface) {
+                    droppedTargets.add(target);
+                    session.recordInterfaceKindChange(className, iface, target, form);
+                    NexusLogger.warn("[INTERFACE_KIND_CHANGE] " + className + " 剔除 " + iface
+                            + " -> " + target + " (宿主形态=" + form.label() + "; super="
+                            + form.superName + "; via=" + form.via + ") implements 表剔除，"
+                            + "装载不阻断（宿主该名非接口，跨版形态变化；原实现方法退化为普通方法）");
+                    touched[0] = true;
+                    kindDropped[0]++;
+                    continue;
+                }
+                kept.add(iface);
+            }
+            String keptSignature = signature;
+            if (!droppedTargets.isEmpty() && signature != null) {
+                // 泛型 Signature 仍引用被剔除接口：JVM 不校验该属性，但反射
+                // getGenericInterfaces 会解析出未实现的类型——保守丢弃（仅泛型元数据，擦除语义不变）。
+                for (String gone : droppedTargets) {
+                    if (signature.contains("L" + gone + ";")) {
+                        keptSignature = null;
+                        break;
+                    }
+                }
+                if (keptSignature == null) {
+                    NexusLogger.warn("[INTERFACE_KIND_CHANGE] " + className
+                            + " Signature 属性引用已剔除接口，泛型元数据保守丢弃（擦除语义不变）");
+                }
+            }
+            super.visit(version, access, name, keptSignature, superName,
+                    kept.toArray(new String[0]));
+        }
+    }
+
+    /** 宿主形态探测结果（类头 access/super；via = 命中的资源面）。 */
+    static final class HostClassForm {
+        final boolean isInterface;
+        final boolean isRecord;
+        final String superName;
+        final String via;
+
+        HostClassForm(int access, String superName, String via) {
+            this.isInterface = (access & Opcodes.ACC_INTERFACE) != 0;
+            this.isRecord = (access & 0x10000 /* ACC_RECORD */) != 0
+                    || "java/lang/Record".equals(superName);
+            this.superName = superName;
+            this.via = via;
+        }
+
+        /** 诊断标签：record 形态保持 "class/record"（grep 面 `宿主形态=class` 仍命中）。 */
+        String label() {
+            if (isInterface) {
+                return "interface";
+            }
+            return isRecord ? "class/record" : "class";
+        }
+    }
+
+    /** 宿主形态按类名缓存（宿主类形态在进程内恒定；FORM_UNKNOWN 哨兵 = 全资源面 miss）。 */
+    private static final HostClassForm FORM_UNKNOWN = new HostClassForm(0, null, "unknown");
+    private final Map<String, HostClassForm> hostFormCache = new ConcurrentHashMap<>();
+
+    /** 目标是否属宿主命名空间（宿主 ProGuard 反向表 obf 名 / net.minecraft/* mojmap 名）。 */
+    boolean isHostNamespaceTarget(String internalName) {
+        return internalName != null && (internalName.startsWith("net/minecraft/")
+                || hostMappings.obfToClass.containsKey(internalName));
+    }
+
+    /** 宿主形态（字节级，不定义类）；全资源面不可见返回 null（调用方保留原名）。 */
+    HostClassForm hostClassForm(String internalName, ClassLoader bayLoader) {
+        HostClassForm hit = hostFormCache.get(internalName);
+        if (hit != null) {
+            return hit == FORM_UNKNOWN ? null : hit;
+        }
+        HostClassForm resolved = null;
+        // 权威面优先：舱运行期对宿主 obf 名的解析正是 Class.forName(name, false, bridge.hostLoader())
+        resolved = readFormViaLoader(internalName, bridge.hostLoader(), "host-loader");
+        if (resolved == null) {
+            resolved = readFormViaLoader(internalName, bayLoader, "bay-loader-chain");
+        }
+        if (resolved == null) {
+            // R5-1 同源面：bundler 宿主 server jar 的 META-INF/versions/<v>/*.jar 内层条目
+            try (java.io.InputStream in = nexus.mixin.NexusMixinService.lookupResourceAnywhere(
+                    internalName + ".class")) {
+                if (in != null) {
+                    resolved = readForm(in.readAllBytes(), "classpath-anywhere");
+                }
+            } catch (Throwable ignored) {
+                // 资源面失败 = 不可见（保留原名，真实错误可诊断）
+            }
+        }
+        hostFormCache.put(internalName, resolved == null ? FORM_UNKNOWN : resolved);
+        return resolved;
+    }
+
+    private static HostClassForm readFormViaLoader(String internalName, ClassLoader loader,
+            String via) {
+        if (loader == null) {
+            return null;
+        }
+        try {
+            java.net.URL url = loader.getResource(internalName + ".class");
+            if (url == null) {
+                return null;
+            }
+            try (java.io.InputStream in = url.openStream()) {
+                return readForm(in.readAllBytes(), via);
+            }
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
+    private static HostClassForm readForm(byte[] classBytes, String via) {
+        ClassReader header = new ClassReader(classBytes); // 仅解析常量池 + 类头，不触碰方法体
+        return new HostClassForm(header.getAccess(), header.getSuperName(), via);
+    }
+
+    /**
+     * 按精确内部名从类头接口表剔除（主动面未命中时的 JVM ICCE 兜底面；
+     * NexusClassLoader.defineThroughPipeline 调用）。仅改类头——不重算帧（帧与接口表无耦合，
+     * 与 FinalSuperclassBreaker 同策略），无命中返回 null（调用方保持原始失败）。
+     */
+    public static byte[] dropInterfaces(byte[] bytes, final java.util.Set<String> internalNames) {
+        try {
+            ClassReader reader = new ClassReader(bytes);
+            boolean[] any = {false};
+            ClassWriter writer = new ClassWriter(reader, 0);
+            reader.accept(new ClassVisitor(Opcodes.ASM9, writer) {
+                @Override
+                public void visit(int version, int access, String name, String signature,
+                        String superName, String[] interfaces) {
+                    String[] kept = interfaces;
+                    if (interfaces != null) {
+                        List<String> list = new ArrayList<>(interfaces.length);
+                        for (String iface : interfaces) {
+                            if (internalNames.contains(iface)) {
+                                any[0] = true;
+                            } else {
+                                list.add(iface);
+                            }
+                        }
+                        kept = list.toArray(new String[0]);
+                    }
+                    String keptSignature = signature;
+                    if (any[0] && signature != null) {
+                        for (String gone : internalNames) {
+                            if (signature.contains("L" + gone + ";")) {
+                                keptSignature = null; // 同 InterfaceKindFilter：泛型元数据保守丢弃
+                                break;
+                            }
+                        }
+                    }
+                    super.visit(version, access, name, keptSignature, superName, kept);
+                }
+            }, 0);
+            return any[0] ? writer.toByteArray() : null;
+        } catch (Throwable t) {
+            NexusLogger.warn("InterfaceKindChange dropInterfaces failed: " + t);
+            return null;
+        }
     }
 
     // ================= [B] 命名空间重映射 =================
@@ -1041,6 +1290,8 @@ public final class TranslationEngine {
         private volatile IsolatedLoaderApi loader;
         final List<String> translations = java.util.Collections.synchronizedList(new ArrayList<>());
         final List<String> unmapped = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-5.6：[INTERFACE_KIND_CHANGE] 台账（mod类 :: 原接口 -> 宿主目标 (形态)）。 */
+        final List<String> kindChanges = java.util.Collections.synchronizedList(new ArrayList<>());
 
         TranslationSession(boolean active, String mode, IsolatedLoaderApi loader) {
             this.active = active;
@@ -1082,6 +1333,19 @@ public final class TranslationEngine {
             if (unmapped.size() < 256) {
                 unmapped.add(what);
             }
+        }
+
+        /** SA-5.6：接口形态变化剔除台账（每 剔除项一行；上限防刷屏）。 */
+        void recordInterfaceKindChange(String cls, String iface, String target, HostClassForm form) {
+            if (kindChanges.size() < 256) {
+                kindChanges.add(cls + " :: " + iface + " -> " + target + " (" + form.label()
+                        + "; via=" + form.via + ")");
+            }
+        }
+
+        /** SA-5.6：本会话（舱）全部接口形态变化剔除项（报告/自测断言面）。 */
+        public List<String> interfaceKindChanges() {
+            return new ArrayList<>(kindChanges);
         }
 
         public List<String> translations() {

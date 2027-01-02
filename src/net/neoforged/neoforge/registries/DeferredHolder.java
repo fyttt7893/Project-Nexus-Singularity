@@ -5,6 +5,22 @@
 // implements java.util.function.Supplier（真实 neoforge DeferredHolder 同为
 // Holder+Supplier——Curios/Shim putstatic DeferredHolder→Supplier 家族的类型同一性
 // 根面）；持有 name/supplier，get() 真实取值；create 返回真实桩实例（原 null）。
+// R5-1（SA-5.1，Round 5）NSME Top-1 根修：补 static create(ResourceKey, ResourceLocation)。
+// 混沌 16 轮（results/round_1+6 NSME 报告）84 个未解析缺口 Top-1 ×24：
+//   'net.neoforged.neoforge.registries.DeferredHolder.create(akq, akr)'
+// —— akq / akr 不是 Holder/Object，而是 1.21.1 官方 client mappings 的
+//   akq = net.minecraft.resources.ResourceKey（:53760）/ akr = net.minecraft.resources.ResourceLocation（:53791）；
+//   组件池真实字节码引用面同证：Mekanism-1.21.1 ×29、create-1.21.1 ×3 引用
+//   create(Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceLocation;)DeferredHolder
+//   （Mekanism Basic*Recipe.<clinit>：CHEMICAL_WASHER = create(Registries.X, id) 存 Holder；
+//    FluidDeferredRegister：create(Registries.FLUID, id) 作 BaseFlowingFluid$Properties.block/bucket(Supplier)；
+//    Create AllSoundEvents$CustomSoundEntry.prepare：event = create(Registries.SOUND_EVENT, id)）。
+//   存根域用 Object 形参无法命中该描述符（解析梯 descCandidates 为精确匹配），故按真实签名落地。
+// 同批补齐组件池真实引用的 Holder/DeferredHolder 面：value() ×36、getId() ×15、isBound() ×13、
+//   getKey() ×6、is(ResourceKey) ×1（原仅 Holder 默认 null/false）。
+// 跨加载器红线：本类随 API 面在舱内重映射装载，方法体只调用真实 1.21.1 存在的 MC 成员
+//   （ResourceKey.create(ResourceKey, ResourceLocation) / ResourceKey.location() /
+//   ResourceLocation.fromNamespaceAndPath(String, String)），绝不调桩域独有成员（如 ResourceKey.of）。
 package net.neoforged.neoforge.registries;
 
 import nexus.runtime.BehaviorProbe;
@@ -13,24 +29,33 @@ public class DeferredHolder implements net.minecraft.core.Holder, java.util.func
 
     private final String name;
     private final java.util.function.Supplier supplier;
+    /** 显式注册表键：ResourceKey 构造 / create 形态。 */
+    private final net.minecraft.resources.ResourceKey key;
+    /** 显式位置（仅 create(null, ResourceLocation) 的非真实调用形态；正常形态由 key.location() 派生）。 */
+    private final net.minecraft.resources.ResourceLocation explicitId;
+    /** 登记归属注册表键（DeferredRegister.register 形态；可能为 null——create(Registry,String)/无参注册器）。 */
+    private final net.minecraft.resources.ResourceKey registryKey;
+    /** 登记归属命名空间（DeferredRegister.register 形态：modid；create(ResourceKey, ResourceLocation) 形态：null）。 */
+    private final String namespace;
 
     public DeferredHolder(net.minecraft.resources.ResourceKey p0) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.<init>", "<init>(net.minecraft.resources.ResourceKey)");
         this.name = null;
         this.supplier = null;
+        this.key = p0;
+        this.explicitId = null;
+        this.registryKey = null;
+        this.namespace = null;
     }
 
     public DeferredHolder() {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.<init>", "<init>()");
         this.name = null;
         this.supplier = null;
-    }
-
-    /** R9-6：DeferredRegister.register(name, Function/Supplier) 的真实构造面。 */
-    DeferredHolder(java.lang.String name, java.util.function.Supplier supplier) {
-        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.<init>", "<init>(java.lang.String,java.util.function.Supplier)");
-        this.name = name;
-        this.supplier = supplier;
+        this.key = null;
+        this.explicitId = null;
+        this.registryKey = null;
+        this.namespace = null;
     }
 
     /** 真实语义：Supplier.get()——登记的 Supplier 取值。 */
@@ -38,6 +63,34 @@ public class DeferredHolder implements net.minecraft.core.Holder, java.util.func
     public java.lang.Object get() {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.get", "get()");
         return this.supplier != null ? this.supplier.get() : null;
+    }
+
+    /** R9-6：DeferredRegister.register(name, Function/Supplier) 的真实构造面。 */
+    DeferredHolder(java.lang.String name, java.util.function.Supplier supplier) {
+        this(null, null, name, supplier);
+    }
+
+    /** R5-1：DeferredRegister.register 登记面（携带注册表键 + 命名空间，供 getKey/getId 派生）。 */
+    DeferredHolder(net.minecraft.resources.ResourceKey registryKey, java.lang.String namespace,
+            java.lang.String name, java.util.function.Supplier supplier) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.<init>", "<init>(java.lang.String,java.util.function.Supplier)");
+        this.name = name;
+        this.supplier = supplier;
+        this.key = null;
+        this.explicitId = null;
+        this.registryKey = registryKey;
+        this.namespace = namespace;
+    }
+
+    /** R5-1：create 形态私有构造（键 + 显式位置）。 */
+    private DeferredHolder(net.minecraft.resources.ResourceKey key,
+            net.minecraft.resources.ResourceLocation id) {
+        this.name = null;
+        this.supplier = null;
+        this.key = key;
+        this.explicitId = id;
+        this.registryKey = null;
+        this.namespace = null;
     }
 
     public java.lang.String getName() {
@@ -48,5 +101,80 @@ public class DeferredHolder implements net.minecraft.core.Holder, java.util.func
     public static net.neoforged.neoforge.registries.DeferredHolder create(net.minecraft.resources.ResourceKey p0) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.create", "create(net.minecraft.resources.ResourceKey)");
         return new net.neoforged.neoforge.registries.DeferredHolder(p0);
+    }
+
+    /**
+     * R5-1（SA-5.1）NSME Top-1 根修：create(ResourceKey registryKey, ResourceLocation id)。
+     * 真实 NeoForge 1.21.1 语义：以注册表键 + 位置派生条目键（ResourceKey.create(registryKey, id)）
+     * 并绑定到返回的 Holder/Supplier（惰性注册表取值）。存根域无注册表取值面：get() 在未绑定
+     * Supplier 时保持 null（与既有 create(ResourceKey) 形态一致），getKey/getId 真实可取。
+     */
+    public static net.neoforged.neoforge.registries.DeferredHolder create(
+            net.minecraft.resources.ResourceKey p0, net.minecraft.resources.ResourceLocation p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.create",
+                "create(net.minecraft.resources.ResourceKey,net.minecraft.resources.ResourceLocation)");
+        // 真实调用形态恒带 Registries.X 常量（ResourceKey）：ResourceKey.create(registryKey, id)。
+        // p0==null 的非真实形态不伪造注册表键（避免调用桩域独有静态），仅持显式位置。
+        net.minecraft.resources.ResourceKey entryKey = p0 != null
+                ? net.minecraft.resources.ResourceKey.create(p0, p1) : null;
+        return new net.neoforged.neoforge.registries.DeferredHolder(entryKey, p0 == null ? p1 : null);
+    }
+
+    /** 真实语义：Holder.value()——绑定值（未绑定真实抛 NPE；存根域容错为 get()）。 */
+    @Override
+    public java.lang.Object value() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.value", "value()");
+        return get();
+    }
+
+    /** 真实语义：Holder.isBound()——值可取。 */
+    @Override
+    public boolean isBound() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.isBound", "isBound()");
+        return this.supplier != null;
+    }
+
+    /** 真实语义：DeferredHolder.getKey()——条目注册表键（ResourceKey 形态直接持有；登记形态按注册表键 + 位置派生）。 */
+    @Override
+    public net.minecraft.resources.ResourceKey getKey() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.getKey", "getKey()");
+        if (this.key != null) {
+            return this.key;
+        }
+        net.minecraft.resources.ResourceLocation id = getId();
+        if (id != null && this.registryKey != null) {
+            return net.minecraft.resources.ResourceKey.create(this.registryKey, id);
+        }
+        return null;
+    }
+
+    /** 真实语义：DeferredHolder.getId()——条目位置（key().location()；登记形态为 命名空间:名字）。 */
+    public net.minecraft.resources.ResourceLocation getId() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.getId", "getId()");
+        if (this.explicitId != null) {
+            return this.explicitId;
+        }
+        if (this.key != null) {
+            return this.key.location();
+        }
+        if (this.name != null) {
+            String ns = this.namespace == null || this.namespace.isEmpty() ? "minecraft" : this.namespace;
+            return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ns, this.name);
+        }
+        return null;
+    }
+
+    /** 真实语义：Holder.is(ResourceKey)——条目键与给定键同注册表且同位置。 */
+    @Override
+    public boolean is(net.minecraft.resources.ResourceKey p0) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredHolder.is", "is(net.minecraft.resources.ResourceKey)");
+        if (p0 == null) {
+            return false;
+        }
+        net.minecraft.resources.ResourceKey k = getKey();
+        if (k == null) {
+            return false;
+        }
+        return k.toString().equals(p0.toString());
     }
 }

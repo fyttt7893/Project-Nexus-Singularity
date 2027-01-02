@@ -4,7 +4,8 @@
 #
 # 与 ClientHarness --verify-gui（桩 TitleScreen）的本质区别：本脚本启动
 # 【真实 Mojang 客户端】（piston-meta client.jar + 全量 libraries + assets），
-# 经 -javaagent 挂 NexusLoader，等真实 TitleScreen(fof).init() 执行，
+# 经 -javaagent 挂 NexusLoader，等真实 TitleScreen(<版本对应 obf 类，见
+# resources/nexus/obf/titlescreen.properties <version>.target>).init() 执行，
 # 断言 [NEXUS-GUI-PROOF] 特征日志 + Xvfb 帧缓冲真实截图（>50KB），
 # VerifyError / APPLICATION_ERROR / crash-reports 非空 => 立即 FAILED。
 #
@@ -59,10 +60,15 @@ ASSETS_DIR="$(getprop assetsDir)"
 JAVA_MAJOR="$(getprop javaVersion)"
 [ -n "$ASSET_INDEX" ] && [ -n "$MAIN_CLASS" ] && [ -n "$NATIVES" ] || fail "launch.properties incomplete"
 
-# V9.7 R3：期望 obf TitleScreen 名按版本解析（1.21.1=fof / 1.20.4=fdg / ...）——
-# dual_end 默认 CLIENT_HOST=1.20.4，硬编码 fof 会误判（fdg 注入成功却 FAIL 实证）。
-EXPECTED_OBF="$(sed -n "s/^$VERSION\.target=//p" resources/nexus/obf/titlescreen.properties 2>/dev/null | head -1)"
-[ -n "$EXPECTED_OBF" ] || EXPECTED_OBF="fof"
+# V9.7 R3：期望 obf TitleScreen 名按版本解析（1.21.1=fof / 1.20.4=fdg / 1.18.2=eeb /
+# 1.16.5=doy / 24w06a=fhk）——dual_end 全宿主复测（SA-5.11）下硬编码 fof 会误判
+# （fdg 注入成功却 FAIL 实证）。SA-5.11：VERSION 中的 "." 按字面转义（1.16.5 等三段式
+# 版本不被当作正则通配），映射缺失回退 fof 时打 WARN（仅 1.21.1 等价，其它版本必 FAIL）。
+EXPECTED_OBF="$(sed -n "s/^$(printf '%s' "$VERSION" | sed 's/\./\\./g')\.target=//p" resources/nexus/obf/titlescreen.properties 2>/dev/null | head -1)"
+if [ -z "$EXPECTED_OBF" ]; then
+  EXPECTED_OBF="fof"
+  echo "WARN: no $VERSION.target in resources/nexus/obf/titlescreen.properties -> EXPECTED_OBF falls back to fof (only valid for 1.21.1)"
+fi
 echo "== [1/5] real client assets: version=$VERSION assetIndex=$ASSET_INDEX natives=$NATIVES expectedObfTitle=$EXPECTED_OBF"
 
 # ---------------- [2] 虚拟显示（Xvfb + 帧缓冲目录，截图零外部工具） ----------------
@@ -97,7 +103,7 @@ onboardAccessibility:false
 OPTS
 CP="$(tr '\n' ':' < "$CP_FILE")"
 LOG_ARGS=""
-# 混淆宿主：IRemapper 主路径（refmap 目标重映射 TitleScreen->fof）
+# 混淆宿主：IRemapper 主路径（refmap 目标重映射 TitleScreen-><EXPECTED_OBF>，按 --version）
 JVM_OPTS="-Xmx$XMX -Xms512M -XX:MaxMetaspaceSize=384m"
 JVM_OPTS="$JVM_OPTS -Djava.awt.headless=false -Dmixin.env.remapRefMap=true"
 JVM_OPTS="$JVM_OPTS -Dnexus.side=client -Dnexus.home=$GAME_DIR"
@@ -158,7 +164,15 @@ CRASH_REPORTS=0
 # per-mod 诊断行（[NexusLoader] ... NEXUS-MOD / classload failed: [VERIFY]）属模组
 # 判定计数面，非宿主崩溃——过滤后只对宿主级 VerifyError/APPLICATION_ERROR 零容忍
 FATALS="$(grep -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null | grep -cvE "CLIENT-HARNESS diagnostic=|NEXUS-MOD|classload failed: \[VERIFY\]" || true)"
-MIXIN_APPLIED="$(grep -c "Mixin applied to $EXPECTED_OBF" "$OUT" 2>/dev/null || true)"
+# 织入证据标记：MixinSupport.java 输出 "[NEXUS] Mixin applied to <运行时目标类名>"。SA-5.11：
+# 目标类名随 --version 解析（EXPECTED_OBF）；1.21.1 整串即 R2-11 契约字面量（gate_literals.sh
+# LIT_MIXIN_APPLIED_FOF / code_review.sh [8/8] G2 静态核验，须在本断言方逐字出现），其它宿主
+# 以同一前缀派生同构标记（grep 子串匹配语义不变）。
+MIXIN_MARKER="Mixin applied to $EXPECTED_OBF"
+if [ "$EXPECTED_OBF" = "fof" ]; then
+  MIXIN_MARKER='Mixin applied to fof'   # 1.21.1：与契约字面量逐字一致
+fi
+MIXIN_APPLIED="$(grep -c "$MIXIN_MARKER" "$OUT" 2>/dev/null || true)"
 TARGET_MISSING="$(grep -c "was not found" "$OUT" 2>/dev/null || true)"
 
 kill "$CLIENT_PID" 2>/dev/null
@@ -167,7 +181,9 @@ kill -9 "$CLIENT_PID" 2>/dev/null
 [ -n "$XVFB_PID" ] && kill "$XVFB_PID" 2>/dev/null
 trap - EXIT INT TERM
 
-echo "   PROOF=$PROOF_SEEN SHOT_OK=$SHOT_OK crashReports=$CRASH_REPORTS fatalMarkers=$FATALS mixinAppliedFoF=$MIXIN_APPLIED targetMissing=$TARGET_MISSING"
+echo "   PROOF=$PROOF_SEEN SHOT_OK=$SHOT_OK crashReports=$CRASH_REPORTS fatalMarkers=$FATALS mixinAppliedObf=$MIXIN_APPLIED(obf=$EXPECTED_OBF) targetMissing=$TARGET_MISSING"
+# 注：JSON 键 mixinAppliedFoF 为历史名（dual_end_judge.py real_client_gui_assert 按此键读取），
+# 其值 = "Mixin applied to <EXPECTED_OBF>" 计数（EXPECTED_OBF 随 --version 解析），键名不改。
 printf '{"verdict":"%s","proof":%s,"screenshot":%s,"shotBytes":%s,"crashReports":%s,"fatalMarkers":%s,"mixinAppliedFoF":%s,"targetMissing":%s,"elapsedSec":%s}\n' \
   PENDING "$PROOF_SEEN" "$SHOT_OK" "${SHOT_SIZE:-0}" "$CRASH_REPORTS" "$FATALS" "$MIXIN_APPLIED" "$TARGET_MISSING" "$ELAPSED" > "$JSON"
 
@@ -178,8 +194,8 @@ printf '{"verdict":"%s","proof":%s,"screenshot":%s,"shotBytes":%s,"crashReports"
 [ "$FATALS" = "0" ] || fail "VerifyError/APPLICATION_ERROR markers present"
 [ "$TARGET_MISSING" = "0" ] || fail "@Mixin target ... was not found (runtime remap broken)"
 MIXIN_APPLIED="${MIXIN_APPLIED:-0}"
-[ "$MIXIN_APPLIED" -ge 1 ] || fail "Mixin applied to fof evidence missing"
+[ "$MIXIN_APPLIED" -ge 1 ] || fail "Mixin applied to $EXPECTED_OBF evidence missing (version=$VERSION)"
 
 sed -i 's/"verdict":"PENDING"/"verdict":"PASS"/' "$JSON"
-echo "REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)"
+echo "REAL-CLIENT-GUI: PASS (version=$VERSION proof+screenshot+mixin-applied-to-$EXPECTED_OBF, no crash)"
 exit 0

@@ -1,0 +1,10 @@
+== [1/5] real client assets: version=1.20.4 assetIndex=12 natives=/home/z/my-project/nexus-main/real_client/1.20.4/natives expectedObfTitle=fdg
+== [2/5] Xvfb started (display=:97, fbdir=/home/z/my-project/nexus-main/results/real_gui_1204/fb)
+== [3/5] launching REAL Minecraft client 1.20.4 (javaagent=nexus-loader, Xmx=1400M)
+   client pid=25808
+== [4/5] polling for [NEXUS-GUI-PROOF] / crash markers (timeout 600s)
+   [25s] GUI PROOF detected
+== [5/5] capturing screenshot from Xvfb framebuffer
+   screenshot: /home/z/my-project/nexus-main/results/real_gui_1204/real_client_screenshot.png (524651 bytes)
+   PROOF=1 SHOT_OK=1 crashReports=0 fatalMarkers=0 mixinAppliedFoF=1 targetMissing=0
+REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)

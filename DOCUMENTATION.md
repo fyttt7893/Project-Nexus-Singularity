@@ -401,6 +401,16 @@ elapsedSec 20）+ 主代理 `results/master_v8/real_gui_r1/`（07:40Z，479,410 
 （07:44Z，476,973 B）均 PASS——证明链可重复，截图字节数/MD5 互异而按钮几何一致。
 **版本化 refmap ×5 现已实证两宿主（1.20.4 / 1.21.1）；1.16.5 / 1.18.2 / 24w06a 仍未实证。**
 
+**Round 5 更新（SA-5.16 入档；索引 `docs/round5_mainline_analysis.md`）**：混沌主线 16 轮已完成，但基线为
+Round 4 修复**之前**的旧 dist（轮 5–16 每轮 FUNCTIONAL 3 / LOADED 58 / FAILED 12，且 FUNCTIONAL 3 全部是
+SANDBOXED——SA-4.9 收紧后行为级 FUNCTIONAL 实为 0，`BEHAVIOR-EVIDENCE rcon=0 / event=0 / data=0`）；
+REAL-CLIENT-GUI 15/15 轮 PASS（`results/master_v8/real_gui_r{1,2,3,5..16}/`，轮 4 宿主 `no-done` 无钩子产物）。
+Round 4 修复（commit `7479027`：Bukkit 42 方法 / PluginLogger / MC 桩层次 / NeoForge FML / Forge 客户端
+生命周期 / Botania 26 类 / obf 字段桥）均未经新 dist 复测——Round 5 以
+`results/analysis/round3_bothfail_taxonomy.md` 为输入基线做复测，提升面分析
+`results/analysis/round5_loaded_uplift.md`（并行代理产出，入档时点生成中）； FUNCTIONAL 比对必须用收紧后口径
+（见 `CHANGELOG.md` v9.7「FUNCTIONAL 判定收紧」段）。
+
 ## 6. 审查门禁与文档查证用法
 
 ### 6.1 八道门禁（红线 8）：`bash scripts/code_review.sh`
@@ -466,27 +476,27 @@ missing=0 → `bash scripts/code_review.sh` 至 8/8。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **v9.7 Round 4 快照**（2027-01-02 07:58Z，SA-4.13 文档同步时
-> `tools/verify_docs.py --fix` 终跑复算回填——07:53Z `updated 15 metrics, missing=0`，07:56Z / 07:58Z 两次
-> 终跑各再 `updated 4 metrics, missing=0`（并行落码漂移 31137→31140→31141 / 3951→3954→3955），随即
-> 只读复核 `checked=335 references, missing=0`；具体值以表内锚点为准）。
-> 相对 Round 3 快照（06:50Z：30904/1585/25507/3812/100.000/0/7793，六类全 0）的增量
-> （+237 方法 / +143 手写）来自 v9.7 Round 3/4 子代理落码；**但 Round 4 并行子代理在途落码
-> 带来非零在途红项**：`bodies.empty=40`、覆盖率 99.872%、`EMPTY_BODY=12` / `LITERAL_BODY=19` /
-> `EMPTY_CTOR=9`（UOE / NOT_IMPL / MARKER 仍为 0）。它们属并行落码中间态（本代理只改文档），文档只回填
-> 复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项当前会 FAIL，需各文件属主在 Round 4 收尾时归零。
-> Round 4 入档前的漂移序列（只读基线 07:50Z：missing=15，含 31050/3918/99.874/39/7822/12/18/9）
-> 见 `progress/round_4_agent_13.md`；verify_docs 对后续漂移会如实报 missing，属预期，文件引用面
-> 不受影响。
+> **锚点口径**：下表为 **v9.7 Round 5 快照**（2027-01-02 09:00–09:03Z，SA-5.16 文档同步时
+> `tools/verify_docs.py --fix` 复算回填——09:00Z `updated 13 metrics, missing=0`（Round 4 集成后首次
+> 复算：31152→31221 / 3966→3988），随后 09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（并行落码漂移
+> 31221→31229→31306 / 3988→3990→4060）；并行落码仍在进行，表内值以**最后一次 `--fix` 回填**为准）。
+> 相对 Round 4 快照（07:58Z：31152/1585/25601/3966/100.000/0/7823）的增量（+154 方法 / +94 手写 / +1 文件，按 09:03Z 值）
+> 来自 Round 4 集成（commit `7479027`）与 Round 5 并行子代理落码；**Round 4 在途红项已在集成后归零**
+> （09:00Z 前只读复算 missing=0：empty=0 / 100.000% / 六类全 0）。**但 Round 5 并行子代理在途落码带来
+> 新的在途红项**：`bodies.empty=3`、覆盖率 99.990%、`LITERAL_BODY=3`（`src/nexus/bukkit/BukkitKernel.java`
+> `OpConsoleSender.isOp/hasPermission`，RCON 行为证据相关落码中间态；其余五类为 0）——属并行落码中间态
+> （本代理只改文档），文档只回填复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项在落码收尾前会 FAIL，
+> 需文件属主在 Round 5 收尾时归零；verify_docs 对后续漂移会如实报 missing，属预期。
 > 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）；Round 2 快照
-> （06:03Z）30767/1585/25508/3673/7791；Round 3 快照（06:50Z）30904/1585/25507/3812/7793。
+> （06:03Z）30767/1585/25508/3673/7791；Round 3 快照（06:50Z）30904/1585/25507/3812/7793；
+> Round 4 快照（07:58Z）31152/1585/25601/3966/7823。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7823 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7824 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 31152 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31328 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25601 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3966 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25674 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4069 | `tools/coverage_checker.py` |

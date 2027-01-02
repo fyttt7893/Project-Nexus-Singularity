@@ -5,6 +5,16 @@
 // SupplementariesForge.<clinit> 行 31 LOOT_MODIFIERS.register(...) on null）。
 // getEntries/getNamespace 真实语义（登记表 + 命名空间）；register(IEventBus) 保持
 // 探针记账（真实事件订阅由 ForgeKernel 管线承担，存根域不做投递）。
+// R5-1（SA-5.1，Round 5）随 DeferredHolder Top-1 根修同批补齐（组件池真实字节码引用面，
+// 见 /tmp 扫描：146 jar 常量池 Memberref 聚合）：
+//   - addAlias(ResourceLocation, ResourceLocation) ×3 引用 / 4 jar（MekanismItems / MekanismDataComponents /
+//     FarmersDelight RegistryAliases / balm NeoForgeBalmRegistrar）——Mekanism ModList.get() 修后的下一道 NSME；
+//   - create(ResourceLocation registryName, String modid) ×3 / 3 jar（sophisticatedcore / sophisticatedbackpacks /
+//     waystones）；
+//   - create(Registry, String) 原返回无参注册器（命名空间恒 ""）→ 改为保留 modid（getNamespace 真实值）；
+//   - register(String, ...) 返回的 DeferredHolder 携带注册表键 + 命名空间（DeferredHolder.getKey/getId 派生面）。
+// 跨加载器红线：仅调用真实 1.21.1 存在的 MC 成员；create(ResourceLocation, String) 不伪造 ResourceKey
+//   （真实 createRegistryKey 为桩域缺口），改持注册表名（ResourceLocation），需要时由 getKey 返回 null 容错。
 package net.neoforged.neoforge.registries;
 
 import nexus.runtime.BehaviorProbe;
@@ -15,26 +25,60 @@ public class DeferredRegister {
     private final java.util.List entries = new java.util.ArrayList();
     /** 命名空间（真实语义：create 传入的 modid）。 */
     private final String namespace;
+    /** 注册表键（create(ResourceKey, String) / 构造器形态；Registry / ResourceLocation 形态为 null）。 */
+    private final net.minecraft.resources.ResourceKey registryKey;
+    /** 注册表名（create(ResourceLocation, String) 形态；其余为 null）。 */
+    private final net.minecraft.resources.ResourceLocation registryName;
+    /** 别名表（真实语义：addAlias 登记的 别名→目标 位置对）。 */
+    private final java.util.Map<net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation> aliases =
+            new java.util.LinkedHashMap<>();
 
     public DeferredRegister(net.minecraft.resources.ResourceKey p0, java.lang.String p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.<init>", "<init>(net.minecraft.resources.ResourceKey,java.lang.String)");
         this.namespace = p1;
+        this.registryKey = p0;
+        this.registryName = null;
     }
 
     public DeferredRegister() {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.<init>", "<init>()");
         this.namespace = "";
+        this.registryKey = null;
+        this.registryName = null;
+    }
+
+    /** R5-1：仅命名空间（create(Registry, String) 形态——无 Registry→ResourceKey 提取面）。 */
+    private DeferredRegister(java.lang.String namespace) {
+        this.namespace = namespace == null ? "" : namespace;
+        this.registryKey = null;
+        this.registryName = null;
+    }
+
+    /** R5-1：注册表名形态（create(ResourceLocation, String)）。 */
+    private DeferredRegister(net.minecraft.resources.ResourceLocation registryName, java.lang.String namespace) {
+        this.namespace = namespace == null ? "" : namespace;
+        this.registryKey = null;
+        this.registryName = registryName;
     }
 
     public static net.neoforged.neoforge.registries.DeferredRegister create(net.minecraft.core.Registry p0, java.lang.String p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.create", "create(net.minecraft.core.Registry,java.lang.String)");
         // Registry 形态：真实语义为按注册表 key 构造；存根域无 Registry->ResourceKey
         // 提取面，返回真实注册器桩实例（非 null）保证 mod 静态链可用。
-        return new net.neoforged.neoforge.registries.DeferredRegister();
+        // R5-1：保留 modid 作命名空间（原无参构造令 getNamespace 恒 ""）。
+        return new net.neoforged.neoforge.registries.DeferredRegister(p1);
     }
 
     public static net.neoforged.neoforge.registries.DeferredRegister create(net.minecraft.resources.ResourceKey p0, java.lang.String p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.create", "create(net.minecraft.resources.ResourceKey,java.lang.String)");
+        return new net.neoforged.neoforge.registries.DeferredRegister(p0, p1);
+    }
+
+    /** R5-1：真实 NeoForge 1.21.1 面 create(ResourceLocation registryName, String modid)。 */
+    public static net.neoforged.neoforge.registries.DeferredRegister create(
+            net.minecraft.resources.ResourceLocation p0, java.lang.String p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.create",
+                "create(net.minecraft.resources.ResourceLocation,java.lang.String)");
         return new net.neoforged.neoforge.registries.DeferredRegister(p0, p1);
     }
 
@@ -58,11 +102,26 @@ public class DeferredRegister {
         return this.namespace;
     }
 
+    /** R5-1：真实语义 addAlias(别名位置, 目标位置)——登记到别名表（注册表合并时由注册管线消费）。 */
+    public void addAlias(net.minecraft.resources.ResourceLocation p0, net.minecraft.resources.ResourceLocation p1) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.addAlias",
+                "addAlias(net.minecraft.resources.ResourceLocation,net.minecraft.resources.ResourceLocation)");
+        if (p0 != null) {
+            this.aliases.put(p0, p1);
+        }
+    }
+
+    /** R5-1：已登记别名表（真实 NeoForge 同名访问面；只读副本）。 */
+    public java.util.Map<net.minecraft.resources.ResourceLocation, net.minecraft.resources.ResourceLocation> getAliases() {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.getAliases", "getAliases()");
+        return java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(this.aliases));
+    }
+
     public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String p0, java.util.function.Function p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.register", "register(java.lang.String,java.util.function.Function)");
         // Function 形态（RegisterEvent 注册表回调）：登记名；存根域无回调投递面。
         net.neoforged.neoforge.registries.DeferredHolder h =
-                new net.neoforged.neoforge.registries.DeferredHolder(p0, null);
+                new net.neoforged.neoforge.registries.DeferredHolder(this.registryKey, this.namespace, p0, null);
         this.entries.add(h);
         return h;
     }
@@ -71,7 +130,7 @@ public class DeferredRegister {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.register", "register(java.lang.String,java.util.function.Supplier)");
         // 真实语义：登记名字 + Supplier；返回持有该名字/Supplier 的 DeferredHolder。
         net.neoforged.neoforge.registries.DeferredHolder h =
-                new net.neoforged.neoforge.registries.DeferredHolder(p0, p1);
+                new net.neoforged.neoforge.registries.DeferredHolder(this.registryKey, this.namespace, p0, p1);
         this.entries.add(h);
         return h;
     }

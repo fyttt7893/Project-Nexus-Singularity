@@ -43,6 +43,8 @@
     负面门禁命中             -> HOST_NEGATIVE_GATE
     服务端崩                 -> HOST_SERVER_CRASH
     BASE-VERSION 断言失败     -> HOST_BASE_VERSION_MISMATCH
+    探测未完成（roundSummary=false 或
+      ABSENT_FROM_REPORT >50%）-> HOST_PROBE_INCOMPLETE（SA-5.9，见下）
     真实客户端 GUI 无 PASS 证据 -> HOST_REAL_CLIENT_GUI_FAILED（V9.7 红线 1，见下）
     GUI 特征日志缺失 / --gui-ok=0 -> HOST_GUI_INJECTION_MISSING
     客户端任一模组 CLIENT_FAIL/BOTH_FAIL -> HOST_CLIENT_FAILURES
@@ -51,6 +53,20 @@
 BASE-VERSION 断言（红线：版本检测准确）：
   从 stage/nexus-loader.log + stage/server/run.out grep `BASE-VERSION: <v> (from <src>)`；
   检测值不得为 unknown/unresolved/空，且必须 == 宿主真实版本；缺行同样判失败。
+
+SA-5.9 探测完成度（SA-3.4 REQUEST #2 落地；区别于模组失败）：
+  服务端探测"未完成"与"模组失败"是两回事。以下任一成立即宿主判
+  HOST_PROBE_INCOMPLETE（退出码 1），不得判 HOST_OK：
+    (1) --round-summary 0：服务端输出未出现 NEXUS-ROUND-SUMMARY（runProbes 未在
+        harness 窗口内收尾，nexus-report.json 可能整份缺失或只含部分槽位）；
+    (2) 计划模组集中 ABSENT_FROM_REPORT 占比 > 50%（严格大于；报告未落盘或仅
+        写出少数工件）。
+  实证（SA-3.4）：4 个 forge 槽位因 180s×4+240s > 900s 探测窗口被杀 -> 空报告
+  -> ABSENT_FROM_REPORT ×4，旧实现把 rank(-1) 静默折叠成 CLIENT_ONLY 并判
+  HOST_OK。本判定位于 BASE-VERSION 之后、全部下游证据判定（真实客户端 GUI /
+  GUI 注入 / 客户端模组失败）之前：探测未完成 = 本轮没有产出可判定的服务端
+  证据，下游证据不能证明宿主 OK；各证据面仍照常记账（realClientGui / guiProof /
+  jointCounts），只是不决定 verdict。占比恰为 50% 不触发（留给 per-mod 判定面）。
 
 V9.6 红线 1（GUI 特征日志，与 master_test_runner_v8.sh 同构）：
   stage/gui/gui.out 必须含 Env=CLIENT / [NEXUS-GUI-PROOF] / "Mixin applied to"
@@ -71,7 +87,8 @@ V9.6 红线 3（负面断言零容忍，与 master_test_runner_v8.sh 同构）�
   （服务端 nexus-loader.log / run.out 中的 per-mod FAILED_DIAGNOSED 诊断串
   属 per-mod 判定计数面，不在槽位级门禁 grep 面。）
 
-退出码：0 = HOST_OK；10 = 负面门禁触发；1 = 其他非 HOST_OK 判定；64 = plan 缺失。
+退出码：0 = HOST_OK；10 = 负面门禁触发；1 = 其他非 HOST_OK 判定
+（含 HOST_PROBE_INCOMPLETE）；64 = plan 缺失。
 """
 import argparse
 import glob
@@ -121,6 +138,10 @@ REAL_GUI_JSON = "real_client_gui.json"       # 结构化判定（verdict/proof/s
 REAL_GUI_OUT = "real_client_gui.out"         # 真实客户端全量 stdout/stderr（负面扫描面）
 REAL_GUI_DIR = "gui_real"                    # runner [2b-A] 工作目录（stage 相对）
 REAL_GUI_MIN_SHOT_BYTES = 50000              # 截图下限（与 real_client_gui_test.sh 同值）
+
+# SA-5.9（SA-3.4 REQUEST #2）：ABSENT_FROM_REPORT 占比阈值——严格大于即探测未完成
+# （恰好 50% 不触发，交给 per-mod 判定面；> 50% 说明报告大半未产出，不是模组失败）
+ABSENT_INCOMPLETE_RATIO = 0.5
 
 
 def rank(label):
@@ -361,6 +382,37 @@ def count_by(seq):
     return dict(sorted(counts.items(), key=lambda kv: -kv[1]))
 
 
+def probe_completeness(modset, arts, round_summary):
+    """SA-5.9（SA-3.4 REQUEST #2）：服务端探测完成度判定（区别于模组失败）。
+
+    两种"探测未完成"形态，任一命中即 incomplete=True（宿主 -> HOST_PROBE_INCOMPLETE）：
+      (1) round_summary != "1"：runner 未抓到 NEXUS-ROUND-SUMMARY（服务端探测未在
+          窗口内收尾；nexus-report.json 可能整份缺失或只含部分槽位）；
+      (2) ABSENT_FROM_REPORT 占比 > ABSENT_INCOMPLETE_RATIO（严格大于）：计划模组
+          集中过半数槽位在服务端报告无判定（报告未落盘 / 仅写出少数工件）。
+          "无判定" = 报告无该 file 的 artifact，或 artifact 缺/空 verdict。
+    modset 为空时占比按 0 计（plan 缺失由 main 的 64 退出码兜底）。
+    返回记录 dict（原样写入结果 JSON 的 probeCompleteness 字段）。"""
+    total = len(modset)
+    absent = [m["file"] for m in modset
+              if not (arts.get(m["file"]) or {}).get("verdict")]
+    ratio = (len(absent) / total) if total else 0.0
+    reasons = []
+    if round_summary != "1":
+        reasons.append("%s 未出现（--round-summary=%s）：服务端探测未在窗口内收尾，"
+                       "nexus-report.json 可能缺失或仅含部分槽位"
+                       % (gates.ROUND_SUMMARY, round_summary))
+    if ratio > ABSENT_INCOMPLETE_RATIO:
+        shown = ", ".join(absent[:8]) + (" …" if len(absent) > 8 else "")
+        reasons.append("ABSENT_FROM_REPORT 占比 %.1f%% > %d%%（%d/%d 槽服务端无判定）：%s"
+                       % (ratio * 100, int(ABSENT_INCOMPLETE_RATIO * 100),
+                          len(absent), total, shown))
+    return dict(roundSummary=round_summary == "1", totalMods=total,
+                absentCount=len(absent), absentFiles=absent,
+                absentRatio=round(ratio, 4), threshold=ABSENT_INCOMPLETE_RATIO,
+                incomplete=bool(reasons), reasons=reasons)
+
+
 def main():
     ap = argparse.ArgumentParser(description="双端联合判定 + 结果 JSON")
     ap.add_argument("--host", required=True)
@@ -396,6 +448,8 @@ def main():
     # V9.7 红线 1：真实客户端 GUI 判定合入（runner 退出码 + JSON 四断言双通道）
     real_gui = real_client_gui_assert(args.stage, args.real_client_gui_json,
                                       args.real_client_gui_rc)
+    # SA-5.9（SA-3.4 REQUEST #2）：探测完成度（roundSummary / ABSENT_FROM_REPORT 占比）
+    probe = probe_completeness(modset, arts, args.round_summary)
 
     mods, joint_counts = [], {}
     for m in modset:
@@ -423,6 +477,12 @@ def main():
         host_verdict = "HOST_SERVER_CRASH"
     elif not base["assertOk"]:
         host_verdict = "HOST_BASE_VERSION_MISMATCH"
+    elif probe["incomplete"]:
+        # SA-5.9（SA-3.4 REQUEST #2）：探测未完成（roundSummary=false 或 ABSENT_FROM_REPORT
+        # 占比 >50%）——本轮没有产出可判定的服务端证据，不是模组失败：不得把
+        # ABSENT（rank -1）折叠成 CLIENT_ONLY 后判 HOST_OK，也不进入下游 GUI/客户端
+        # 证据判定（探测未完成时它们不能证明宿主 OK；证据面仍照常记账）。退出码 1。
+        host_verdict = "HOST_PROBE_INCOMPLETE"
     elif not real_gui["assertOk"]:
         # V9.7 红线 1：真实混淆客户端 GUI 无 PASS 证据（runner 退出码 != 0 / JSON 缺失
         # 或 verdict != PASS / 四断言任一不成立），不得判 HOST_OK（先于副轨桩判定）
@@ -476,6 +536,8 @@ def main():
                           slotHits=neg_slot_hits),
         guiProof=dict(runnerFlagOk=args.gui_ok == "1", assertOk=gui_ok,
                       missingMarkers=gui_missing),
+        # SA-5.9：探测完成度证据面（roundSummary / ABSENT_FROM_REPORT 占比 / 阈值）
+        probeCompleteness=probe,
         # V9.7 红线 1：真实混淆客户端 GUI 验证证据面（runner [2b-A] 主轨双通道）
         realClientGui=real_gui,
         verdict=host_verdict,
@@ -504,7 +566,10 @@ def main():
                           negativeGateTripped=bool(r.get("negativeGate", {}).get("tripped")),
                           guiProofOk=bool(r.get("guiProof", {}).get("assertOk")),
                           # V9.7：旧结果 JSON 无此字段 = 无真实客户端证据 -> False（不放行）
-                          realClientGuiOk=bool((r.get("realClientGui") or {}).get("assertOk")))
+                          realClientGuiOk=bool((r.get("realClientGui") or {}).get("assertOk")),
+                          # SA-5.9：旧结果 JSON 无此字段 = 当时未判定 -> False（仅展示面）
+                          probeIncomplete=bool((r.get("probeCompleteness") or {})
+                                               .get("incomplete")))
         base_asserts[h] = dict(expected=r["server"]["baseVersion"]["expected"],
                                detected=r["server"]["baseVersion"]["detected"],
                                ok=r["server"]["baseVersion"]["assertOk"])
@@ -537,6 +602,8 @@ def main():
             h for h, p in per_host.items() if not p.get("guiProofOk", True)),
         realClientGuiFailedHosts=sorted(
             h for h, p in per_host.items() if not p.get("realClientGuiOk")),
+        probeIncompleteHosts=sorted(
+            h for h, p in per_host.items() if p.get("probeIncomplete")),
         perHost=per_host,
         verdictDistribution=dict(server=dist_srv, client=dist_cli),
     )
@@ -564,6 +631,12 @@ def main():
                  real_gui["shotBytes"], real_gui["fatalMarkers"], real_gui["crashReports"]))
     else:
         print("REAL-CLIENT-GUI: FAIL (%s)" % "; ".join(real_gui["failures"]))
+    # SA-5.9：探测完成度摘要行（roundSummary / ABSENT_FROM_REPORT 占比）
+    if probe["incomplete"]:
+        print("PROBE-COMPLETENESS: INCOMPLETE (%s)" % "; ".join(probe["reasons"]))
+    else:
+        print("PROBE-COMPLETENESS: OK (roundSummary=%s absent=%d/%d)"
+              % (probe["roundSummary"], probe["absentCount"], probe["totalMods"]))
     # V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构；
     # R3-1 改契约字面量，输出与旧内联逐字一致）
     if neg_reasons:

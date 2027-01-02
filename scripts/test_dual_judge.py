@@ -13,6 +13,10 @@
      gui_real/game/crash-reports 纳入槽位级负面门禁扫描面。
   4. summary.json 全量重建：旧 dual_*.json 无 realClientGui 字段 -> 视为未验证
      （realClientGuiFailedHosts 列出），不得放行。
+  5. SA-5.9（SA-3.4 REQUEST #2）探测完成度：roundSummary=false 或 ABSENT_FROM_REPORT
+     占比 >50%（严格；恰 50% 不触发）-> HOST_PROBE_INCOMPLETE（exit 1），位于
+     BASE-VERSION 之后、CLIENT_FAILURES 之前；负面门禁 / 服务端崩 / BASE-VERSION
+     失败仍优先；证据面（realClientGui / guiProof / jointCounts）照常记账。
 
 纯标准库 unittest；全部用合成 stage，不启动任何游戏进程：
     python3 -m unittest scripts/test_dual_judge.py -v
@@ -101,14 +105,60 @@ def build_stage(root, *, name="stage", host=HOST, base_detected=HOST, gui_out=GU
     return stage
 
 
+def build_multi_stage(root, name, files, reported, *, host=HOST, gui_out=GUI_OUT_OK,
+                      client_crash=(), base_detected=None):
+    """n 模组合成 stage（SA-5.9 占比边界 / 链序用）。
+
+    files = 计划模组集；reported = 服务端 nexus-report.json 含判定的文件集，其余计划
+    模组 -> ABSENT_FROM_REPORT；client_crash = 客户端槽位崩溃的文件集（-> CLIENT_FAIL）；
+    base_detected 缺省 = host（传不同值构造 BASE-VERSION 断言失败）。
+    plan 写 <root>/<name>-plan.json（多 stage 共存不互写）。"""
+    stage = os.path.join(root, name)
+    os.makedirs(os.path.join(stage, "gui_real"), exist_ok=True)
+    plan = os.path.join(root, name + "-plan.json")
+    write_json(plan, dict(
+        modsetSource="synthetic", slotsPerHost=len(files),
+        assets=dict(loaderJar=dict(path="dist/nexus-loader.jar"),
+                    clientJar=dict(path="client.jar")),
+        modset=[dict(idx=i + 1, file=f, eco="forge", mc=host)
+                for i, f in enumerate(files)]))
+    write_json(os.path.join(stage, "nexus-report.json"), dict(artifacts=[
+        dict(file=f, verdict="NEXUS_LOADED", diagnostic="") for f in reported]))
+    write(os.path.join(stage, "nexus-loader.log"),
+          "[NEXUS] %s%s (from launch-arg evidence in sun.java.command)\n"
+          "%s: minecraft.jar manifest Implementation-Version\n"
+          % (gates.BASE_VERSION_PREFIX, base_detected or host, gates.BASE_VERSION_EVIDENCE))
+    write(os.path.join(stage, "server", "run.out"),
+          '[Server] %s1.234s)! For help, type "help"\n' % gates.SERVER_DONE)
+    for i, f in enumerate(files):
+        d = os.path.join(stage, "client", "%02d" % (i + 1))
+        write(os.path.join(d, "mod.txt"), f + "\n")
+        if f in client_crash:
+            write(os.path.join(d, "harness.out"), "CLIENT-HARNESS env=standalone\n")
+            write_json(os.path.join(d, "client-harness-report.json"),
+                       dict(mod=f, env="standalone", diagnostic="env detection failed"))
+            write(os.path.join(d, "exit.code"), "1\n")
+        else:
+            write(os.path.join(d, "harness.out"),
+                  "%s\n%sHOST_LOADED\n" % (gates.CLIENT_ENV_LINE, gates.CLIENT_VERDICT_PREFIX))
+            write_json(os.path.join(d, "client-harness-report.json"),
+                       dict(mod=f, verdict="HOST_LOADED", env="client", diagnostic=""))
+            write(os.path.join(d, "exit.code"), "0\n")
+    write(os.path.join(stage, "gui", "gui.out"), gui_out)
+    return stage, plan
+
+
 def real_json_path(stage):
     return os.path.join(stage, judge.REAL_GUI_DIR, judge.REAL_GUI_JSON)
 
 
 def run_judge(stage, out, plan, *, host=HOST, extra=()):
-    """以真实 CLI 跑 judge（子进程，锁定参数兼容 + 退出码契约）。"""
+    """以真实 CLI 跑 judge（子进程，锁定参数兼容 + 退出码契约）。
+
+    SA-5.9 后 --round-summary 参与宿主判定：缺省补 --round-summary 1（探测已完成），
+    场景可用 extra=["--round-summary", "0"] 覆盖（argparse 后值优先）。"""
     cmd = [sys.executable, JUDGE_PY, "--host", host, "--stage", stage,
-           "--plan", plan, "--out", out] + list(extra)
+           "--plan", plan, "--out", out, "--round-summary", "1"] + list(extra)
     return subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SCRIPTS))
 
 
@@ -482,6 +532,194 @@ class NegativeGateScanGuiRealTests(_StageCase):
         _, hits = self._scan()
         for slot in hits:
             self.assertFalse(os.path.isabs(slot))
+
+
+# ================================================================ 5. SA-5.9 探测完成度（HOST_PROBE_INCOMPLETE）
+class ProbeIncompleteTests(unittest.TestCase):
+    """SA-5.9（SA-3.4 REQUEST #2）：roundSummary=false 或 ABSENT_FROM_REPORT 占比 > 50%
+    -> HOST_PROBE_INCOMPLETE（exit 1），位于 BASE-VERSION 之后、CLIENT_FAILURES 之前；
+    负面门禁 / 服务端崩 / BASE-VERSION 失败仍优先；下游证据面照常记账。"""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="sa59_judge_")
+        self.addCleanup(shutil.rmtree, self.root, True)
+        self.out = os.path.join(self.root, "out")
+
+    def _result(self, host=HOST):
+        with open(os.path.join(self.out, "dual_%s.json" % host), encoding="utf-8") as f:
+            return json.load(f)
+
+    def _pass_gui(self, stage):
+        write_json(real_json_path(stage), pass_json())
+
+    # ---- 通道 (1)：roundSummary=false
+    def test_round_summary_false_is_probe_incomplete(self):
+        """SA-3.4 实证形态：报告齐全 + 真实 GUI PASS，但无 NEXUS-ROUND-SUMMARY。"""
+        stage, plan = build_multi_stage(self.root, "s1", [MOD], [MOD])
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_PROBE_INCOMPLETE")
+        pc = r["probeCompleteness"]
+        self.assertTrue(pc["incomplete"])
+        self.assertFalse(pc["roundSummary"])
+        self.assertEqual((pc["absentCount"], pc["totalMods"], pc["absentRatio"]), (0, 1, 0.0))
+        self.assertTrue(any(gates.ROUND_SUMMARY in x for x in pc["reasons"]), pc["reasons"])
+        self.assertIn("PROBE-COMPLETENESS: INCOMPLETE", p.stdout)
+        # 下游证据面仍照常记账（真实客户端 GUI PASS / joint DUAL_OK），只是不决定 verdict
+        self.assertTrue(r["realClientGui"]["assertOk"])
+        self.assertEqual(r["jointCounts"], {"DUAL_OK": 1})
+
+    def test_round_summary_true_with_full_report_is_ok(self):
+        stage, plan = build_multi_stage(self.root, "s2", [MOD], [MOD])
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan)  # run_judge 缺省 --round-summary 1
+        self.assertEqual(p.returncode, 0, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_OK")
+        self.assertFalse(r["probeCompleteness"]["incomplete"])
+        self.assertEqual(r["probeCompleteness"]["reasons"], [])
+        self.assertIn("PROBE-COMPLETENESS: OK", p.stdout)
+
+    def test_cli_default_round_summary_is_incomplete(self):
+        """--round-summary 缺省 0 = 无收尾证据 = fail-closed（runner 必须显式传 1）。"""
+        stage, plan = build_multi_stage(self.root, "s3", [MOD], [MOD])
+        self._pass_gui(stage)
+        cmd = [sys.executable, JUDGE_PY, "--host", HOST, "--stage", stage,
+               "--plan", plan, "--out", self.out]
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=os.path.dirname(SCRIPTS))
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertEqual(self._result()["verdict"], "HOST_PROBE_INCOMPLETE")
+
+    # ---- 通道 (2)：ABSENT_FROM_REPORT 占比（roundSummary=true 时独立触发）
+    def test_absent_ratio_exactly_50_percent_is_not_incomplete(self):
+        files = ["mod-a.jar", "mod-b.jar"]
+        stage, plan = build_multi_stage(self.root, "s50", files, files[:1])  # 1/2 ABSENT
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan)
+        self.assertEqual(p.returncode, 0, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_OK")  # 恰 50% 不触发，交给 per-mod 判定面
+        pc = r["probeCompleteness"]
+        self.assertFalse(pc["incomplete"])
+        self.assertEqual((pc["absentCount"], pc["totalMods"], pc["absentRatio"]), (1, 2, 0.5))
+        self.assertEqual(r["jointCounts"], {"CLIENT_ONLY": 1, "DUAL_OK": 1})
+
+    def test_absent_ratio_51_percent_is_incomplete(self):
+        files = ["m%02d.jar" % i for i in range(100)]
+        stage, plan = build_multi_stage(self.root, "s51", files, files[:49])  # 51/100 ABSENT
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan)
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_PROBE_INCOMPLETE")
+        pc = r["probeCompleteness"]
+        self.assertTrue(pc["incomplete"])
+        self.assertEqual((pc["absentCount"], pc["totalMods"]), (51, 100))
+        self.assertTrue(pc["roundSummary"])  # roundSummary=true 时占比通道独立触发
+        self.assertTrue(any("51.0%" in x and "51/100" in x for x in pc["reasons"]), pc["reasons"])
+        self.assertEqual(len(pc["absentFiles"]), 51)
+
+    def test_sa34_shape_all_absent_plus_no_round_summary(self):
+        """SA-3.4 实证：4 槽全 ABSENT + roundSummary=false -> 两条原因同时记账。"""
+        files = ["forge-%d.jar" % i for i in range(1, 5)]
+        stage, plan = build_multi_stage(self.root, "s4", files, [])  # 空报告
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_PROBE_INCOMPLETE")
+        pc = r["probeCompleteness"]
+        self.assertEqual(len(pc["reasons"]), 2, pc["reasons"])
+        self.assertEqual((pc["absentCount"], pc["totalMods"]), (4, 4))
+        self.assertEqual(r["jointCounts"], {"CLIENT_ONLY": 4})  # 不再被折叠成 HOST_OK
+
+    def test_report_artifact_with_empty_verdict_counts_as_absent(self):
+        """artifact 在场但 verdict 为空 = 无判定，同样计入 ABSENT 占比（1/1 = 100%）。"""
+        stage, plan = build_multi_stage(self.root, "s5", [MOD], [])
+        write_json(os.path.join(stage, "nexus-report.json"),
+                   dict(artifacts=[dict(file=MOD, verdict="", diagnostic="")]))
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan)
+        self.assertEqual(p.returncode, 1, p.stdout)
+        self.assertEqual(self._result()["verdict"], "HOST_PROBE_INCOMPLETE")
+        self.assertEqual(self._result()["probeCompleteness"]["absentFiles"], [MOD])
+
+    # ---- 链序：BASE-VERSION 之后、CLIENT_FAILURES 之前
+    def test_probe_incomplete_precedes_client_failures(self):
+        files = ["mod-a.jar", "mod-b.jar"]
+        stage, plan = build_multi_stage(self.root, "s6", files, files,
+                                        client_crash=files[:1])
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_PROBE_INCOMPLETE")  # 不是 HOST_CLIENT_FAILURES
+        self.assertEqual(r["jointCounts"], {"CLIENT_FAIL": 1, "DUAL_OK": 1})  # 失败仍记账
+
+    def test_probe_incomplete_precedes_real_gui_and_gui_injection(self):
+        stage, plan = build_multi_stage(self.root, "s7", [MOD], [MOD], gui_out="")
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])  # 亦无 real gui JSON
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_PROBE_INCOMPLETE")
+        self.assertFalse(r["realClientGui"]["assertOk"])  # 证据面照常记账
+        self.assertFalse(r["guiProof"]["assertOk"])
+
+    def test_base_version_mismatch_precedes_probe_incomplete(self):
+        stage, plan = build_multi_stage(self.root, "s8", [MOD], [], base_detected="1.20.4")
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_BASE_VERSION_MISMATCH")
+        self.assertFalse(r["baseVersionAssertOk"])
+        self.assertTrue(r["probeCompleteness"]["incomplete"])  # 仍记账
+
+    def test_server_crash_precedes_probe_incomplete(self):
+        stage, plan = build_multi_stage(self.root, "s9", [MOD], [])
+        p = run_judge(stage, self.out, plan,
+                      extra=["--server-done", "0", "--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_SERVER_CRASH")
+        self.assertTrue(r["probeCompleteness"]["incomplete"])
+
+    def test_negative_gate_precedes_probe_incomplete(self):
+        stage, plan = build_multi_stage(self.root, "s10", [MOD], [])
+        self._pass_gui(stage)
+        write(os.path.join(stage, judge.REAL_GUI_DIR, judge.REAL_GUI_OUT),
+              "java.lang.%s: Bad type on operand stack\n" % gates.VERIFY_ERROR)
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 10, p.stdout)
+        r = self._result()
+        self.assertEqual(r["verdict"], "HOST_NEGATIVE_GATE")
+        self.assertTrue(r["probeCompleteness"]["incomplete"])
+
+    # ---- summary.json 与纯函数边界
+    def test_summary_lists_probe_incomplete_host(self):
+        stage, plan = build_multi_stage(self.root, "s11", [MOD], [MOD])
+        self._pass_gui(stage)
+        p = run_judge(stage, self.out, plan, extra=["--round-summary", "0"])
+        self.assertEqual(p.returncode, 1, p.stdout)
+        with open(os.path.join(self.out, "summary.json"), encoding="utf-8") as f:
+            s = json.load(f)
+        self.assertEqual(s["probeIncompleteHosts"], [HOST])
+        self.assertTrue(s["perHost"][HOST]["probeIncomplete"])
+        self.assertEqual(s["perHost"][HOST]["hostVerdict"], "HOST_PROBE_INCOMPLETE")
+
+    def test_probe_completeness_unit_boundaries(self):
+        mods = [dict(file="a.jar"), dict(file="b.jar")]
+        self.assertTrue(judge.probe_completeness(mods, {"a.jar": dict(verdict="NEXUS_LOADED")},
+                                                 "0")["incomplete"])  # roundSummary 单独触发
+        rec = judge.probe_completeness(mods, {"a.jar": dict(verdict="NEXUS_LOADED")}, "1")
+        self.assertFalse(rec["incomplete"])                            # 1/2 = 50% 不触发
+        self.assertEqual(rec["absentRatio"], 0.5)
+        rec = judge.probe_completeness(mods, {"a.jar": dict(verdict=None)}, "1")
+        self.assertTrue(rec["incomplete"])                             # verdict=None = 无判定
+        self.assertEqual(rec["absentFiles"], ["a.jar", "b.jar"])
+        self.assertEqual(judge.probe_completeness([], {}, "1")["absentRatio"], 0.0)
+        self.assertEqual(judge.ABSENT_INCOMPLETE_RATIO, 0.5)
 
 
 if __name__ == "__main__":

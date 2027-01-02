@@ -152,6 +152,19 @@ public final class NsmeBridgeConsumption {
     /** 已学习缺员（舱间跨舱存活 + data/nsme_decisions.json 跨 JVM 存活——R9-10）。 */
     private static final Set<String> LEARNED_GAPS = ConcurrentHashMap.newKeySet();
 
+    /**
+     * R5-3（SA-5.3 重派）：已实证缺员种子（冷启动根修）。学习面（{@link #LEARNED_GAPS}）只在
+     * 诊断发生后才生效，而 Forge 系舱的 NSME 诊断要到批次收尾（全部舱已 buildLoader 之后）
+     * 才进入 {@link #learnFromDiagnostic}——同 JVM 内首个舱永远享受不到影子，落盘决策也只
+     * 惠及下一次 JVM。FarmersDelight-1.21.1 每轮冷启动必现 {@code defineList} NSME 的根因
+     * 即此（纯净 JVM 复现：PREDEFINED=0 → NoSuchMethodError）。种子 = 纯净 JVM 对内核桩
+     * 实证缺失的真实签名成员（{@link #GAP_DEFS} 子集），在 predefineInto 时按「本舱 mod
+     * 字节码是否引用该缺员 owner+成员名」需求门控注入——未引用的舱零注入零扰动；桩 owner
+     * 根修落地后由 memberResolvable 真类优先守卫自动让位。
+     */
+    static final List<String> SEED_GAPS = List.of(
+            "modconfigspec-definelist", "deferredregister-componenttype");
+
     // ================= 跨 JVM 学习面（R9-10 / SA-9.10 落盘持久化） =================
 
     /** 学习决策落盘文件（home/data/nsme_decisions.json）；null = 未 init（会话内模式）。 */
@@ -475,17 +488,33 @@ public final class NsmeBridgeConsumption {
     // ================= 消费点 2：舱 define 时 → 预定义影子 =================
 
     /**
-     * 把已学习缺员的桥类影子定义进隔离舱（buildLoader define 时调用；NxAdapters
-     * 同通道）。每缺员独立 try/catch，单败不阻断装载。返回实际预定义数。
+     * 把已学习缺员（+ R5-3 需求命中种子）的桥类影子定义进隔离舱（buildLoader define 时
+     * 调用；NxAdapters 同通道）。每缺员独立 try/catch，单败不阻断装载。返回实际预定义数。
      */
     public static int predefineInto(TranslationEngine.IsolatedLoaderApi bay) {
-        if (bay == null || LEARNED_GAPS.isEmpty()) {
+        if (bay == null) {
             return 0;
         }
         ClassLoader bayLoader = bay.asClassLoader();
+        // R5-3（SA-5.3 重派）：目标 = 已学习缺员 ∪ 本舱 mod 字节码需求命中的实证种子
+        // （冷启动首舱根修；需求门控 = 常量池 UTF8 owner 名 + 成员名在同一类文件共现）。
+        Set<String> demanded = demandedSeeds(bayLoader);
+        Set<String> targets = new java.util.LinkedHashSet<>(LEARNED_GAPS);
+        targets.addAll(demanded);
+        if (!demanded.isEmpty()) {
+            // 日志面用逗号拼接（NexusLogger 对 "[m" 开头片段有 ANSI 剥离副作用，集合 toString 的
+            // "[modconfigspec…" 会被吃成 "odconfigspec…"）。
+            String demandedText = String.join(",", demanded);
+            NexusLogger.info("NSME-BRIDGE-SEED-DEMANDED: " + demandedText
+                    + " (mod bytecode references the gap(s); predefined into this cabin"
+                    + " without waiting for a first-run failure)");
+        }
+        if (targets.isEmpty()) {
+            return 0;
+        }
         int installed = 0;
         List<String> installedNames = new ArrayList<>();
-        for (String bridgeId : LEARNED_GAPS.toArray(new String[0])) {
+        for (String bridgeId : targets.toArray(new String[0])) {
             GapDef def = GAP_DEFS.get(bridgeId);
             if (def == null) {
                 continue;
@@ -548,9 +577,80 @@ public final class NsmeBridgeConsumption {
         if (installed > 0) {
             NexusLogger.result("NSME-BRIDGE-PREDEFINED: " + installed
                     + " gap shadow(s) defined into bay " + installedNames
-                    + " (learned gaps: " + LEARNED_GAPS + ")");
+                    + " (learned gaps: " + LEARNED_GAPS + "; demanded seeds: "
+                    + String.join(",", demanded) + ")");
         }
         return installed;
+    }
+
+    /**
+     * R5-3（SA-5.3 重派）：本舱 mod 字节码需求命中的种子缺员集合。扫描舱的首个 URL
+     * （mod jar；URLClassLoader 形态——NexusClassLoader 建舱序 jar 首位）全部 .class 条目的
+     * 原始字节（不经 ASM 解析，常量池 UTF8 即 ASCII），仅当某类同时含缺员 owner internal 名
+     * 与成员名才计为需求。非 URLClassLoader 舱（自检 SelfTestBay）/ 非 jar URL / 不可读 →
+     * 空集（零注入零扰动）；扫描异常 warn 后按空集继续（绝不阻断建舱）。
+     */
+    static Set<String> demandedSeeds(ClassLoader bayLoader) {
+        Set<String> demanded = new java.util.LinkedHashSet<>();
+        if (!(bayLoader instanceof java.net.URLClassLoader urlLoader)) {
+            return demanded;
+        }
+        java.net.URL[] urls = urlLoader.getURLs();
+        if (urls.length == 0) {
+            return demanded;
+        }
+        Path jar;
+        try {
+            jar = Path.of(urls[0].toURI());
+        } catch (Throwable notAFileUrl) {
+            return demanded;
+        }
+        if (!Files.isRegularFile(jar) || !jar.getFileName().toString().endsWith(".jar")) {
+            return demanded;
+        }
+        try (java.util.jar.JarFile jf = new java.util.jar.JarFile(jar.toFile())) {
+            java.util.Enumeration<java.util.jar.JarEntry> entries = jf.entries();
+            while (entries.hasMoreElements() && demanded.size() < SEED_GAPS.size()) {
+                java.util.jar.JarEntry entry = entries.nextElement();
+                if (!entry.getName().endsWith(".class")) {
+                    continue;
+                }
+                byte[] bytes;
+                try (InputStream in = jf.getInputStream(entry)) {
+                    bytes = in.readAllBytes();
+                }
+                for (String seed : SEED_GAPS) {
+                    if (demanded.contains(seed)) {
+                        continue;
+                    }
+                    GapDef def = GAP_DEFS.get(seed);
+                    if (def != null && containsAscii(bytes, def.ownerInternal)
+                            && containsAscii(bytes, def.memberName)) {
+                        demanded.add(seed);
+                    }
+                }
+            }
+        } catch (Throwable scanFailure) {
+            NexusLogger.warn("NsmeBridgeConsumption.demandedSeeds: scan failed for "
+                + jar.getFileName() + " (no seeds predefined): " + scanFailure);
+            demanded.clear();
+        }
+        return demanded;
+    }
+
+    /** 原始字节是否含 ASCII 字面量（常量池 UTF8 与 ASCII 同形；朴素匹配，仅作需求门控）。 */
+    static boolean containsAscii(byte[] data, String ascii) {
+        byte[] pattern = ascii.getBytes(StandardCharsets.US_ASCII);
+        outer:
+        for (int i = 0; i + pattern.length <= data.length; i++) {
+            for (int j = 0; j < pattern.length; j++) {
+                if (data[i + j] != pattern[j]) {
+                    continue outer;
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
     /**
@@ -1660,6 +1760,34 @@ public final class NsmeBridgeConsumption {
                 }
             }
         }
+        // R5-3（SA-5.3 重派）：种子需求门控——非 URL 舱（SelfTestBay）零需求；真实
+        // FarmersDelight-1.21.1 jar 舱（纯 URLClassLoader，与舱类型无关）→ defineList +
+        // registerComponentType 两种子均命中；无引用 jar（gson）→ 空（零注入零扰动）。
+        boolean seedGateOk = demandedSeeds(new SelfTestBay()).isEmpty();
+        String seedGateNote = "exercised (non-URL bay -> no demand)";
+        Path fdJar = Path.of("data/component_pool/FarmersDelight-1.21.1-1.3.4.jar");
+        if (Files.isRegularFile(fdJar)) {
+            try (java.net.URLClassLoader fdBay = new java.net.URLClassLoader(
+                    new java.net.URL[] {fdJar.toUri().toURL()},
+                    NsmeBridgeConsumption.class.getClassLoader())) {
+                Set<String> hit = demandedSeeds(fdBay);
+                boolean negative;
+                Path gson = Path.of("lib/gson.jar");
+                try (java.net.URLClassLoader gsonBay = Files.isRegularFile(gson)
+                        ? new java.net.URLClassLoader(new java.net.URL[] {gson.toUri().toURL()},
+                                NsmeBridgeConsumption.class.getClassLoader()) : null) {
+                    negative = gsonBay == null || demandedSeeds(gsonBay).isEmpty();
+                }
+                seedGateOk = hit.contains("modconfigspec-definelist")
+                        && hit.contains("deferredregister-componenttype") && negative;
+                seedGateNote = seedGateOk
+                        ? "exercised (FD jar -> " + hit + "; gson jar -> none)"
+                        : "failed (FD jar -> " + hit + ", negative=" + negative + ")";
+            } catch (Throwable t) {
+                seedGateOk = false;
+                seedGateNote = "failed (" + t + ")";
+            }
+        }
         // R9-10 持久化往返自检（仅会话内语境；生产 boot 已 init 则跳过）：
         // 落盘 → 新 init 恢复（未知 id 白名单剔除）→ 重复 init 幂等（不重复恢复）。
         boolean persistenceOk = true;
@@ -1711,6 +1839,7 @@ public final class NsmeBridgeConsumption {
         return "NsmeBridgeConsumption self-test: " + (dispatchOk && registered
                 && generationOk && persistenceOk && defineListDispatch && defineListBehavior
                 && defineListShadowOk && componentTypeDispatch && componentTypeShadowOk
+                && seedGateOk
                 ? "PASS" : "FAIL")
                 + " (dispatch=" + dispatchOk
                 + " registered=" + registered + " generation=" + generationOk
@@ -1718,11 +1847,12 @@ public final class NsmeBridgeConsumption {
                 + " defineListDispatch=" + defineListDispatch
                 + " defineListBehavior=" + defineListBehavior
                 + " defineListShadow=" + defineListShadowOk
+                + " seedGate=" + seedGateOk
                 + "; " + generationNote + "; " + persistenceNote
                 + " componentTypeDispatch=" + componentTypeDispatch
                 + " componentTypeShadow=" + componentTypeShadowOk
                 + "; " + defineListBehaviorNote + "; " + defineListShadowNote
-                + "; " + componentTypeShadowNote
+                + "; " + componentTypeShadowNote + "; " + seedGateNote
                 + "; learned=" + LEARNED_GAPS + ")";
     }
 

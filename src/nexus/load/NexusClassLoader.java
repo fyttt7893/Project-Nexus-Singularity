@@ -28,6 +28,8 @@ import nexus.translate.TranslationEngine;
  *   ExitGuard（System.exit 防护，LoaderAwareClassWriter 修复帧计算 R-03）
  *   -> Mixin（白名单目标）
  *   -> TranslationEngine.rewrite（配方拦截 + 命名空间重映射，跨版本功能转换）
+ *   define 失败重试面：FinalSuperclassBreaker（final 超类降级）/ SA-5.6 ICCE 接口形态
+ *   剔除重试（接口→class/record 跨版变化，主动面为 TranslationEngine [C]）/ CastShim。
  *
  * 卸载支持（R-02）：unload() 反注册 EventBus 订阅、关闭句柄；所有生成的类
  * （NxAdapters / 旧版 Material 面）按本加载器记账，不污染宿主。
@@ -429,6 +431,32 @@ public final class NexusClassLoader extends URLClassLoader
                         + name + " [bytes=" + transformed.length + "B]: " + defineFailure,
                         defineFailure);
             }
+            // SA-5.6（SA-4.4 REQUESTS #1 兜底面）：ICCE "class X can not implement Y, because
+            // it is not an interface" —— 跨版 interface→class/record 形态变化（Botania@1.20.1
+            // BotaniaAPI$2 implements ArmorMaterial -> 宿主 1.21.1 final record csg）。主动守卫在
+            // TranslationEngine [C] InterfaceKindFilter（按宿主字节形态预判）；会话未激活 /
+            // 宿主资源面全 miss 时主动面不命中，此处按 JVM 报文的精确接口名剔除后重定义
+            // （装载优先；原实现方法退化为普通方法，见 [INTERFACE_KIND_CHANGE] 诊断行）。
+            String nonInterface = nonInterfaceTargetOf(defineFailure);
+            if (nonInterface != null) {
+                String targetInternal = nonInterface.replace('.', '/');
+                byte[] kindFixed = TranslationEngine.dropInterfaces(transformed,
+                        java.util.Collections.singleton(targetInternal));
+                if (kindFixed != null) {
+                    try {
+                        Class<?> defined = defineClass(name, kindFixed, 0, kindFixed.length,
+                                codeSource(resource));
+                        nexus.core.NexusLogger.warn("[INTERFACE_KIND_CHANGE] " + name
+                                + " 剔除 " + targetInternal + " (宿主形态=class; "
+                                + "via=defineClass-ICCE-retry) implements 表剔除后重定义成功，"
+                                + "装载不阻断 :: " + defineFailure);
+                        return defined;
+                    } catch (Throwable kindRetryFailure) {
+                        nexus.core.NexusLogger.error("InterfaceKindChange retry failed for "
+                                + name + ": " + kindRetryFailure, kindRetryFailure);
+                    }
+                }
+            }
             // v6 F1 CastShim：VerifyError "not assignable"（跨版本 final 继承降级后的
             // lambda 返回 / 静态存储槽类型不匹配）—— 在目标方法插入 checkcast 期望类型
             // 后重定义（装载通过；对应执行路径降级为真实 ClassCastException）。
@@ -473,6 +501,33 @@ public final class NexusClassLoader extends URLClassLoader
                 String rest = msg.substring(at + pattern.length()).trim();
                 int end = rest.indexOf(' ');
                 return end > 0 ? rest.substring(0, end) : rest;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * SA-5.6：从 IncompatibleClassChangeError "class X can not implement Y, because it is
+     * not an interface" 提取 Y（JVM external 名，点分）。非该形态返回 null。
+     */
+    static String nonInterfaceTargetOf(Throwable t) {
+        if (!(t instanceof IncompatibleClassChangeError)) {
+            return null;
+        }
+        String msg = t.getMessage();
+        if (msg == null) {
+            return null;
+        }
+        for (String pattern : new String[] {"can not implement ", "cannot implement "}) {
+            int at = msg.indexOf(pattern);
+            if (at >= 0) {
+                String rest = msg.substring(at + pattern.length()).trim();
+                int end = rest.indexOf(',');
+                if (end < 0) {
+                    end = rest.indexOf(' ');
+                }
+                String target = end > 0 ? rest.substring(0, end) : rest;
+                return target.isEmpty() ? null : target;
             }
         }
         return null;

@@ -749,7 +749,9 @@ public final class BukkitKernel {
 
         @Override
         public org.bukkit.command.ConsoleCommandSender getConsoleSender() {
-            return hostBridge.consoleSender();
+            // SA-5.4：console = OP —— 插件侧 getConsoleSender() 同样拿到全权限视图
+            // （hasPermission 恒 true；消息输出仍委托宿主控制台发送者）。
+            return (org.bukkit.command.ConsoleCommandSender) withConsolePermissions(hostBridge.consoleSender());
         }
 
         @Override
@@ -910,7 +912,12 @@ public final class BukkitKernel {
                         + cmd.getPlugin().getDescription().getFullName()
                         + " - plugin is disabled.");
             }
-            boolean result = cmd.execute(sender, label, args);
+            // SA-5.4：RCON/控制台 = OP（真实 Bukkit 语义）。宿主桥递入的
+            // ConsoleSenderImpl.hasPermission 恒 false，PluginCommand.execute ->
+            // Command.testPermission 会在插件 onCommand 之前拒绝（round_16
+            // chunky/serverredirect RCON cmd=DENIED 根因）。此处替换为全权限视图：
+            // 仅 ConsoleCommandSender 被包装；玩家等其它发送者仍走原权限表（不放宽）。
+            boolean result = cmd.execute(withConsolePermissions(sender), label, args);
             NexusLogger.info("BukkitKernel dispatch: '" + label + "' -> "
                     + cmd.getPlugin().getName() + ".onCommand = " + result);
             return result;
@@ -1018,6 +1025,102 @@ public final class BukkitKernel {
         public Set<String> registeredCommandLabels() {
             return Collections.unmodifiableSet(commands.keySet());
         }
+    }
+
+    // ================= SA-5.4：控制台全权限视图（console = OP；RCON 权限根修） =================
+
+    /**
+     * 控制台全权限视图（真实 Bukkit 语义：console = OP）。
+     *
+     * <p>ROOT-CAUSE（SA-4.9 / round_16 rcon.log 实证）：RCON 与控制台命令经
+     * {@link HostCommandBridge} 进入 {@link SimplePluginManager#dispatch} 时，发送者是宿主
+     * {@code CommandSourceStack} 的 {@code ConsoleSenderImpl} 包装，其
+     * {@code hasPermission(String)} 恒 false。于是 {@code PluginCommand.execute ->
+     * Command.testPermission} 在插件 onCommand <b>之前</b>判定失败，控制台只收到
+     * "I'm sorry, but you do not have permission to perform this command."——
+     * chunky/serverredirect 等 Bukkit 插件永远拿不到 (a) RCON 行为证据（cmd=DENIED）。</p>
+     *
+     * <p>真实 CraftBukkit：{@code CraftConsoleCommandSender.isOp() == true}，且
+     * {@code PermissibleBase.hasPermission} 在权限未显式设置时按
+     * {@code PermissionDefault.OP.getValue(isOp())} 求值 → 任意权限恒 true。本视图复刻该
+     * 短路：{@code hasPermission(String/Permission)} 与 {@code isOp()} 恒 true；消息输出、
+     * 名称与身份全部委托原始控制台发送者（RCON 响应链 / 宿主 latest.log 输出不变）。</p>
+     *
+     * <p>边界：仅 {@code instanceof ConsoleCommandSender} 的发送者会被本视图包装；玩家、
+     * 命令方块等其它发送者不经过本视图，权限表路径原样保留（玩家权限不放宽）。</p>
+     */
+    static final class OpConsoleSender implements ConsoleCommandSender {
+        private final ConsoleCommandSender delegate;
+        private final Server server;
+
+        OpConsoleSender(ConsoleCommandSender delegate, Server server) {
+            this.delegate = delegate;
+            this.server = server;
+        }
+
+        /** 原始控制台发送者（输出/身份委托目标）。 */
+        ConsoleCommandSender delegate() {
+            return delegate;
+        }
+
+        @Override
+        public void sendMessage(String message) {
+            delegate.sendMessage(message);
+        }
+
+        @Override
+        public void sendMessage(String[] messages) {
+            delegate.sendMessage(messages);
+        }
+
+        @Override
+        public String getName() {
+            return delegate.getName();
+        }
+
+        @Override
+        public boolean isOp() {
+            // 真实 Bukkit：控制台 isOp() == true（留痕后恒真——行为级语义，非桩字面）
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.isOp", "isOp()");
+            return true;
+        }
+
+        @Override
+        public boolean hasPermission(String permission) {
+            // 真实 Bukkit：console 权限按 PermissionDefault.OP 求值 → 恒 true
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.hasPermission",
+                    "hasPermission(String)");
+            return true;
+        }
+
+        @Override
+        public boolean hasPermission(Permission perm) {
+            // Permission 对象重载同语义（插件 onCommand 内二次校验同样放行）
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.hasPermission",
+                    "hasPermission(Permission)");
+            return true;
+        }
+
+        @Override
+        public Server getServer() {
+            return server != null ? server : delegate.getServer();
+        }
+
+        @Override
+        public String toString() {
+            return "OpConsoleSender(" + delegate + ")";
+        }
+    }
+
+    /**
+     * SA-5.4：控制台发送者 → 全权限视图（幂等：已是视图则原样返回；非控制台原样返回）。
+     * {@code Server.getConsoleSender()} 与 {@link SimplePluginManager#dispatch} 共用。
+     */
+    private org.bukkit.command.CommandSender withConsolePermissions(org.bukkit.command.CommandSender sender) {
+        if (sender instanceof ConsoleCommandSender && !(sender instanceof OpConsoleSender)) {
+            return new OpConsoleSender((ConsoleCommandSender) sender, this.server);
+        }
+        return sender;
     }
 
     // ================= SA-3.6：调度器 sync 任务 pending 标记门面 =================
