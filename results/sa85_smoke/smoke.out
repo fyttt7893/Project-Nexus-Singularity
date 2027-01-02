@@ -1,0 +1,641 @@
+[2027-01-02 11:15:40.971Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-02 11:15:40.972Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+== Material loaded from: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48
+PASS A1 all 17 EssentialsX-referenced Material methods resolve reflectively :: missing=0
+PASS A2 descriptors: isTransparent()Z, getId()I, getData()Ljava/lang/Class; :: boolean/int/class java.lang.Class
+PASS A3 getData generic return extends org.bukkit.material.MaterialData (real-Bukkit shape) :: java.lang.Class<? extends org.bukkit.material.MaterialData>
+PASS A4 39/40 EssentialsX Material fields resolve as static constants; MONSTER_EGG is a pre-flattening-only ref (real modern Bukkit also lacks it) with LEGACY_MONSTER_EGG present :: missing=0 legacyEgg=true
+PASS B1 isTransparent table: air/glass/leaves/fence/wall/pane/plant families true, solid + TINTED_GLASS + LEGACY_* false
+PASS B2 transparent set is non-trivial and bounded (100..900 of 2307) :: transparent=557
+PASS B3 no LEGACY_* constant is transparent :: ok
+PASS C1 getId returns real pre-flattening ids (WorldEdit legacy.json-derived table)
+PASS C2 getId returns -1 for materials without legacy id (post-1.13 + LEGACY_* constants) :: ok
+PASS C3 convertToMaterial-style first-hit by id: 20->GLASS, 1->STONE, 264->DIAMOND :: ok
+PASS D1 getData() on STONE returns null (ABSENT, no legacy MaterialData registry) :: ok
+PASS D2 MaterialData(Material,byte) ctor present (MaterialUtil.convertToMaterial dependency) :: ok
+PASS E1 ChatColor.MAGIC still present + getByChar('k')==MAGIC (SA-7.4 regression) :: ok
+[2027-01-02 11:15:41.204Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.Essentials defined eagerly in bay nexus-isolated [com.earth2me.essentials.Essentials$2, com.earth2me.essentials.Essentials$1]
+[2027-01-02 11:15:41.214Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.items.AbstractItemDb defined eagerly in bay nexus-isolated [com.earth2me.essentials.items.AbstractItemDb$1]
+[2027-01-02 11:15:41.223Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.<init> :: <init>()
+[2027-01-02 11:15:41.223Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/afk' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/antioch' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/anvil' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/back' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/backup' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/balance' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/balancetop' registered by plugin Essentials
+[2027-01-02 11:15:41.236Z] [INFO] [NexusLoader] BukkitKernel: command '/ban' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/banip' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/beezooka' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/book' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/bottom' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/break' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/broadcast' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/broadcastworld' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/bigtree' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/burn' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/cartographytable' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/clearinventory' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/clearinventoryconfirmtoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/condense' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/compass' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/createkit' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/customtext' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/delhome' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/deljail' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/delkit' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/delwarp' registered by plugin Essentials
+[2027-01-02 11:15:41.237Z] [INFO] [NexusLoader] BukkitKernel: command '/depth' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/disposal' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/eco' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/enchant' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/enderchest' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/essentials' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/exp' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/ext' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/feed' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/fly' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/fireball' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/firework' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/gamemode' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/gc' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/getpos' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/give' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/god' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/grindstone' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/hat' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/heal' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/help' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/helpop' registered by plugin Essentials
+[2027-01-02 11:15:41.238Z] [INFO] [NexusLoader] BukkitKernel: command '/home' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/ice' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/ignore' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/info' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/invsee' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/item' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/itemdb' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/itemlore' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/itemname' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/jails' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/jump' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kick' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kickall' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kill' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kit' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kitreset' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/kittycannon' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/lightning' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/list' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/loom' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/mail' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/me' registered by plugin Essentials
+[2027-01-02 11:15:41.239Z] [INFO] [NexusLoader] BukkitKernel: command '/more' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/motd' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/msg' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/msgtoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/mute' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/near' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/nick' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/nuke' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/tpoffline' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/pay' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/paytoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/payconfirmtoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/ping' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/playtime' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/potion' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/powertool' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/powertooltoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/ptime' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/pweather' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/r' registered by plugin Essentials
+[2027-01-02 11:15:41.240Z] [INFO] [NexusLoader] BukkitKernel: command '/rtoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/realname' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/recipe' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/remove' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/renamehome' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/repair' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/rest' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/rules' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/seen' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/sell' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/sethome' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/setjail' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/settpr' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/setwarp' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/setworth' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/showkit' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/editsign' registered by plugin Essentials
+[2027-01-02 11:15:41.241Z] [INFO] [NexusLoader] BukkitKernel: command '/skull' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/smithingtable' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/socialspy' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/spawner' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/spawnmob' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/speed' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/stonecutter' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/sudo' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/suicide' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tempban' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tempbanip' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/thunder' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/time' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/togglejail' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/top' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tp' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpa' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpaall' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpaccept' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpahere' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpall' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpauto' registered by plugin Essentials
+[2027-01-02 11:15:41.242Z] [INFO] [NexusLoader] BukkitKernel: command '/tpacancel' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tpdeny' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tphere' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tpo' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tpohere' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tppos' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tpr' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tptoggle' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/tree' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/unban' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/unbanip' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/unlimited' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/vanish' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/warp' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/warpinfo' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/weather' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/whois' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/workbench' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/world' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BukkitKernel: command '/worth' registered by plugin Essentials
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 11:15:41.243Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 11:15:41.245Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of net.ess3.nms.refl.ReflUtil defined eagerly in bay nexus-isolated [net.ess3.nms.refl.ReflUtil$1]
+[2027-01-02 11:15:41.283Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.PluginLogger.<init> :: <init>(org.bukkit.plugin.Plugin)
+[2027-01-02 11:15:41.294Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.I18n defined eagerly in bay nexus-isolated [com.earth2me.essentials.I18n$1]
+[2027-01-02 11:15:41.314Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.messaging.SimpleMessageRecipient defined eagerly in bay nexus-isolated [com.earth2me.essentials.messaging.SimpleMessageRecipient$1]
+[2027-01-02 11:15:41.352Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 11:15:41.401Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 11:15:41.401Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 11:15:41.444Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+SEVERE: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus.
+[2027-01-02 11:15:41.451Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Status determining class: net.minecraftforge.common.MinecraftForge
+[2027-01-02 11:15:41.454Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.EssentialsUpgrade defined eagerly in bay nexus-isolated [com.earth2me.essentials.EssentialsUpgrade$1]
+[2027-01-02 11:15:41.462Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.ObjectMapperFactoryImpl defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.ObjectMapperFactoryImpl$1]
+[2027-01-02 11:15:41.465Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 4 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.NamingSchemes defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.NamingSchemes$4, com.earth2me.essentials.libs.configurate.util.NamingSchemes$3, com.earth2me.essentials.libs.configurate.util.NamingSchemes$2, com.earth2me.essentials.libs.configurate.util.NamingSchemes$1]
+[2027-01-02 11:15:41.470Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.ObjectFieldDiscoverer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.ObjectFieldDiscoverer$1]
+[2027-01-02 11:15:41.472Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.RecordFieldDiscoverer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.RecordFieldDiscoverer$1]
+[2027-01-02 11:15:41.479Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.TypeSerializerCollection defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.TypeSerializerCollection$1]
+[2027-01-02 11:15:41.482Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.geantyref.TypeToken defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.geantyref.TypeToken$2, com.earth2me.essentials.libs.geantyref.TypeToken$1]
+[2027-01-02 11:15:41.482Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.EnumValueSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.EnumValueSerializer$1]
+[2027-01-02 11:15:41.485Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.geantyref.GenericTypeReflector defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.geantyref.GenericTypeReflector$2, com.earth2me.essentials.libs.geantyref.GenericTypeReflector$1]
+[2027-01-02 11:15:41.506Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.MapSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.MapSerializer$1]
+[2027-01-02 11:15:41.507Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.ListSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.ListSerializer$1]
+[2027-01-02 11:15:41.516Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.yaml.YamlConfigurationLoader defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.yaml.YamlConfigurationLoader$1]
+[2027-01-02 11:15:41.518Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.MapFactories defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.MapFactories$1]
+[2027-01-02 11:15:41.519Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$3, com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$2, com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$1]
+[2027-01-02 11:15:41.524Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.loader.CommentHandlers defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.loader.CommentHandlers$1]
+[2027-01-02 11:15:41.526Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.Yaml defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.Yaml$3, com.earth2me.essentials.libs.snakeyaml.Yaml$2, com.earth2me.essentials.libs.snakeyaml.Yaml$1]
+[2027-01-02 11:15:41.534Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.constructor.SafeConstructor defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.constructor.SafeConstructor$1]
+[2027-01-02 11:15:41.541Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper$2, com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper$1]
+[2027-01-02 11:15:41.549Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.representer.BaseRepresenter defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.representer.BaseRepresenter$1]
+[2027-01-02 11:15:41.573Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.resolver.Resolver defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.resolver.Resolver$1]
+[2027-01-02 11:15:41.575Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.parser.ParserImpl defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.parser.ParserImpl$1]
+[2027-01-02 11:15:41.582Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.comments.CommentEventsCollector defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.comments.CommentEventsCollector$1]
+[2027-01-02 11:15:41.623Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.ListConfigValue defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.ListConfigValue$1]
+[2027-01-02 11:15:41.625Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 11:15:41.643Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.RegisteredServiceProvider.<init> :: <init>(Essentials, com.earth2me.essentials.MailServiceImpl, Normal)
+[2027-01-02 11:15:41.643Z] [INFO] [NexusLoader] BukkitKernel: service net.essentialsx.api.v2.services.mail.MailService registered by Essentials
+[2027-01-02 11:15:41.678Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.RegisteredServiceProvider.<init> :: <init>(Essentials, com.earth2me.essentials.BalanceTopImpl, Normal)
+[2027-01-02 11:15:41.678Z] [INFO] [NexusLoader] BukkitKernel: service net.essentialsx.api.v2.services.BalanceTop registered by Essentials
+[2027-01-02 11:15:41.682Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Attempting to convert old kits in config.yml to new kits.yml
+[2027-01-02 11:15:41.683Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: No kits found to migrate.
+[2027-01-02 11:15:41.683Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Starting Essentials ban format conversion
+[2027-01-02 11:15:41.683Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Attempting to migrate ignore list to UUIDs
+[2027-01-02 11:15:41.684Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:41 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Attempting to migrate legacy userdata keys to Configurate
+[2027-01-02 11:15:41.709Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.Jails defined eagerly in bay nexus-isolated [com.earth2me.essentials.Jails$1]
+[2027-01-02 11:15:41.716Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getPluginManager :: ()Lorg/bukkit/plugin/PluginManager;
+[2027-01-02 11:15:41.718Z] [WARN] [NexusLoader] [BUKKIT] scheduler: sync runTaskLater #2 (plugin Essentials, delay=0 ticks) PENDING - no server tick loop detected on this host; executed on nexus-scheduler pool instead of the main thread (main-thread affinity not guaranteed)
+[2027-01-02 11:15:41.742Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getVersion :: ()Ljava/lang/String;
+[2027-01-02 11:15:41.746Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of net.minecraft.network.chat.FormattedText defined eagerly in bay nexus-isolated [net.minecraft.network.chat.FormattedText$2, net.minecraft.network.chat.FormattedText$3, net.minecraft.network.chat.FormattedText$1]
+[2027-01-02 11:15:41.774Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.server.MinecraftServer.getServer :: getServer()
+java.lang.NoSuchMethodException: no such method: net.minecraft.server.MinecraftServer.v()boolean/invokeVirtual
+	at java.base/java.lang.invoke.MemberName.makeAccessException(MemberName.java:915)
+	at java.base/java.lang.invoke.MemberName$Factory.resolveOrFail(MemberName.java:994)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.resolveOrFail(MethodHandles.java:3750)
+	at java.base/java.lang.invoke.MethodHandles$Lookup.findVirtual(MethodHandles.java:2767)
+	at nexus-isolated//net.ess3.nms.refl.providers.ReflServerStateProvider.<init>(ReflServerStateProvider.java:32)
+	at nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:396)
+	at org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56)
+	at nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:1047)
+	at nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:218)
+	at Smoke.load(Smoke.java:303)
+	at Smoke.main(Smoke.java:244)
+Caused by: java.lang.NoSuchMethodError: 'boolean net.minecraft.server.MinecraftServer.v()'
+	at java.base/java.lang.invoke.MethodHandleNatives.resolve(Native Method)
+	at java.base/java.lang.invoke.MemberName$Factory.resolve(MemberName.java:962)
+	at java.base/java.lang.invoke.MemberName$Factory.resolveOrFail(MemberName.java:991)
+	... 9 more
+java.lang.NullPointerException: Cannot invoke "java.lang.reflect.Method.setAccessible(boolean)" because "buildCommandMethod" is null
+	at nexus-isolated//net.ess3.nms.refl.providers.ReflFormattedCommandAliasProvider.<init>(ReflFormattedCommandAliasProvider.java:39)
+	at nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:420)
+	at org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56)
+	at nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:1047)
+	at nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:218)
+	at Smoke.load(Smoke.java:303)
+	at Smoke.main(Smoke.java:244)
+[2027-01-02 11:15:41.796Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 11:15:41.989Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ALLAY
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): AREA_EFFECT_CLOUD
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ARMADILLO
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ARMOR_STAND
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ARROW
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): AXOLOTL
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BAT
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BEE
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BLAZE
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BLOCK_DISPLAY
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BOGGED
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BREEZE
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BREEZE_WIND_CHARGE
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CAMEL
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CAMEL_HUSK
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CAT
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CAVE_SPIDER
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CHEST_MINECART
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CHICKEN
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): COD
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): COMMAND_BLOCK_MINECART
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): COPPER_GOLEM
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): COW
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CREAKING
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CREEPER
+[2027-01-02 11:15:41.990Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CUSHION
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): DOLPHIN
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): DONKEY
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): DRAGON_FIREBALL
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): DROWNED
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EGG
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ELDER_GUARDIAN
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDERMAN
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDERMITE
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDER_DRAGON
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDER_PEARL
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): END_CRYSTAL
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EVOKER
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EXPERIENCE_BOTTLE
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EXPERIENCE_ORB
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FALLING_BLOCK
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FIREBALL
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FIREWORK
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FIREWORK_ROCKET
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FISHING_HOOK
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FOX
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FROG
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): FURNACE_MINECART
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GHAST
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GIANT
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GLOW_ITEM_FRAME
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GLOW_SQUID
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GOAT
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): GUARDIAN
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): HAPPY_GHAST
+[2027-01-02 11:15:41.991Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): HOGLIN
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): HOPPER_MINECART
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): HORSE
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): HUSK
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ILLUSIONER
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): INTERACTION
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): IRON_GOLEM
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ITEM
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ITEM_DISPLAY
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ITEM_FRAME
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LINGERING_POTION
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LLAMA
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LLAMA_SPIT
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MAGMA_CUBE
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MANNEQUIN
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MINECART
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MOOSHROOM
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MULE
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): NAUTILUS
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): OAK_BOAT
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): OCELOT
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PAINTING
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PANDA
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PARCHED
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PARROT
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PHANTOM
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PIG
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PIGLIN
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PIGLIN_BRUTE
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PILLAGER
+[2027-01-02 11:15:41.992Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PLAYER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): POLAR_BEAR
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): PUFFERFISH
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): RABBIT
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): RAVAGER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SALMON
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SHEEP
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SHULKER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SHULKER_BULLET
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SILVERFISH
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SKELETON
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SKELETON_HORSE
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SLIME
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SMALL_FIREBALL
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SNIFFER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SNOWBALL
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SNOW_GOLEM
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SPAWNER_MINECART
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SPECTRAL_ARROW
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SPIDER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SPLASH_POTION
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SQUID
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): STRAY
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): STRIDER
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SULFUR_CUBE
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TADPOLE
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TEXT_DISPLAY
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): THROWN_EXP_BOTTLE
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TNT
+[2027-01-02 11:15:41.993Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TNT_MINECART
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TRADER_LLAMA
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TRIDENT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TROPICAL_FISH
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): TURTLE
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): UNKNOWN
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BIRCH_BOAT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BIRCH_CHEST_BOAT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): BOAT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): CHEST_BOAT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDER_CRYSTAL
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ENDER_SIGNAL
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EYE_OF_ENDER
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): EVOKER_FANGS
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LAVA
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LEASH_KNOT
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): LIGHTNING
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): MARKER
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): OMINOUS_ITEM_SPAWNER
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): POTION
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): SNOWMAN
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): VEX
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): VILLAGER
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): VINDICATOR
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WANDERING_TRADER
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WARDEN
+[2027-01-02 11:15:41.994Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WIND_CHARGE
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WITCH
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WITHER
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WITHER_SKELETON
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WITHER_SKULL
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): WOLF
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOGLIN
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOMBIE
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOMBIE_HORSE
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOMBIE_NAUTILUS
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOMBIE_VILLAGER
+[2027-01-02 11:15:41.995Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.entity.EntityType.toString :: toString(): ZOMBIFIED_PIGLIN
+[2027-01-02 11:15:41.999Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.000Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.000Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.000Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.005Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.005Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.005Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.005Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.006Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.006Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.006Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.006Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.008Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.009Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.010Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.011Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.012Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.012Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.012Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.013Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.013Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.013Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.013Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.013Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.014Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.015Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.016Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.017Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.017Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.017Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.017Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.018Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.018Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.018Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.018Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.019Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.019Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.019Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.019Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.020Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.020Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.020Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.020Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.021Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.021Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.021Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.021Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.021Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.022Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.023Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.023Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.023Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.023Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.025Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.027Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.030Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.031Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.032Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.033Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.036Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.036Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.036Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.036Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.potion.PotionData.<init> :: <init>()
+[2027-01-02 11:15:42.039Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:42 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Loaded 39094 items from items.json.
+[2027-01-02 11:15:42.079Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.isItem :: isItem(): BLUE_DYE
+[2027-01-02 11:15:42.081Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.<init> :: <init>(org.bukkit.Material)
+[2027-01-02 11:15:42.082Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.getMaxStackSize :: getMaxStackSize(): BLUE_DYE
+[2027-01-02 11:15:42.084Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setAmount :: setAmount(int)
+[2027-01-02 11:15:42.085Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.getItemMeta :: getItemMeta()
+[2027-01-02 11:15:42.088Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemFactory.createMetaFor :: createMetaFor(org.bukkit.Material)
+[2027-01-02 11:15:42.089Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setItemMeta :: setItemMeta(org.bukkit.inventory.meta.ItemMeta)
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.isItem :: isItem(): SAND
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.<init> :: <init>(org.bukkit.Material)
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.getMaxStackSize :: getMaxStackSize(): SAND
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setAmount :: setAmount(int)
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.getItemMeta :: getItemMeta()
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemFactory.createMetaFor :: createMetaFor(org.bukkit.Material)
+[2027-01-02 11:15:42.092Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setItemMeta :: setItemMeta(org.bukkit.inventory.meta.ItemMeta)
+[2027-01-02 11:15:42.099Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.isItem :: isItem(): COOKED_PORKCHOP
+[2027-01-02 11:15:42.099Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.<init> :: <init>(org.bukkit.Material)
+[2027-01-02 11:15:42.099Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Material.getMaxStackSize :: getMaxStackSize(): COOKED_PORKCHOP
+[2027-01-02 11:15:42.100Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setAmount :: setAmount(int)
+[2027-01-02 11:15:42.100Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.getItemMeta :: getItemMeta()
+[2027-01-02 11:15:42.100Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemFactory.createMetaFor :: createMetaFor(org.bukkit.Material)
+[2027-01-02 11:15:42.100Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.inventory.ItemStack.setItemMeta :: setItemMeta(org.bukkit.inventory.meta.ItemMeta)
+[2027-01-02 11:15:42.100Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 11:15:42 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Using locale en_US
+Jan 02, 2027 11:15:42 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+SEVERE: java.lang.NoSuchMethodError: 'org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String)'
+java.lang.NoSuchMethodError: 'org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String)'
+	at nexus-isolated//com.earth2me.essentials.Essentials.reload(Essentials.java:615)
+	at nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:457)
+	at org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56)
+	at nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:1047)
+	at nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:218)
+	at Smoke.load(Smoke.java:303)
+	at Smoke.main(Smoke.java:244)
+[2027-01-02 11:15:42.113Z] [INFO] [NexusLoader] BukkitKernel: 1 @EventHandler methods registered from com.earth2me.essentials.Essentials$1 (plugin Essentials)
+Jan 02, 2027 11:15:42 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+SEVERE: There's a good chance you're reloading your server right now. If that's the case, why do you hate yourself? Expect no support from the EssentialsX team when using /reload.
+[2027-01-02 11:15:42.116Z] [INFO] [NexusLoader] [BUKKIT] stage=CLEANUP plugin=Essentials :: 151 command(s) unregistered after failed load
+[2027-01-02 11:15:42.116Z] [WARN] [NexusLoader] [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null | nexus-isolated//com.earth2me.essentials.Essentials.onDisable(Essentials.java:565) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//com.earth2me.essentials.Essentials.handleCrash(Essentials.java:1081) | nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:495) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus. ; java.lang.NoSuchMethodError: `org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String)` ; There`s a good chance you`re reloading your server right now. If that`s the case, why do you hate yourself? Expect no support from the EssentialsX team when using /reload.)
+[2027-01-02 11:15:42.117Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+SMOKE-LOAD Essentials -> plugin=false stage=ON_ENABLE
+== Essentials chain diagnostic =
+[BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null | nexus-isolated//com.earth2me.essentials.Essentials.onDisable(Essentials.java:565) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//com.earth2me.essentials.Essentials.handleCrash(Essentials.java:1081) | nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:495) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus. ; java.lang.NoSuchMethodError: `org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String)` ; There`s a good chance you`re reloading your server right now. If that`s the case, why do you hate yourself? Expect no support from the EssentialsX team when using /reload.)
+PASS F1 Material.isTransparent NoSuchMethodError gone (LocationUtil.<clinit> passes) :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null | nexus-isolated//com.earth2me.essentials.Essentials.onDisa...
+PASS F1b no Material.getData / Material.getId NoSuchMethodError in chain :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null | nexus-isolated//com.earth2me.essentials.Essentials.onDisa...
+PASS F2 prior layers hold: no ChatColor MAGIC/getByChar errors, no version-format IAE, no CraftServer CNFE :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null | nexus-isolated//com.earth2me.essentials.Essentials.onDisa...
+PASS F3 stage recorded (ON_ENABLE or later) and plugin name resolved from own jar :: stage=ON_ENABLE
+INFO F4 Essentials load result: plugin=false stage=ON_ENABLE
+NEXT-GAP head: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "com.earth2me.essentials.Backup.setPendingShutdown(boolean)" because the return value of "com.earth2me.essentials.Essentials.getBackup()" is null
+NEXT-GAP candidate: java.lang.NoSuchMethodError: `org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String
+PASS F5 next gap surfaced (diagnostic carries a non-secondary exception, or plugin fully loaded) :: [java.lang.NoSuchMethodError: `org.bukkit.command.Command org.bukkit.command.Command.setDescription(java.lang.String]
+== SMOKE SUMMARY: PASS=18 FAIL=0 ==
+SA85-SMOKE: ALL PASS

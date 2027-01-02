@@ -17,6 +17,14 @@
 //   - Holder 返回面（getHolder×3/getAny/createIntrusiveHolder/wrapAsHolder/holders/getOrCreateTag/
 //     register 返回的 Holder$Reference）保持空语义：Holder$Reference 存根无可构造路径
 //     （createStandAlone 恒 null，属 Holder 领地），不在本领地伪造。
+//
+// v9.7 R8-2（SA-8.2，Round 8）补嵌套类 DefaultedMappedRegistry<T>（真实 1.21.1 顶层类
+//   net.minecraft.core.DefaultedMappedRegistry -> jg：`extends ju<T> implements jh<T>`，ctor (String, ResourceKey,
+//   Lifecycle, boolean)，字段 defaultKey）。存根树无该顶层类，BuiltInRegistries 的 DefaultedRegistry 型字段
+//   （BLOCK/ITEM/FLUID… 共 10+1 个）需要「既是 MappedRegistry 值面又实现 DefaultedRegistry」的实例，
+//   否则 mojmap 字段与 1.20.1 SRG 别名字段（DefaultedRegistry 型）无法共享同一实例。
+//   编译约束：superclass 链以 raw Registry 继承，`implements DefaultedRegistry<T>` 被 javac 拒绝
+//   （"Registry cannot be inherited with different arguments: <T> and <>"，R8-2 实测）→ 以 raw 接口实现。
 package net.minecraft.core;
 
 import com.mojang.serialization.Lifecycle;
@@ -44,10 +52,10 @@ public class MappedRegistry<T> extends net.minecraft.core.WritableRegistry {
     /** 真实语义：注册表生命周期（registryLifecycle() 返回值）。 */
     private final Lifecycle registryLifecycle;
 
-    // 值面存储（真实 ju 字段 byLocation/byKey/byValue/byId 的存根等价物）
+    // 值面存储（真实 ju 字段 byLocation/byKey/byValue/byId 的存根等价物；byValue 为 protected 供嵌套 DefaultedMappedRegistry.containsValue 复用）
     private final Map<net.minecraft.resources.ResourceLocation, T> byLocation = new LinkedHashMap<>();
     private final Map<net.minecraft.resources.ResourceKey<T>, T> byKey = new LinkedHashMap<>();
-    private final Map<T, net.minecraft.resources.ResourceKey<T>> byValue = new IdentityHashMap<>();
+    protected final Map<T, net.minecraft.resources.ResourceKey<T>> byValue = new IdentityHashMap<>();
     private final List<T> byId = new ArrayList<>();
     private final Map<net.minecraft.resources.ResourceKey<T>, RegistrationInfo> registrationInfos = new LinkedHashMap<>();
 
@@ -239,5 +247,48 @@ public class MappedRegistry<T> extends net.minecraft.core.WritableRegistry {
     @Override
     public Registry m_203521_() {
         return this.freeze();
+    }
+
+    /**
+     * SA-8.2（Round 8）：真实 1.21.1 `DefaultedMappedRegistry<T> extends MappedRegistry<T> implements DefaultedRegistry<T>`
+     * （mappings `net.minecraft.core.DefaultedMappedRegistry -> jg`；javap jg：ctor (String, ResourceKey, Lifecycle,
+     * boolean)，defaultKey 字段）。BuiltInRegistries 的 DefaultedRegistry 型字段（以及 1.20.1 SRG 别名中
+     * DefaultedRegistry 型的 POTION f_256980_）用它实例化——值面沿用 MappedRegistry 真实存储，
+     * DefaultedRegistry 接口的 byId/getDefaultKey/containsValue 按真实语义覆写（接口 default 的 null/false 语义不再遮蔽）。
+     * implements 写 raw DefaultedRegistry：WritableRegistry 已 raw 继承 Registry，泛型双重继承被 javac 拒绝（见类头注释）。
+     */
+    public static class DefaultedMappedRegistry<T> extends MappedRegistry<T> implements DefaultedRegistry {
+
+        /** 真实 jg.b：默认键（如 minecraft:air / minecraft:empty）。 */
+        private final net.minecraft.resources.ResourceLocation defaultKey;
+
+        public DefaultedMappedRegistry(String defaultKey,
+                net.minecraft.resources.ResourceKey<? extends Registry<T>> key, Lifecycle lifecycle,
+                boolean intrusiveHolders) {
+            super(key, lifecycle, intrusiveHolders);
+            BehaviorProbe.record("net.minecraft.core.DefaultedMappedRegistry.<init>",
+                    "<init>(java.lang.String,net.minecraft.resources.ResourceKey,com.mojang.serialization.Lifecycle,boolean)");
+            this.defaultKey = defaultKey == null ? null
+                    : net.minecraft.resources.ResourceLocation.withDefaultNamespace(defaultKey);
+        }
+
+        /** 真实 jg.b()：getDefaultKey()。 */
+        @Override
+        public net.minecraft.resources.ResourceLocation getDefaultKey() {
+            BehaviorProbe.record("net.minecraft.core.DefaultedMappedRegistry.getDefaultKey", "getDefaultKey()");
+            return this.defaultKey;
+        }
+
+        /** 真实 jg.a(int)：byId 由 MappedRegistry 值面承载（显式覆写，避免接口 default 的 null 语义遮蔽）。 */
+        @Override
+        public T byId(int id) {
+            return super.byId(id);
+        }
+
+        /** 真实语义：containsValue = 已登记值。 */
+        @Override
+        public boolean containsValue(Object value) {
+            return this.byValue.containsKey(value);
+        }
     }
 }

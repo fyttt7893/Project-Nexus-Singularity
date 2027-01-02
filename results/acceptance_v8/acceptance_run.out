@@ -1,279 +1,280 @@
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-[NexusLoader] bootstrap hooks search appended: 6 entries (nexus-hooks-boot3071869464259906745.jar) — bundler-host capture channel armed
-[2027-01-02 07:37:04.871Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
-[2027-01-02 07:37:04.874Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
-[2027-01-02 07:37:04.874Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
-[2027-01-02 07:37:04.874Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
-[2027-01-02 07:37:04.874Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
-[2027-01-02 07:37:04.875Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
-[2027-01-02 07:37:04.875Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
-[2027-01-02 07:37:04.875Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/versions/1.16.5（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.16.5, 1.18.2, 1.20.4, 1.21.1, 24w06a] 按字典序取首）
-[2027-01-02 07:37:04.875Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
-[2027-01-02 07:37:04.875Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
-[2027-01-02 07:37:04.876Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-02 07:37:04.876Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
-[2027-01-02 07:37:04.887Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 cacheHits=0 nestBridges=0/0 highestIncoming=none
-[2027-01-02 07:37:04.891Z] [WARN] [NexusLoader] F12-GLFW-DEGRADE currentWindow: host carries no GLFW; window op runs with headless semantics (loop stays alive)
-[2027-01-02 07:37:04.896Z] [INFO] [NexusLoader] [F12] GL-PROBE no display/GL context (awtHeadless=true gl11=false glfw=false window=-1) -> degraded-available result (no GL calls issued, nothing blocks)
-[2027-01-02 07:37:04.899Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
-[2027-01-02 07:37:04.903Z] [INFO] [NexusLoader] [F12] GL-PROBE degradedAvailable=true headless=true context=false softwareRenderer=false vbo=skipped version=unknown renderer=unknown vendor=unknown
-[2027-01-02 07:37:04.903Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
-[2027-01-02 07:37:04.903Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
-[2027-01-02 07:37:04.946Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 69 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
-[2027-01-02 07:37:04.973Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
-[2027-01-02 07:37:04.973Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
-[2027-01-02 07:37:04.974Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
-[2027-01-02 07:37:04.974Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
-[2027-01-02 07:37:04.975Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: api-face
-[2027-01-02 07:37:04.976Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: configspec-configure
-[2027-01-02 07:37:04.976Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: forge-lazy-of
-[2027-01-02 07:37:04.981Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
-[2027-01-02 07:37:04.981Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-02 07:37:04.981Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
-[2027-01-02 07:37:04.989Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
-[2027-01-02 07:37:04.991Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
-[2027-01-02 07:37:05.002Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
-[2027-01-02 07:37:05.002Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
-[2027-01-02 07:37:05.003Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
-[2027-01-02 07:37:05.116Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[2027-01-02 07:37:05.120Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
-[2027-01-02 07:37:05.120Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
-[2027-01-02 07:37:05.140Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
-[2027-01-02 07:37:05.191Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[07:37:05] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
-[2027-01-02 07:37:05.200Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-02 07:37:05.200Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-02 07:37:05.207Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[2027-01-02 07:37:05.207Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[07:37:05] [mixin/DEBUG] Initialising Mixin Platform Manager
-[07:37:05] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[07:37:05] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[07:37:05] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[07:37:05] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[07:37:05] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
-[07:37:05] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
-[07:37:05] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
-[2027-01-02 07:37:05.211Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
-[2027-01-02 07:37:05.211Z] [INFO] [NexusLoader] mixin.env.remapRefMap pinned to true (V9.7 IRemapper target-remap path)
-[2027-01-02 07:37:05.220Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false)
+[NexusLoader] bootstrap hooks search appended: 6 entries (nexus-hooks-boot2489133511590520707.jar) — bundler-host capture channel armed
+[2027-01-02 10:53:16.134Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L4)
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 未命中（无 --gameVersion/-Dnexus.baseGameVersion 证据：server.jar nogui）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 server.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 1 个条目）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 未命中（8 对探针无外来类；自身垫片已剔除: GlStateManager, CommandDispatcher；宿主可能为混淆环境或无 MC 类）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 命中 /home/z/my-project/nexus-main/server/versions/1.18.2（子目录内无同名 jar/version.json 佐证，仅目录名；候选 [1.18.2, 1.20.4, 1.21.1, 24w06a] 按字典序取首）
+[2027-01-02 10:53:16.138Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 7 个 jar 无版本特征）
+[2027-01-02 10:53:16.139Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L4
+[2027-01-02 10:53:16.139Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-02 10:53:16.140Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui
+[2027-01-02 10:53:16.172Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 cacheHits=0 nestBridges=0/0 highestIncoming=none
+[2027-01-02 10:53:16.179Z] [WARN] [NexusLoader] F12-GLFW-DEGRADE currentWindow: host carries no GLFW; window op runs with headless semantics (loop stays alive)
+[2027-01-02 10:53:16.184Z] [INFO] [NexusLoader] [F12] GL-PROBE no display/GL context (awtHeadless=true gl11=false glfw=false window=-1) -> degraded-available result (no GL calls issued, nothing blocks)
+[2027-01-02 10:53:16.187Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
+[2027-01-02 10:53:16.191Z] [INFO] [NexusLoader] [F12] GL-PROBE degradedAvailable=true headless=true context=false softwareRenderer=false vbo=skipped version=unknown renderer=unknown vendor=unknown
+[2027-01-02 10:53:16.191Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
+[2027-01-02 10:53:16.191Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
+[2027-01-02 10:53:16.233Z] [RESULT] [NexusLoader] CONFLICT-PERSISTENCE: 69 persisted decisions loaded from /home/z/my-project/nexus-main/config/nexus-conflicts.json (will auto-apply)
+[2027-01-02 10:53:16.238Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 10:53:16.238Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 10:53:16.239Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 10:53:16.239Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 10:53:16.241Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: api-face
+[2027-01-02 10:53:16.241Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: configspec-configure
+[2027-01-02 10:53:16.241Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: forge-lazy-of
+[2027-01-02 10:53:16.242Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: modconfigspec-definelist
+[2027-01-02 10:53:16.242Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: deferredregister-componenttype
+[2027-01-02 10:53:16.247Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 10:53:16.247Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 10:53:16.247Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 10:53:16.277Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2027-01-02 10:53:16.279Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2027-01-02 10:53:16.294Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
+[2027-01-02 10:53:16.294Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
+[2027-01-02 10:53:16.295Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-02 10:53:16.381Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-02 10:53:16.384Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-02 10:53:16.385Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-02 10:53:16.407Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-02 10:53:16.479Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[10:53:16] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/lib/sponge-mixin.jar Service=Nexus Env=SERVER
+[2027-01-02 10:53:16.501Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 10:53:16.503Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 10:53:16.517Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-02 10:53:16.517Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[10:53:16] [mixin/DEBUG] Initialising Mixin Platform Manager
+[10:53:16] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[10:53:16] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[10:53:16] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[10:53:16] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[10:53:16] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[10:53:16] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[10:53:16] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[2027-01-02 10:53:16.524Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-02 10:53:16.524Z] [INFO] [NexusLoader] mixin.env.remapRefMap pinned to true (V9.7 IRemapper target-remap path)
+[2027-01-02 10:53:16.527Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false)
 [NexusLoader] TitleScreen trampoline kernel loader armed (nexus-kernel)
-[2027-01-02 07:37:05.224Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-02 07:37:05.315Z] [WARN] [NexusLoader] no TitleScreen target visible on this host (version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false) — title shards NOT registered (no target-resolution surface, PREPARE poisoning impossible)
-[2027-01-02 07:37:05.316Z] [INFO] [NexusLoader] server shard registered: nexus-server-obf.mixins.json (side=SERVER, obf DedicatedServer target=pending (bundler host, late visibility))
-[2027-01-02 07:37:05.316Z] [INFO] [NexusLoader] presence mixins SKIPPED (obfuscated host=1.21.1 — versioned capture shard (nexus-server-obf) active)
-[2027-01-02 07:37:05.316Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
-[2027-01-02 07:37:05.317Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-02 07:37:05.317Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-02 07:37:05.317Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-02 07:37:05.317Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2027-01-02 07:37:05.317Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-server-obf.mixins.json, nexus.mixins.json])
-[2027-01-02 07:37:05.318Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
-[07:37:05] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
-[07:37:05] [mixin/DEBUG] Selecting config nexus.mixins.json
-[07:37:05] [mixin/DEBUG] Selecting config nexus-server-obf.mixins.json
-[2027-01-02 07:37:05.446Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.server.dedicated; host-visibility-gated F3 GUI mixins)
-[07:37:05] [mixin/DEBUG] Remapping refMap nexus-title-mojmap.refmap.json using remapper chain
-[07:37:05] [mixin/DEBUG] Preparing nexus.mixins.json (1)
-[2027-01-02 07:37:05.469Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.470Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[07:37:05] [mixin/DEBUG] Preparing nexus-server-obf.mixins.json (5)
-[2027-01-02 07:37:05.473Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.473Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-02 07:37:05.475Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_16_5 target=zg -> skip
-[2027-01-02 07:37:05.475Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.476Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-02 07:37:05.477Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_18_2 target=acx -> skip
-[2027-01-02 07:37:05.478Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.478Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-02 07:37:05.479Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_20_4 target=ama -> skip
-[2027-01-02 07:37:05.480Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.480Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-02 07:37:05.618Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 target=apn -> APPLY
-[2027-01-02 07:37:05.618Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-02 07:37:05.619Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-02 07:37:05.620Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V24W06A target=aoc -> skip
-[2027-01-02 07:37:05.641Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
-[07:37:05] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
-[07:37:05] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
-[07:37:05] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
-[07:37:05] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
-[07:37:05] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
-[07:37:05] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
-[07:37:05] [mixin/DEBUG] Prepared 2 mixins in 0.356 sec (178.0ms avg) (0ms load, 0ms transform, 0ms plugin)
-[2027-01-02 07:37:05.682Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[07:37:05] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[07:37:05] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[07:37:05] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2027-01-02 07:37:05.720Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
-[2027-01-02 07:37:05.722Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
-[2027-01-02 07:37:05.724Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[07:37:05] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
-[07:37:05] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[07:37:05] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[2027-01-02 07:37:05.725Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
-[2027-01-02 07:37:05.726Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
-[2027-01-02 07:37:05.726Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2027-01-02 07:37:05.727Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
-[2027-01-02 07:37:05.727Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
-[2027-01-02 07:37:05.727Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
-[2027-01-02 07:37:06.232Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
-[2027-01-02 07:37:06.241Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
-[2027-01-02 07:37:06.242Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
-[2027-01-02 07:37:06.274Z] [INFO] [NexusLoader] [ECOSYS] fixture-dropin.jar -> unknown [VERIFIED] branch=none via no ecosystem fingerprint matched | probed=[plugin.yml, paper-plugin.yml, fml.mod.json, fabric.mod.json, quilt.mod.json, META-INF/neoforge.mods.toml, META-INF/mods.toml, litemod.json, riftmod.json, meddle.json, .meddle, mcmod.info, fishmodmod.json, pack.mcmeta, version.plist] + .litemod/.fmm extension, net/xiaoyu233/fml/, net/rift/, meddle/, cpw/mods/fml/, net/minecraftforge/fml/ class entries, MANIFEST.MF TweakClass/TransformerClass
-[2027-01-02 07:37:06.276Z] [INFO] [NexusLoader] SCAN fixture-dropin.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=2 mcrefs=0
-[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=1995265320, hooksCopy=1782580546)
-[2027-01-02 07:37:06.281Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): sodium :: sodium.mixins.json
-[2027-01-02 07:37:06.281Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): sodium :: sodium.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.283Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): carpet :: carpet.mixins.json
-[2027-01-02 07:37:06.283Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): carpet :: carpet.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.284Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): lithium :: lithium.mixins.json
-[2027-01-02 07:37:06.284Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): lithium :: lithium.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.284Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): memoryleakfix :: memoryleakfix.mixins.json
-[2027-01-02 07:37:06.284Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): memoryleakfix :: memoryleakfix.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.285Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): starlight :: starlight.mixins.json
-[2027-01-02 07:37:06.285Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): starlight :: starlight.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.286Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): krypton :: krypton.mixins.json
-[2027-01-02 07:37:06.286Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): krypton :: krypton.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.287Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): entityculling :: entityculling.mixins.json
-[2027-01-02 07:37:06.287Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): entityculling :: entityculling.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.287Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): ferritecore :: ferritecore.blockstatecache.mixin.json
-[2027-01-02 07:37:06.287Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): ferritecore :: ferritecore.blockstatecache.mixin.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.288Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): create :: create.mixins.json
-[2027-01-02 07:37:06.288Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): create :: create.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.289Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): supplementaries :: supplementaries-common.mixins.json
-[2027-01-02 07:37:06.289Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): supplementaries :: supplementaries-common.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.289Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): balm :: balm.mixins.json
-[2027-01-02 07:37:06.289Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): balm :: balm.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.290Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): jade :: jade.mixins.json
-[2027-01-02 07:37:06.290Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): jade :: jade.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.290Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): waystones :: waystones.mixins.json
-[2027-01-02 07:37:06.290Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): waystones :: waystones.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.291Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): fixture-mixina :: mixina.mixins.json
-[2027-01-02 07:37:06.291Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): fixture-mixina :: mixina.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.292Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): alternate-current :: alternate-current.mixins.json
-[2027-01-02 07:37:06.292Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): alternate-current :: alternate-current.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
-[2027-01-02 07:37:06.295Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium (persisted)
-[2027-01-02 07:37:06.295Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.296Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix (persisted)
-[2027-01-02 07:37:06.296Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.296Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium (persisted)
-[2027-01-02 07:37:06.296Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.297Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix (persisted)
-[2027-01-02 07:37:06.297Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.297Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling (persisted)
-[2027-01-02 07:37:06.297Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.298Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium (persisted)
-[2027-01-02 07:37:06.298Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.298Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight (persisted)
-[2027-01-02 07:37:06.299Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.299Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium (persisted)
-[2027-01-02 07:37:06.299Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.300Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium (persisted)
-[2027-01-02 07:37:06.300Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.300Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium (persisted)
-[2027-01-02 07:37:06.301Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.301Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium (persisted)
-[2027-01-02 07:37:06.301Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.301Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium (persisted)
-[2027-01-02 07:37:06.302Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.302Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium (persisted)
-[2027-01-02 07:37:06.302Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.302Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium (persisted)
-[2027-01-02 07:37:06.302Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.303Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight (persisted)
-[2027-01-02 07:37:06.303Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.303Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight (persisted)
-[2027-01-02 07:37:06.303Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.304Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium (persisted)
-[2027-01-02 07:37:06.304Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.304Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium (persisted)
-[2027-01-02 07:37:06.304Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.305Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium (persisted)
-[2027-01-02 07:37:06.305Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.305Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium (persisted)
-[2027-01-02 07:37:06.305Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.305Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium (persisted)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight (persisted)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight (persisted)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton (persisted)
-[2027-01-02 07:37:06.306Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium (persisted)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium (persisted)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium (persisted)
-[2027-01-02 07:37:06.307Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.308Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight (persisted)
-[2027-01-02 07:37:06.308Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.308Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium (persisted)
-[2027-01-02 07:37:06.308Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.308Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix (persisted)
-[2027-01-02 07:37:06.309Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.309Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium (persisted)
-[2027-01-02 07:37:06.309Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.309Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight (persisted)
-[2027-01-02 07:37:06.309Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.310Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium (persisted)
-[2027-01-02 07:37:06.310Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.310Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium (persisted)
-[2027-01-02 07:37:06.310Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.310Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium (persisted)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight (persisted)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight (persisted)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium (persisted)
-[2027-01-02 07:37:06.311Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.312Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium (persisted)
-[2027-01-02 07:37:06.312Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.316Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling (persisted)
-[2027-01-02 07:37:06.316Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.316Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium (persisted)
-[2027-01-02 07:37:06.316Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries (persisted)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries (persisted)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries (persisted)
-[2027-01-02 07:37:06.317Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries (persisted)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create (persisted)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones (persisted)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixina,fixture-mixinb (persisted)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixina,fixture-mixinb (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.318Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries (persisted)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones (persisted)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries (persisted)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries (persisted)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create (persisted)
-[2027-01-02 07:37:06.319Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.320Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries (persisted)
-[2027-01-02 07:37:06.320Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries (all parties absent from current scan; removed by fingerprint)
-[2027-01-02 07:37:06.320Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
-[2027-01-02 07:37:06.325Z] [RESULT] [NexusLoader] DROPIN-DETECTED: fixture-dropin.jar (no metadata, 1 net/minecraft replacement classes) -> SANDBOX (vanilla classes redirected to host, additive classes isolated
-[2027-01-02 07:37:06.325Z] [INFO] [NexusLoader] DROPIN-PATCH-INTENT (not applied, host integrity preserved): [net/minecraft/server/MinecraftServer]
-[2027-01-02 07:37:06.335Z] [INFO] [NexusLoader] [DROPIN] URL-ORDER: bay 子优先序已构造，modJar 在首位，extras=1 个（file:/home/z/my-project/nexus-main/nexus-quarantine/fixture-dropin.jar 先于 file:/home/z/my-project/nexus-main/dist/lib/nexus-api.jar ...）
-Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
-[2027-01-02 07:37:06.373Z] [INFO] [NexusLoader] BehaviorProbe: nexus.translate.TranslationEngine.TranslationSession.recordRemap :: recordRemap(String)
-[2027-01-02 07:37:06.374Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
-[2027-01-02 07:37:06.381Z] [RESULT] [NexusLoader] SANDBOX-REDIRECT: net.minecraft.world.level.material.Material (engine shim defineGenerated refused; host original preserved)
-[2027-01-02 07:37:06.381Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to fixture-dropin.jar (legacy API surface + adapters pre-defined)
-[2027-01-02 07:37:06.384Z] [RESULT] [NexusLoader] [ENTRYPOINT] side=server-dedicated file=fixture-dropin.jar selected=[] skipped=[] reason=eco=unknown (unknown/legacy: entrypoints + bytecode legacy scan); env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui; server key selected; client key gated off on server-dedicated
-[2027-01-02 07:37:06.384Z] [INFO] [NexusLoader] [DROPIN] UNLOAD: 舱 nexus-probe-fixture-dropin.jar 无证据台账（零替换类证据）
-[2027-01-02 07:37:06.396Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-dropin.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]
-[2027-01-02 07:37:06.413Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json (1/1 judged, 3 writes, 0 failed)
-[2027-01-02 07:37:06.414Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=1 host=0 loaded=0 probed=0 recognized=1 timeout=0 unreadable=0
+[2027-01-02 10:53:16.530Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 10:53:16.597Z] [WARN] [NexusLoader] no TitleScreen target visible on this host (version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false) — title shards NOT registered (no target-resolution surface, PREPARE poisoning impossible)
+[2027-01-02 10:53:16.599Z] [INFO] [NexusLoader] server shard registered: nexus-server-obf.mixins.json (side=SERVER, obf DedicatedServer target=pending (bundler host, late visibility))
+[2027-01-02 10:53:16.599Z] [INFO] [NexusLoader] presence mixins SKIPPED (obfuscated host=1.21.1 — versioned capture shard (nexus-server-obf) active)
+[2027-01-02 10:53:16.599Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=SERVER, obfTitle=none, obfDedicated=none, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
+[2027-01-02 10:53:16.600Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 10:53:16.600Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 10:53:16.600Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 10:53:16.600Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-02 10:53:16.600Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-server-obf.mixins.json, nexus.mixins.json])
+[2027-01-02 10:53:16.601Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
+[10:53:16] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[10:53:16] [mixin/DEBUG] Selecting config nexus.mixins.json
+[10:53:16] [mixin/DEBUG] Selecting config nexus-server-obf.mixins.json
+[2027-01-02 10:53:16.730Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.server.dedicated; host-visibility-gated F3 GUI mixins)
+[10:53:16] [mixin/DEBUG] Remapping refMap nexus-title-mojmap.refmap.json using remapper chain
+[10:53:16] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[2027-01-02 10:53:16.755Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.756Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[10:53:16] [mixin/DEBUG] Preparing nexus-server-obf.mixins.json (5)
+[2027-01-02 10:53:16.759Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.759Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 10:53:16.761Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_16_5 target=zg -> skip
+[2027-01-02 10:53:16.762Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.762Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 10:53:16.764Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_18_2 target=acx -> skip
+[2027-01-02 10:53:16.764Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.764Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 10:53:16.766Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_20_4 target=ama -> skip
+[2027-01-02 10:53:16.767Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.767Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 10:53:16.920Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 target=apn -> APPLY
+[2027-01-02 10:53:16.921Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 10:53:16.921Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 10:53:16.923Z] [INFO] [NexusLoader] Mixin gate: nexus.mixin.server.dedicated.MixinDedicatedServer_V24W06A target=aoc -> skip
+[2027-01-02 10:53:16.931Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[10:53:16] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[10:53:16] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[10:53:16] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[10:53:16] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[10:53:16] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[10:53:16] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[10:53:16] [mixin/DEBUG] Prepared 2 mixins in 0.364 sec (182.0ms avg) (0ms load, 0ms transform, 0ms plugin)
+[2027-01-02 10:53:16.979Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[10:53:16] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[10:53:16] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[10:53:17] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-02 10:53:17.017Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 10:53:17.020Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2027-01-02 10:53:17.021Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[10:53:17] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[10:53:17] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[10:53:17] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-02 10:53:17.023Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 10:53:17.023Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2027-01-02 10:53:17.024Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 10:53:17.024Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 10:53:17.024Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2027-01-02 10:53:17.024Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2027-01-02 10:53:17.574Z] [INFO] [NexusLoader] TranslationEngine booted: host=1.21.1 mappings=6148 classes, 76368 members
+[2027-01-02 10:53:17.585Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-02 10:53:17.585Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[NexusLoader] HostBridge.dedicatedServer(): still null (hooksLoader=jdk.internal.loader.ClassLoaders$AppClassLoader, hooksLoaderIdentity=1995265320, weaverServerLoader=1995265320, hooksCopy=128359175)
+[2027-01-02 10:53:17.602Z] [INFO] [NexusLoader] [ECOSYS] fixture-dropin.jar -> unknown [VERIFIED] branch=none via no ecosystem fingerprint matched | probed=[plugin.yml, paper-plugin.yml, fml.mod.json, fabric.mod.json, quilt.mod.json, META-INF/neoforge.mods.toml, META-INF/mods.toml, litemod.json, riftmod.json, meddle.json, .meddle, mcmod.info, fishmodmod.json, pack.mcmeta, version.plist] + .litemod/.fmm extension, net/xiaoyu233/fml/, net/rift/, meddle/, cpw/mods/fml/, net/minecraftforge/fml/ class entries, MANIFEST.MF TweakClass/TransformerClass
+[2027-01-02 10:53:17.604Z] [INFO] [NexusLoader] SCAN fixture-dropin.jar: eco=unknown id= v= mc=[] ranges=[] entrypoints=0 classes=2 mcrefs=0
+[2027-01-02 10:53:17.616Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): sodium :: sodium.mixins.json
+[2027-01-02 10:53:17.616Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): sodium :: sodium.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.620Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): carpet :: carpet.mixins.json
+[2027-01-02 10:53:17.620Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): carpet :: carpet.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.624Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): lithium :: lithium.mixins.json
+[2027-01-02 10:53:17.624Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): lithium :: lithium.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.625Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): memoryleakfix :: memoryleakfix.mixins.json
+[2027-01-02 10:53:17.625Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): memoryleakfix :: memoryleakfix.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.626Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): starlight :: starlight.mixins.json
+[2027-01-02 10:53:17.627Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): starlight :: starlight.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.627Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): krypton :: krypton.mixins.json
+[2027-01-02 10:53:17.627Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): krypton :: krypton.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.629Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): entityculling :: entityculling.mixins.json
+[2027-01-02 10:53:17.629Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): entityculling :: entityculling.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.632Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): ferritecore :: ferritecore.blockstatecache.mixin.json
+[2027-01-02 10:53:17.632Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): ferritecore :: ferritecore.blockstatecache.mixin.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.635Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): create :: create.mixins.json
+[2027-01-02 10:53:17.635Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): create :: create.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.636Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): supplementaries :: supplementaries-common.mixins.json
+[2027-01-02 10:53:17.636Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): supplementaries :: supplementaries-common.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.636Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): balm :: balm.mixins.json
+[2027-01-02 10:53:17.636Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): balm :: balm.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.637Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): jade :: jade.mixins.json
+[2027-01-02 10:53:17.637Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): jade :: jade.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.637Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): waystones :: waystones.mixins.json
+[2027-01-02 10:53:17.638Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): waystones :: waystones.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.638Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): fixture-mixina :: mixina.mixins.json
+[2027-01-02 10:53:17.638Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): fixture-mixina :: mixina.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.638Z] [RESULT] [NexusLoader] MIXIN-ENABLED(persisted): alternate-current :: alternate-current.mixins.json
+[2027-01-02 10:53:17.638Z] [RESULT] [NexusLoader] MIXIN-DISABLE-PRUNED(stale): alternate-current :: alternate-current.mixins.json not in current scan (mod removed or config renamed on reinstall) -> persisted decision cleared
+[2027-01-02 10:53:17.698Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium (persisted)
+[2027-01-02 10:53:17.699Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1095|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.699Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix (persisted)
+[2027-01-02 10:53:17.699Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1297|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.700Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium (persisted)
+[2027-01-02 10:53:17.700Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1308|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.700Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix (persisted)
+[2027-01-02 10:53:17.700Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1309|carpet,entityculling,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.701Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling (persisted)
+[2027-01-02 10:53:17.701Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1606|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.701Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium (persisted)
+[2027-01-02 10:53:17.701Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1927|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight (persisted)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1937|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium (persisted)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_1959|carpet,lithium,memoryleakfix,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium (persisted)
+[2027-01-02 10:53:17.702Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_244|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium (persisted)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_245|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium (persisted)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2586|carpet,entityculling,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium (persisted)
+[2027-01-02 10:53:17.703Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2614|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium (persisted)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_265|ferritecore,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium (persisted)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2674|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight (persisted)
+[2027-01-02 10:53:17.704Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2791|carpet,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight (persisted)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2818|carpet,lithium,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium (persisted)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_2841|ferritecore,lithium,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium (persisted)
+[2027-01-02 10:53:17.705Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3193|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium (persisted)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3195|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium (persisted)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3204|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium (persisted)
+[2027-01-02 10:53:17.706Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3215|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight (persisted)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3218|alternate-current,carpet,krypton,lithium,memoryleakfix,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight (persisted)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3227|carpet,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton (persisted)
+[2027-01-02 10:53:17.707Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3244|carpet,krypton (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.708Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium (persisted)
+[2027-01-02 10:53:17.708Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_329|carpet,dynamic_fps,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.711Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium (persisted)
+[2027-01-02 10:53:17.712Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_340|dynamic_fps,entityculling,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.712Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium (persisted)
+[2027-01-02 10:53:17.712Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3508|lithium,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.712Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight (persisted)
+[2027-01-02 10:53:17.712Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3568|carpet,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium (persisted)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_3898|carpet,krypton,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix (persisted)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4095|carpet,lithium,memoryleakfix (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium (persisted)
+[2027-01-02 10:53:17.713Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight (persisted)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_4970$class_4971|carpet,ferritecore,lithium,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium (persisted)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5572|krypton,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium (persisted)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5573|krypton,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium (persisted)
+[2027-01-02 10:53:17.714Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_5579|carpet,lithium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight (persisted)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_634|carpet,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight (persisted)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_638|carpet,entityculling,krypton,lithium,sodium,starlight (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium (persisted)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_6502|lithium,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium (persisted)
+[2027-01-02 10:53:17.715Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_777|ferritecore,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling (persisted)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_8113|carpet,entityculling (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium (persisted)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.class_897|entityculling,sodium (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries (persisted)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.Minecraft|balm,create,entityculling,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries (persisted)
+[2027-01-02 10:53:17.716Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.MouseHandler|balm,create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries (persisted)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Font|create,jade,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries (persisted)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.Gui|create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create (persisted)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.gui.screens.Screen|balm,create (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones (persisted)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.client.multiplayer.ClientLevel|supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixina,fixture-mixinb (persisted)
+[2027-01-02 10:53:17.717Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.MinecraftServer|alternate-current,balm,carpet,fixture-mixina,fixture-mixinb (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries (persisted)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.server.level.ServerLevel|create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones (persisted)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.Entity|balm,create,jade,supplementaries,waystones (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries (persisted)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.entity.item.FallingBlockEntity|create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries (persisted)
+[2027-01-02 10:53:17.718Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.item.ItemStack|create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.719Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create (persisted)
+[2027-01-02 10:53:17.720Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.CropBlock|balm,create (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.720Z] [RESULT] [NexusLoader] CONFLICT-DECISION-REMOVED: MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries (persisted)
+[2027-01-02 10:53:17.720Z] [RESULT] [NexusLoader] MIXIN-DECISION-REMOVED(stale-target): MIXIN_TARGET|mixin:net.minecraft.world.level.block.DispenserBlock|create,supplementaries (all parties absent from current scan; removed by fingerprint)
+[2027-01-02 10:53:17.721Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
+[2027-01-02 10:53:17.729Z] [RESULT] [NexusLoader] DROPIN-DETECTED: fixture-dropin.jar (no metadata, 1 net/minecraft replacement classes) -> SANDBOX (vanilla classes redirected to host, additive classes isolated
+[2027-01-02 10:53:17.729Z] [INFO] [NexusLoader] DROPIN-PATCH-INTENT (not applied, host integrity preserved): [net/minecraft/server/MinecraftServer]
+[2027-01-02 10:53:17.789Z] [INFO] [NexusLoader] [DROPIN] URL-ORDER: bay 子优先序已构造，modJar 在首位，extras=1 个（file:/home/z/my-project/nexus-main/nexus-quarantine/fixture-dropin.jar 先于 file:/home/z/my-project/nexus-main/dist/lib/nexus-api.jar ...）
+[2027-01-02 10:53:17.802Z] [INFO] [NexusLoader] BehaviorProbe: nexus.translate.TranslationEngine.TranslationSession.recordRemap :: recordRemap(String)
+[2027-01-02 10:53:17.802Z] [INFO] [NexusLoader] NamespaceRemapper: nexus/translate/generated/NxAdapters remapped to host namespace
+[2027-01-02 10:53:17.806Z] [RESULT] [NexusLoader] SANDBOX-REDIRECT: net.minecraft.world.level.material.Material (engine shim defineGenerated refused; host original preserved)
+[2027-01-02 10:53:17.807Z] [INFO] [NexusLoader] TranslationSession LEGACY_MOJMAP attached to fixture-dropin.jar (legacy API surface + adapters pre-defined)
+[2027-01-02 10:53:17.820Z] [RESULT] [NexusLoader] [ENTRYPOINT] side=server-dedicated file=fixture-dropin.jar selected=[] skipped=[] reason=eco=unknown (unknown/legacy: entrypoints + bytecode legacy scan); env=server-dedicated evidence=launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui; server key selected; client key gated off on server-dedicated
+[2027-01-02 10:53:17.821Z] [INFO] [NexusLoader] [DROPIN] UNLOAD: 舱 nexus-probe-fixture-dropin.jar 无证据台账（零替换类证据）
+[2027-01-02 10:53:17.839Z] [RESULT] [NexusLoader] NEXUS-MOD fixture-dropin.jar [unknown   targets=?] -> RECOGNIZED_ISOLATED :: no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]
+[2027-01-02 10:53:17.886Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/nexus-report.json (1/1 judged, 3 writes, 0 failed)
+[2027-01-02 10:53:17.890Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=1 host=0 loaded=0 probed=0 recognized=1 timeout=0 unreadable=0
 Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
 Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
 Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
@@ -305,41 +306,41 @@ Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) 
 Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
 Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
 Starting net.minecraft.server.Main
-[07:37:12] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[07:37:13] [ServerMain/INFO]: No existing world data, creating new world
-[07:37:13] [ServerMain/ERROR]: No key layers in MapLike[{}]
-[07:37:14] [ServerMain/INFO]: Loaded 1290 recipes
-[07:37:14] [ServerMain/INFO]: Loaded 1399 advancements
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.227Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[07:37:15] [ServerMain/INFO]: [STDERR]: [07:37:15] [mixin/DEBUG] Mixing MixinDedicatedServer_V1_21_1 from nexus-server-obf.mixins.json into apn
-[07:37:15] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.238Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.243Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
-[07:37:15] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[07:37:15] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[07:37:15] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.271Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.271Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.285Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to apn
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.285Z] [INFO] [NexusLoader] Mixin transform apn: 19288B -> 20041B (changed=true)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [NEXUS] DedicatedServer captured via MixinDedicatedServer_V1_21_1 (class=apn)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [NexusLoader] ServerMixin: DedicatedServer instance captured (class=apn)
-[07:37:15] [ServerMain/INFO]: [STDOUT]: [2027-01-02 07:37:15.309Z] [RESULT] [NexusLoader] F7-PRESENCE dedicated server entry class loaded via MixinDedicatedServer_V1_21_1.<init>
-[07:37:15] [Server thread/INFO]: Starting minecraft server version 1.21.1
-[07:37:15] [Server thread/INFO]: Loading properties
-[07:37:15] [Server thread/INFO]: Default game type: SURVIVAL
-[07:37:15] [Server thread/INFO]: Generating keypair
-[07:37:15] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 07:37:15.383Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
-[07:37:15] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 07:37:15.392Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
-[07:37:15] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 07:37:15.393Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag gui mixin channels conflicts help)
-[07:37:15] [Server thread/INFO]: Starting Minecraft server on *:25565
-[07:37:15] [Server thread/INFO]: Using epoll channel type
-[07:37:15] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
-[07:37:15] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
-[07:37:15] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
-[07:37:15] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
-[07:37:15] [Server thread/INFO]: Preparing level "world"
-[07:37:16] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
-[07:37:16] [Worker-Main-3/INFO]: Preparing spawn area: 2%
-[07:37:16] [Server thread/INFO]: Time elapsed: 390 ms
-[07:37:16] [Server thread/INFO]: Done (1.003s)! For help, type "help"
+[10:53:24] [ServerMain/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[10:53:25] [ServerMain/INFO]: No existing world data, creating new world
+[10:53:25] [ServerMain/ERROR]: No key layers in MapLike[{}]
+[10:53:26] [ServerMain/INFO]: Loaded 1290 recipes
+[10:53:26] [ServerMain/INFO]: Loaded 1399 advancements
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.498Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[10:53:27] [ServerMain/INFO]: [STDERR]: [10:53:27] [mixin/DEBUG] Mixing MixinDedicatedServer_V1_21_1 from nexus-server-obf.mixins.json into apn
+[10:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.510Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.511Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
+[10:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[10:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[10:53:27] [mixin/DEBUG] nexus-server-obf.mixins.json:MixinDedicatedServer_V1_21_1 from mod (unknown)->@Inject::nexus$captureServer(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.512Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.513Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.server.dedicated.MixinDedicatedServer_V1_21_1 -> apn
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.518Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to apn
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.518Z] [INFO] [NexusLoader] Mixin transform apn: 19288B -> 20041B (changed=true)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [NEXUS] DedicatedServer captured via MixinDedicatedServer_V1_21_1 (class=apn)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [NexusLoader] ServerMixin: DedicatedServer instance captured (class=apn)
+[10:53:27] [ServerMain/INFO]: [STDOUT]: [2027-01-02 10:53:27.541Z] [RESULT] [NexusLoader] F7-PRESENCE dedicated server entry class loaded via MixinDedicatedServer_V1_21_1.<init>
+[10:53:27] [Server thread/INFO]: Starting minecraft server version 1.21.1
+[10:53:27] [Server thread/INFO]: Loading properties
+[10:53:27] [Server thread/INFO]: Default game type: SURVIVAL
+[10:53:27] [Server thread/INFO]: Generating keypair
+[10:53:27] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 10:53:27.605Z] [INFO] [NexusLoader] HostCommandBridge: host Brigadier dispatcher ONLINE (com.mojang.brigadier.CommandDispatcher)
+[10:53:27] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 10:53:27.607Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus-verify' registered into host Brigadier dispatcher
+[10:53:27] [nexus-cmd-bridge/INFO]: [STDOUT]: [2027-01-02 10:53:27.608Z] [INFO] [NexusLoader] HostCommandBridge: '/nexus' menu command registered into host Brigadier dispatcher (subcommands: mods toggle override diag gui mixin channels conflicts help)
+[10:53:27] [Server thread/INFO]: Starting Minecraft server on *:25565
+[10:53:27] [Server thread/INFO]: Using epoll channel type
+[10:53:27] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:53:27] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[10:53:27] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:53:27] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[10:53:27] [Server thread/INFO]: Preparing level "world"
+[10:53:28] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[10:53:28] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[10:53:28] [Server thread/INFO]: Time elapsed: 331 ms
+[10:53:28] [Server thread/INFO]: Done (0.928s)! For help, type "help"

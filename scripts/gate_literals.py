@@ -3,7 +3,8 @@
 """gate_literals.py — python 侧验收特征日志字面量契约（R2-11 单一来源）。
 
 单一来源说明：所有特征字面量只定义在 scripts/gate_literals.sh（LIT_NAME='value'
-纯赋值行）；本模块在 import 时解析该文件，bash/python 双侧共享同一份契约，
+纯赋值行；值内单引号用 bash 惯用法 '"'"' 内嵌，本模块解析还原）；本模块在
+import 时解析该文件，bash/python 双侧共享同一份契约，
 不存在第二份拷贝（防漂移）。消费方一律固定字符串匹配：
   - python：``literal in text`` / 正则必须 ``re.escape(literal)`` 后再拼接元语法；
   - bash：``grep -qF "$LIT_X"``（方括号等元字符不得走 ERE）。
@@ -32,9 +33,13 @@ import sys
 
 _SH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gate_literals.sh")
 
-# 行格式严格限定：LIT_<NAME>='<value>'（值内无单引号；行尾可附 # 注释）。
+# 行格式严格限定：LIT_<NAME>='<value>'（行尾可附 # 注释）。
 # 注意 ([^']*) 会原样保留尾随空格（BASE-VERSION:  / >>>  等契约依赖它）。
-_LINE_RE = re.compile(r"^LIT_([A-Z0-9_]+)='([^']*)'[ \t]*(?:#.*)?$")
+# R8-9：值内单引号允许以 bash 标准惯用法 '"'"' 内嵌（如 RCON dispatch 行的 label
+# 左引号）；解析时还原为单个 '，bash source 语义与 python 侧一致。
+_SH_SQ_ESCAPE = "'\"'\"'"      # 源文件字面形态：' " ' " '（5 字符）
+_LINE_RE = re.compile(
+    r"^LIT_([A-Z0-9_]+)='((?:[^']|'\"'\"')*)'[ \t]*(?:#.*)?$")
 # 组合列表行格式：NAME=("$LIT_A" "$LIT_B" ...)（元素必须全部是 $LIT_ 引用，禁止裸字面量
 # 第二份拷贝；python 侧同名元组须同序同构，--check 校验）。
 _ARRAY_RE = re.compile(r'^([A-Z][A-Z0-9_]*)=\((.*)\)[ \t]*(?:#.*)?$')
@@ -57,7 +62,7 @@ def _parse_sh(path):
                 if m.group(1) in literals:
                     malformed.append((ln, "duplicate LIT_%s" % m.group(1)))
                     continue
-                literals[m.group(1)] = m.group(2)
+                literals[m.group(1)] = m.group(2).replace(_SH_SQ_ESCAPE, "'")
                 continue
             m = _ARRAY_RE.match(line)
             if m:
@@ -124,7 +129,16 @@ SPOOF_NAME_OK = _lit("SPOOF_NAME_OK")
 RCON_ECHO_PREFIX = _lit("RCON_ECHO_PREFIX")
 RCON_UNKNOWN_INCOMPLETE = _lit("RCON_UNKNOWN_INCOMPLETE")
 RCON_UNKNOWN_COMMAND = _lit("RCON_UNKNOWN_COMMAND")
+# per-mod 成功装载日志前缀（NexusKernel.java:421/464 "Loaded successfully: <file>"）
 LOADED_SUCCESSFULLY_PREFIX = _lit("LOADED_SUCCESSFULLY_PREFIX")
+
+# ---------- R8-9（SA-8.9）RCON/dispatch 契约（SA-6.14/7.14 REQUEST 落地） ----------
+RCON_SUMMARY_PREFIX = _lit("RCON_SUMMARY_PREFIX")            # RCON-SUMMARY sent=（会话汇总行前缀）
+RCON_NO_RESPONSE_MARK = _lit("RCON_NO_RESPONSE_MARK")        # !!! NO RESPONSE: （逐命令失败诊断）
+RCON_SEND_FAILED_MARK = _lit("RCON_SEND_FAILED_MARK")        # !!! SEND FAILED: （逐命令失败诊断）
+RCON_DISPATCH_PREFIX = _lit("RCON_DISPATCH_PREFIX")          # BukkitKernel dispatch: '（内核分发行前缀）
+RCON_DISPATCH_RESULT_PREFIX = _lit("RCON_DISPATCH_RESULT_PREFIX")  # .onCommand = （结果段基础前缀）
+RCON_DISPATCH_TRUE = _lit("RCON_DISPATCH_TRUE")              # .onCommand = true（dispatch 旁证整串）
 
 # ---------- master_test_runner_v8.sh / dual_end_judge.py 侧（R3-1 接入） ----------
 ROUND_SUMMARY = _lit("ROUND_SUMMARY")              # NEXUS-ROUND-SUMMARY
@@ -196,6 +210,32 @@ ANCHORS = {
     "VERSIONED_REFMAP": dict(
         producers=("src/nexus/mixin/TitleScreenConfigPlugin.java",),
         asserters=()),
+    # ---- R8-9（SA-8.9）RCON/dispatch 契约（SA-6.14/7.14 REQUEST）双向锚点 ----
+    # 会话汇总行前缀：rcon_client.py:136/171 print <-> verify_round.py:259 RCON_SUMMARY_RE /
+    # dual_end_judge.py:178 RCON_SUMMARY_LINE（received<sent → 会话不完整）
+    "RCON_SUMMARY_PREFIX": dict(
+        producers=("scripts/rcon_client.py",),
+        asserters=("scripts/verify_round.py", "scripts/dual_end_judge.py")),
+    # 逐命令失败诊断行：rcon_client.py:167 print <-> verify_round.py:261 失败标记（%r 单引号）/
+    # dual_end_judge.py:179 RCON_NO_RESPONSE（与 SEND FAILED 共用正则交替分支）
+    "RCON_NO_RESPONSE_MARK": dict(
+        producers=("scripts/rcon_client.py",),
+        asserters=("scripts/verify_round.py", "scripts/dual_end_judge.py")),
+    "RCON_SEND_FAILED_MARK": dict(
+        producers=("scripts/rcon_client.py",),
+        asserters=("scripts/verify_round.py", "scripts/dual_end_judge.py")),
+    # 内核分发行前缀（含 label 左引号）：BukkitKernel.java:1122 NexusLogger.info <->
+    # verify_round.py:249 RCON_DISPATCH_PREFIX（re.escape(prefix + cmd) 精确匹配）
+    "RCON_DISPATCH_PREFIX": dict(
+        producers=("src/nexus/bukkit/BukkitKernel.java",),
+        asserters=("scripts/verify_round.py",)),
+    # dispatch 成功整串：BukkitKernel.java:1123 ".onCommand = " + 运行时布尔拼接（源码不可逐字
+    # 含整串）-> 产出方按基础前缀 RCON_DISPATCH_RESULT_PREFIX 锚定；断言方
+    # verify_round.py:250 RCON_DISPATCH_TRUE_RE（仅 = true 计数）
+    "RCON_DISPATCH_TRUE": dict(
+        base="RCON_DISPATCH_RESULT_PREFIX",
+        producers=("src/nexus/bukkit/BukkitKernel.java",),
+        asserters=("scripts/verify_round.py",)),
 }
 
 
@@ -227,6 +267,11 @@ CORE_CONTRACT = (
 REAL_CLIENT_CONTRACT = (
     "REAL_CLIENT_GUI_LINE_PREFIX", "REAL_CLIENT_GUI_PASS", "REAL_CLIENT_GUI_FAIL",
     "NEXUS_TITLE_MIXIN", "MIXIN_APPLIED_FOF", "VERSIONED_REFMAP",
+)
+# R8-9 RCON/dispatch 契约最小集（SA-6.14/7.14 REQUEST；--check 校验完整性 + 双向锚点）
+RCON_DISPATCH_CONTRACT = (
+    "RCON_SUMMARY_PREFIX", "RCON_NO_RESPONSE_MARK", "RCON_SEND_FAILED_MARK",
+    "RCON_DISPATCH_PREFIX", "RCON_DISPATCH_RESULT_PREFIX", "RCON_DISPATCH_TRUE",
 )
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -274,7 +319,7 @@ def _anchor_problems():
 def _selfcheck():
     """契约自检：最小集齐全、非空、无空值/重复、组合列表 bash<->python 同构、双向锚点一致。"""
     problems = []
-    for name in CORE_CONTRACT + REAL_CLIENT_CONTRACT:
+    for name in CORE_CONTRACT + REAL_CLIENT_CONTRACT + RCON_DISPATCH_CONTRACT:
         if name not in LITERALS:
             problems.append("缺少核心契约 LIT_%s" % name)
         elif not LITERALS[name]:

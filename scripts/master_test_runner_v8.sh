@@ -675,11 +675,39 @@ except Exception:
   CMDS=(list nexus-verify "nexus diag" chunky "chunky version" luckperms "lp info" serverredirect "serverredirect version")
   # V9.6 收紧（历史宽松分支）：RCON 会话失败原先仅 echo 不计失败，现记 FAILED
   # （单条命令“未知命令”文案仍由 verify_round.py 的 cmd_ok 逻辑逐模组判定）
-  if ! python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" "${CMDS[@]}" > "$RDIR/rcon.log" 2>&1; then
-    echo "   FAIL RCON: session failed (see rcon.log)" | tee -a results/master_v8.log
+  RCON_RC=0
+  python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" "${CMDS[@]}" > "$RDIR/rcon.log" 2>&1 || RCON_RC=$?
+  # R8-8（SA-8.8，落地 SA-7.14 REQUEST #1）：消费 rcon_client 末行会话汇总
+  # "RCON-SUMMARY sent=N received=M"（rcon_client.py finally 块恒打印：rc=0 全响应 /
+  # rc=1 会话不完整 / rc=2 认证失败 sent=0 received=0；仅进程被杀或 python 自身崩溃时缺席）。
+  # 取最后一处匹配（与 verify_round._rcon_session 同口径）；received<sent → 记
+  # rcon-session-incomplete（verify_round 同轮输出 "RCON-SESSION incomplete: …" 信息行，两面闭环）。
+  # rc!=0 的 rcon-session-failed 记账保持不变——两者可同时出现：received<sent 必然 rc=1，
+  # 而 sent=0 的连接/认证失败（received==sent）只有前者；每行各记一个失败事实。
+  RCON_SUMMARY_LINE="$(grep '^RCON-SUMMARY ' "$RDIR/rcon.log" 2>/dev/null | tail -1 || true)"
+  RCON_SENT="" RCON_RECV=""
+  if [[ "$RCON_SUMMARY_LINE" =~ ^RCON-SUMMARY[[:space:]]+sent=([0-9]+)[[:space:]]+received=([0-9]+) ]]; then
+    RCON_SENT="${BASH_REMATCH[1]}" RCON_RECV="${BASH_REMATCH[2]}"
+  fi
+  if [ "$RCON_RC" -ne 0 ]; then
+    echo "   FAIL RCON: session failed (rc=$RCON_RC ${RCON_SUMMARY_LINE:-RCON-SUMMARY absent}; see rcon.log)" | tee -a results/master_v8.log
     echo "$RND rcon-session-failed host=$HOST" >> results/failures.txt
   fi
-  head -8 "$RDIR/rcon.log"
+  if [ -n "$RCON_SENT" ] && [ "$RCON_RECV" -lt "$RCON_SENT" ]; then
+    echo "   FAIL RCON: session incomplete (received<sent: sent=$RCON_SENT received=$RCON_RECV; verify_round marks this round RCON-SESSION incomplete)" | tee -a results/master_v8.log
+    echo "$RND rcon-session-incomplete sent=$RCON_SENT received=$RCON_RECV host=$HOST" >> results/failures.txt
+  fi
+  # R8-8：rcon.log 头 8 行 + 末行（RCON-SUMMARY）一并 tee 进 master_v8.log（旧实现 head -8 只打
+  # 终端、且看不到末行汇总——会话截断对主控日志不可见）。>9 行时中段以省略行提示；≤8 行时末行
+  # 已含于 head 不重复（tail -n +9 为空）。5 空格缩进与 tail 子转储同款，避开 chaos_monitor
+  # 的行首锚定正则。行数用 grep -c ''（含末行无换行形态；wc -l 会少计 1）。
+  RCON_LINES=$(( $(grep -c '' "$RDIR/rcon.log" 2>/dev/null) + 0 ))
+  { head -8 "$RDIR/rcon.log" 2>/dev/null
+    if [ "$RCON_LINES" -gt 9 ]; then
+      echo "   ... ($((RCON_LINES - 9)) more lines; full: $RDIR/rcon.log)"
+    fi
+    tail -n +9 "$RDIR/rcon.log" 2>/dev/null | tail -n 1
+  } | sed 's/^/     /' | tee -a results/master_v8.log
 
   echo "-- [8/8] 优雅停止 + F7 双端 harness + 归档"
   pkill -f "server.jar" 2>/dev/null || true

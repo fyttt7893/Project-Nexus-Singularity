@@ -183,10 +183,10 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 4. **v7 无战报存世**：唯一证据 `dist/nexus-loader-v7-reference.jar`（见
    `CHANGELOG.md` v7 节），不虚构其改动。
 5. **终态指标已回填但为在途快照**：见下节，槽位已由 `tools/verify_docs.py --fix` 复算回填
-   （v9.7 Round 7 快照，SA-7.13），并行子代理在途落码可能造成漂移，以集成时复算为准；
-   Round 4 / Round 5 / Round 6 在途红项均已在各自集成后归零（Round 6 的 `SwallowedCauseCapture.flush` EMPTY_BODY 由集成补
-   `BehaviorProbe.record` 留痕）；**Round 7 入档时点另有 1 处在途红项**（`src/net/minecraft/core/MappedRegistry.java` `wrapAsHolder`
-   LITERAL_BODY 1 / empty=1 / 99.997%，并行落码中间态，见终态指标注），
+   （v9.7 Round 8 快照，SA-8.14；Round 7 集成值见终态指标注），并行子代理在途落码可能造成漂移，以集成时复算为准；
+   Round 4 / Round 5 / Round 6 / Round 7 在途红项均已在各自集成后归零（Round 6 的 `SwallowedCauseCapture.flush` EMPTY_BODY 由集成补
+   `BehaviorProbe.record` 留痕；Round 7 的 `src/net/minecraft/core/MappedRegistry.java` `wrapAsHolder` LITERAL_BODY 1 / 99.997%（SA-7.13 快照）
+   由 SA-7.5 行为化落码归零——`tools/ast_report.json` 10:48Z 实查 7824 文件 / 31757 成员 / 六类全 0），
    文档只回填不改代码。
 6. **dual_end 1.21.1 宿主级非绿（最新：2027-01-02 09:32Z 新 dist 复测，`results/dual_end/dual_1.21.1.json`；
    07:33Z 旧 dist 同集为 DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2）**：14 槽
@@ -195,6 +195,9 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    `negativeGateHit=[VerifyError]`，per-slot 裸匹配未随 round5b 过滤同步）；调度口径 "DUAL_OK 9/14" 未能由树内
    复现（HEAD judge 只读回放仍 7/14，两套并列存证）；`summary.json` 其余四宿主行沿用 04:55Z 旧值（1.20.4 行与
    `results/real_gui_1204/` 树内 PASS 不一致，R4-3 开放）。DUAL_OK 为加载级联合判定，未经 verify_round 行为级收紧。
+   **（Round 8 补注，SA-8.14）**：Round 6（10:12Z dist）与 Round 7（10:49Z dist）集成后均未重跑 dual_end，本条数字仍为最新双端结果；
+   Round 7 验收链变更（SA-7.8 `[1-RCON]` 探针段 / per-mod `[EVIDENCE:rcon]` / `[UNVERIFIED:rcon]` / summary `rconEvidenceHosts`）要等下一次真实跑
+   才会出现在 `summary.json`；当前内核 `HostCommandBridge` 只注册 bare literal（无别名、无参数节点），子命令形态 `chunky version` 在桥修复前必为 SYNTAX。
 7. **混沌主线 16 轮基线为旧 dist 口径（2027-01-02 07:40–08:24Z；`CHANGELOG.md` v9.7 混沌段）**：轮 5–16 每轮
    FUNCTIONAL 3 / LOADED 58 / FAILED 12 / TOTAL 73，`BEHAVIOR-EVIDENCE rcon=0 / event=0 / data=0`、DOWNGRADED 9——
    且 FUNCTIONAL 3 全部是 SANDBOXED（drop-in 通过态），**行为级 FUNCTIONAL 实为 0**；REAL-CLIENT-GUI 15/15 轮 PASS
@@ -202,6 +205,13 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    两处宿主 FATAL 未解。Round 4 修复（commit `7479027`）与 Round 5 修复（commit `4619aa7`）至今仅经 dual_end 1.21.1
    单宿主新 dist 复测（见第 6 条），混沌 16 轮新 dist 复跑尚未执行；提升面分析 `results/analysis/round5_loaded_uplift.md`
    已在树（SA-5.12）；NSME 分布调度口径 84 与树内复算 146 两套数字仍待对账。
+   **（Round 8 补注，SA-8.14）**：新 dist 混沌复跑于 10:53Z 启动一次（Round 7 集成后 dist），v8 阻断验收 13/13 PASS 后在 F9 安装器门禁因
+   `/tmp` 空间不足失败（rootfs 96%、`mktemp: No space left on device`，`scripts/test_installer.sh` 临时目录变量为空致路径塌缩 Permission denied），
+   **未进入任何轮次**；`results/master_v8.log` 已被该失败预检覆盖（旧 08:24Z 16 轮主控日志不再树内，逐轮证据仍存 `results/round_*/`，
+   `results/summary.csv` 仅剩表头、`results/failures.txt` 已被删除）；主代理 10:21Z 已打只读快照 `results_pre_r7/`（16 轮目录）。差分工具
+   `scripts/functional_delta.py` 就位（SA-7.12）：与 `results_v8_0` 旧归档对比**必须 `--fold-loaded`**（raw 口径 −87.1% 为判据口径造成的假回归，
+   折叠口径 +80.6% 为真实提升：FUNCTIONAL(fold) 489→883 / FAILED 606→169）；`SANDBOXED` 被 `scripts/verify_round.py` 计入 tally 的 FUNCTIONAL 桶
+   （当前 15 轮 45 个）；`results/round_4/` 无 `verify.txt`（公共轮次 15/16）。
 8. **Round 5 修复在真实轮次中的边界（2027-01-02 09:32Z dual_end 日志实查）**：SA-5.1/5.2 的混沌 Top-3 NSME
    （`ModList.get()` / `DeferredHolder.create` / `ForgeConfigSpec$Builder.define`）在新 dist 服务端日志中均为 0 条；
    SA-5.6 `[INTERFACE_KIND_CHANGE]` 主动面与 ICCE 兑底面各在 Botania / IE 上真实命中，但 Botania 服务端仍停在
@@ -214,12 +224,33 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    客户端 FD defineList 种子缺口 → Round 6 未涉及（仍开放）；Jade `BlockHitResult → HitResult` → SA-6.15 诊断为十项
    清单之首（修复未落）。EssentialsX 服务端 NPE 的真因经 SA-6.4 定位为 `getBukkitVersion()` 违反
    `<mc>-R<rev>[-SNAPSHOT]` 契约（NPE 为 `handleCrash → onDisable` 的次生异常）。
+   **Round 7 处置回填（SA-8.14 入档；逐条见 `CHANGELOG.md` v9.7「Round 7 完成」段，索引 `docs/round7_rootfix_map.md`）**：
+   客户端 FD defineList 种子缺口 → SA-7.6 落地（`predefineIntoClientLifecycle`，ClientHarness FD-1.21.1 `defineList` NSME 8→0）；Jade
+   `BlockHitResult → HitResult` → SA-7.1 落码已随 commit `9b45f65` 入树（`HitResult` 去 extends、`FormattedText` / `Component` 为 interface、
+   新建 `src/net/minecraft/world/LockCode.java`），但 SA-7.1 超时无进度档 / 冒烟存证，Round 8 重派核验；`ChatColor.MAGIC` → SA-7.4 落地（并补
+   `getByChar`，下一缺口 `Material.isTransparent()`）；`ArmorItem.<init>` Holder 形态 → SA-7.9 落地（真实 `ManasteelArmorItem` 构造 36/36）；
+   Spigot owner 泄漏 → SA-7.7 落地（52 条类名表）；`Registry.key()` → SA-7.5 落地（39 方法 + 36 SRG 别名）。
 9. **Round 6 修复的验证边界（2027-01-02，commit `262963f`；SA-7.13 入档）**：Round 6 的 16 项交付全部为"规定命令编译 +
    纯 JVM 冒烟"级（各代理冒烟在仓库外隔离目录，未启动游戏）；集成后 `dist/` 于 10:12Z 重建，但 `results/dual_end/summary.json`
    generatedAt 仍为 09:32:45Z、`results/master_v8.log` 仍为 08:24Z——**双端与混沌均未以 Round 6 dist 复测，不宣称任何槽位翻转**。
    同轮验收链变更（SA-6.14 verify_round dispatch 旁证、SA-6.12 rcon_client `RCON-SUMMARY`、SA-6.13 早停归档）会改变后续混沌跑的
    FUNCTIONAL 计数口径：(a) 类在 RCON 响应为空时可用内核 dispatch 行旁证（显式否定文案仍否决），因此 Round 7+ 的 FUNCTIONAL
    数字与轮 5–16 基线（FUNCTIONAL 3 / LOADED 58 / FAILED 12）**不可直接横向比较**，复测报告须标注 `BEHAVIOR-EVIDENCE … dispatch=N`。
+   Round 7 再加一层（SA-7.14）：未知 RCON 文案默认拒绝 `UNCLASSIFIED`、探针失败命令 `INCOMPLETE` 不降级 FUNCTIONAL——复测报告同样须标注
+   `RCON-SESSION incomplete` 行是否出现。
+10. **Round 7 修复的验证边界（2027-01-02，commit `9b45f65`，15/16 子代理（SA-7.1 超时 Round 8 重派）；SA-8.14 入档）**：Round 7 的 15 项交付全部为
+   "规定命令编译 + 纯 JVM 冒烟"级（各代理冒烟在仓库外隔离目录，未启动游戏）；集成后 `dist/` 于 10:49Z 重建，`unzip -l` 实查 fat jar 已含
+   `ModelEvent$RegisterGeometryLoaders` / `VanillaGuiLayers` / `LevelTimeAccess` / `LevelSimulatedRW` 等 Round 7 新类且 fat / universal 内 log4j 影子类
+   计数为 0，但 `results/dual_end/summary.json` generatedAt 仍为 09:32:45Z、混沌 10:53Z 复跑在 F9 门禁失败未入轮——**双端与混沌均未以 Round 7 dist
+   复测，不宣称任何槽位翻转**。其余如实边界：(a) SA-7.3 的 `clientSetupHandlers>=1` 断言未达成（`init` 已被真实调用但撞 `RandomSource` /
+   `ClientPlayerNetworkEvent$LoggingOut` / `RenderLivingEvent$Pre,$Post` / `PlayerModel→HumanoidModel` 四项桩缺口）；(b) SA-7.11 `VanillaGuiLayers` 26 个
+   常量中 9 个为知识面补全（机器上无 NeoForge 真实 jar 可 javap），`Registries.*` ResourceKey 常量仍为 null 桩；(c) SA-7.7 Spigot 类名表
+   `data/mappings/spigot_class_names.properties` **不在 dist 内**（运行期按 `-Dnexus.spigotClassNames` > mappings 同目录 > `nexus.home|user.dir` 下
+   `data/mappings/` 三序装载，缺表即链关闭），同名异指（Spigot `Fluid` = mojmap `FluidState`）未收冲突条目、Dynmap 该处仍有 NSME 风险；
+   (d) SA-7.4 核实 `org.bukkit.craftbukkit.CraftServer` 本就在 `dist/lib/nexus-api.jar`（SA-6.4 查错了 jar），EssentialsX 下一缺口
+   `Material.isTransparent()` 开放；(e) SA-7.2 有意未新建 `UnbakedGeometryLoader`（1.21.2+ 形态，两代语料零引用）；(f) SA-7.16 的 `ServerLevel`
+   +implements `WorldGenLevel` 与 3 个 CraftBukkit 桩改 `implements` 由主代理集成落地，`docs/inheritance/inheritance-gaps.txt` 仍记录旧的
+   `[SUPER_CONFLICT]`（生成器产物，须随全量重生成同步）；(g) SA-7.1 的 Jade 十项落码无进度档 / 冒烟存证，不计入完成数。
 
 ## §7 语料与证据目录清单（corpus）
 
@@ -228,18 +259,19 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 |---|---|
 | `src/` | 源码树（手写内核 + 生成域 net/minecraft、org/bukkit、net/minecraftforge、net/neoforged、org/quiltmc、me/ichun、cpw/mods、com/mojang 等） |
 | `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py、xwd2png.py（v9.7 XWD→PNG）等） |
-| `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）等） |
-| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md（§8.7.1 1.20.4 证据 (A) 级）、Round 5 主线分析索引 round5_mainline_analysis.md、Round 6 根修映射索引 round6_rootfix_map.md（SA-7.13：dual_end 09:32Z 失败队列 7 槽 → Round 6 修法 → 残余 / R6-16-3 八项对账 / 复测观察点））与继承链产物（inheritance/） |
+| `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、build_fatjar.py（v9.7 Round 7 排除影子 log4j，SA-7.10）、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）、dual_end_test_runner.sh / dual_end_judge.py（Round 7 `[1-RCON]` 段，SA-7.8）、verify_round.py（Round 7 否定文案泛化，SA-7.14）、functional_delta.py（Round 7 混沌差分，SA-7.12）、fetch_more_components.py（Round 7 组件池扩充，SA-7.15）等） |
+| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md（§8.7.1 1.20.4 证据 (A) 级）、Round 5 主线分析索引 round5_mainline_analysis.md、Round 6 根修映射索引 round6_rootfix_map.md（SA-7.13：dual_end 09:32Z 失败队列 7 槽 → Round 6 修法 → 残余 / R6-16-3 八项对账 / 复测观察点）、Round 7 交付映射索引 round7_rootfix_map.md（SA-8.14：15 项交付 → 残余 / R7-13 REQUESTS 对账 / Round 8 复测观察点））与继承链产物（inheritance/；生成器产物，WorldGenLevel / ServerLevel 条目待随全量重生成同步） |
 | `real_client/` | 真实 Mojang 客户端资产（1.21.1 + 1.20.4 client jar + libraries + natives + assets 索引 17/12；v9.7 证明链输入） |
 | `dist/` | 构建制品与 maven/lib/fixtures 布局 |
 | `verifier-src/` | nexus-verifier 轮次验收 mod 源码 |
 | `legacy-stubs/` | 1.16.5 mojmap 存根 |
 | `fixtures/` | v4 场景 fixture 源码 |
 | `installer/` | F9 HMCL 兼容安装器源码（10 文件） |
-| `data/` | 槽位记录（round_v3/v4 清单与 Modrinth 交叉核验） |
+| `data/` | 槽位记录（round_v3/v4 清单与 Modrinth 交叉核验）；组件池 `data/component_pool`（v9.7 Round 7 起 124 jar，补充段记账 manifest_supp.json / .csv，SA-7.15）；映射表 `data/mappings`（含 Spigot 类名表 spigot_class_names.properties 52 条，SA-7.7，运行期装载、不进 dist） |
 | `results/` | v3 10×16 真实产物（round_1..10 + FULL_MANIFEST_10x16.csv） |
 | `results_v4_16rounds/` | v4 16×64 真实产物 |
 | `results_v8_0/` | v8 聚合产物（master_v8_summary.json + 16 轮 + acceptance_v8） |
+| results_pre_r7（已删除） | Round 7 混沌复跑前快照（已于 Round 8 磁盘清理时删除；对比基线改用 `results_v8_0/` + `functional_delta.py --fold-loaded` 口径，SA-8.13） |
 | `progress/` | 波次进度文件（MAIN.md + 各子代理） |
 <!--VERIFY:corpus-end-->
 
@@ -255,34 +287,38 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **v9.7 Round 7 快照**（2027-01-02，SA-7.13 文档同步 Round 7 `verify_docs.py --fix` 复算回填，具体值以表内
-> 锚点为准，Round 7 并行落码仍在进行、以最后一次 `--fix` 回填为准）：入档前只读基线 `checked=355 references, missing=0`
+> **v9.7 Round 8 快照**（2027-01-02，SA-8.14 文档同步 Round 8 入档时 `verify_docs.py --fix` 回填，具体值以表内锚点为准）：Round 7 集成
+> commit `9b45f65` 后主代理 10:48Z 回填的 Round 7 集成值为 31757 / 1583 / 25776 / 4398 / 100.000 / 0 / 7824（六类全 0）；本代理入档前只读基线
+> `checked=399 references, missing=0`（同值）；入档 `--fix` 时 Round 8 并行落码已漂移至 31834 / 1583 / 25821 / 4430 / 7826（`tools/ast_report.json`
+> 11:05Z：六类仍全 0），终值随落码持续漂移，以最后一次 `--fix` 回填为准；结果见 `progress/round_8_agent_14.md` VERIFY 段。
+> **Round 7 在途红项已在集成时归零**（SA-7.13 快照的 `src/net/minecraft/core/MappedRegistry.java` `wrapAsHolder` LITERAL_BODY 1 / 覆盖率 99.997%，
+> `tools/ast_report.json` 10:27Z；由 SA-7.5 行为化落码消账，10:48Z 实查六类全 0）。
+> **Round 7 快照历史**（SA-7.13，10:27Z）：入档前只读基线 `checked=355 references, missing=0`
 > （Round 6 集成 commit `262963f` 后主代理 10:07Z 已回填：31495 / 1585 / 25716 / 4194 / 100.000 / 0 / 7824，六类全 0）；
 > SA-7.13 `--fix` 两次终跑均 missing=0：首次 `updated 10 metrics, missing=0`（并行落码漂移 methods 31495→31502 / files 7824→7826），
 > 末次 `updated 13 metrics, missing=0`（methods 31502→31659 / recorded 25721→25787 / handwritten 4197→4287 / files 7826→7822）。
-> **Round 7 在途红项如实**：末次回填时 `bodies.empty=1` / `LITERAL_BODY=1` / 覆盖率 99.997%（`src/net/minecraft/core/MappedRegistry.java`
-> `wrapAsHolder`，`tools/ast_report.json` 10:27Z 实查；其余五类为 0）——属 Round 7 并行落码中间态，文档只回填不改代码，需文件属主在
-> Round 7 收尾时归零；门禁 [1/8]/[3/8]/[7/8] 对应项在归零前会 FAIL。
 > Round 6 快照历史（SA-6.16，09:48Z）：入档前只读基线 `checked=342 references, missing=6`
 > （Round 5 集成后漂移 31328→31335 / 25674→25681 / 7824→7825），`--fix` 后 `updated 13 metrics`。Round 5 快照历史
 > （SA-5.16，09:00–09:03Z）：09:00Z `updated 13 metrics, missing=0`（Round 4 集成后首次复算：31152→31221 / 3966→3988），
 > 09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（31221→31229→31306 / 3988→3990→4060），Round 5 集成时表内值
 > 31328 / 1585 / 25674 / 4069 / 100.000 / 0 / 7824。相对 Round 4 快照（07:58Z，31152 / 1585 / 25601 / 3966 / 100.000 / 0 / 7823）
-> 的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）、Round 6 集成（commit `262963f`）与各轮并行落码。
+> 的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）、Round 6 集成（commit `262963f`）、Round 7 集成
+> （commit `9b45f65`，+15906/−371 行）与各轮并行落码；Round 7 集成值 31757 / 1583 / 25776 / 4398 / 7824。
 > **红项状态**：Round 4 与 Round 5 在途红项均已在各自集成后归零；Round 6 并行落码在途的 1 处（`bodies.empty=1` /
 > `EMPTY_BODY=1` / 覆盖率 99.997%，`src/nexus/bukkit/BukkitKernel.java` `SwallowedCauseCapture.flush`，SA-6.16 快照）
-> **亦已在 Round 6 集成时归零**（flush 补 `BehaviorProbe.record` 留痕；入档时点 `tools/ast_report.json` 10:18Z 实查六类全 0）。
+> **亦已在 Round 6 集成时归零**（flush 补 `BehaviorProbe.record` 留痕；入档时点 `tools/ast_report.json` 10:18Z 实查六类全 0）；
+> Round 7 并行落码在途的 1 处（`MappedRegistry.wrapAsHolder` LITERAL_BODY，SA-7.13 快照）**亦已在 Round 7 集成时归零**（10:48Z 实查六类全 0）。
 > 文档只回填复算值不改代码；后续漂移由 verify_docs 如实报 missing。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 31757 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31856 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1583 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25776 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4398 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25828 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4445 | `tools/coverage_checker.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7824 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7826 | `tools/ast_analyzer.py` |
 | 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 | `tools/ast_analyzer.py` |

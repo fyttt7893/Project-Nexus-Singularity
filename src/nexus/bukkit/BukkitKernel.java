@@ -1249,6 +1249,10 @@ public final class BukkitKernel {
      *
      * <p>边界：仅 {@code instanceof ConsoleCommandSender} 的发送者会被本视图包装；玩家、
      * 命令方块等其它发送者不经过本视图，权限表路径原样保留（玩家权限不放宽）。</p>
+     *
+     * <p>SA-8.15：组件消息面（{@code Component} / {@code ComponentLike} / {@code BaseComponent}）
+     * 同样归流 delegate（String 面同通道），不再落到 {@code CommandSender} 桩的接口默认实现
+     * 而被吞掉——见类内「SA-8.15」段。</p>
      */
     static final class OpConsoleSender implements ConsoleCommandSender {
         private final ConsoleCommandSender delegate;
@@ -1272,6 +1276,89 @@ public final class BukkitKernel {
         @Override
         public void sendMessage(String[] messages) {
             delegate.sendMessage(messages);
+        }
+
+        // ================= SA-8.15：组件消息面委托补全（SA-6.8 RC-1 收口） =================
+        //
+        // 根因：dispatch / getConsoleSender 递给插件的发送者是本视图；本视图此前只覆写
+        // String 面，插件直调 sender.sendMessage(Component) / (ComponentLike) 落到
+        // org.bukkit.command.CommandSender 桩的接口默认实现（仅记 BehaviorProbe、不写任何
+        // 通道）→ 消息黑洞（RCON 响应缓冲 / 控制台 / latest.log 三处皆无，LuckPerms 等
+        // adventure 插件 RCON 响应恒空）。现全部经 HostCommandBridge.sendComponent 归流：
+        // legacy（§）序列化 → delegate.sendMessage(String) → 宿主命令源通道（与 String 面同源）。
+
+        /** adventure 组件消息（插件真实调用形状：CommandSender.sendMessage(Component)）。 */
+        @Override
+        public void sendMessage(net.kyori.adventure.text.Component message) {
+            // 真实 Paper：ConsoleCommandSender 实现 Audience，组件经 legacy 序列化后与 String 面同通道
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.sendMessage",
+                    "sendMessage(Component)");
+            HostCommandBridge.sendComponent(delegate, message);
+        }
+
+        /**
+         * ComponentLike 门面（真实 Paper：{@code Audience.sendMessage(ComponentLike)} =
+         * {@code sendMessage(asComponent())}）。先归流为 Component 再桥接：ComponentBuilder 等
+         * 非 Component 实现没有 content()/children() 面，直接 duck-typing 会丢消息。
+         *
+         * <p>注：{@code CommandSender} 桩面尚不能单方声明该 default（Player 同时 extends
+         * Audience 会报 unrelated defaults，见 {@code CommandSender.java} SA-8.15 注记）；
+         * 接口面补齐后本方法即自动成为覆写。</p>
+         */
+        public void sendMessage(net.kyori.adventure.text.ComponentLike message) {
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.sendMessage",
+                    "sendMessage(ComponentLike)");
+            HostCommandBridge.sendComponent(delegate, message == null ? null : message.asComponent());
+        }
+
+        /**
+         * Spigot bungee-chat 组件面（真实 Bukkit：{@code CommandSender.sendMessage(BaseComponent)}，
+         * 已废弃但仍在用）。接口桩尚未声明该重载（见 round_8_agent_15 REQUESTS），此处按
+         * 具体类型补全——接口面补齐后自动成为覆写。
+         * 文本抽取走真实 API {@code toLegacyText()}（§ 码）→ {@code toPlainText()}（duck-typing
+         * 反射，对 shade/relocate 过的 bungee-chat 同样有效），再委托 delegate 的 String 面；
+         * 两者皆不可用时回退 {@link HostCommandBridge#sendComponent} 的 duck-typing。
+         */
+        public void sendMessage(net.md_5.bungee.api.chat.BaseComponent component) {
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.sendMessage",
+                    "sendMessage(BaseComponent)");
+            sendBaseComponent(component);
+        }
+
+        /** 同上，数组重载（真实 Bukkit：{@code sendMessage(BaseComponent...)}）：逐个下发。 */
+        public void sendMessage(net.md_5.bungee.api.chat.BaseComponent... components) {
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.OpConsoleSender.sendMessage",
+                    "sendMessage(BaseComponent[])");
+            if (components == null) {
+                return;
+            }
+            for (net.md_5.bungee.api.chat.BaseComponent component : components) {
+                sendBaseComponent(component);
+            }
+        }
+
+        /** BaseComponent → 文本 → delegate String 面（抽取链见 {@link #sendMessage(net.md_5.bungee.api.chat.BaseComponent)}）。 */
+        private void sendBaseComponent(Object component) {
+            if (component == null) {
+                return;
+            }
+            String text = null;
+            for (String extractor : new String[] {"toLegacyText", "toPlainText"}) {
+                try {
+                    Object value = component.getClass().getMethod(extractor).invoke(component);
+                    if (value instanceof String && !((String) value).isEmpty()) {
+                        text = (String) value;
+                        break;
+                    }
+                } catch (Throwable extractorUnavailable) {
+                    // 该实现无此抽取面 → 试下一个 / 回退 duck-typing
+                }
+            }
+            if (text != null) {
+                delegate.sendMessage(text);
+            } else {
+                HostCommandBridge.sendComponent(delegate, component);
+            }
         }
 
         @Override

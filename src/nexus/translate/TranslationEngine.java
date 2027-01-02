@@ -34,6 +34,10 @@ import nexus.core.NexusLogger;
  *       来自官方 ProGuard 文件，SHA1 校验）。SA-7.7 起 mojmap 表 miss 的名字再走
  *       Spigot 类名链（Bukkit 插件按 Spigot 映射编译：RegistryBlockID/BlockPosition/
  *       BiomeBase… -> mojmap -> 宿主 obf；表 data/mappings/spigot_class_names.properties）。
+ *       SA-8.10 起 Spigot 命名空间语境（会话置位或类级预扫命中 Spigot-only 名）：与 mojmap
+ *       同名异指的 Spigot 名（Fluid=FluidState、MobEffect=MobEffectInstance）先于 mojmap 查
+ *       语境冲突表 data/mappings/spigot_class_names_ctx.properties，desc/signature 内嵌类型
+ *       与成员链 owner 归一同源切换（Dynmap IBlockData.u:()LFluid; -> dtc.u:()Lepe;）。
  *   [C] InterfaceKindFilter（SA-5.6）：[A] 链最上游的类头守卫——implements 表中
  *       重映射目标在宿主解析为 class/record 的接口（跨版 interface→record 形态变化，
  *       如 1.20.1 ArmorMaterial -> 1.21.1 final record csg）剔除并记
@@ -95,6 +99,8 @@ public final class TranslationEngine {
         // 先记位置再 boot（懒加载面按此定位；-Dnexus.spigotClassNames 显式路径优先）。
         if (mappingsFile != null) {
             spigotClassNamesBeside = mappingsFile.toAbsolutePath().resolveSibling(SPIGOT_CLASS_NAMES_FILE);
+            // SA-8.10：Spigot 语境冲突表（Fluid=FluidState 等同名异指条目）与主表同目录。
+            spigotContextNamesBeside = mappingsFile.toAbsolutePath().resolveSibling(SPIGOT_CONTEXT_NAMES_FILE);
         }
         try {
             ProguardMappings mappings = ProguardMappings.loadCached(mappingsFile);
@@ -379,11 +385,15 @@ public final class TranslationEngine {
         if (session == null || !session.active) {
             return bytes;
         }
-        byte[] afterCalls = rewriteCalls(className, bytes, session);
-        return remapNamespace(className, afterCalls, session);
+        // SA-8.10：Spigot 命名空间语境（会话显式置位 / 类级预扫命中 Spigot-only 名）——[A] 的 desc
+        // 咨询面与 [B] 类名链对本类使用同一判定，两阶段的 Fluid->FluidState 等语境改写保持一致。
+        boolean spigotCtx = session.spigotContext(className, bytes);
+        byte[] afterCalls = rewriteCalls(className, bytes, session, spigotCtx);
+        return remapNamespace(className, afterCalls, session, spigotCtx);
     }
 
-    private byte[] rewriteCalls(String className, byte[] bytes, TranslationSession session) {
+    private byte[] rewriteCalls(String className, byte[] bytes, TranslationSession session,
+            boolean spigotCtx) {
         try {
             boolean[] touched = {false};
             // R8-12：宿主为 1.20.5+ RL 私有构造器形态时，先预扫本类——全部构造调用
@@ -501,7 +511,7 @@ public final class TranslationEngine {
                                         && !className.startsWith("com/mojang/")
                                         && (desc.contains("Lnet/minecraft/") || desc.contains("Lcom/mojang/"))) {
                                     if (fieldDescRemapper == null) {
-                                        fieldDescRemapper = new NamespaceRemapper(session);
+                                        fieldDescRemapper = new NamespaceRemapper(session, spigotCtx);
                                     }
                                     String mappedDesc = fieldDescRemapper.mapDesc(desc);
                                     if (mappedDesc.contains("Lnet/minecraft/")
@@ -544,7 +554,7 @@ public final class TranslationEngine {
                             valueHolderWrapped)
                     : callRewriter;
             reader.accept(new InterfaceKindFilter(valueBridge, className, session, touched,
-                    kindDropped), 0);
+                    kindDropped, spigotCtx), 0);
             if (rlBridged[0] > 0) {
                 NexusLogger.info("RL-CTOR-BRIDGE: " + className + " " + rlBridged[0]
                         + " 'new ResourceLocation(...)' call(s) rewritten to factory bridge");
@@ -624,14 +634,17 @@ public final class TranslationEngine {
         private final TranslationSession session;
         private final boolean[] touched;
         private final int[] kindDropped;
+        /** SA-8.10：本类 Spigot 命名空间语境（与 [B] 同一判定，接口目标名解析同源）。 */
+        private final boolean spigotCtx;
 
         InterfaceKindFilter(ClassVisitor downstream, String className,
-                TranslationSession session, boolean[] touched, int[] kindDropped) {
+                TranslationSession session, boolean[] touched, int[] kindDropped, boolean spigotCtx) {
             super(Opcodes.ASM9, downstream);
             this.className = className;
             this.session = session;
             this.touched = touched;
             this.kindDropped = kindDropped;
+            this.spigotCtx = spigotCtx;
         }
 
         @Override
@@ -652,7 +665,7 @@ public final class TranslationEngine {
                 super.visit(version, access, name, signature, superName, interfaces);
                 return;
             }
-            NamespaceRemapper ns = new NamespaceRemapper(session);
+            NamespaceRemapper ns = new NamespaceRemapper(session, spigotCtx);
             ClassLoader bayLoader = session.loader() == null ? null : session.loader().asClassLoader();
             List<String> kept = new ArrayList<>(interfaces.length);
             List<String> droppedTargets = new ArrayList<>();
@@ -2258,6 +2271,12 @@ public final class TranslationEngine {
 
 
     private byte[] remapNamespace(String className, byte[] bytes, TranslationSession session) {
+        // SA-8.10：生成类/无预扫调用方按同一会话判定（自动模式 = 对本类字节做 Spigot-only 名预扫）。
+        return remapNamespace(className, bytes, session, session.spigotContext(className, bytes));
+    }
+
+    private byte[] remapNamespace(String className, byte[] bytes, TranslationSession session,
+            boolean spigotCtx) {
         // 热修复 #28（Round 7 首因日志坐实：ClassCircularityError——COMPUTE_FRAMES 的
         // getCommonSuperClass 在 defineClass 进行中递归 loadClass 未定义的类）：
         // 无 net/minecraft（mojmap）与 class_（intermediary）引用的类直通——
@@ -2270,7 +2289,7 @@ public final class TranslationEngine {
             nexus.load.LoaderAwareClassWriter writer = new nexus.load.LoaderAwareClassWriter(
                     reader, session.loader() == null ? null : session.loader().asClassLoader(),
                     ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
-            NamespaceRemapper nsRemapper = new NamespaceRemapper(session);
+            NamespaceRemapper nsRemapper = new NamespaceRemapper(session, spigotCtx);
             // R8-2（F 簇 carpet 根修）：桥接生成成员去重（同签名唯一桥）。桥接桩
             // （nexus-api.jar 下沉面）按各命名系统引用面生成——同一方法多形态共存
             // （obf 直名 / mojmap / SRG m_ / intermediary method_，如 MinecraftServer 的
@@ -2345,9 +2364,20 @@ public final class TranslationEngine {
     final class NamespaceRemapper extends Remapper {
         private final TranslationSession session;
         private final Map<String, String> methodCache = new HashMap<>();
+        /**
+         * SA-8.10：本类是否处于 Spigot 命名空间语境（会话置位 / 类级预扫命中 Spigot-only 名，
+         * 由 {@link TranslationSession#spigotContext} 判定）。置位时与 mojmap 同名异指的 Spigot 名
+         * （Fluid=FluidState、MobEffect=MobEffectInstance）先于 mojmap 查语境冲突表。
+         */
+        private final boolean spigotCtx;
 
         NamespaceRemapper(TranslationSession session) {
+            this(session, false);
+        }
+
+        NamespaceRemapper(TranslationSession session, boolean spigotCtx) {
             this.session = session;
+            this.spigotCtx = spigotCtx;
         }
 
         @Override
@@ -2359,6 +2389,21 @@ public final class TranslationEngine {
                 return internalName;
             }
             String mojmap = internalName.replace('/', '.');
+            // SA-8.10：Spigot 语境冲突表先于 mojmap（ASM ClassRemapper 的全部类名出口——owner、
+            // desc/signature 内嵌类型、帧、注解、checkcast、ldc type——都经本方法，故 desc 内嵌的
+            // `Lnet/minecraft/world/level/material/Fluid;` 在此同源换为 FluidState -> epe，
+            // 无需在 mapDesc 前单独改写 desc）。非语境类不进入，mojmap 语义零扰动。
+            if (spigotCtx) {
+                String ctxMojmap = spigotCtxToMojmap(mojmap);
+                if (ctxMojmap != null) {
+                    String ctxObf = hostMappings.obfInternal(ctxMojmap);
+                    if (ctxObf != null) {
+                        logSpigotContextClass(internalName, ctxMojmap, ctxObf);
+                        session.recordSpigotContextResolve(internalName, ctxMojmap, ctxObf);
+                        return ctxObf;
+                    }
+                }
+            }
             String obf = hostMappings.obfInternal(mojmap);
             if (obf != null) {
                 return obf;
@@ -2389,6 +2434,7 @@ public final class TranslationEngine {
             // SA-7.7：Spigot 类名 owner 归一为 mojmap owner（mojmap 表 miss 才归一），ProGuard/层级回退面按真实类解析。
             owner = spigotOwnerToMojmapOwner(owner);
             if (owner.startsWith("net/minecraft/")) {
+                // 字段键不含 desc（ProGuard 字段表按 owner/name 记录），语境仅体现在 owner 归一。
                 String obf = hostMappings.memberToObf.get(ProguardMappings.memberKey(
                         owner.replace('/', '.'), name, ""));
                 if (obf != null) {
@@ -2461,7 +2507,8 @@ public final class TranslationEngine {
         }
 
         private String resolveMethodName(String owner, String name, String desc) {
-            String argsOnly = argsOnlyDesc(desc);
+            // SA-8.10：Spigot 语境下实参 desc 内嵌的 Spigot 类名先换成 mojmap 形态（ProGuard 键为 mojmap 实参）。
+            String argsOnly = spigotCtxArgsToMojmap(argsOnlyDesc(desc));
             String obf = hostMappings.memberToObf.get(ProguardMappings.memberKey(
                     owner.replace('/', '.'), name, argsOnly));
             if (obf != null) {
@@ -2615,6 +2662,14 @@ public final class TranslationEngine {
                     return owner;
                 }
                 String dotted = owner.replace('/', '.');
+                // SA-8.10：Spigot 语境下冲突表先于 mojmap 判定（Spigot Fluid -> FluidState，
+                // 即使 Spigot 名同时是 mojmap 表内的另一类）。
+                if (spigotCtx) {
+                    String ctx = spigotCtxToMojmap(dotted);
+                    if (ctx != null && hostMappings.obfInternal(ctx) != null) {
+                        return ctx.replace('.', '/');
+                    }
+                }
                 if (hostMappings.obfInternal(dotted) != null) {
                     return owner; // mojmap 已知：类名链 map() 亦走 mojmap 直达，与此处同源
                 }
@@ -2622,6 +2677,44 @@ public final class TranslationEngine {
                 return moj == null ? owner : moj.replace('.', '/');
             } catch (Throwable ignored) {
                 return owner; // 归一失败绝不影响成员解析
+            }
+        }
+
+        /**
+         * SA-8.10：Spigot 语境下把 desc 内嵌的 Spigot 类名换成 mojmap 名（语境冲突表 -> 主表，均仅
+         * net/minecraft/* 名；主表只在 mojmap miss 时参与，故对 mojmap 名零改动）。非语境/无改动返回原串。
+         */
+        private String spigotCtxArgsToMojmap(String desc) {
+            if (!spigotCtx || desc == null || desc.isEmpty() || !desc.contains("Lnet/minecraft/")) {
+                return desc;
+            }
+            try {
+                StringBuilder sb = new StringBuilder(desc.length());
+                int i = 0;
+                while (i < desc.length()) {
+                    int start = desc.indexOf("Lnet/minecraft/", i);
+                    if (start < 0) {
+                        sb.append(desc, i, desc.length());
+                        break;
+                    }
+                    int end = desc.indexOf(';', start);
+                    if (end < 0) {
+                        sb.append(desc, i, desc.length());
+                        break;
+                    }
+                    String dotted = desc.substring(start + 1, end).replace('/', '.');
+                    String moj = spigotCtxToMojmap(dotted);
+                    if (moj == null && hostMappings.obfInternal(dotted) == null) {
+                        moj = spigotToMojmap(dotted);
+                    }
+                    sb.append(desc, i, start + 1);
+                    sb.append(moj == null ? desc.substring(start + 1, end) : moj.replace('.', '/'));
+                    sb.append(';');
+                    i = end + 1;
+                }
+                return sb.toString();
+            } catch (Throwable ignored) {
+                return desc;
             }
         }
 
@@ -2799,6 +2892,24 @@ public final class TranslationEngine {
     private static final java.util.Set<String> SPIGOT_CLASS_LOGGED =
             ConcurrentHashMap.newKeySet();
 
+    // ================= SA-8.10 Spigot 命名空间语境（同名异指冲突表） =================
+
+    /**
+     * SA-8.10：Spigot 语境冲突表文件名（data/mappings/spigot_class_names_ctx.properties，与主表同目录）。
+     * 收录「与 mojmap 同名但指向不同类」的 Spigot 名（Spigot Fluid = mojmap FluidState、Spigot MobEffect =
+     * mojmap MobEffectInstance），只在 Spigot 命名空间语境下先于 mojmap 查询；空表 = 语境面关闭。
+     */
+    static final String SPIGOT_CONTEXT_NAMES_FILE = "spigot_class_names_ctx.properties";
+    private static final String SPIGOT_CONTEXT_NAMES_PROP = "nexus.spigotClassNamesCtx";
+    /** 会话未置位时的全局默认（-Dnexus.spigotNamespace=true|false；未设 = 按类预扫自动判定）。 */
+    private static final String SPIGOT_NAMESPACE_PROP = "nexus.spigotNamespace";
+    private static volatile Path spigotContextNamesBeside;
+    /** dotted Spigot 名 -> dotted mojmap 名（语境冲突表）；懒加载一次，空表 = 关闭。 */
+    private static volatile Map<String, String> spigotContextClassNames;
+    /** SA-8.10：[TRANSLATE] CLASS 语境日志去重集（每个 Spigot 名一行；有界防刷屏）。 */
+    private static final java.util.Set<String> SPIGOT_CTX_LOGGED =
+            ConcurrentHashMap.newKeySet();
+
     /** Spigot 类名表（dotted -> dotted，只读快照）；永不返回 null（自测断言面）。 */
     public static Map<String, String> spigotClassNames() {
         Map<String, String> t = spigotClassNames;
@@ -2806,7 +2917,8 @@ public final class TranslationEngine {
             synchronized (TranslationEngine.class) {
                 t = spigotClassNames;
                 if (t == null) {
-                    t = loadSpigotClassNames();
+                    t = loadSpigotTable(SPIGOT_CLASS_NAMES_FILE, SPIGOT_CLASS_NAMES_PROP, spigotClassNamesBeside,
+                            "Spigot class-name table", "Spigot -> mojmap -> host obf; consulted only when the mojmap table misses");
                     spigotClassNames = t;
                 }
             }
@@ -2814,21 +2926,42 @@ public final class TranslationEngine {
         return t;
     }
 
-    /** 加载表：-Dnexus.spigotClassNames > 宿主映射文件旁 > nexus.home|user.dir 下 data/mappings/。 */
-    private static Map<String, String> loadSpigotClassNames() {
+    /** SA-8.10：Spigot 语境冲突表（dotted -> dotted，只读快照）；永不返回 null（自测断言面）。 */
+    public static Map<String, String> spigotContextClassNames() {
+        Map<String, String> t = spigotContextClassNames;
+        if (t == null) {
+            synchronized (TranslationEngine.class) {
+                t = spigotContextClassNames;
+                if (t == null) {
+                    t = loadSpigotTable(SPIGOT_CONTEXT_NAMES_FILE, SPIGOT_CONTEXT_NAMES_PROP,
+                            spigotContextNamesBeside, "Spigot context class-name table",
+                            "Spigot-namespace context only: consulted BEFORE the mojmap table for same-name classes"
+                                    + " (Fluid=FluidState, MobEffect=MobEffectInstance)");
+                    spigotContextClassNames = t;
+                }
+            }
+        }
+        return t;
+    }
+
+    /**
+     * 加载一张 Spigot 类名表（SA-7.7 主表 / SA-8.10 语境表同一解析器）：-D 属性 > 宿主映射文件旁 >
+     * nexus.home|user.dir 下 data/mappings/<fileName>。仅收 net.minecraft.*=net.minecraft.* 形键值。
+     */
+    private static Map<String, String> loadSpigotTable(String fileName, String propKey, Path beside,
+            String label, String semantics) {
         List<Path> candidates = new ArrayList<>();
-        String prop = System.getProperty(SPIGOT_CLASS_NAMES_PROP);
+        String prop = System.getProperty(propKey);
         if (prop != null && !prop.isBlank()) {
             candidates.add(Path.of(prop.trim()));
         }
-        Path beside = spigotClassNamesBeside;
         if (beside != null) {
             candidates.add(beside);
         }
         String home = System.getProperty("nexus.home");
         candidates.add(Path.of(home == null || home.isBlank()
                 ? System.getProperty("user.dir", ".") : home.trim(), "data", "mappings",
-                SPIGOT_CLASS_NAMES_FILE));
+                fileName));
         for (Path p : candidates) {
             if (!java.nio.file.Files.isRegularFile(p)) {
                 continue;
@@ -2851,17 +2984,16 @@ public final class TranslationEngine {
                     }
                 }
                 Map<String, String> frozen = Collections.unmodifiableMap(table);
-                NexusLogger.info("Spigot class-name table loaded: " + frozen.size() + " entries from " + p
+                NexusLogger.info(label + " loaded: " + frozen.size() + " entries from " + p
                         + (skipped > 0 ? " (" + skipped + " malformed line(s) skipped)" : "")
-                        + " (Spigot -> mojmap -> host obf; consulted only when the mojmap table misses)");
+                        + " (" + semantics + ")");
                 return frozen;
             } catch (Throwable t) {
-                NexusLogger.warn("Spigot class-name table unreadable at " + p
-                        + " (Spigot class-name chain disabled): " + t);
+                NexusLogger.warn(label + " unreadable at " + p + " (" + label + " disabled): " + t);
             }
         }
-        NexusLogger.info("Spigot class-name table absent (looked at " + candidates.size()
-                + " path(s), e.g. " + candidates.get(candidates.size() - 1) + "); Spigot class-name chain disabled");
+        NexusLogger.info(label + " absent (looked at " + candidates.size() + " path(s), e.g. "
+                + candidates.get(candidates.size() - 1) + "); " + label + " disabled");
         return Collections.emptyMap();
     }
 
@@ -2905,6 +3037,100 @@ public final class TranslationEngine {
         } catch (Throwable ignored) {
             // 日志失败绝不影响解析
         }
+    }
+
+    /**
+     * SA-8.10：Spigot 语境冲突表查询（dotted 进 / dotted 出）；非语境表条目或表空返回 null。
+     * 仅精确键（语境表条目都是顶层类，不做内部类派生——同名异指的内部类需显式列出）。
+     */
+    static String spigotCtxToMojmap(String dotted) {
+        Map<String, String> t = spigotContextClassNames();
+        if (t.isEmpty() || dotted == null || !dotted.startsWith("net.minecraft.")) {
+            return null;
+        }
+        return t.get(dotted);
+    }
+
+    /** SA-8.10：每个语境名一行 [TRANSLATE] CLASS 日志（from -> mojmap -> obf；有界去重）。 */
+    private static void logSpigotContextClass(String spigotInternal, String mojmap, String obf) {
+        try {
+            if (SPIGOT_CTX_LOGGED.size() >= 4096 || !SPIGOT_CTX_LOGGED.add(spigotInternal)) {
+                return;
+            }
+            NexusLogger.info("[TRANSLATE] CLASS " + spigotInternal + " -> " + mojmap + " -> " + obf
+                    + " (spigot-namespace context: same-name Spigot entry consulted before the mojmap table)");
+        } catch (Throwable ignored) {
+            // 日志失败绝不影响解析
+        }
+    }
+
+    /** SA-8.10：类级预扫命中模式（desc/signature 内嵌的类名；不含 `;`/`<`，精确到类名边界）。 */
+    private static final java.util.regex.Pattern EMBEDDED_MC_NAME =
+            java.util.regex.Pattern.compile("L(net/minecraft/[^;<]+);");
+
+    /**
+     * SA-8.10：类级预扫——字节常量池是否精确引用任一主表 Spigot-only 名（如 IBlockData、BlockPosition）。
+     * 命中 = 本类按 Spigot 映射编译（Spigot 命名空间语境）。只读常量池 Utf8（CONSTANT_Class 的裸类名 +
+     * desc/signature 内嵌的 `Lnet/minecraft/...;`），不解析代码、不定义类；字节级无 net/minecraft 引用直返。
+     * 精确匹配（`Chunk` 不命中 `ChunkAccess`），mojmap 编译的 Forge/Fabric mod 不会命中主表任何键。
+     *
+     * @return 首个命中的 Spigot 名（internal）；未命中 null。
+     */
+    static String firstSpigotOnlyRef(byte[] bytes) {
+        Map<String, String> table = spigotClassNames();
+        if (table.isEmpty() || bytes == null || bytes.length < 10
+                || indexOf(bytes, NET_MC) < 0
+                || bytes[0] != (byte) 0xCA || bytes[1] != (byte) 0xFE
+                || bytes[2] != (byte) 0xBA || bytes[3] != (byte) 0xBE) {
+            return null;
+        }
+        try {
+            int pos = 8; // magic(4) + minor(2) + major(2)
+            int cpCount = ((bytes[pos] & 0xFF) << 8) | (bytes[pos + 1] & 0xFF);
+            pos += 2;
+            for (int i = 1; i < cpCount; i++) {
+                int tag = bytes[pos++] & 0xFF;
+                if (tag == 1) { // CONSTANT_Utf8（Modified UTF-8：ASCII 类名与 ISO-8859-1 一一对应）
+                    int len = ((bytes[pos] & 0xFF) << 8) | (bytes[pos + 1] & 0xFF);
+                    pos += 2;
+                    String s = new String(bytes, pos, len, java.nio.charset.StandardCharsets.ISO_8859_1);
+                    pos += len;
+                    if (s.startsWith("net/minecraft/")) {
+                        if (table.containsKey(s.replace('/', '.'))) {
+                            return s;
+                        }
+                    } else if (s.length() > 32 && s.indexOf("Lnet/minecraft/") >= 0) {
+                        java.util.regex.Matcher m = EMBEDDED_MC_NAME.matcher(s);
+                        while (m.find()) {
+                            if (table.containsKey(m.group(1).replace('/', '.'))) {
+                                return m.group(1);
+                            }
+                        }
+                    }
+                } else if (tag == 3 || tag == 4) { // Integer / Float
+                    pos += 4;
+                } else if (tag == 5 || tag == 6) { // Long / Double（占两个常量池槽）
+                    pos += 8;
+                    i++;
+                } else if (tag == 7 || tag == 8 || tag == 16 || tag == 19 || tag == 20) {
+                    pos += 2; // Class / String / MethodType / Module / Package
+                } else if (tag == 9 || tag == 10 || tag == 11 || tag == 12 || tag == 17 || tag == 18) {
+                    pos += 4; // Fieldref / Methodref / InterfaceMethodref / NameAndType / Dynamic / InvokeDynamic
+                } else if (tag == 15) {
+                    pos += 3; // MethodHandle
+                } else {
+                    return null; // 未知 tag：保守不判语境（mojmap 语义保持）
+                }
+            }
+        } catch (Throwable ignored) {
+            // 预扫失败 = 不判语境（引擎行为与接入前一致）
+        }
+        return null;
+    }
+
+    /** SA-8.10：类级预扫是否命中任一主表 Spigot-only 名（自测断言面）。 */
+    static boolean referencesSpigotOnlyName(byte[] bytes) {
+        return firstSpigotOnlyRef(bytes) != null;
     }
 
     // ================= 适配器生成（ASM 动态字节码） =================
@@ -2994,6 +3220,15 @@ public final class TranslationEngine {
         final java.util.Set<String> valueBridgesDefined = ConcurrentHashMap.newKeySet();
         /** SA-7.7：Spigot 类名链台账（每解析一条一行：Spigot 名 -> mojmap -> 宿主 obf；上限防刷屏）。 */
         final List<String> spigotClassResolves = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-8.10：Spigot 命名空间语境类台账（每类一行：类名 (reason)；上限防刷屏）。 */
+        final List<String> spigotContextClasses = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-8.10：语境冲突表解析台账（每条一行：Spigot 名 -> mojmap -> 宿主 obf；上限防刷屏）。 */
+        final List<String> spigotContextResolves = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-8.10：会话级 Spigot 命名空间模式覆盖（null = 自动按类预扫；TRUE 强制；FALSE 关闭）。 */
+        private volatile Boolean spigotNamespaceOverride;
+        /** SA-8.10：自动模式的类级判定缓存（类名 -> 语境；有界）。 */
+        private final Map<String, Boolean> spigotContextCache =
+                java.util.Collections.synchronizedMap(new HashMap<>());
         /** SA-7.9：Holder<record> 形态宿主槽改写计数（toHolder + desc 改写；自测断言面）。 */
         private final java.util.concurrent.atomic.AtomicInteger valueHolderWraps =
                 new java.util.concurrent.atomic.AtomicInteger();
@@ -3080,6 +3315,95 @@ public final class TranslationEngine {
         /** SA-7.7：本会话（舱）全部 Spigot 类名链解析项（报告/自测断言面）。 */
         public List<String> spigotClassResolves() {
             return new ArrayList<>(spigotClassResolves);
+        }
+
+        /**
+         * SA-8.10：会话级 Spigot 命名空间模式。Bukkit 插件舱可显式置位（TRUE：舱内所有 mod 类按 Spigot 映射
+         * 解释，冲突表先于 mojmap）；FALSE 关闭；null 恢复自动（按类预扫 / -Dnexus.spigotNamespace）。
+         */
+        public void setSpigotNamespace(Boolean mode) {
+            spigotNamespaceOverride = mode;
+        }
+
+        /** SA-8.10：会话级覆盖值（null = 自动；自测断言面）。 */
+        public Boolean spigotNamespaceOverride() {
+            return spigotNamespaceOverride;
+        }
+
+        /**
+         * SA-8.10：本类是否按 Spigot 命名空间语境重映射。判定序：
+         * <ol>
+         *   <li>net/minecraft/* 、com/mojang/* 类自身永不进入语境（MC 类字节按 mojmap 解释）；</li>
+         *   <li>会话显式置位（{@link #setSpigotNamespace}）> -Dnexus.spigotNamespace；</li>
+         *   <li>自动：类级预扫（{@link TranslationEngine#firstSpigotOnlyRef}）——常量池精确引用任一
+         *       主表 Spigot-only 名（IBlockData、BlockPosition…）即判为 Spigot 编译类；mojmap 编译的
+         *       Forge/Fabric mod 不命中任何 Spigot-only 键，语境关闭 = 引擎行为与接入前一致。</li>
+         * </ol>
+         * 自动模式结果按类名缓存（同一会话 [A]/[B]/生成类重复咨询零重复预扫）。
+         */
+        public boolean spigotContext(String className, byte[] bytes) {
+            if (className == null || className.startsWith("net/minecraft/") || className.startsWith("com/mojang/")) {
+                return false;
+            }
+            Boolean mode = spigotNamespaceOverride;
+            if (mode == null) {
+                mode = spigotNamespaceDefault();
+            }
+            if (mode != null) {
+                if (mode) {
+                    recordSpigotContextClass(className, "session-forced");
+                }
+                return mode;
+            }
+            if (spigotClassNames().isEmpty() && spigotContextClassNames().isEmpty()) {
+                return false; // 两表皆空：语境面无数据，关闭
+            }
+            Boolean cached = spigotContextCache.get(className);
+            if (cached != null) {
+                return cached;
+            }
+            String hit = firstSpigotOnlyRef(bytes);
+            boolean ctx = hit != null;
+            if (spigotContextCache.size() < 4096) {
+                spigotContextCache.put(className, ctx);
+            }
+            if (ctx) {
+                recordSpigotContextClass(className, "prescan hit " + hit);
+            }
+            return ctx;
+        }
+
+        /** SA-8.10：-Dnexus.spigotNamespace 全局默认（true/false；未设或非法 = null 自动）。 */
+        private static Boolean spigotNamespaceDefault() {
+            String v = System.getProperty(SPIGOT_NAMESPACE_PROP);
+            if (v == null || v.isBlank()) {
+                return null;
+            }
+            return Boolean.parseBoolean(v.trim());
+        }
+
+        /** SA-8.10：语境类台账（每类一行；上限防刷屏）。 */
+        private void recordSpigotContextClass(String className, String reason) {
+            if (spigotContextClasses.size() < 256) {
+                spigotContextClasses.add(className + " (" + reason + ")");
+            }
+        }
+
+        /** SA-8.10：本会话（舱）全部 Spigot 语境类（报告/自测断言面）。 */
+        public List<String> spigotContextClasses() {
+            return new ArrayList<>(spigotContextClasses);
+        }
+
+        /** SA-8.10：语境冲突表解析台账（每条一行；上限防刷屏）。 */
+        void recordSpigotContextResolve(String spigot, String mojmap, String obf) {
+            if (spigotContextResolves.size() < 256) {
+                spigotContextResolves.add(spigot + " -> " + mojmap + " -> " + obf);
+            }
+        }
+
+        /** SA-8.10：本会话（舱）全部语境冲突表解析项（报告/自测断言面）。 */
+        public List<String> spigotContextResolves() {
+            return new ArrayList<>(spigotContextResolves);
         }
 
         /** SA-7.9：Holder<record> 形态宿主槽改写计数 +1（台账行已含 [holder-wrap] 标记）。 */

@@ -49,6 +49,14 @@ import nexus.translate.TranslationEngine;
  *       线程——宿主在 Brigadier 回调返回后立即组装 RCON 响应，异步行永远赶不上。
  *       故对带 getBuffer() 的 RCON 源在回调返回前做有界轮询收集，确保响应非空。</li>
  * </ol>
+ *
+ * <h2>SA-8.7（Round 8）：插件命令子命令参数注册（SA-7.8 REQUEST #1）</h2>
+ * 旧桥只注册 bare literal：{@code <cmd> <args>} 在 Brigadier 下抛
+ * {@code Incorrect argument for command}，executor 不被调用（{@code chunky version} /
+ * {@code lp info} 等子命令形态必 SYNTAX）。现 {@link #registerLiteral} 在 bare executes 之外
+ * 再挂 {@code then(argument("args", greedyString()).executes(同一代理))}：参数不解析、整行经
+ * {@code CommandContext.getInput()} 交 Bukkit dispatch 按空格拆分（真实 Bukkit PluginCommand
+ * 的 Brigadier 面同构）。bare 形态行为不变；日志以 {@code args-node=greedyString|ABSENT} 标记。
  */
 public final class HostCommandBridge {
 
@@ -157,6 +165,23 @@ public final class HostCommandBridge {
             Object command = Proxy.newProxyInstance(commandClass.getClassLoader(),
                     new Class[] {commandClass}, new CommandHandler(label));
             executes.invoke(builder, command);
+            // SA-8.7（SA-7.8 REQUEST #1）：bare literal 只覆盖 `<label>` 空参形态——Brigadier
+            // 对带尾随输入的 bare 节点抛 Incorrect argument for command，executor 根本不被调用
+            // （`chunky version` / `lp info` 等子命令形态在旧桥下必 SYNTAX）。真实 Bukkit 的
+            // PluginCommand Brigadier 面同样挂 greedy string 参数节点透传尾随输入。现补
+            // `args` = StringArgumentType.greedyString() 子节点 + 同一 CommandHandler 代理
+            // （空执行器：不解析参数，只让 `<label> <任意尾随输入>` 可达 executor；参数由
+            // CommandHandler 取 CommandContext.getInput() 整行后交 BukkitKernel.dispatch
+            // 按空格拆分 -> PluginCommand.execute(sender, label, String[] args)）。
+            // 挂接失败只降级为 bare（不阻断 bare 注册），日志以 args-node=ABSENT 标记。
+            boolean argsAttached = false;
+            try {
+                attachGreedyArgs(builder, command);
+                argsAttached = true;
+            } catch (Throwable attachFailed) {
+                NexusLogger.error("HostCommandBridge: greedy args node attach failed for '/" + label
+                        + "' (subcommand forms will SYNTAX; bare form unaffected)", attachFailed);
+            }
             // brigadier 真实 API：dispatcher.register(LiteralArgumentBuilder)（不是 node！）
             // 运行时发现参数可赋值的 register 重载
             Class<?> dispatcherClass = dispatcher.getClass();
@@ -174,9 +199,64 @@ public final class HostCommandBridge {
             }
             register.invoke(dispatcher, builder);
             NexusLogger.info("HostCommandBridge: '/" + label + "' registered into host Brigadier dispatcher"
-                    + (pluginCommand ? " (plugin command)" : ""));
+                    + (pluginCommand ? " (plugin command)" : "")
+                    + " args-node=" + (argsAttached ? "greedyString" : "ABSENT"));
         } catch (Throwable t) {
             NexusLogger.error("HostCommandBridge: failed to register '/" + label + "'", t);
+        }
+    }
+
+    /**
+     * SA-8.7：给 literal builder 挂 {@code then(argument("args", greedyString()).executes(command))}。
+     *
+     * <p>全部经 hostLoader 运行时发现（与 {@link #registerLiteral} 同一原则：按方法名 + 参数数 +
+     * 可赋值性匹配，免疫跨类加载器 brigadier 类型身份分裂）。{@code then} 有
+     * {@code then(ArgumentBuilder)} / {@code then(CommandNode)} 两个单参重载，用参数类型
+     * {@code isInstance(argsBuilder)} 选前者；{@code executes(Command)} 直接复用 literal 节点的
+     * 同一代理，bare 与带参形态走同一条 CommandHandler -> Bukkit dispatch 链。</p>
+     *
+     * @param literalBuilder 已挂 bare executes 的 LiteralArgumentBuilder（hostLoader 副本）
+     * @param command        与 bare 节点相同的 Command 代理（透传整行）
+     * @throws Exception 任一反射步骤失败（调用方降级为 bare）
+     */
+    private void attachGreedyArgs(Object literalBuilder, Object command) throws Exception {
+        Class<?> argBuilderClass = Class.forName(
+                "com.mojang.brigadier.builder.RequiredArgumentBuilder", true, hostLoader);
+        Object greedyString = Class.forName("com.mojang.brigadier.arguments.StringArgumentType",
+                true, hostLoader).getMethod("greedyString").invoke(null);
+        Method argument = null;
+        for (Method m : argBuilderClass.getMethods()) {
+            if (m.getName().equals("argument") && m.getParameterCount() == 2
+                    && m.getParameterTypes()[0] == String.class) {
+                argument = m;
+                break;
+            }
+        }
+        if (argument == null) {
+            throw new IllegalStateException(
+                    "RequiredArgumentBuilder.argument(String, ArgumentType) not found");
+        }
+        Object argsBuilder = argument.invoke(null, "args", greedyString);
+        boolean executed = false;
+        for (Method m : argsBuilder.getClass().getMethods()) {
+            if (m.getName().equals("executes") && m.getParameterCount() == 1) {
+                m.invoke(argsBuilder, command);
+                executed = true;
+                break;
+            }
+        }
+        boolean attached = false;
+        for (Method m : literalBuilder.getClass().getMethods()) {
+            if (m.getName().equals("then") && m.getParameterCount() == 1
+                    && m.getParameterTypes()[0].isInstance(argsBuilder)) {
+                m.invoke(literalBuilder, argsBuilder);
+                attached = true;
+                break;
+            }
+        }
+        if (!executed || !attached) {
+            throw new IllegalStateException("greedy args node attach failed (executes=" + executed
+                    + ", then=" + attached + ")");
         }
     }
 

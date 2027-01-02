@@ -1,0 +1,13 @@
+== scanned classes: 1088
+== METHODS of org/bukkit/command/Command referenced (10)
+M execute:(Lorg/bukkit/command/CommandSender;Ljava/lang/String;[Ljava/lang/String;)Z  <- [com.earth2me.essentials.Essentials]
+M getAliases:()Ljava/util/List;  <- [com.earth2me.essentials.commands.Commandhelp]
+M getDescription:()Ljava/lang/String;  <- [com.earth2me.essentials.Essentials, com.earth2me.essentials.commands.Commandhelp, com.earth2me.essentials.textreader.HelpInput, com.earth2me.essentials.utils.CommandMapUtil]
+M getName:()Ljava/lang/String;  <- [com.earth2me.essentials.AlternativeCommandsHandler, com.earth2me.essentials.Essentials, com.earth2me.essentials.commands.Commandhelp, com.earth2me.essentials.commands.EssentialsCommand, com.earth2me.essentials.textreader.HelpInput, com.earth2me.essentials.utils.CommandMapUtil]
+M getPermission:()Ljava/lang/String;  <- [com.earth2me.essentials.textreader.HelpInput]
+M getUsage:()Ljava/lang/String;  <- [com.earth2me.essentials.Essentials, com.earth2me.essentials.commands.Commandhelp]
+M setDescription:(Ljava/lang/String;)Lorg/bukkit/command/Command;  <- [com.earth2me.essentials.Essentials]
+M setUsage:(Ljava/lang/String;)Lorg/bukkit/command/Command;  <- [com.earth2me.essentials.Essentials]
+M tabComplete:(Lorg/bukkit/command/CommandSender;Ljava/lang/String;[Ljava/lang/String;)Ljava/util/List;  <- [com.earth2me.essentials.Essentials, com.earth2me.essentials.commands.EssentialsCommand]
+M toString:()Ljava/lang/String;  <- [com.earth2me.essentials.utils.CommandMapUtil]
+== FIELDS of org/bukkit/command/Command referenced (0)

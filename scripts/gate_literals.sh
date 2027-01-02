@@ -14,11 +14,12 @@
 #      （bash: grep -qF；python: 字面量 in / re.escape，见 gate_literals.py）。
 #   2. 方括号是正则元字符：[NEXUS-GUI-PROOF] / [NEGATIVE-GATE] 等必须 -F，
 #      否则 ERE 会当字符类误匹配（单字符假阳性）。
-#   3. 本文件行格式严格限定为 LIT_<NAME>='<value>'（单引号、值内无单引号、
-#      行尾可附 # 注释）——python 侧 gate_literals.py 按此格式解析，保持
-#      bash/python 双侧单一来源；修改值请同步核对契约清单
-#      （初版 progress/archive_v96/round_2_agent_11.md；R3-1 扩 35；
-#      R3-14 真实客户端断言链扩 43：progress/round_3_agent_14.md）。
+#   3. 本文件行格式严格限定为 LIT_<NAME>='<value>'（单引号、行尾可附 # 注释）；
+#      值内单引号按 bash 标准惯用法 '"'"' 内嵌（R8-9 起允许，python 侧
+#      gate_literals._parse_sh 解析还原为 '）——保持 bash/python 双侧单一来源；
+#      修改值请同步核对契约清单（初版 progress/archive_v96/round_2_agent_11.md；
+#      R3-1 扩 35；R3-14 真实客户端断言链扩 43：progress/round_3_agent_14.md；
+#      R8-9 RCON/dispatch 契约扩 49：progress/round_8_agent_9.md）。
 #   4. 特征串必须与 src/ 实际输出逐字一致（勿凭记忆改）；各值旁注有 src 锚点。
 #   5. R3-14 双向锚点：gate_literals.py ANCHORS 登记了真实客户端断言链各字面量的
 #      产出方（打印该串的 Java/脚本）与断言方（grep -qF / assertIn 消费）文件，
@@ -81,6 +82,24 @@ LIT_RCON_UNKNOWN_INCOMPLETE='Unknown or incomplete'
 LIT_RCON_UNKNOWN_COMMAND='Unknown command'
 # per-mod 成功装载日志前缀（NexusKernel.java:421/464 "Loaded successfully: <file>"）
 LIT_LOADED_SUCCESSFULLY_PREFIX='Loaded successfully: ' # 注意保留尾随空格
+
+# ---------- R8-9（SA-8.9）RCON/dispatch 契约（SA-6.14 REQUEST #1 / SA-7.14 REQUEST #2 落地） ----------
+# RCON 会话汇总行前缀（rcon_client.py:136/171 末行 "RCON-SUMMARY sent=N received=M"；
+# verify_round.py:259 RCON_SUMMARY_RE / dual_end_judge.py:178 RCON_SUMMARY_LINE 消费）
+LIT_RCON_SUMMARY_PREFIX='RCON-SUMMARY sent='
+# 逐命令失败诊断行前缀（rcon_client.py:167 "!!! NO RESPONSE: %r" / :157 "!!! SEND FAILED: %r"；
+# verify_round.py:260/261 失败标记 / dual_end_judge.py:179 RCON_NO_RESPONSE 正则消费）
+LIT_RCON_NO_RESPONSE_MARK='!!! NO RESPONSE: ' # 注意保留尾随空格
+LIT_RCON_SEND_FAILED_MARK='!!! SEND FAILED: ' # 注意保留尾随空格
+# 内核命令分发行前缀（BukkitKernel.java:1122 "BukkitKernel dispatch: '<label>' -> <Plugin>
+# .onCommand = <result>"；verify_round.py:249 RCON_DISPATCH_PREFIX 断言 label 引号内精确匹配）。
+# 值尾随单引号 = label 左引号，按 bash 惯用法 '"'"' 内嵌（python 侧解析还原为 '）。
+LIT_RCON_DISPATCH_PREFIX='BukkitKernel dispatch: '"'"''
+# dispatch 行结果段（BukkitKernel.java:1123 ".onCommand = " + 运行时布尔拼接）：
+# 基础前缀供产出方锚定（整串源码不可逐字含），=true 整串为旁证判定目标
+# （verify_round.py:250 RCON_DISPATCH_TRUE_RE / _dispatch_evidence）。
+LIT_RCON_DISPATCH_RESULT_PREFIX='.onCommand = ' # 注意保留尾随空格
+LIT_RCON_DISPATCH_TRUE='.onCommand = true'
 
 # ---------- master_test_runner_v8.sh / dual_end_judge.py 特征串（R3-1 接入） ----------
 # 探测完成汇总行（NexusKernel.java:524 "NEXUS-ROUND-SUMMARY: total=…"）

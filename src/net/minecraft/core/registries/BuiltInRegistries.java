@@ -13,6 +13,8 @@
 //            Forge 1.20.1 reobf mod 在运行期引用的 SRG 字段名（f_256xxx_）全集；FarmersDelight-1.20.1 ModPlacementModifiers
 //            实证引用 f_256986_（= PLACEMENT_MODIFIER_TYPE）。
 //   字段一律 public static（非 final）：链接只看名+描述符；HostFieldBridge.putStatic 的反射写路径对 final static 不可写。
+//   SA-8.2（Round 8）新增第四段：静态初始化器把全部注册表字段实例化为 MappedRegistry（DefaultedRegistry 型用
+//   MappedRegistry.DefaultedMappedRegistry），mojmap 名与 SRG 名同实例；重跑 StubGenerator 时同样必须保留。
 package net.minecraft.core.registries;
 
 public class BuiltInRegistries {
@@ -185,4 +187,209 @@ public class BuiltInRegistries {
     // ------------------------------------------------------------------
     public static net.minecraft.core.RegistryBlocks e = null;
     public static net.minecraft.core.RegistryBlocks f = null;
+
+    // ------------------------------------------------------------------
+    // [SA-8.2 · Round 8] 字段实例初始化（internal 模式）—— 承接 SA-6.6 REQUEST #2 / SA-7.5 REQUEST #1
+    //   PLAIN 冒烟：FD-1.21.1 ModPlacementModifiers.<clinit> 与 FD-1.20.1 的 `Registry.key()`/`m_123023_()`
+    //   NPE（"BuiltInRegistries.PLACEMENT_MODIFIER_TYPE"/"f_256986_" is null）。
+    //   审计源：javap -c -p client-1.21.1.jar lt（<clinit> 逐字段 getstatic lu.X → registerSimple/registerDefaulted）
+    //   × javap -c -p lu（<clinit> 的 ldc 字串 = 注册表名； Registries.X = ResourceKey.createRegistryKey(withDefaultNamespace(name))）；
+    //   默认键字串（step/empty/air/pig/plains/none/dummy）同为 lt <clinit> 的 ldc 常量。
+    //   1.20.4 名（BANNER_PATTERN/DECORATED_POT_PATTERNS/ENCHANTMENT/PAINTING_VARIANT）取自 client-1.20.4.jar kd/ke 同法。
+    //   实例：new MappedRegistry(ResourceKey, Lifecycle.stable())；DefaultedRegistry 型字段用
+    //   MappedRegistry.DefaultedMappedRegistry（值面同为 MappedRegistry）。ResourceKey 用既有工厂
+    //   ResourceKey.of(name, name)（等效 createRegistryKey；ResourceKey 领地尚无该命名的静态工厂）。
+    //   mojmap 字段与 SRG 别名字段指向**同一实例**（1.20.1 reobf mod 的 getstatic f_256xxx_ 与 1.21.1 mojmap 的
+    //   getstatic 同样非 null）。POTION：1.20.1 为 DefaultedRegistry("empty")，1.21.1 为 Registry → 用 defaulted 实例同时
+    //   赋给两字段。单字段构造失败只置 null 并告警（不阻断 <clinit>，其余字段照常可用）。
+    //   [legacy] e/f（RegistryBlocks 型，v9.1 生成器自 146 jar 引用面收录、无真实对应）保持 null。
+    // ------------------------------------------------------------------
+    static {
+        nexus.runtime.BehaviorProbe.record("net.minecraft.core.registries.BuiltInRegistries.<clinit>", "<clinit>()V");
+
+        // [1.21.1] Mojang 命名字段（声明序 = lt a..aA；行尾为注册表名 + 默认键）
+        GAME_EVENT = defaulted("step", "game_event"); // a
+        SOUND_EVENT = simple("sound_event"); // b
+        FLUID = defaulted("empty", "fluid"); // c
+        MOB_EFFECT = simple("mob_effect"); // d
+        BLOCK = defaulted("air", "block"); // e
+        ENTITY_TYPE = defaulted("pig", "entity_type"); // f
+        ITEM = defaulted("air", "item"); // g
+        net.minecraft.core.DefaultedRegistry potion = defaulted("empty", "potion"); // h（1.20.1 DefaultedRegistry）
+        POTION = potion;
+        PARTICLE_TYPE = simple("particle_type"); // i
+        BLOCK_ENTITY_TYPE = simple("block_entity_type"); // j
+        CUSTOM_STAT = simple("custom_stat"); // k
+        CHUNK_STATUS = defaulted("empty", "chunk_status"); // l
+        RULE_TEST = simple("rule_test"); // m
+        RULE_BLOCK_ENTITY_MODIFIER = simple("rule_block_entity_modifier"); // n
+        POS_RULE_TEST = simple("pos_rule_test"); // o
+        MENU = simple("menu"); // p
+        RECIPE_TYPE = simple("recipe_type"); // q
+        RECIPE_SERIALIZER = simple("recipe_serializer"); // r
+        ATTRIBUTE = simple("attribute"); // s
+        POSITION_SOURCE_TYPE = simple("position_source_type"); // t
+        COMMAND_ARGUMENT_TYPE = simple("command_argument_type"); // u
+        STAT_TYPE = simple("stat_type"); // v
+        VILLAGER_TYPE = defaulted("plains", "villager_type"); // w
+        VILLAGER_PROFESSION = defaulted("none", "villager_profession"); // x
+        POINT_OF_INTEREST_TYPE = simple("point_of_interest_type"); // y
+        MEMORY_MODULE_TYPE = defaulted("dummy", "memory_module_type"); // z
+        SENSOR_TYPE = defaulted("dummy", "sensor_type"); // A
+        SCHEDULE = simple("schedule"); // B
+        ACTIVITY = simple("activity"); // C
+        LOOT_POOL_ENTRY_TYPE = simple("loot_pool_entry_type"); // D
+        LOOT_FUNCTION_TYPE = simple("loot_function_type"); // E
+        LOOT_CONDITION_TYPE = simple("loot_condition_type"); // F
+        LOOT_NUMBER_PROVIDER_TYPE = simple("loot_number_provider_type"); // G
+        LOOT_NBT_PROVIDER_TYPE = simple("loot_nbt_provider_type"); // H
+        LOOT_SCORE_PROVIDER_TYPE = simple("loot_score_provider_type"); // I
+        FLOAT_PROVIDER_TYPE = simple("float_provider_type"); // J
+        INT_PROVIDER_TYPE = simple("int_provider_type"); // K
+        HEIGHT_PROVIDER_TYPE = simple("height_provider_type"); // L
+        BLOCK_PREDICATE_TYPE = simple("block_predicate_type"); // M
+        CARVER = simple("worldgen/carver"); // N
+        FEATURE = simple("worldgen/feature"); // O
+        STRUCTURE_PLACEMENT = simple("worldgen/structure_placement"); // P
+        STRUCTURE_PIECE = simple("worldgen/structure_piece"); // Q
+        STRUCTURE_TYPE = simple("worldgen/structure_type"); // R
+        PLACEMENT_MODIFIER_TYPE = simple("worldgen/placement_modifier_type"); // S
+        BLOCKSTATE_PROVIDER_TYPE = simple("worldgen/block_state_provider_type"); // T
+        FOLIAGE_PLACER_TYPE = simple("worldgen/foliage_placer_type"); // U
+        TRUNK_PLACER_TYPE = simple("worldgen/trunk_placer_type"); // V
+        ROOT_PLACER_TYPE = simple("worldgen/root_placer_type"); // W
+        TREE_DECORATOR_TYPE = simple("worldgen/tree_decorator_type"); // X
+        FEATURE_SIZE_TYPE = simple("worldgen/feature_size_type"); // Y
+        BIOME_SOURCE = simple("worldgen/biome_source"); // Z
+        CHUNK_GENERATOR = simple("worldgen/chunk_generator"); // aa
+        MATERIAL_CONDITION = simple("worldgen/material_condition"); // ab
+        MATERIAL_RULE = simple("worldgen/material_rule"); // ac
+        DENSITY_FUNCTION_TYPE = simple("worldgen/density_function_type"); // ad
+        BLOCK_TYPE = simple("block_type"); // ae
+        STRUCTURE_PROCESSOR = simple("worldgen/structure_processor"); // af
+        STRUCTURE_POOL_ELEMENT = simple("worldgen/structure_pool_element"); // ag
+        POOL_ALIAS_BINDING_TYPE = simple("worldgen/pool_alias_binding"); // ah
+        CAT_VARIANT = simple("cat_variant"); // ai
+        FROG_VARIANT = simple("frog_variant"); // aj
+        INSTRUMENT = simple("instrument"); // ak
+        DECORATED_POT_PATTERN = simple("decorated_pot_pattern"); // al
+        CREATIVE_MODE_TAB = simple("creative_mode_tab"); // am
+        TRIGGER_TYPES = simple("trigger_type"); // an
+        NUMBER_FORMAT_TYPE = simple("number_format_type"); // ao
+        ARMOR_MATERIAL = simple("armor_material"); // ap
+        DATA_COMPONENT_TYPE = simple("data_component_type"); // aq
+        ENTITY_SUB_PREDICATE_TYPE = simple("entity_sub_predicate_type"); // ar
+        ITEM_SUB_PREDICATE_TYPE = simple("item_sub_predicate_type"); // as
+        MAP_DECORATION_TYPE = simple("map_decoration_type"); // at
+        ENCHANTMENT_EFFECT_COMPONENT_TYPE = simple("enchantment_effect_component_type"); // au
+        ENCHANTMENT_LEVEL_BASED_VALUE_TYPE = simple("enchantment_level_based_value_type"); // av
+        ENCHANTMENT_ENTITY_EFFECT_TYPE = simple("enchantment_entity_effect_type"); // aw
+        ENCHANTMENT_LOCATION_BASED_EFFECT_TYPE = simple("enchantment_location_based_effect_type"); // ax
+        ENCHANTMENT_VALUE_EFFECT_TYPE = simple("enchantment_value_effect_type"); // ay
+        ENCHANTMENT_PROVIDER_TYPE = simple("enchantment_provider_type"); // az
+        REGISTRY = simple("root"); // aA（真实 = WRITABLE_REGISTRY，键 minecraft:root）
+
+        // [1.20.4 / 24w06a] 1.21.1 已移除的 Mojang 名（名字取自 1.20.4 kd/ke 字串常量）
+        BANNER_PATTERN = simple("banner_pattern");
+        DECORATED_POT_PATTERNS = simple("decorated_pot_patterns"); // 1.20.4 复数；1.21.1 改名 decorated_pot_pattern
+        ENCHANTMENT = simple("enchantment");
+        PAINTING_VARIANT = defaulted("kebab", "painting_variant");
+
+        // [1.20.1] Forge SRG 运行期字段名 → 与对应 Mojang 字段同一实例（映射 = joined.tsrg jb × 1.20.1_client_mappings）
+        f_256719_ = LOOT_SCORE_PROVIDER_TYPE;
+        f_256726_ = GAME_EVENT;
+        f_256733_ = SENSOR_TYPE;
+        f_256735_ = VILLAGER_PROFESSION;
+        f_256736_ = LOOT_NBT_PROVIDER_TYPE;
+        f_256737_ = BIOME_SOURCE;
+        f_256742_ = ROOT_PLACER_TYPE;
+        f_256753_ = LOOT_FUNCTION_TYPE;
+        f_256754_ = CAT_VARIANT;
+        f_256760_ = BLOCKSTATE_PROVIDER_TYPE;
+        f_256763_ = STRUCTURE_TYPE;
+        f_256769_ = RECIPE_SERIALIZER;
+        f_256770_ = FROG_VARIANT;
+        f_256771_ = CUSTOM_STAT;
+        f_256779_ = net.minecraft.resources.ResourceLocation.withDefaultNamespace("root"); // ROOT_REGISTRY_NAME
+        f_256780_ = ENTITY_TYPE;
+        f_256784_ = MEMORY_MODULE_TYPE;
+        f_256785_ = ACTIVITY;
+        f_256810_ = FEATURE;
+        f_256818_ = MENU;
+        f_256846_ = STRUCTURE_POOL_ELEMENT;
+        f_256861_ = FOLIAGE_PLACER_TYPE;
+        f_256870_ = HEIGHT_PROVIDER_TYPE;
+        f_256876_ = ENCHANTMENT;
+        f_256878_ = BANNER_PATTERN;
+        f_256885_ = MATERIAL_CONDITION;
+        f_256894_ = SOUND_EVENT;
+        f_256896_ = INSTRUMENT;
+        f_256897_ = STRUCTURE_PROCESSOR;
+        f_256898_ = MATERIAL_RULE;
+        f_256899_ = STAT_TYPE;
+        f_256906_ = BLOCK_PREDICATE_TYPE;
+        f_256914_ = CHUNK_GENERATOR;
+        f_256920_ = TRUNK_PLACER_TYPE;
+        f_256926_ = FLOAT_PROVIDER_TYPE;
+        f_256934_ = VILLAGER_TYPE;
+        f_256940_ = CHUNK_STATUS;
+        f_256941_ = POINT_OF_INTEREST_TYPE;
+        f_256942_ = INT_PROVIDER_TYPE;
+        f_256950_ = STRUCTURE_PLACEMENT;
+        f_256951_ = ATTRIBUTE;
+        f_256957_ = POS_RULE_TEST;
+        f_256958_ = FEATURE_SIZE_TYPE;
+        f_256962_ = SCHEDULE;
+        f_256972_ = POSITION_SOURCE_TYPE;
+        f_256974_ = MOB_EFFECT;
+        f_256975_ = BLOCK;
+        f_256978_ = RULE_TEST;
+        f_256979_ = COMMAND_ARGUMENT_TYPE;
+        f_256980_ = potion; // 1.20.1 DefaultedRegistry POTION（与 1.21.1 POTION 字段同实例）
+        f_256986_ = PLACEMENT_MODIFIER_TYPE;
+        f_256987_ = TREE_DECORATOR_TYPE;
+        f_256990_ = RECIPE_TYPE;
+        f_256991_ = LOOT_CONDITION_TYPE;
+        f_257001_ = CARVER;
+        f_257002_ = DENSITY_FUNCTION_TYPE;
+        f_257014_ = STRUCTURE_PIECE;
+        f_257020_ = FLUID;
+        f_257029_ = LOOT_NUMBER_PROVIDER_TYPE;
+        f_257033_ = ITEM;
+        f_257034_ = PARTICLE_TYPE;
+        f_257035_ = LOOT_POOL_ENTRY_TYPE;
+        f_257047_ = REGISTRY;
+        f_257049_ = BLOCK_ENTITY_TYPE;
+        f_257051_ = PAINTING_VARIANT;
+        f_271353_ = DECORATED_POT_PATTERNS;
+        f_276464_ = RULE_BLOCK_ENTITY_MODIFIER;
+        f_279662_ = CREATIVE_MODE_TAB;
+    }
+
+    /** 真实 Registries.X = ResourceKey.createRegistryKey(ResourceLocation.withDefaultNamespace(name))；存根用 ResourceKey.of(name, name) 等效。 */
+    private static net.minecraft.resources.ResourceKey registryKey(String name) {
+        net.minecraft.resources.ResourceLocation location = net.minecraft.resources.ResourceLocation.withDefaultNamespace(name);
+        return net.minecraft.resources.ResourceKey.of(location, location);
+    }
+
+    /** 真实 registerSimple(key)：new MappedRegistry<>(key, Lifecycle.stable())。失败置 null 并告警，不阻断 <clinit>。 */
+    private static net.minecraft.core.Registry simple(String name) {
+        try {
+            return new net.minecraft.core.MappedRegistry(registryKey(name), com.mojang.serialization.Lifecycle.stable());
+        } catch (Throwable t) {
+            System.err.println("[NexusBridge] BuiltInRegistries: registry '" + name + "' left null: " + t);
+            return null;
+        }
+    }
+
+    /** 真实 registerDefaulted(key, defaultKey)：new DefaultedMappedRegistry<>(defaultKey, key, Lifecycle.stable(), false)。 */
+    private static net.minecraft.core.DefaultedRegistry defaulted(String defaultKey, String name) {
+        try {
+            return new net.minecraft.core.MappedRegistry.DefaultedMappedRegistry(defaultKey, registryKey(name),
+                    com.mojang.serialization.Lifecycle.stable(), false);
+        } catch (Throwable t) {
+            System.err.println("[NexusBridge] BuiltInRegistries: defaulted registry '" + name + "' left null: " + t);
+            return null;
+        }
+    }
 }

@@ -73,3 +73,13 @@
 5. Forge 槽位 `[FORGE] stage=REGISTER_COMMANDS mod=<id> handlers=N verdict=OK`（N > 0）与 `mods registered N real command(s)`；SA-5.12 b-1 类 9 槽（spark ×4 / Jade / Mekanism / Carpet / WorldEdit ×2）是否转 (a) 类。
 6. 混沌 `rcon.log` 末行 `RCON-SUMMARY sent=9 received=M`（M < 9 即 rcon-session-failed，不再静默）；`BEHAVIOR-EVIDENCE … dispatch=N`——Round 7+ FUNCTIONAL 与轮 5–16 基线不可直接横向比较（见 `ANALYSIS_REPORT.md` §6 第 9 条）。
 7. 早停轮 `results/round_N/plugins/` + `plugins_manifest.txt` 在场（SA-6.13）。
+
+## 6. Round 7 处置指针（Round 8，SA-8.14）
+
+Round 7（SA-7.2..SA-7.16，集成 commit `9b45f65`，15/16 子代理，累计 110）对 §2 失败队列与 §5 观察点的源码级推进：
+Botania `ArmorItem.<init>` Holder 形态 → SA-7.9（真实 `ManasteelArmorItem` 构造 36/36）；FarmersDelight `Registry.key()` / `m_123023_()` NSME → SA-7.5，
+客户端 defineList 种子缺口 → SA-7.6（NSME 8 → 0）；Jade 十项 → SA-7.1 落码入树（无进度档 / 冒烟存证，Round 8 重派核验）；
+EssentialsX `ChatColor.MAGIC` → SA-7.4（并补 `getByChar`，下一缺口 `Material.isTransparent()`）；Dynmap owner 泄漏 → SA-7.7（52 条 Spigot 类名表）；
+Mekanism 客户端 → SA-7.2 / SA-7.3 / SA-7.11（`ModelEvent` 两代、逐处理器总线路由、三成员缺口）。
+**§5 的七条观察点全部仍未核对**：`results/dual_end/summary.json` generatedAt 仍 09:32:45Z；混沌主控 10:53Z 以新 dist 复跑在 F9 安装器门禁因 `/tmp` 空间不足失败，未进入任何轮次。
+逐条映射与 Round 8 观察点见 `docs/round7_rootfix_map.md`；全文见 `CHANGELOG.md` v9.7「Round 7 完成」段。

@@ -80,4 +80,4 @@ EssentialsX onEnable NPE 真因（`getBukkitVersion` 契约）→ SA-6.4；Dynma
 FarmersDelight `PLACEMENT_MODIFIER_TYPE` → SA-6.6；Jade → SA-6.15 十项诊断清单（未修）。
 **槽位 → 修法 → 残余的完整映射、R6-16-3 八项对账与 Round 7 复测观察点见 `docs/round6_rootfix_map.md`**；
 逐条成果全文见 `CHANGELOG.md` v9.7「Round 6 完成」段。边界不变：Round 6 全部为纯 JVM 冒烟级，双端 / 混沌
-均未以 10:12Z 重建的 dist 复测，本文件 §5 的 7/14 仍是最新双端数字。
+均未以 10:12Z 重建的 dist 复测，本文件 §5 的 7/14 仍是最新双端数字。**（Round 8 补注，SA-8.14）**：Round 7 亦已完成 15/16（集成 commit `9b45f65`，索引 `docs/round7_rootfix_map.md`），双端 / 混沌仍未以 Round 6 / Round 7 集成后的 dist 复测，7/14 维持为最新双端数字。
