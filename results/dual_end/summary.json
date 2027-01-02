@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-02T07:33:16+00:00",
+ "generatedAt": "2027-01-02T09:32:45+00:00",
  "hosts": 5,
  "hostList": [
   "1.16.5",
@@ -10,15 +10,15 @@
  ],
  "slotsPerHost": 14,
  "totalMods": 78,
- "dualOk": 30,
- "serverOnly": 5,
+ "dualOk": 31,
+ "serverOnly": 4,
  "clientFail": 3,
  "jointCounts": {
-  "BOTH_FAIL": 38,
-  "DUAL_OK": 30,
-  "SERVER_ONLY": 5,
+  "BOTH_FAIL": 37,
+  "DUAL_OK": 31,
+  "SERVER_ONLY": 4,
   "CLIENT_FAIL": 3,
-  "CLIENT_ONLY": 2
+  "CLIENT_ONLY": 3
  },
  "baseVersionAsserts": {
   "1.16.5": {
@@ -60,6 +60,7 @@
   "1.20.4",
   "24w06a"
  ],
+ "probeIncompleteHosts": [],
  "perHost": {
   "1.16.5": {
    "jointCounts": {
@@ -74,7 +75,8 @@
    "baseVersion": "1.16.5",
    "negativeGateTripped": false,
    "guiProofOk": false,
-   "realClientGuiOk": false
+   "realClientGuiOk": false,
+   "probeIncomplete": false
   },
   "1.18.2": {
    "jointCounts": {
@@ -89,7 +91,8 @@
    "baseVersion": "1.18.2",
    "negativeGateTripped": false,
    "guiProofOk": false,
-   "realClientGuiOk": false
+   "realClientGuiOk": false,
+   "probeIncomplete": false
   },
   "1.20.4": {
    "jointCounts": {
@@ -104,24 +107,25 @@
    "baseVersion": "1.20.4",
    "negativeGateTripped": false,
    "guiProofOk": false,
-   "realClientGuiOk": false
+   "realClientGuiOk": false,
+   "probeIncomplete": false
   },
   "1.21.1": {
    "jointCounts": {
-    "DUAL_OK": 6,
+    "DUAL_OK": 7,
     "CLIENT_FAIL": 3,
-    "BOTH_FAIL": 2,
-    "CLIENT_ONLY": 2,
-    "SERVER_ONLY": 1
+    "CLIENT_ONLY": 3,
+    "BOTH_FAIL": 1
    },
-   "dualOkRate": 0.4286,
+   "dualOkRate": 0.5,
    "hostVerdict": "HOST_CLIENT_FAILURES",
    "serverDone": true,
    "roundSummary": true,
    "baseVersion": "1.21.1",
    "negativeGateTripped": false,
    "guiProofOk": true,
-   "realClientGuiOk": true
+   "realClientGuiOk": true,
+   "probeIncomplete": false
   },
   "24w06a": {
    "jointCounts": {
@@ -136,7 +140,8 @@
    "baseVersion": "24w06a",
    "negativeGateTripped": false,
    "guiProofOk": false,
-   "realClientGuiOk": false
+   "realClientGuiOk": false,
+   "probeIncomplete": false
   }
  },
  "verdictDistribution": {
@@ -147,8 +152,8 @@
    "FUNCTIONAL_VERIFIED": 3
   },
   "client": {
-   "ISOLATED_PROBED": 46,
-   "NEXUS_LOADED": 24,
+   "ISOLATED_PROBED": 44,
+   "NEXUS_LOADED": 26,
    "RECOGNIZED_ISOLATED": 8
   }
  }

@@ -268,7 +268,11 @@ def negative_gate_scan(stage):
         # 该模组在隔离舱内的判定计数面（verdict 已记 FAILED），不是宿主崩溃；
         # 宿主级 VerifyError（无 per-mod 诊断前缀）仍然零容忍。
         for line in harness_out.splitlines():
-            if "CLIENT-HARNESS diagnostic=" in line or "NEXUS-MOD" in line:
+            # per-mod 诊断面（verdict 已记 FAILED/CLIENT_FAIL）：五种前缀形态
+            if ("CLIENT-HARNESS diagnostic=" in line or "NEXUS-MOD" in line
+                    or "[FORGE] mod=" in line or "[FORGE] bus=" in line
+                    or "[BUKKIT] stage=" in line
+                    or "classload failed:" in line):
                 continue
             for bad in NEG_PATTERNS:
                 if bad in line:

@@ -6,3 +6,6 @@
 1.21.1 verify-error-crash
 1.21.1 mekanism-sidecar-missing 0/1
 1.21.1 verify-error-crash
+1.21.1 verify-error-crash
+1.21.1 verify-error-crash
+1.21.1 verify-error-crash

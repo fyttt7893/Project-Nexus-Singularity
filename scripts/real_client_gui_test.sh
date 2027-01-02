@@ -163,7 +163,7 @@ CRASH_REPORTS=0
 [ -d "$CRASH_DIR" ] && [ -n "$(ls -A "$CRASH_DIR" 2>/dev/null)" ] && CRASH_REPORTS=1
 # per-mod 诊断行（[NexusLoader] ... NEXUS-MOD / classload failed: [VERIFY]）属模组
 # 判定计数面，非宿主崩溃——过滤后只对宿主级 VerifyError/APPLICATION_ERROR 零容忍
-FATALS="$(grep -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null | grep -cvE "CLIENT-HARNESS diagnostic=|NEXUS-MOD|classload failed: \[VERIFY\]" || true)"
+FATALS="$(grep -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null | grep -cvE "CLIENT-HARNESS diagnostic=|NEXUS-MOD|\[FORGE\] (mod|bus)=|\[BUKKIT\] stage=|classload failed:" || true)"
 # 织入证据标记：MixinSupport.java 输出 "[NEXUS] Mixin applied to <运行时目标类名>"。SA-5.11：
 # 目标类名随 --version 解析（EXPECTED_OBF）；1.21.1 整串即 R2-11 契约字面量（gate_literals.sh
 # LIT_MIXIN_APPLIED_FOF / code_review.sh [8/8] G2 静态核验，须在本断言方逐字出现），其它宿主

@@ -1,6 +1,6 @@
 {
  "host": "1.21.1",
- "generatedAt": "2027-01-02T07:33:16+00:00",
+ "generatedAt": "2027-01-02T09:32:45+00:00",
  "slots": 14,
  "modsetSource": "explicit:14 files",
  "loaderJar": "dist/nexus-loader.jar",
@@ -41,7 +41,7 @@
    {
     "file": "Botania-1.20.1-457-FORGE.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed at CONSTRUCT [CLASS_NOT_FOUND]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.IncompatibleClassChangeError: class vazkii.botania.api.BotaniaAPI$2 can not implement csg, because it is not an interface (csg is in unnamed module of loader java.net.URLClassLoader @1b0e81b3) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:299) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoClassDefFoundError: vazkii/botania/api/BotaniaAPI$2 | nexus-probe-botania//vazkii.botania.forge.ForgeCommonInitializer.coreInit(ForgeCommonInitializer.java:182) | nexus-probe-botania//vazkii.botania.forge.ForgeCommonInitializer.<init>(ForgeCommonInitializer.java:145) <- java.lang.ClassNotFoundException: vazkii.botania.api.BotaniaAPI$2 (java.lang.IncompatibleClassChangeError: class vazkii.botania.api.BotaniaAPI$2 can not implement csg, because it is not an interface (csg is in unnamed module of loader java.net.URLClassLoader @1b0e81b3)) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:459) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:234) <- java.lang.IncompatibleClassChangeError: class vazkii.botania.api.BotaniaAPI$2 can not implement csg, because it is not an interface (csg is in unnamed module of loader java.net.URLClassLoader @1b0e81b3) | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | java.base/java.security.SecureClassLoader.defineClass(SecureClassLoader.java:150) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:391) | [FORGE] mod=botania stage=CONSTRUCT verdict=CLASS_NOT_FOUND class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.IncompatibleClassChangeError: class vazkii.botania.api.BotaniaAPI$2 can not implement csg, because it is not an interface (csg is in unnamed module of loader java.net.URLClassLoader @1b0e81b3) at java.lang.Thread.run(Thread.java:1583) | ; [FORGE] mod=botania stage=CONSTRUCT verdict=CLASS_NOT_FOUND class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.IncompatibleClassChangeError: class vazkii.botania.api.BotaniaAPI$2 can not implement csg, because it is not an interface (csg is in unnamed module of loader java.net.URLClassLoader @1b0e81b3) at vazkii.botania.forge.ForgeCommonInitializer.coreInit(ForgeCommonInitializer.java:182) (ctor=no-arg)"
+    "diagnostic": "; [FORGE] mod=botania stage=CONSTRUCT verdict=LINKAGE_VERIFY class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.VerifyError: Bad type on operand stack at vazkii.botania.forge.ForgeCommonInitializer.coreInit(ForgeCommonInitializer.java:182) (ctor=no-arg); load failed at CONSTRUCT [LINKAGE_VERIFY]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.VerifyError: Bad type on operand stack | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:621) | nexus-kernel//nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:461) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:228) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    vazkii/botania/api/BotaniaAPI.<clinit>()V @31: putstatic;  Reason:;    Type 'vazkii/botania/api/BotaniaAPI$2' (current frame, stack[0]) is not assignable to 'csg';  Current Frame:;    bci: @31;    flags: { };    locals: { };    stack: { 'vazkii/botania/api/BotaniaAPI$2' };  Bytecode:;    0000000: 1214 b800 9ab3 009c 1202 ba00 ad00 00b8;    0000010: 00b3 c000 02b3 0023 bb00 0b59 b700 b4b3;    0000020: 00dc bb00 0959 b700 b5b3 00df b1       ; | nexus-probe-botania//vazkii.botania.forge.ForgeCommonInitializer.coreInit(ForgeCommonInitializer.java:182) | nexus-probe-botania//vazkii.botania.forge.ForgeCommonInitializer.<init>(ForgeCommonInitializer.java:145) | [FORGE] mod=botania stage=CONSTRUCT verdict=LINKAGE_VERIFY class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Thread.run(Thread.java:1583); [FORGE] mod=botania stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=vazkii.botania.forge.ForgeBotaniaConfig cause=java.lang.ClassNotFoundException: org.apache.commons.lang3.tuple.Pair at net.minecraftforge.common.ForgeConfigSpec$Builder.configure(ForgeConfigSpec.java:438); [FORGE] mod=botania stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=vazkii.botania.forge.client.ForgeClientInitializer cause=java.lang.ClassNotFoundException: net.minecraft.client.gui.components.LerpingBossEvent (nexus bay nexus-probe-botania: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2)@Mod constructed: vazkii.botania.forge.ForgeCommonInitializer; EventBusSubscriber classes=6; setup handlers invoked=0"
    },
    {
     "file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
@@ -51,12 +51,12 @@
    {
     "file": "FarmersDelight-1.21.1-1.3.4.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:350) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' | nexus-probe-farmersdelight//vectorwing.farmersdelight.common.Configuration.<clinit>(Configuration.java:66) | nexus-probe-farmersdelight//vectorwing.farmersdelight.FarmersDelight.<init>(FarmersDelight.java:33) | [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' at java.lang.Thread.run(Thread.java:1583) | ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' at vectorwing.farmersdelight.common.Configuration.<clinit>(Configuration.java:66) (ctor#1(IEventBus,ModContainer)) [NSME-BRIDGE MODLIB_API METHOD net/neoforged/neoforge/common/ModConfigSpec$Builder.defineList(Ljava/lang/String;Ljava/util/List;Ljava/util/function/Supplier;Ljava/util/function/Predicate;)Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;]"
+    "diagnostic": "MODLIB_API: ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.registries.DeferredHolder net.neoforged.neoforge.registries.DeferredRegister$DataComponents.registerComponentType(java.lang.String, java.util.function.UnaryOperator)' at vectorwing.farmersdelight.common.registry.ModDataComponents.<clinit>(ModDataComponents.java:24) (ctor#1(IEventBus,ModContainer)); load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'net.neoforged.neoforge.registries.DeferredHolder net.neoforged.neoforge.registries.DeferredRegister$DataComponents.registerComponentType(java.lang.String, java.util.function.UnaryOperator)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:672) | nexus-kernel//nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:461) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:228) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'net.neoforged.neoforge.registries.DeferredHolder net.neoforged.neoforge.registries.DeferredRegister$DataComponents.registerComponentType(java.lang.String, java.util.function.UnaryOperator)' | nexus-probe-farmersdelight//vectorwing.farmersdelight.common.registry.ModDataComponents.<clinit>(ModDataComponents.java:24) | nexus-probe-farmersdelight//vectorwing.farmersdelight.FarmersDelight.<init>(FarmersDelight.java:41) | [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.registries.DeferredHolder net.neoforged.neoforge.registries.DeferredRegister$DataComponents.registerComponentType(java.lang.String, java.util.function.UnaryOperator)' at java.lang.Thread.run(Thread.java:1583)@Mod constructed: vectorwing.farmersdelight.FarmersDelight; EventBusSubscriber classes=18; setup handlers invoked=0 [NSME-BRIDGE MODLIB_API METHOD net/neoforged/neoforge/registries/DeferredRegister$DataComponents.registerComponentType(Ljava/lang/String;Ljava/util/function/UnaryOperator;)Lnet/neoforged/neoforge/registries/DeferredHolder;]"
    },
    {
     "file": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "load failed at CLASS_LOAD [CLASS_NOT_FOUND]: java.lang.NoClassDefFoundError: net/neoforged/fml/event/lifecycle/ParallelDispatchEvent | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:200) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) <- java.lang.ClassNotFoundException: net.neoforged.fml.event.lifecycle.ParallelDispatchEvent (nexus bay nexus-probe-immersiveengineering: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:304) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | [FORGE] mod=immersiveengineering stage=CLASS_LOAD verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.ImmersiveEngineering cause=java.lang.ClassNotFoundException: net.neoforged.fml.event.lifecycle.ParallelDispatchEvent (nexus bay nexus-probe-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2) | "
+    "diagnostic": "SIGNATURE_POLLUTION: ; load failed at CLASS_LOAD [LINKAGE_MEMBER_MISSING]: java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' | nexus-probe-immersiveengineering//blusunrize.immersiveengineering.api.IEApi.getCurrentVersion(IEApi.java:103) | nexus-probe-immersiveengineering//blusunrize.immersiveengineering.ImmersiveEngineering.<clinit>(ImmersiveEngineering.java:85) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:459) | [FORGE] mod=immersiveengineering stage=CLASS_LOAD verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.ImmersiveEngineering cause=java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' at blusunrize.immersiveengineering.api.IEApi.getCurrentVersion(IEApi.java:103); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.client.ClientExtensions cause=java.lang.ClassNotFoundException: net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions (nexus bay nexus-probe-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.ClientProxy cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.IEKeybinds cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.client.render.entity.IEModelLayers cause=java.lang.NoSuchMethodError: 'void net.minecraft.client.model.geom.ModelLayerLocation.<init>(akr, java.lang.String)' at blusunrize.immersiveengineering.client.render.entity.IEModelLayers.<clinit>(IEModelLayers.java:27); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FAILED class=blusunrize.immersiveengineering.client.utils.VertexBufferHolder cause=java.lang.NullPointerException: Cannot invoke \"com.mojang.blaze3d.vertex.VertexFormat$Builder.add(String, com.mojang.blaze3d.vertex.VertexFormatElement)\" because the return value of \"com.mojang.blaze3d.vertex.VertexFormat.builder()\" is null at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.common.config.IEClientConfig cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Predicate)' at blusunrize.immersiveengineering.common.config.IEClientConfig.<clinit>(IEClientConfig.java:96); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.common.config.IEServerConfig cause=java.lang.NoSuchFieldError: Class cyw does not have member field 'com.mojang.serialization.Codec LIST_CODEC' at blusunrize.immersiveengineering.api.utils.codec.IECodecs.<clinit>(IECodecs.java:33); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.common.items.DrillItem cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.common.register.IEParticles$Client cause=java.lang.ClassNotFoundException: net.minecraft.client.particle.ParticleProvider$Sprite (nexus bay nexus-probe-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.common.util.SpawnInterdictionHandler cause=java.lang.ClassNotFoundException: net.neoforged.neoforge.event.entity.EntityTeleportEvent$EnderEntity (nexus bay nexus-probe-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FOLLOWUP class=blusunrize.immersiveengineering.common.world.Villages cause=java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' [in thread \"nexus-probes\"] at blusunrize.immersiveengineering.common.world.Villages.<clinit>(Villages.java:97)@Mod constructed: blusunrize.immersiveengineering.ImmersiveEngineering; EventBusSubscriber classes=42; setup handlers invoked=0 [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER FIELD cyw.LIST_CODEC Lcom/mojang/serialization/Codec;]"
    },
    {
     "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
@@ -71,7 +71,7 @@
    {
     "file": "Mekanism-1.21.1-10.7.20.86.jar",
     "verdict": "NEXUS_LOADED",
-    "diagnostic": "MODLIB_API: constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(ModContainer) constructed; [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=mekanism.client.ClientRegistration cause=java.lang.ClassNotFoundException: net.neoforged.fml.util.ObfuscationReflectionHelper$UnableToFindFieldException (nexus bay nexus-probe-mekanism: not in own jars, kernel chain, or host loader) at mekanism.client.ClientRegistration.<clinit>(ClientRegistration.java:229); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=mekanism.client.render.MekanismRenderer cause=java.lang.NoSuchMethodError: 'net.neoforged.fml.ModList net.neoforged.fml.ModList.get()' at mekanism.common.integration.MekanismHooks.<init>(MekanismHooks.java:79); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FAILED class=mekanism.client.sound.SoundHandler cause=java.lang.NullPointerException: Cannot invoke \"net.neoforged.neoforge.registries.RegistryBuilder.sync(boolean)\" because the return value of \"net.neoforged.neoforge.registries.RegistryBuilder.defaultKey(akq)\" is null at mekanism.api.radiation.IRadiationManager.<clinit>(IRadiationManager.java:60); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FOLLOWUP class=mekanism.common.base.holiday.ClientHolidayInfo cause=java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchMethodError: 'net.neoforged.fml.ModList net.neoforged.fml.ModList.get()' [in thread \"nexus-probes\"] at mekanism.common.base.holiday.ClientHolidayInfo.<clinit>(ClientHolidayInfo.java:26)@Mod constructed: mekanism.client.MekanismClient (instance real); EventBusSubscriber classes=9; setup handlers invoked=0 [NSME-BRIDGE MODLIB_API METHOD net/neoforged/fml/ModList.get()Lnet/neoforged/fml/ModList;]"
+    "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(ModContainer) constructed; [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FAILED class=mekanism.client.sound.SoundHandler cause=java.lang.NullPointerException: Cannot invoke \"net.neoforged.neoforge.registries.RegistryBuilder.sync(boolean)\" because the return value of \"net.neoforged.neoforge.registries.RegistryBuilder.defaultKey(akq)\" is null at mekanism.api.radiation.IRadiationManager.<clinit>(IRadiationManager.java:60)@Mod constructed: mekanism.client.MekanismClient (instance real); EventBusSubscriber classes=9; setup handlers invoked=0"
    },
    {
     "file": "CoreProtect-CE-25.0.jar",
@@ -81,17 +81,17 @@
    {
     "file": "EssentialsX-2.20.1.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "[BUKKIT] stage=MAIN_CLASS plugin=Essentials :: main class com.earth2me.essentials.Essentials resolution/initialization failed: VerifyError: Bad type on operand stack | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:161) | hint: com/earth2me/essentials/Essentials.class is present - failure is in static initializer/linkage (see chain) | candidate main classes (extend JavaPlugin): com.earth2me.essentials.Essentials"
+    "diagnostic": "[BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke \"net.ess3.provider.ServerStateProvider.isStopping()\" because the return value of \"com.earth2me.essentials.Essentials.getServerStateProvider()\" is  | nexus-probe-Essentials//com.earth2me.essentials.Essentials.onDisable(Essentials.java:561) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-probe-Essentials//com.earth2me.essentials.Essentials.handleCrash(Essentials.java:1081) | nexus-probe-Essentials//com.earth2me.essentials.Essentials.onEnable(Essentials.java:495)"
    },
    {
     "file": "GriefPrevention.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "BUKKIT_API: [BUKKIT] stage=ON_ENABLE plugin=GriefPrevention :: load failed: NoSuchMethodError: 'org.bukkit.GameMode org.bukkit.Server.getDefaultGameMode()' | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.loadConfig(GriefPrevention.java:515) | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.onEnable(GriefPrevention.java:285) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:43) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:844) | cleanup: disablePlugin-after-failure: NullPointerException: Cannot invoke \"me.ryanhamshire.GriefPrevention.DataStore.close()\" because \"this.dataStore\" is null | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.onDisable(GriefPrevention.java:3286) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:45) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.disablePlugin(BukkitKernel.java:851) | nexus-kernel//nexus.bukkit.BukkitKernel.cleanupAfterFailedLoad(BukkitKernel.java:254) [NSME-BRIDGE BUKKIT_API METHOD org/bukkit/Server.getDefaultGameMode()Lorg/bukkit/GameMode;]"
+    "diagnostic": "BUKKIT_API: [BUKKIT] stage=ON_ENABLE plugin=GriefPrevention :: load failed: NoSuchMethodError: 'boolean org.bukkit.configuration.file.FileConfiguration.isBoolean(java.lang.String)' | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.loadConfig(GriefPrevention.java:643) | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.onEnable(GriefPrevention.java:285) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:846) | cleanup: disablePlugin-after-failure: NullPointerException: Cannot invoke \"me.ryanhamshire.GriefPrevention.DataStore.close()\" because \"this.dataStore\" is null | nexus-probe-GriefPrevention//me.ryanhamshire.GriefPrevention.GriefPrevention.onDisable(GriefPrevention.java:3286) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.disablePlugin(BukkitKernel.java:853) | nexus-kernel//nexus.bukkit.BukkitKernel.cleanupAfterFailedLoad(BukkitKernel.java:254) [NSME-BRIDGE BUKKIT_API METHOD org/bukkit/configuration/file/FileConfiguration.isBoolean(Ljava/lang/String;)Z]"
    },
    {
     "file": "Dynmap-3.7-beta-8-spigot.jar",
     "verdict": "FAILED_DIAGNOSED",
-    "diagnostic": "SIGNATURE_POLLUTION: [BUKKIT] stage=ON_ENABLE plugin=dynmap :: load failed: NoSuchFieldError: Class dfy does not have member field 'net.minecraft.core.RegistryBlockID q' | nexus-probe-dynmap//org.dynmap.bukkit.helper.v121.BukkitVersionHelperSpigot121.initializeBlockStates(BukkitVersionHelperSpigot121.java:159) | nexus-probe-dynmap//org.dynmap.bukkit.DynmapPlugin.onEnable(DynmapPlugin.java:933) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:43) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:844) | cleanup: disablePlugin-after-failure: NullPointerException: Cannot invoke \"org.dynmap.DynmapCore.disableCore()\" because \"this.core\" is null | nexus-probe-dynmap//org.dynmap.bukkit.DynmapPlugin.onDisable(DynmapPlugin.java:1094) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:45) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.disablePlugin(BukkitKernel.java:851) | nexus-kernel//nexus.bukkit.BukkitKernel.cleanupAfterFailedLoad(BukkitKernel.java:254) [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER FIELD dfy.q Lnet/minecraft/core/RegistryBlockID;]"
+    "diagnostic": "SIGNATURE_POLLUTION: [BUKKIT] stage=ON_ENABLE plugin=dynmap :: load failed: NoSuchFieldError: Class dfy does not have member field 'net.minecraft.core.RegistryBlockID q' | nexus-probe-dynmap//org.dynmap.bukkit.helper.v121.BukkitVersionHelperSpigot121.initializeBlockStates(BukkitVersionHelperSpigot121.java:159) | nexus-probe-dynmap//org.dynmap.bukkit.DynmapPlugin.onEnable(DynmapPlugin.java:933) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:846) | cleanup: disablePlugin-after-failure: NullPointerException: Cannot invoke \"org.dynmap.DynmapCore.disableCore()\" because \"this.core\" is null | nexus-probe-dynmap//org.dynmap.bukkit.DynmapPlugin.onDisable(DynmapPlugin.java:1094) | nexus-kernel//org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-kernel//nexus.bukkit.BukkitKernel$SimplePluginManager.disablePlugin(BukkitKernel.java:853) | nexus-kernel//nexus.bukkit.BukkitKernel.cleanupAfterFailedLoad(BukkitKernel.java:254) [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER FIELD dfy.q Lnet/minecraft/core/RegistryBlockID;]"
    },
    {
     "file": "Chunky-1.3.146.jar",
@@ -118,11 +118,9 @@
     "verdict": "ISOLATED_PROBED",
     "exitCode": 1,
     "envClient": true,
-    "crashed": true,
-    "negativeGateHit": [
-     "VerifyError"
-    ],
-    "diagnostic": "vazkii.botania.forge.ForgeCommonInitializer -> classload failed: [VERIFY] java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    vazkii/botania/forge/ForgeCommonInitializer.lambda$registerEvents$26(Lnet/minecraftforge/event/entity/player/PlayerEvent$StartTracking;)V @11: invokestatic;  Reason:;    Type 'net/minecraft/world/entity/player/Player' (current frame, stack[0]) is not assignable to 'net/minecraft/world/entity/Entity';  Current Frame:;    bci: @11;    flags: { };    locals: { 'net/minecraftforge/event/entity/player/PlayerEvent$StartTracking' };    stack: { 'net/minecraft/world/entity/player/Player', 'net/minecraft/server/level/ServerPlayer' };  Bytecode:;    0000000: 2ab6 0966 2ab6 0966 c009 0cb8 096c b1  ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:367) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) [ENTRYPOINT side=client selected=[vazkii.botania.forge.ForgeCommonInitializer] invoked=0]",
+    "crashed": false,
+    "negativeGateHit": [],
+    "diagnostic": "[ENTRYPOINT] side=client file=Botania-1.20.1-457-FORGE.jar mod=botania client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=0/1 staticSubscribers=6 commonSetupHandlers=0 clientSetupHandlers=0 verdict=CONSTRUCT_FAILED; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; [FORGE] mod=botania stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.NoSuchMethodError: 'void net.minecraftforge.network.PacketDistributor.<init>(java.util.function.BiFunction, net.minecraftforge.network.NetworkDirection)' at java.util.ServiceLoader.fail(ServiceLoader.java:586) (ctor=no-arg); load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.NoSuchMethodError: 'void net.minecraftforge.network.PacketDistributor.<init>(java.util.function.BiFunction, net.minecraftforge.network.NetworkDirection)' | nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:621) | nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:461) | nexus.forge.ForgeKernel.loadModClient(ForgeKernel.java:263) | nexus.load.EntrypointInvoker.invokeForgeClientLifecycle(EntrypointInvoker.java:533) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:322) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) <- java.util.ServiceConfigurationError: vazkii.botania.xplat.XplatAbstractions: Provider vazkii.botania.forge.xplat.ForgeXplatImpl could not be instantiated | java.base/java.util.ServiceLoader.fail(ServiceLoader.java:586) | java.base/java.util.ServiceLoader$ProviderImpl.newInstance(ServiceLoader.java:813) <- java.lang.NoSuchMethodError: 'void net.minecraftforge.network.PacketDistributor.<init>(java.util.function.BiFunction, net.minecraftforge.network.NetworkDirection)' | client-harness-botania//vazkii.botania.forge.xplat.ForgeXplatImpl.<clinit>(ForgeXplatImpl.java:462) | java.base/jdk.internal.misc.Unsafe.ensureClassInitialized0(Native Method) | [FORGE] mod=botania stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vazkii.botania.forge.ForgeCommonInitializer cause=java.lang.NoSuchMethodError: 'void net.minecraftforge.network.PacketDistributor.<init>(java.util.function.BiFunction, net.minecraftforge.network.NetworkDirection)' at java.util.concurrent.FutureTask.run(FutureTask.java:317); [FORGE] mod=botania stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=vazkii.botania.forge.client.ForgeClientInitializer cause=java.lang.ClassNotFoundException: net.minecraft.world.BossEvent (nexus bay client-harness-botania: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2)@Mod constructed: vazkii.botania.forge.ForgeCommonInitializer; EventBusSubscriber classes=6; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=0/1",
     "harnessDir": "client/01"
    },
    {
@@ -132,7 +130,7 @@
     "envClient": true,
     "crashed": false,
     "negativeGateHit": [],
-    "diagnostic": "com.blamejared.clumps.Clumps -> instantiated (no onInitialize method) [forge-like @Mod entry: construction only, no Forge lifecycle bus on entrypoint path]",
+    "diagnostic": "[ENTRYPOINT] side=client file=Clumps-neoforge-1.21.1-19.0.0.1.jar mod=clumps client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=1/1 staticSubscribers=0 commonSetupHandlers=0 clientSetupHandlers=0 verdict=OK; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=1/1",
     "harnessDir": "client/02"
    },
    {
@@ -140,9 +138,11 @@
     "verdict": "ISOLATED_PROBED",
     "exitCode": 1,
     "envClient": true,
-    "crashed": false,
-    "negativeGateHit": [],
-    "diagnostic": "vectorwing.farmersdelight.FarmersDelight -> init failed: [EXCEPTION] java.lang.NoSuchMethodException: vectorwing.farmersdelight.FarmersDelight.<init>() | java.base/java.lang.Class.getConstructor0(Class.java:3763) | java.base/java.lang.Class.getDeclaredConstructor(Class.java:2932) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:395) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) [ENTRYPOINT side=client selected=[vectorwing.farmersdelight.FarmersDelight] invoked=0]",
+    "crashed": true,
+    "negativeGateHit": [
+     "VerifyError"
+    ],
+    "diagnostic": "[ENTRYPOINT] side=client file=FarmersDelight-1.21.1-1.3.4.jar mod=farmersdelight client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=0/1 staticSubscribers=15 commonSetupHandlers=0 clientSetupHandlers=0 verdict=CONSTRUCT_FAILED; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; ctor=no-arg absent -> context-injected forms; [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' at vectorwing.farmersdelight.common.Configuration.<clinit>(Configuration.java:66) (ctor#1(IEventBus,ModContainer)); load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' | nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:672) | nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:461) | nexus.forge.ForgeKernel.loadModClient(ForgeKernel.java:263) | nexus.load.EntrypointInvoker.invokeForgeClientLifecycle(EntrypointInvoker.java:533) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:322) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) <- java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' | client-harness-farmersdelight//vectorwing.farmersdelight.common.Configuration.<clinit>(Configuration.java:66) | client-harness-farmersdelight//vectorwing.farmersdelight.FarmersDelight.<init>(FarmersDelight.java:33) | [FORGE] mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Supplier, java.util.function.Predicate)' at java.util.concurrent.FutureTask.run(FutureTask.java:317); [FORGE] mod=farmersdelight stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity cause=java.lang.ClassNotFoundException: net.minecraft.world.inventory.RecipeCraftingHolder (nexus bay client-harness-farmersdelight: not in own jars, kernel chain, or host loader) at java.lang.ClassLoader.loadClass(ClassLoader.java:526)@Mod constructed: vectorwing.farmersdelight.FarmersDelight; EventBusSubscriber classes=18; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=0/1",
     "harnessDir": "client/03"
    },
    {
@@ -150,9 +150,11 @@
     "verdict": "ISOLATED_PROBED",
     "exitCode": 1,
     "envClient": true,
-    "crashed": false,
-    "negativeGateHit": [],
-    "diagnostic": "blusunrize.immersiveengineering.ImmersiveEngineering -> classload failed: [NCDFE] java.lang.NoClassDefFoundError: net/neoforged/fml/event/lifecycle/ParallelDispatchEvent | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:367) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.neoforged.fml.event.lifecycle.ParallelDispatchEvent (nexus bay client-harness-immersiveengineering: not in own jars, kernel chain, or host loader) | nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:304) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) [ENTRYPOINT side=client selected=[blusunrize.immersiveengineering.ImmersiveEngineering] invoked=0]",
+    "crashed": true,
+    "negativeGateHit": [
+     "VerifyError"
+    ],
+    "diagnostic": "[ENTRYPOINT] side=client file=ImmersiveEngineering-1.21.1-12.4.2-194.jar mod=immersiveengineering client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=0/1 staticSubscribers=28 commonSetupHandlers=0 clientSetupHandlers=0 verdict=CONSTRUCT_FAILED; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; load failed at CLASS_LOAD [LINKAGE_MEMBER_MISSING]: java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' | client-harness-immersiveengineering//blusunrize.immersiveengineering.api.IEApi.getCurrentVersion(IEApi.java:103) | client-harness-immersiveengineering//blusunrize.immersiveengineering.ImmersiveEngineering.<clinit>(ImmersiveEngineering.java:85) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:459) | [FORGE] mod=immersiveengineering stage=CLASS_LOAD verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.ImmersiveEngineering cause=java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' at blusunrize.immersiveengineering.api.IEApi.getCurrentVersion(IEApi.java:103); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.BlockOverlayUtils cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.client.ClientExtensions cause=java.lang.ClassNotFoundException: net.neoforged.neoforge.client.extensions.common.IClientMobEffectExtensions (nexus bay client-harness-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.ClientProxy cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FAILED class=blusunrize.immersiveengineering.client.EarmuffHandler cause=java.lang.NullPointerException: Cannot read the array length because \"this.keyUniverse\" is null at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.IEKeybinds cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.client.ItemOverlayUtils cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.client.render.entity.IEModelLayers cause=java.lang.NoSuchMethodError: 'void net.minecraft.client.model.geom.ModelLayerLocation.<init>(net.minecraft.resources.ResourceLocation, java.lang.String)' at blusunrize.immersiveengineering.client.render.entity.IEModelLayers.<clinit>(IEModelLayers.java:27); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FAILED class=blusunrize.immersiveengineering.client.utils.VertexBufferHolder cause=java.lang.NullPointerException: Cannot invoke \"com.mojang.blaze3d.vertex.VertexFormat$Builder.add(String, com.mojang.blaze3d.vertex.VertexFormatElement)\" because the return value of \"com.mojang.blaze3d.vertex.VertexFormat.builder()\" is null at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.common.config.IEClientConfig cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List, java.util.function.Predicate)' at blusunrize.immersiveengineering.common.config.IEClientConfig.<clinit>(IEClientConfig.java:96); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=blusunrize.immersiveengineering.common.config.IEServerConfig cause=java.lang.NoSuchFieldError: Class net.minecraft.world.item.crafting.Ingredient does not have member field 'com.mojang.serialization.Codec LIST_CODEC' at blusunrize.immersiveengineering.api.utils.codec.IECodecs.<clinit>(IECodecs.java:33); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.common.items.DrillItem cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.common.items.ItemCapabilityRegistration cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.common.register.IEParticles$Client cause=java.lang.ClassNotFoundException: net.minecraft.client.particle.ParticleProvider$Sprite (nexus bay client-harness-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=blusunrize.immersiveengineering.common.util.SpawnInterdictionHandler cause=java.lang.ClassNotFoundException: net.neoforged.neoforge.event.entity.EntityTeleportEvent$EnderEntity (nexus bay client-harness-immersiveengineering: not in own jars, kernel chain, or host loader) at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=blusunrize.immersiveengineering.common.world.IEWorldGen cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=immersiveengineering stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FOLLOWUP class=blusunrize.immersiveengineering.common.world.Villages cause=java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchMethodError: 'java.lang.String net.neoforged.neoforgespi.language.IModFileInfo.versionString()' [in thread \"nexus-probe-immersiveengineering\"] at blusunrize.immersiveengineering.common.world.Villages.<clinit>(Villages.java:97)@Mod constructed: blusunrize.immersiveengineering.ImmersiveEngineering; EventBusSubscriber classes=42; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=0/1",
     "harnessDir": "client/04"
    },
    {
@@ -164,7 +166,7 @@
     "negativeGateHit": [
      "VerifyError"
     ],
-    "diagnostic": "snownee.jade.util.CommonProxy -> classload failed: [VERIFY] java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    snownee/jade/util/CommonProxy.getEnchantPowerBonus(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)F @48: invokevirtual;  Reason:;    Type 'net/minecraft/world/level/Level' (current frame, stack[1]) is not assignable to 'net/minecraft/world/level/LevelReader';  Current Frame:;    bci: @48;    flags: { };    locals: { 'net/minecraft/world/level/block/state/BlockState', 'net/minecraft/world/level/Level', 'net/minecraft/core/BlockPos' };    stack: { 'net/minecraft/world/level/block/state/BlockState', 'net/minecraft/world/level/Level', 'net/minecraft/core/BlockPos' };  By | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:367) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) [ENTRYPOINT side=client selected=[snownee.jade.util.CommonProxy] invoked=0]",
+    "diagnostic": "[ENTRYPOINT] side=client file=Jade-1.21.1-NeoForge-15.11.0.jar mod=jade client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=0/1 staticSubscribers=0 commonSetupHandlers=0 clientSetupHandlers=0 verdict=CONSTRUCT_FAILED; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; load failed at CLASS_LOAD [LINKAGE_VERIFY]: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    snownee/jade/util/CommonProxy.getBlockPickedResult(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/phys/BlockHitResult;)Lnet/minecraft/world/item/ItemStack; @11: invokevirtual;  Reason:;    Type 'net/minecraft/world/phys/BlockHitResult' (current frame, stack[1]) is not assignable to 'net/minecraft/world/phys/HitResult';  Current Frame:;    bci: @11;    flags: { };    locals: { 'net/minecraft/world/level/block/state/BlockState', 'net/minecraft/world/entity/player/Player', 'net/minecraft/world/phys/BlockHitResult' };    stack: { 'net/minecraft/world/level/block/state/Bl | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:459) | nexus.forge.ForgeKernel.loadModClient(ForgeKernel.java:263) | nexus.load.EntrypointInvoker.invokeForgeClientLifecycle(EntrypointInvoker.java:533) | [FORGE] mod=jade stage=CLASS_LOAD verdict=LINKAGE_VERIFY class=snownee.jade.util.CommonProxy cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2)@Mod constructed: snownee.jade.util.CommonProxy; EventBusSubscriber classes=0; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=0/1",
     "harnessDir": "client/05"
    },
    {
@@ -179,12 +181,12 @@
    },
    {
     "file": "Mekanism-1.21.1-10.7.20.86.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
+    "verdict": "NEXUS_LOADED",
+    "exitCode": 0,
     "envClient": true,
     "crashed": false,
     "negativeGateHit": [],
-    "diagnostic": "mekanism.client.MekanismClient -> init failed: [EXCEPTION] java.lang.NoSuchMethodException: mekanism.client.MekanismClient.<init>() | java.base/java.lang.Class.getConstructor0(Class.java:3763) | java.base/java.lang.Class.getDeclaredConstructor(Class.java:2932) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:395) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144); mekanism.common.Mekanism -> classload failed: [NSME] java.lang.NoSuchMethodError: 'net.neoforged.fml.ModList net.neoforged.fml.ModList.get()' | client-harness-mekanism//mekanism.common.integration.MekanismHooks.<init>(MekanismHooks.java:79) | client-harness-mekanism//mekanism.common.Mekanism.<clinit>(Mekanism.java:158) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:367) [ENTRYPOINT side=client selected=[mekanism.client.MekanismClient, mekanism.common.Mekanism] invoked=0]",
+    "diagnostic": "[ENTRYPOINT] side=client file=Mekanism-1.21.1-10.7.20.86.jar mod=mekanism client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=1/2 staticSubscribers=6 commonSetupHandlers=0 clientSetupHandlers=0 verdict=OK; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; ctor=no-arg absent -> context-injected forms; ctor#1(ModContainer) constructed; ctor=no-arg absent -> context-injected forms; [FORGE] mod=mekanism stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=mekanism.common.Mekanism cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforgespi.language.IModInfo net.neoforged.fml.ModContainer.getModInfo()' at mekanism.common.lib.Version.<init>(Version.java:30) (ctor#1(ModContainer,IEventBus)); load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'net.neoforged.neoforgespi.language.IModInfo net.neoforged.fml.ModContainer.getModInfo()' | nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:672) | nexus.forge.ForgeKernel.loadClasses(ForgeKernel.java:461) | nexus.forge.ForgeKernel.loadModClient(ForgeKernel.java:263) | nexus.load.EntrypointInvoker.invokeForgeClientLifecycle(EntrypointInvoker.java:533) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:322) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) <- java.lang.NoSuchMethodError: 'net.neoforged.neoforgespi.language.IModInfo net.neoforged.fml.ModContainer.getModInfo()' | client-harness-mekanism//mekanism.common.lib.Version.<init>(Version.java:30) | client-harness-mekanism//mekanism.common.Mekanism.<init>(Mekanism.java:191) | [FORGE] mod=mekanism stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=mekanism.common.Mekanism cause=java.lang.NoSuchMethodError: 'net.neoforged.neoforgespi.language.IModInfo net.neoforged.fml.ModContainer.getModInfo()' at java.util.concurrent.FutureTask.run(FutureTask.java:317); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=mekanism.client.render.MekanismRenderer cause=java.lang.NoSuchMethodError: 'java.lang.String net.minecraft.Util.makeDescriptionId(java.lang.String, net.minecraft.resources.ResourceLocation)' at mekanism.common.MekanismLang.<init>(MekanismLang.java:867); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=mekanism.client.sound.SoundHandler cause=java.lang.NoSuchMethodError: 'net.minecraft.resources.ResourceKey net.minecraft.resources.ResourceKey.createRegistryKey(net.minecraft.resources.ResourceLocation)' at mekanism.api.MekanismAPI.registryKey(MekanismAPI.java:52)@Mod constructed: mekanism.client.MekanismClient (instance real); EventBusSubscriber classes=9; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=1/2",
     "harnessDir": "client/07"
    },
    {
@@ -199,14 +201,12 @@
    },
    {
     "file": "EssentialsX-2.20.1.jar",
-    "verdict": "ISOLATED_PROBED",
-    "exitCode": 1,
+    "verdict": "NEXUS_LOADED",
+    "exitCode": 0,
     "envClient": true,
-    "crashed": true,
-    "negativeGateHit": [
-     "VerifyError"
-    ],
-    "diagnostic": "com.earth2me.essentials.Essentials -> classload failed: [VERIFY] java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    com/earth2me/essentials/Essentials.setupForTesting(Lorg/bukkit/Server;)V @11: putstatic;  Reason:;    Type 'net/ess3/provider/providers/BaseLoggerProvider' (current frame, stack[0]) is not assignable to 'java/util/logging/Logger';  Current Frame:;    bci: @11;    flags: { };    locals: { 'com/earth2me/essentials/Essentials', 'org/bukkit/Server' };    stack: { 'net/ess3/provider/providers/BaseLoggerProvider' };  Bytecode:;    0000000: bb00 ba59 2ab2 00bc b700 bfb3 00c1 12c3;    0000010: 12a9 b800 c94d 2cb6 00cd 9a00 0bbb 00b6;    0000020: 59b7 00ce bf2c b600 d19a 000b bb00 b659;    0000030: b700 cebf 2abb 00d3 592a b700 d6b5 00d8;   | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:367) | nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) [ENTRYPOINT side=client selected=[com.earth2me.essentials.Essentials] invoked=0]",
+    "crashed": false,
+    "negativeGateHit": [],
+    "diagnostic": "com.earth2me.essentials.Essentials -> instantiated (no onInitialize method)",
     "harnessDir": "client/09"
    },
    {
@@ -246,7 +246,7 @@
     "envClient": true,
     "crashed": false,
     "negativeGateHit": [],
-    "diagnostic": "com.blamejared.clumps.Clumps -> instantiated (no onInitialize method) [forge-like @Mod entry: construction only, no Forge lifecycle bus on entrypoint path]",
+    "diagnostic": "[ENTRYPOINT] side=client file=Clumps-forge-1.20.1-12.0.0.4.jar mod=clumps client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE classes=1/1 staticSubscribers=0 commonSetupHandlers=0 clientSetupHandlers=0 verdict=OK; side=client;FMLEnvironment{net.neoforged.fml/FMLEnvironment.dist=CLIENT(unsafe),net.minecraftforge.fml/FMLEnvironment.dist=CLIENT(unsafe)}; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0; client setup handlers invoked=0; classes constructed=1/1",
     "harnessDir": "client/13"
    },
    {
@@ -261,8 +261,8 @@
    }
   ],
   "verdictCounts": {
-   "NEXUS_LOADED": 8,
-   "ISOLATED_PROBED": 6
+   "NEXUS_LOADED": 10,
+   "ISOLATED_PROBED": 4
   }
  },
  "mods": [
@@ -273,11 +273,9 @@
    "mc": "*",
    "serverVerdict": "FAILED_DIAGNOSED",
    "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": true,
-   "negativeGateHit": [
-    "VerifyError"
-   ],
-   "joint": "CLIENT_FAIL"
+   "clientCrashed": false,
+   "negativeGateHit": [],
+   "joint": "BOTH_FAIL"
   },
   {
    "idx": 2,
@@ -297,9 +295,11 @@
    "mc": "*",
    "serverVerdict": "FAILED_DIAGNOSED",
    "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "negativeGateHit": [],
-   "joint": "BOTH_FAIL"
+   "clientCrashed": true,
+   "negativeGateHit": [
+    "VerifyError"
+   ],
+   "joint": "CLIENT_FAIL"
   },
   {
    "idx": 4,
@@ -308,9 +308,11 @@
    "mc": "*",
    "serverVerdict": "FAILED_DIAGNOSED",
    "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": false,
-   "negativeGateHit": [],
-   "joint": "BOTH_FAIL"
+   "clientCrashed": true,
+   "negativeGateHit": [
+    "VerifyError"
+   ],
+   "joint": "CLIENT_FAIL"
   },
   {
    "idx": 5,
@@ -342,10 +344,10 @@
    "eco": "unknown",
    "mc": "*",
    "serverVerdict": "NEXUS_LOADED",
-   "clientVerdict": "ISOLATED_PROBED",
+   "clientVerdict": "NEXUS_LOADED",
    "clientCrashed": false,
    "negativeGateHit": [],
-   "joint": "SERVER_ONLY"
+   "joint": "DUAL_OK"
   },
   {
    "idx": 8,
@@ -364,12 +366,10 @@
    "eco": "unknown",
    "mc": "*",
    "serverVerdict": "FAILED_DIAGNOSED",
-   "clientVerdict": "ISOLATED_PROBED",
-   "clientCrashed": true,
-   "negativeGateHit": [
-    "VerifyError"
-   ],
-   "joint": "CLIENT_FAIL"
+   "clientVerdict": "NEXUS_LOADED",
+   "clientCrashed": false,
+   "negativeGateHit": [],
+   "joint": "CLIENT_ONLY"
   },
   {
    "idx": 10,
@@ -428,11 +428,10 @@
   }
  ],
  "jointCounts": {
-  "DUAL_OK": 6,
+  "DUAL_OK": 7,
   "CLIENT_FAIL": 3,
-  "BOTH_FAIL": 2,
-  "CLIENT_ONLY": 2,
-  "SERVER_ONLY": 1
+  "CLIENT_ONLY": 3,
+  "BOTH_FAIL": 1
  },
  "baseVersionAssertOk": true,
  "negativeGate": {
@@ -445,6 +444,16 @@
   "assertOk": true,
   "missingMarkers": []
  },
+ "probeCompleteness": {
+  "roundSummary": true,
+  "totalMods": 14,
+  "absentCount": 0,
+  "absentFiles": [],
+  "absentRatio": 0.0,
+  "threshold": 0.5,
+  "incomplete": false,
+  "reasons": []
+ },
  "realClientGui": {
   "json": "/home/z/my-project/nexus-main/results/dual_end/work/1.21.1/gui_real/real_client_gui.json",
   "present": true,
@@ -452,12 +461,12 @@
   "verdict": "PASS",
   "proof": 1,
   "screenshot": 1,
-  "shotBytes": 469358,
+  "shotBytes": 477177,
   "crashReports": 0,
   "fatalMarkers": 0,
   "mixinAppliedFoF": 1,
   "targetMissing": 0,
-  "elapsedSec": 20,
+  "elapsedSec": 15,
   "reason": null,
   "minShotBytes": 50000,
   "failures": [],
