@@ -12,6 +12,11 @@ import org.bukkit.configuration.MemoryConfiguration;
  * options()/copyDefaults/header/setHeader；multiverse 用 load(String)V；
  * options() 惰性缓存 + 工厂（bstats：options().header(..).copyDefaults(true) 后 save 必须
  * 看到该标志——此前每次 new 导致 copyDefaults 永久丢失，K8 修复）。
+ *
+ * is* 家族说明（SA-6.3）：真实 Bukkit 的 FileConfiguration 自身不声明任何 isBoolean/isInt/...，
+ * 它们全部在 MemorySection；字节码以 FileConfiguration 为 owner 的 invokevirtual（GriefPrevention
+ * ×2 isBoolean:(Ljava/lang/String;)Z）由 JVM 沿 MemoryConfiguration → MemorySection 上溯解析，
+ * 已在 MemorySection 补齐整族（此前链上缺失 → NoSuchMethodError）。本类不重复声明。
  */
 public abstract class FileConfiguration extends MemoryConfiguration {
 

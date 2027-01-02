@@ -11,13 +11,29 @@
 //   Change: dropped `extends LivingEntity`; + implements net.minecraft.world.Nameable (real edge, stub is an all-default
 //   interface). EntityAccess / ScoreHolder stubs are generated as *classes* (inverted again) and SyncedDataHolder is
 //   1.21.1-only + absent -> not added here, see REQUESTS #4. All 376 members untouched.
+// SA-6.9 (Round 6) EDGE WIRING (SA-5.8 REQUESTS #3 follow-up): + implements EntityAccess, ScoreHolder, SyncedDataHolder.
+//   SA-5.8 turned EntityAccess / ScoreHolder into all-default interfaces and added SyncedDataHolder (1.21.1-only,
+//   all-default), so the three remaining real edges can now be wired. Because the MenuProvider stub and ScoreHolder each
+//   carry a `default Component getDisplayName()` and are unrelated, javac would report "class Entity inherits unrelated
+//   defaults for getDisplayName()" -> Entity now declares an explicit getDisplayName() override (real Entity has one too),
+//   which also makes Entity the sole owner of that member for all subclasses. EntityAccess.getId/getUUID/... and
+//   SyncedDataHolder.onSyncedDataUpdated have no counterpart in Entity or its other interfaces (isAlwaysTicking /
+//   getSelfAndPassengers already exist in Entity with identical erased signatures -> plain override). The 376 existing
+//   members are untouched; the only new body is getDisplayName().
 package net.minecraft.world.entity;
 
 import nexus.runtime.BehaviorProbe;
 
-public class Entity implements net.minecraft.world.entity.Leashable, net.minecraft.world.Container, net.minecraft.commands.CommandSource, net.minecraft.world.entity.vehicle.ContainerEntity, net.minecraftforge.common.capabilities.ICapabilityProvider, net.minecraft.world.MenuProvider, net.minecraftforge.common.IForgeShearable, net.minecraft.world.Nameable {
+public class Entity implements net.minecraft.world.entity.Leashable, net.minecraft.world.Container, net.minecraft.commands.CommandSource, net.minecraft.world.entity.vehicle.ContainerEntity, net.minecraftforge.common.capabilities.ICapabilityProvider, net.minecraft.world.MenuProvider, net.minecraftforge.common.IForgeShearable, net.minecraft.world.Nameable, net.minecraft.world.level.entity.EntityAccess, net.minecraft.world.scores.ScoreHolder, net.minecraft.network.syncher.SyncedDataHolder {
     private int __nexus_invulnerableTime;
     private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
+
+    // SA-6.9: explicit override of MenuProvider.getDisplayName / ScoreHolder.getDisplayName (unrelated defaults otherwise).
+    // Real `abstract class Entity` overrides getDisplayName() as well.
+    public net.minecraft.network.chat.Component getDisplayName() {
+        BehaviorProbe.record("net.minecraft.world.entity.Entity.getDisplayName", "getDisplayName()");
+        return null;
+    }
 
     public void a(double p0, double p1, double p2, float p3, float p4) {
         BehaviorProbe.record("net.minecraft.world.entity.Entity.a", "a(double,double,double,float,float)");

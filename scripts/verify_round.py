@@ -34,12 +34,26 @@ chunky:OK / luckperms:OK → FUNCTIONAL（假通过：插件 executor 根本未�
   Chunky（config.yml 写出 + BehaviorProbe #save 行）/ LuckPerms（H2 库 + contexts.json）
   经 (c) 保持 FUNCTIONAL。
 
+R6-14（SA-6.14）(a) 类旁证通道 kernel-dispatch：RCON 响应为空/缺失（EMPTY/NONE）时，
+  日志有内核分发行 "BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand = true"
+  （BukkitKernel.java:921，label 引号内精确匹配候选命令名）→ 记 [EVIDENCE:dispatch]
+  计 FUNCTIONAL。动机（SA-5.12，round_16 实证）：LuckPerms 经 adventure Component 输出，
+  不走 sendMessage(String) 桥，RCON 响应面为 "(empty response)" 但内核日志证明命令
+  真实到达插件 executor——响应面没捕获 ≠ 命令未执行。严格条件：仅 "= true" 计数，
+  false/异常（无 dispatch 行）不计；命令名精确匹配（'co' 不命中 'core'）；且仅当
+  该命令的 RCON 响应为空/缺失时启用——显式否定文案（DENIED/UNKNOWN/SYNTAX/ERROR）
+  有否决权：Bukkit Command.execute 在 testPermission 失败路径同样返回 true（executor
+  未运行；round_16 chunky/serverredirect 响应 DENIED 而 dispatch=true 即此形态），
+  否定文案在场说明到达的不是插件 executor。dual_end 1.21.1（runner 未调用 RCON、无
+  dispatch 行）不受影响；round_16 只读复跑 LuckPerms ×3 LOADED → FUNCTIONAL[dispatch]。
+
 模式（新增，原有 `python3 verify_round.py <round_no>` 轮目录模式行为/输出契约不变）：
   --dir <stage_dir>   只读模式：对任意证据目录（如 results/dual_end/work/1.21.1，
                       nexus-report.json + server/run.out + server/plugins/）跑同一套
                       判定；槽位取报告 artifacts（缺槽按 NEXUS-MOD 行回填），命令候选取
                       诊断 "commands [/a,b]"；不写 summary.txt / results/summary.csv。
-  --selftest          反例自检（临时目录合成证据，6 例）：假 FUNCTIONAL 必须被拒。
+  --selftest          反例自检（临时目录合成证据，7 组 21 例）：假 FUNCTIONAL 必须被拒；
+                      R6-14 dispatch 旁证 true/false/缺失/命令名不匹配/否定文案否决。
   LOCAL 字面量（rcon_client 空响应占位 / vanilla 否定文案 / probe 行为标记）暂定义于
   本模块（SA-4.9 文件权限仅 verify_round.py），REQUEST 升格 gate_literals.sh。
 
@@ -121,6 +135,17 @@ VERIFY_DIAG_MARK = "translation verified"
 #     YamlConfiguration#save :: save(<path>)）；.jar 为依赖下载非数据文件，不计。
 DATA_WRITE_PROBE_RE = r"BehaviorProbe: [^\n]*#save :: save\([^\n]*"
 DATA_EXTS_EXCLUDED = (".jar",)
+# R6-14（SA-6.14）(a) 类旁证：内核分发行（src/nexus/bukkit/BukkitKernel.java:921
+#     NexusLogger.info("BukkitKernel dispatch: '" + label + "' -> " + plugin + ".onCommand = " + result)）。
+#     result = PluginCommand.execute(...) 返回值——Bukkit 语义下 testPermission 失败路径
+#     亦返回 true（executor 未运行），故仅在 RCON 响应为空/缺失（无任何服务端文案）时
+#     作为旁证；显式否定文案在场即否决（见 _dispatch_evidence）。行格式：前缀 + '<label>'
+#     + "' -> " + <Plugin>.onCommand = true；label 引号内 re.escape 精确匹配。
+RCON_DISPATCH_PREFIX = "BukkitKernel dispatch: '"
+RCON_DISPATCH_TRUE_RE = r"' -> [^\n]+?\.onCommand = true(?=\s|$)"
+# 旁证启用条件：该命令 RCON 响应分类为空（EMPTY：空体/"(empty response)" 占位）或
+# 回显缺失（NONE：runner 未发/未落盘）——即响应面没有提供任何可用信息。
+DISPATCH_TRIGGER_CODES = ("EMPTY", "NONE")
 # 启动锚点文件（harness 启动前落盘；取最早者，时区无关）
 ANCHOR_FILES = ("eula.txt", ".pid", "server.properties", "host.txt")
 # 探测段告警（非门控，仅可见化）：java.util.logging "SEVERE" / log4j "[ERROR]"
@@ -161,28 +186,54 @@ def _rcon_code(text):
     return "OK"
 
 
-def _rcon_evidence(log_all, cmds):
-    """(a) RCON 分发证据。返回 (ok, cmd, code)。
+def _rcon_cmd_code(log_all, cmd):
+    """单命令 RCON 响应体分类（_rcon_code 词汇）；回显行缺失返回 None。
 
     回显行精确匹配 '>>> <cmd>\\n'（旧实现 find('>>> chunky') 会前缀命中
     '>>> chunky radius' 等更长命令）；响应体 = 回显行之后至 60 个 '-' 分隔线；
     否定文案只查响应体（旧实现查 1600 字符窗口——会把下一条命令的 Unknown 文案
-    误算到本条，只会造成假阴性；现改为精确体）。多条候选命令任一 OK 即通过。
+    误算到本条，只会造成假阴性；现改为精确体）。
     """
+    marker = RCON_ECHO_PREFIX + cmd + "\n"
+    pos = log_all.find(marker)
+    if pos < 0:
+        return None
+    seg = log_all[pos + len(marker):pos + len(marker) + 4000]
+    body = seg.split("-" * 60, 1)[0]
+    return _rcon_code(body.strip())
+
+
+def _rcon_evidence(log_all, cmds):
+    """(a) RCON 分发证据。返回 (ok, cmd, code)。多条候选命令任一 OK 即通过。"""
     first_code = ""
     for i, cmd in enumerate(cmds):
-        marker = RCON_ECHO_PREFIX + cmd + "\n"
-        pos = log_all.find(marker)
-        if pos < 0:
+        code = _rcon_cmd_code(log_all, cmd)
+        if code is None:
             continue
-        seg = log_all[pos + len(marker):pos + len(marker) + 4000]
-        body = seg.split("-" * 60, 1)[0]
-        code = _rcon_code(body.strip())
         if code == "OK":
             return True, cmd, "OK"
         if i == 0 or not first_code:
             first_code = code
     return False, (cmds[0] if cmds else ""), (first_code if first_code else "NONE")
+
+
+def _dispatch_evidence(log_all, cmds):
+    """R6-14：(a) 类旁证——内核 dispatch 行。返回 'dispatch' 或 ''。
+
+    仅对 RCON 响应为空/缺失（DISPATCH_TRIGGER_CODES）的候选命令启用：显式文案
+    （含否定文案 DENIED/UNKNOWN/SYNTAX/ERROR）在场即否决——Bukkit Command.execute
+    在 testPermission 失败路径同样返回 true（executor 未运行），否定文案证明到达
+    的不是插件 executor。严格匹配："BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand
+    = true"——命令名引号内 re.escape 精确相等（'co' 不命中 'core'，'chunky' 不命中
+    'chunky version'）；仅 "= true" 计数，"= false"/异常（无分发行）不计。
+    """
+    for cmd in cmds:
+        if _rcon_cmd_code(log_all, cmd) not in DISPATCH_TRIGGER_CODES:
+            continue
+        if re.search(re.escape(RCON_DISPATCH_PREFIX + cmd) + RCON_DISPATCH_TRUE_RE,
+                     log_all):
+            return "dispatch"
+    return ""
 
 
 def _event_evidence(diag, log_all):
@@ -279,10 +330,13 @@ def _warn_count(log_all, fname):
 
 
 def _behavior_evidence(fname, diag, cmds, log_all, server_root, anchor):
-    """FUNCTIONAL 行为级证据 (a)/(b)/(c) 任一。返回 (evid_kind, rcon_ok, rcon_code, data_file, write_probe)。"""
+    """FUNCTIONAL 行为级证据 (a)/(a' dispatch)/(b)/(c) 任一。返回 (evid_kind, rcon_ok, rcon_code, data_file, write_probe)。"""
     rcon_ok, _cmd, rcon_code = _rcon_evidence(log_all, cmds)
     if rcon_ok:
         return "rcon", True, "OK", None, False
+    # R6-14：(a) 旁证——RCON 响应空/缺失时内核 dispatch 行（命令精确匹配 + true）
+    if _dispatch_evidence(log_all, cmds):
+        return "dispatch", False, rcon_code, None, False
     ev = _event_evidence(diag, log_all)
     if ev:
         return ev, False, rcon_code, None, False
@@ -330,7 +384,7 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
     functional = loaded = failed = 0
     library = 0
     downgraded = 0
-    evid_count = {"rcon": 0, "event": 0, "data": 0}
+    evid_count = {"rcon": 0, "dispatch": 0, "event": 0, "data": 0}
     data_files = []   # (idx, path, size, write_probe)
     warns = []        # (idx, n)
     # R7-8：absent 候选 = 缺报告且未被日志回退救回的槽（分类后再分级）
@@ -364,7 +418,10 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
         # 回退）；(3) drop-in 沙箱通过态保持。
         # R4-9：(1) 升级为 FUNCTIONAL_VERIFIED 标签亦须行为级证据 (a)/(b)/(c)——
         # 报告标签 = 加载 + 命令注册（probe 侧 Bukkit 路径），非行为证据。
-        if verdict == "FUNCTIONAL_VERIFIED" or (verdict == "NEXUS_LOADED" and rcon_ok):
+        # R6-14：(a) 族扩为 RCON 响应 ∨ 内核 dispatch 旁证（V9.5 (1) 的 NEXUS_LOADED
+        # 门同口径：命令真实到达 executor 即分发证据，不拘响应面是否捕获）。
+        if verdict == "FUNCTIONAL_VERIFIED" or \
+                (verdict == "NEXUS_LOADED" and (rcon_ok or _dispatch_evidence(log_all, cmds))):
             evid, rcon_ok, rcon_code, dfile, wprobe = _behavior_evidence(
                 fname, diag, cmds, log_all, server_root, anchor)
             if evid:
@@ -465,8 +522,8 @@ def _evidence_lines(counters, rows):
     """R4-9 行为级证据信息行（非 RE_TALLY 契约面；行首缩进两格，不命中 RE_SLOT/RE_FAILURES_LINE）。"""
     out = []
     ev = counters["evid"]
-    out.append("BEHAVIOR-EVIDENCE rcon=%d / event=%d / data=%d (FUNCTIONAL 行为级证据分布；R4-9)" %
-               (ev["rcon"], ev["event"], ev["data"]))
+    out.append("BEHAVIOR-EVIDENCE rcon=%d / dispatch=%d / event=%d / data=%d (FUNCTIONAL 行为级证据分布；R4-9/R6-14)" %
+               (ev["rcon"], ev["dispatch"], ev["event"], ev["data"]))
     dg = counters["downgraded"]
     if dg:
         out.append("DOWNGRADED %d — 报告 FUNCTIONAL_VERIFIED 无行为级证据 (a)RCON/(b)事件/"
@@ -739,7 +796,7 @@ def _status_of(out, fname):
 
 
 def selftest():
-    """R4-9 反例自检：假 FUNCTIONAL 必须被拒（≥3 例），正例保持 FUNCTIONAL。"""
+    """R4-9 反例自检：假 FUNCTIONAL 必须被拒（≥3 例），正例保持 FUNCTIONAL；R6-14 dispatch 旁证正反例。"""
     import tempfile
     import time
     fv = "FUNCTIONAL_VERIFIED"
@@ -858,10 +915,50 @@ def selftest():
         s, line = _status_of(out, "nexus-verifier.jar")
         rec("t6 verifier translation diag -> FUNCTIONAL[event]", s == "FUNCTIONAL" and "[EVIDENCE:event]" in line, line.strip())
 
+        # 7) R6-14：(a) 类内核 dispatch 旁证——RCON 响应空/缺失时
+        #    "BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand = true"（BukkitKernel.java:921
+        #    行格式，落 nexus-loader.log）计 FUNCTIONAL[dispatch]；= false / 行缺失 / 命令名
+        #    不匹配 → 不计（LOADED）；显式否定文案（DENIED）否决旁证（Bukkit Command.execute
+        #    在 testPermission 失败路径亦返回 true——executor 未运行；round_16 chunky 实证）
+        rep = {"artifacts": [{"file": f, "verdict": fv, "diagnostic": diag(c)} for f, c in
+                             (("fake-n.jar", "n"), ("fake-o.jar", "o"), ("fake-p.jar", "p"),
+                              ("fake-q.jar", "co"), ("fake-r.jar", "r"))]}
+        logs = "".join(scan(f, pid) for f, pid in
+                       (("fake-n.jar", "FakeN"), ("fake-o.jar", "FakeO"), ("fake-p.jar", "FakeP"),
+                        ("fake-q.jar", "FakeQ"), ("fake-r.jar", "FakeR")))
+        st = _mk_stage(tmp, "t7", rep, {}, logs)
+        with open(os.path.join(st, "rcon.log"), "w") as f:
+            f.write(">>> n\n(empty response)\n" + "-" * 60 + "\n"
+                    ">>> r\nI'm sorry, but you do not have permission to perform this command.\n"
+                    + "-" * 60 + "\n")
+        with open(os.path.join(st, "nexus-loader.log"), "w") as f:
+            f.write("[2027-01-02 08:24:12.860Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'n' -> FakeN.onCommand = true\n"
+                    "[2027-01-02 08:24:12.861Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'o' -> FakeO.onCommand = false\n"
+                    "[2027-01-02 08:24:12.862Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'core' -> FakeQ.onCommand = true\n"
+                    "[2027-01-02 08:24:12.863Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'r' -> FakeR.onCommand = true\n")
+        out, _ = _judge_stage(st)
+        s, line = _status_of(out, "fake-n.jar")
+        rec("t7 dispatch true (rcon EMPTY) -> FUNCTIONAL[dispatch]",
+            s == "FUNCTIONAL" and "[EVIDENCE:dispatch]" in line and ":EMPTY" in line, line.strip())
+        s, line = _status_of(out, "fake-o.jar")
+        rec("t7 dispatch = false (rcon missing) -> LOADED (not FUNCTIONAL)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line, line.strip())
+        s, line = _status_of(out, "fake-p.jar")
+        rec("t7 no dispatch line (rcon missing) -> LOADED (not FUNCTIONAL)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line, line.strip())
+        s, line = _status_of(out, "fake-q.jar")
+        rec("t7 dispatch cmd-name mismatch ('co' vs 'core') -> LOADED (exact match required)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line, line.strip())
+        s, line = _status_of(out, "fake-r.jar")
+        rec("t7 dispatch true but rcon DENIED -> LOADED (explicit negative body vetoes side-channel)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line and ":DENIED" in line, line.strip())
+        rec("t7 BEHAVIOR-EVIDENCE dispatch=1 counter line",
+            "dispatch=1" in out, next((l.strip() for l in out.splitlines() if "BEHAVIOR-EVIDENCE" in l), "<missing>"))
+
     bad = [r for r in results if not r[1]]
     for name, ok, detail in results:
         print("%s  %s  | %s" % ("PASS" if ok else "FAIL", name, detail))
-    print("SELFTEST %s: %d checks, %d failed (R4-9 fake-FUNCTIONAL rejection)" % (
+    print("SELFTEST %s: %d checks, %d failed (R4-9 fake-FUNCTIONAL rejection + R6-14 dispatch side-channel)" % (
         "PASS" if not bad else "FAIL", len(results), len(bad)))
     return 0 if not bad else 1
 

@@ -1,0 +1,261 @@
+[2027-01-02 09:53:26.611Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-02 09:53:26.627Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2027-01-02 09:53:26.627Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getBukkitVersion :: ()Ljava/lang/String;
+== Bukkit.getBukkitVersion() = 1.20.4-R0.1-SNAPSHOT
+PASS A1 matches EssentialsX VERSION_PATTERN :: 1.20.4-R0.1-SNAPSHOT
+PASS A2 real Bukkit shape <mc>-R0.1-SNAPSHOT :: 1.20.4-R0.1-SNAPSHOT
+PASS A3 no legacy -nexus suffix :: 1.20.4-R0.1-SNAPSHOT
+[2027-01-02 09:53:26.636Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getVersion :: ()Ljava/lang/String;
+[2027-01-02 09:53:26.636Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getVersion :: ()Ljava/lang/String;
+PASS A4 getVersion keeps MC token (WorldEdit/PaperLib) :: NexusLoader (MC: 1.20.4)
+[2027-01-02 09:53:26.803Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+PASS B1 real VersionUtil init + parse OK :: 1.20.4-R0.1
+PASS B2 parsed major/minor == reported release :: parsed=1.20.4-R0.1 release=1.20.4-R0.1-SNAPSHOT
+[2027-01-02 09:53:26.837Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+   legacy literal rejected as expected: java.lang.IllegalArgumentException: 1.20.4-nexus is not in valid version format. e.g. 1.8.8-R0.1
+PASS B3 legacy 1.20.4-nexus is rejected by the same parser :: IllegalArgumentException expected
+[2027-01-02 09:53:27.275Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.Essentials defined eagerly in bay nexus-isolated [com.earth2me.essentials.Essentials$2, com.earth2me.essentials.Essentials$1]
+[2027-01-02 09:53:27.427Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.items.AbstractItemDb defined eagerly in bay nexus-isolated [com.earth2me.essentials.items.AbstractItemDb$1]
+[2027-01-02 09:53:27.521Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.<init> :: <init>()
+[2027-01-02 09:53:27.527Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/afk' registered by plugin Essentials
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/antioch' registered by plugin Essentials
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/anvil' registered by plugin Essentials
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/back' registered by plugin Essentials
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/backup' registered by plugin Essentials
+[2027-01-02 09:53:27.539Z] [INFO] [NexusLoader] BukkitKernel: command '/balance' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/balancetop' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/ban' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/banip' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/beezooka' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/book' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/bottom' registered by plugin Essentials
+[2027-01-02 09:53:27.540Z] [INFO] [NexusLoader] BukkitKernel: command '/break' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/broadcast' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/broadcastworld' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/bigtree' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/burn' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/cartographytable' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/clearinventory' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/clearinventoryconfirmtoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.541Z] [INFO] [NexusLoader] BukkitKernel: command '/condense' registered by plugin Essentials
+[2027-01-02 09:53:27.542Z] [INFO] [NexusLoader] BukkitKernel: command '/compass' registered by plugin Essentials
+[2027-01-02 09:53:27.542Z] [INFO] [NexusLoader] BukkitKernel: command '/createkit' registered by plugin Essentials
+[2027-01-02 09:53:27.542Z] [INFO] [NexusLoader] BukkitKernel: command '/customtext' registered by plugin Essentials
+[2027-01-02 09:53:27.572Z] [INFO] [NexusLoader] BukkitKernel: command '/delhome' registered by plugin Essentials
+[2027-01-02 09:53:27.572Z] [INFO] [NexusLoader] BukkitKernel: command '/deljail' registered by plugin Essentials
+[2027-01-02 09:53:27.572Z] [INFO] [NexusLoader] BukkitKernel: command '/delkit' registered by plugin Essentials
+[2027-01-02 09:53:27.574Z] [INFO] [NexusLoader] BukkitKernel: command '/delwarp' registered by plugin Essentials
+[2027-01-02 09:53:27.574Z] [INFO] [NexusLoader] BukkitKernel: command '/depth' registered by plugin Essentials
+[2027-01-02 09:53:27.574Z] [INFO] [NexusLoader] BukkitKernel: command '/disposal' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/eco' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/enchant' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/enderchest' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/essentials' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/exp' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/ext' registered by plugin Essentials
+[2027-01-02 09:53:27.575Z] [INFO] [NexusLoader] BukkitKernel: command '/feed' registered by plugin Essentials
+[2027-01-02 09:53:27.576Z] [INFO] [NexusLoader] BukkitKernel: command '/fly' registered by plugin Essentials
+[2027-01-02 09:53:27.576Z] [INFO] [NexusLoader] BukkitKernel: command '/fireball' registered by plugin Essentials
+[2027-01-02 09:53:27.576Z] [INFO] [NexusLoader] BukkitKernel: command '/firework' registered by plugin Essentials
+[2027-01-02 09:53:27.581Z] [INFO] [NexusLoader] BukkitKernel: command '/gamemode' registered by plugin Essentials
+[2027-01-02 09:53:27.581Z] [INFO] [NexusLoader] BukkitKernel: command '/gc' registered by plugin Essentials
+[2027-01-02 09:53:27.581Z] [INFO] [NexusLoader] BukkitKernel: command '/getpos' registered by plugin Essentials
+[2027-01-02 09:53:27.583Z] [INFO] [NexusLoader] BukkitKernel: command '/give' registered by plugin Essentials
+[2027-01-02 09:53:27.583Z] [INFO] [NexusLoader] BukkitKernel: command '/god' registered by plugin Essentials
+[2027-01-02 09:53:27.584Z] [INFO] [NexusLoader] BukkitKernel: command '/grindstone' registered by plugin Essentials
+[2027-01-02 09:53:27.584Z] [INFO] [NexusLoader] BukkitKernel: command '/hat' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/heal' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/help' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/helpop' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/home' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/ice' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/ignore' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/info' registered by plugin Essentials
+[2027-01-02 09:53:27.585Z] [INFO] [NexusLoader] BukkitKernel: command '/invsee' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/item' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/itemdb' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/itemlore' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/itemname' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/jails' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/jump' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/kick' registered by plugin Essentials
+[2027-01-02 09:53:27.587Z] [INFO] [NexusLoader] BukkitKernel: command '/kickall' registered by plugin Essentials
+[2027-01-02 09:53:27.588Z] [INFO] [NexusLoader] BukkitKernel: command '/kill' registered by plugin Essentials
+[2027-01-02 09:53:27.588Z] [INFO] [NexusLoader] BukkitKernel: command '/kit' registered by plugin Essentials
+[2027-01-02 09:53:27.588Z] [INFO] [NexusLoader] BukkitKernel: command '/kitreset' registered by plugin Essentials
+[2027-01-02 09:53:27.591Z] [INFO] [NexusLoader] BukkitKernel: command '/kittycannon' registered by plugin Essentials
+[2027-01-02 09:53:27.593Z] [INFO] [NexusLoader] BukkitKernel: command '/lightning' registered by plugin Essentials
+[2027-01-02 09:53:27.593Z] [INFO] [NexusLoader] BukkitKernel: command '/list' registered by plugin Essentials
+[2027-01-02 09:53:27.593Z] [INFO] [NexusLoader] BukkitKernel: command '/loom' registered by plugin Essentials
+[2027-01-02 09:53:27.593Z] [INFO] [NexusLoader] BukkitKernel: command '/mail' registered by plugin Essentials
+[2027-01-02 09:53:27.594Z] [INFO] [NexusLoader] BukkitKernel: command '/me' registered by plugin Essentials
+[2027-01-02 09:53:27.599Z] [INFO] [NexusLoader] BukkitKernel: command '/more' registered by plugin Essentials
+[2027-01-02 09:53:27.599Z] [INFO] [NexusLoader] BukkitKernel: command '/motd' registered by plugin Essentials
+[2027-01-02 09:53:27.602Z] [INFO] [NexusLoader] BukkitKernel: command '/msg' registered by plugin Essentials
+[2027-01-02 09:53:27.602Z] [INFO] [NexusLoader] BukkitKernel: command '/msgtoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/mute' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/near' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/nick' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/nuke' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/tpoffline' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/pay' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/paytoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/payconfirmtoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/ping' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/playtime' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/potion' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/powertool' registered by plugin Essentials
+[2027-01-02 09:53:27.603Z] [INFO] [NexusLoader] BukkitKernel: command '/powertooltoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/ptime' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/pweather' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/r' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/rtoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/realname' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/recipe' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/remove' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/renamehome' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/repair' registered by plugin Essentials
+[2027-01-02 09:53:27.604Z] [INFO] [NexusLoader] BukkitKernel: command '/rest' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/rules' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/seen' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/sell' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/sethome' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/setjail' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/settpr' registered by plugin Essentials
+[2027-01-02 09:53:27.606Z] [INFO] [NexusLoader] BukkitKernel: command '/setwarp' registered by plugin Essentials
+[2027-01-02 09:53:27.607Z] [INFO] [NexusLoader] BukkitKernel: command '/setworth' registered by plugin Essentials
+[2027-01-02 09:53:27.607Z] [INFO] [NexusLoader] BukkitKernel: command '/showkit' registered by plugin Essentials
+[2027-01-02 09:53:27.609Z] [INFO] [NexusLoader] BukkitKernel: command '/editsign' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/skull' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/smithingtable' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/socialspy' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/spawner' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/spawnmob' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/speed' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/stonecutter' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/sudo' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/suicide' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/tempban' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/tempbanip' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/thunder' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/time' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/togglejail' registered by plugin Essentials
+[2027-01-02 09:53:27.610Z] [INFO] [NexusLoader] BukkitKernel: command '/top' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tp' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tpa' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tpaall' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tpaccept' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tpahere' registered by plugin Essentials
+[2027-01-02 09:53:27.611Z] [INFO] [NexusLoader] BukkitKernel: command '/tpall' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpauto' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpacancel' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpdeny' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tphere' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpo' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpohere' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tppos' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tpr' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tptoggle' registered by plugin Essentials
+[2027-01-02 09:53:27.612Z] [INFO] [NexusLoader] BukkitKernel: command '/tree' registered by plugin Essentials
+[2027-01-02 09:53:27.617Z] [INFO] [NexusLoader] BukkitKernel: command '/unban' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/unbanip' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/unlimited' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/vanish' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/warp' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/warpinfo' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/weather' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/whois' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/workbench' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/world' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BukkitKernel: command '/worth' registered by plugin Essentials
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 09:53:27.618Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 09:53:27.630Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of net.ess3.nms.refl.ReflUtil defined eagerly in bay nexus-isolated [net.ess3.nms.refl.ReflUtil$1]
+[2027-01-02 09:53:27.695Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.PluginLogger.<init> :: <init>(org.bukkit.plugin.Plugin)
+[2027-01-02 09:53:27.792Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.I18n defined eagerly in bay nexus-isolated [com.earth2me.essentials.I18n$1]
+[2027-01-02 09:53:27.928Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.messaging.SimpleMessageRecipient defined eagerly in bay nexus-isolated [com.earth2me.essentials.messaging.SimpleMessageRecipient$1]
+[2027-01-02 09:53:28.125Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 09:53:28.202Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 09:53:28.203Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.getName :: ()Ljava/lang/String;
+[2027-01-02 09:53:28.272Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 9:53:28 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+SEVERE: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus.
+[2027-01-02 09:53:28.298Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 9:53:28 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+INFO: Status determining class: net.minecraftforge.common.MinecraftForge
+[2027-01-02 09:53:28.324Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.EssentialsUpgrade defined eagerly in bay nexus-isolated [com.earth2me.essentials.EssentialsUpgrade$1]
+[2027-01-02 09:53:28.404Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.ObjectMapperFactoryImpl defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.ObjectMapperFactoryImpl$1]
+[2027-01-02 09:53:28.433Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 4 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.NamingSchemes defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.NamingSchemes$4, com.earth2me.essentials.libs.configurate.util.NamingSchemes$3, com.earth2me.essentials.libs.configurate.util.NamingSchemes$2, com.earth2me.essentials.libs.configurate.util.NamingSchemes$1]
+[2027-01-02 09:53:28.528Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.ObjectFieldDiscoverer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.ObjectFieldDiscoverer$1]
+[2027-01-02 09:53:28.538Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.objectmapping.RecordFieldDiscoverer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.objectmapping.RecordFieldDiscoverer$1]
+[2027-01-02 09:53:28.602Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.TypeSerializerCollection defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.TypeSerializerCollection$1]
+[2027-01-02 09:53:28.625Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.geantyref.TypeToken defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.geantyref.TypeToken$2, com.earth2me.essentials.libs.geantyref.TypeToken$1]
+[2027-01-02 09:53:28.625Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.EnumValueSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.EnumValueSerializer$1]
+[2027-01-02 09:53:28.639Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.geantyref.GenericTypeReflector defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.geantyref.GenericTypeReflector$2, com.earth2me.essentials.libs.geantyref.GenericTypeReflector$1]
+[2027-01-02 09:53:28.788Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.MapSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.MapSerializer$1]
+[2027-01-02 09:53:28.803Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.serialize.ListSerializer defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.serialize.ListSerializer$1]
+[2027-01-02 09:53:28.877Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.yaml.YamlConfigurationLoader defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.yaml.YamlConfigurationLoader$1]
+[2027-01-02 09:53:28.894Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.MapFactories defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.MapFactories$1]
+[2027-01-02 09:53:28.895Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$3, com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$2, com.earth2me.essentials.libs.configurate.util.MapFactories$DefaultFactory$1]
+[2027-01-02 09:53:28.909Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.loader.CommentHandlers defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.loader.CommentHandlers$1]
+[2027-01-02 09:53:28.916Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 3 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.Yaml defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.Yaml$3, com.earth2me.essentials.libs.snakeyaml.Yaml$2, com.earth2me.essentials.libs.snakeyaml.Yaml$1]
+[2027-01-02 09:53:28.942Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.constructor.SafeConstructor defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.constructor.SafeConstructor$1]
+[2027-01-02 09:53:28.987Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 2 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper$2, com.earth2me.essentials.libs.snakeyaml.external.com.google.gdata.util.common.base.UnicodeEscaper$1]
+[2027-01-02 09:53:29.018Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.representer.BaseRepresenter defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.representer.BaseRepresenter$1]
+[2027-01-02 09:53:29.041Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.resolver.Resolver defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.resolver.Resolver$1]
+[2027-01-02 09:53:29.108Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.parser.ParserImpl defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.parser.ParserImpl$1]
+[2027-01-02 09:53:29.137Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.snakeyaml.comments.CommentEventsCollector defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.snakeyaml.comments.CommentEventsCollector$1]
+[2027-01-02 09:53:29.385Z] [RESULT] [NexusLoader] SYNTHETIC-PRELOAD: 1 anonymous/synthetic inner classes of com.earth2me.essentials.libs.configurate.ListConfigValue defined eagerly in bay nexus-isolated [com.earth2me.essentials.libs.configurate.ListConfigValue$1]
+Jan 02, 2027 9:53:29 AM net.ess3.provider.providers.BaseLoggerProvider doTheLog
+SEVERE: java.lang.NoSuchFieldError: Class org.bukkit.ChatColor does not have member field 'org.bukkit.ChatColor MAGIC'
+java.lang.NoSuchFieldError: Class org.bukkit.ChatColor does not have member field 'org.bukkit.ChatColor MAGIC'
+	at nexus-isolated//com.earth2me.essentials.utils.FormatUtil.<clinit>(FormatUtil.java:17)
+	at nexus-isolated//com.earth2me.essentials.Settings._getAfkListName(Settings.java:1143)
+	at nexus-isolated//com.earth2me.essentials.Settings.reloadConfig(Settings.java:670)
+	at nexus-isolated//com.earth2me.essentials.Settings.<init>(Settings.java:143)
+	at nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:303)
+	at org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56)
+	at nexus.bukkit.BukkitKernel$SimplePluginManager.enablePlugin(BukkitKernel.java:1045)
+	at nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:218)
+	at Smoke.load(Smoke.java:177)
+	at Smoke.main(Smoke.java:110)
+[2027-01-02 09:53:29.432Z] [INFO] [NexusLoader] BukkitKernel: 1 @EventHandler methods registered from com.earth2me.essentials.Essentials$1 (plugin Essentials)
+[2027-01-02 09:53:29.475Z] [INFO] [NexusLoader] [BUKKIT] stage=CLEANUP plugin=Essentials :: 151 command(s) unregistered after failed load
+[2027-01-02 09:53:29.484Z] [WARN] [NexusLoader] [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "net.ess3.provider.ServerStateProvider.isStopping()" because the return value of "com.earth2me.essentials.Essentials.getServerStateProvider()" is  | nexus-isolated//com.earth2me.essentials.Essentials.onDisable(Essentials.java:561) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//com.earth2me.essentials.Essentials.handleCrash(Essentials.java:1081) | nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:495) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus. ; java.lang.NoSuchFieldError: class org.bukkit.ChatColor does not have member field `org.bukkit.ChatColor MAGIC`)
+[2027-01-02 09:53:29.484Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+SMOKE-LOAD Essentials -> plugin=false stage=ON_ENABLE
+== Essentials chain diagnostic =
+[BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "net.ess3.provider.ServerStateProvider.isStopping()" because the return value of "com.earth2me.essentials.Essentials.getServerStateProvider()" is  | nexus-isolated//com.earth2me.essentials.Essentials.onDisable(Essentials.java:561) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//com.earth2me.essentials.Essentials.handleCrash(Essentials.java:1081) | nexus-isolated//com.earth2me.essentials.Essentials.onEnable(Essentials.java:495) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: You are running a server that does not properly support Bukkit plugins. Bukkit plugins should not be used with Forge/Fabric mods! For Forge: Consider using ForgeEssentials, or SpongeForge + Nucleus. ; java.lang.NoSuchFieldError: class org.bukkit.ChatColor does not have member field `org.bukkit.ChatColor MAGIC`)
+PASS C1 masked-primary note emitted (secondary NPE explicitly flagged) :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "net.ess3.provider.ServerStateProvider.isStopping()" because the return value of "com.earth2me.essentials.Essentials.getServerStateProvider()" is  | nexus-isolated//com.earth2me.essentials.Essentials.onDis...
+PASS C2 swallowed primary cause surfaced in diagnostic (plugin log tail) :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "net.ess3.provider.ServerStateProvider.isStopping()" because the return value of "com.earth2me.essentials.Essentials.getServerStateProvider()" is  | nexus-isolated//com.earth2me.essentials.Essentials.onDis...
+PASS C3 surfaced primary cause is no longer the version-format IAE (layer 1 fixed) :: [BUKKIT] stage=ON_ENABLE plugin=Essentials :: load failed: NullPointerException: Cannot invoke "net.ess3.provider.ServerStateProvider.isStopping()" because the return value of "com.earth2me.essentials.Essentials.getServerStateProvider()" is  | nexus-isolated//com.earth2me.essentials.Essentials.onDis...
+INFO C4 Essentials onDisable still NPEs on ServerStateProvider -> primary cause now named in the diagnostic; remaining stub gaps are outside SA-6.4 ownership (see REQUESTS)
+[2027-01-02 09:53:29.529Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.<init> :: <init>()
+[2027-01-02 09:53:29.532Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+[2027-01-02 09:53:29.532Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.PluginBase.onLoad :: onLoad()
+[2027-01-02 09:53:29.532Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 9:53:29 AM smoke.MaskingPlugin onEnable
+SEVERE: swallowed-primary: java.lang.IllegalStateException: primary-cause-marker
+[2027-01-02 09:53:29.533Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+Jan 02, 2027 9:53:29 AM smoke.MaskingPlugin onEnable
+SEVERE: shape probe: java.lang.NoSuchFieldError: Class net.minecraft.Foo does not have member field 'java.lang.String MAGIC'
+[2027-01-02 09:53:29.536Z] [WARN] [NexusLoader] [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(MaskingPlugin.java:22) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: swallowed-primary: java.lang.IllegalStateException: primary-cause-marker ; shape probe: java.lang.NoSuchFieldError: class net.minecraft.Foo does not have member field `java.lang.String MAGIC`)
+[2027-01-02 09:53:29.536Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.plugin.java.JavaPlugin.getLogger :: getLogger()
+SMOKE-LOAD MaskingPlugin -> plugin=false stage=ON_ENABLE
+== MaskingPlugin diagnostic =
+[BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(MaskingPlugin.java:22) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:56) | note: reported exception was thrown inside onDisable while the plugin crash handler was already processing an earlier failure - that earlier exception is the primary cause and is not in this chain (plugin log tail: swallowed-primary: java.lang.IllegalStateException: primary-cause-marker ; shape probe: java.lang.NoSuchFieldError: class net.minecraft.Foo does not have member field `java.lang.String MAGIC`)
+PASS D1 masking note emitted :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+PASS D2 swallowed primary cause recovered from plugin log :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+PASS D3 stage stays ON_ENABLE :: ON_ENABLE
+PASS D4 plugin name resolved from its own jar (not parent-first plugin.yml) :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+PASS D5 no single quotes in diagnostic (NsmeBridgeRegistry shape-A guard) :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+PASS D6 no capital Class token in diagnostic (NsmeBridgeRegistry shape-B guard) :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+[2027-01-02 09:53:29.570Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 09:53:29.571Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 09:53:29.575Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 09:53:29.575Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 09:53:29.576Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: api-face
+PASS D7 recovered NSME-shaped log line is neutralised, not parseable as a bridge symbol :: [BUKKIT] stage=ON_ENABLE plugin=MaskingPlugin :: load failed: NullPointerException: secondary-in-onDisable-marker | nexus-isolated//smoke.MaskingPlugin.onDisable(MaskingPlugin.java:29) | org.bukkit.plugin.PluginBase.setEnabled(PluginBase.java:58) | nexus-isolated//smoke.MaskingPlugin.onEnable(Maskin...
+== SMOKE SUMMARY: PASS=17 FAIL=0 ==
+SA64-SMOKE: ALL PASS

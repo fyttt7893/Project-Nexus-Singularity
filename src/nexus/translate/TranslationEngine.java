@@ -36,6 +36,11 @@ import nexus.core.NexusLogger;
  *       重映射目标在宿主解析为 class/record 的接口（跨版 interface→record 形态变化，
  *       如 1.20.1 ArmorMaterial -> 1.21.1 final record csg）剔除并记
  *       [INTERFACE_KIND_CHANGE] 诊断，避免 JVM 定义期 ICCE 级联；见下方 [C] 节。
+ *   [D] ValueConversionBridge（SA-6.1）：[C] 剔除接口后的值形态补全——mod 实现实例
+ *       （如 BotaniaAPI$2）流向宿主 record 形态槽（putstatic/putfield/areturn/invoke
+ *       实参）时，栈顶改写为 `INVOKESTATIC nexus/bridge/<X>Bridge.toRecord(Object)`
+ *       + `CHECKCAST <宿主 record>`：桥按 per-type 配方反射读取 mod 实例的访问器
+ *       （SRG/mojmap 名）构造真实宿主 record（规范构造器），见下方 [D] 节。
  *
  * 引擎配方当前覆盖（数据源：1.16.5 与宿主版本官方映射对比）：
  *   - getMaterial()Lnet/minecraft/world/level/material/Material;
@@ -383,6 +388,17 @@ public final class TranslationEngine {
                     ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
             final boolean rlBridgeActive = rlBridge;
             int[] rlBridged = {0};
+            // SA-6.1 [D]：宿主 record 形态槽值转换——仅当本宿主有已武装配方且本类字节快扫
+            // 命中配方目标名（mojmap / 宿主 obf 双形态）时才付预扫（每方法 maxLocals，
+            // 非末位 invoke 实参的暂存槽基址）与 ASM 改写开销；其余类零扰动。
+            final Map<String, ArmedRecordRecipe> armedRecipes = armedRecordRecipes();
+            final boolean valueBridgeActive = !armedRecipes.isEmpty()
+                    && classMightUseRecordSink(bytes, armedRecipes);
+            final Map<String, Integer> maxLocals = valueBridgeActive
+                    ? scanMaxLocals(bytes) : Collections.<String, Integer>emptyMap();
+            final int[] valueBridged = {0};
+            final int[] valueStatic = {0};
+            final List<String> valueSkipped = new ArrayList<>();
             ClassVisitor callRewriter = new ClassVisitor(Opcodes.ASM9, writer) {
                 @Override
                 public MethodVisitor visitMethod(int access, String mname, String mdesc,
@@ -392,6 +408,8 @@ public final class TranslationEngine {
                         // R8-12 RL 构造器桥状态（本方法内）：NEW 吞计数 + 刚吞 NEW 标记
                         int rlPendingNew = 0;
                         boolean rlJustNew = false;
+                        // SA-6.5：字段 desc 改写咨询用的 [B] 同款重映射器（懒建；仅泄漏 desc 才触发）
+                        NamespaceRemapper fieldDescRemapper;
 
                         @Override
                         public void visitTypeInsn(int opcode, String type) {
@@ -450,6 +468,55 @@ public final class TranslationEngine {
                             }
                             super.visitMethodInsn(opcode, owner, iname, idesc, isInterface);
                         }
+
+                        /**
+                         * SA-6.5（SA-5.5 REQUESTS #1 承接）：字段指令 desc 翻译期改写。Dynmap
+                         * {@code getstatic net/minecraft/world/level/block/Block.q:Lnet/minecraft/core/RegistryBlockID;}
+                         * 经 [B] 标准重映射 owner→dfy、name q 直通，但 Spigot 类名 RegistryBlockID 不在
+                         * classToObf 表内而原样泄漏 → 舱内 NSFE。此处先用 [B] 同款 NamespaceRemapper
+                         * 预算「标准重映射后形态」：desc 仍含 MC 命名空间（= 标准重映射译不动的泄漏）
+                         * 才咨询 SA-5.5 咨询面 {@code hostFieldDescOverride(mappedOwner, mappedName,
+                         * mappedDesc)}；非 null → 仅换 desc 发出指令（owner/name 保持原形，仍由 [B]
+                         * 做标准重映射；宿主 obf 形 desc 经 map() 直通幂等）。真实类型冲突/无法判定 →
+                         * 咨询面 null → 原样直通保留真实诊断。红线：仅改 mod 字节（net/minecraft|
+                         * com/mojang 类自身不碰）；全程吞异常。
+                         */
+                        @Override
+                        public void visitFieldInsn(int opcode, String owner, String name, String desc) {
+                            String emittedDesc = desc;
+                            try {
+                                if (desc != null && !className.startsWith("net/minecraft/")
+                                        && !className.startsWith("com/mojang/")
+                                        && (desc.contains("Lnet/minecraft/") || desc.contains("Lcom/mojang/"))) {
+                                    if (fieldDescRemapper == null) {
+                                        fieldDescRemapper = new NamespaceRemapper(session);
+                                    }
+                                    String mappedDesc = fieldDescRemapper.mapDesc(desc);
+                                    if (mappedDesc.contains("Lnet/minecraft/")
+                                            || mappedDesc.contains("Lcom/mojang/")) {
+                                        String mappedOwner = fieldDescRemapper.map(owner);
+                                        String mappedName = fieldDescRemapper.mapFieldName(owner, name, desc);
+                                        String hostDesc = nexus.translate.nsme.NsmeTopPatternResolver
+                                                .hostFieldDescOverride(nexus.translate.nsme.NsmeTopPatternResolver
+                                                        .HostContext.live(), mappedOwner, mappedName, mappedDesc);
+                                        if (hostDesc != null) {
+                                            emittedDesc = hostDesc;
+                                            touched[0] = true;
+                                            session.recordTranslation(className, owner, name,
+                                                    desc + " -> " + hostDesc + " (desc-rewrite)");
+                                            NexusLogger.info("[TRANSLATE] FIELD " + className + " :: "
+                                                    + owner + "." + name + ":" + desc + " -> " + hostDesc
+                                                    + " (desc-rewrite via hostFieldDescOverride; owner/name"
+                                                    + " unchanged, [B] remaps them to " + mappedOwner + "."
+                                                    + mappedName + ")");
+                                        }
+                                    }
+                                }
+                            } catch (Throwable ignored) {
+                                emittedDesc = desc; // 咨询面失败即不改写（保留真实 NSFE 诊断）
+                            }
+                            super.visitFieldInsn(opcode, owner, name, emittedDesc);
+                        }
                     };
                 }
             };
@@ -457,18 +524,32 @@ public final class TranslationEngine {
             // 预存的 reader/writer；见 InterfaceKindFilter）。剔除命中时 touched 置位，
             // 走下方同一 toByteArray 出口。
             int[] kindDropped = {0};
-            reader.accept(new InterfaceKindFilter(callRewriter, className, session, touched,
+            // SA-6.1 [D]：值转换桥紧随 [C] 之后（仅 [C] 剔除接口的宿主 record 目标才有配方；
+            // 接口形态宿主零武装零改写）。仅 valueBridgeActive 时插入 visitor。
+            ClassVisitor valueBridge = valueBridgeActive
+                    ? new ValueConversionBridge(callRewriter, className, session, touched,
+                            armedRecipes, maxLocals, valueBridged, valueStatic, valueSkipped)
+                    : callRewriter;
+            reader.accept(new InterfaceKindFilter(valueBridge, className, session, touched,
                     kindDropped), 0);
             if (rlBridged[0] > 0) {
                 NexusLogger.info("RL-CTOR-BRIDGE: " + className + " " + rlBridged[0]
                         + " 'new ResourceLocation(...)' call(s) rewritten to factory bridge");
+            }
+            if (valueBridged[0] > 0 || !valueSkipped.isEmpty()) {
+                NexusLogger.info("[VALUE_CONVERSION] " + className + ": " + valueBridged[0]
+                        + " host-record sink(s) rewritten to bridge toRecord(Object)"
+                        + "; " + valueStatic[0] + " sink(s) statically already host-typed (no rewrite)"
+                        + (valueSkipped.isEmpty() ? "" : "; kept original: " + valueSkipped));
             }
             if (touched[0]) {
                 byte[] out = writer.toByteArray();
                 NexusLogger.info("CallSiteRewriter: " + className
                         + (kindDropped[0] > 0 ? " interface-kind-change: " + kindDropped[0]
                                 + " host-non-interface target(s) dropped from implements table"
-                                : " legacy calls intercepted") + " -> "
+                                : " legacy calls intercepted")
+                        + (valueBridged[0] > 0 ? "; value-conversion: " + valueBridged[0]
+                                + " host-record sink(s) bridged" : "") + " -> "
                         + bytes.length + "B -> " + out.length + "B");
                 return out;
             }
@@ -635,28 +716,44 @@ public final class TranslationEngine {
         if (hit != null) {
             return hit == FORM_UNKNOWN ? null : hit;
         }
-        HostClassForm resolved = null;
-        // 权威面优先：舱运行期对宿主 obf 名的解析正是 Class.forName(name, false, bridge.hostLoader())
-        resolved = readFormViaLoader(internalName, bridge.hostLoader(), "host-loader");
-        if (resolved == null) {
-            resolved = readFormViaLoader(internalName, bayLoader, "bay-loader-chain");
+        HostClassBytes fetched = hostClassBytes(internalName, bayLoader);
+        HostClassForm resolved = fetched == null ? null : readForm(fetched.bytes, fetched.via);
+        hostFormCache.put(internalName, resolved == null ? FORM_UNKNOWN : resolved);
+        return resolved;
+    }
+
+    /** 宿主类字节（资源面同序：host-loader → 舱父链 → classpath-anywhere）；via = 命中面。 */
+    static final class HostClassBytes {
+        final byte[] bytes;
+        final String via;
+
+        HostClassBytes(byte[] bytes, String via) {
+            this.bytes = bytes;
+            this.via = via;
         }
-        if (resolved == null) {
+    }
+
+    private HostClassBytes hostClassBytes(String internalName, ClassLoader bayLoader) {
+        // 权威面优先：舱运行期对宿主 obf 名的解析正是 Class.forName(name, false, bridge.hostLoader())
+        HostClassBytes fetched = readBytesViaLoader(internalName, bridge.hostLoader(), "host-loader");
+        if (fetched == null) {
+            fetched = readBytesViaLoader(internalName, bayLoader, "bay-loader-chain");
+        }
+        if (fetched == null) {
             // R5-1 同源面：bundler 宿主 server jar 的 META-INF/versions/<v>/*.jar 内层条目
             try (java.io.InputStream in = nexus.mixin.NexusMixinService.lookupResourceAnywhere(
                     internalName + ".class")) {
                 if (in != null) {
-                    resolved = readForm(in.readAllBytes(), "classpath-anywhere");
+                    fetched = new HostClassBytes(in.readAllBytes(), "classpath-anywhere");
                 }
             } catch (Throwable ignored) {
                 // 资源面失败 = 不可见（保留原名，真实错误可诊断）
             }
         }
-        hostFormCache.put(internalName, resolved == null ? FORM_UNKNOWN : resolved);
-        return resolved;
+        return fetched;
     }
 
-    private static HostClassForm readFormViaLoader(String internalName, ClassLoader loader,
+    private static HostClassBytes readBytesViaLoader(String internalName, ClassLoader loader,
             String via) {
         if (loader == null) {
             return null;
@@ -667,11 +764,17 @@ public final class TranslationEngine {
                 return null;
             }
             try (java.io.InputStream in = url.openStream()) {
-                return readForm(in.readAllBytes(), via);
+                return new HostClassBytes(in.readAllBytes(), via);
             }
         } catch (Throwable ignored) {
             return null;
         }
+    }
+
+    private static HostClassForm readFormViaLoader(String internalName, ClassLoader loader,
+            String via) {
+        HostClassBytes fetched = readBytesViaLoader(internalName, loader, via);
+        return fetched == null ? null : readForm(fetched.bytes, via);
     }
 
     private static HostClassForm readForm(byte[] classBytes, String via) {
@@ -724,7 +827,1064 @@ public final class TranslationEngine {
         }
     }
 
-    // ================= [B] 命名空间重映射 =================
+    // ================= [D] VALUE_CONVERSION（接口 → record 跨版值转换桥，SA-6.1） =================
+
+    /**
+     * SA-6.1（SA-5.6 REQUESTS #1 承接）：[C] InterfaceKindFilter 把 implements 表里宿主形态为
+     * record 的接口剔除后，JVM 定义期 ICCE 消失，但 mod 实现实例（如 Botania@1.20.1
+     * {@code BotaniaAPI$2}）仍是"非 csg"类型——凡把它送入 csg 形态槽的字节码在该点
+     * VerifyError（Round 4 实证：{@code BotaniaAPI.<clinit> @7 putstatic Lcsg;}，
+     * "Type 'vazkii/botania/api/BotaniaAPI$2' is not assignable to 'csg'"）。final record
+     * 无法被任何类 implements/extends，唯一有效形态是<b>值转换</b>：在槽前把栈顶改写为
+     * {@code INVOKESTATIC nexus/bridge/<X>Bridge.toRecord(Ljava/lang/Object;)Ljava/lang/Object;}
+     * + {@code CHECKCAST <宿主 record>}。
+     *
+     * <p>配方（{@link RecordRecipe}，per 宿主 record 类型；首条 ArmorMaterial 1.20.1→1.21.1）：
+     * mod 实现实例的访问器（SRG 名优先、mojmap 名回退、jar 级重映射改名后的宿主 obf 访问器名
+     * 再回退、最后名无关唯一签名匹配）→ 宿主 record 规范构造器的按位组件：
+     * <ul>
+     *   <li>{@code Map<Type,Integer> defense} ← 逐宿主 {@code ArmorItem$Type} 枚举常量调
+     *       {@code m_7366_(Type)=getDefenseForType}（1.20.1 的 {@code m_266425_
+     *       getDurabilityForType} 无 1.21.1 对应组件——耐久已迁入 ArmorItem.Type，丢弃）；</li>
+     *   <li>{@code int enchantmentValue} ← {@code m_6646_}；{@code float toughness} ← {@code m_6651_}；
+     *       {@code float knockbackResistance} ← {@code m_6649_}；</li>
+     *   <li>{@code Holder<SoundEvent> equipSound} ← {@code m_7344_} + 注册表 {@code wrapAsHolder}
+     *       （宿主注册表不可初始化时回退 {@code Holder.direct}）；</li>
+     *   <li>{@code Supplier<Ingredient> repairIngredient} ← 惰性委托 {@code m_6230_}；</li>
+     *   <li>{@code List<Layer> layers} ← {@code m_6082_=getName()} → {@code new Layer(RL)}（1.20.1
+     *       材质纹理路径 {@code minecraft:textures/models/armor/<name>_layer_N.png} 与 1.21.1
+     *       {@code Layer(assetName)} 的解析路径同形；name 含 ':' 时按 RL 拆分）。</li>
+     * </ul>
+     *
+     * <p>武装判据（静态、每进程一次、不定义宿主类）：配方目标经 ProGuard / NexusIRemapper 链解析
+     * 为宿主名 → 宿主字节形态为 record（接口形态 = 旧版宿主，配方休眠零扰动；非 record class
+     * 无法按规范构造器构造 → 不武装）→ 宿主类字节内规范构造器描述符 + 组件字段类型与配方逐位
+     * 一致；任一失败 → {@code [VALUE_CONVERSION] recipe X NOT ARMED} 诊断，槽保持原指令
+     * （真实 VerifyError 可诊断，不阻断）。
+     *
+     * <p>槽改写面（{@link ValueConversionBridge}，仅 [C] 之后、仅本类字节快扫命中目标名的类）：
+     * putstatic / putfield 的字段类型、areturn 的方法返回类型、invoke/invokedynamic 实参类型
+     * （末位实参 = 栈顶直接转换；非末位实参 = 其上实参暂存新局部槽 → 转换 → 原序回载，局部基址
+     * 取自预扫 maxLocals）。栈顶若已由 GETFIELD/GETSTATIC/CHECKCAST/INVOKE 返回等静态给出宿主
+     * record 类型（如 {@code getstatic DUMMY_ARMOR_MATERIAL; areturn}），不计改写（运行期桥对
+     * 已是宿主 record 的值亦原样透传）。接收者形态（invokeinterface csg.xxx 的对象）与
+     * checkcast 不在本节范围（需要 invoke→invokevirtual 形态改写，见 REQUESTS）。
+     *
+     * <p>运行期（{@link #recordValue}，由舱内生成桥调用）：null / 已是宿主 record → 原样；
+     * 否则构造；失败 → ERROR（每 mod 类一次）+ 返回 null（槽为 null，使用点真实 NPE 可诊断；
+     * 装载不阻断——与 SA-5.6 EVALUATION(c) "零值 record" 不同：失败不伪造零值语义）。
+     * 红线：只改 mod 字节；宿主类只读字节头 / 反射调用公有构造器与访问器，不做任何 ASM 改写。
+     */
+    static final String VC_DEFENSE_MAP = "defense-map";
+    static final String VC_INT = "int";
+    static final String VC_FLOAT = "float";
+    static final String VC_HOLDER_SOUND = "holder-sound";
+    static final String VC_SUPPLIER_INGREDIENT = "supplier-ingredient";
+    static final String VC_LAYERS = "layers";
+
+    static final String ARMOR_MATERIAL_MOJMAP = "net/minecraft/world/item/ArmorMaterial";
+    static final String ARMOR_MATERIAL_BRIDGE = "nexus/bridge/ArmorMaterialBridge";
+
+    /** 宿主 record 的一个组件 ← mod 实现实例的一个访问器（SRG / mojmap / 宿主 obf 名三形态）。 */
+    static final class RecordComponentRecipe {
+        final String mojmapName;
+        /** 期望组件类型（mojmap 描述符；net/minecraft 类型经映射链解析为宿主形态）。 */
+        final String mojmapTypeDesc;
+        final String kind;
+        final String srgAccessor;
+        final String mojmapAccessor;
+        /** 宿主 record 同组件访问器的 mojmap 名（jar 级重映射可能把 mod 访问器改成其宿主 obf 名）。 */
+        final String hostMojmapAccessor;
+
+        RecordComponentRecipe(String mojmapName, String mojmapTypeDesc, String kind,
+                String srgAccessor, String mojmapAccessor, String hostMojmapAccessor) {
+            this.mojmapName = mojmapName;
+            this.mojmapTypeDesc = mojmapTypeDesc;
+            this.kind = kind;
+            this.srgAccessor = srgAccessor;
+            this.mojmapAccessor = mojmapAccessor;
+            this.hostMojmapAccessor = hostMojmapAccessor;
+        }
+    }
+
+    /** 值转换配方：被剔除接口（mojmap internal）→ 宿主 record 的构造配方 + 舱内桥类名。 */
+    static final class RecordRecipe {
+        final String id;
+        final String legacyInterface;
+        final String bridgeInternal;
+        final List<RecordComponentRecipe> components;
+
+        RecordRecipe(String id, String legacyInterface, String bridgeInternal,
+                List<RecordComponentRecipe> components) {
+            this.id = id;
+            this.legacyInterface = legacyInterface;
+            this.bridgeInternal = bridgeInternal;
+            this.components = components;
+        }
+    }
+
+    static RecordRecipe armorMaterialRecipe() {
+        return new RecordRecipe("ArmorMaterial", ARMOR_MATERIAL_MOJMAP, ARMOR_MATERIAL_BRIDGE,
+                Arrays.asList(
+                        new RecordComponentRecipe("defense", "Ljava/util/Map;", VC_DEFENSE_MAP,
+                                "m_7366_", "getDefenseForType", "getDefense"),
+                        new RecordComponentRecipe("enchantmentValue", "I", VC_INT,
+                                "m_6646_", "getEnchantmentValue", "b"),
+                        new RecordComponentRecipe("equipSound", "Lnet/minecraft/core/Holder;",
+                                VC_HOLDER_SOUND, "m_7344_", "getEquipSound", "c"),
+                        new RecordComponentRecipe("repairIngredient", "Ljava/util/function/Supplier;",
+                                VC_SUPPLIER_INGREDIENT, "m_6230_", "getRepairIngredient", "d"),
+                        new RecordComponentRecipe("layers", "Ljava/util/List;", VC_LAYERS,
+                                "m_6082_", "getName", "e"),
+                        new RecordComponentRecipe("toughness", "F", VC_FLOAT,
+                                "m_6651_", "getToughness", "f"),
+                        new RecordComponentRecipe("knockbackResistance", "F", VC_FLOAT,
+                                "m_6649_", "getKnockbackResistance", "g")));
+    }
+
+    /** 配方注册表（与 RECIPES 同形态；首条 ArmorMaterial）。 */
+    static final List<RecordRecipe> RECORD_RECIPES =
+            Collections.singletonList(armorMaterialRecipe());
+
+    /** 已对当前宿主武装的配方（键 = 宿主 record internal 名；运行期缓存反射产物）。 */
+    static final class ArmedRecordRecipe {
+        final RecordRecipe recipe;
+        final String hostTarget;
+        final String canonicalCtorDesc;
+        final byte[] mojmapBytes;
+        final byte[] hostTargetBytes;
+        private volatile byte[] bridgeBytes;
+        private volatile Class<?> recordClass;
+        private volatile java.lang.reflect.Constructor<?> constructor;
+
+        ArmedRecordRecipe(RecordRecipe recipe, String hostTarget, String canonicalCtorDesc) {
+            this.recipe = recipe;
+            this.hostTarget = hostTarget;
+            this.canonicalCtorDesc = canonicalCtorDesc;
+            this.mojmapBytes = recipe.legacyInterface
+                    .getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+            this.hostTargetBytes = hostTarget
+                    .getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+        }
+
+        Class<?> recordClass(TranslationEngine engine) throws ClassNotFoundException {
+            Class<?> c = recordClass;
+            if (c == null) {
+                c = Class.forName(hostTarget.replace('/', '.'), false, engine.bridge.hostLoader());
+                recordClass = c;
+            }
+            return c;
+        }
+
+        java.lang.reflect.Constructor<?> canonicalConstructor(Class<?> recordClass) {
+            java.lang.reflect.Constructor<?> c = constructor;
+            if (c == null) {
+                int n = recipe.components.size();
+                for (java.lang.reflect.Constructor<?> k : recordClass.getDeclaredConstructors()) {
+                    if (k.getParameterCount() == n) {
+                        c = k;
+                        break;
+                    }
+                }
+                if (c == null) {
+                    throw new IllegalStateException("canonical constructor with " + n
+                            + " parameters not found on host record " + recordClass.getName());
+                }
+                c.setAccessible(true);
+                constructor = c;
+            }
+            return c;
+        }
+
+        /** 舱内桥类字节：public static Object toRecord(Object) → TranslationEngine.recordValue(id, o)。 */
+        byte[] bridgeBytes() {
+            byte[] b = bridgeBytes;
+            if (b != null) {
+                return b;
+            }
+            org.objectweb.asm.ClassWriter cw = new org.objectweb.asm.ClassWriter(0);
+            cw.visit(Opcodes.V1_8,
+                    Opcodes.ACC_PUBLIC | Opcodes.ACC_SUPER | Opcodes.ACC_FINAL,
+                    recipe.bridgeInternal, null, "java/lang/Object", null);
+            cw.visitSource(recipe.id + "Bridge (generated by TranslationEngine [D] VALUE_CONVERSION)",
+                    null);
+            org.objectweb.asm.MethodVisitor mv = cw.visitMethod(
+                    Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "toRecord",
+                    "(Ljava/lang/Object;)Ljava/lang/Object;", null, null);
+            mv.visitCode();
+            mv.visitLdcInsn(recipe.id);
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/TranslationEngine",
+                    "recordValue", "(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;", false);
+            mv.visitInsn(Opcodes.ARETURN);
+            mv.visitMaxs(2, 1);
+            mv.visitEnd();
+            org.objectweb.asm.MethodVisitor init = cw.visitMethod(Opcodes.ACC_PRIVATE,
+                    "<init>", "()V", null, null);
+            init.visitCode();
+            init.visitVarInsn(Opcodes.ALOAD, 0);
+            init.visitMethodInsn(Opcodes.INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+            init.visitInsn(Opcodes.RETURN);
+            init.visitMaxs(1, 1);
+            init.visitEnd();
+            cw.visitEnd();
+            b = cw.toByteArray();
+            bridgeBytes = b;
+            return b;
+        }
+    }
+
+    /** 宿主 record 类字节形态：规范构造器描述符 + 字段类型表 + 组件数（不定义、不链接）。 */
+    static final class HostRecordShape {
+        String canonicalCtorDesc;
+        int componentCount;
+        final Map<String, String> fields = new HashMap<>();
+    }
+
+    private final Map<String, HostRecordShape> hostRecordShapeCache = new ConcurrentHashMap<>();
+    private volatile Map<String, ArmedRecordRecipe> armedRecordRecipes;
+
+    /** mojmap internal → 宿主 internal（ProGuard 优先 → NexusIRemapper 链；均 miss 返回 null）。 */
+    String resolveHostTypeName(String mojmapInternal) {
+        if (mojmapInternal == null) {
+            return null;
+        }
+        if (!mojmapInternal.startsWith("net/minecraft/")
+                && !mojmapInternal.startsWith("com/mojang/")) {
+            return mojmapInternal; // 平台/库类型：宿主同名
+        }
+        String obf = hostMappings.obfInternal(mojmapInternal.replace('/', '.'));
+        if (obf != null) {
+            return obf;
+        }
+        NexusIRemapper remapper = NexusIRemapper.active();
+        if (remapper != null) {
+            try {
+                String mapped = remapper.map(mojmapInternal);
+                if (mapped != null && !mapped.equals(mojmapInternal)) {
+                    return mapped.replace('.', '/');
+                }
+            } catch (Throwable ignored) {
+                // 链失败 = 不可解析（配方不武装，真实错误可诊断）
+            }
+        }
+        return null;
+    }
+
+    /** 单类型描述符（I / F / Lx;）→ 宿主形态；对象类型不可解析返回 null。 */
+    String resolveHostTypeDesc(String typeDesc) {
+        if (typeDesc == null || typeDesc.isEmpty()) {
+            return null;
+        }
+        if (typeDesc.charAt(0) != 'L') {
+            return typeDesc;
+        }
+        if (typeDesc.charAt(typeDesc.length() - 1) != ';') {
+            return null;
+        }
+        String host = resolveHostTypeName(typeDesc.substring(1, typeDesc.length() - 1));
+        return host == null ? null : "L" + host + ";";
+    }
+
+    /**
+     * 对当前宿主武装配方（每进程一次）：目标可解析 → 宿主字节形态为 record → 规范构造器
+     * 描述符与组件字段类型逐位匹配。接口形态宿主（旧版）= 配方休眠零扰动；其余失败 =
+     * NOT ARMED 诊断 + 槽保持原指令。
+     */
+    Map<String, ArmedRecordRecipe> armedRecordRecipes() {
+        Map<String, ArmedRecordRecipe> armed = armedRecordRecipes;
+        if (armed != null) {
+            return armed;
+        }
+        synchronized (this) {
+            if (this.armedRecordRecipes != null) {
+                return this.armedRecordRecipes;
+            }
+            Map<String, ArmedRecordRecipe> out = new HashMap<>();
+            for (RecordRecipe recipe : RECORD_RECIPES) {
+                String target = resolveHostTypeName(recipe.legacyInterface);
+                String reason = null;
+                HostClassForm form = null;
+                HostRecordShape shape = null;
+                if (target == null) {
+                    reason = "host type for " + recipe.legacyInterface
+                            + " unresolvable via ProGuard/NexusIRemapper";
+                } else {
+                    form = hostClassForm(target, null);
+                    if (form == null) {
+                        reason = "host class bytes of " + target
+                                + " not visible on any resource face";
+                    } else if (form.isInterface) {
+                        NexusLogger.info("[VALUE_CONVERSION] recipe " + recipe.id
+                                + " dormant: host form of " + recipe.legacyInterface + " -> "
+                                + target + " is an interface (legacy shape; zero perturbation)");
+                        continue;
+                    } else if (!form.isRecord) {
+                        reason = "host form of " + target
+                                + " is a non-record class (no canonical constructor recipe)";
+                    } else {
+                        shape = hostRecordShape(target);
+                        if (shape == null || shape.canonicalCtorDesc == null) {
+                            reason = "host record " + target
+                                    + " canonical constructor not found in class bytes";
+                        }
+                    }
+                }
+                StringBuilder expected = new StringBuilder("(");
+                if (reason == null) {
+                    String ownerDot = recipe.legacyInterface.replace('/', '.');
+                    for (RecordComponentRecipe c : recipe.components) {
+                        String hostDesc = resolveHostTypeDesc(c.mojmapTypeDesc);
+                        if (hostDesc == null) {
+                            reason = "component " + c.mojmapName + " type " + c.mojmapTypeDesc
+                                    + " unresolvable on host";
+                            break;
+                        }
+                        expected.append(hostDesc);
+                        String obfField = hostMappings.memberToObf.get(
+                                ProguardMappings.memberKey(ownerDot, c.mojmapName, ""));
+                        if (obfField != null) {
+                            String actual = shape.fields.get(obfField);
+                            if (actual == null) {
+                                reason = "component field " + obfField + " (" + c.mojmapName
+                                        + ") missing on host record " + target;
+                                break;
+                            }
+                            if (!actual.equals(hostDesc)) {
+                                reason = "component " + c.mojmapName + " type mismatch: host "
+                                        + obfField + ":" + actual + " vs recipe " + hostDesc;
+                                break;
+                            }
+                        }
+                    }
+                    if (reason == null) {
+                        expected.append(")V");
+                        if (!expected.toString().equals(shape.canonicalCtorDesc)) {
+                            reason = "canonical constructor mismatch: host "
+                                    + shape.canonicalCtorDesc + " vs recipe " + expected;
+                        }
+                    }
+                }
+                if (reason != null) {
+                    NexusLogger.warn("[VALUE_CONVERSION] recipe " + recipe.id + " NOT ARMED for "
+                            + "host " + hostVersion + ": " + reason + " — " + recipe.legacyInterface
+                            + "-typed sinks kept original (slot VerifyError stays real and "
+                            + "diagnosable; load not blocked)");
+                    continue;
+                }
+                ArmedRecordRecipe armedRecipe = new ArmedRecordRecipe(recipe, target,
+                        expected.toString());
+                out.put(target, armedRecipe);
+                NexusLogger.info("[VALUE_CONVERSION] recipe " + recipe.id + " ARMED for host "
+                        + hostVersion + ": " + recipe.legacyInterface + " -> record " + target
+                        + " (canonical ctor " + expected + "); mod-instance sinks putstatic/"
+                        + "putfield/areturn/invoke-args -> " + recipe.bridgeInternal
+                        + ".toRecord(Object) + checkcast " + target);
+            }
+            armedRecordRecipes = Collections.unmodifiableMap(out);
+            return armedRecordRecipes;
+        }
+    }
+
+    /** 已武装配方摘要（id -> 宿主 record），自测/报告断言面。 */
+    public List<String> valueConversionRecipes() {
+        List<String> out = new ArrayList<>();
+        for (ArmedRecordRecipe r : armedRecordRecipes().values()) {
+            out.add(r.recipe.id + " -> " + r.hostTarget.replace('/', '.') + " " + r.canonicalCtorDesc);
+        }
+        Collections.sort(out);
+        return out;
+    }
+
+    private HostRecordShape hostRecordShape(String internalName) {
+        HostRecordShape hit = hostRecordShapeCache.get(internalName);
+        if (hit != null) {
+            return hit;
+        }
+        HostRecordShape shape = new HostRecordShape();
+        HostClassBytes fetched = hostClassBytes(internalName, null);
+        if (fetched != null) {
+            try {
+                final List<String> ctors = new ArrayList<>();
+                new ClassReader(fetched.bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                    @Override
+                    public org.objectweb.asm.RecordComponentVisitor visitRecordComponent(
+                            String name, String descriptor, String signature) {
+                        shape.componentCount++;
+                        return null;
+                    }
+
+                    @Override
+                    public org.objectweb.asm.FieldVisitor visitField(int access, String name,
+                            String descriptor, String signature, Object value) {
+                        shape.fields.put(name, descriptor);
+                        return null;
+                    }
+
+                    @Override
+                    public MethodVisitor visitMethod(int access, String name, String descriptor,
+                            String signature, String[] exceptions) {
+                        if ("<init>".equals(name)) {
+                            ctors.add(descriptor);
+                        }
+                        return null;
+                    }
+                }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+                for (String d : ctors) {
+                    if (org.objectweb.asm.Type.getArgumentTypes(d).length == shape.componentCount) {
+                        shape.canonicalCtorDesc = d;
+                    }
+                }
+            } catch (Throwable ignored) {
+                // 解析失败 = 形态未知（配方不武装）
+            }
+        }
+        hostRecordShapeCache.put(internalName, shape);
+        return shape;
+    }
+
+    /** 字节快扫：本类是否引用任一已武装配方的目标名（mojmap 形态或宿主 obf 形态）。 */
+    private static boolean classMightUseRecordSink(byte[] bytes,
+            Map<String, ArmedRecordRecipe> armed) {
+        for (ArmedRecordRecipe r : armed.values()) {
+            if (indexOf(bytes, r.mojmapBytes) >= 0 || indexOf(bytes, r.hostTargetBytes) >= 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** 预扫：每方法（name+desc）的 maxLocals（非末位 invoke 实参暂存槽基址；无 code 方法无条目）。 */
+    private static Map<String, Integer> scanMaxLocals(byte[] bytes) {
+        final Map<String, Integer> out = new HashMap<>();
+        new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+            @Override
+            public MethodVisitor visitMethod(int access, String name, String descriptor,
+                    String signature, String[] exceptions) {
+                final String key = name + descriptor;
+                return new MethodVisitor(Opcodes.ASM9) {
+                    @Override
+                    public void visitMaxs(int maxStack, int maxLocals) {
+                        out.put(key, maxLocals);
+                    }
+                };
+            }
+        }, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+        return out;
+    }
+
+    /** 对象描述符 → internal 名（非对象类型返回 null）。 */
+    private static String objectTypeName(String desc) {
+        if (desc == null || desc.length() < 3 || desc.charAt(0) != 'L'
+                || desc.charAt(desc.length() - 1) != ';') {
+            return null;
+        }
+        return desc.substring(1, desc.length() - 1);
+    }
+
+    private static int storeOp(org.objectweb.asm.Type t) {
+        switch (t.getSort()) {
+            case org.objectweb.asm.Type.LONG:
+                return Opcodes.LSTORE;
+            case org.objectweb.asm.Type.DOUBLE:
+                return Opcodes.DSTORE;
+            case org.objectweb.asm.Type.FLOAT:
+                return Opcodes.FSTORE;
+            case org.objectweb.asm.Type.ARRAY:
+            case org.objectweb.asm.Type.OBJECT:
+                return Opcodes.ASTORE;
+            default:
+                return Opcodes.ISTORE;
+        }
+    }
+
+    private static int loadOp(org.objectweb.asm.Type t) {
+        switch (t.getSort()) {
+            case org.objectweb.asm.Type.LONG:
+                return Opcodes.LLOAD;
+            case org.objectweb.asm.Type.DOUBLE:
+                return Opcodes.DLOAD;
+            case org.objectweb.asm.Type.FLOAT:
+                return Opcodes.FLOAD;
+            case org.objectweb.asm.Type.ARRAY:
+            case org.objectweb.asm.Type.OBJECT:
+                return Opcodes.ALOAD;
+            default:
+                return Opcodes.ILOAD;
+        }
+    }
+
+    /** 会话内首次使用某配方桥：生成桥类并 defineGenerated 进舱；失败返回 false（调用方保持原指令）。 */
+    private boolean defineRecordBridge(ArmedRecordRecipe r, TranslationSession session) {
+        if (session.valueBridgesDefined.contains(r.recipe.bridgeInternal)) {
+            return true;
+        }
+        try {
+            if (session.loader() == null) {
+                NexusLogger.warn("[VALUE_CONVERSION] bridge " + r.recipe.bridgeInternal
+                        + " not definable: session has no isolated loader; sinks kept original");
+                return false;
+            }
+            session.loader().defineGenerated(r.recipe.bridgeInternal, r.bridgeBytes());
+            session.valueBridgesDefined.add(r.recipe.bridgeInternal);
+            NexusLogger.info("[VALUE_CONVERSION] bridge class " + r.recipe.bridgeInternal
+                    + " defined in bay (toRecord(Object) -> TranslationEngine.recordValue(\""
+                    + r.recipe.id + "\", o) -> " + r.hostTarget.replace('/', '.') + ")");
+            return true;
+        } catch (Throwable t) {
+            NexusLogger.warn("[VALUE_CONVERSION] bridge class " + r.recipe.bridgeInternal
+                    + " could not be defined in bay: " + t + " — sinks kept original");
+            return false;
+        }
+    }
+
+    /**
+     * [D] 槽改写 visitor（挂在 InterfaceKindFilter 之后、callRewriter 之前；复用同一
+     * reader/writer，COMPUTE_FRAMES/MAXS 重算吸收插入指令与新局部槽）。
+     */
+    final class ValueConversionBridge extends ClassVisitor {
+        private final String className;
+        private final TranslationSession session;
+        private final boolean[] touched;
+        private final Map<String, ArmedRecordRecipe> armed;
+        private final Map<String, Integer> maxLocals;
+        private final int[] bridged;
+        private final int[] staticallyTyped;
+        private final List<String> skipped;
+        private final Map<String, Boolean> bridgeReady = new HashMap<>();
+
+        ValueConversionBridge(ClassVisitor downstream, String className,
+                TranslationSession session, boolean[] touched,
+                Map<String, ArmedRecordRecipe> armed, Map<String, Integer> maxLocals,
+                int[] bridged, int[] staticallyTyped, List<String> skipped) {
+            super(Opcodes.ASM9, downstream);
+            this.className = className;
+            this.session = session;
+            this.touched = touched;
+            this.armed = armed;
+            this.maxLocals = maxLocals;
+            this.bridged = bridged;
+            this.staticallyTyped = staticallyTyped;
+            this.skipped = skipped;
+        }
+
+        /** 槽声明类型（internal 名：mod mojmap 形态或宿主 obf 形态）→ 已武装配方。 */
+        private ArmedRecordRecipe recipeForTypeName(String typeName) {
+            if (typeName == null) {
+                return null;
+            }
+            ArmedRecordRecipe hit = armed.get(typeName);
+            if (hit != null) {
+                return hit;
+            }
+            if (typeName.startsWith("net/minecraft/") || typeName.startsWith("com/mojang/")) {
+                return armed.get(resolveHostTypeName(typeName));
+            }
+            return null;
+        }
+
+        private ArmedRecordRecipe recipeForTypeDesc(String desc) {
+            return recipeForTypeName(objectTypeName(desc));
+        }
+
+        @Override
+        public MethodVisitor visitMethod(final int access, final String mname,
+                final String mdesc, String signature, String[] exceptions) {
+            MethodVisitor parent = super.visitMethod(access, mname, mdesc, signature, exceptions);
+            return new MethodVisitor(Opcodes.ASM9, parent) {
+                /** 上一条产值指令留给栈顶的静态对象类型（internal 名；null = 未知）。 */
+                private String lastProducedType;
+                private final boolean noCode =
+                        (access & (Opcodes.ACC_ABSTRACT | Opcodes.ACC_NATIVE)) != 0;
+                private int tmpBase = -1;
+
+                /** 新局部槽基址：max(预扫 maxLocals, 显式实参槽数)。 */
+                private int tempBase() {
+                    if (tmpBase < 0) {
+                        Integer scanned = maxLocals.get(mname + mdesc);
+                        int argSlots = (access & Opcodes.ACC_STATIC) == 0 ? 1 : 0;
+                        for (org.objectweb.asm.Type t
+                                : org.objectweb.asm.Type.getArgumentTypes(mdesc)) {
+                            argSlots += t.getSize();
+                        }
+                        tmpBase = Math.max(scanned == null ? 0 : scanned, argSlots);
+                    }
+                    return tmpBase;
+                }
+
+                private boolean ensureBridge(ArmedRecordRecipe r) {
+                    Boolean ready = bridgeReady.get(r.recipe.bridgeInternal);
+                    if (ready == null) {
+                        ready = defineRecordBridge(r, session);
+                        bridgeReady.put(r.recipe.bridgeInternal, ready);
+                    }
+                    return ready;
+                }
+
+                /** 栈顶 mod 实例 → 宿主 record（桥 + checkcast），在下游指令之前发出。 */
+                private void convertTop(ArmedRecordRecipe r) {
+                    super.visitMethodInsn(Opcodes.INVOKESTATIC, r.recipe.bridgeInternal,
+                            "toRecord", "(Ljava/lang/Object;)Ljava/lang/Object;", false);
+                    super.visitTypeInsn(Opcodes.CHECKCAST, r.hostTarget);
+                }
+
+                private void noteBridged(String what, ArmedRecordRecipe r) {
+                    bridged[0]++;
+                    touched[0] = true;
+                    session.recordValueConversion(className + " :: " + mname + mdesc + " "
+                            + what + " -> " + r.recipe.bridgeInternal + ".toRecord + checkcast "
+                            + r.hostTarget);
+                }
+
+                /** 栈顶槽处理：静态已是宿主类型 → 跳过；桥不可定义 → 保持原指令；否则转换。 */
+                private boolean atSink(String what, ArmedRecordRecipe r) {
+                    if (r.hostTarget.equals(lastProducedType)) {
+                        staticallyTyped[0]++;
+                        return true;
+                    }
+                    if (!ensureBridge(r)) {
+                        skipped.add(what + " (bridge class not definable in bay)");
+                        return true;
+                    }
+                    convertTop(r);
+                    noteBridged(what, r);
+                    return true;
+                }
+
+                @Override
+                public void visitFieldInsn(int opcode, String owner, String name, String desc) {
+                    if (!noCode && (opcode == Opcodes.PUTSTATIC || opcode == Opcodes.PUTFIELD)) {
+                        ArmedRecordRecipe r = recipeForTypeDesc(desc);
+                        if (r != null) {
+                            atSink((opcode == Opcodes.PUTSTATIC ? "putstatic " : "putfield ")
+                                    + owner + "." + name + desc, r);
+                        }
+                    }
+                    lastProducedType = (opcode == Opcodes.GETFIELD
+                            || opcode == Opcodes.GETSTATIC) ? objectTypeName(desc) : null;
+                    super.visitFieldInsn(opcode, owner, name, desc);
+                }
+
+                @Override
+                public void visitInsn(int opcode) {
+                    if (!noCode && opcode == Opcodes.ARETURN) {
+                        ArmedRecordRecipe r = recipeForTypeDesc(
+                                org.objectweb.asm.Type.getReturnType(mdesc).getDescriptor());
+                        if (r != null) {
+                            atSink("areturn", r);
+                        }
+                    }
+                    lastProducedType = null;
+                    super.visitInsn(opcode);
+                }
+
+                @Override
+                public void visitTypeInsn(int opcode, String type) {
+                    lastProducedType = opcode == Opcodes.CHECKCAST ? type : null;
+                    super.visitTypeInsn(opcode, type);
+                }
+
+                @Override
+                public void visitMethodInsn(int opcode, String owner, String iname,
+                        String idesc, boolean isInterface) {
+                    if (!noCode) {
+                        convertCallArgs(idesc, "invoke " + owner + "." + iname + idesc);
+                    }
+                    lastProducedType = objectTypeName(
+                            org.objectweb.asm.Type.getReturnType(idesc).getDescriptor());
+                    super.visitMethodInsn(opcode, owner, iname, idesc, isInterface);
+                }
+
+                @Override
+                public void visitInvokeDynamicInsn(String name, String idesc,
+                        org.objectweb.asm.Handle bsm, Object... bsmArgs) {
+                    if (!noCode) {
+                        convertCallArgs(idesc, "invokedynamic " + name + idesc);
+                    }
+                    lastProducedType = objectTypeName(
+                            org.objectweb.asm.Type.getReturnType(idesc).getDescriptor());
+                    super.visitInvokeDynamicInsn(name, idesc, bsm, bsmArgs);
+                }
+
+                /**
+                 * 调用实参中的宿主 record 形态值：末位实参 = 栈顶直接转换；非末位实参 = 其上
+                 * 实参自顶向下暂存到新局部槽 → 转换 → 原序回载。自末向前逐个处理，使暂存只触及
+                 * 当前实参之上的值。
+                 */
+                private void convertCallArgs(String idesc, String what) {
+                    org.objectweb.asm.Type[] args =
+                            org.objectweb.asm.Type.getArgumentTypes(idesc);
+                    int n = args.length;
+                    boolean any = false;
+                    for (int i = 0; i < n && !any; i++) {
+                        any = recipeForTypeDesc(args[i].getDescriptor()) != null;
+                    }
+                    if (!any) {
+                        return;
+                    }
+                    for (int i = n - 1; i >= 0; i--) {
+                        ArmedRecordRecipe r = recipeForTypeDesc(args[i].getDescriptor());
+                        if (r == null) {
+                            continue;
+                        }
+                        String label = what + " arg[" + i + "/" + n + "]";
+                        if (i == n - 1) {
+                            atSink(label, r);
+                            continue;
+                        }
+                        if (!ensureBridge(r)) {
+                            skipped.add(label + " (bridge class not definable in bay)");
+                            continue;
+                        }
+                        int base = tempBase();
+                        int[] slots = new int[n];
+                        int slot = base;
+                        for (int j = i + 1; j < n; j++) {
+                            slots[j] = slot;
+                            slot += args[j].getSize();
+                        }
+                        for (int j = n - 1; j > i; j--) {
+                            super.visitVarInsn(storeOp(args[j]), slots[j]);
+                        }
+                        convertTop(r);
+                        for (int j = i + 1; j < n; j++) {
+                            super.visitVarInsn(loadOp(args[j]), slots[j]);
+                        }
+                        noteBridged(label, r);
+                    }
+                }
+
+                // 其余产值/分支指令：栈顶静态类型未知（保守），不参与"静态已是宿主类型"跳过
+                @Override
+                public void visitVarInsn(int opcode, int var) {
+                    lastProducedType = null;
+                    super.visitVarInsn(opcode, var);
+                }
+
+                @Override
+                public void visitLdcInsn(Object value) {
+                    lastProducedType = null;
+                    super.visitLdcInsn(value);
+                }
+
+                @Override
+                public void visitIntInsn(int opcode, int operand) {
+                    lastProducedType = null;
+                    super.visitIntInsn(opcode, operand);
+                }
+
+                @Override
+                public void visitJumpInsn(int opcode, org.objectweb.asm.Label label) {
+                    lastProducedType = null;
+                    super.visitJumpInsn(opcode, label);
+                }
+
+                @Override
+                public void visitLabel(org.objectweb.asm.Label label) {
+                    lastProducedType = null; // 分支目标：前一产值不可信
+                    super.visitLabel(label);
+                }
+
+                @Override
+                public void visitMultiANewArrayInsn(String descriptor, int numDimensions) {
+                    lastProducedType = null;
+                    super.visitMultiANewArrayInsn(descriptor, numDimensions);
+                }
+            };
+        }
+    }
+
+    // ---- [D] 运行期值转换（舱内生成桥 → TranslationEngine.recordValue） ----
+
+    private static final java.util.Set<String> VC_RUNTIME_LOGGED =
+            ConcurrentHashMap.newKeySet();
+
+    /**
+     * [D] 运行期值转换入口（舱内 {@code nexus/bridge/<X>Bridge.toRecord(Object)} 调用；
+     * 内核命名空间静态方法，按配方 id 分派）。null / 已是宿主 record → 原样；失败 → ERROR
+     * （每 mod 类一次）+ null（槽为 null，使用点真实 NPE 可诊断；装载不阻断）。
+     */
+    public static Object recordValue(String recipeId, Object modInstance) {
+        BehaviorProbe.record("nexus.translate.TranslationEngine.recordValue",
+                "recordValue(String,Object)");
+        TranslationEngine engine = instance;
+        if (engine == null) {
+            return modInstance; // 引擎不在（理论不可达：改写只在引擎会话内发生）
+        }
+        return engine.convertToRecord(recipeId, modInstance);
+    }
+
+    Object convertToRecord(String recipeId, Object modInstance) {
+        ArmedRecordRecipe r = null;
+        for (ArmedRecordRecipe candidate : armedRecordRecipes().values()) {
+            if (candidate.recipe.id.equals(recipeId)) {
+                r = candidate;
+                break;
+            }
+        }
+        if (r == null) {
+            logRuntimeOnce(VC_FATAL, "recipe " + recipeId + " not armed", null);
+            return null;
+        }
+        if (modInstance == null) {
+            return null;
+        }
+        try {
+            Class<?> recordClass = r.recordClass(this);
+            if (recordClass.isInstance(modInstance)) {
+                return modInstance; // 已是宿主 record（如 getstatic 槽再流出）：原样透传
+            }
+            List<RecordComponentRecipe> comps = r.recipe.components;
+            Object[] args = new Object[comps.size()];
+            for (int i = 0; i < args.length; i++) {
+                RecordComponentRecipe c = comps.get(i);
+                try {
+                    args[i] = buildComponent(r, comps.get(i), modInstance);
+                } catch (Throwable componentFailure) {
+                    // 单组件失败不拖垮整条记录（装载优先，语义如实标注）：该组件取中性值，
+                    // 其余组件保持 mod 真实值；WARN 指名组件与首因（如跨版 API 形态变化）。
+                    args[i] = neutralComponent(c.kind);
+                    logRuntimeOnce(VC_COMPONENT, "component " + c.mojmapName + " of "
+                            + modInstance.getClass().getName() + " -> " + r.hostTarget.replace('/', '.'),
+                            componentFailure);
+                }
+            }
+            Object record = r.canonicalConstructor(recordClass).newInstance(args);
+            NexusLogger.info("[VALUE_CONVERSION] converted mod instance "
+                    + modInstance.getClass().getName() + " -> host record "
+                    + recordClass.getName() + " = " + record);
+            return record;
+        } catch (Throwable t) {
+            logRuntimeOnce(VC_FATAL, modInstance.getClass().getName() + " -> "
+                    + r.hostTarget.replace('/', '.'), t);
+            return null;
+        }
+    }
+
+    /** 组件中性值（单组件访问器失败时的占位；语义如实标注，不伪装成 mod 真实值）。 */
+    private static Object neutralComponent(String kind) {
+        switch (kind) {
+            case VC_DEFENSE_MAP:
+                return new HashMap<>();
+            case VC_INT:
+                return Integer.valueOf(0);
+            case VC_FLOAT:
+                return Float.valueOf(0F);
+            case VC_LAYERS:
+                return new ArrayList<>();
+            default:
+                return null; // Holder / Supplier：null（使用点真实 NPE 可诊断）
+        }
+    }
+
+    /** 运行期诊断级别：整条转换失败（ERROR，槽为 null）/ 单组件中性化 / defense 单类型省略（WARN）。 */
+    static final String VC_FATAL = "fatal";
+    static final String VC_COMPONENT = "component";
+    static final String VC_TYPE = "type";
+
+    /** 运行期诊断（每 key 一次；见 VC_* 级别常量）。 */
+    private static void logRuntimeOnce(String kind, String key, Throwable t) {
+        try {
+            // 反射调用包装层剥壳：首因（NoSuchFieldError / IllegalAccess 等）才是可诊断面
+            Throwable cause = t;
+            while (cause instanceof java.lang.reflect.InvocationTargetException && cause.getCause() != null) {
+                cause = cause.getCause();
+            }
+            if (VC_RUNTIME_LOGGED.size() >= 256 || !VC_RUNTIME_LOGGED.add(key)) {
+                return;
+            }
+            boolean fatal = VC_FATAL.equals(kind);
+            String line = "[VALUE_CONVERSION] runtime conversion "
+                    + (fatal ? "FAILED for " : VC_COMPONENT.equals(kind)
+                            ? "component degraded for " : "defense type omitted for ")
+                    + key + (fatal
+                            ? "; slot becomes null (real NPE at use site; load not blocked)"
+                            : VC_COMPONENT.equals(kind)
+                                    ? "; that component set to neutral value, other components keep mod values"
+                                    : "; host getDefense(type) is 0 for it (vanilla getOrDefault semantics)")
+                    + (cause == null ? "" : " :: " + cause);
+            if (fatal) {
+                NexusLogger.error(line, cause);
+            } else {
+                NexusLogger.warn(line);
+            }
+        } catch (Throwable ignored) {
+            // 日志失败不影响值路径
+        }
+    }
+
+    private Class<?> hostClass(String mojmapInternal) throws ClassNotFoundException {
+        String host = resolveHostTypeName(mojmapInternal);
+        if (host == null) {
+            throw new ClassNotFoundException("host type unresolvable: " + mojmapInternal);
+        }
+        return Class.forName(host.replace('/', '.'), false, bridge.hostLoader());
+    }
+
+    /**
+     * mod 实现实例的访问器解析：SRG 名 → mojmap 名 → 宿主同组件访问器 obf 名（jar 级重映射
+     * 改名情形）→ 名无关唯一签名匹配（多个同签名候选 = 歧义，拒绝猜测）。
+     */
+    private Method accessor(Class<?> modClass, RecordComponentRecipe c, Class<?>... params)
+            throws NoSuchMethodException {
+        List<String> names = new ArrayList<>();
+        names.add(c.srgAccessor);
+        names.add(c.mojmapAccessor);
+        // 宿主 record 同组件访问器的 obf 名（按名 + 空实参 / (Type) 实参键两试；jar 级重映射
+        // 可能把 mod 访问器改成该名）
+        for (String argsKey : new String[] {"()", "(net.minecraft.world.item.ArmorItem$Type)"}) {
+            String n = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                    ARMOR_MATERIAL_MOJMAP.replace('/', '.'), c.hostMojmapAccessor, argsKey));
+            if (n != null && !names.contains(n)) {
+                names.add(n);
+            }
+        }
+        List<Method> named = new ArrayList<>();
+        List<Method> bySignature = new ArrayList<>();
+        for (Class<?> k = modClass; k != null && k != Object.class; k = k.getSuperclass()) {
+            for (Method m : k.getDeclaredMethods()) {
+                if (!Arrays.equals(m.getParameterTypes(), params)
+                        || !java.lang.reflect.Modifier.isPublic(m.getModifiers())) {
+                    continue; // 接口实现访问器必为 public；单字母 obf 名候选不得命中 mod 私有辅助方法
+                }
+                if (names.contains(m.getName())) {
+                    named.add(m);
+                } else if (!m.isSynthetic() && !m.isBridge()) {
+                    bySignature.add(m);
+                }
+            }
+        }
+        Method chosen = null;
+        if (!named.isEmpty()) {
+            chosen = named.get(0);
+            for (Method m : named) { // 名候选按优先序：取候选序最小者
+                if (names.indexOf(m.getName()) < names.indexOf(chosen.getName())) {
+                    chosen = m;
+                }
+            }
+        } else if (bySignature.size() == 1) {
+            chosen = bySignature.get(0);
+        }
+        if (chosen == null) {
+            throw new NoSuchMethodException("accessor " + names + Arrays.toString(params)
+                    + " on " + modClass.getName() + " (candidates by signature=" + bySignature.size() + ")");
+        }
+        chosen.setAccessible(true);
+        return chosen;
+    }
+
+    /** mod 访问器（无参形态）。 */
+    private Method accessor(Class<?> modClass, RecordComponentRecipe c) throws NoSuchMethodException {
+        return accessor(modClass, c, new Class<?>[0]);
+    }
+
+    private Object buildComponent(ArmedRecordRecipe r, RecordComponentRecipe c, Object mod)
+            throws Exception {
+        Class<?> modClass = mod.getClass();
+        switch (c.kind) {
+            case VC_DEFENSE_MAP: {
+                Class<?> typeClass = hostClass("net/minecraft/world/item/ArmorItem$Type");
+                Method acc = accessor(modClass, c, typeClass);
+                Object[] constants = typeClass.getEnumConstants();
+                Map<Object, Object> map;
+                if (typeClass.isEnum()) {
+                    @SuppressWarnings({"unchecked", "rawtypes"})
+                    Map<Object, Object> enumMap = new java.util.EnumMap(typeClass); // vanilla 同形 EnumMap<Type,Integer>
+                    map = enumMap;
+                } else {
+                    map = new HashMap<>();
+                }
+                if (constants != null) {
+                    for (Object type : constants) {
+                        // 1.20.1 mod 实现常为 Map.of(BOOTS..HELMET) 直查（无 BODY 项 → mod 访问器 NPE）；
+                        // 1.21.1 宿主语义 getDefense(type)=defense.getOrDefault(type,0)：访问器抛错
+                        // 的类型 = 不在表内（省略），不拖垮整个组件；WARN 指名类型（每 mod 类一次）。
+                        try {
+                            map.put(type, Integer.valueOf(((Number) acc.invoke(mod, type)).intValue()));
+                        } catch (Throwable perType) {
+                            logRuntimeOnce(VC_TYPE, "defense accessor " + c.srgAccessor + "(" + type + ") of "
+                                    + modClass.getName() + " threw", perType);
+                        }
+                    }
+                }
+                return map;
+            }
+            case VC_INT:
+                return Integer.valueOf(((Number) accessor(modClass, c).invoke(mod)).intValue());
+            case VC_FLOAT:
+                return Float.valueOf(((Number) accessor(modClass, c).invoke(mod)).floatValue());
+            case VC_HOLDER_SOUND: {
+                Object sound = accessor(modClass, c).invoke(mod);
+                return sound == null ? null : wrapSoundAsHolder(sound);
+            }
+            case VC_SUPPLIER_INGREDIENT: {
+                final Method acc = accessor(modClass, c);
+                final Object receiver = mod;
+                return (java.util.function.Supplier<Object>) () -> {
+                    try {
+                        return acc.invoke(receiver);
+                    } catch (Exception e) {
+                        throw new IllegalStateException("repairIngredient accessor failed", e);
+                    }
+                };
+            }
+            case VC_LAYERS:
+                return buildLayers(modClass, c, mod);
+            default:
+                throw new IllegalStateException("unknown value-conversion component kind " + c.kind);
+        }
+    }
+
+    /** Holder<SoundEvent>：注册表 wrapAsHolder（vanilla 语义）→ Holder.direct 回退。 */
+    private Object wrapSoundAsHolder(Object sound) throws Exception {
+        try {
+            Class<?> registries = bridge.mcClass("net.minecraft.core.registries.BuiltInRegistries");
+            String soundField = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                    "net.minecraft.core.registries.BuiltInRegistries", "SOUND_EVENT", ""));
+            if (registries != null && soundField != null) {
+                java.lang.reflect.Field f = registries.getField(soundField);
+                Object registry = f.get(null);
+                Method wrap = bridge.mcMethod("net.minecraft.core.Registry", "wrapAsHolder",
+                        "java.lang.Object");
+                if (registry != null && wrap != null) {
+                    return wrap.invoke(registry, sound);
+                }
+            }
+        } catch (Throwable t) {
+            NexusLogger.info("[VALUE_CONVERSION] Registry.wrapAsHolder unavailable ("
+                    + t.getClass().getSimpleName() + "); falling back to Holder.direct");
+        }
+        Method direct = bridge.mcMethod("net.minecraft.core.Holder", "direct", "java.lang.Object");
+        if (direct != null) {
+            return direct.invoke(null, sound);
+        }
+        throw new IllegalStateException("host Holder.direct / Registry.wrapAsHolder unresolvable");
+    }
+
+    /**
+     * layers ← getName()：1.20.1 材质纹理 = {@code minecraft:textures/models/armor/<name>_layer_N.png}
+     * （HumanoidArmorLayer 原语义）；1.21.1 {@code new Layer(RL)} 的解析路径同形。
+     * name 含 ':' 视为完整 RL（namespace:path）。
+     */
+    private Object buildLayers(Class<?> modClass, RecordComponentRecipe c, Object mod)
+            throws Exception {
+        String name = (String) accessor(modClass, c).invoke(mod);
+        String namespace = "minecraft";
+        String path = name;
+        if (name != null) {
+            int colon = name.indexOf(':');
+            if (colon >= 0) {
+                namespace = name.substring(0, colon);
+                path = name.substring(colon + 1);
+            }
+        }
+        Object assetName = LegacyApiBridge.resourceLocationOf(namespace, path);
+        Class<?> layerClass = hostClass("net/minecraft/world/item/ArmorMaterial$Layer");
+        java.lang.reflect.Constructor<?> ctor = layerClass.getDeclaredConstructor(assetName.getClass());
+        ctor.setAccessible(true);
+        return Collections.singletonList(ctor.newInstance(assetName));
+    }
+
 
     private byte[] remapNamespace(String className, byte[] bytes, TranslationSession session) {
         // 热修复 #28（Round 7 首因日志坐实：ClassCircularityError——COMPUTE_FRAMES 的
@@ -1292,6 +2452,10 @@ public final class TranslationEngine {
         final List<String> unmapped = java.util.Collections.synchronizedList(new ArrayList<>());
         /** SA-5.6：[INTERFACE_KIND_CHANGE] 台账（mod类 :: 原接口 -> 宿主目标 (形态)）。 */
         final List<String> kindChanges = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-6.1：[VALUE_CONVERSION] 台账（每改写槽一行：mod类 :: 方法 槽 -> 桥；上限防刷屏）。 */
+        final List<String> valueConversions = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-6.1：本舱已 defineGenerated 的值转换桥类（按桥内部名，幂等面）。 */
+        final java.util.Set<String> valueBridgesDefined = ConcurrentHashMap.newKeySet();
 
         TranslationSession(boolean active, String mode, IsolatedLoaderApi loader) {
             this.active = active;
@@ -1346,6 +2510,23 @@ public final class TranslationEngine {
         /** SA-5.6：本会话（舱）全部接口形态变化剔除项（报告/自测断言面）。 */
         public List<String> interfaceKindChanges() {
             return new ArrayList<>(kindChanges);
+        }
+
+        /** SA-6.1：值转换槽台账（每改写槽一行；上限防刷屏）。 */
+        void recordValueConversion(String line) {
+            if (valueConversions.size() < 512) {
+                valueConversions.add(line);
+            }
+        }
+
+        /** SA-6.1：本会话（舱）全部已改写的宿主 record 形态槽（报告/自测断言面）。 */
+        public List<String> valueConversions() {
+            return new ArrayList<>(valueConversions);
+        }
+
+        /** SA-6.1：本会话（舱）已 defineGenerated 的值转换桥类内部名快照（自测断言面）。 */
+        public List<String> valueBridges() {
+            return new ArrayList<>(valueBridgesDefined);
         }
 
         public List<String> translations() {

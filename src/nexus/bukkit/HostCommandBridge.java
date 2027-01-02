@@ -31,6 +31,24 @@ import nexus.translate.TranslationEngine;
  *
  * 全部宿主类/方法经官方映射解析（Component.literal -> b、sendSystemMessage -> a、
  * createCommandSourceStack -> aF 等均逐条核实），无硬编码混淆名。
+ *
+ * <h2>SA-6.8（Round 6）：adventure Component 输出桥 + RCON 迟到输出收集</h2>
+ * 真实 Paper 的 {@code ConsoleCommandSender} 实现 {@code Audience}：
+ * {@code sendMessage(Component)} 经 LegacyComponentSerializer 降级为 legacy 文本后
+ * 送控制台，RCON 会话可见。本桥此前只实现 {@code sendMessage(String)}，
+ * Component 面落到 {@code org.bukkit.command.CommandSender} 的 API 桩默认实现
+ * （仅记 BehaviorProbe，不写任何输出通道）→ adventure 插件（LuckPerms 等）
+ * RCON 响应恒空。现补：
+ * <ol>
+ *   <li>{@link ConsoleSenderImpl#sendMessage(net.kyori.adventure.text.Component)} /
+ *       {@link ConsoleSenderImpl#sendMessage(net.kyori.adventure.text.ComponentLike)}：
+ *       legacy（§）序列化 → 复用 String 面 → 宿主 CommandSourceStack.sendSystemMessage
+ *       （RCON source 的响应缓冲与 latest.log 同源）；</li>
+ *   <li>{@link #awaitLateOutput(Object)}：LuckPerms 的 onCommand 只提交 CompletableFuture
+ *       就返回 true（真实字节码：pop 后 iconst_1），输出落在 luckperms-command-executor
+ *       线程——宿主在 Brigadier 回调返回后立即组装 RCON 响应，异步行永远赶不上。
+ *       故对带 getBuffer() 的 RCON 源在回调返回前做有界轮询收集，确保响应非空。</li>
+ * </ol>
  */
 public final class HostCommandBridge {
 
@@ -190,6 +208,11 @@ public final class HostCommandBridge {
             } else {
                 ok = kernel.pluginManager().dispatch(sender, commandLine);
             }
+            // SA-6.8：插件把输出交给异步线程时（LuckPerms onCommand 真实行为：提交
+            // CompletableFuture 后立即 return true），宿主在本回调返回后立刻组装
+            // RCON 响应 → 异步行丢失、响应恒空。返回前对 RCON 源做有界迟到输出收集
+            //（非 RCON 源 / 已有同步输出：零等待）。
+            awaitLateOutput(source);
             return ok ? 1 : 0;
         }
     }
@@ -423,6 +446,36 @@ public final class HostCommandBridge {
             }
         }
 
+        // ================= SA-6.8：adventure Component 输出面 =================
+
+        /**
+         * adventure 组件输出桥（SA-6.8）：真实 Paper 语义——ConsoleCommandSender 实现
+         * Audience，Component 消息经 legacy 序列化后与 String 面同通道下发
+         * （RCON source 响应缓冲 / 宿主控制台 / latest.log 三者同源）。
+         * 此前落到 {@code CommandSender.sendMessage(Component)} 的 API 桩默认实现，
+         * 只记 BehaviorProbe、不产生任何输出 → adventure 插件 RCON 响应恒空。
+         */
+        @Override
+        public void sendMessage(net.kyori.adventure.text.Component message) {
+            BehaviorProbe.record("nexus.bukkit.HostCommandBridge.ConsoleSenderImpl.sendMessage",
+                    "sendMessage(Component)");
+            String text = componentToLegacy(message);
+            if (text != null) {
+                sendMessage(text);
+            }
+        }
+
+        /**
+         * 同 {@link #sendMessage(net.kyori.adventure.text.Component)}，ComponentLike 门面。
+         * 注：{@code org.bukkit.command.CommandSender} 桩面尚未声明该重载（REQUESTS #2），
+         * 此处按 ConsoleSenderImpl 具体类型补全；接口面补齐后即自动成为覆写。
+         */
+        public void sendMessage(net.kyori.adventure.text.ComponentLike message) {
+            BehaviorProbe.record("nexus.bukkit.HostCommandBridge.ConsoleSenderImpl.sendMessage",
+                    "sendMessage(ComponentLike)");
+            sendMessage(message == null ? null : message.asComponent());
+        }
+
         @Override
         public boolean hasPermission(String permission) {
             BehaviorProbe.record("nexus.bukkit.HostCommandBridge.ConsoleSenderImpl.hasPermission", "hasPermission(String)");
@@ -438,6 +491,269 @@ public final class HostCommandBridge {
         @Override
         public String getName() {
             return "Console";
+        }
+    }
+
+    // ================= SA-6.8：组件序列化 + RCON 迟到输出收集 =================
+
+    /** RCON 迟到输出收集窗口上限（毫秒）：覆盖 LuckPerms 异步 executor 的首个输出行。 */
+    private static final long LATE_OUTPUT_WINDOW_MS = 1200L;
+    /** 轮询间隔（毫秒）。 */
+    private static final long LATE_OUTPUT_POLL_MS = 20L;
+    /** 捕获到首行后的宽限窗口（毫秒）：收齐同批次后续行。 */
+    private static final long LATE_OUTPUT_GRACE_MS = 60L;
+    /** duck-typing 文本抽取的递归深度上限（防病态组件环）。 */
+    private static final int RAW_TEXT_MAX_DEPTH = 16;
+
+    /**
+     * adventure Component → legacy（§）文本。真实 Paper 控制台路径等价：
+     * {@code LegacyComponentSerializer.legacySection()}；序列化不可用则降级 plain，
+     * 再降级 null（调用方跳过，不写空行）。
+     *
+     * <p>接受任意对象：插件 shade/relocate 过的组件（如
+     * {@code me.lucko.luckperms.lib.adventure.text.Component}）走 duck-typing 反射序列化，
+     * 避免跨舱 Class 身份分裂导致的 NoSuchMethodError。供 Bukkit 侧其它 console 包装
+     * （如 BukkitKernel 的 OpConsoleSender）直接复用。</p>
+     *
+     * @param component adventure 组件（或任意 duck-typed 组件对象）
+     * @return legacy 文本；无法序列化时 null
+     */
+    public static String componentToLegacy(Object component) {
+        if (component == null) {
+            return null;
+        }
+        if (component instanceof net.kyori.adventure.text.Component) {
+            net.kyori.adventure.text.Component c = (net.kyori.adventure.text.Component) component;
+            try {
+                return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer
+                        .legacySection().serialize(c);
+            } catch (Throwable legacyUnavailable) {
+                try {
+                    return net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer
+                            .plainText().serialize(c);
+                } catch (Throwable plainUnavailable) {
+                    NexusLogger.warn("ConsoleSender adventure serialize failed: "
+                            + legacyUnavailable + " / " + plainUnavailable);
+                    return null;
+                }
+            }
+        }
+        return reflectiveComponentText(component);
+    }
+
+    /**
+     * 把 adventure 组件经任意 Bukkit 发送者下发（供其它 console 包装一次调用完成桥接）。
+     * 等价 {@code sender.sendMessage(HostCommandBridge.componentToLegacy(component))}。
+     */
+    public static void sendComponent(org.bukkit.command.CommandSender sender, Object component) {
+        if (sender == null) {
+            return;
+        }
+        String text = componentToLegacy(component);
+        if (text != null) {
+            sender.sendMessage(text);
+        }
+    }
+
+    /**
+     * 异构（shade/relocate）组件的 duck-typing 序列化：按组件自身接口名推导 relocate 前缀，
+     * 在同一 ClassLoader 内找 legacy / plain 序列化器；都缺则按 content()/children()
+     * 递归抽取纯文本（丢格式、不丢消息）。
+     */
+    private static String reflectiveComponentText(Object component) {
+        Class<?> c = component.getClass();
+        String componentSuffix = ".text.Component";
+        String prefix = null;
+        for (Class<?> k = c; k != null && prefix == null; k = k.getSuperclass()) {
+            for (Class<?> i : k.getInterfaces()) {
+                String n = i.getName();
+                if (n.endsWith(componentSuffix) && n.length() > componentSuffix.length()) {
+                    prefix = n.substring(0, n.length() - componentSuffix.length());
+                    break;
+                }
+            }
+        }
+        if (prefix != null) {
+            String[][] candidates = {
+                {".text.serializer.legacy.LegacyComponentSerializer", "legacySection"},
+                {".text.serializer.plain.PlainTextComponentSerializer", "plainText"}};
+            for (String[] candidate : candidates) {
+                try {
+                    Class<?> serializer = Class.forName(
+                            prefix + candidate[0], true, c.getClassLoader());
+                    Object instance = serializer.getMethod(candidate[1]).invoke(null);
+                    Object text = serializer.getMethod("serialize", Class.forName(
+                            prefix + componentSuffix, true, c.getClassLoader()))
+                            .invoke(instance, component);
+                    if (text != null) {
+                        return String.valueOf(text);
+                    }
+                } catch (Throwable ignoredSerializer) {
+                    // 该 relocate 前缀下无此序列化器 → 试下一个
+                }
+            }
+        }
+        StringBuilder out = new StringBuilder();
+        appendRawComponentText(component, out, 0);
+        return out.length() == 0 ? null : out.toString();
+    }
+
+    /** 兜底递归抽取：content() + children()（无序列化器可用时不丢消息）。 */
+    private static void appendRawComponentText(Object component, StringBuilder out, int depth) {
+        if (component == null || depth > RAW_TEXT_MAX_DEPTH) {
+            return;
+        }
+        try {
+            Object content = component.getClass().getMethod("content").invoke(component);
+            if (content != null) {
+                out.append(content);
+            }
+        } catch (Throwable noContent) {
+            // 非 TextComponent（如 translatable）：无 content 面
+        }
+        try {
+            Object children = component.getClass().getMethod("children").invoke(component);
+            if (children instanceof Iterable) {
+                for (Object child : (Iterable<?>) children) {
+                    appendRawComponentText(child, out, depth + 1);
+                }
+            }
+        } catch (Throwable noChildren) {
+            // 无 children 面
+        }
+    }
+
+    /**
+     * RCON 迟到输出收集（SA-6.8 EMPTY 根因修复）：仅当命令源链上存在
+     * {@code getBuffer()}（vanilla {@code RconConsoleSource} 面）且同步执行后缓冲仍为空时，
+     * 在 Brigadier 回调返回前有界轮询，等异步线程（如 {@code luckperms-command-executor}）
+     * 把行写进同一 source —— 宿主随后组装的 RCON 响应即为非空文本。
+     *
+     * <p>注意宿主传入的是 {@code CommandSourceStack}，缓冲在其内层 {@code source}
+     * （{@code RconConsoleSource}）上——故按「公开字段 / 无参 getter 一跳」搜索访问器，
+     * 不依赖混淆名（mojmap {@code source} 字段在运行期已改名）。</p>
+     *
+     * <p>非 RCON 源 / 反射异常 / 已有同步输出：零等待直接返回。</p>
+     *
+     * @param source 宿主 CommandSourceStack（或任意命令源，可为 null）
+     */
+    static void awaitLateOutput(Object source) {
+        RconBuffer buffer = RconBuffer.of(source);
+        if (buffer == null) {
+            return; // 非 RCON 源（控制台/玩家等）：无需收集
+        }
+        try {
+            if (!buffer.isEmpty()) {
+                return; // 同步输出已就位：不引入额外延迟
+            }
+        } catch (Throwable probeFailed) {
+            return;
+        }
+        long deadline = System.currentTimeMillis() + LATE_OUTPUT_WINDOW_MS;
+        while (System.currentTimeMillis() < deadline) {
+            if (!buffer.isEmpty()) {
+                sleepQuietly(LATE_OUTPUT_GRACE_MS); // 收齐同批次后续行
+                NexusLogger.info("HostCommandBridge: captured late async output for RCON source "
+                        + buffer.target.getClass().getName());
+                return;
+            }
+            sleepQuietly(LATE_OUTPUT_POLL_MS);
+        }
+    }
+
+    /** RCON 响应缓冲访问器（target + getBuffer），找不到即 null（= 非 RCON 源）。 */
+    private static final class RconBuffer {
+        private final Object target;
+        private final Method getBuffer;
+
+        private RconBuffer(Object target, Method getBuffer) {
+            this.target = target;
+            this.getBuffer = getBuffer;
+        }
+
+        static RconBuffer of(Object node) {
+            if (node == null) {
+                return null;
+            }
+            Method own = findGetBuffer(node.getClass());
+            if (own != null) {
+                return new RconBuffer(node, own);
+            }
+            // CommandSourceStack 内层 source：公开字段优先（vanilla public final），再试无参 getter
+            try {
+                for (java.lang.reflect.Field f : node.getClass().getFields()) {
+                    if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                        continue;
+                    }
+                    Object value;
+                    try {
+                        value = f.get(node);
+                    } catch (Throwable unreadable) {
+                        continue;
+                    }
+                    if (value == null || value == node) {
+                        continue;
+                    }
+                    Method inner = findGetBuffer(value.getClass());
+                    if (inner != null) {
+                        return new RconBuffer(value, inner);
+                    }
+                }
+            } catch (Throwable noFields) {
+                // 无公开字段面：继续试 getter
+            }
+            try {
+                for (Method m : node.getClass().getMethods()) {
+                    if (m.getParameterCount() != 0 || m.getReturnType().isPrimitive()
+                            || m.getReturnType() == node.getClass() || m.getName().equals("hashCode")) {
+                        continue;
+                    }
+                    Object value;
+                    try {
+                        value = m.invoke(node);
+                    } catch (Throwable unreadable) {
+                        continue;
+                    }
+                    if (value == null || value == node) {
+                        continue;
+                    }
+                    Method inner = findGetBuffer(value.getClass());
+                    if (inner != null) {
+                        return new RconBuffer(value, inner);
+                    }
+                }
+            } catch (Throwable noGetters) {
+                // 无可用 getter 面
+            }
+            return null;
+        }
+
+        boolean isEmpty() {
+            Object buffer;
+            try {
+                buffer = getBuffer.invoke(target);
+            } catch (Throwable t) {
+                return false; // 探测失败：视为已有内容，停止等待
+            }
+            return buffer == null || buffer.toString().trim().isEmpty();
+        }
+
+        private static Method findGetBuffer(Class<?> type) {
+            for (Method m : type.getMethods()) {
+                if (m.getName().equals("getBuffer") && m.getParameterCount() == 0
+                        && !m.getReturnType().isPrimitive()) {
+                    return m;
+                }
+            }
+            return null;
+        }
+    }
+
+    private static void sleepQuietly(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
     }
 

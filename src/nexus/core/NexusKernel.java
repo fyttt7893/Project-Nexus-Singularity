@@ -387,6 +387,8 @@ public final class NexusKernel {
             String diagnostic = "";
             NexusClassLoader loader = null;
             boolean isVerifier = a.file.getFileName().toString().startsWith("nexus-verifier");
+            // SA-6.7：forge 批次舱铉钉标记——批次收尾（RegisterCommandsEvent 派发）前保持存活
+            boolean forgeBayPinned = false;
             try {
                 loader = buildLoader(a, infraJar, home);
                 // 热修复 #13（Round 3 真实案例：Chunky/任何调用 getWorlds() 的插件在
@@ -442,6 +444,10 @@ public final class NexusKernel {
                     forgePendingArtifacts.add(a);
                     forgePendingResults.add(r);
                     forgePendingLoaders.add(loader);
+                    // SA-6.7：舱铉钉至批次收尾——RegisterCommandsEvent 必须在 mod 监听器存活期
+                    // 派发（真实 FML 服务端启动时序）；此前的逐舱 finally 卸载是 SA-5.12 发现的
+                    // “mods registered 0 real command(s)” 根因（总线订阅先被 unregisterAll 清空）
+                    forgeBayPinned = true;
                     // SA-3.3：账本标注该舱处于 forge 批次等待（宿主生命周期投递后才定
                     // verdict）——探测环若在批次收尾前中止，报告如实说明其未判原因。
                     report.expectReason(a, "forge batch: constructed, awaiting host lifecycle events "
@@ -504,7 +510,11 @@ public final class NexusKernel {
                 verdict = CompatVerdict.FAILED_DIAGNOSED;
                 diagnostic = "loader construction failed: " + t.getClass().getSimpleName() + ": " + t.getMessage();
             } finally {
-                if (loader != null && !isVerifier && verdict != CompatVerdict.FUNCTIONAL_VERIFIED
+                if (forgeBayPinned && loader != null) {
+                    // SA-6.7：forge 批次舱保持完全存活（不 unload、不 close——关 jar 句柄会断
+                    // handler 惰性类装载）至批次收尾：awaitLifecycle 在此主动驱动宿主生命周期
+                    // （RegisterCommandsEvent 派发）后再按 verdict 统一卸载/保留。
+                } else if (loader != null && !isVerifier && verdict != CompatVerdict.FUNCTIONAL_VERIFIED
                         && verdict != CompatVerdict.NEXUS_LOADED) {
                     // R-02：失败舱卸载；成功舱保留（命令桥与控制台验收仍在引用）
                     try {
@@ -544,6 +554,10 @@ public final class NexusKernel {
             boolean fired = false;
             List<String> forgeCommands;
             try {
+                // SA-6.7：批次收尾主动驱动宿主生命周期（forge 舱仍全部存活）——awaitLifecycle
+                // 在宿主就绪时同步投递 ServerAboutToStart -> ServerStarting ->
+                // REGISTER_COMMANDS -> ServerStarted（幂等，与 waiter 竞争只投一份），
+                // RegisterCommandsEvent 派发确定性地先于下方逐舱 unload。
                 fired = fk.awaitLifecycle(240_000L);
                 forgeCommands = fk.commandsRegistered();
             } catch (Throwable batchFailure) {

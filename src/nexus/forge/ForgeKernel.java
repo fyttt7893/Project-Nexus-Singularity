@@ -77,11 +77,26 @@ import org.objectweb.asm.Opcodes;
  * {@code [FORGE] mod=.. stage=CLIENT_SETUP ..}、
  * {@code [FORGE] mod=.. stages=...,CLIENT_SETUP verdict=OK ..}；
  * EntrypointInvoker 据此落 {@code [ENTRYPOINT] side=client .. client lifecycle executed}。
+ *
+ * SA-6.7（Round 6：RegisterCommandsEvent 派发时机根修——spark/Jade/Mekanism 命令注册解锁）：
+ * SA-5.12 发现旧实现唯一派发点在宿主生命周期等待器（fireLifecycle），而 runProbes 逐舱
+ * finally 在每个 forge 舱 loadMod 后立即 unload——共享总线订阅被 unregisterAll 清空之后
+ * 才派发（日志 {@code mods registered 0 real command(s)}），mod 的命令注册回调永无触发
+ * 机会。真实 FML 在服务端启动时派发 RegisterCommandsEvent，mod 的 game-bus 监听器此时
+ * 全部存活。现抽为批次级幂等阶段 {@link #fireRegisterCommandsStage}：所有舱 buildLoader
+ * 完成后、任何 unload 前派发（NexusKernel 批次收尾段 / fireLifecycle / 纯 JVM 冒烟三路
+ * 同一份代码，只投一份），事件携带宿主真实 Brigadier dispatcher，派发后以根节点快照收集
+ * 真实注册的命令并落 {@code [FORGE] stage=REGISTER_COMMANDS mod=.. commands=N [names]}
+ * 证据行。{@link #awaitLifecycle} 同步驱动宿主生命周期（不再仅依赖 waiter 轮询线程），
+ * 派发确定性地先于批次收尾的卸舱。
  */
 public final class ForgeKernel {
 
     /** SA-4.8：客户端生命周期阶段名（ForgeDiagnostics 常量表在别文件，本地定义避免越权改动）。 */
     public static final String STAGE_CLIENT_SETUP = "CLIENT_SETUP";
+
+    /** SA-6.7：批次级命令注册阶段名（RegisterCommandsEvent 派发，真实 FML 服务端启动序）。 */
+    public static final String STAGE_REGISTER_COMMANDS = "REGISTER_COMMANDS";
 
     private static final ForgeKernel INSTANCE = new ForgeKernel();
 
@@ -106,6 +121,9 @@ public final class ForgeKernel {
     private final java.util.concurrent.atomic.AtomicBoolean loadCompleteStageFired =
             new java.util.concurrent.atomic.AtomicBoolean();
     private final Object batchStageLock = new Object();
+    /** SA-6.7：REGISTER_COMMANDS 批次级阶段幂等标记（批次收尾 / waiter / 冒烟三路竞争只投一份）。 */
+    private final java.util.concurrent.atomic.AtomicBoolean registerCommandsStageFired =
+            new java.util.concurrent.atomic.AtomicBoolean();
     /** SA-3.5：最近一次加载舱（批次级阶段投递时作 TCCL，与逐 mod 投递的 v6 修复同构）。 */
     private volatile NexusClassLoader lastLoader;
 
@@ -951,6 +969,82 @@ public final class ForgeKernel {
         }
     }
 
+    // ================= SA-6.7 批次级命令注册阶段（RegisterCommandsEvent 派发时机根修） =================
+
+    /**
+     * SA-6.7：REGISTER_COMMANDS——批次级 {@code RegisterCommandsEvent} 派发（真实 FML 服务端启动时序）。
+     *
+     * <p>时机契约：所有舱 buildLoader 完成后、任何 unload 前（旧实现唯一派发点在宿主生命周期
+     * 等待器，晚于 runProbes 逐舱卸舱——共享总线订阅已被 unregisterAll 清空，spark/Jade/
+     * Mekanism 的命令注册回调永无触发机会，SA-5.12 根因）。三处触发点同一份代码：
+     * NexusKernel 批次收尾段（awaitLifecycle 主动驱动）、fireLifecycle（宿主序内）、
+     * 纯 JVM 冒烟（显式 dispatcher）；{@link java.util.concurrent.atomic.AtomicBoolean}
+     * 幂等——事件只投一份，命令不重复注册。</p>
+     *
+     * <p>事件携带宿主真实 Brigadier {@code CommandDispatcher}（brigadier 单副本加载，宿主/
+     * 内核/mod 三面同一 Class 身份），mod 在处理器内 {@code getDispatcher().register(...)}
+     * 注册的命令进入宿主真实分发链。派发前后对 dispatcher 根节点快照，新增 literal 即 mod
+     * 真实注册的命令；证据行：
+     * {@code [FORGE] stage=REGISTER_COMMANDS mod=batch(N) commands=N [names] handlersExecuted=H verdict=OK}
+     * + 逐 mod 归属行（game-bus 执行增量 > 0 的 mod）。</p>
+     *
+     * @return 新注册命令数（已派发过或 dispatcher 缺席返回 0）
+     */
+    public int fireRegisterCommandsStage(Object dispatcher) {
+        if (dispatcher == null || !registerCommandsStageFired.compareAndSet(false, true)) {
+            return 0;
+        }
+        String batchId = "batch(" + Math.max(expectedMods.get(), 0) + ")";
+        ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
+        NexusClassLoader bay = lastLoader;
+        java.util.Map<String, Long> handlersBefore = new java.util.LinkedHashMap<>();
+        for (String modId : resultsByMod.keySet()) {
+            handlersBefore.put(modId, gameHandlersBy(modId));
+        }
+        long gameBefore = gameEngine(net.minecraftforge.common.MinecraftForge.EVENT_BUS).executedTotal()
+                + gameEngineNeo().executedTotal();
+        try {
+            if (bay != null) {
+                // 与其他批次级阶段同构：TCCL = 最近加载舱（handler 惰性类装载经舱解析）
+                Thread.currentThread().setContextClassLoader(bay);
+            }
+            CURRENT_MOD.set(batchId);
+            Set<String> labelsBefore = dispatcherLabels(dispatcher);
+            // 两代事件面各投一份（mod 按自己编译目标的 API 消费）
+            postForgeGame(new net.minecraftforge.event.RegisterCommandsEvent(dispatcher));
+            postNeoGame(new net.neoforged.neoforge.event.RegisterCommandsEvent(dispatcher));
+            Set<String> added = new LinkedHashSet<>(dispatcherLabels(dispatcher));
+            added.removeAll(labelsBefore);
+            commandsRegistered = new ArrayList<>(added);
+            long handlers = gameEngine(net.minecraftforge.common.MinecraftForge.EVENT_BUS).executedTotal()
+                    + gameEngineNeo().executedTotal() - gameBefore;
+            NexusLogger.result("ForgeKernel: RegisterCommandsEvent fired — mods registered "
+                    + commandsRegistered.size() + " real command(s) into host dispatcher: "
+                    + commandsRegistered);
+            NexusLogger.info(ForgeDiagnostics.PREFIX + " stage=" + STAGE_REGISTER_COMMANDS
+                    + " mod=" + batchId + " commands=" + commandsRegistered.size()
+                    + " " + commandsRegistered + " handlersExecuted=" + handlers
+                    + " verdict=" + (handlers > 0 ? "OK" : "NO_HANDLERS"));
+            for (java.util.Map.Entry<String, Long> e : handlersBefore.entrySet()) {
+                long delta = gameHandlersBy(e.getKey()) - e.getValue();
+                if (delta > 0) {
+                    NexusLogger.info(ForgeDiagnostics.PREFIX + " stage=" + STAGE_REGISTER_COMMANDS
+                            + " mod=" + e.getKey() + " handlers=" + delta + " verdict=OK");
+                }
+            }
+            return commandsRegistered.size();
+        } finally {
+            CURRENT_MOD.remove();
+            Thread.currentThread().setContextClassLoader(prevTccl);
+        }
+    }
+
+    /** SA-6.7：指定 mod 在两面 game bus（FORGE + NEOFORGE）的累计真实执行次数（命令注册阶段归属证据）。 */
+    private long gameHandlersBy(String modId) {
+        return gameEngine(net.minecraftforge.common.MinecraftForge.EVENT_BUS).executedBy(modId)
+                + gameEngineNeo().executedBy(modId);
+    }
+
     // ================= 宿主生命周期投递 =================
 
     /** 后台等待：宿主 DedicatedServer + dispatcher 就绪 + forge 批次加载完成 -> 依序投递生命周期事件。 */
@@ -1006,17 +1100,9 @@ public final class ForgeKernel {
             postNeoGame(new net.neoforged.neoforge.event.server.ServerAboutToStartEvent(server));
             postForgeGame(new net.minecraftforge.event.server.ServerStartingEvent(server));
             postNeoGame(new net.neoforged.neoforge.event.server.ServerStartingEvent(server));
-            // RegisterCommands：前后快照 -> 命令归属
-            Set<String> before = dispatcherLabels(dispatcher);
-            postForgeGame(new net.minecraftforge.event.RegisterCommandsEvent(dispatcher));
-            postNeoGame(new net.neoforged.neoforge.event.RegisterCommandsEvent(dispatcher));
-            Set<String> after = dispatcherLabels(dispatcher);
-            Set<String> added = new LinkedHashSet<>(after);
-            added.removeAll(before);
-            commandsRegistered = new ArrayList<>(added);
-            NexusLogger.result("ForgeKernel: RegisterCommandsEvent fired — mods registered "
-                    + commandsRegistered.size() + " real command(s) into host dispatcher: "
-                    + commandsRegistered);
+            // SA-6.7：REGISTER_COMMANDS 抽为批次级幂等阶段（批次收尾路径可能已先行派发——
+            // 事件只投一份，命令不重复注册；见 fireRegisterCommandsStage）
+            fireRegisterCommandsStage(dispatcher);
             postForgeGame(new net.minecraftforge.event.server.ServerStartedEvent(server));
             postNeoGame(new net.neoforged.neoforge.event.server.ServerStartedEvent(server));
         } catch (Throwable t) {
@@ -1065,7 +1151,11 @@ public final class ForgeKernel {
         return out;
     }
 
-    /** 等待生命周期投递完成（NexusKernel 在 forge 批次加载完后调用，随后计算最终 verdict）。 */
+    /** 等待生命周期投递完成（NexusKernel 在 forge 批次加载完后调用，随后计算最终 verdict）。
+     *  SA-6.7：不再仅被动等 waiter——宿主就绪（server + dispatcher）即在本线程同步投递
+     *  {@link #fireLifecycle}（幂等，与 waiter 竞争只投一份），使 RegisterCommandsEvent
+     *  确定性地先于批次收尾的任何卸舱（mod 监听器存活期）。宿主永不到位时保持旧语义：
+     *  等待窗口耗尽返回 false，批次级注册表/加载完成阶段仍已发生（下方 runBatchStages）。 */
     public boolean awaitLifecycle(long timeoutMs) {
         // SA-3.5：宿主永不到位（5 分钟超时）时注册表/加载完成阶段仍应发生（真实 FML 不依赖服务端）
         try {
@@ -1073,8 +1163,29 @@ public final class ForgeKernel {
         } catch (Throwable t) {
             NexusLogger.error(ForgeDiagnostics.PREFIX + " batch stages before await failed", t);
         }
+        // SA-6.7：主动驱动宿主生命周期——批次收尾路径不再依赖 waiter 轮询时机
+        long deadline = System.currentTimeMillis() + Math.max(timeoutMs, 0L);
+        while (!lifecycleDone) {
+            TranslationEngine engine = TranslationEngine.get();
+            Object server = engine == null ? null : engine.bridge().dedicatedServer();
+            Object dispatcher = engine == null ? null : engine.bridge().dispatcher();
+            if (server != null && dispatcher != null) {
+                fireLifecycle(engine, server, dispatcher);
+                break;
+            }
+            if (System.currentTimeMillis() >= deadline) {
+                break;
+            }
+            try {
+                Thread.sleep(500L);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
         try {
-            return lifecycleFired.await(timeoutMs, TimeUnit.MILLISECONDS);
+            return lifecycleFired.await(Math.max(deadline - System.currentTimeMillis(), 0L),
+                    TimeUnit.MILLISECONDS) || lifecycleDone;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             return lifecycleDone;

@@ -356,6 +356,50 @@ public class MemorySection implements ConfigurationSection {
         return get(path) instanceof List;
     }
 
+    // ================= is* 类型判定家族（真实 Bukkit：全部声明于 MemorySection） =================
+    //
+    // SA-6.3 根修：GriefPrevention.loadConfig 以 FileConfiguration 为静态类型发起
+    // invokevirtual FileConfiguration.isBoolean:(Ljava/lang/String;)Z（×2：LimitPistonsToLandClaims /
+    // CheckPistonMovement 旧键迁移分支），JVM 解析沿 FileConfiguration → MemoryConfiguration →
+    // MemorySection 上溯——此前整条链均无 isBoolean → NoSuchMethodError。真实 Bukkit 的 is* 家族
+    // （isInt/isBoolean/isDouble/isLong/isList/isVector/isOfflinePlayer/isItemStack/isConfigurationSection）
+    // 全部声明于 MemorySection，FileConfiguration 自身不声明任何 is*；故在此补齐整族，一次覆盖
+    // YamlConfiguration/FileConfiguration/MemoryConfiguration/MemorySection 全部静态类型调用点。
+    // 语义严格对齐真实实现：get(path) instanceof 精确目标类型（含 defaults 层回退），不做
+    // String→目标宽化（"true" 不是 Boolean，getBoolean 才解析字符串）。类型产出与本仓库 YAML
+    // 解析器一致：int 范围 → Integer、溢出 → Long、小数 → Double。
+
+    public boolean isInt(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isInt", "isInt(" + path + ")");
+        return get(path) instanceof Integer;
+    }
+
+    public boolean isBoolean(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isBoolean", "isBoolean(" + path + ")");
+        return get(path) instanceof Boolean;
+    }
+
+    public boolean isDouble(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isDouble", "isDouble(" + path + ")");
+        return get(path) instanceof Double;
+    }
+
+    public boolean isLong(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isLong", "isLong(" + path + ")");
+        return get(path) instanceof Long;
+    }
+
+    public boolean isVector(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isVector", "isVector(" + path + ")");
+        return get(path) instanceof org.bukkit.util.Vector;
+    }
+
+    public boolean isOfflinePlayer(String path) {
+        BehaviorProbe.record("org.bukkit.configuration.MemorySection#isOfflinePlayer",
+                "isOfflinePlayer(" + path + ")");
+        return get(path) instanceof org.bukkit.OfflinePlayer;
+    }
+
     /** List→逐项 String.valueOf；非 List → 空列表（真实语义；永不返回 null）。 */
     @Override
     public List<String> getStringList(String path) {

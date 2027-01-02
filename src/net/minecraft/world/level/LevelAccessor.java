@@ -6,11 +6,18 @@
 //   extends EntityGetter,LevelReader,LevelSimulatedRW -> LevelAccessor IS-A LevelReader (transitive). Needed both for
 //   fidelity (LevelAccessor -> LevelReader assignability) and to resolve javac "unrelated defaults for m_141937_() /
 //   getMinBuildHeight()" once Level implements LevelReader (subinterface defaults now legally override). Members untouched.
+// SA-6.9 (Round 6) EDGE WIRING (SA-5.8 REQUESTS #2 follow-up): + extends net.minecraft.world.level.CommonLevelAccessor
+//   (new all-default-free interface: CommonLevelAccessor extends EntityGetter, LevelReader). LevelAccessor therefore
+//   IS-A EntityGetter (transitively, exactly as in real MC: dcx extends dci, ddb; dci extends dcn, dcz), and Level /
+//   ServerLevel (implements LevelAccessor) inherit EntityGetter without the "unrelated defaults for getPlayerByUUID"
+//   conflict that a direct `Level implements EntityGetter` would cause (this interface's own getPlayerByUUID default
+//   overrides EntityGetter's). LevelReader kept explicitly listed for backward compatibility of the edge list. Members
+//   untouched.
 package net.minecraft.world.level;
 
 import nexus.runtime.BehaviorProbe;
 
-public interface LevelAccessor extends net.minecraft.world.level.BlockGetter, net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.LevelReader {
+public interface LevelAccessor extends net.minecraft.world.level.BlockGetter, net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.LevelReader, net.minecraft.world.level.CommonLevelAccessor {
 
     default void addParticle(net.minecraft.core.particles.ParticleOptions p0, double p1, double p2, double p3, double p4, double p5, double p6) {
         BehaviorProbe.record("net.minecraft.world.level.LevelAccessor.addParticle", "addParticle(net.minecraft.core.particles.ParticleOptions,double,double,double,double,double,double)");

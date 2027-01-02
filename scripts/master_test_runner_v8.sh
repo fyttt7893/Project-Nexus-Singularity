@@ -22,6 +22,8 @@
 #      plugins_manifest.txt（非 jar 清单 size/mtime/path）}
 #      R5-10（SA-5.10）：plugins/ + 锚点文件 -p 保留 mtime → verify_round (c) 类数据文件
 #      证据（LuckPerms H2 / Chunky config.yml）跨轮复核可进行；非 jar 负载 >50MB 退化清单+前 10 文件
+#      R6-13（SA-6.13）：plugins/ 归档抽为 archive_plugins_slot <rdir>，早停路径（neg_trip / Done 期 crash /
+#      no-done / BASE-VERSION 不符 / 探测期 crash / HARNESS-WIPEOUT）在 continue/exit 前同款归档
 #   8.5 【R4-12 NSME 报告门禁】归档后 nsme_report_slot：scripts/nsme_report.py 对本轮
 #      nexus-loader.log 出 results/round_N/nsme_report.json（[NSME-RESOLVE] 统计）；
 #      无匹配行 exit 0 继续；--fail-on-unresolved 暂不启用（先观察分布，Round 5+ 定点清除）；
@@ -160,6 +162,9 @@ neg_trip() {  # neg_trip "<原因>"
   { [ -d "${RDIR:-}" ] && cp logs/round_${RND:-X}_run.out "$RDIR/run.out" 2>/dev/null; } || true
   pkill -9 -f "server.jar" 2>/dev/null || true
   pkill -f "gateway-run" 2>/dev/null || true
+  # R6-13（SA-6.13）：早停轮同样归档 plugins/ 数据文件（负面门禁轮最需证据；进程已停。
+  # 函数定义在下方 R6-13 段，调用期已就位；RDIR 未设时函数自守卫 return 0）
+  archive_plugins_slot "${RDIR:-}"
   exit 1
 }
 
@@ -213,6 +218,52 @@ server_crash_fail() {  # server_crash_fail "<阶段>" "<命中行>"：该轮记 
     cp nexus-loader.log "$RDIR/nexus-loader.log" 2>/dev/null || true
     cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || true
   fi
+}
+
+# ---------------- R6-13（SA-6.13）：plugins/ 数据文件归档函数（SA-5.10 归档块抽出） ----------------
+# results/round_N/plugins/ + plugins_manifest.txt 的唯一实现；正常路径（第 8 步归档段）与
+# 早停路径（neg_trip / Done 期 crash / no-done / BASE-VERSION 不符 / 探测期 crash /
+# HARNESS-WIPEOUT）共用——早停轮恰是最需要 Bukkit 插件数据文件证据的轮（SA-5.10 REQUEST #3）。
+# 块体自 SA-5.10 原样抽出（行为逐字保持，仅 RDIR → 参数）：verify_round (c) 类行为证据
+# （LuckPerms luckperms-h2-v2.mv.db / Chunky config.yml 等运行期写出）要求 <rdir>/plugins/
+# 在场（verify_round.py 轮模式候选根 rdir/plugins → rdir/server/plugins）。源 = server/plugins/
+# （服务端 CWD=server/；相对 ROOT——主控 cd "$ROOT" 后主 shell 不切换 cwd）。仅归档非 .jar
+# 文件：.jar 为依赖下载非数据文件（DATA_EXTS_EXCLUDED）；-p 保留 mtime 供锚点比较。非 jar
+# 负载 >50MB → 退化为 plugins_manifest.txt 清单 + 前 10 个文件（磁盘保护，16 轮预算）。
+# 清单任何路径都写。
+# 仅新增守卫（既有路径下均为 no-op）：空 <rdir> / 源目录缺失 → return 0；复制前清掉旧
+# <rdir>/plugins（轮末 neg_trip 在正常归档之后再次调用 → 重复调用不产生 plugins/plugins 嵌套）。
+# 全部 || true，恒 return 0（不碰退出码面、不写 failures.txt）。
+# 调用约定：服务端进程已停（pkill 之后）再调用，避免拷贝写入中的数据文件。
+# 早停轮提示：rdir 内若无启动锚点文件（server.properties/eula.txt 的 -p 副本仅正常路径第 8 步
+# 归档），verify_round (c) 的 mtime 过滤退化为不过滤（verify_round.py _data_evidence：
+# anchor is None → 不比较）；server/plugins/ 跨轮不重置（SA-5.10 REQUEST #4），复核早停轮
+# plugins/ 时以本轮 run.out 时间为准，旧轮残留文件可能在场。
+archive_plugins_slot() {  # archive_plugins_slot <rdir>；恒 return 0
+  local __rdir="${1:-}" __src="server/plugins" __bytes=0
+  [ -n "$__rdir" ] || return 0
+  [ -d "$__src" ] || return 0
+  mkdir -p "$__rdir" 2>/dev/null || true
+  __bytes=$(find "$__src" -type f ! -name '*.jar' -printf '%s\n' 2>/dev/null \
+      | awk '{s+=$1} END{print s+0}')
+  { echo "# plugins non-jar manifest: bytes=$__bytes source=$__src (size<TAB>mtime_epoch<TAB>path; R5-10)"
+    find "$__src" -type f ! -name '*.jar' -printf '%s\t%T@\t%P\n' 2>/dev/null | sort -t "$(printf '\t')" -k3,3
+  } > "$__rdir/plugins_manifest.txt"
+  if [ "$__bytes" -le 52428800 ]; then
+    rm -rf "$__rdir/plugins" 2>/dev/null || true
+    cp -rp "$__src" "$__rdir/plugins" 2>/dev/null || true
+    find "$__rdir/plugins" -type f -name '*.jar' -delete 2>/dev/null || true
+  else
+    echo "   WARN: plugins non-jar payload ${__bytes}B > 50MB — archived manifest + first 10 files only (R5-10)" | tee -a results/master_v8.log
+    rm -rf "$__rdir/plugins" 2>/dev/null || true
+    find "$__src" -type f ! -name '*.jar' 2>/dev/null | LC_ALL=C sort | head -10 \
+      | while IFS= read -r f; do
+          rel="${f#"$__src"/}"
+          mkdir -p "$__rdir/plugins/$(dirname "$rel")"
+          cp -p "$f" "$__rdir/plugins/$rel" 2>/dev/null || true
+        done || true
+  fi
+  return 0
 }
 
 # ---------------- V9.7 真实客户端 GUI 验证（SA-2.4：每轮一次，非每宿主） ----------------
@@ -398,6 +449,7 @@ EOF
     server_crash_fail "Done wait" "$CRASH_HIT"
     tail -30 logs/round_${RND}_run.out | tee -a results/master_v8.log
     pkill -9 -f "server.jar" 2>/dev/null || true
+    archive_plugins_slot "$RDIR"  # R6-13：早停轮归档 plugins/（进程已停）
     continue
   fi
   if [ "$DONE" != "1" ]; then
@@ -406,6 +458,7 @@ EOF
     pkill -9 -f "server.jar" 2>/dev/null || true
     echo "$RND no-done host=$HOST" >> results/failures.txt
     cp logs/round_${RND}_run.out "$RDIR/run.out" 2>/dev/null || true
+    archive_plugins_slot "$RDIR"  # R6-13：早停轮归档 plugins/（进程已停；Bukkit 插件在 Done 前已 enable）
     continue
   fi
   echo "   server Done after ~$((i*2))s"
@@ -421,6 +474,7 @@ EOF
     grep -hF "$LIT_BASE_VERSION_EVIDENCE" logs/round_${RND}_run.out 2>/dev/null | head -12 | tee -a results/master_v8.log
     echo "$RND base-version-mismatch detected=${BV:-absent} host=$HOST" >> results/failures.txt
     pkill -9 -f "server.jar" 2>/dev/null || true
+    archive_plugins_slot "$RDIR"  # R6-13：早停轮归档 plugins/（Done 已达，插件数据已写出；进程已停）
     continue
   fi
   echo "   BASE-VERSION: $BV == host $HOST (PASS)"
@@ -504,6 +558,7 @@ EOF
   if [ -n "$CRASH_HIT" ]; then
     server_crash_fail "probes wait" "$CRASH_HIT"
     pkill -9 -f "server.jar" 2>/dev/null || true
+    archive_plugins_slot "$RDIR"  # R6-13：早停轮归档 plugins/（进程已停）
     continue
   fi
 
@@ -527,6 +582,7 @@ EOF
     cp logs/round_${RND}_run.out "$RDIR/run.out" 2>/dev/null || true
     cp nexus-loader.log "$RDIR/nexus-loader.log" 2>/dev/null || true
     cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || true
+    archive_plugins_slot "$RDIR"  # R6-13：早停轮归档 plugins/（continue 与 exit 6 两路均覆盖）
     echo "$RND harness-wipeout host=$HOST premain_failed=$PREMAIN_HIT" >> results/failures.txt
     if [ "$LAST_WIPEOUT_ROUND" -eq $(( ROUND - 1 )) ]; then
       echo "FATAL: HARNESS-WIPEOUT 2 consecutive rounds ($(( ROUND - 1 )) + $RND) — master aborted（R6-13 自灭形态；放行则剩余轮次 ~20min/轮 白烧）" | tee -a results/master_v8.log
@@ -692,34 +748,10 @@ except Exception:
   cp -p server/eula.txt "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
 
-  # R5-10（SA-5.10 / SA-4.9 REQUEST #3）：plugins/<id>/ 数据文件归档——verify_round (c) 类
-  # 行为证据（LuckPerms luckperms-h2-v2.mv.db / Chunky config.yml 等运行期写出）要求
-  # <rdir>/plugins/ 在场（verify_round.py 轮模式候选根 rdir/plugins → rdir/server/plugins）。
-  # 旧归档缺此目录 → server_root=None → Bukkit 插件 (c) 恒缺，Chunky/LuckPerms 每轮
-  # [NO-BEHAVIOR] 降级 LOADED。源 = server/plugins/（服务端 CWD=server/）。
-  # 仅归档非 .jar 文件：.jar 为依赖下载非数据文件（DATA_EXTS_EXCLUDED），实测 24MB jar vs
-  # ~4.5MB 数据/轮；-p 保留 mtime 供锚点比较。非 jar 负载 >50MB → 退化为
-  # plugins_manifest.txt 清单 + 前 10 个文件（磁盘保护，16 轮预算）。清单任何路径都写。
-  PLG_SRC="server/plugins"
-  if [ -d "$PLG_SRC" ]; then
-    PLG_BYTES=$(find "$PLG_SRC" -type f ! -name '*.jar' -printf '%s\n' 2>/dev/null \
-        | awk '{s+=$1} END{print s+0}')
-    { echo "# plugins non-jar manifest: bytes=$PLG_BYTES source=$PLG_SRC (size<TAB>mtime_epoch<TAB>path; R5-10)"
-      find "$PLG_SRC" -type f ! -name '*.jar' -printf '%s\t%T@\t%P\n' 2>/dev/null | sort -t "$(printf '\t')" -k3,3
-    } > "$RDIR/plugins_manifest.txt"
-    if [ "$PLG_BYTES" -le 52428800 ]; then
-      cp -rp "$PLG_SRC" "$RDIR/plugins" 2>/dev/null || true
-      find "$RDIR/plugins" -type f -name '*.jar' -delete 2>/dev/null || true
-    else
-      echo "   WARN: plugins non-jar payload ${PLG_BYTES}B > 50MB — archived manifest + first 10 files only (R5-10)" | tee -a results/master_v8.log
-      find "$PLG_SRC" -type f ! -name '*.jar' 2>/dev/null | LC_ALL=C sort | head -10 \
-        | while IFS= read -r f; do
-            rel="${f#"$PLG_SRC"/}"
-            mkdir -p "$RDIR/plugins/$(dirname "$rel")"
-            cp -p "$f" "$RDIR/plugins/$rel" 2>/dev/null || true
-          done || true
-    fi
-  fi
+  # R5-10（SA-5.10 / SA-4.9 REQUEST #3）：plugins/<id>/ 数据文件归档（非 jar，-p 保留 mtime；
+  # >50MB 退化清单 + 前 10 文件）——R6-13 抽为 archive_plugins_slot，实现与根因注释见函数定义处；
+  # 早停路径（no-done / crash / WIPEOUT / neg_trip 等）在 continue/exit 前同款调用。
+  archive_plugins_slot "$RDIR"
 
   # R4-12（SA-4.12）：NSME 报告门禁——归档后对本轮 nexus-loader.log 出 nsme_report.json
   # （--fail-on-unresolved 暂不启用，先观察分布）；计数进轮末 NSME-ROUND 行与 MASTER SUMMARY。

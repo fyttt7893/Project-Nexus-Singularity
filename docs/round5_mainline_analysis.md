@@ -1,4 +1,4 @@
-# V9.7 Round 5 主线分析引用（索引文档，SA-5.16 入档 2027-01-02）
+# V9.7 Round 5 主线分析引用（索引文档，SA-5.16 入档 2027-01-02；Round 6 SA-6.16 回填 §1 表状态与 §5 复测结果）
 
 > 性质：**纯文档**——本文件只做指针与口径索引，不含新数字；所有数字均标注出处
 > （`results/` 产物或 `CHANGELOG.md` v9.7 对应段）。未修改 `src/`、未 git 操作、未启动游戏。
@@ -15,11 +15,12 @@ FAILED 12，行为级 FUNCTIONAL 实为 0）能提升多少。
 | # | 文档 | 状态（入档时点） | 作用 |
 |---|---|---|---|
 | 1 | `results/analysis/round3_bothfail_taxonomy.md` | 在树（Round 3 / SA-3.1，27 KB） | **输入基线**：5 宿主 68 槽复核，36 个 BOTH_FAIL 槽六类根因（C1 依赖缺失 16 / C2 Forge 桩 API 缺员 12 / C4 跨版 SRG 漂移 6 / C3 桩类型形态 2 / C5 客户端 JarJar 未装配 4 / C6 = 0），30 槽属"源码已修、双端未复测"，仅 C4 的 6 槽真开放 |
-| 2 | `results/analysis/round5_loaded_uplift.md` | **生成中**（并行代理产出，入档时点树内不存在） | **输出分析**：Round 5 新 dist 复测的 LOADED→FUNCTIONAL 提升面（对照 §2 的收紧后口径） |
+| 2 | `results/analysis/round5_loaded_uplift.md` | **在树**（SA-5.12，19 KB，09:04Z；Round 6 回填） | **输出分析**：round_16 的 58 个 LOADED 槽逐槽核对三类运行期证据——(a) 命令已注册 Brigadier 但 RCON 未探针 / 负结果 **9**、(b) 有监听 / 注册回调但无真实触发 **20**、(c) 无可观测行为面 **29**；RCON 真实到达 executor 3 次全被判负（控制台权限恒 false / adventure 输出不入 RCON）；升级表 +1 / +5 / +9 |
 | 3 | `CHANGELOG.md` v9.7「Round 4 完成」段 | 在树（SA-5.16） | Round 4 逐子代理成果 + commit `7479027` 集成侧说明 |
 | 4 | `CHANGELOG.md` v9.7「FUNCTIONAL 判定收紧」段 | 在树（SA-5.16） | SA-4.9 行为级证据三选一规则（R4-9） |
 | 5 | `CHANGELOG.md` v9.7「混沌主线 16 轮完成（旧 dist 基线）」段 | 在树（SA-5.16） | 槽位基线 / REAL-CLIENT-GUI 15 轮 PASS / NSME 分布（调度口径与复算口径并列） |
-| 6 | `docs/real_client_gui_proof.md` §8.7 | 在树（SA-4.13） | 多版本真实客户端 GUI 实证（1.20.4 fdg + 1.21.1 复跑） |
+| 6 | `docs/real_client_gui_proof.md` §8.7 | 在树（SA-4.13；§8.7.1 1.20.4 证据 (A) 级由 SA-6.16 Round 6 升级） | 多版本真实客户端 GUI 实证（1.20.4 fdg 树内 `results/real_gui_1204/` + 1.21.1 四跑） |
+| 7 | `CHANGELOG.md` v9.7「Round 5 完成」+「dual_end 1.21.1 新 dist 复测」段 | 在树（SA-6.16） | SA-5.1..SA-5.16 逐条成果 + 09:32Z 新 dist 单宿主复测（DUAL_OK 7/14，与调度口径 9/14 并列存证） |
 
 ## 2. 比对口径（复测前后必须同一把尺）
 
@@ -52,7 +53,21 @@ FAILED 12，行为级 FUNCTIONAL 实为 0）能提升多少。
 
 ## 4. 诚实边界
 
-- 本文件入档时 Round 5 复测尚未执行，**不宣称任何提升**；提升面以
+- 本文件 Round 5 入档时复测尚未执行，**不宣称任何提升**；提升面以
   `results/analysis/round5_loaded_uplift.md` 落地后的数字为准。
 - `round3_bothfail_taxonomy.md` 的 dual_end 快照早于 Round 4 修复，其"30 槽源码已修、双端未复测"
   的判断是 Round 5 的待验证假设，不是结论。
+- **Round 6 补注**：`round5_loaded_uplift.md` 是对**旧 dist** round_16 的分析（不是新 dist 复测结果），
+  其 (a)/(b)/(c) 分类与升级表是 Round 5 修复（SA-5.4 控制台权限 / SA-5.10 plugins/ 归档）的输入；
+  新 dist 下的提升尚未在混沌跑中读出（见 §5）。
+
+## 5. Round 5 复测结果回填（Round 6，SA-6.16；全部取自树内产物，不启动游戏）
+
+| 复测面 | 结果 | 出处 |
+|---|---|---|
+| dual_end 1.21.1 新 dist（09:31–09:32Z，14 槽显式 modset） | **DUAL_OK 7 / CLIENT_FAIL 3 / CLIENT_ONLY 3 / BOTH_FAIL 1**（dualOkRate 0.5；旧 dist 07:33Z 为 6/3/2/1/2）；Mekanism SERVER_ONLY → DUAL_OK，EssentialsX CLIENT_FAIL → CLIENT_ONLY；真实失败队列 7 件 = FarmersDelight / IE / Jade / Botania / EssentialsX / GriefPrevention / Dynmap；宿主级 `HOST_CLIENT_FAILURES`（3 槽 per-slot `[NEG-GATE HIT: VerifyError]`），BASE-VERSION / realClientGui（PASS 477,177 B）/ guiProof / negativeGate / probeCompleteness 均 OK | `results/dual_end/dual_1.21.1.json` / `summary.json`；`CHANGELOG.md` v9.7 对应段 |
+| "DUAL_OK 9/14" 调度口径 | **树内未复现**：HEAD judge 对同一 stage 只读回放仍 7/14（round5b 过滤只改宿主级扫描，per-slot `neg_hit` 仍裸匹配）；两套并列存证，REQUEST R6-16-1 | `/tmp/sa6_16_rejudge` 回放（不改树）；commit `7a12db6` 说明 vs 其提交的 JSON |
+| 混沌 Top-3 NSME（SA-5.1 / SA-5.2） | 新 dist 服务端日志 `ModList.get()` / `DeferredHolder.create` / `ForgeConfigSpec$Builder.define(` NSME 均 0 条（旧 dist 每轮 14 个 unresolved 中占 8 个） | `results/dual_end/work/1.21.1/nexus-loader.log` |
+| §3 观察点逐槽 | GriefPrevention：`Server.getDefaultGameMode` NSME 消失（同舱 `BehaviorProbe … getDefaultGameMode()` ×3 真实调用留痕，SA-4.1 生效），新缺口 `FileConfiguration.isBoolean`；EssentialsX：PluginLogger VerifyError 消失（客户端 NEXUS_LOADED），服务端 onEnable NPE（根因被 handleCrash 掩盖）；Jade：服务端 NEXUS_LOADED，客户端 `BlockHitResult → HitResult` VerifyError；Botania：ICCE/NCDFE 误报 → 形态槽 VerifyError（SA-5.6 预告）；IE：`IModFileInfo.versionString()` NSME；Mekanism：SERVER_ONLY → DUAL_OK（残余 `ModContainer.getModInfo` / `RegistryBuilder.defaultKey` / `LevelTickEvent$Post` / `RegisterLayerDefinitions`）；Dynmap：解析面 RESOLVED，运行期 NSFE 仍在（desc 改写未接线） | `results/dual_end/work/1.21.1/nexus-report.json` + 客户端 harness diagnostic |
+| 轮 3 / 轮 4 宿主 FATAL、混沌 FUNCTIONAL / LOADED / FAILED 基线、`NSME-ROUND` 行 | **尚未以新 dist 重跑**（dual_end 不产出 RCON / plugins 归档 / NSME-ROUND），SA-5.4 / SA-5.10 / SA-4.12 的效果待下一次混沌跑 | `results/master_v8.log` 仍为 07:40–08:24Z 旧 dist 跑 |
+| 1.20.4 真实客户端 GUI | 树内 PASS（`results/real_gui_1204/`，524,651 B），但 `summary.json` 1.20.4 行仍为 04:55Z 旧值（R4-3 开放） | `docs/real_client_gui_proof.md` §8.7.1 / §8.7.2 |

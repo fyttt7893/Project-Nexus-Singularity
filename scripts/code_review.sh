@@ -499,6 +499,13 @@ FAIL_REVIEWED = {
     # V9.7 R4：NsmeBridgeConsumption——R3-15 已复核 E2 改写器（generateShadow 输入 =
     # 内核 jar 自身桩字节 readStub，输出经 bay.defineGenerated 仅注入舱内）；新增 MC
     # 点名字面为 Class.forName 桩域反射目标（DataComponentType$Builder），非字节改写目标
+    # V9.7 R6：TranslationEngine——R2-15/R3-15 已复核 E2 改写器；R6 新增 MC 点名字面为
+    # 值转换桥的反射查找键（BuiltInRegistries.SOUND_EVENT 等），非字节改写目标
+    'src/nexus/translate/TranslationEngine.java': (
+        'R2-15+R3-15+R6', 'W1-OK 改写面复核',
+        'E2 改写器：rewriteCalls/remapNamespace 改写对象 = 舱内 mod 字节；MC 点名字面'
+        '为 ArmorMaterial 值转换桥的反射查找键（BuiltInRegistries），非改写目标',
+        (EVID_MC,)),
     'src/nexus/translate/nsme/NsmeBridgeConsumption.java': (
         'R3-15+R4', 'W1-OK 改写面复核',
         'E2 改写器：ClassReader 仅读内核桩字节/舱内 mod 字节，ClassWriter 产物经 '

@@ -167,8 +167,10 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    截图 528,701 B（`/tmp/fdg_check.png`，MD5 `56febe1f…`，树外）经 VLM 实判为标题界面，"Nexus Loader"
    按钮左上角、版本串 "Minecraft 1.20.4"，按钮像素几何与 1.21.1 逐像素同构；结构化判定
    （`children 8 → 9`、`REAL-CLIENT-GUI: PASS`）按主代理口径，树内未落 1.20.4 的 `--work` 目录
-   （证据分级与 R4-1 落盘请求见 `docs/real_client_gui_proof.md` §8.7）。1.21.1 另三次复跑
-   （dual_end 主轨 469,358 B / 主代理 r1 479,410 B / r2 476,973 B）均 PASS，证明链可重复。
+   （证据分级与 R4-1 落盘请求见 `docs/real_client_gui_proof.md` §8.7）。**Round 5/6 更新（SA-5.13 落盘、SA-6.16 入档）**：
+   1.20.4 完整 `--work` 已在树内 `results/real_gui_1204/`（截图 524,651 B MD5 `7a2d4f4a…` + `real_client_gui.json` PASS
+   + `MD5SUMS`），证据分级升 (A)；1.21.1 另四次复跑（dual_end 主轨 07:33Z 469,358 B / 主代理 r1 479,410 B /
+   r2 476,973 B / 新 dist 复测 09:32Z 477,177 B）均 PASS，证明链可重复。
    **仍未实证：1.16.5 / 1.18.2 / 24w06a；按钮点击行为。**
 2. **v8 FAILED 家族未重跑**：v8 判定 FAILED_DIAGNOSED 388/1168（出处：
    `results_v8_0/master_v8_summary.json`）；v8 战报正文随沙箱回收失传，
@@ -181,20 +183,29 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 4. **v7 无战报存世**：唯一证据 `dist/nexus-loader-v7-reference.jar`（见
    `CHANGELOG.md` v7 节），不虚构其改动。
 5. **终态指标已回填但为在途快照**：见下节，槽位已由 `tools/verify_docs.py --fix` 复算回填
-   （v9.7 Round 5 快照，SA-5.16），并行子代理在途落码可能造成漂移，以集成时复算为准；
-   Round 4 复算时点的在途红项已在集成后归零，Round 5 在途红项（empty=3 / LITERAL_BODY=3 / 99.990%）
-   属并行落码中间态，文档只回填不改代码。
-6. **dual_end 1.21.1 宿主级非绿（2027-01-02 07:33Z，`results/dual_end/dual_1.21.1.json`）**：14 槽
-   DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2，BASE-VERSION 与
-   realClientGui 均 PASS、`negativeGate.tripped=false`，但 `hostVerdict=HOST_CLIENT_FAILURES`
-   （3 槽 `clientCrashed=true` + `negativeGateHit=[VerifyError]`）；`summary.json` 其余四宿主行
-   沿用 04:55Z 旧值（1.20.4 行未回填）。
+   （v9.7 Round 6 快照，SA-6.16），并行子代理在途落码可能造成漂移，以集成时复算为准；
+   Round 4 / Round 5 在途红项均已在各自集成后归零（Round 6 入档时点只读复算：empty=0 / 100.000% / 六类全 0），
+   文档只回填不改代码。
+6. **dual_end 1.21.1 宿主级非绿（最新：2027-01-02 09:32Z 新 dist 复测，`results/dual_end/dual_1.21.1.json`；
+   07:33Z 旧 dist 同集为 DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2）**：14 槽
+   DUAL_OK 7 / CLIENT_FAIL 3 / CLIENT_ONLY 3 / BOTH_FAIL 1，BASE-VERSION / realClientGui（PASS 477,177 B）/ guiProof /
+   negativeGate / probeCompleteness 均 OK，但 `hostVerdict=HOST_CLIENT_FAILURES`（3 槽 `clientCrashed=true` +
+   `negativeGateHit=[VerifyError]`，per-slot 裸匹配未随 round5b 过滤同步）；调度口径 "DUAL_OK 9/14" 未能由树内
+   复现（HEAD judge 只读回放仍 7/14，两套并列存证）；`summary.json` 其余四宿主行沿用 04:55Z 旧值（1.20.4 行与
+   `results/real_gui_1204/` 树内 PASS 不一致，R4-3 开放）。DUAL_OK 为加载级联合判定，未经 verify_round 行为级收紧。
 7. **混沌主线 16 轮基线为旧 dist 口径（2027-01-02 07:40–08:24Z；`CHANGELOG.md` v9.7 混沌段）**：轮 5–16 每轮
    FUNCTIONAL 3 / LOADED 58 / FAILED 12 / TOTAL 73，`BEHAVIOR-EVIDENCE rcon=0 / event=0 / data=0`、DOWNGRADED 9——
    且 FUNCTIONAL 3 全部是 SANDBOXED（drop-in 通过态），**行为级 FUNCTIONAL 实为 0**；REAL-CLIENT-GUI 15/15 轮 PASS
    （`results/master_v8/real_gui_r{1,2,3,5..16}/`）；轮 3（1.16.5）`rcon-session-failed` 与轮 4（1.18.2）`no-done`
-   两处宿主 FATAL 未解。Round 4 修复（commit `7479027`）均未经新 dist 复测，提升面待 Round 5
-   （`docs/round5_mainline_analysis.md` 索引；NSME 分布调度口径 84 与树内复算 146 两套数字待对账）。
+   两处宿主 FATAL 未解。Round 4 修复（commit `7479027`）与 Round 5 修复（commit `4619aa7`）至今仅经 dual_end 1.21.1
+   单宿主新 dist 复测（见第 6 条），混沌 16 轮新 dist 复跑尚未执行；提升面分析 `results/analysis/round5_loaded_uplift.md`
+   已在树（SA-5.12）；NSME 分布调度口径 84 与树内复算 146 两套数字仍待对账。
+8. **Round 5 修复在真实轮次中的边界（2027-01-02 09:32Z dual_end 日志实查）**：SA-5.1/5.2 的混沌 Top-3 NSME
+   （`ModList.get()` / `DeferredHolder.create` / `ForgeConfigSpec$Builder.define`）在新 dist 服务端日志中均为 0 条；
+   SA-5.6 `[INTERFACE_KIND_CHANGE]` 主动面与 ICCE 兑底面各在 Botania / IE 上真实命中，但 Botania 服务端仍停在
+   `BotaniaAPI.<clinit> putstatic` 形态槽 VerifyError（值转换桥未落）；SA-5.3 种子门控仅在服务端舱生效（客户端 harness
+   的 FarmersDelight 仍 defineList NSME）；SA-5.5 解析面 `dfy.q` 已 RESOLVED 但翻译期 desc 改写未接线，Dynmap 运行期
+   NSFE 仍在。上述均为 Round 6+ 的具体缺口，逐字诊断见 `CHANGELOG.md` v9.7「dual_end 1.21.1 新 dist 复测」段 ③。
 
 ## §7 语料与证据目录清单（corpus）
 
@@ -204,7 +215,7 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 | `src/` | 源码树（手写内核 + 生成域 net/minecraft、org/bukkit、net/minecraftforge、net/neoforged、org/quiltmc、me/ichun、cpw/mods、com/mojang 等） |
 | `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py、xwd2png.py（v9.7 XWD→PNG）等） |
 | `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）等） |
-| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md、Round 5 主线分析索引 round5_mainline_analysis.md）与继承链产物（inheritance/） |
+| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md（§8.7.1 1.20.4 证据 (A) 级）、Round 5 主线分析索引 round5_mainline_analysis.md）与继承链产物（inheritance/） |
 | `real_client/` | 真实 Mojang 客户端资产（1.21.1 + 1.20.4 client jar + libraries + natives + assets 索引 17/12；v9.7 证明链输入） |
 | `dist/` | 构建制品与 maven/lib/fixtures 布局 |
 | `verifier-src/` | nexus-verifier 轮次验收 mod 源码 |
@@ -230,23 +241,24 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **v9.7 Round 5 快照**（2027-01-02 09:00–09:03Z，SA-5.16 文档同步 `verify_docs.py --fix` 复算回填，具体值以表内
-> 锚点为准，并行落码仍在进行、以最后一次 `--fix` 回填为准）：09:00Z `updated 13 metrics, missing=0`（Round 4 集成后
-> 首次复算：31152→31221 / 3966→3988），09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（并行落码漂移
-> 31221→31229→31306 / 3988→3990→4060）。相对 Round 4 快照（07:58Z，31152 / 1585 / 25601 / 3966 / 100.000 / 0 / 7823）：
-> methods.total +154、手写 +94、文件 +1（按 09:03Z 值）；
-> **Round 4 在途红项已在集成后归零**（commit `7479027`，09:00Z 前只读复算六类全 0 / empty=0 / 100.000%），
-> **但 Round 5 并行子代理在途落码带来新的在途红项**：`bodies.empty=3`、覆盖率 99.990%、`LITERAL_BODY=3`
-> （`src/nexus/bukkit/BukkitKernel.java` `OpConsoleSender.isOp/hasPermission`，RCON 行为证据相关落码中间态；
-> 其余五类为 0）——属并行落码中间态（本代理只改文档，未触碰 src），文档只回填复算值不改代码；门禁
-> [1/8]/[3/8]/[7/8] 对应项在落码收尾前会 FAIL，需文件属主在 Round 5 收尾时归零。后续漂移由 verify_docs 如实报 missing。
+> **v9.7 Round 6 快照**（2027-01-02 09:48Z，SA-6.16 文档同步 `verify_docs.py --fix` 复算回填，具体值以表内
+> 锚点为准，并行落码仍在进行、以最后一次 `--fix` 回填为准）：入档前只读基线 `checked=342 references, missing=6`
+> （Round 5 集成后漂移 31328→31335 / 25674→25681 / 7824→7825），`--fix` 后 `updated 13 metrics`。Round 5 快照历史
+> （SA-5.16，09:00–09:03Z）：09:00Z `updated 13 metrics, missing=0`（Round 4 集成后首次复算：31152→31221 / 3966→3988），
+> 09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（31221→31229→31306 / 3988→3990→4060），Round 5 集成时表内值
+> 31328 / 1585 / 25674 / 4069 / 100.000 / 0 / 7824。相对 Round 4 快照（07:58Z，31152 / 1585 / 25601 / 3966 / 100.000 / 0 / 7823）
+> 的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）与 Round 6 并行落码。
+> **红项状态**：Round 4 与 Round 5 在途红项均已在各自集成后归零（09:40Z 只读复算六类全 0 / empty=0 / 100.000%）；
+> **Round 6 并行落码在途新增 1 处**——`bodies.empty=1` / `EMPTY_BODY=1` / 覆盖率 99.997%（`src/nexus/bukkit/BukkitKernel.java`
+> `SwallowedCauseCapture.flush`，`tools/ast_report.json` 实查；其余五类为 0）——属并行落码中间态（本代理只改文档，未触碰 src），
+> 文档只回填复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项在落码收尾前会 FAIL，需文件属主在 Round 6 收尾时归零。后续漂移由 verify_docs 如实报 missing。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 31328 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31495 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25674 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4069 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25716 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4194 | `tools/coverage_checker.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
 | AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7824 | `tools/ast_analyzer.py` |

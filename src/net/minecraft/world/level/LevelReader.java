@@ -6,18 +6,26 @@
 //   not assignable to 'net/minecraft/world/level/LevelReader'"; and real mod bytecode does invokeinterface on
 //   LevelReader (real MC = interface), which a class stub would turn into ICCE.
 //   Real mojmap (javap of data/mappings obf names against real_client/{1.20.4,1.21.1} client jars, identical in both):
-//     interface LevelReader extends BlockAndTintGetter, CollisionGetter, SignalGetter, BiomeManager.NoopBiomeManager
+//     interface LevelReader extends BlockAndTintGetter, CollisionGetter, SignalGetter, BiomeManager.NoiseBiomeSource
 //     (BlockGetter extends LevelHeightAccessor)
-//   Stub tree deviation (kept minimal, see REQUESTS #3): SignalGetter / EntityGetter stubs are generated as *classes*
-//   and BiomeManager$NoopBiomeManager is absent -> cannot be extended here; LevelHeightAccessor added instead so the
-//   existing getMinBuildHeight()/getHeight() members keep their real declaring type. All 22 members below are kept
-//   verbatim as `default` methods (BehaviorProbe bodies unchanged). SRG alias note: m_46819_'s parameter type in
-//   this stub is chunk.ChunkStatus (not chunk.status.ChunkStatus as in getChunk) —— pre-existing, left untouched.
+//   SA-4.2 stub-tree deviation (see REQUESTS #3): SignalGetter / EntityGetter stubs were generated as *classes* and
+//   BiomeManager$NoiseBiomeSource was absent (SA-4.2 misread it as "NoopBiomeManager"; that type does not exist in any
+//   mapping) -> could not be extended at the time; LevelHeightAccessor added instead so the existing
+//   getMinBuildHeight()/getHeight() members keep their real declaring type.
+//   All 22 members below are kept verbatim as `default` methods (BehaviorProbe bodies unchanged). SRG alias note:
+//   m_46819_'s parameter type in this stub is chunk.ChunkStatus (not chunk.status.ChunkStatus as in getChunk) —— pre-
+//   existing, left untouched.
+// SA-6.9 (Round 6) EDGE WIRING (SA-5.8 REQUESTS #1 follow-up): + extends SignalGetter, BiomeManager.NoiseBiomeSource.
+//   SA-5.8 turned SignalGetter into an all-default interface and added BiomeManager.NoiseBiomeSource (all-default), so
+//   the two missing real super-interfaces can now be wired. SignalGetter extends BlockGetter, which LevelReader already
+//   inherits via BlockAndTintGetter/CollisionGetter -> no unrelated-defaults conflict. Level (implements LevelReader)
+//   becomes assignable to SignalGetter / NoiseBiomeSource, so mods doing invokeinterface on them against a Level no
+//   longer hit VerifyError (not assignable) / ICCE. Members untouched.
 package net.minecraft.world.level;
 
 import nexus.runtime.BehaviorProbe;
 
-public interface LevelReader extends net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.CollisionGetter, net.minecraft.world.level.LevelHeightAccessor {
+public interface LevelReader extends net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.CollisionGetter, net.minecraft.world.level.LevelHeightAccessor, net.minecraft.world.level.SignalGetter, net.minecraft.world.level.biome.BiomeManager.NoiseBiomeSource {
 
     public default net.minecraft.world.level.chunk.ChunkAccess getChunk(int p0, int p1, net.minecraft.world.level.chunk.status.ChunkStatus p2) {
         BehaviorProbe.record("net.minecraft.world.level.LevelReader.getChunk", "getChunk(int,int,net.minecraft.world.level.chunk.status.ChunkStatus)");

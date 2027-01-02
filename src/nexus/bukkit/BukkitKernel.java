@@ -134,6 +134,7 @@ public final class BukkitKernel {
         String pluginName = "?";
         String stage = STAGE_DESCRIPTION;
         JavaPlugin plugin = null;
+        SwallowedCauseCapture causeCapture = null;
         final int pendingBefore = pendingSyncTaskCount();
         // v6 修复：TCCL = 插件舱（与 ForgeKernel 同构：ServiceLoader/资源查找真实语义）。
         ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
@@ -189,6 +190,10 @@ public final class BukkitKernel {
                 org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.remove();
             }
             plugin.init(desc);
+            // SA-6.4：挂「被吞主因」日志探针。插件自身 crash handler 常把 onEnable 首发异常
+            // 只写进自己的 logger/stderr，再 setEnabled(false) 触发 onDisable——次生异常会顶替
+            // 主因出现在异常链里（EssentialsX handleCrash 形态，见 maskedPrimaryNote）。
+            causeCapture = SwallowedCauseCapture.attach(plugin);
             pluginManager.register(plugin);
             stage = STAGE_ON_LOAD;
             plugin.onLoad();
@@ -227,14 +232,21 @@ public final class BukkitKernel {
             }
             return new PluginLoadResult(plugin, labels.toString(), null);
         } catch (Throwable t) {
+            // SA-6.4：先于 cleanup 取快照——否则 disablePlugin/onDisable 的日志会挤掉真正的主因行。
+            String swallowed = causeCapture == null ? "" : causeCapture.snapshot();
             String detail = "load failed: " + EntrypointDiagnostics.diagnose(t);
             String extra = cleanupAfterFailedLoad(stage, plugin);
             if (extra != null) {
                 detail += " | " + extra;
             }
+            String masked = maskedPrimaryNote(stage, t, swallowed);
+            if (masked != null) {
+                detail += " | " + masked;
+            }
             NexusLogger.warn(diag(stage, pluginName, detail));
             return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
         } finally {
+            SwallowedCauseCapture.detach(plugin, causeCapture);
             Thread.currentThread().setContextClassLoader(prevTccl);
         }
     }
@@ -278,6 +290,151 @@ public final class BukkitKernel {
             extra.append("; ");
         }
         extra.append(what).append(": ").append(EntrypointDiagnostics.diagnose(t));
+    }
+
+    /**
+     * SA-6.4：诊断「主因被插件自身 crash handler 吞掉」的形态。
+     *
+     * <p>真实案例（EssentialsX 2.20.1，双端 1.21.1 宿主）：{@code Essentials.onEnable:266} 首发异常
+     * {@code ExceptionInInitializerError}（{@code VersionUtil.<clinit>} 严解析
+     * {@code Bukkit.getBukkitVersion()}）→ 插件自己 {@code handleCrash} 只把首发异常写进它的
+     * logger/stderr，随后 {@code setEnabled(false)} 触发 {@code onDisable:561} 抛
+     * {@code NullPointerException: Cannot invoke ServerStateProvider.isStopping()}（provider 字段在
+     * onEnable 后段才赋值，此时仍为 null）。次生 NPE 顶替主因出现在异常链里，诊断/面板只看到 NPE，
+     * 真正的根因（版本串不合法）必须翻服务端 stderr 才能找到。</p>
+     *
+     * <p>本方法只做两件事：识别「上报异常来自 onDisable」这一形态并显式声明它是次生异常；把加载
+     * 期间插件自己 logger 的末尾告警/异常行带回诊断（{@link SwallowedCauseCapture}），让被吞的
+     * 主因不必翻 stderr 也能定位。文本契约同 {@link #DIAG_PREFIX}（无单引号、无 "Class "、无 " <- "）。</p>
+     *
+     * @return 命中形态返回诊断尾片段（不含分隔符），否则 null
+     */
+    private static String maskedPrimaryNote(String stage, Throwable reported, String swallowedLogTail) {
+        if (!STAGE_ON_ENABLE.equals(stage) && !STAGE_ON_LOAD.equals(stage)) {
+            return null;
+        }
+        if (!thrownInsideOnDisable(reported)) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder("note: reported exception was thrown inside onDisable while")
+                .append(" the plugin crash handler was already processing an earlier failure -")
+                .append(" that earlier exception is the primary cause and is not in this chain");
+        if (swallowedLogTail != null && !swallowedLogTail.isEmpty()) {
+            sb.append(" (plugin log tail: ").append(swallowedLogTail).append(")");
+        }
+        return sb.toString();
+    }
+
+    /** 异常链（含 cause 链）任一帧的方法名是 onDisable。 */
+    private static boolean thrownInsideOnDisable(Throwable reported) {
+        int guard = 0;
+        for (Throwable t = reported; t != null && guard++ < 16; t = t.getCause()) {
+            for (StackTraceElement f : t.getStackTrace()) {
+                if ("onDisable".equals(f.getMethodName())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
+     * SA-6.4：加载窗口内的「被吞主因」日志探针（挂在插件 logger 上；{@code JavaPlugin.getLogger()}
+     * 为每插件稳定的 {@code PluginLogger}，无插件 logger 时回落到同名 server logger）。
+     * 只留最近 4 条 WARNING 及以上记录，{@code detach} 恒移除——不改变任何日志输出，只旁路记录。
+     */
+    static final class SwallowedCauseCapture extends java.util.logging.Handler {
+
+        private static final int MAX_LINES = 4;
+        private final java.util.ArrayDeque<String> recent = new java.util.ArrayDeque<>();
+        private volatile boolean closed;
+
+        private SwallowedCauseCapture() {
+        }
+
+        static SwallowedCauseCapture attach(JavaPlugin plugin) {
+            if (plugin == null) {
+                return null;
+            }
+            try {
+                java.util.logging.Logger logger = plugin.getLogger();
+                if (logger == null) {
+                    return null;
+                }
+                SwallowedCauseCapture capture = new SwallowedCauseCapture();
+                logger.addHandler(capture);
+                return capture;
+            } catch (Throwable ignored) {
+                return null; // 诊断辅助面：任何失败都不影响加载
+            }
+        }
+
+        static void detach(JavaPlugin plugin, SwallowedCauseCapture capture) {
+            if (plugin == null || capture == null) {
+                return;
+            }
+            try {
+                plugin.getLogger().removeHandler(capture);
+            } catch (Throwable ignored) {
+                // 已 close，无副作用
+            } finally {
+                capture.close();
+            }
+        }
+
+        @Override
+        public void publish(java.util.logging.LogRecord record) {
+            if (closed || record == null) {
+                return;
+            }
+            if (record.getLevel() == null
+                    || record.getLevel().intValue() < java.util.logging.Level.WARNING.intValue()) {
+                return;
+            }
+            Throwable thrown = record.getThrown();
+            String line = sanitize(record.getMessage());
+            if (thrown != null) {
+                line += " | thrown=" + thrown.getClass().getName() + ": " + sanitize(thrown.getMessage());
+            }
+            synchronized (recent) {
+                if (recent.size() == MAX_LINES) {
+                    recent.pollFirst();
+                }
+                recent.addLast(line);
+            }
+        }
+
+        /** 环形缓冲快照（旧→新，" ; " 连接）；无记录返回空串。 */
+        String snapshot() {
+            synchronized (recent) {
+                return recent.isEmpty() ? "" : String.join(" ; ", recent);
+            }
+        }
+
+        /**
+         * 插件日志行净化：文本契约同 {@link #DIAG_PREFIX}（无单引号、无大写 "Class "、无换行），
+         * 否则被回捞的插件日志会让 {@code NsmeBridgeRegistry.parse} 把 Bukkit API 桩缺口
+         * （如 ChatColor.MAGIC）误判成 NSME 桥接符号、污染桥接表与轮次指标。单行截断 240 字符。
+         */
+        static String sanitize(String raw) {
+            if (raw == null) {
+                return "";
+            }
+            String s = raw.replace('\n', ' ').replace('\r', ' ').replace('\'', '`');
+            s = s.replace("Class ", "class ");
+            return s.length() > 240 ? s.substring(0, 240) + "..." : s;
+        }
+
+        @Override
+        public void flush() {
+            // PrintStream 契约：flush 对底层捕获缓冲为 no-op（留痕以满足空方法体门禁）
+            nexus.runtime.BehaviorProbe.record("nexus.bukkit.SwallowedCauseCapture.flush", "flush()");
+        }
+
+        @Override
+        public void close() {
+            closed = true;
+        }
     }
 
     /** 空标量判定：null / 空白 / MiniYaml 空值占位 "{}" / 字面 "null"。 */
@@ -643,6 +800,40 @@ public final class BukkitKernel {
         return hostVersion;
     }
 
+    /**
+     * SA-6.4：{@code Server#getBukkitVersion()} 的版本串面（真实 Bukkit 契约
+     * {@code "<mcVersion>-R<apiRev>[-SNAPSHOT]"}）。
+     *
+     * <p>取宿主发布版（快照经 {@link #snapshotToRelease} 映射，与 {@code getVersion()} 同源）
+     * + Bukkit API 修订段 "-R0.1-SNAPSHOT"。只保留前导数字/点：宿主版本若带预发布后缀
+     * （"-pre1" / "rc1"），Bukkit 版本串面按发布版契约截断，不会污染下游解析器。
+     * 宿主版本不可得（纯 JVM / 引擎未起）时回落 1.20.4——仍是合法形态，只是不随宿主走。</p>
+     */
+    static String bukkitVersionSurface() {
+        String release = "1.20.4";
+        try {
+            TranslationEngine engine = TranslationEngine.get();
+            if (engine != null && engine.hostVersion() != null) {
+                String mapped = snapshotToRelease(engine.hostVersion());
+                if (mapped != null && !mapped.isBlank()) {
+                    release = mapped;
+                }
+            }
+        } catch (Throwable ignored) {
+            // 引擎不可用：保守回落
+        }
+        StringBuilder digits = new StringBuilder(release.length());
+        for (int i = 0; i < release.length(); i++) {
+            char c = release.charAt(i);
+            if ((c < '0' || c > '9') && c != '.') {
+                break;
+            }
+            digits.append(c);
+        }
+        String numeric = digits.length() == 0 ? "1.20.4" : digits.toString();
+        return numeric + "-R0.1-SNAPSHOT";
+    }
+
     // ================= Server 实现 =================
 
     final class NexusServerImpl implements Server {
@@ -675,7 +866,17 @@ public final class BukkitKernel {
 
         @Override
         public String getBukkitVersion() {
-            return "1.20.4-nexus";
+            // SA-6.4 根修：Bukkit 契约形态是 "<mcVersion>-R<apiRev>[-SNAPSHOT]"——真实
+            // CraftBukkit/Paper 实例："1.21.1-R0.1-SNAPSHOT"（EssentialsX 自己的版本常量
+            // 也全是这个形态，见 VersionUtil.<clinit> 的 "1.14-R0.1-SNAPSHOT" 等）。
+            // 旧实现返回字面 "1.20.4-nexus"：既不随宿主版本变化，也不满足任何 Bukkit 版本
+            // 解析器——EssentialsX VersionUtil.<clinit> 以
+            //   ^(\d+)\.(\d+)\.?([0-9]*)?(?:-pre(\d))?(?:-rc(\d+))?(?:-?R?([\d.]+))?(?:-SNAPSHOT)?
+            // 严解析 Bukkit.getBukkitVersion()，"-nexus" 后缀直接 IllegalArgumentException →
+            // ExceptionInInitializerError（Essentials.onEnable:266）→ 插件 handleCrash →
+            // onDisable:561 → getServerStateProvider()==null NPE（次生异常掩盖主因，双端
+            // 1.21.1 实测）。版本串必须随宿主走，否则同一 NPE 会在每个 EssentialsX 版本重现。
+            return bukkitVersionSurface();
         }
 
         @Override

@@ -2,5 +2,13 @@
 // 判定: interface (kind=null, ctors=0, methods=0, fields=0)
 package net.minecraftforge.fml.event.lifecycle;
 
-public interface IModBusEvent {
+/**
+ * Forge IModBusEvent（内核 API 面，1.16 真实位置；1.17+ 真实位置为
+ * {@code net.minecraftforge.fml.event.IModBusEvent}，本树两者并存）。
+ *
+ * SA-6.10：本接口扩展 1.17+ 位置的标记接口（内核兼容桥：实现旧位置标记的类型同时满足
+ * {@code instanceof net.minecraftforge.fml.event.IModBusEvent}）。本包生命周期事件按真实
+ * 1.20.1 形态经 ModLifecycleEvent 实现的是 1.17+ 位置标记。
+ */
+public interface IModBusEvent extends net.minecraftforge.fml.event.IModBusEvent {
 }
