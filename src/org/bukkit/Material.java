@@ -10,7 +10,7 @@ import nexus.runtime.BehaviorProbe;
  * PISTON_HEAD/LEVER/BELL/SMALL_AMETHYST_BUD 时抛 NoSuchFieldError——
  * 本文件以全量常量面根除该类失败。
  */
-public enum Material {
+public enum Material implements org.bukkit.Keyed {
     AIR,
     STONE,
     GRANITE,
@@ -2406,5 +2406,19 @@ public enum Material {
             consumer.accept(data);
         }
         return data;
+    }
+
+    /**
+     * 材质键（minecraft:<小写常量名>）。
+     * 沙箱语义：由常量名派生（真实 Bukkit 同形），插件（ItemsAdder/WorldEdit/CoreProtect）
+     * 以 {@code material.getKey()} 作配置键与 NBT 键——原生成面无此实现（Keyed 默认返 null）。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.Material.getKey", "getKey(): " + name());
+        // 常量名 → minecraft 键（与 vanilla 注册表键一致）
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
     }
 }

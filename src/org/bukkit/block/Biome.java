@@ -5,13 +5,107 @@ package org.bukkit.block;
 
 import nexus.runtime.BehaviorProbe;
 
+/**
+ * org.bukkit.block.Biome（生物群系枚举，1.20/1.21 面补全）。
+ *
+ * <p>R1-7 行为级补全：原枚举仅 BADLANDS/PLAINS 两个常量（生成面按池内引用截断），
+ * WorldGuard/Dynmap/EssentialsX 等引用 {@code Biome.FOREST}/{@code Biome.DESERT}
+ * 时 {@code getstatic} 直接 NoSuchFieldError；且未实现 {@code getKey()}（继承 Keyed
+ * 默认返 null）。本版补全真实群系常量 + 真实 NamespacedKey + 真实 toString。
+ *
+ * <p>沙箱语义：常量池与键均为编译期常量（minecraft:<小写常量名>），无宿主状态依赖。
+ */
 public enum Biome implements org.bukkit.Keyed {
+
+    // ==================== 原生成面常量（顺序保持，ordinal 兼容） ====================
+
     BADLANDS,
-    PLAINS;
+    PLAINS,
 
+    // ==================== R1-7 补齐：真实 Bukkit 群系常量（避免插件 NoSuchFieldError） ====================
 
+    BAMBOO_JUNGLE,
+    BASALT_DELTAS,
+    BEACH,
+    BIRCH_FOREST,
+    CHERRY_GROVE,
+    COLD_OCEAN,
+    CRIMSON_FOREST,
+    DARK_FOREST,
+    DEEP_COLD_OCEAN,
+    DEEP_DARK,
+    DEEP_FROZEN_OCEAN,
+    DEEP_LUKEWARM_OCEAN,
+    DEEP_OCEAN,
+    DESERT,
+    DRIPSTONE_CAVES,
+    END_BARRENS,
+    END_HIGHLANDS,
+    END_MIDLANDS,
+    ERODED_BADLANDS,
+    FLOWER_FOREST,
+    FOREST,
+    FROZEN_OCEAN,
+    FROZEN_PEAKS,
+    FROZEN_RIVER,
+    GROVE,
+    ICE_SPIKES,
+    JAGGED_PEAKS,
+    JUNGLE,
+    LUKEWARM_OCEAN,
+    LUSH_CAVES,
+    MANGROVE_SWAMP,
+    MEADOW,
+    MUSHROOM_FIELDS,
+    NETHER_WASTES,
+    OCEAN,
+    OLD_GROWTH_BIRCH_FOREST,
+    OLD_GROWTH_PINE_TAIGA,
+    OLD_GROWTH_SPRUCE_TAIGA,
+    PALE_GARDEN,
+    RIVER,
+    SAVANNA,
+    SAVANNA_PLATEAU,
+    SMALL_END_ISLANDS,
+    SNOWY_BEACH,
+    SNOWY_PLAINS,
+    SNOWY_SLOPES,
+    SNOWY_TAIGA,
+    SOUL_SAND_VALLEY,
+    SPARSE_JUNGLE,
+    STONY_PEAKS,
+    STONY_SHORE,
+    SUNFLOWER_PLAINS,
+    SWAMP,
+    TAIGA,
+    THE_END,
+    THE_VOID,
+    WARM_OCEAN,
+    WARPED_FOREST,
+    WINDSWEPT_FOREST,
+    WINDSWEPT_GRAVELLY_HILLS,
+    WINDSWEPT_HILLS,
+    WINDSWEPT_SAVANNA,
+    WOODED_BADLANDS;
+
+    /**
+     * 群系键（minecraft:<小写常量名>）。
+     * 沙箱语义：常量名派生（真实 Bukkit 同形）；插件以它做群系配置键/比较，不再返 null。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.block.Biome.getKey", "getKey(): " + name());
+        // 常量名 → minecraft 键（vanilla 群系 id 即小写常量名）
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    /** 群系名（真实 Bukkit 返回常量名）。 */
+    @Override
     public java.lang.String toString() {
-        BehaviorProbe.record("org.bukkit.block.Biome.toString", "toString()");
-        return null;
+        BehaviorProbe.record("org.bukkit.block.Biome.toString", "toString(): " + name());
+        // 真实语义：Biome#toString() = 常量名（原生成面返 null，插件日志/比较会 NPE）
+        return name();
     }
 }

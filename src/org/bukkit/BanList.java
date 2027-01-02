@@ -4,29 +4,92 @@ package org.bukkit;
 
 import nexus.runtime.BehaviorProbe;
 
+/**
+ * org.bukkit.BanList（封禁列表契约）。
+ *
+ * <p>R1-7 行为级补全：①补真实嵌套枚举 {@link Type}（1.13.4+ 面缺失会让插件
+ * {@code getstatic BanList$Type.NAME} 直接 CNCFE）；②{@code getBanEntries()} 由 null
+ * 改为空集合（EssentialsX/CoreProtect 遍历封禁表时直接 NPE）。
+ *
+ * <p>沙箱语义：接口默认实现为"空列表"（无封禁记录、isBanned 恒 false、addBan 返 null）；
+ * 有状态承载见 {@code Server#getBanList(Type)} 返回的实例（真实存储，add→isBanned 往返成立）。
+ */
 public interface BanList {
 
-    default org.bukkit.BanEntry addBan(java.lang.String p0, java.lang.String p1, java.util.Date p2, java.lang.String p3) {
-        BehaviorProbe.record("org.bukkit.BanList.addBan", "addBan(java.lang.String,java.lang.String,java.util.Date,java.lang.String)");
+    /** 封禁目标类型（真实 Bukkit 嵌套枚举，二进制名 org/bukkit/BanList$Type）。 */
+    enum Type {
+        /** 按玩家名封禁。 */
+        NAME,
+        /** 按 IP 封禁。 */
+        IP,
+        /** 按玩家档案封禁（1.13.4+）。 */
+        PROFILE
+    }
+
+    /**
+     * 添加封禁。
+     * 沙箱语义：默认实现不持有记录表，返 null（无状态）；有状态实现覆写为真实记录。
+     *
+     * @param p0 目标（玩家名/IP/档案名）
+     * @param p1 原因
+     * @param p2 到期时间（null = 永久）
+     * @param p3 来源
+     * @return 封禁条目或 null
+     */
+    default org.bukkit.BanEntry addBan(java.lang.String p0, java.lang.String p1,
+            java.util.Date p2, java.lang.String p3) {
+        BehaviorProbe.record("org.bukkit.BanList.addBan",
+                "addBan(java.lang.String,java.lang.String,java.util.Date,java.lang.String)");
+        // 无状态实现：无记录表可写（Server#getBanList 返回的有状态实现覆写）
         return null;
     }
 
+    /**
+     * 全部封禁条目。
+     * 沙箱语义：永不返 null（默认空集合）——插件普遍直接遍历。
+     *
+     * @return 封禁条目集合（只读）
+     */
     default java.util.Set getBanEntries() {
         BehaviorProbe.record("org.bukkit.BanList.getBanEntries", "getBanEntries()");
-        return null;
+        // 空集合而非 null：遍历安全（真实 API 契约亦为非 null）
+        return java.util.Collections.emptySet();
     }
 
+    /**
+     * 按目标查封禁条目。
+     * 沙箱语义：未命中返 null（真实 API 契约）。
+     *
+     * @param p0 目标
+     * @return 条目或 null
+     */
     default org.bukkit.BanEntry getBanEntry(java.lang.String p0) {
         BehaviorProbe.record("org.bukkit.BanList.getBanEntry", "getBanEntry(java.lang.String)");
+        // 无状态实现：无记录表 → 未命中
         return null;
     }
 
+    /**
+     * 是否被封禁。
+     * 沙箱语义：默认 false（无记录）；有状态实现按记录表判定。
+     *
+     * @param p0 目标
+     * @return 是否封禁
+     */
     default boolean isBanned(java.lang.String p0) {
         BehaviorProbe.record("org.bukkit.BanList.isBanned", "isBanned(java.lang.String)");
+        // 默认未封禁（隔离舱无宿主封禁状态）
         return false;
     }
 
+    /**
+     * 解除封禁。
+     * 沙箱语义：默认 no-op（无记录可删）。
+     *
+     * @param p0 目标
+     */
     default void pardon(java.lang.String p0) {
         BehaviorProbe.record("org.bukkit.BanList.pardon", "pardon(java.lang.String)");
+        // 无状态实现 no-op：未命中即无操作（与真实 API 一致）
     }
 }

@@ -4,20 +4,127 @@ package org.bukkit;
 
 import nexus.runtime.BehaviorProbe;
 
+/**
+ * org.bukkit.BanEntry（封禁条目）。
+ *
+ * <p>R1-7 行为级补全：原生成面三个 getter 恒返 null（无字段、无构造入参），插件
+ * （EssentialsX 封禁列表展示、LuckPerms 封禁同步）读取条目即 NPE。本版把条目做成
+ * <strong>真实值对象</strong>：目标/原因/到期时间/来源均可读写并保持往返。
+ *
+ * <p>沙箱语义：纯内存值对象（不写 banned-players.json、不触网）；{@link #save()} no-op
+ * （隔离舱无封禁文件面，静默成功避免插件误判保存失败）。
+ */
 public class BanEntry {
 
+    /** 封禁目标（玩家名/IP/档案名）。 */
+    private String target;
+
+    /** 封禁原因。 */
+    private String reason;
+
+    /** 到期时间（null = 永久）。 */
+    private java.util.Date expiration;
+
+    /** 封禁来源（默认 "server"）。 */
+    private String source;
+
+    /** 生成面兼容构造：空条目（反射 newInstance 场景）。 */
+    public BanEntry() {
+        this(null, null, null, null);
+    }
+
+    /**
+     * 内核真实构造：四字段值对象。
+     *
+     * @param target 目标
+     * @param reason 原因
+     * @param expiration 到期时间（null = 永久）
+     * @param source 来源
+     */
+    public BanEntry(String target, String reason, java.util.Date expiration, String source) {
+        BehaviorProbe.record("org.bukkit.BanEntry.<init>",
+                "<init>(java.lang.String,java.lang.String,java.util.Date,java.lang.String)");
+        // 入参真实持久化（值对象语义）
+        this.target = target;
+        this.reason = reason;
+        this.expiration = expiration;
+        this.source = source;
+    }
+
+    /** 到期时间（null = 永久）。 */
     public java.util.Date getExpiration() {
         BehaviorProbe.record("org.bukkit.BanEntry.getExpiration", "getExpiration()");
-        return null;
+        // 真实到期时间：与 addBan 入参一致
+        return expiration;
     }
 
+    /** 封禁原因。 */
     public java.lang.String getReason() {
         BehaviorProbe.record("org.bukkit.BanEntry.getReason", "getReason()");
-        return null;
+        // 真实原因：插件常直接展示
+        return reason;
     }
 
+    /** 封禁目标。 */
     public java.lang.String getTarget() {
         BehaviorProbe.record("org.bukkit.BanEntry.getTarget", "getTarget()");
-        return null;
+        // 真实目标：插件按它做名单匹配
+        return target;
+    }
+
+    /**
+     * 封禁来源（默认 "server"）。
+     * 沙箱语义：未显式设置时返回 {@code "server"}（与真实 Bukkit 默认值一致）。
+     *
+     * @return 来源
+     */
+    public java.lang.String getSource() {
+        BehaviorProbe.record("org.bukkit.BanEntry.getSource", "getSource()");
+        // 默认来源 server（真实 Bukkit 行为）
+        return source == null ? "server" : source;
+    }
+
+    /** 设置到期时间（null = 永久）。 */
+    public void setExpiration(java.util.Date date) {
+        BehaviorProbe.record("org.bukkit.BanEntry.setExpiration", "setExpiration(java.util.Date)");
+        // 立即生效（后续 getExpiration 读回）
+        this.expiration = date;
+    }
+
+    /** 设置原因。 */
+    public void setReason(java.lang.String reason) {
+        BehaviorProbe.record("org.bukkit.BanEntry.setReason", "setReason(java.lang.String)");
+        // 立即生效
+        this.reason = reason;
+    }
+
+    /** 设置来源。 */
+    public void setSource(java.lang.String source) {
+        BehaviorProbe.record("org.bukkit.BanEntry.setSource", "setSource(java.lang.String)");
+        // 立即生效
+        this.source = source;
+    }
+
+    /**
+     * 保存到封禁文件。
+     * 沙箱语义：no-op（隔离舱无 banned-players.json 面）——静默成功，插件不会因保存失败中断。
+     */
+    public void save() {
+        BehaviorProbe.record("org.bukkit.BanEntry.save", "save()");
+        // no-op：无封禁文件面（不抛异常，避免调用方误判保存失败）
+    }
+
+    /** 是否已过期（真实语义：到期时间早于当前时间）。 */
+    public boolean hasExpired() {
+        BehaviorProbe.record("org.bukkit.BanEntry.hasExpired", "hasExpired()");
+        // 永久封禁（null）不过期
+        return expiration != null && expiration.before(new java.util.Date());
+    }
+
+    /** 诊断友好：目标 + 原因。 */
+    @Override
+    public String toString() {
+        return "BanEntry{target=" + target + ",reason=" + reason
+                + ",expiration=" + expiration + ",source=" + getSource() + "}";
     }
 }

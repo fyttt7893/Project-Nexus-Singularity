@@ -4,7 +4,7 @@ package org.bukkit;
 
 import nexus.runtime.BehaviorProbe;
 
-public class Art {
+public class Art implements org.bukkit.Keyed {
 
     public static final org.bukkit.Art KEBAB = new org.bukkit.Art("KEBAB");
     public static final org.bukkit.Art AZTEC = new org.bukkit.Art("AZTEC");
@@ -85,5 +85,19 @@ public class Art {
                 SEA, SUNSET, CREEBET, WANDERER, GRAHAM, MATCH, BUST, STAGE, VOID,
                 SKULL_AND_ROSES, WITHER, FIGHTERS, POINTER, PIGSCENE, BURNING_SKULL,
                 SKELETON, DONKEY_KONG };
+    }
+
+    /**
+     * 画作键（minecraft:<小写名>）。
+     * 沙箱语义：由实例名派生（真实 Bukkit 同形，如 minecraft:kebab），插件以它做画作配置键。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.Art.getKey", "getKey(): " + __nexus_name);
+        // 实例名 → minecraft 键（Art 常量名即 vanilla 画作 id 的大写形态）
+        return org.bukkit.NamespacedKey.minecraft(
+                __nexus_name == null ? "art" : __nexus_name.toLowerCase(java.util.Locale.ROOT));
     }
 }

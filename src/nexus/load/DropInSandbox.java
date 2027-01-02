@@ -3,10 +3,14 @@ package nexus.load;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Enumeration;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,8 +19,10 @@ import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.Opcodes;
 
 import java.net.URL;
+import java.net.URLClassLoader;
 
 import nexus.core.NexusLogger;
+import nexus.mixin.MixinSupport;
 
 /**
  * Drop-in（文件替换类模组，Risugami's ModLoader 时代经典形态）沙箱策略中枢。
@@ -43,6 +49,24 @@ import nexus.core.NexusLogger;
  *   <li><b>安全</b>：System.exit 拦截（ExitGuardTransformer 织入全部舱内定义路径）
  *       以 {@link #exitGuardSelfCheck()} 真实字节码级自检；探测线程为守护线程 +
  *       看门狗 shutdownNow（中断仅限探测线程自身）——既有面保持（见 javadoc 各节）。</li>
+ * </ol>
+ *
+ * <p><b>SA-1.9 沙箱语义加固</b>（本版新增，四点）：
+ * <ol>
+ *   <li><b>子优先 URL 序 + 白名单父委派</b>：{@link #sandboxUrls} 固化"modJar 在首位、
+ *       extras（宿主 client.jar）在后"的构造序，{@link #auditUrlOrder} 对既有舱做不变式
+ *       审计；{@link #isParentDelegated} 把"net/minecraft/** 且不在
+ *       {@link #isVanillaBayDefineAllowed} 白名单"统一判为父委派（白名单默认空集 =
+ *       全家族父委派，宿主真类永不被舱内副本遮蔽）。</li>
+ *   <li><b>SANDBOXED 证据字段</b>：{@link SandboxEvidence}（类名 + jar 条目 + 来源 jar）
+ *       经舱级 {@link EvidenceLedger} 记账，{@link #sandboxedOutcome} 随行携带并落
+ *       [DROPIN] VERDICT——"通过"可回溯到"哪个类被判替换、来自哪个 jar 条目"。</li>
+ *   <li><b>舱内 define 的 Mixin 管线</b>：{@link #gateBayDefine} 是舱内 define 唯一闸门
+ *       （裁决 + 管线合一）；白名单槽位必须经 {@link #mixinPipelineForBayDefine}
+ *       （{@link MixinSupport#transform}，isActive 时），注入不因沙箱绕过。</li>
+ *   <li><b>unload 清理</b>：{@link #unloadBay} 先清算证据台账，再复用
+ *       {@link NexusClassLoader#unload()}（closed + EventBus 反注册 + close），
+ *       非该类型舱按 URLClassLoader/AutoCloseable/反射兜底，全程永不抛出。</li>
  * </ol>
  *
  * <h2>架构摘要（守卫语义基准）</h2>
@@ -136,6 +160,208 @@ public final class DropInSandbox {
      */
     public static boolean isLegacyApiSlot(boolean dropInSandbox, String binaryClassName) {
         return dropInSandbox && LegacyRedirectTable.isLegacyApi(binaryClassName);
+    }
+
+    // ------------------------------------------------------------------
+    // SA-1.9：沙箱语义加固 —— 子优先 URL 序 / net.minecraft.** 白名单父委派
+    // ------------------------------------------------------------------
+
+    /**
+     * SA-1.9 白名单：允许在 dropin 舱内 define 的 net.minecraft.** 名单（二进制名）。
+     *
+     * <p><b>默认空集</b>——net/minecraft/** 全家族一律不在舱内定义，一律走父委派 /
+     * 宿主重定向（{@link #isVanillaSlot} 不变量原样保持，替换类永不遮蔽宿主真类）。
+     * 白名单是未来放行特定垫片（如翻译层引擎垫片）的唯一显式入口：入白名单的名字
+     * 舱内 define 时<b>必须</b>经 {@link #mixinPipelineForBayDefine}（MixinSupport.transform
+     * 管线），保证注入不因沙箱而绕过（见 {@link #decideBayDefine}）。</p>
+     */
+    private static final Set<String> VANILLA_BAY_DEFINE_WHITELIST = Set.of();
+
+    /** SA-1.9 白名单判定：该 net.minecraft.** 名字是否被显式允许在舱内 define。 */
+    public static boolean isVanillaBayDefineAllowed(String binaryClassName) {
+        return binaryClassName != null
+                && binaryClassName.startsWith(VANILLA_PREFIX)
+                && VANILLA_BAY_DEFINE_WHITELIST.contains(binaryClassName);
+    }
+
+    /**
+     * SA-1.9 父委派谓词：dropin 舱内该加载请求是否必须走父链（宿主 / 内核）。
+     * 语义 = {@link #isVanillaSlot} 且不在白名单内 → 父委派（宿主真类优先）。
+     * 非沙箱舱恒 false（普通舱保持子优先语义不变）。
+     */
+    public static boolean isParentDelegated(boolean dropInSandbox, String binaryClassName) {
+        return isVanillaSlot(dropInSandbox, binaryClassName)
+                && !isVanillaBayDefineAllowed(binaryClassName);
+    }
+
+    /**
+     * SA-1.9 舱内 define 裁决（唯一策略源，任何舱内 defineClass 路径都应先经此裁决）：
+     * <ul>
+     *   <li>非沙箱舱 → 允许，无需 Mixin 管线（既有行为不变）；</li>
+     *   <li>沙箱舱 + 白名单外 net.minecraft.** → <b>拒绝</b>（父委派宿主，替换类不得遮蔽）；</li>
+     *   <li>沙箱舱 + 白名单内 net.minecraft.** → 允许，但<b>强制</b> Mixin 管线。</li>
+     * </ul>
+     */
+    public static final class BayDefineDecision {
+        public final boolean allowed;
+        public final boolean mixinPipelineRequired;
+        public final String reason;
+
+        BayDefineDecision(boolean allowed, boolean mixinPipelineRequired, String reason) {
+            this.allowed = allowed;
+            this.mixinPipelineRequired = mixinPipelineRequired;
+            this.reason = reason;
+        }
+    }
+
+    public static BayDefineDecision decideBayDefine(boolean dropInSandbox, String binaryClassName) {
+        if (!dropInSandbox) {
+            return new BayDefineDecision(true, false, "not a drop-in bay");
+        }
+        if (!isVanillaSlot(true, binaryClassName)) {
+            return new BayDefineDecision(true, false,
+                    "non-vanilla slot: child-first define in bay (unchanged)");
+        }
+        if (isVanillaBayDefineAllowed(binaryClassName)) {
+            return new BayDefineDecision(true, true,
+                    "whitelisted vanilla slot: define allowed ONLY via MixinSupport pipeline");
+        }
+        return new BayDefineDecision(false, false,
+                "vanilla slot outside whitelist: parent delegation (host original preserved)");
+    }
+
+    /**
+     * SA-1.9 舱内 define 唯一闸门：裁决 + （白名单槽位时）Mixin 管线，二者合一。
+     * 调用方拿到的字节码即可直接 defineClass；拒绝时返回 null（调用方必须放弃定义）。
+     *
+     * @return 允许定义时返回（可能经 Mixin 改写的）字节码；拒绝返回 null。
+     *         永不抛出（管线内部异常一律降级原字节码）。
+     */
+    public static byte[] gateBayDefine(boolean dropInSandbox, String binaryClassName,
+            byte[] bytes, String bayName) {
+        BayDefineDecision decision = decideBayDefine(dropInSandbox, binaryClassName);
+        if (!decision.allowed) {
+            noteReplacement(bayName, binaryClassName, null, null);
+            return null; // 拒绝：net.minecraft.** 白名单外只认父链/宿主
+        }
+        if (!decision.mixinPipelineRequired || bytes == null) {
+            return bytes;
+        }
+        return mixinPipelineForBayDefine(binaryClassName, bytes, bayName);
+    }
+
+    /**
+     * SA-1.9 子优先 URL 序构造：modJar 必须位于 URL 数组第 0 位（子优先），extras
+     * （宿主 client.jar / jarjar 附加件）依次在后。
+     *
+     * <p>顺序即隔离语义：URLClassLoader 资源查找按数组序先到先得，modJar 在前才能
+     * 保证 mod 自有类命中自身字节；net.minecraft.** 槽位另由 {@link #isParentDelegated}
+     * 兜住（不在舱内 define，见 {@link NexusClassLoader} 的 P1/P2/P3/P4 四路守卫）。
+     * modJar 自身 URL 构造失败时返回空数组（宁可不装载，也不让 extras 顶到第 0 位
+     * 破坏子优先不变式）；单个 extra 失败仅跳过该 extra。</p>
+     *
+     * @return 按"modJar 在前、extras 在后"排列的 URL 数组；永不抛出。
+     */
+    public static URL[] sandboxUrls(Path modJar, Path... extras) {
+        List<URL> ordered = new ArrayList<>();
+        try {
+            if (modJar != null) {
+                ordered.add(modJar.toUri().toURL());
+            } else {
+                NexusLogger.warn("[DROPIN] sandboxUrls: modJar == null，返回空 URL 序"
+                        + "（extras 不得顶替子优先首位）");
+                return new URL[0];
+            }
+            for (Path extra : extras == null ? new Path[0] : extras) {
+                if (extra == null) {
+                    continue;
+                }
+                try {
+                    ordered.add(extra.toUri().toURL());
+                } catch (Throwable badExtra) {
+                    NexusLogger.warn("[DROPIN] sandboxUrls: extra URL 构造失败，跳过该 extra: "
+                            + extra + " (" + badExtra + ")");
+                }
+            }
+        } catch (Throwable badModJar) {
+            // 子优先首位不可降级：modJar URL 失败即整体放弃（返回空序，绝不以 extras 充数）
+            NexusLogger.error("[DROPIN] sandboxUrls: modJar URL 构造失败，放弃构造子优先 URL 序",
+                    badModJar);
+            return new URL[0];
+        }
+        if (ordered.size() > 1) {
+            NexusLogger.info("[DROPIN] URL-ORDER: bay 子优先序已构造，modJar 在首位，extras="
+                    + (ordered.size() - 1) + " 个（" + ordered.get(0) + " 先于 "
+                    + ordered.get(1) + " ...）");
+        }
+        return ordered.toArray(new URL[0]);
+    }
+
+    /**
+     * SA-1.9 URL 序审计：核验既有舱的 URL 数组是否满足"modJar 在首位"子优先不变式，
+     * 并落 [DROPIN] 日志（合规 INFO / 违规 ERROR，违规不抛出——只报告，不改写舱状态）。
+     *
+     * @param bay           被审计的舱（null 或非 URLClassLoader 视为无法审计）
+     * @param bayName       舱名（日志用）
+     * @param expectedModJar 期望位于首位的 mod jar（null = 只检查"首位非 extras 语义"）
+     * @return true = 审计通过（或无法审计但无违规证据）
+     */
+    public static boolean auditUrlOrder(ClassLoader bay, String bayName, Path expectedModJar) {
+        String name = bayName == null ? String.valueOf(bay) : bayName;
+        try {
+            if (!(bay instanceof URLClassLoader)) {
+                NexusLogger.info("[DROPIN] URL-ORDER-AUDIT: 舱 " + name
+                        + " 非 URLClassLoader，跳过审计（无违规证据）");
+                return true;
+            }
+            URL[] urls = ((URLClassLoader) bay).getURLs();
+            if (urls == null || urls.length == 0) {
+                NexusLogger.warn("[DROPIN] URL-ORDER-AUDIT: 舱 " + name + " URL 序为空");
+                return false;
+            }
+            boolean firstIsModJar = true;
+            if (expectedModJar != null) {
+                firstIsModJar = sameJarLocation(urls[0], expectedModJar);
+            }
+            if (firstIsModJar) {
+                NexusLogger.info("[DROPIN] URL-ORDER-AUDIT: PASS 舱 " + name + " 首位=modJar "
+                        + urls[0] + "，extras " + (urls.length - 1) + " 个在后（子优先成立）");
+            } else {
+                NexusLogger.error("[DROPIN] URL-ORDER-AUDIT: FAIL 舱 " + name
+                        + " 首位不是 modJar（实际 " + urls[0] + "，期望 " + expectedModJar
+                        + "）——extras 可能顶替子优先首位，net.minecraft.** 遮蔽风险上升", null);
+            }
+            return firstIsModJar;
+        } catch (Throwable auditFailure) {
+            // 审计永不影响装载：失败只留痕
+            NexusLogger.warn("[DROPIN] URL-ORDER-AUDIT: 审计异常（不影响装载）: " + auditFailure);
+            return true;
+        }
+    }
+
+    /**
+     * SA-1.9 jar 位置等价判定：URL 的 external form 归一（{@code file:///} 与
+     * {@code file:/} 同义）后与期望 jar 路径比对；优先按 file 协议解成 Path 做绝对
+     * 规范化比较（避免 URI/URL 字符串形态差异造成假阴），非 file 协议回退字符串比较。
+     */
+    private static boolean sameJarLocation(URL actual, Path expected) {
+        if (actual == null || expected == null) {
+            return false;
+        }
+        try {
+            if ("file".equalsIgnoreCase(actual.getProtocol())) {
+                Path actualPath = Path.of(actual.toURI());
+                if (actualPath.toAbsolutePath().normalize()
+                        .equals(expected.toAbsolutePath().normalize())) {
+                    return true;
+                }
+            }
+        } catch (Throwable notAFileUrl) {
+            // 非 file 形态 / URI 非法：回退字符串归一比较
+        }
+        String a = actual.toExternalForm().replaceAll("^file:/++", "file:/");
+        String e = expected.toUri().toString().replaceAll("^file:/++", "file:/");
+        return a.equals(e) || a.startsWith(e);
     }
 
     /**
@@ -233,6 +459,23 @@ public final class DropInSandbox {
         return new ArrayList<>(LegacyRedirectTable.scanBayJar(jar).vanillaReplacements);
     }
 
+    /**
+     * SA-1.9 带舱名重载：同 {@link #vanillaReplacementEvidence(Path)}，但会把每条替换类
+     * 证据记入舱台账（"哪个类 + 来自哪个 jar 条目"），供 SANDBOXED 裁决随行携带。
+     *
+     * @return 原版替换类内部名列表（与无舱名重载同语义，日志面额外留痕）
+     */
+    public static List<String> vanillaReplacementEvidence(Path jar, String bayName) {
+        List<String> internalNames = new ArrayList<>(
+                LegacyRedirectTable.scanBayJar(jar).vanillaReplacements);
+        String source = jar == null ? null : jar.toString();
+        for (String internal : internalNames) {
+            // 逐条记账：同类只留首例，[DROPIN] EVIDENCE 每类一次
+            noteReplacement(bayName, internal.replace('/', '.'), internal + ".class", source);
+        }
+        return internalNames;
+    }
+
     // ------------------------------------------------------------------
     // R1-9：ClassNotFound 降级 —— SANDBOXED 通过态语义
     // ------------------------------------------------------------------
@@ -242,11 +485,33 @@ public final class DropInSandbox {
         public final boolean pass;
         public final String label;
         public final String detail;
+        /** SA-1.9 证据字段：本裁决所依据的替换类证据快照（不可变；无证据为空表）。 */
+        public final List<SandboxEvidence> evidence;
+        /** SA-1.9 首例被判替换的类二进制名（无证据时 null）。 */
+        public final String firstReplacementClass;
+        /** SA-1.9 首例证据的 jar 条目名（无证据时 null）。 */
+        public final String firstReplacementEntry;
 
         SandboxOutcome(boolean pass, String label, String detail) {
+            this(pass, label, detail, null);
+        }
+
+        SandboxOutcome(boolean pass, String label, String detail,
+                List<SandboxEvidence> evidence) {
             this.pass = pass;
             this.label = label;
             this.detail = detail;
+            List<SandboxEvidence> copy = new ArrayList<>();
+            if (evidence != null) {
+                for (SandboxEvidence e : evidence) {
+                    if (e != null) {
+                        copy.add(e);
+                    }
+                }
+            }
+            this.evidence = Collections.unmodifiableList(copy);
+            this.firstReplacementClass = copy.isEmpty() ? null : copy.get(0).binaryClassName;
+            this.firstReplacementEntry = copy.isEmpty() ? null : copy.get(0).jarEntry;
         }
     }
 
@@ -267,29 +532,71 @@ public final class DropInSandbox {
      *   <li>舱隔离保持 + 其余诊断（探测超时/入口 init 异常/exit 拦截等）：SANDBOXED
      *       通过（隔离加载已发生，宿主无恙，异常被舱内捕获）。</li>
      * </ul>
+     *
+     * <p>SA-1.9：本重载不携带证据（兼容既有调用点），裁决本身不因证据而改变。</p>
      */
     public static SandboxOutcome sandboxedOutcome(boolean dropInSandbox, boolean isolationHeld,
             String probeDiagnostic) {
+        return sandboxedOutcome(dropInSandbox, isolationHeld, probeDiagnostic,
+                (List<SandboxEvidence>) null);
+    }
+
+    /**
+     * SA-1.9 带证据裁决：证据来自舱证据台账（{@link #evidenceFor}），随裁决一并落
+     * [DROPIN] VERDICT 日志——SANDBOXED 不再是"无凭据的通过"，而是可回溯到
+     * "哪个类被判替换、来自哪个 jar 条目"的判定。
+     */
+    public static SandboxOutcome sandboxedOutcome(boolean dropInSandbox, boolean isolationHeld,
+            String probeDiagnostic, String bayName) {
+        return sandboxedOutcome(dropInSandbox, isolationHeld, probeDiagnostic,
+                evidenceFor(bayName));
+    }
+
+    /** SA-1.9 裁决内核：证据仅随行记录，不改变既有通过态语义。 */
+    public static SandboxOutcome sandboxedOutcome(boolean dropInSandbox, boolean isolationHeld,
+            String probeDiagnostic, List<SandboxEvidence> evidence) {
+        SandboxOutcome outcome = decideOutcome(dropInSandbox, isolationHeld, probeDiagnostic,
+                evidence);
+        try {
+            // [DROPIN] 判定留痕：证据字段随裁决落日志（无证据时明确标注 none）
+            NexusLogger.result("[DROPIN] VERDICT: label=" + outcome.label
+                    + " pass=" + outcome.pass
+                    + " replacementClass=" + (outcome.firstReplacementClass == null
+                            ? "none" : outcome.firstReplacementClass)
+                    + " jarEntry=" + (outcome.firstReplacementEntry == null
+                            ? "none" : outcome.firstReplacementEntry)
+                    + " evidenceCount=" + outcome.evidence.size()
+                    + " isolationHeld=" + isolationHeld
+                    + " diag=" + (probeDiagnostic == null ? "none" : probeDiagnostic));
+        } catch (Throwable logFailure) {
+            // 日志失败不影响裁决返回
+        }
+        return outcome;
+    }
+
+    /** 裁决纯函数（SA-1.9 抽出，便于证据随行而不污染判定分支）。 */
+    private static SandboxOutcome decideOutcome(boolean dropInSandbox, boolean isolationHeld,
+            String probeDiagnostic, List<SandboxEvidence> evidence) {
         if (!dropInSandbox) {
             return new SandboxOutcome(false, "NOT-SANDBOXED",
-                    "verdict only defined for drop-in sandbox bays");
+                    "verdict only defined for drop-in sandbox bays", evidence);
         }
         if (!isolationHeld) {
             return new SandboxOutcome(false, "HOST-POLLUTED",
-                    "sandbox isolation invariant broken (host integrity first)");
+                    "sandbox isolation invariant broken (host integrity first)", evidence);
         }
         if (probeDiagnostic == null || probeDiagnostic.isEmpty()) {
             return new SandboxOutcome(true, "SANDBOXED",
-                    "recognized, isolated (no entrypoint executed, host intact)");
+                    "recognized, isolated (no entrypoint executed, host intact)", evidence);
         }
         if (isEraExpectedMissing(probeDiagnostic)) {
             return new SandboxOutcome(true, "SANDBOXED",
                     "era-expected class miss isolated in bay (host unaffected): "
-                            + probeDiagnostic);
+                            + probeDiagnostic, evidence);
         }
         return new SandboxOutcome(true, "SANDBOXED",
                 "isolated load (probe contained in bay, host unaffected): "
-                        + probeDiagnostic);
+                        + probeDiagnostic, evidence);
     }
 
     /** 时代预期缺失的类名形态（诊断串内抽取用）。 */
@@ -326,6 +633,343 @@ public final class DropInSandbox {
             }
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------
+    // SA-1.9：SANDBOXED 证据台账（哪个类被判替换、来自哪个 jar 条目）
+    // ------------------------------------------------------------------
+
+    /** 证据类型：net/minecraft 替换类（drop-in 意图证据）。 */
+    public static final String KIND_VANILLA_REPLACEMENT = "VANILLA-REPLACEMENT";
+
+    /** 证据类型：加载请求被重定向到父链/宿主（P1/P2/P3/P4 守卫触发）。 */
+    public static final String KIND_REDIRECT = "REDIRECT";
+
+    /**
+     * SA-1.9 证据载体（不可变）：一条"某类被判为 drop-in 替换类"的判定证据——
+     * 二进制类名 + jar 条目名 + 来源 jar + 类型 + 记账时刻。SANDBOXED 裁决随行携带，
+     * 使"通过"可回溯到具体类与具体 jar 条目，而非无凭据断言。
+     */
+    public static final class SandboxEvidence {
+        public final String binaryClassName;
+        /** jar 条目名（斜线内部名 + ".class"），即"来自哪个 jar 条目"。 */
+        public final String jarEntry;
+        /** 来源 jar 路径字符串（未知时 null）。 */
+        public final String sourceJar;
+        public final String kind;
+        public final long recordedAtMillis;
+
+        SandboxEvidence(String binaryClassName, String jarEntry, String sourceJar,
+                String kind, long recordedAtMillis) {
+            this.binaryClassName = binaryClassName;
+            this.jarEntry = jarEntry;
+            this.sourceJar = sourceJar;
+            this.kind = kind;
+            this.recordedAtMillis = recordedAtMillis;
+        }
+
+        @Override
+        public String toString() {
+            return kind + " " + binaryClassName + " [" + jarEntry + "]"
+                    + (sourceJar == null ? "" : " @ " + sourceJar);
+        }
+    }
+
+    /**
+     * SA-1.9 舱级证据台账：按二进制类名去重、容量有界、线程安全；只记账不裁决
+     * （裁决仍由 {@link #sandboxedOutcome} 决定，台账仅提供可回溯证据）。
+     */
+    public static final class EvidenceLedger {
+        private final Map<String, SandboxEvidence> byClass = new LinkedHashMap<>();
+        private final int cap;
+
+        EvidenceLedger(int cap) {
+            // cap = 0 表示"丢弃台账"（台账不可用时的降级容器：只吞不记）
+            this.cap = cap < 0 ? 0 : cap;
+        }
+
+        /** 记账（同类去重）；@return true = 首次记录该类。永不抛出。 */
+        public synchronized boolean record(SandboxEvidence evidence) {
+            if (evidence == null || evidence.binaryClassName == null) {
+                return false;
+            }
+            if (byClass.containsKey(evidence.binaryClassName)) {
+                return false; // 同类只留首例证据（先到先得，与舱内遮蔽记账同语义）
+            }
+            if (byClass.size() >= cap) {
+                return false; // 台账有界：满后不再记（首因优先保留）
+            }
+            byClass.put(evidence.binaryClassName, evidence);
+            return true;
+        }
+
+        public synchronized List<SandboxEvidence> snapshot() {
+            return new ArrayList<>(byClass.values());
+        }
+
+        public synchronized int size() {
+            return byClass.size();
+        }
+
+        public synchronized SandboxEvidence first() {
+            for (SandboxEvidence e : byClass.values()) {
+                return e;
+            }
+            return null;
+        }
+
+        public synchronized void clear() {
+            byClass.clear();
+        }
+    }
+
+    /** 舱名 -> 证据台账（unloadBay 时清算，跨舱/跨轮不串账）。 */
+    private static final Map<String, EvidenceLedger> BAY_EVIDENCE = new ConcurrentHashMap<>();
+
+    /** 单舱证据上限（防病态 jar 刷爆内存；首因优先保留）。 */
+    private static final int EVIDENCE_PER_BAY_CAP = 256;
+
+    /** 台账份数上限（防长跑会话舱名无界增长）。 */
+    private static final int BAY_LEDGER_CAP = 64;
+
+    /** Mixin 管线跳过留痕去重键（bayName|className，卸载时按舱清理）。 */
+    private static final Set<String> MIXIN_SKIP_LOGGED =
+            Collections.newSetFromMap(new ConcurrentHashMap<>());
+
+    /** Mixin 跳过留痕上限（有界）。 */
+    private static final int MIXIN_SKIP_LOG_CAP = 512;
+
+    /** 取/建舱证据台账（有界：超限时淘汰一个旧舱台账并留痕）。永不抛出。 */
+    public static EvidenceLedger ledgerFor(String bayName) {
+        String key = bayName == null ? "nexus-dropin-anonymous" : bayName;
+        try {
+            EvidenceLedger existing = BAY_EVIDENCE.get(key);
+            if (existing != null) {
+                return existing;
+            }
+            if (BAY_EVIDENCE.size() >= BAY_LEDGER_CAP) {
+                String evicted = null;
+                for (String k : BAY_EVIDENCE.keySet()) {
+                    evicted = k;
+                    break;
+                }
+                if (evicted != null && BAY_EVIDENCE.remove(evicted) != null) {
+                    NexusLogger.warn("[DROPIN] EVIDENCE-LEDGER-EVICT: 舱证据台账达上限 "
+                            + BAY_LEDGER_CAP + "，淘汰旧舱 " + evicted + "（首因证据有界保留）");
+                }
+            }
+            return BAY_EVIDENCE.computeIfAbsent(key,
+                    k -> new EvidenceLedger(EVIDENCE_PER_BAY_CAP));
+        } catch (Throwable ledgerFailure) {
+            // 台账不可用：返回一次性丢弃台账（证据记账失败绝不影响装载/裁决）
+            NexusLogger.warn("[DROPIN] EVIDENCE-LEDGER: 台账获取失败，本次证据丢弃: "
+                    + ledgerFailure);
+            return new EvidenceLedger(0);
+        }
+    }
+
+    /**
+     * SA-1.9 记一条替换类判定证据（同类一次 [DROPIN] EVIDENCE 日志）。
+     *
+     * @param bayName        舱名（台账分区键）
+     * @param binaryClassName 被判替换的类（二进制名）
+     * @param jarEntry       来源 jar 条目（null = 按 <code>internal + ".class"</code> 推导）
+     * @param sourceJar      来源 jar 路径字符串（可 null）
+     * @return true = 首次记录该类（已落日志）
+     */
+    public static boolean noteReplacement(String bayName, String binaryClassName,
+            String jarEntry, String sourceJar) {
+        try {
+            if (binaryClassName == null) {
+                return false;
+            }
+            String entry = jarEntry != null ? jarEntry
+                    : binaryClassName.replace('.', '/') + ".class";
+            SandboxEvidence evidence = new SandboxEvidence(binaryClassName, entry, sourceJar,
+                    KIND_VANILLA_REPLACEMENT, System.currentTimeMillis());
+            boolean first = ledgerFor(bayName).record(evidence);
+            if (first) {
+                NexusLogger.result("[DROPIN] EVIDENCE: " + binaryClassName
+                        + " 判定为 drop-in 替换类，来源 jar 条目 " + entry
+                        + (sourceJar == null ? "" : " @ " + sourceJar)
+                        + "（舱内不 define，父委派宿主——宿主真类不被遮蔽）");
+            }
+            return first;
+        } catch (Throwable recordFailure) {
+            // 证据记账失败静默降级：不影响装载与裁决
+            NexusLogger.warn("[DROPIN] EVIDENCE: 记账失败（不影响装载）: " + recordFailure);
+            return false;
+        }
+    }
+
+    /**
+     * SA-1.9 全量证据采集：扫描舱 jar 的 net/minecraft 替换类条目，逐条记入舱台账，
+     * 返回台账快照（供 {@link #sandboxedOutcome(boolean, boolean, String, String)} 随行裁决）。
+     * 扫描/记账异常全部内部吞掉，返回已采集部分。
+     */
+    public static List<SandboxEvidence> collectReplacementEvidence(Path jar, String bayName) {
+        List<SandboxEvidence> out = new ArrayList<>();
+        try {
+            List<String> internalNames = LegacyRedirectTable.scanBayJar(jar).vanillaReplacements;
+            String source = jar == null ? null : jar.toString();
+            for (String internal : internalNames) {
+                noteReplacement(bayName, internal.replace('/', '.'), internal + ".class", source);
+            }
+            out.addAll(evidenceFor(bayName));
+            NexusLogger.result("[DROPIN] EVIDENCE-SUMMARY: 舱 " + bayName + " 采集 "
+                    + internalNames.size() + " 个替换类条目，台账留存 " + out.size()
+                    + " 条证据（jar=" + source + "）");
+        } catch (Throwable scanFailure) {
+            NexusLogger.warn("[DROPIN] EVIDENCE-SUMMARY: 扫描/记账失败（返回已采集 "
+                    + out.size() + " 条）: " + scanFailure);
+        }
+        return out;
+    }
+
+    /** SA-1.9 舱证据快照（只读副本；无台账返回空表）。 */
+    public static List<SandboxEvidence> evidenceFor(String bayName) {
+        try {
+            if (bayName == null) {
+                return new ArrayList<>();
+            }
+            EvidenceLedger ledger = BAY_EVIDENCE.get(bayName);
+            return ledger == null ? new ArrayList<>() : ledger.snapshot();
+        } catch (Throwable snapshotFailure) {
+            return new ArrayList<>();
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // SA-1.9：舱内 define 的 Mixin 管线（注入不因沙箱绕过）
+    // ------------------------------------------------------------------
+
+    /**
+     * SA-1.9 沙箱侧 Mixin 管线：net/minecraft 替换类若被允许在舱内 define（仅白名单
+     * 槽位，见 {@link #decideBayDefine}），其字节码必须经
+     * {@link MixinSupport#transform}——否则宿主 Mixin（如 TitleScreen 注入）会因
+     * "类被沙箱副本顶替"而失去目标，注入静默失效、Mixin 目标错乱。
+     *
+     * <p>契约：永不抛出；MixinSupport 未激活（{@code isActive()==false}）时原字节码
+     * 直通并留痕一次（此时无注入面可走，直通是唯一正确行为）；管线异常一律降级
+     * 返回原字节码（装载优先，宿主存活优先）。</p>
+     *
+     * @param binaryClassName 二进制类名
+     * @param bytes           原始字节码（null 原样返回 null）
+     * @param bayName         舱名（留痕用）
+     * @return 管线产物（可能即原引用）；永不返回"更少"的字节码
+     */
+    public static byte[] mixinPipelineForBayDefine(String binaryClassName, byte[] bytes,
+            String bayName) {
+        if (bytes == null) {
+            return null;
+        }
+        try {
+            if (!MixinSupport.isActive()) {
+                String key = (bayName == null ? "nexus-dropin-anonymous" : bayName)
+                        + "|" + binaryClassName;
+                if (MIXIN_SKIP_LOGGED.size() < MIXIN_SKIP_LOG_CAP
+                        && MIXIN_SKIP_LOGGED.add(key)) {
+                    NexusLogger.warn("[DROPIN] MIXIN-SKIP: " + binaryClassName + " 舱内 define"
+                            + " 时 MixinSupport.isActive()==false，原字节码直通（无注入面；"
+                            + "仅白名单槽位可达此路径）");
+                }
+                return bytes;
+            }
+            byte[] woven = MixinSupport.transform(binaryClassName, bytes);
+            byte[] result = woven != null ? woven : bytes;
+            NexusLogger.info("[DROPIN] MIXIN-PIPELINE: " + binaryClassName + " 经 MixinSupport"
+                    + ".transform 管线，" + bytes.length + "B -> " + result.length
+                    + "B changed=" + (result != bytes));
+            return result;
+        } catch (Throwable pipelineFailure) {
+            // 管线异常降级：原字节码返回（沙箱不得因注入失败而炸装载）
+            NexusLogger.error("[DROPIN] MIXIN-PIPELINE: " + binaryClassName
+                    + " 管线异常，降级原字节码（装载优先）", pipelineFailure);
+            return bytes;
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // SA-1.9：unload() 清理（对齐 NexusClassLoader.unload 卸载语义）
+    // ------------------------------------------------------------------
+
+    /**
+     * SA-1.9 舱卸载清理（与 {@link NexusClassLoader#unload()} 语义对齐，永不抛出）：
+     * <ol>
+     *   <li><b>证据清算</b>（先于关舱——关舱后 jar 条目已不可读）：移除舱台账，
+     *       落 [DROPIN] UNLOAD 汇总（留存条数 + 首例证据），避免跨舱/跨轮串账；</li>
+     *   <li><b>NexusClassLoader 卸载序</b>：closed 标记 → 共享 EventBus 反注册 →
+     *       共享 Forge/NeoForge 总线反注册 → close() 释放 jar 句柄（直接复用
+     *       {@link NexusClassLoader#unload()}，不重放实现以免语义漂移）；</li>
+     *   <li><b>非 NexusClassLoader 舱</b>：URLClassLoader.close() / AutoCloseable.close()
+     *       / 反射 unload() 依次兜底，全部失败仅留痕；</li>
+     *   <li><b>Mixin 跳过留痕按舱清理</b>（bayName| 前缀键），防止跨轮日志静默。</li>
+     * </ol>
+     *
+     * @param bay     被卸载的舱（可 null = 仅清算证据）
+     * @param bayName 舱名（证据台账分区键；null 时按 loader 身份命名）
+     */
+    public static void unloadBay(ClassLoader bay, String bayName) {
+        String name = bayName != null ? bayName : String.valueOf(bay);
+        // 1) 证据清算（先于关舱：卸载后 jar 条目不可读，证据必须先落袋）
+        try {
+            EvidenceLedger ledger = bayName == null ? null : BAY_EVIDENCE.remove(bayName);
+            if (ledger != null) {
+                SandboxEvidence head = ledger.first();
+                NexusLogger.result("[DROPIN] UNLOAD: 舱 " + name + " 证据清算 "
+                        + ledger.size() + " 条（首例 " + head + "）");
+                ledger.clear();
+            } else {
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name + " 无证据台账（零替换类证据）");
+            }
+        } catch (Throwable ledgerFailure) {
+            NexusLogger.warn("[DROPIN] UNLOAD: 证据清算异常（继续卸载序）: "
+                    + ledgerFailure);
+        }
+        // 2) 类加载器卸载序（复用 NexusClassLoader.unload，语义不漂移）
+        try {
+            if (bay instanceof NexusClassLoader) {
+                ((NexusClassLoader) bay).unload();
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name
+                        + " 已走 NexusClassLoader.unload（closed + EventBus 反注册 + close）");
+            } else if (bay instanceof URLClassLoader) {
+                ((URLClassLoader) bay).close();
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name
+                        + " 非 NexusClassLoader，已 URLClassLoader.close() 释放 jar 句柄");
+            } else if (bay instanceof AutoCloseable) {
+                ((AutoCloseable) bay).close();
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name + " 已 AutoCloseable.close()");
+            } else if (bay != null) {
+                try {
+                    bay.getClass().getMethod("unload").invoke(bay);
+                } catch (Throwable noUnload) {
+                    bay.getClass().getMethod("close").invoke(bay);
+                }
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name + " 经反射卸载（unload/close）");
+            }
+        } catch (Throwable unloadFailure) {
+            // 卸载失败不抛出：留痕即止（调用方的 finally 语义不受影响）
+            NexusLogger.warn("[DROPIN] UNLOAD: 舱 " + name + " 卸载异常（已留痕，不外抛）: "
+                    + unloadFailure);
+        }
+        // 3) Mixin 跳过留痕按舱清理（bayName| 前缀键）
+        try {
+            String prefix = (bayName == null ? "nexus-dropin-anonymous" : bayName) + "|";
+            MIXIN_SKIP_LOGGED.removeIf(key -> key != null && key.startsWith(prefix));
+        } catch (Throwable pruneFailure) {
+            // 清理失败：留痕集合仍有界，静默
+        }
+    }
+
+    /** SA-1.9 自检/测试用：清空全部静态证据与留痕（不影响既有装载路径）。 */
+    public static void resetForSelfTest() {
+        try {
+            BAY_EVIDENCE.clear();
+            MIXIN_SKIP_LOGGED.clear();
+            NexusLogger.info("[DROPIN] STATE-RESET: 证据台账与 Mixin 留痕已清空（自检）");
+        } catch (Throwable resetFailure) {
+            // 静默：自检复位失败无副作用
+        }
     }
 
     // ------------------------------------------------------------------

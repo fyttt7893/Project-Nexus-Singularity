@@ -21,6 +21,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import nexus.core.Ecosystem;
+import nexus.core.NexusLogger;
 import nexus.scan.MiniToml;
 import nexus.scan.MiniYaml;
 
@@ -28,7 +29,8 @@ import nexus.scan.MiniYaml;
  * v9.6 R1-11：EcosystemDetector —— 模组来源生态指纹识别器（nexus.load 侧，行为级）。
  *
  * <p>每个识别分支都真实读取 jar 结构（条目枚举）/ 清单（MANIFEST.MF 主属性）/
- * 入口文件（根级 JSON/YAML/TOML 元数据），不做任何基于文件名的猜测。</p>
+ * 入口文件（根级 JSON/YAML/TOML 元数据），除官方/派发单指定的扩展名惯例
+ * （.litemod / .fmm，均以置信度显式分级）外不做任何基于文件名的猜测。</p>
  *
  * <p><b>与 ModScanner 的双层判定语义边界</b>（v9.6 R3-11，R2-9 REQUEST 固化）：</p>
  * <table border="1">
@@ -141,16 +143,57 @@ import nexus.scan.MiniYaml;
  *       ">=0.27.0-alpha.7"}）+ 内嵌 legacy-fabric-api-base-2.2.0.jar（depends.minecraft
  *       ">=1.3 &lt;=1.13.2"、provides 字段）；Legacy-Fabric/fabric-example-mod-kotlin 模板
  *       （depends fabricloader ">=0.16.0" + minecraft "1.8.9"）。</td></tr>
+ *   <tr><td>FishModMod（SA-1.11）</td><td>根 <code>fishmodmod.json</code>（id/name/version/
+ *       mcversion 尽力读）；文件名 <code>.fmm</code> 后缀；入口类族 <code>net/xiaoyu233/fml/</code>
+ *       类条目（无 fabric.mod.json 时此前不可达——readFabric 的加载器本体臂要求该文件）。
+ *       <b>派发单指定信号</b>：仓库与上游 FishModLoader 源码均未见 fishmodmod.json / .fmm
+ *       （上游发现入口为 fml.mod.json），语料 0 件 → 三臂一律 CANDIDATE（不回填主链）</td>
+ *       <td>candidate</td><td>SA-1.11 派发单；net/xiaoyu233/fml：R4-12 真实加载器 jar 实证</td></tr>
+ *   <tr><td>遗留时代标记（SA-1.11）</td><td>根 <code>pack.mcmeta</code> 且 pack_format ≤3
+ *       （1.6.1-1.12.2 资源包格式；现代 mod 亦可携带 pack.mcmeta 但 pack_format ≥4，不计入）；
+ *       根 <code>version.plist</code>。仅作旧 Forge 分支佐证与 UNKNOWN 源标注，不单独判定生态
+ *       （无加载器归属证据，映射到任何 Ecosystem 常量都是臆造）</td><td>—（佐证）</td>
+ *       <td>pack_format 版本表（1=1.6.1-1.8.9, 2=1.9-1.10.2, 3=1.11-1.12.2, 4=1.13+）；
+ *       version.plist：派发单指定，无加载器归属证据</td></tr>
  * </table>
  *
- * <p><b>识别链优先级</b>（与 nexus/scan/ModScanner.scanDeep 对齐——多生态打包 jar
- * Bukkit 优先，vanilla 宿主上 BukkitKernel 才能提供真实功能；历史加载器先于
- * 旧 Forge 兜底，避免 Rift 等形态被 mcmod.info 吞掉）：
- * bukkit → fml.mod.json(FishModLoader) → fabric(+Cursed/Legacy/Fish 细分) → quilt
- * → neoforge.mods.toml → mods.toml → liteloader → rift → meddle → 旧 Forge(mcmod.info)
- * → FML 包前缀 → UNKNOWN。fml.mod.json 先于 fabric.mod.json：该入口名为加载器
- * fork 专属（ModDiscoverer 仅识别 fml.mod.json），携带它的 jar 以 FishModLoader
- * 生态为先。</p>
+ * <p><b>识别链优先级表</b>（SA-1.11 固化；与 nexus/scan/ModScanner.scanDeep 同序，
+ * 多生态打包 jar 的歧义消解依据——在场的多余标记文件全部记入 [ECOSYS] 日志 markers 字段，
+ * 被高优先级覆盖的信号可追溯）：
+ * <ol>
+ *   <li>plugin.yml / paper-plugin.yml（main 键必填）→ <b>BUKKIT</b>。多生态打包 jar
+ *       Bukkit 优先：vanilla 宿主上只有 BukkitKernel 能提供真实功能（R2-9 固化，双层同序）。
+ *       派发单优先级表将插件 yml 置于末位，本类维持 Bukkit 优先——两层识别链同序是
+ *       ModScanner 依赖的不变量，改序需同步调整 ModScanner（不在本文件权限内），见进度文件 REQUESTS。</li>
+ *   <li>fml.mod.json（depends.fishmodloader → VERIFIED，否则 CANDIDATE）→ <b>FISH_MOD_LOADER</b>。
+ *       先于 fabric.mod.json：该入口名为加载器 fork 专属（ModDiscoverer 仅识别 fml.mod.json）。</li>
+ *   <li>fabric.mod.json → <b>FABRIC</b>，家族细分顺序：Babric loader 版本签名 → fabricloader
+ *       -babric 依赖签名 → legacy-fabric(-api) → legacy-api-base → cursed-* → fishmodloader(v2)
+ *       → id legacy-fabric-api → minecraft beta 尾 → 上界 ≤1.13.2 → 加载器包前缀 net/xiaoyu233/fml/。</li>
+ *   <li>quilt.mod.json（quilt_loader 表）→ <b>QUILT</b>。</li>
+ *   <li>META-INF/neoforge.mods.toml → <b>NEOFORGE</b>（先于 mods.toml：NeoForge jar 同时携带两者时
+ *       以 NeoForge 为准）。</li>
+ *   <li>META-INF/mods.toml（容忍损坏表头）→ <b>FORGE</b>。</li>
+ *   <li>litemod.json / .litemod → <b>LITELOADER</b>。历史加载器先于 mcmod.info：避免 Rift 等
+ *       形态被旧 Forge 兜底吞掉；派发单 mcmod.info &gt; litemod 的相对序未采纳（理由同上，双层同序）。</li>
+ *   <li>riftmod.json / net/rift/ → <b>RIFT</b>；meddle.json / .meddle / meddle/ / MANIFEST
+ *       TweakClass·TransformerClass → <b>MEDDLE</b>。</li>
+ *   <li>mcmod.info（无 mods.toml 的 1.5.2-1.12 旧 Forge；可解析 → VERIFIED；在场但不可解析 →
+ *       CANDIDATE，不臆造字段）→ <b>FORGE</b>。佐证：cpw/mods/fml、net/minecraftforge/fml 类条目、
+ *       旧式 pack.mcmeta、version.plist（追加到 source）。</li>
+ *   <li>fishmodmod.json / .fmm / net/xiaoyu233/fml 入口类族 → <b>FISH_MOD_LOADER</b> CANDIDATE
+ *       （元数据文件强于包前缀，故先于下一项）。</li>
+ *   <li>cpw/mods/fml、net/minecraftforge/fml 包前缀 → <b>FORGE</b> CANDIDATE。</li>
+ *   <li>全链未命中：仅遗留时代标记在场 → <b>UNKNOWN</b>（source 标注标记，不臆造生态）；
+ *       其余 → UNKNOWN "no ecosystem fingerprint matched"；jar 不可读 → UNKNOWN "unreadable: ..."。</li>
+ * </ol>
+ * <p>分支隔离：单个分支内部异常（损坏 plugin.yml / MiniToml 解析失败等）仅记录到
+ * branch-errors 并继续后续分支，不再把可读 jar 整体判为 unreadable。</p>
+ *
+ * <p><b>日志</b>（SA-1.11）：每次 detect() 恰输出一行 <code>[ECOSYS]</code> 前缀日志
+ * （NexusLogger.info；不可读为 warn）：文件名 → 生态 [置信度] branch=命中分支 via=判定依据
+ * 文件名/属性/包前缀 | markers=在场标记文件 | branch-errors=分支内部异常；未命中时附探测清单。
+ * 日志器自身异常吞掉（检测契约优先）。</p>
  *
  * <p>不可读 jar 不抛异常：返回 UNKNOWN + source="unreadable: ..."（交由内核判定
  * UNREADABLE 语义）。fabric.mod.json 的 Cursed/Legacy Fabric 细分与 ModScanner.
@@ -190,6 +233,14 @@ public final class EcosystemDetector {
         public final List<String> mixinConfigs;
         /** 同生态 mod 依赖（mods.toml dependencies 非 minecraft/forge/neoforge/java 项）。 */
         public final List<String> modDependencies;
+        /** SA-1.11：命中分支标签（bukkit / fishmodloader:fml.mod.json / fabric / quilt / neoforge /
+         *  forge:mods.toml / liteloader / rift / meddle / forge:mcmod.info / fishmodmod /
+         *  forge:fml-packages；未命中 "none"）。 */
+        public final String branch;
+        /** SA-1.11：在场的全部标记文件（含被高优先级分支覆盖的低优先级信号，供歧义追溯）。 */
+        public final List<String> markers;
+        /** SA-1.11：分支内部异常（分支隔离记录；形如 "forge:mods.toml=IOException: ..."）。 */
+        public final List<String> branchErrors;
 
         private Detection(Builder b) {
             this.ecosystem = b.ecosystem;
@@ -205,6 +256,9 @@ public final class EcosystemDetector {
             this.serverEntrypoints = unmodifiable(b.serverEntrypoints);
             this.mixinConfigs = unmodifiable(b.mixinConfigs);
             this.modDependencies = unmodifiable(b.modDependencies);
+            this.branch = b.branch;
+            this.markers = unmodifiable(b.markers);
+            this.branchErrors = unmodifiable(b.branchErrors);
         }
 
         private static List<String> unmodifiable(List<String> l) {
@@ -236,6 +290,15 @@ public final class EcosystemDetector {
         final List<String> serverEntrypoints = new ArrayList<>();
         final List<String> mixinConfigs = new ArrayList<>();
         final List<String> modDependencies = new ArrayList<>();
+        /** SA-1.11：命中分支标签（probe 置位；未命中保持 "none"）。 */
+        String branch = "none";
+        /** SA-1.11：在场的标记文件清单（detect 入口一次探测）。 */
+        final List<String> markers = new ArrayList<>();
+        /** SA-1.11：遗留时代标记（旧式 pack.mcmeta / version.plist；仅佐证与 UNKNOWN 标注）。 */
+        final List<String> legacyMarkers = new ArrayList<>();
+        /** SA-1.11：分支内部异常记录（分支隔离，不中断识别链）。 */
+        final List<String> branchErrors = new ArrayList<>();
+        boolean unreadable;
 
         Builder(Path file) {
             this.file = file;
@@ -249,28 +312,185 @@ public final class EcosystemDetector {
     /**
      * 识别 jar 的来源生态（主入口）。逐链真读 jar 内容，永不抛异常：
      * 不可读/非 zip → UNKNOWN + source="unreadable: ..."。
+     *
+     * <p>SA-1.11：① 入口一次性探测全部标记文件在场情况（{@link #MARKER_FILES} + 扩展名
+     * 惯例），记入 Detection.markers 供歧义追溯；② 识别链按 {@code probe} 分支隔离——单分支
+     * 内部异常记入 branchErrors 后继续后续分支（损坏 plugin.yml 不再把可读 jar 整体判为
+     * unreadable）；③ 遗留时代标记（旧式 pack.mcmeta / version.plist）仅作旧 Forge 分支佐证
+     * 与全链未命中的 UNKNOWN 源标注；④ 恰输出一行 [ECOSYS] 日志。</p>
      */
     public static Detection detect(Path jar) {
         Builder b = new Builder(jar);
         try (JarFile jf = new JarFile(jar.toFile())) {
-            if (!readBukkit(jf, b)
-                    && !readFishModLoader(jf, b)
-                    && !readFabric(jf, b)
-                    && !readQuilt(jf, b)
-                    && !readForgeToml(jf, "META-INF/neoforge.mods.toml", b)
-                    && !readForgeToml(jf, "META-INF/mods.toml", b)
-                    && !readLiteLoader(jf, jar, b)
-                    && !readRift(jf, b)
-                    && !readMeddle(jf, b)
-                    && !readLegacyForge(jf, b)
-                    && !readForgeByFmlPackages(jf, b)) {
-                // 全链未命中：保持 UNKNOWN 默认（source=no ecosystem fingerprint matched）
+            b.markers.addAll(presentMarkers(jf, jar));
+            b.legacyMarkers.addAll(legacyEraMarkers(jf));
+            boolean hit = probe(b, "bukkit", () -> readBukkit(jf, b))
+                    || probe(b, "fishmodloader:fml.mod.json", () -> readFishModLoader(jf, b))
+                    || probe(b, "fabric", () -> readFabric(jf, b))
+                    || probe(b, "quilt", () -> readQuilt(jf, b))
+                    || probe(b, "neoforge", () -> readForgeToml(jf, "META-INF/neoforge.mods.toml", b))
+                    || probe(b, "forge:mods.toml", () -> readForgeToml(jf, "META-INF/mods.toml", b))
+                    || probe(b, "liteloader", () -> readLiteLoader(jf, jar, b))
+                    || probe(b, "rift", () -> readRift(jf, b))
+                    || probe(b, "meddle", () -> readMeddle(jf, b))
+                    || probe(b, "forge:mcmod.info", () -> readLegacyForge(jf, b))
+                    || probe(b, "fishmodmod", () -> readFishModMod(jf, jar, b))
+                    || probe(b, "forge:fml-packages", () -> readForgeByFmlPackages(jf, b));
+            if (!hit) {
+                // 全链未命中：保持 UNKNOWN 默认。仅遗留时代标记在场时不臆造生态，
+                // 但把标记写入 source（1.6/1.7 时代无加载器元数据的 jar 可被追溯）。
+                if (!b.legacyMarkers.isEmpty()) {
+                    b.source = "legacy-era markers only (" + String.join(", ", b.legacyMarkers)
+                            + "): no loader metadata, ecosystem undetermined";
+                }
             }
-        } catch (Exception e) {
+        } catch (Exception | StackOverflowError e) {
+            // 不可读/非 zip/null 路径/清单损坏，以及 Gson 递归下降解析器在对抗性深嵌套
+            // 输入上的 StackOverflowError：一律回退 UNKNOWN，不向上抛
             b.ecosystem = Ecosystem.UNKNOWN;
+            b.confidence = Confidence.VERIFIED;
+            b.modId = "";
+            b.name = "";
+            b.version = "";
             b.source = "unreadable: " + e;
+            b.unreadable = true;
         }
+        logDetection(b);
         return b.build();
+    }
+
+    /** 分支闭包（允许抛受检异常，由 probe 统一隔离）。 */
+    private interface Branch {
+        boolean run() throws Exception;
+    }
+
+    /**
+     * 分支隔离执行：命中则记录分支标签；分支内部任何异常（含解析器 StackOverflowError）
+     * 仅记入 branchErrors 并返回 false 继续后续分支——可读 jar 不因单个损坏元数据文件
+     * 被整体判为 unreadable。异常前可能被部分写入的标量字段复位，列表字段保留（均来自
+     * jar 真实内容，不构成臆造）。
+     */
+    private static boolean probe(Builder b, String branch, Branch step) {
+        try {
+            if (step.run()) {
+                b.branch = branch;
+                return true;
+            }
+            return false;
+        } catch (Exception | StackOverflowError e) {
+            String msg = e.getMessage();
+            b.branchErrors.add(branch + "=" + e.getClass().getSimpleName()
+                    + (msg != null && !msg.isEmpty() ? ": " + msg : ""));
+            b.ecosystem = Ecosystem.UNKNOWN;
+            b.source = "no ecosystem fingerprint matched";
+            b.confidence = Confidence.VERIFIED;
+            return false;
+        }
+    }
+
+    /** SA-1.11：每次 detect() 恰一行的 [ECOSYS] 日志（NexusLogger；日志器自身异常吞掉）。 */
+    private static void logDetection(Builder b) {
+        try {
+            StringBuilder sb = new StringBuilder(160);
+            sb.append("[ECOSYS] ").append(fileNameOf(b.file))
+                    .append(" -> ").append(b.ecosystem.modrinthId)
+                    .append(" [").append(b.confidence).append(']')
+                    .append(" branch=").append(b.branch)
+                    .append(" via ").append(b.source);
+            if (!b.markers.isEmpty()) {
+                sb.append(" | markers=").append(b.markers);
+            }
+            if (!b.legacyMarkers.isEmpty()) {
+                sb.append(" | legacy=").append(b.legacyMarkers);
+            }
+            if (!b.branchErrors.isEmpty()) {
+                sb.append(" | branch-errors=").append(b.branchErrors);
+            }
+            if (b.ecosystem == Ecosystem.UNKNOWN && !b.unreadable) {
+                sb.append(" | probed=").append(java.util.Arrays.toString(MARKER_FILES))
+                        .append(" + .litemod/.fmm extension, net/xiaoyu233/fml/, net/rift/,")
+                        .append(" meddle/, cpw/mods/fml/, net/minecraftforge/fml/ class entries,")
+                        .append(" MANIFEST.MF TweakClass/TransformerClass");
+            }
+            String line = sb.toString();
+            if (b.unreadable) {
+                NexusLogger.warn(line);
+            } else {
+                NexusLogger.info(line);
+            }
+        } catch (Exception | StackOverflowError ignored) {
+            // 日志器故障不影响检测契约
+        }
+    }
+
+    /** 探测的根级标记文件清单（[ECOSYS] 未命中日志的 probed 字段；顺序即识别链顺序）。 */
+    private static final String[] MARKER_FILES = {
+        "plugin.yml", "paper-plugin.yml", "fml.mod.json", "fabric.mod.json", "quilt.mod.json",
+        "META-INF/neoforge.mods.toml", "META-INF/mods.toml", "litemod.json", "riftmod.json",
+        "meddle.json", ".meddle", "mcmod.info", "fishmodmod.json", "pack.mcmeta", "version.plist"};
+
+    /** 在场标记文件（根级条目 + .litemod/.fmm 扩展名惯例），单次哈希查找，不枚举条目。 */
+    private static List<String> presentMarkers(JarFile jf, Path jar) {
+        List<String> out = new ArrayList<>();
+        for (String marker : MARKER_FILES) {
+            if (jf.getJarEntry(marker) != null) {
+                out.add(marker);
+            }
+        }
+        String fn = fileNameOf(jar).toLowerCase(Locale.ROOT);
+        if (fn.endsWith(".litemod")) {
+            out.add(".litemod");
+        } else if (fn.endsWith(".fmm")) {
+            out.add(".fmm");
+        }
+        return out;
+    }
+
+    /**
+     * 遗留时代标记（SA-1.11，仅佐证）：① 根 pack.mcmeta 且 pack_format ≤3（资源包格式
+     * 1=1.6.1-1.8.9 / 2=1.9-1.10.2 / 3=1.11-1.12.2——1.6-1.12 时代 mod jar 携带根 pack.mcmeta
+     * 供原版资源系统加载其资源；现代 mod 亦可携带但 pack_format ≥4 或对象形态，不计入）；
+     * ② 根 version.plist（派发单指定；无加载器归属证据）。两者均无生态归属语义，
+     * 不单独判定，只在旧 Forge 分支 source 追加佐证与 UNKNOWN 源标注中出现。
+     */
+    private static List<String> legacyEraMarkers(JarFile jf) {
+        List<String> out = new ArrayList<>();
+        JarEntry pm = jf.getJarEntry("pack.mcmeta");
+        if (pm != null) {
+            Integer fmt = packFormatOf(jf, pm);
+            if (fmt != null && fmt <= 3) {
+                out.add("pack.mcmeta pack_format=" + fmt);
+            }
+        }
+        if (jf.getJarEntry("version.plist") != null) {
+            out.add("version.plist");
+        }
+        return out;
+    }
+
+    /** pack.mcmeta 的 pack.pack_format 数值（非数字/对象形态/不可解析 → null）。 */
+    private static Integer packFormatOf(JarFile jf, JarEntry e) {
+        try {
+            JsonObject o = parseJsonObject(jf.getInputStream(e));
+            JsonObject pack = o == null ? null : obj(o, "pack");
+            JsonElement f = pack == null ? null : pack.get("pack_format");
+            if (f == null || !f.isJsonPrimitive()) {
+                return null;
+            }
+            return Integer.valueOf(f.getAsString().trim());
+        } catch (Exception malformed) {
+            return null;
+        }
+    }
+
+    /** 旧 Forge 分支 source 的遗留佐证追加（无标记时原样返回）。 */
+    private static String withLegacyMarkers(Builder b, String source) {
+        return b.legacyMarkers.isEmpty() ? source
+                : source + " (+" + String.join(", ", b.legacyMarkers) + ")";
+    }
+
+    private static String fileNameOf(Path p) {
+        return p == null || p.getFileName() == null ? "?" : p.getFileName().toString();
     }
 
     // ---------- BUKKIT（verified） ----------
@@ -1010,7 +1230,13 @@ public final class EcosystemDetector {
      * 旧 Forge（1.5.2-1.12.2 线）：根 mcmod.info（JSON 数组，字段
      * modid/name/version/mcversion；SRParasites/PortalGun-1.12.2 实测）。
      * 佐证信号（非必要条件——SRParasites/PortalGun 均无内嵌 FML 类）：
-     * cpw/mods/fml/** 或 net/minecraftforge/fml/** 类条目（旧 jar 常见内嵌）。
+     * cpw/mods/fml/** 或 net/minecraftforge/fml/** 类条目（旧 jar 常见内嵌），
+     * 以及 SA-1.11 遗留时代标记（旧式 pack.mcmeta / version.plist，withLegacyMarkers 追加）。
+     *
+     * <p>SA-1.11 加固：① mcmod.info 在场但不可解析/首元素非对象 → FORGE CANDIDATE
+     * （文件名为旧 Forge 独占标记，内容未确认前不升级 VERIFIED、不回填主链）；
+     * ② modid 兼容 modId 变体键，缺失回退文件名；mcversion 兼容字符串数组形态。
+     * 1.6/1.7 时代 Forge 无 mods.toml，本分支是其唯一元数据入口。</p>
      */
     private static boolean readLegacyForge(JarFile jf, Builder b) throws IOException {
         JarEntry e = jf.getJarEntry("mcmod.info");
@@ -1019,21 +1245,114 @@ public final class EcosystemDetector {
         }
         JsonObject o = firstMcmodInfoObject(jf, e);
         if (o == null) {
-            return false;
+            // SA-1.11：mcmod.info 在场但不可解析 / 首元素非对象。文件名为 1.5.2-1.12 Forge
+            // 独占标记，但内容未能确认为 mod 描述符 → FORGE CANDIDATE（不回填主链、不臆造
+            // 字段；此前该形态静默落入后续分支直至 UNKNOWN，1.6/1.7 遗留 jar 不可追溯）。
+            b.ecosystem = Ecosystem.FORGE;
+            b.confidence = Confidence.CANDIDATE;
+            b.source = withLegacyMarkers(b, "mcmod.info (unparseable) [candidate]");
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+            return true;
         }
         b.ecosystem = Ecosystem.FORGE;
         b.confidence = Confidence.VERIFIED;
-        b.source = hasFmlClassEntries(jf)
+        b.source = withLegacyMarkers(b, hasFmlClassEntries(jf)
                 ? "mcmod.info (+cpw.mods.fml/net.minecraftforge.fml class entries)"
-                : "mcmod.info";
-        b.modId = str(o, "modid");
+                : "mcmod.info");
+        // SA-1.11：兼容手写 mcmod.info 的 modId 变体键；modid 缺失时回退文件名
+        //（与其余分支 jarNameFallback 同口径，VERIFIED 结果不再携带空 modId）
+        b.modId = str(o, "modid", str(o, "modId", ""));
+        if (b.modId.isEmpty()) {
+            b.modId = jarNameFallback(b);
+        }
         b.name = str(o, "name", b.modId);
         b.version = str(o, "version", "");
-        String mcVersion = str(o, "mcversion", "");
-        if (!mcVersion.isEmpty()) {
-            b.declaredMcVersions.add(mcVersion);
+        // mcversion 在 1.6/1.7 时代存在字符串与字符串数组两种真实形态
+        for (String mcVersion : stringList(o.get("mcversion"))) {
+            if (!mcVersion.isEmpty()) {
+                b.declaredMcVersions.add(mcVersion);
+            }
         }
         return true;
+    }
+
+    // ---------- FISH MOD MOD（fishmodmod.json / .fmm / 入口类族：candidate） ----------
+
+    /**
+     * FishModMod（SA-1.11 派发单指定信号；仓库与上游 FishModLoader 源码均未见
+     * fishmodmod.json / .fmm——上游发现入口为 fml.mod.json（readFishModLoader），
+     * 语料 0 件 → 三臂一律 CANDIDATE，按双层语义不回填 ModScanner 主链）：
+     * <ol>
+     *   <li>根 fishmodmod.json：id（兼容 modid 变体键）/name/version/mcversion 尽力读，
+     *       entrypoints 字符串·数组·fabric 风格对象三形态收集；不可解析 → 文件名回退。</li>
+     *   <li>文件名 .fmm 后缀（.litemod 同型的分发惯例信号，无官方来源佐证）。</li>
+     *   <li>入口类族：net/xiaoyu233/fml/ 类条目（FishModLoader 加载器包，真实加载器 jar
+     *       实证）。readFabric 的加载器本体臂要求 fabric.mod.json 在场，本臂覆盖其缺席
+     *       的形态（裸加载器类 jar）。</li>
+     * </ol>
+     * 排位：mcmod.info 之后（派发单优先级表）、FML 包前缀之前（元数据文件强于包前缀）。
+     */
+    private static boolean readFishModMod(JarFile jf, Path jar, Builder b) throws IOException {
+        JarEntry e = jf.getJarEntry("fishmodmod.json");
+        if (e != null) {
+            b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+            b.confidence = Confidence.CANDIDATE;
+            JsonObject o = parseJsonObject(jf.getInputStream(e));
+            if (o == null) {
+                b.source = "fishmodmod.json (unparseable) [candidate]";
+                b.modId = jarNameFallback(b);
+                b.name = b.modId;
+                return true;
+            }
+            b.source = "fishmodmod.json [candidate]";
+            b.modId = str(o, "id", str(o, "modid", ""));
+            if (b.modId.isEmpty()) {
+                b.modId = jarNameFallback(b);
+            }
+            b.name = str(o, "name", b.modId);
+            b.version = str(o, "version", "");
+            String mc = str(o, "mcversion", str(o, "minecraft", ""));
+            if (!mc.isEmpty()) {
+                b.declaredMcVersions.add(mc);
+            }
+            JsonElement eps = o.get("entrypoints");
+            if (eps != null && eps.isJsonObject()) {
+                JsonObject entrypoints = eps.getAsJsonObject();
+                for (String ep : stringList(entrypoints.get("main"))) {
+                    b.entrypoints.add(ep);
+                }
+                for (String ep : stringList(entrypoints.get("server"))) {
+                    b.entrypoints.add(ep);
+                    b.serverEntrypoints.add(ep);
+                }
+                for (String ep : stringList(entrypoints.get("client"))) {
+                    b.clientEntrypoints.add(ep);
+                }
+            } else {
+                for (String ep : stringList(eps)) {
+                    b.entrypoints.add(ep);
+                }
+            }
+            return true;
+        }
+        if (fileNameOf(jar).toLowerCase(Locale.ROOT).endsWith(".fmm")) {
+            b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+            b.confidence = Confidence.CANDIDATE;
+            b.source = "filename .fmm extension [candidate]";
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+            return true;
+        }
+        if (hasClassEntriesUnder(jf, "net/xiaoyu233/fml/")) {
+            b.ecosystem = Ecosystem.FISH_MOD_LOADER;
+            b.confidence = Confidence.CANDIDATE;
+            b.source = "net/xiaoyu233/fml/ class entries (FishModLoader entry classes, no fabric.mod.json) [candidate]";
+            b.modId = jarNameFallback(b);
+            b.name = b.modId;
+            return true;
+        }
+        return false;
     }
 
     /** 无 mcmod.info 但内嵌 FML 类（cpw/mods/fml/ 或 net/minecraftforge/fml/ 前缀）→ 包前缀候选路径。 */
@@ -1045,7 +1364,8 @@ public final class EcosystemDetector {
         }
         b.ecosystem = Ecosystem.FORGE;
         b.confidence = Confidence.CANDIDATE;
-        b.source = (cpw ? "cpw.mods.fml" : "net.minecraftforge.fml") + " package prefix [candidate]";
+        b.source = withLegacyMarkers(b, (cpw ? "cpw.mods.fml" : "net.minecraftforge.fml")
+                + " package prefix [candidate]");
         b.modId = jarNameFallback(b);
         b.name = b.modId;
         return true;

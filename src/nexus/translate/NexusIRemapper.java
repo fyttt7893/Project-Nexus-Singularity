@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,7 +31,10 @@ import nexus.core.NexusLogger;
  *       {@code v1\tofficial\tnamed}，类行 {@code c\t<obf>\t<mojmap>}，成员行
  *       {@code m\t<obf>\t<mojmap>\t<desc>}，字段行 {@code f} 同构；成员行归属
  *       其上方最近的类行，owner 作用域消歧；{@code # version <v>} 标记行供
- *       按宿主版本消歧同名 mojmap 类的前向映射）。</li>
+ *       按宿主版本消歧同名 mojmap 类的前向映射）。SA-1.1 起 {@code 1.21.1}
+ *       块为 Mojang 官方 client 映射全量（约 12 万条，由
+ *       {@code tools/gen_runtime_mappings.py} 幂等生成），Mixin refmap 目标类/
+ *       {@code @Inject} 方法名重映射由此表驱动。</li>
  * </ol>
  *
  * <p>方向（与 Fabric MixinService 语义一致：开发名 = mojmap，运行名 = 宿主 obf）：</p>
@@ -111,15 +115,26 @@ public final class NexusIRemapper implements IRemapper {
 
     private final List<ClassRow> classRows = new ArrayList<>();
     private final List<MemberRow> memberRows = new ArrayList<>();
-    /** obf → mojmap（反向表：完整，无歧义）。 */
+    /** obf → mojmap（反向表：完整，宿主版本行优先）。 */
     private final Map<String, String> obfToMojmap = new HashMap<>();
     /** mojmap → obf（前向表：仅宿主版本选中的行，消歧后无歧义）。 */
     private final Map<String, String> mojmapToObf = new HashMap<>();
     /** key = owner + "::" + mojmap成员名 → obf 成员名（owner 双形态键）。 */
     private final Map<String, Member> methodsByMojmap = new HashMap<>();
     private final Map<String, Member> fieldsByMojmap = new HashMap<>();
+    /** 同名不同 obf 的重载成员精确表（key = owner::name::desc → obf 名）。 */
+    private final Map<String, String> methodsByDesc = new HashMap<>();
+    private final Map<String, String> fieldsByDesc = new HashMap<>();
+    /** mojmap 成员名 → 唯一 obf 结果（owner 缺省时的保守全局查找预索引）。 */
+    private final Map<String, Member> soleMethods = new HashMap<>();
+    private final Map<String, Member> soleFields = new HashMap<>();
+    /** 全表内有多种 obf 结果的成员名（owner 缺省时拒绝映射）。 */
+    private final Set<String> ambiguousMethods = new HashSet<>();
+    private final Set<String> ambiguousFields = new HashSet<>();
 
     private int entryCount;
+    private int classEntryCount;
+    private int memberEntryCount;
 
     private NexusIRemapper() {
     }
@@ -164,46 +179,82 @@ public final class NexusIRemapper implements IRemapper {
     }
 
     private void parse(String tiny) {
+        // SA-1.1：全量表（1.21.1 块约 12 万行）下的高速解析——手工 indexOf 扫描，
+        // 不用 String.split/正则（8MB 表实测远低于 2s 预算），行格式与旧版完全兼容。
         String currentVersion = null;
         String ownerObf = null;
         String ownerMojmap = null;
-        for (String raw : tiny.split("\n")) {
-            String line = raw.trim();
-            if (line.isEmpty()) {
+        int len = tiny.length();
+        int i = 0;
+        while (i < len) {
+            int eol = tiny.indexOf('\n', i);
+            if (eol < 0) {
+                eol = len;
+            }
+            int s = i;
+            int e = eol;
+            i = eol + 1;
+            while (s < e && tiny.charAt(s) <= ' ') {
+                s++;
+            }
+            while (e > s && tiny.charAt(e - 1) <= ' ') {
+                e--;
+            }
+            if (s >= e) {
                 continue;
             }
-            if (line.startsWith("#")) {
+            char c0 = tiny.charAt(s);
+            if (c0 == '#') {
                 // 「# version <v>」标记行：后续行的宿主版本归属
-                if (line.startsWith("# version ")) {
-                    currentVersion = line.substring("# version ".length()).trim();
+                if (tiny.startsWith("# version ", s)) {
+                    currentVersion = tiny.substring(s + "# version ".length(), e).trim();
                 }
                 continue;
             }
-            String[] cols = line.split("\t");
-            if (cols.length >= 3 && "c".equals(cols[0])) {
-                String obf = internal(cols[1]);
-                String mojmap = internal(cols[2]);
+            int t1 = tiny.indexOf('\t', s);
+            if (t1 < 0 || t1 >= e || t1 - s != 1) {
+                continue; // 头行 v1/official/named 与未知行静默跳过（容错：绝不抛异常）
+            }
+            boolean isClass = c0 == 'c';
+            boolean isMethod = c0 == 'm';
+            if (!isClass && !isMethod && c0 != 'f') {
+                continue;
+            }
+            int t2 = tiny.indexOf('\t', t1 + 1);
+            if (t2 < 0 || t2 >= e) {
+                continue;
+            }
+            int t3 = tiny.indexOf('\t', t2 + 1);
+            boolean hasDesc = t3 >= 0 && t3 < e;
+            String col1 = tiny.substring(t1 + 1, t2);
+            String col2 = tiny.substring(t2 + 1, hasDesc ? t3 : e);
+            if (isClass) {
+                String obf = internal(col1);
+                String mojmap = internal(col2);
                 classRows.add(new ClassRow(currentVersion, obf, mojmap));
                 ownerObf = obf;
                 ownerMojmap = mojmap;
+                classEntryCount++;
                 entryCount++;
-            } else if ((cols.length >= 3 && ("m".equals(cols[0]) || "f".equals(cols[0])))
-                    && ownerObf != null) {
-                boolean method = "m".equals(cols[0]);
-                String obfName = cols[1];
-                String mojmapName = cols[2];
-                String desc = cols.length >= 4 ? cols[3] : null;
+            } else {
+                if (ownerObf == null) {
+                    continue; // 成员行归属其上方最近的类行（owner）
+                }
+                String desc = hasDesc ? tiny.substring(t3 + 1, e) : null;
                 memberRows.add(new MemberRow(currentVersion, ownerObf, ownerMojmap,
-                        obfName, mojmapName, desc, method));
+                        col1, col2, desc, isMethod));
+                memberEntryCount++;
                 entryCount++;
             }
-            // 头行 v1/official/named 与未知行静默跳过（容错：绝不抛异常）
         }
     }
 
     /**
      * 前向映射消歧：同一 mojmap 名在多个版本有不同 obf 名（TitleScreen 五宿主），
-     * 优先级 = 宿主版本精确匹配 > obf 类资源可见 > 首行。
+     * 优先级 = 宿主版本精确匹配 > obf 类资源可见 > 首行。SA-1.1 全量表下 obf 短名
+     * 跨版本会撞名（1.16.5 TitleScreen=doy 与 1.21.1 WallHangingSignBlock=doy），
+     * 故成员表/反向表采用两遍写入：非宿主版本行先写，宿主版本行后写覆盖——
+     * 运行宿主上 obf 名的事实语义恒以宿主版本行为准。
      */
     private void resolveForward(String hostVersion) {
         Map<String, ClassRow> chosen = new HashMap<>();
@@ -216,21 +267,70 @@ public final class NexusIRemapper implements IRemapper {
         for (ClassRow row : chosen.values()) {
             mojmapToObf.put(row.mojmap, row.obf);
         }
-        for (MemberRow row : memberRows) {
-            Map<String, Member> table = row.method ? methodsByMojmap : fieldsByMojmap;
-            Member m = new Member(row.obfName, row.desc);
-            // obf-owner 键：obf 短名跨版本全局唯一，全量注册（非宿主版本 owner
-            // 的事实映射仍正确，如 mapMethodName(doy, init) -> b）
-            table.put(memberKey(row.ownerObf, row.mojmapName), m);
-            // mojmap-owner 键：同名 mojmap 类多版本多 obf 名，仅注册宿主选中行
-            ClassRow owner = chosen.get(row.ownerMojmap);
-            if (owner != null && owner.obf.equals(row.ownerObf)) {
-                table.put(memberKey(row.ownerMojmap, row.mojmapName), m);
+        for (int pass = 0; pass < 2; pass++) {
+            for (MemberRow row : memberRows) {
+                boolean hostRow = hostVersion != null && hostVersion.equals(row.version);
+                if (hostRow != (pass == 1)) {
+                    continue;
+                }
+                // obf-owner 键：全量注册（非宿主版本 owner 的事实映射仍正确，
+                // 如 mapMethodName(doy, init) -> b；宿主行后写覆盖撞名行）
+                registerMember(row, memberKey(row.ownerObf, row.mojmapName));
+                // mojmap-owner 键：同名 mojmap 类多版本多 obf 名，仅注册宿主选中行
+                ClassRow owner = chosen.get(row.ownerMojmap);
+                if (owner != null && owner.obf.equals(row.ownerObf)) {
+                    registerMember(row, memberKey(row.ownerMojmap, row.mojmapName));
+                }
             }
         }
-        // 反向类表：完整注册（obf 短名全局唯一，无歧义）
-        for (ClassRow row : classRows) {
-            obfToMojmap.put(row.obf, row.mojmap);
+        // 反向类表：完整注册，宿主版本行最后写入（宿主优先，其余保持文件序）
+        for (int pass = 0; pass < 2; pass++) {
+            for (ClassRow row : classRows) {
+                boolean hostRow = hostVersion != null && hostVersion.equals(row.version);
+                if (hostRow == (pass == 1)) {
+                    obfToMojmap.put(row.obf, row.mojmap);
+                }
+            }
+        }
+        // owner 缺省时的保守全局查找预索引（全量表下把 O(n) 线扫降为 O(1)）
+        for (MemberRow row : memberRows) {
+            Map<String, Member> sole = row.method ? soleMethods : soleFields;
+            Set<String> ambiguous = row.method ? ambiguousMethods : ambiguousFields;
+            Member prev = sole.get(row.mojmapName);
+            if (prev != null && !prev.obfName.equals(row.obfName)) {
+                ambiguous.add(row.mojmapName);
+            }
+            sole.put(row.mojmapName, new Member(row.obfName, row.desc));
+        }
+        // 行列表仅加载期使用，索引建成后释放（全量表下节省约 20MB 常驻内存）
+        classRows.clear();
+        memberRows.clear();
+    }
+
+    /**
+     * 成员登记（owner::name 主表 + 重载精确表）。同名同 obf 多 desc（桥接/合成
+     * 复制方法）→ desc 置 null 通配（任一 desc 映射到同一 obf 名均正确）；
+     * 同名不同 obf（真重载，如 Util.logAndPauseIfInIde 的 b/a）→ 双双登记
+     * owner::name::desc 精确表，查询时 desc 精确命中优先、未命中回退主表。
+     */
+    private void registerMember(MemberRow row, String key) {
+        Map<String, Member> table = row.method ? methodsByMojmap : fieldsByMojmap;
+        Map<String, String> exact = row.method ? methodsByDesc : fieldsByDesc;
+        Member prev = table.get(key);
+        if (prev != null && !row.obfName.equals(prev.obfName)) {
+            if (prev.desc != null) {
+                exact.put(key + "::" + prev.desc, prev.obfName);
+            }
+            if (row.desc != null) {
+                exact.put(key + "::" + row.desc, row.obfName);
+            }
+            table.put(key, new Member(row.obfName, row.desc));
+            return;
+        }
+        if (prev == null) {
+            table.put(key, new Member(row.obfName, row.desc));
+        } else if (prev.desc != null && row.desc != null && !prev.desc.equals(row.desc)) {
+            table.put(key, new Member(row.obfName, null)); // 同 obf 名多 desc：通配
         }
     }
 
@@ -268,7 +368,9 @@ public final class NexusIRemapper implements IRemapper {
         }
         active = r;
         NexusLogger.info("[NEXUS] Runtime IRemapper active: " + r.entryCount
-                + " mappings, host=" + (hostVersion == null ? "unknown" : hostVersion));
+                + " mappings (" + r.classEntryCount + " classes, "
+                + r.memberEntryCount + " members), host="
+                + (hostVersion == null ? "unknown" : hostVersion));
         return true;
     }
 
@@ -288,7 +390,7 @@ public final class NexusIRemapper implements IRemapper {
      * R2-1 任务 C：纯 JVM 静态自检（不挂载、不触碰 MixinEnvironment，任何类路径可跑）。
      * 断言面：
      * <ul>
-     *   <li>内置表可加载（R2-1 任务 B 扩容后 ≥150 条类+成员）；</li>
+     *   <li>内置表可加载（SA-1.1 全量化后 ≥1000 条类+成员，实测约 12 万）；</li>
      *   <li>正向 {@code map(TitleScreen)=fof} 与反向 {@code unmap(fof)=TitleScreen}
      *       双向一致（fof → TitleScreen → fof 往返闭合）；</li>
      *   <li>{@code mapDesc/unmapDesc} 描述符双向（含 1.21.1 服务端 DedicatedServer/apn）；</li>
@@ -305,8 +407,8 @@ public final class NexusIRemapper implements IRemapper {
         try {
             NexusIRemapper r = load("1.21.1");
             entries = r.entryCount;
-            if (entries < 150) {
-                fails.add("entryCount=" + entries + " (<150, expected R2-1 expanded table)");
+            if (entries < 1000) {
+                fails.add("entryCount=" + entries + " (<1000, expected SA-1.1 full 1.21.1 table)");
             }
             // fof -> TitleScreen -> fof 往返（反向 unmap + 正向 map，双形态名）。
             // 形态语义：输入无点号的短 obf 名按 internal（斜杠）形态返回 mojmap 名
@@ -378,13 +480,41 @@ public final class NexusIRemapper implements IRemapper {
                 fails.add("desc-mismatch should passthrough, got "
                         + r.mapMethodName("fof", "init", "(I)V"));
             }
+            // SA-1.1 全量表回归：1.21.1 块非 TitleScreen 家族的任意类/成员也必须可映射
+            String wall = r.map("net.minecraft.world.level.block.WallHangingSignBlock");
+            if (!"doy".equals(wall)) {
+                fails.add("map(WallHangingSignBlock)=" + wall);
+            }
+            // 宿主版本优先的反向表：host=1.21.1 时 obf 短名 doy 事实上是
+            // WallHangingSignBlock（1.16.5 的 doy=TitleScreen 被宿主行覆盖）
+            String unmapDoy = r.unmap("doy");
+            if (!"net/minecraft/world/level/block/WallHangingSignBlock".equals(unmapDoy)) {
+                fails.add("unmap(doy)=" + unmapDoy);
+            }
+            String tick = r.mapMethodName(
+                    "net.minecraft.client.gui.screens.TitleScreen", "tick", "()V");
+            if (!"e".equals(tick)) {
+                fails.add("mapMethodName(TitleScreen,tick)=" + tick);
+            }
+            // 同名不同 obf 的真重载：desc 精确表消歧（Util.logAndPauseIfInIde b/a）
+            String ov1 = r.mapMethodName(
+                    "net.minecraft.Util", "logAndPauseIfInIde", "(Ljava/lang/String;)V");
+            if (!"b".equals(ov1)) {
+                fails.add("overload-1 mapMethodName=" + ov1);
+            }
+            String ov2 = r.mapMethodName("net.minecraft.Util", "logAndPauseIfInIde",
+                    "(Ljava/lang/String;Ljava/lang/Throwable;)V");
+            if (!"a".equals(ov2)) {
+                fails.add("overload-2 mapMethodName=" + ov2);
+            }
         } catch (Throwable t) {
             fails.add("unexpected exception: " + t);
         }
         String line = fails.isEmpty()
                 ? "[NEXUS] IRemapper selftest PASS: entries=" + entries
                         + ", fof<->TitleScreen roundtrip ok, desc map/unmap ok (fof/apn),"
-                        + " unknown passthrough ok, owner-scoped members ok (fof.aT_/doy.b/apn.e)"
+                        + " unknown passthrough ok, owner-scoped members ok (fof.aT_/doy.b/apn.e),"
+                        + " full-table ok (WallHangingSignBlock=doy, overload desc disambiguation)"
                 : "[NEXUS] IRemapper selftest FAIL: entries=" + entries
                         + "; " + String.join("; ", fails);
         System.out.println(line);
@@ -401,8 +531,15 @@ public final class NexusIRemapper implements IRemapper {
             }
             Member mapped = null;
             if (owner != null && !owner.isEmpty()) {
-                String o = internal(owner);
-                mapped = methodsByMojmap.get(memberKey(o, name));
+                String base = memberKey(internal(owner), name);
+                if (desc != null) {
+                    // 重载精确表：同名不同 obf 的 desc 消歧（如 Util.logAndPauseIfInIde）
+                    String exact = methodsByDesc.get(base + "::" + desc);
+                    if (exact != null) {
+                        return exact;
+                    }
+                }
+                mapped = methodsByMojmap.get(base);
             }
             if (mapped == null) {
                 // owner 缺省/未知：仅当该成员名全局无歧义时才映射
@@ -428,8 +565,14 @@ public final class NexusIRemapper implements IRemapper {
             }
             Member mapped = null;
             if (owner != null && !owner.isEmpty()) {
-                String o = internal(owner);
-                mapped = fieldsByMojmap.get(memberKey(o, name));
+                String base = memberKey(internal(owner), name);
+                if (desc != null) {
+                    String exact = fieldsByDesc.get(base + "::" + desc);
+                    if (exact != null) {
+                        return exact;
+                    }
+                }
+                mapped = fieldsByMojmap.get(base);
             }
             if (mapped == null) {
                 mapped = soleFieldByName(name);
@@ -593,33 +736,19 @@ public final class NexusIRemapper implements IRemapper {
         return internal(owner) + "::" + member;
     }
 
-    /** owner 缺省时的保守全局查找：该成员名在整表内仅一种 obf 结果才映射。 */
+    /** owner 缺省时的保守全局查找：该成员名在整表内仅一种 obf 结果才映射（预索引）。 */
     private Member soleMethodByName(String mojmapName) {
-        Member found = null;
-        for (MemberRow row : memberRows) {
-            if (!row.method || !row.mojmapName.equals(mojmapName)) {
-                continue;
-            }
-            if (found != null && !found.obfName.equals(row.obfName)) {
-                return null; // 歧义（如多版本同名）：不映射
-            }
-            found = new Member(row.obfName, row.desc);
+        if (ambiguousMethods.contains(mojmapName)) {
+            return null;
         }
-        return found;
+        return soleMethods.get(mojmapName);
     }
 
     private Member soleFieldByName(String mojmapName) {
-        Member found = null;
-        for (MemberRow row : memberRows) {
-            if (row.method || !row.mojmapName.equals(mojmapName)) {
-                continue;
-            }
-            if (found != null && !found.obfName.equals(row.obfName)) {
-                return null;
-            }
-            found = new Member(row.obfName, row.desc);
+        if (ambiguousFields.contains(mojmapName)) {
+            return null;
         }
-        return found;
+        return soleFields.get(mojmapName);
     }
 
     private static byte[] readAll(InputStream in) throws IOException {

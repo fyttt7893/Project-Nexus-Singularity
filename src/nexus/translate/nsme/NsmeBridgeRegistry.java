@@ -1,5 +1,8 @@
 package nexus.translate.nsme;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -72,9 +75,22 @@ public final class NsmeBridgeRegistry {
 
     /** 桥接口：给出一个可执行的解析/调用方案（或 null = 本桥不受理）。 */
     public interface Bridge {
+
+        /** 默认分发优先级（0 = 中性；通用兜底桥取负值排最后）。 */
+        int DEFAULT_PRIORITY = 0;
+
         String id();
 
         BridgePlan resolve(MissingSymbol symbol, BridgeContext context);
+
+        /**
+         * 分发优先级（高者优先；默认 0）。SA-1.5 R1：通用兜底桥（api-face）取负值
+         * 排最后——否则 ConcurrentHashMap 任意序下通用桥的 resolved 方案会遮蔽
+         * 可预定义缺员桥（NsmeBridgeConsumption 学习面 dispatch=false 回归实证）。
+         */
+        default int priority() {
+            return DEFAULT_PRIORITY;
+        }
     }
 
     /** 桥接方案：解析出的宿主侧成员（可直接反射定位），或仅诊断结论。 */
@@ -161,7 +177,9 @@ public final class NsmeBridgeRegistry {
      * bridgeId="none" 的未解析方案（诊断路径附亚族分类结论）。
      */
     public static BridgePlan dispatch(MissingSymbol symbol, BridgeContext context) {
-        for (Bridge b : BRIDGES.values()) {
+        List<Bridge> ordered = new ArrayList<>(BRIDGES.values());
+        ordered.sort(Comparator.comparingInt(Bridge::priority).reversed());
+        for (Bridge b : ordered) {
             try {
                 BridgePlan plan = b.resolve(symbol, context);
                 if (plan != null && plan.resolved()) {
@@ -327,6 +345,13 @@ public final class NsmeBridgeRegistry {
         if (owner.startsWith("class_")) {
             return Namespace.FABRIC_INTERMEDIARY_MEMBER;
         }
+        if (owner.startsWith("net/minecraft/") || owner.startsWith("com/mojang/")) {
+            // SA-1.5 R1：mojmap owner + mojmap 成员名（SRG/intermediary 已在上方分流）
+            // = mod 命名空间残留于 MC 类（宿主为 obf 运行时而 owner 未译，或 mojmap
+            // 宿主上的 desc 异构）——归跨命名空间成员亚族走 MC 解析梯，绝不误判为
+            // MODLIB_API（实证：ResourceLocation.tryParse 自检曾落入 API 面而 MISS）。
+            return Namespace.MOJMAP_MEMBER_ON_OBF_OWNER;
+        }
         if (!owner.contains("/") && !owner.isEmpty() && owner.length() <= 4) {
             return Namespace.MOJMAP_MEMBER_ON_OBF_OWNER;
         }
@@ -366,6 +391,9 @@ public final class NsmeBridgeRegistry {
         // 实证教训），静态方法调用才保证注册在 dispatch 前完成。
         NsmeBridgeSrgMember.install();
         NsmeBridgeFabricMember.install();
+        // SA-1.5 R1：Top-5 攻坚统一解析梯的 api-face 桥（TOP1 Bukkit / TOP2 API 构造器面；
+        // 仅桩域精确在位时 resolved——消费方反射核验据此判定舱内副本陈旧而非误升级）。
+        NsmeTopPatternResolver.install();
     }
 
     private NsmeBridgeRegistry() {

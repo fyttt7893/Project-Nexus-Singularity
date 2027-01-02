@@ -21,7 +21,8 @@ public class Difficulty {
 
     public java.lang.String toString() {
         BehaviorProbe.record("org.bukkit.Difficulty.toString", "toString()");
-        return null;
+        // R1-7：真实常量名（原返 null，字符串拼接会出现 "null"）
+        return name();
     }
 
     public static org.bukkit.Difficulty[] values() {

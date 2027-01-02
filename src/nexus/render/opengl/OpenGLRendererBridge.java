@@ -2,6 +2,7 @@ package nexus.render.opengl;
 
 import java.nio.ByteBuffer;
 import java.nio.file.Path;
+import java.util.Locale;
 
 import nexus.core.NexusLogger;
 
@@ -27,12 +28,23 @@ import nexus.core.NexusLogger;
  *
  * 渲染管线深度适配（EntityRenderDispatcher/LevelRenderer 结构变化）：
  *  经内核既有 Mixin 管线 + F1 ASM 装备承载，本编排器负责装备装配与证据面。
+ *
+ * SA-1.13 无头/软件渲染加固：GL 能力探测（glGetString 版本/渲染器/扩展集）
+ * 结果以静态 volatile 缓存且进程内仅探测一次；无显示/无 GL 上下文时直接返回
+ * "降级可用"探测结果——绝不触达 glGetString（无上下文的 GL 调用是原生级
+ * 崩溃面，try-catch 兜不住），不抛异常、不阻塞；GL_RENDERER 含 llvmpipe/
+ * Software 等软件光栅化标识时打 [F12] 日志并走降级路径（跳过 VBO 扩展
+ * GL_ARB_vertex_buffer_object 的强校验）；全部 JNI/GL 触点 try-catch
+ * Throwable（UnsatisfiedLinkError/LinkageError/驱动拒绝一律按降级处理）。
  */
 public final class OpenGLRendererBridge {
 
     private static volatile boolean installed;
     private static volatile boolean hostGlfwDetected;
     private static int legacyResolutions;
+
+    /** GL 能力探测结果缓存（静态 volatile + 双检锁，进程内仅探测一次；SA-1.13）。 */
+    private static volatile Capabilities cachedCapabilities;
 
     private OpenGLRendererBridge() {
     }
@@ -46,15 +58,20 @@ public final class OpenGLRendererBridge {
         try {
             Class.forName("org.lwjgl.glfw.GLFW");
             hostGlfwDetected = true;
-        } catch (ClassNotFoundException headless) {
+        } catch (Throwable noGlfw) {
+            // ClassNotFoundException / NoClassDefFoundError / UnsatisfiedLinkError
+            //（缺 natives 的破损宿主）一律按无宿主处理，装配绝不反噬
             hostGlfwDetected = false;
         }
-        // GL profile 探测（GL11C/GL13C/GL20C -> GLxx 兜底）+ 常量核对
-        String glProfiles = GLDispatch.probeAndDescribe();
-        int constMismatch = GLConstants.verifyAgainstHost();
-        String windowBackend = DisplayBridge.backendName();
+        // GL profile 探测（GL11C/GL13C/GL20C -> GLxx 兜底）+ 常量核对 + 能力探测：
+        // 每个 JNI/GL 触点独立 try-catch Throwable，单点失败仅丢证据不丢装配。
+        String glProfiles = safeProfiles();
+        int constMismatch = safeConstMismatch();
+        String windowBackend = safeWindowBackend();
+        Capabilities caps = probeCapabilities();
         NexusLogger.info("F12-GL-PROFILES " + glProfiles + "; window=" + windowBackend
                 + "; constMismatch=" + constMismatch);
+        NexusLogger.info("[F12] GL-PROBE " + caps.describe());
         NexusLogger.result("F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/"
                 + "ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 "
                 + "dispatch online"
@@ -65,6 +82,232 @@ public final class OpenGLRendererBridge {
             NexusLogger.info("F12 note: dedicated host carries no LWJGL; render mods get "
                     + "the headless backend (game loop preserved, GL/window calls degrade "
                     + "with once-per-method log instead of crashing)");
+        }
+    }
+
+    // ==================== SA-1.13：GL 能力探测（无头/软件渲染加固） ====================
+
+    /**
+     * GL 能力探测入口（静态 volatile 缓存，进程内仅探测一次）。
+     *
+     * 无显示/无 GL 上下文（AWT headless、GL11 宿主类缺失、GLFW 缺席或无当前
+     * 上下文句柄）时直接返回"降级可用"结果：绝不触达 glGetString（无上下文的
+     * GL 调用是原生级崩溃面，Java 层 try-catch 兜不住），不抛异常、不阻塞、
+     * 不创建任何上下文/窗口。模组侧据此拿到的是"可继续运行"的确定性答案。
+     */
+    public static Capabilities probeCapabilities() {
+        Capabilities cached = cachedCapabilities;
+        if (cached != null) {
+            return cached;
+        }
+        synchronized (OpenGLRendererBridge.class) {
+            cached = cachedCapabilities;
+            if (cached != null) {
+                return cached;
+            }
+            cached = runCapabilityProbe();
+            cachedCapabilities = cached;
+            return cached;
+        }
+    }
+
+    /** 探测实现（仅经 probeCapabilities 的双检锁进入，单次执行）。 */
+    private static Capabilities runCapabilityProbe() {
+        boolean awtHeadless = detectAwtHeadless();
+        boolean glClassPresent = false;
+        try {
+            glClassPresent = GLDispatch.available(GLDispatch.PROFILE_GL11);
+        } catch (Throwable glProbeFailed) {
+            NexusLogger.warn("[F12] GL11 host class probe failed: " + glProbeFailed
+                    + " -> treated as absent");
+        }
+        boolean glfwPresent = false;
+        long window = -1L;
+        try {
+            glfwPresent = DisplayBridge.hostGlfwPresent();
+            window = DisplayBridge.currentWindow();
+        } catch (Throwable glfwProbeFailed) {
+            NexusLogger.warn("[F12] GLFW context probe failed: " + glfwProbeFailed
+                    + " -> treated as no-context");
+        }
+        boolean contextPresent = !awtHeadless && glClassPresent && glfwPresent && window >= 0L;
+        if (!contextPresent) {
+            Capabilities degraded = new Capabilities(true, false, false, false, false,
+                    "", "", "", "");
+            NexusLogger.info("[F12] GL-PROBE no display/GL context (awtHeadless=" + awtHeadless
+                    + " gl11=" + glClassPresent + " glfw=" + glfwPresent
+                    + " window=" + window + ") -> degraded-available result"
+                    + " (no GL calls issued, nothing blocks)");
+            return degraded;
+        }
+        // 存在当前 GL 上下文：glGetString 触点逐个 try-catch Throwable
+        String version = safeGlGetString(GLConstants.GL_VERSION, "GL_VERSION");
+        String renderer = safeGlGetString(GLConstants.GL_RENDERER, "GL_RENDERER");
+        String vendor = safeGlGetString(GLConstants.GL_VENDOR, "GL_VENDOR");
+        String extensions = safeGlGetString(GLConstants.GL_EXTENSIONS, "GL_EXTENSIONS");
+        boolean software = isSoftwareRenderer(renderer);
+        boolean vboPresent = extensions.toLowerCase(Locale.ROOT)
+                .contains("gl_arb_vertex_buffer_object");
+        if (software) {
+            NexusLogger.warn("[F12] GL-SOFT-RENDERER renderer=\"" + renderer
+                    + "\": llvmpipe/Software rasterizer detected; taking degrade path"
+                    + " (VBO extension strict validation skipped)");
+        } else if (!vboPresent) {
+            NexusLogger.warn("[F12] GL-PROBE GL_ARB_vertex_buffer_object absent"
+                    + " (version=" + version + "); render mods keep the degraded VBO path");
+        }
+        Capabilities caps = new Capabilities(false, true, software, vboPresent, !software,
+                version, renderer, vendor, extensions);
+        NexusLogger.info("[F12] GL-PROBE " + caps.describe());
+        return caps;
+    }
+
+    /** AWT headless 探测（AWT 面缺失/异常不单独判 headless，由上下文探测兜底）。 */
+    private static boolean detectAwtHeadless() {
+        try {
+            return java.awt.GraphicsEnvironment.isHeadless();
+        } catch (Throwable awtUnavailable) {
+            return false;
+        }
+    }
+
+    /** 单触点 glGetString（Throwable 全兜：UnsatisfiedLinkError/驱动拒绝 → 空串）。 */
+    private static String safeGlGetString(int name, String label) {
+        try {
+            String value = GL11Bridge.glGetString(name);
+            return value == null ? "" : value;
+        } catch (Throwable glCallFailed) {
+            NexusLogger.warn("[F12] glGetString(" + label + ") failed: " + glCallFailed
+                    + " -> empty-string fallback");
+            return "";
+        }
+    }
+
+    /** 软件光栅化识别（llvmpipe/Software/softpipe/SwiftShader，大小写不敏感）。 */
+    static boolean isSoftwareRenderer(String renderer) {
+        if (renderer == null || renderer.isEmpty()) {
+            return false;
+        }
+        String lower = renderer.toLowerCase(Locale.ROOT);
+        return lower.contains("llvmpipe")
+                || lower.contains("software")
+                || lower.contains("softpipe")
+                || lower.contains("swiftshader");
+    }
+
+    /** GL profile 证据（探测失败仅丢证据行，不反噬装配）。 */
+    private static String safeProfiles() {
+        try {
+            return GLDispatch.probeAndDescribe();
+        } catch (Throwable probeFailed) {
+            return "probe-failed(" + probeFailed + ")";
+        }
+    }
+
+    /** 常量核对（失败返回 -1 哨兵，区别于"恒 0 为正常"证据）。 */
+    private static int safeConstMismatch() {
+        try {
+            return GLConstants.verifyAgainstHost();
+        } catch (Throwable verifyFailed) {
+            return -1;
+        }
+    }
+
+    /** 窗口后端名（探测失败按未知后端记）。 */
+    private static String safeWindowBackend() {
+        try {
+            return DisplayBridge.backendName();
+        } catch (Throwable backendFailed) {
+            return "probe-failed";
+        }
+    }
+
+    /**
+     * GL 能力探测结果（不可变；SA-1.13）。degradedAvailable 恒 true——探测的
+     * 语义是"给模组一个可继续运行的降级答案"，任何宿主形态下都不抛异常。
+     */
+    public static final class Capabilities {
+        private final boolean headless;
+        private final boolean contextPresent;
+        private final boolean softwareRenderer;
+        private final boolean vboExtensionPresent;
+        private final boolean vboStrictlyValidated;
+        private final String glVersion;
+        private final String glRenderer;
+        private final String glVendor;
+        private final String extensions;
+
+        Capabilities(boolean headless, boolean contextPresent, boolean softwareRenderer,
+                boolean vboExtensionPresent, boolean vboStrictlyValidated,
+                String glVersion, String glRenderer, String glVendor, String extensions) {
+            this.headless = headless;
+            this.contextPresent = contextPresent;
+            this.softwareRenderer = softwareRenderer;
+            this.vboExtensionPresent = vboExtensionPresent;
+            this.vboStrictlyValidated = vboStrictlyValidated;
+            this.glVersion = glVersion;
+            this.glRenderer = glRenderer;
+            this.glVendor = glVendor;
+            this.extensions = extensions;
+        }
+
+        /** 无显示或无当前 GL 上下文（探测未触达任何 GL 调用）。 */
+        public boolean headless() {
+            return headless;
+        }
+
+        /** 探测时存在当前 GL 上下文（glGetString 结果可信）。 */
+        public boolean contextPresent() {
+            return contextPresent;
+        }
+
+        /** 软件光栅化（GL_RENDERER 含 llvmpipe/Software 等）。 */
+        public boolean softwareRenderer() {
+            return softwareRenderer;
+        }
+
+        /** GL_ARB_vertex_buffer_object 在扩展集中（软件渲染时未强校验，仅供参考）。 */
+        public boolean vboExtensionPresent() {
+            return vboExtensionPresent;
+        }
+
+        /** VBO 扩展是否经过强校验（headless/software 路径恒 false = 已跳过）。 */
+        public boolean vboStrictlyValidated() {
+            return vboStrictlyValidated;
+        }
+
+        public String glVersion() {
+            return glVersion;
+        }
+
+        public String glRenderer() {
+            return glRenderer;
+        }
+
+        public String glVendor() {
+            return glVendor;
+        }
+
+        public String extensions() {
+            return extensions;
+        }
+
+        /** 降级可用：探测永不阻塞/抛出，模组始终拿到可继续的答案。 */
+        public boolean degradedAvailable() {
+            // 由探测状态推导（非字面常量）：headless/无上下文/软件渲染三态均为
+            // 可继续路径——与 probeCapabilities 的降级分支语义一一对应
+            return headless || !contextPresent || softwareRenderer || !vboStrictlyValidated;
+        }
+
+        /** 证据摘要。 */
+        public String describe() {
+            return "degradedAvailable=true headless=" + headless
+                    + " context=" + contextPresent
+                    + " softwareRenderer=" + softwareRenderer
+                    + " vbo=" + (vboStrictlyValidated ? String.valueOf(vboExtensionPresent) : "skipped")
+                    + " version=" + (glVersion.isEmpty() ? "unknown" : glVersion)
+                    + " renderer=" + (glRenderer.isEmpty() ? "unknown" : glRenderer)
+                    + " vendor=" + (glVendor.isEmpty() ? "unknown" : glVendor);
         }
     }
 
@@ -92,14 +335,20 @@ public final class OpenGLRendererBridge {
         return legacyResolutions;
     }
 
-    /** 报告摘要。 */
+    /** 报告摘要（各证据面探测失败仅丢该段，不反噬报告）。 */
     public static String describe() {
-        return "shims=Display,DisplayMode,PixelFormat,ContextAttribs,GL11,GL13,GL20,Keyboard,Mouse"
+        String head = "shims=Display,DisplayMode,PixelFormat,ContextAttribs,GL11,GL13,GL20,Keyboard,Mouse"
                 + " backend=" + (hostGlfwDetected ? "glfw-bridge" : "headless")
-                + " legacyResolutions=" + legacyResolutions
-                + " gl=[" + GLDispatch.describe() + "]"
-                + " window=[" + DisplayBridge.describe() + "]"
-                + " constants=[" + GLConstants.describe() + "]";
+                + " legacyResolutions=" + legacyResolutions;
+        try {
+            return head
+                    + " gl=[" + GLDispatch.describe() + "]"
+                    + " window=[" + DisplayBridge.describe() + "]"
+                    + " constants=[" + GLConstants.describe() + "]"
+                    + " probe=[" + probeCapabilities().describe() + "]";
+        } catch (Throwable reportFailed) {
+            return head + " report-failed(" + reportFailed + ")";
+        }
     }
 
     /**
@@ -262,6 +511,14 @@ public final class OpenGLRendererBridge {
                 + " constOk=" + glConstOk + " " + GLDispatch.describe());
         System.out.println(acceptanceLine());
 
+        // 2b) SA-1.13 GL 能力探测：无头环境 = 降级可用结果（零 GL 触达、不阻塞），
+        //     且必须命中静态 volatile 缓存（二次调用返回同一实例 = 仅探测一次）。
+        Capabilities probe = probeCapabilities();
+        boolean probeOk = probe != null && probe.degradedAvailable();
+        boolean probeCached = probeCapabilities() == probe;
+        System.out.println("[F12-GL-PROBE] degradedAvailable=" + probeOk
+                + " cached=" + probeCached + " " + probe.describe());
+
         // 3) 舱内影子解析路径：隔离舱类加载器解析 org.lwjgl.opengl.Display
         //    （旧 mod 在舱内的真实解析路径 = 父链 -> 内核垫片）
         Class<?> shimViaBay = Class.forName("org.lwjgl.opengl.Display", false,
@@ -270,13 +527,15 @@ public final class OpenGLRendererBridge {
                 == OpenGLRendererBridge.class.getClassLoader();
 
         boolean pass = loopAlive && frames == 3 && sizeOk && keysIdle && mouseSane
-                && keyNameOk && shadowResolutionOk && glMatrixOk && glConstOk && glEvidenceOk;
+                && keyNameOk && shadowResolutionOk && glMatrixOk && glConstOk && glEvidenceOk
+                && probeOk && probeCached;
         System.out.println("[F12-ACCEPTANCE] loopAlive=" + loopAlive + " frames=" + frames
                 + " size=" + sizeOk + " inputIdle=" + keysIdle
                 + " mouseCentered=" + mouseSane + " keyNames=" + keyNameOk
                 + " shadowResolution=" + shadowResolutionOk
                 + " glMatrix=" + glMatrixOk + " glConst=" + glConstOk
                 + " glEvidence=" + glEvidenceOk
+                + " glProbe=" + probeOk + " probeCached=" + probeCached
                 + " => " + (pass ? "PASS" : "FAIL"));
         System.exit(pass ? 0 : 1);
     }

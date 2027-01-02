@@ -3,22 +3,104 @@
 // v9.1 inheritance: implements org.bukkit.Keyed
 package org.bukkit.attribute;
 
-public enum Attribute implements org.bukkit.Keyed {
-    BLOCK_BREAK_SPEED,
-    GENERIC_ARMOR,
-    GENERIC_ARMOR_TOUGHNESS,
-    GENERIC_ATTACK_DAMAGE,
-    GENERIC_ATTACK_KNOCKBACK,
-    GENERIC_ATTACK_SPEED,
-    GENERIC_FLYING_SPEED,
-    GENERIC_FOLLOW_RANGE,
-    GENERIC_KNOCKBACK_RESISTANCE,
-    GENERIC_LUCK,
-    GENERIC_MAX_HEALTH,
-    GENERIC_MOVEMENT_SPEED,
-    HORSE_JUMP_STRENGTH,
-    MAX_HEALTH,
-    PLAYER_ENTITY_INTERACTION_RANGE,
-    ZOMBIE_SPAWN_REINFORCEMENTS;
+import nexus.runtime.BehaviorProbe;
 
+/**
+ * org.bukkit.attribute.Attribute（属性枚举，1.21.x 面补全）。
+ *
+ * <p>R1-7 行为级补全：原枚举 {@code implements Keyed} 但未实现 {@code getKey()}
+ * （继承 Keyed 默认实现返 null）——重型插件（MythicMobs/ItemsAdder/RPGItems/mcMMO）
+ * 常以 {@code attribute.getKey().getKey()} 作为配置键与 NBT 键，拿 null 即 NPE。
+ * 本版给每个常量装上<strong>真实 NamespacedKey</strong>，并补齐 1.20.5+ 新增属性常量
+ * （缺常量会让插件 getstatic 直接 NoSuchFieldError）。
+ *
+ * <p>沙箱语义：键为编译期常量表（与 vanilla 注册表键一致），无宿主状态依赖。
+ */
+public enum Attribute implements org.bukkit.Keyed {
+
+    // ==================== 原生成面常量（顺序保持，ordinal 兼容） ====================
+
+    /** 1.20.5+ 挖掘速度（挖掘疲劳/急迫作用的属性）。 */
+    BLOCK_BREAK_SPEED("block_break_speed"),
+    GENERIC_ARMOR("generic.armor"),
+    GENERIC_ARMOR_TOUGHNESS("generic.armor_toughness"),
+    GENERIC_ATTACK_DAMAGE("generic.attack_damage"),
+    GENERIC_ATTACK_KNOCKBACK("generic.attack_knockback"),
+    GENERIC_ATTACK_SPEED("generic.attack_speed"),
+    GENERIC_FLYING_SPEED("generic.flying_speed"),
+    GENERIC_FOLLOW_RANGE("generic.follow_range"),
+    GENERIC_KNOCKBACK_RESISTANCE("generic.knockback_resistance"),
+    GENERIC_LUCK("generic.luck"),
+    GENERIC_MAX_HEALTH("generic.max_health"),
+    GENERIC_MOVEMENT_SPEED("generic.movement_speed"),
+    /** 马匹跳跃力（0.0~1.0）。 */
+    HORSE_JUMP_STRENGTH("horse.jump_strength"),
+    /** 1.21.2+ 重命名形态（max_health）。 */
+    MAX_HEALTH("max_health"),
+    /** 1.20.5+ 玩家实体交互距离。 */
+    PLAYER_ENTITY_INTERACTION_RANGE("player.entity_interaction_range"),
+    /** 1.20.5+ 僵尸增援概率。 */
+    ZOMBIE_SPAWN_REINFORCEMENTS("zombie.spawn_reinforcements"),
+
+    // ==================== R1-7 补齐：1.20.5+/1.21.x 常用属性（避免插件 NoSuchFieldError） ====================
+
+    /** 1.20.5+ 燃烧时长倍率。 */
+    GENERIC_BURNING_TIME("generic.burning_time"),
+    /** 1.21+ 爆炸击退抗性。 */
+    GENERIC_EXPLOSION_KNOCKBACK_RESISTANCE("generic.explosion_knockback_resistance"),
+    /** 1.20.5+ 摔落伤害倍率。 */
+    GENERIC_FALL_DAMAGE_MULTIPLIER("generic.fall_damage_multiplier"),
+    /** 1.20.5+ 重力倍率（0 = 无重力）。 */
+    GENERIC_GRAVITY("generic.gravity"),
+    /** 1.20.5+ 跳跃力（替代马的 jump_strength 泛化形态）。 */
+    GENERIC_JUMP_STRENGTH("generic.jump_strength"),
+    /** 1.20.5+ 伤害吸收上限。 */
+    GENERIC_MAX_ABSORPTION("generic.max_absorption"),
+    /** 1.20.5+ 挖掘效率。 */
+    GENERIC_MINING_EFFICIENCY("generic.mining_efficiency"),
+    /** 1.21+ 移动效率（细雪/灵魂沙等减速面）。 */
+    GENERIC_MOVEMENT_EFFICIENCY("generic.movement_efficiency"),
+    /** 1.21+ 水下呼吸效率。 */
+    GENERIC_OXYGEN_BONUS("generic.oxygen_bonus"),
+    /** 1.20.5+ 安全摔落距离。 */
+    GENERIC_SAFE_FALL_DISTANCE("generic.safe_fall_distance"),
+    /** 1.20.5+ 实体体积缩放。 */
+    GENERIC_SCALE("generic.scale"),
+    /** 1.20.5+ 台阶自动上步高度。 */
+    GENERIC_STEP_HEIGHT("generic.step_height"),
+    /** 1.21+ 游泳速度倍率。 */
+    GENERIC_SWIM_SPEED("generic.swim_speed"),
+    /** 1.20.5+ 水下移动效率。 */
+    GENERIC_WATER_MOVEMENT_EFFICIENCY("generic.water_movement_efficiency"),
+    /** 1.20.5+ 玩家方块交互距离。 */
+    PLAYER_BLOCK_INTERACTION_RANGE("player.block_interaction_range");
+
+    /** 真实注册键（minecraft:<key>）。 */
+    private final org.bukkit.NamespacedKey key;
+
+    /** 由注册键路径构造（命名空间固定 minecraft）。 */
+    Attribute(String keyPath) {
+        // 键在类初始化期固化（与 vanilla 注册表一致；无宿主状态依赖）
+        this.key = org.bukkit.NamespacedKey.minecraft(keyPath);
+    }
+
+    /**
+     * 属性键。
+     * 沙箱语义：返回真实 NamespacedKey（编译期常量表），不再返 null。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.attribute.Attribute.getKey", "getKey()");
+        // 真实键：插件以它作配置键/NBT 键（null 会直接 NPE）
+        return key;
+    }
+
+    /** 诊断友好：注册键路径。 */
+    @Override
+    public String toString() {
+        // 与真实 Bukkit 输出一致（Attribute 的 toString 为键形态）
+        return key.toString();
+    }
 }

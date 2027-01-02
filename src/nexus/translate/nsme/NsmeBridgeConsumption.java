@@ -291,6 +291,12 @@ public final class NsmeBridgeConsumption {
      */
     public static String learnFromDiagnostic(String diagnostic) {
         try {
+            // SA-1.5 R1：Top-5 攻坚统一解析梯（生产日志面）——NSME/NSFE 可解析符号
+            // 恰好一行 [NSME-RESOLVE] 结构化日志（owner/name/desc 多命名空间归一 +
+            // TSRG 链/适配表/tiny/IRemapper/反射深查；宿主映射与宿主加载器经
+            // HostContext.live 取自 TranslationEngine，未 boot 自动降级）。
+            // 不可解析诊断零日志零扰动；本调用自带全量 try/catch。
+            NsmeTopPatternResolver.resolveDiagnostic(diagnostic, NsmeTopPatternResolver.HostContext.live());
             String gapId = resolvePredefinableGap(diagnostic);
             if (gapId == null) {
                 return null;

@@ -34,7 +34,7 @@ public final class InstallProfileBuilder {
      *
      * @param baseVersion    基础 MC 版本（inheritsFrom 目标，如 "1.21.1"）
      * @param loaderVersion  NexusLoader 版本（如 "2.0.0"）
-     * @param libraries      完整依赖树（含 nexus-loader 本体；Mojang 规范条目）
+     * @param libraries      仅自包含 loader 单库（VersionJsonGenerator 单库红线硬门）
      * @param loaderMavenPath nexus-loader 在 libraries/ 下的 maven 布局路径
      */
     public static Map<String, Object> build(String baseVersion, String loaderVersion,
@@ -126,9 +126,13 @@ public final class InstallProfileBuilder {
             throw new IllegalStateException("未定位 loader jar（--loader-jar <path> "
                     + "或 dist/nexus-loader-universal.jar）");
         }
-        if (!InstallerMain.isSelfContained(loaderJar)) {
-            throw new IllegalStateException("loader 非自包含（缺内嵌 asm/gson）: "
-                    + loaderJar + "；单库红线拒绝生成 install_profile");
+        // 单库门与 InstallerMain 写盘前门同规：自包含（内嵌 asm/gson）且非桩
+        // （无 net/minecraft、com/mojang 条目）。内嵌 universal 会被 HMCL old-install 提取到
+        // 启动器 classpath 首位，桩类会遮蔽真实宿主类，放行即制造"TitleScreen 变桩"事故。
+        String defect = InstallerMain.loaderHardVerify(loaderJar);
+        if (defect != null) {
+            throw new IllegalStateException("loader " + defect + ": "
+                    + loaderJar + "；单库红线拒绝生成 install_profile（请改用 nexus-loader-universal.jar）");
         }
         if (loaderVersion == null || loaderVersion.isEmpty()) {
             loaderVersion = InstallerMain.readLoaderVersion(loaderJar);

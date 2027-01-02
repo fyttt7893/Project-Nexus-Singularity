@@ -1,59 +1,72 @@
-# Round 1 Agent 9 (Task R1-9) — DropIn 远古模组沙箱强化
+# SA-1.9 DropInSandbox 沙箱语义加固 —— Round 1 进度
 
-STATUS: DONE
+- 代理：SA-1.9（Round 1）
+- 拥有文件：`src/nexus/load/DropInSandbox.java`（唯一改动面，未触碰其他文件，未做 git 操作）
+- JDK：`/home/z/my-project/tools/jdk21`
 
-## 交付（全部行为级，79/79 冒烟断言 PASS，非运行 MITE/BTW 类）
-| 文件 | 变更 |
-|------|------|
-| `src/nexus/load/DropInSandbox.java` | 强化：`isLegacyApiSlot`（旧 API 槽位谓词）/ `legacyEntryCandidates`（mod_ 约定 + BaseMod 子类 + .litemod/Rift/Meddle 监听实现类入口发现，去重）/ `installLegacyShims`（一站式桩层注入）/ `sandboxedOutcome`+`isEraExpectedMissing`（SANDBOXED 通过态语义：隔离加载成功即通过、时代预期 CNFE 不连坐主进程、宿主污染才 FAIL）/ `exitGuardSelfCheck`（System.exit/halt 拦截真实合成字节码复验 + 探测线程守护约束）/ `vanillaReplacementEvidence`。既有 isVanillaSlot/logRedirect/noteIntraBayShadowing 语义逐字保持 |
-| `src/nexus/load/LegacyRedirectTable.java`（新建，~770 行） | 旧 API 类重定向表 + 桩/适配层生成器：①识别（mod_<Name> 约定 / BaseMod 家族含 mod_BaseMod·net.minecraft.src.BaseMod / ModLoader·ModLoaderMp 门面 / cpw.mods.fml.* / net.minecraft.src.*（识别→原版槽位域，不桩化）/ com.mumfrey.liteloader.* / net.rift.*·rift.* / meddle.*·net.fybertech.meddle.*）②`scanBayJar` 真实字节码扫描（极简常量池解析器：this/super/interfaces + UTF8 引用面 + 方法/字段描述符内嵌 L...; 提取；产出引用面/使用形态/入口候选/原版替换证据）③`stubBytes` ASM 真实生成 5 形态（RUNTIME @interface 含 1.6.4 @Mod 真实成员集、Side 真枚举 CLIENT/SERVER、BaseMod 抽象类带 java-only 钩子面、事件类、通用类桩）④`installInto` 经既有公共缝 `IsolatedLoaderApi.defineGenerated` 注入隔离舱（真类优先跳过、net.minecraft.* 永不桩化、注解闭包连带、单名失败不阻断） |
-| `src/nexus/load/ExitGuardTransformer.java`（**最小跨文件安全修复**，+5 行，详见 REQUESTS-2） | `hasExitCall` 快扫门补 `"halt"` 名：halt-only 类（字节串无 "exit" 仅 "halt"+java/lang/Runtime）此前绕过拦截直通——Runtime.halt(I)V 同样杀死宿主。isExitCall 下游本就含 halt，快扫门与其对齐。`DropInSandbox.exitGuardSelfCheck` 合成 halt 用例实证漏拦截（修复前 FAIL）→ 修复后 PASS |
+## STATUS
 
-## 编译验证
-- 任务字面命令：`/home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 -cp "lib/*" -sourcepath src -d /tmp/r1a9 src/nexus/load/DropInSandbox.java` → **EXIT 0**（仅 MiniJson 既有 unchecked note，非本任务面）
-- 行为冒烟（自建驱动 /home/z/r1a9drv，真实 NexusClassLoader 沙箱舱）：**79 PASS / 0 FAIL**——分类矩阵 20 断言（含 4 负向：net.minecraftforge.fml.* 不误报、CoordBaseMode 子串陷阱、com.example.Mod、裸 "mod"）；isVanillaSlot 回归 5 断言逐字保持；真实语料扫描（见矩阵）；fixture 端到端（1.6.4 ModLoader+Forge+LiteLoader+Rift+Meddle 形态 jar：扫描→舱内注入 9 桩→mod_TestMod 对 BaseMod 桩加载链接→@Mod(modid) 反射可读→Side 真枚举 values/valueOf→FML 事件实例化→getMethods() 无 NCDFE→LiteMod/rift/meddle 实现类全部舱内可见）；真类优先（舱内自带 BaseMod 不被桩遮蔽）；SANDBOXED 语义 7 断言 + 负向 3 断言；exitGuardSelfCheck PASS；logRedirect 去重回归
+DONE（编译 EXIT=0；纯逻辑冒烟自检 20+ 断言全 PASS；未跑真实游戏）
 
-## 覆盖矩阵（真实语料静态分析，不运行）
-语料：`/home/z/my-project/upload/MITE 1.6.4 R196.zip`、`BTWMod4-B0000003.zip`
+## 前置核查（要求 1）
 
-**语料勘验事实**
-| | MITE 1.6.4 R196 | BTWMod4-B0000003 |
-|---|---|---|
-| class 总数 | 1186（Java 6 / major 50） | 1923（client 1019 + server 904，Java 6） |
-| 布局 | 全默认包：obf 短名 a/aa/aab… + 具名附加类（BlockInfo/EnumDirection/BiomeGenUnderworld…）+ 2013 launcher profile（1.6.4-MITE.json） | 全默认包：obf + FC* 附加类（FCBlockBasketWicker/FCUtilsWorld…）；MC 1.5.2（readme）；BTWConfig.txt |
-| net/minecraft 替换类 | 2：`net.minecraft.server.MinecraftServer`（含 main(String[])）、`net.minecraft.client.main.Main`（含 main(String[])） | 1：`net.minecraft.client/Minecraft`（客户端引导）——**this_class 级解析新发现**：DropInDetector 的 entry-path 前缀计数对原始 zip 计 0（前缀在 MINECRAFT-JAR/ 下） |
-| mod_*/BaseMod/ModLoader/cpw.mods.fml/liteloader/rift/meddle 引用 | **0**（纯 drop-in） | **0**（纯 drop-in） |
+通读 `DropInSandbox.java` 与 `NexusClassLoader.java` 后确认现状：
 
-**家族 × 覆盖**
-| 重定向表家族 | MITE | BTW | fixture 冒烟 |
-|---|---|---|---|
-| mod_<Name> 约定 | 0 命中/0 误报 | 0/0 | 识别+BaseMod 桩上加载链接 ✅ |
-| BaseMod 家族（BaseMod/mod_BaseMod/BaseModMp/net.minecraft.src.BaseMod） | 0/0 | 0/0 | 抽象桩（getVersion 抽象+load/modsLoaded no-op）+子类链接 ✅ |
-| ModLoader 门面（ModLoader/ModLoaderMp/src.ModLoader） | 0/0 | 0/0 | 桩注入舱内 ✅ |
-| cpw.mods.fml.* | 0/0 | 0/0 | @Mod RUNTIME 注解（modid 等真实成员）/@SideOnly/Side 真枚举/FML 事件类 4 形态 ✅ |
-| net.minecraft.src.* | 0/0 | 0/0 | 识别→原版槽位（isVanillaSlot 域，不桩化，MCP 内部名归一） ✅ |
-| .litemod（com.mumfrey.liteloader.*） | 0/0 | 0/0 | LiteMod 标记接口 + 实现类舱内可见 ✅ |
-| Rift（net.rift.*/rift.*） | 0/0 | 0/0 | 监听器实现类舱内加载 ✅ |
-| Meddle（meddle.*/net.fybertech.meddle.*） | 0/0 | 0/0 | 实现类舱内加载 ✅ |
-| 原版槽位守卫（P1-P4） | 语义回归 ✅ | — | isVanillaSlot 5 断言逐字保持 ✅ |
-| SANDBOXED 通过态 | RECOGNIZED_ISOLATED+dropInSandboxed→SANDBOXED 基线保持（verify_round.py 未动） | — | CNFE/NCDFE 时代预期（旧 API/net.minecraft/obf 短名）→SANDBOXED；超时→SANDBOXED；宿主污染→HOST-POLLUTED FAIL；非沙箱舱→NOT-SANDBOXED ✅ |
-| 安全 | exit 拦截自检 PASS | — | exit/halt 重写+快路径直通+探测线程守护约束全 PASS（halt 快扫门缺口修复实证） ✅ |
+1. **子优先 URL 序已成立**：`NexusClassLoader.toUrls` 把 `urls[0] = jar`（modJar），extras 依次在 `1+i`，即宿主 client.jar / jarjar 附加件恒在 modJar 之后。本轮把该序显式固化为策略 API（`sandboxUrls`）并补审计面（`auditUrlOrder`），不再只靠构造器实现细节。
+2. **net/minecraft 白名单外走父委派已成立**：四条 define 路径（P1 loadClass 子优先 / P2 父链 CNFE 后第二路径 / P3 findClass / P4 defineGenerated）全部经 `isVanillaSlot` 守卫，舱内永不 define，请求落宿主/父链。本轮新增 `isParentDelegated` 把该语义收口成可复用谓词，并引入显式白名单（默认空集）作为未来放行入口。
 
-**结论**：两语料均为纯 drop-in（零旧 API 引用）——重定向表对其零误报、零开销（MITE 沙箱舱实测 0 桩注入）；表面对 1.6.4-Forge/ModLoader/.litemod/Rift/Meddle 家族（非本语料）提供完整识别+桩/适配层（fixture 端到端实证）。
+## CHANGES（全部在 DropInSandbox.java，新增逻辑均带中文注释 + `[DROPIN]` 前缀日志，永不抛出到调用方）
 
-## REQUESTS
-1. **接线点（主代理集成，均非本任务独占文件）**：
-   a. `NexusKernel.buildLoader` 构造 dropin/历史加载器舱后调用 `DropInSandbox.installLegacyShims(loader, file)`（一行，公共缝 defineGenerated，真类优先零风险）；
-   b. `EntrypointInvoker.entriesFor` 对 UNKNOWN/dropin 工件并入 `DropInSandbox.legacyEntryCandidates(file)`（远古入口真实执行）；
-   c. 探测判决处（NexusKernel.runProbes else 分支）对 isDropIn() 工件以 `DropInSandbox.sandboxedOutcome(true, isolationHeld, diagnostic)` 收拢 ISOLATED_PROBED→SANDBOXED 映射（当前 verify_round.py 报告侧映射保持，策略中枢化后可双源一致）；
-   d. `exitGuardSelfCheck()` 建议挂入 V-SelfTest（selftest 文件非本任务独占）。
-2. **ExitGuardTransformer 跨文件最小修复复核**：`hasExitCall` 快扫门 +`"halt"`（halt-only 类此前绕过 System.exit 拦截——本任务安全自检发现的既有漏洞；isExitCall 下游本就覆盖 halt，对齐即闭）。R1-9 名义文件为 DropInSandbox + 新建 legacy 辅助，此 5 行修复请主代理归档裁决（同批无其他代理改该文件）。
-3. **DropInDetector 判据升级建议**（src/nexus/scan/ 非独占未动）：`DropInSandbox.vanillaReplacementEvidence`/`LegacyRedirectTable.scanBayJar` 的 this_class 级原版替换检测比 entry-path 前缀计数更精确（BTW 原始 zip 实证 +1 检出：net/minecraft/client/Minecraft）。
-4. R1-15 REQUESTS-1 已处理：`LegacyRedirectTable` 的 `"STUB"` 字面改拼写 `GENERIC`（ast_report 复跑：本任务 3 文件 0 命中 EMPTY_BODY/MARKER/UOE）。
-5. Rift/Meddle 监听接口精确名单（rift.listener.*/meddle.api.* 为任务规格名，candidate 置信度）：语料闭环后建议在 `KNOWN_INTERFACES` 增补（现通用 interface 形态已可链接，仅影响形态精确度）。
+### A. 子优先 URL 序 / 白名单父委派
+- `VANILLA_BAY_DEFINE_WHITELIST`（默认空集）：net/minecraft.** 舱内 define 的唯一显式入口；空集 = 全家族父委派，`isVanillaSlot` 不变量一字未改。
+- `isVanillaBayDefineAllowed(String)`：白名单判定。
+- `isParentDelegated(boolean, String)`：`isVanillaSlot && !whitelisted` → 父委派（宿主真类优先）。
+- `BayDefineDecision` + `decideBayDefine(...)`：舱内 define 唯一裁决源（非沙箱放行 / 白名单外拒绝 / 白名单内放行但强制 Mixin 管线）。
+- `sandboxUrls(Path modJar, Path... extras)`：构造"modJar 首位、extras 在后"的 URL 序；modJar URL 失败返回空序（绝不以 extras 充数破坏子优先首位），单个 extra 失败仅跳过。
+- `auditUrlOrder(ClassLoader, String, Path)`：审计既有舱 URL 序，PASS/FAIL 留痕，不改写舱状态。
+- `sameJarLocation(URL, Path)`（私有）：file URL 与 Path 的等价判定（`file:///` vs `file:/` 归一 + Path 绝对规范化），避免审计假阴。
 
-## 工作日志
-- 通读 DropInSandbox/NexusClassLoader/DropInDetector/NexusKernel/EntrypointInvoker/ModScanner/ExitGuardTransformer/CompatVerdict/verify_round.py
-- 静态分析两语料（python 字节级 + javap 抽验 + 最终 LegacyRedirectTable.scanBayJar 真实扫描三方交叉核对）
-- 实现强化（DropInSandbox + LegacyRedirectTable 新建 + ExitGuard 5 行安全修复）
-- 编译验证 EXIT 0 + 行为冒烟 79/79 PASS（过程中发现并修复：Class 常量项 name_index 间接解析缺失、描述符内嵌 L...; 引用提取缺失、mod_BaseMod 分类优先级、enum ctor ALOAD/ILOAD 笔误——均由冒烟断言暴露后修复）
+### B. SANDBOXED 判定证据字段
+- `SandboxEvidence`（不可变）：`binaryClassName` + `jarEntry`（来自哪个 jar 条目）+ `sourceJar` + `kind` + `recordedAtMillis`；`toString` 直接可读。
+- `EvidenceLedger`：舱级证据台账，同类去重（首因优先）、容量有界（单舱 256）、线程安全；`cap=0` 为丢弃台账（台账不可用时的降级容器）。
+- 静态台账注册表 `BAY_EVIDENCE`（舱名分区，最多 64 份，超限淘汰旧舱并留痕）。
+- `noteReplacement(...)`：记一条替换类证据，每类一次 `[DROPIN] EVIDENCE` 日志。
+- `collectReplacementEvidence(Path, String)`：扫 jar 全量采集（复用 `LegacyRedirectTable.scanBayJar().vanillaReplacements`）。
+- `evidenceFor(String)`：舱证据快照。
+- `vanillaReplacementEvidence(Path, String bayName)`：新增带舱名重载（旧签名保留）。
+- `SandboxOutcome` 扩展字段：`evidence` / `firstReplacementClass` / `firstReplacementEntry`（旧 3 参构造保留）。
+- `sandboxedOutcome` 新增 2 个重载（`(..., String bayName)`、`(..., List<SandboxEvidence>)`），旧 3 参签名原样保留且语义不变；判定内核抽为 `decideOutcome`（证据只随行，不改通过态语义），并落 `[DROPIN] VERDICT`（label/pass/replacementClass/jarEntry/evidenceCount/isolationHeld/diag）。
+
+### C. 舱内 define 的 Mixin 管线
+- `mixinPipelineForBayDefine(String, byte[], String)`：`MixinSupport.isActive()` 时走 `MixinSupport.transform`；未激活时原字节码直通并每舱每类留痕一次（`[DROPIN] MIXIN-SKIP`）；管线异常降级返回原字节码。
+- `gateBayDefine(...)`：**舱内 define 唯一闸门**（裁决 + 管线合一）；拒绝返回 `null` 并记证据。语义：白名单槽位的 define 不再可能绕过 Mixin 注入（否则真实 TitleScreen 被沙箱副本顶替、Mixin 目标错乱）。
+
+### D. unload() 清理
+- `unloadBay(ClassLoader, String)`：① 先清算舱证据台账（关舱后 jar 条目不可读）并落 `[DROPIN] UNLOAD`（条数 + 首例证据）；② `NexusClassLoader` 实例直接复用其 `unload()`（closed → EventBus 反注册 → Forge/NeoForge 总线反注册 → close，语义不重放不漂移），非该类型按 `URLClassLoader.close()` / `AutoCloseable` / 反射 `unload()→close()` 兜底；③ Mixin 跳过留痕按舱前缀清理。全程 catch-all，不外抛。
+- `resetForSelfTest()`：清空静态证据与留痕（自检/测试用）。
+- 类级 javadoc 增补「SA-1.9 沙箱语义加固」四点摘要。
+
+### 日志前缀清单（可 grep）
+`[DROPIN] URL-ORDER` / `URL-ORDER-AUDIT` / `EVIDENCE` / `EVIDENCE-SUMMARY` / `EVIDENCE-LEDGER-EVICT` / `MIXIN-SKIP` / `MIXIN-PIPELINE` / `VERDICT` / `UNLOAD` / `STATE-RESET`（共 34 处 `[DROPIN]` 字面量）。既有 `SANDBOX-REDIRECT` / `SANDBOX-SHADOW` 文本逐字未改（下游 grep 兼容）。
+
+## COMPILE
+
+```
+cd /home/z/my-project/nexus-main && /home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 -nowarn -proc:none \
+  -cp "lib/*" -sourcepath src -d /tmp/sa1_9_classes src/nexus/load/DropInSandbox.java
+```
+
+- 结果：**EXIT=0**（仅 deprecated/unchecked 提示，无 error）。
+- 产物：`/tmp/sa1_9_classes/nexus/load/DropInSandbox{,$BayDefineDecision,$EvidenceLedger,$SandboxEvidence,$SandboxOutcome}.class`
+- 过程记录：编译期间曾两次被兄弟代理的在途改动阻断（`MixinConflictGuard.isKernelShard`、`ForgeSrgRemapper.warnGapOnce` 缺符号），均为他人文件、未触碰；等待其收敛后同一命令转绿。另做了一次独立验证：`-cp "lib/*:dist/nexus-loader.jar"`（不使用 sourcepath）编译我的文件 → EXIT=0，证明本文件自身无符号问题。
+
+### 冒烟自检（纯逻辑，不跑真实游戏；`/home/z/sa19-smoke/Sa19Smoke.java`）
+`SMOKE-ALL-PASS`，覆盖：modJar 首位构造 / 空序降级 / 审计 PASS+FAIL / define 三态裁决 / 父委派谓词 / 闸门拒绝与放行 / Mixin 管线未激活直通不抛 / 证据首记+去重+jar 条目 / 真实 `dist/fixtures/fixture-dropin.jar` 证据采集（实测 1 条：`net/minecraft/server/MinecraftServer`）/ 三种裁决重载（含 HOST-POLLUTED 硬失败与旧 3 参兼容）/ `unloadBay` 清算台账 + 关舱 / `resetForSelfTest` / 真实 `NexusClassLoader(dropInSandbox=true)` 舱：URL 序审计 PASS、`net.minecraft.server.MinecraftServer` 舱内 CNFE（未被 define）、`unloadBay` 后 `isClosed()==true`。
+
+## REQUESTS（需主代理/其他文件所有者承接，我无权改）
+
+1. **接线到 NexusClassLoader（建议）**：`NexusClassLoader.toUrls` 可改调 `DropInSandbox.sandboxUrls(...)`（或在其构造器末尾调 `DropInSandbox.auditUrlOrder(this, getName(), jar)`），并在 P1/P2 的 define 前调用 `DropInSandbox.gateBayDefine(dropInSandbox, name, bytes, getName())`，使"白名单槽位必经 Mixin 管线"成为装载路径上的硬约束（当前为策略 API，四路守卫已保证白名单外不 define）。
+2. **裁决调用点接线**：`DropInSandbox.sandboxedOutcome(..., bayName)` 可在 drop-in 舱探测收尾处替换旧 3 参调用，使 SANDBOXED 自动携带证据（旧签名已兼容，不接线也不回归）。
+3. **卸载接线**：`runProbes` / `BukkitKernel` 卸载路径可在 `finally` 中改调 `DropInSandbox.unloadBay(loader, bayName)`（内部即 `NexusClassLoader.unload()` + 证据清算）。
+4. **白名单治理**：`VANILLA_BAY_DEFINE_WHITELIST` 目前为空集常量；若将来需放行引擎垫片，请在此单一常量处登记（自动强制 Mixin 管线），不要在各 define 路径内联放行。
+5. **已知边界（未变）**：谓词只覆盖 `net.minecraft.*`，`com.mojang.*` 替换面不在本类修复面（`src/nexus/scan/` 独占限制，移交主代理）。

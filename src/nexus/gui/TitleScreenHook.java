@@ -221,6 +221,23 @@ public final class TitleScreenHook {
     private static final ConcurrentHashMap<String, Class<?>> ON_PRESS_IMPLS =
             new ConcurrentHashMap<>();
 
+    /**
+     * V9.7：宿主加载器子加载器（defineClass 桥）。
+     * 生成的 OnPress 实现类必须定义在【宿主加载器的子加载器】——它 implements 宿主
+     * 混淆接口（如 fof$f），而内核加载器（TitleScreenHook 自身所在）看不到宿主类，
+     * 在内核加载器 define 会在实例化时 CNFE。回调目标统一指向 bootstrap 可见的
+     * {@code nexus.hooks.NexusHooks.onNexusButtonPressed()}（处处可解析）。
+     */
+    static final class HookDefiner extends ClassLoader {
+        HookDefiner(ClassLoader parent) {
+            super(parent);
+        }
+
+        Class<?> define(String name, byte[] bytes) {
+            return defineClass(name, bytes, 0, bytes.length);
+        }
+    }
+
     /** ASM 生成 OnPress 实现类（nexus.gui 包，避开宿主签名包）。 */
     private static Object newOnPressImplementation(Class<?> onPressClass,
             Class<?> buttonClass) throws Exception {
@@ -247,13 +264,19 @@ public final class TitleScreenHook {
             mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "onPress",
                     "(" + "L" + button + ";)V", null, null);
             mv.visitCode();
-            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/gui/TitleScreenHook",
-                    "onButtonPressed", "()V", false);
+            // V9.7：回调走 bootstrap 可见的 NexusHooks（内核加载器/宿主加载器双不可见
+            // 的 TitleScreenHook 不再作为生成类的静态调用目标）
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/hooks/NexusHooks",
+                    "onNexusButtonPressed", "()V", false);
             mv.visitInsn(Opcodes.RETURN);
             mv.visitMaxs(0, 2);
             mv.visitEnd();
             cw.visitEnd();
-            impl = java.lang.invoke.MethodHandles.lookup().defineClass(cw.toByteArray());
+            // V9.7：定义在宿主加载器子加载器（接口可解析），而非内核加载器
+            // （MethodHandles.lookup().defineClass 的旧路径在真实混淆客户端必 CNFE）
+            ClassLoader hostLoader = onPressClass.getClassLoader();
+            impl = new HookDefiner(hostLoader)
+                    .define(generated.replace('/', '.'), cw.toByteArray());
             ON_PRESS_IMPLS.putIfAbsent(key, impl);
         }
         return impl.getDeclaredConstructor().newInstance();

@@ -4,7 +4,7 @@ package org.bukkit.enchantments;
 
 import nexus.runtime.BehaviorProbe;
 
-public enum Enchantment {
+public enum Enchantment implements org.bukkit.Keyed {
     AQUA_AFFINITY,
     BINDING_CURSE,
     DEPTH_STRIDER,
@@ -44,10 +44,6 @@ public enum Enchantment {
         return null;
     }
 
-    public org.bukkit.NamespacedKey getKey() {
-        BehaviorProbe.record("org.bukkit.enchantments.Enchantment.getKey", "getKey()");
-        return null;
-    }
 
     public int getMaxLevel() {
         BehaviorProbe.record("org.bukkit.enchantments.Enchantment.getMaxLevel", "getMaxLevel()");
@@ -62,5 +58,18 @@ public enum Enchantment {
     public int getStartLevel() {
         BehaviorProbe.record("org.bukkit.enchantments.Enchantment.getStartLevel", "getStartLevel()");
         return 0;
+    }
+
+    /**
+     * 附魔键（minecraft:<小写常量名>）。
+     * 沙箱语义：常量名派生（真实 Bukkit 为Enchantment#getKey，形如 minecraft:protection）。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.enchantments.Enchantment.getKey", "getKey()");
+        // 常量名 → minecraft 键（插件以键做附魔配置/比较）
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
     }
 }

@@ -1,4 +1,4 @@
-# DOCUMENTATION — NexusLoader v9.6
+# DOCUMENTATION — NexusLoader v9.7
 
 > **口径**：本文档全部内容来自当前仓库实测（目录清单、源码、脚本逐行核对）。
 > 历史脉络见 `CHANGELOG.md`；空壳根因/行为化/历史加载器/版本检测分析见
@@ -69,6 +69,25 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 （3）**验证强化**——GUI 以 `[NEXUS-GUI-PROOF]` 特征日志 + xvfb 截图双证
 （`scripts/dual_end_test_runner.sh`，截图面 `tools/ScreenCapture.java`），
 `VerifyError|APPLICATION_ERROR` 即 FAILED，摘要含 `NEGATIVE-GATE` 行。
+
+**目标重映射调用链（v9.7 补注，javap 实测 `lib/sponge-mixin.jar` = fabric fork
+`0.17.5+mixin.0.8.7`；设计文档 `docs/real_client_gui_proof.md` §4）**：
+`-Dmixin.env.remapRefMap=true` 即 `MixinEnvironment$Option.REFMAP_REMAP`；`MixinConfig`
+初始化以插件 `getRefMapperConfig()`/`mixin.refmap.json` 载入 refmap JSON
+（`ReferenceMapper.read`），非默认 mapper 且开关为真时以
+`RemappingReferenceMapper.of(env, refMapper)` 包装并绑定 `env.getRemappers()`
+（`RemapperChain`）；mixin PREPARE 期 `MixinInfo.readDeclaredTargets` →
+`DeclaredTarget.of(String)` → `MixinInfo.remapClassName` → `MixinConfig.remapClassName`
+→ `MemberInfo.remapUsing(RemapperChain)` → `NexusIRemapper.map/mapMethodName/
+mapFieldName/mapDesc`（`TitleScreen → fof`、`init()V → aT_()V`）。挂载点
+`src/nexus/mixin/MixinSupport.java`：`MixinBootstrap.init()` 后、任何 `addConfig` 前，
+仅混淆宿主 `NexusIRemapper.activate(host.version)`；数据源
+`resources/nexus/obf/runtime_mappings.tiny`（203 条，`# version` 行消歧五宿主
+TitleScreen obf 名 doy/eeb/fdg/fof/fhk）或 `-Dmixin.env.refMapRemappingFile` 外部表。
+如实注记：无 refmap JSON 时 Mixin 回落默认 mapper、该链不参与目标名解析；树内
+title-obf 分片五个版本化 mixin 为硬 obf 目标（`@Mixin(targets = "fof", remap = false)`，
+`src/nexus/mixin/client/titlescreen/`），现网混淆宿主证据来自硬 obf 目标 + IRemapper
+自检 + `openAliasResource` 别名兜底（`TitleScreen.class → fof.class`）。
 
 **bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d；bootstrap 白名单
 v2 为 Round 6 集成，commit e6901639）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
@@ -269,13 +288,54 @@ COMPLETE: ALL HOSTS OK`，产物 `results/dual_end/summary.json`）。GUI 段按
 `plan.json` 只在 clientHost=1.21.1（mojmap 客户端）执行，其余四 obf 宿主无头
 跑并如实记 `guiProofOk=false`（GUI 证据面单一宿主承载，非缺陷）。master 侧
 混沌主线另有同语义 `NEGATIVE-GATE` 摘要行（`scripts/master_test_runner_v8.sh`，
-与 dual_end 同一契约字面量）。
+与 dual_end 同一契约字面量）。**v9.7 边界补齐**：本段 GUI 证据对象是 ClientHarness
+桩 TitleScreen（mojmap 宿主），不覆盖真实客户端渲染栈——真实 Mojang 客户端证据链
+见 §5.5。
 
 **验收面语义边界（R7-15 标注，R6-13 R01/R02 全灭实证）**：F3-GUI / F8 / RCON
 门通过只证明宿主进程本体健康（Done / 握手 / RCON 会话），**不证明 kernel 扫描链健康**（premain →
 NexusKernel.boot → mods 扫描 → nexus-probes → nexus-report.json 路径不在现行验收覆盖内，曾与混沌
 73 槽全灭并存）——kernel 扫描健康以**第 13 门 kernel-scan** 端到端断言为准（R7-2 在建）；
 同语义边界已落注 `scripts/code_review.sh` 头注释（SA-7.14）。
+
+### 5.5 真实客户端 GUI 证明链（v9.7，设计文档 `docs/real_client_gui_proof.md`）
+
+与 §5.4 的本质区别：被测对象是**真实 Mojang 客户端**（piston-meta `client.jar` +
+全量 libraries + assets，`-javaagent:dist/nexus-loader.jar`），等真实混淆
+`TitleScreen(fof).init()` 真执行后，以 Xvfb 帧缓冲真实截图 + `[NEXUS-GUI-PROOF]`
+特征日志双证。三件套：
+
+| 组件 | 职责 |
+|---|---|
+| `scripts/fetch_real_client.py` | 资产拉取（幂等，SHA1）：`real_client/<ver>/` 下 client jar + libraries（linux `rules` 过滤 + natives 解压）+ `real_client/assets/`（索引 + 对象全量，标题贴图必需）→ 写 `classpath.txt` 与 `launch.properties`（`assetIndex/mainClass/natives/assetsDir/javaVersion`）；`--version`/`--assets-limit N` |
+| `scripts/real_client_gui_test.sh` | 主脚本：`bash scripts/real_client_gui_test.sh --version 1.21.1 --work <dir> [--timeout 420]`（环境 `JDK` / `REAL_CLIENT_XMX` 默认 1400M / `REAL_CLIENT_DISPLAY` 默认 97）。五阶段：资产硬门禁 → `Xvfb :97 -screen 0 1024x768x24 -fbdir <work>/fb` → 启动真实客户端（`-Djava.awt.headless=false -Dmixin.env.remapRefMap=true -Dnexus.side=client -Dnexus.home=<work>/game`）→ 5s 轮询 PROOF / 致命标记 / 进程退出 / 超时 → PROOF 后 8s 截图 + 断言。退出码 0=PASS / 1=FAILED / 2=资产缺失 / 64=用法错误 |
+| `tools/xwd2png.py` | `Xvfb_screen0`（XWD1，大端 25 字头，version 7 / 32bpp）→ Pillow PNG；打印尺寸/字节数与 nonblank 占比（仅打印，不参与判定）。零外部工具依赖（无 scrot/xwd/ImageMagick 亦可） |
+
+产物（`--work` 目录）：`real_client_gui.out`（全量 stdout/stderr）、
+`real_client_screenshot.png`、`real_client_gui.json`（`verdict/proof/screenshot/
+shotBytes/crashReports/fatalMarkers/mixinAppliedFoF/targetMissing/elapsedSec`）；
+终态行 `REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)` 或
+`REAL-CLIENT-GUI: FAIL (<原因>)`。
+
+**红线断言清单（零容忍，六条缺一即 FAILED）**：
+
+| # | 断言 | 判定标准 |
+|---|---|---|
+| 1 | 特征日志 | 日志含 `[NEXUS-GUI-PROOF]`（`NexusHooks.onTitleScreenInit`，纯反射 children 计数） |
+| 2 | 真实截图 | `real_client_screenshot.png` 存在且 **> 50000 字节**（Xvfb 帧缓冲，非模拟帧） |
+| 3 | 崩溃报告 | `<work>/game/crash-reports/` 不存在或为空 |
+| 4 | 致命标记 | `VerifyError\|APPLICATION_ERROR` 命中 = 0（轮询期另含 `MixinApplyError` / `Exception in thread "main"` 即 FATAL 早停） |
+| 5 | 目标缺失 | `was not found` 命中 = 0（Mixin 目标解析失败零容忍） |
+| 6 | 织入证据 | `Mixin applied to fof` 命中 ≥ 1；版本化处理器另打 `[NEXUS-TITLE-MIXIN] <类名> init TAIL reached` 旁证 |
+
+字面量与 `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`），
+脚本内为独立 grep 常量（未接单一来源，REQUEST）。
+
+**状态（如实）**：设计入档；`real_client/1.21.1/` 已有 client jar + libraries +
+natives，`classpath.txt`/`launch.properties` 待 fetch 脚本生成；入档时树内无
+`real_client_gui.json` 真跑产物，**不宣称 PASS**。已知设计缺口：复用既有可用
+`DISPLAY`（`xdpyinfo` 成功）时帧缓冲目录置空 → 截图分支跳过 → 必 FAILED（无头
+环境不受影响；修法 = 改走 xwd / `tools/ScreenCapture.java` 兜底）。
 
 ## 6. 审查门禁与文档查证用法
 
@@ -328,21 +388,23 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **Round 7 集成值**（commit cbb80828，2027-01-01
-> 集成批回填——trampoline / 跨版桥生产接线 / 观测面五件套 / 验收第 13 门等
-> 全量重算）。**Round 8 在途漂移注记**（R8-16 双拍巡检）：R8 子代理并行落码中
-> （LuckPerms adventure + P0 permissions、八簇翻译桥/继承链修复等）——首拍
-> （15:31Z）missing=0 与集成值一致；次拍（15:40Z）missing=8（files=7779 /
-> total=30311 / recorded=25442 / handwritten=3285，在途落码所致）——锚点值
-> 不在轮中预改，**成员计数 Round 8 集成时重算回填**（verify_docs 会如实报
-> missing，属预期在途态；文件引用面不受影响）。
+> **锚点口径**：下表为 **v9.7 Round 1 在途快照**（2027-01-02，SA-1.16 文档同步时
+> `tools/verify_docs.py` 复算回填，具体值以表内锚点为准）。相对 Round 8 集成值
+> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1 并行子代理在途落码；
+> 门禁 1/3 在途红项：LITERAL_BODY 2 处
+> `src/nexus/render/opengl/OpenGLRendererBridge.java`、
+> `src/nexus/translate/nsme/NsmeBridgeRegistry.java`，EMPTY_CTOR 1 处
+> `src/org/bukkit/Registry.java`——文档只回填复算值不改代码，**成员计数与六类
+> 计数于 Round 1 集成时由主代理重算回填**（verify_docs 对在途漂移会如实报
+> missing，属预期；文件引用面不受影响）。
+> 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7787 | `tools/ast_analyzer.py` |
-| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7788 | `tools/ast_analyzer.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.0 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30429 | `tools/coverage_checker.py` |
-| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1584 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25469 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3376 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30675 | `tools/coverage_checker.py` |
+| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25508 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3582 | `tools/coverage_checker.py` |

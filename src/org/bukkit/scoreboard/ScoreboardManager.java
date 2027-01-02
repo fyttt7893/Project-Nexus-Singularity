@@ -4,10 +4,43 @@ package org.bukkit.scoreboard;
 
 import nexus.runtime.BehaviorProbe;
 
-public class ScoreboardManager {
+/**
+ * org.bukkit.scoreboard.ScoreboardManager（计分板管理器）。
+ *
+ * <p>R1-7 形态修正 + 行为补全：原为 class（真实 Bukkit 为<strong>接口</strong>，插件
+ * {@code invokeinterface} 调用会 ICCE），且缺 {@code getNewScoreboard()}（ EssentialsX/
+ * TAB/PlaceholderAPI 计分板面高频调用，缺失即 NSME）。
+ *
+ * <p>沙箱语义：返回轻量计分板实例（Scoreboard 全 default 成员，无需宿主状态）；
+ * 主计分板与新建计分板语义一致（隔离舱无计分板持久化面，均不落盘）。
+ */
+public interface ScoreboardManager {
 
-    public org.bukkit.scoreboard.Scoreboard getMainScoreboard() {
-        BehaviorProbe.record("org.bukkit.scoreboard.ScoreboardManager.getMainScoreboard", "getMainScoreboard()");
-        return null;
+    /**
+     * 主计分板。
+     * 沙箱语义：返回轻量实例（非 null）——插件普遍直接 {@code getMainScoreboard().getObjective(...)}。
+     *
+     * @return 计分板（永不 null）
+     */
+    default org.bukkit.scoreboard.Scoreboard getMainScoreboard() {
+        BehaviorProbe.record("org.bukkit.scoreboard.ScoreboardManager.getMainScoreboard",
+                "getMainScoreboard()");
+        // 轻量实例：Scoreboard 全 default 成员，隔离舱无计分板状态面
+        return new org.bukkit.scoreboard.Scoreboard() {
+        };
+    }
+
+    /**
+     * 新建计分板。
+     * 沙箱语义：每次返回新实例（与真实"每玩家独立计分板"语义一致，互不干扰）。
+     *
+     * @return 新计分板（永不 null）
+     */
+    default org.bukkit.scoreboard.Scoreboard getNewScoreboard() {
+        BehaviorProbe.record("org.bukkit.scoreboard.ScoreboardManager.getNewScoreboard",
+                "getNewScoreboard()");
+        // 新实例：插件按玩家分配独立计分板，实例隔离避免串号
+        return new org.bukkit.scoreboard.Scoreboard() {
+        };
     }
 }

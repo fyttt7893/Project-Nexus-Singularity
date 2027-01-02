@@ -10,13 +10,16 @@
 #                                        [--slots 16] [--modset a.jar,b.jar]
 #                                        [--dry-run] [--client-host 1.20.4]
 #                                        [--timeout-done 600] [--timeout-probe 900]
-#                                        [--timeout-client 300]
+#                                        [--timeout-client 300] [--timeout-real-gui 420]
 #
 # 流程（真实执行时，每宿主依次）:
 #   [0] dual_end_plan.py：模组集解析 + 资产就位硬门禁（缺失即退出 2）
 #   [0b] R6-11 依赖解析：模组集 mods.toml/neoforge.mods.toml dependencies 声明
 #       （ModScanner 同口径）-> data/components 池 modId+生态双实证定位依赖 jar
 #       （waystones->balm；依赖槽在配额窗口外 = ×4 NCDFE 根因）-> stage_deps.json
+#   [0c] V9.7 红线 1（SA-1.4）真实客户端资产版本解析（只读探测，不启动进程）：
+#       real_client/<版本>/classpath.txt 缺失于 $CLIENT_HOST 则回退 1.21.1（当前唯一
+#       就位的真实客户端资产）并打一行说明；dry-run 仅打印 REAL-CLIENT-GUI: DRYRUN
 #   [1] 服务端端：宿主 server jar（保留版本化文件名 server-<host>.jar，
 #       供 VersionDetector L4 classpath 通道真实命中）+ nexus-loader javaagent 启动，
 #       等待 "Done (" + NEXUS-ROUND-SUMMARY，采集 nexus-report.json per-mod 判定
@@ -27,13 +30,27 @@
 #   [2] 客户端端：nexus.load.ClientHarness 无头驱动（-Dnexus.side=client + 真实
 #       client.jar 隔离舱类路径），同一模组集逐 mod 采集客户端判定
 #       （R6-11：声明依赖 jar 经 extras 参数传入舱内，双端依赖可见性一致）
-#   [2b] V9.6 R1-2（SA-1.2）GUI 双重验证：虚拟显示（xvfb-run，损坏时直启 Xvfb）下
-#       启动 ClientHarness --verify-gui（-Djava.awt.headless=false）+ sleep 10 +
-#       真实截图（scrot -> xwd -> Java AWT Robot 兜底；>10240 字节 -> GUI_SHOT=OK），
-#       断言 [NEXUS-GUI-PROOF] / "Mixin applied to" 特征日志；VerifyError /
-#       APPLICATION_ERROR / crash-reports 非空 -> 立即 FAILED + exit 1
+#   [2b] V9.7 红线 1（SA-1.4）GUI 双轨验证——桩 TitleScreen 上注入成功（副轨）不能
+#       证明真实混淆客户端菜单出现，故主轨必须跑【真实 Mojang 客户端】：
+#       [2b-A] 主轨：bash scripts/real_client_gui_test.sh --version <[0c] 解析版本>
+#           --work <stage>/gui_real（Xvfb 帧缓冲 + -javaagent nexus-loader 启动真实
+#           客户端，轮询 [NEXUS-GUI-PROOF]）。红线 1 四断言缺一即 FAILED：
+#           (1) PROOF 特征日志 [NEXUS-GUI-PROOF] 出现；
+#           (2) 真实截图 real_client_screenshot.png >50KB（Xvfb 帧缓冲 -> PNG）；
+#           (3) 客户端输出无 VerifyError / APPLICATION_ERROR；
+#           (4) crash-reports/ 为空。
+#           子脚本退出码 -> REAL_GUI_RC（0=PASS/1=FAILED/2=资产缺失），其 stdout 的
+#           REAL-CLIENT-GUI 行原样透传；REAL_GUI_RC!=0 -> failures.txt + 立即 exit 1
+#           （崩溃零容忍，副轨与联合判定均不再执行）
+#       [2b-B] 副轨（V9.6 R1-2 桩回归，保留）：虚拟显示（xvfb-run，损坏时直启 Xvfb）下
+#           启动 ClientHarness --verify-gui（-Djava.awt.headless=false）+ sleep 10 +
+#           真实截图（scrot -> xwd -> Java AWT Robot 兜底；>10240 字节 -> GUI_SHOT=OK），
+#           断言 [NEXUS-GUI-PROOF] / "Mixin applied to" 特征日志；VerifyError /
+#           APPLICATION_ERROR / crash-reports 非空 -> 立即 FAILED + exit 1
 #   [3] dual_end_judge.py：联合判定 + BASE-VERSION 断言（检测值 != unknown/unresolved
 #       且 == 宿主真实版本），写 results/dual_end/dual_<host>.json + summary.json
+#       （V9.7：合并 real_client_gui.json -> 字段 realClientGui；verdict!=PASS 或四断言
+#       独立复验不过 -> HOST_REAL_CLIENT_GUI_FAILED，退出码非 0）
 #
 # 启动参数来源（设计决策，全部从既有脚本逐字提取）:
 #   服务端 JVM 参数  <- scripts/master_test_runner_v8.sh [4/8]（-Xmx2200M
@@ -45,7 +62,9 @@
 #     枚举 dist/lib/*.jar classpath——引号内 glob 不展开的 Round 1 事故教训）
 #
 # 退出码: 0=全部宿主 HOST_OK；1=存在 HOST_SERVER_CRASH/HOST_BASE_VERSION_MISMATCH/
-#         GUI 段红线 3 崩溃证据（立即 exit 1）；2=资产缺失（dry-run 对账单）；
+#         GUI 段红线 3 崩溃证据 / 真实客户端 GUI 主轨失败（REAL_GUI_RC!=0，含资产
+#         缺失 rc=2——V9.7 红线 1 下无真实截图即未验证，均立即 exit 1）；
+#         2=资产缺失（dry-run 对账单）；
 #         3=已有 dual_end 运行；64=参数错误
 set -uo pipefail
 
@@ -82,10 +101,11 @@ CLIENT_HOST="1.20.4"
 TIMEOUT_DONE=600     # 服务端到达 Done 的最长秒数（master_v8: 300×2s）
 TIMEOUT_PROBE=900    # NEXUS-ROUND-SUMMARY 的最长秒数（master_v8: 450×2s）
 TIMEOUT_CLIENT=300   # 单 mod ClientHarness 的最长秒数（内部探测看门狗 20s）
+TIMEOUT_REAL_GUI=420 # [2b-A] 真实客户端 GUI 主轨轮询上限秒数（real_client_gui_test.sh --timeout）
 DRY_RUN=0
 
 usage() {
-   sed -n '2,41p' "$0" | sed 's/^# \{0,1\}//'
+   sed -n '2,58p' "$0" | sed 's/^# \{0,1\}//'   # 止于"启动参数来源"块末行（改头部需同步）
   cat <<'EOF'
 参数:
   --hosts <csv>     宿主版本子集（缺省全部五个；未知宿主拒绝执行）
@@ -93,8 +113,10 @@ usage() {
   --modset <csv>    显式模组集（文件名或 ROOT 相对路径；缺省走配额 manifest）
   --dry-run         只验证资产就位并打印计划，不启动任何游戏进程
   --client-host V   客户端 harness 真实 client.jar 宿主（缺省 1.20.4）
-  --timeout-done S / --timeout-probe S / --timeout-client S   超时（秒）
-环境变量: DUAL_END_JDK / JDK 覆盖 JDK21 路径
+  --timeout-done S / --timeout-probe S / --timeout-client S / --timeout-real-gui S
+                    超时（秒；real-gui = [2b-A] 真实客户端 GUI 主轨轮询上限，缺省 420）
+环境变量: DUAL_END_JDK / JDK 覆盖 JDK21 路径；REAL_CLIENT_XMX / REAL_CLIENT_DISPLAY
+          透传 real_client_gui_test.sh（真实客户端堆上限 / Xvfb 显示号）
 EOF
 }
 
@@ -108,6 +130,7 @@ while [ $# -gt 0 ]; do
     --timeout-done) TIMEOUT_DONE="${2:?}"; shift 2 ;;
     --timeout-probe) TIMEOUT_PROBE="${2:?}"; shift 2 ;;
     --timeout-client) TIMEOUT_CLIENT="${2:?}"; shift 2 ;;
+    --timeout-real-gui) TIMEOUT_REAL_GUI="${2:?}"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "FATAL: 未知参数: $1" >&2; usage >&2; exit 64 ;;
@@ -117,7 +140,7 @@ done
 if ! [ "$SLOTS" -ge 1 ] 2>/dev/null; then
   echo "FATAL: --slots 必须为正整数（得到: $SLOTS）" >&2; exit 64
 fi
-for t in "$TIMEOUT_DONE" "$TIMEOUT_PROBE" "$TIMEOUT_CLIENT"; do
+for t in "$TIMEOUT_DONE" "$TIMEOUT_PROBE" "$TIMEOUT_CLIENT" "$TIMEOUT_REAL_GUI"; do
   if ! [ "$t" -ge 1 ] 2>/dev/null; then echo "FATAL: 超时必须为正整数" >&2; exit 64; fi
 done
 
@@ -309,8 +332,27 @@ then
   printf '{"modsetCount":0,"byMod":{},"stageFiles":[]}' > "$DEPS_JSON"
 fi
 
+# ---------------- [0c] V9.7 红线 1（SA-1.4）：真实客户端资产版本解析（只读探测） ----------------
+# [2b-A] 主轨 real_client_gui_test.sh 依赖 real_client/<版本>/classpath.txt +
+# launch.properties（scripts/fetch_real_client.py 产出）。$CLIENT_HOST（缺省 1.20.4）
+# 无该资产则回退 1.21.1（当前唯一就位的真实客户端资产）并打一行说明；两者皆无则
+# 保持 $CLIENT_HOST 交给主轨脚本以退出码 2 报资产缺失（runner 判 FAILED + exit 1）。
+# 本段只做 [ -f ] 探测，不启动任何进程（dry-run 语义保持）。
+REAL_GUI_VERSION="$CLIENT_HOST"
+if [ ! -f "$ROOT/real_client/$CLIENT_HOST/classpath.txt" ] && [ "$CLIENT_HOST" != "1.21.1" ] \
+    && [ -f "$ROOT/real_client/1.21.1/classpath.txt" ]; then
+  REAL_GUI_VERSION="1.21.1"
+  echo "-- [0c] 真实客户端资产: real_client/$CLIENT_HOST/classpath.txt 缺失 -> [2b-A] 主轨回退 1.21.1（当前仅 1.21.1 就位）"
+fi
+
 if [ "$DRY_RUN" = "1" ]; then
   echo "-- dry-run 模式：不启动任何游戏进程，计划与资产校验完成。"
+  # V9.7 红线 1：dry-run 跳过真实客户端段（不启动 Xvfb / java），仅打印资产探测结果
+  if [ -f "$ROOT/real_client/$REAL_GUI_VERSION/classpath.txt" ]; then
+    echo "REAL-CLIENT-GUI: DRYRUN (version=$REAL_GUI_VERSION 资产就位; 真实客户端未启动)"
+  else
+    echo "REAL-CLIENT-GUI: DRYRUN (version=$REAL_GUI_VERSION 资产缺失 real_client/$REAL_GUI_VERSION/classpath.txt; 真实执行前需: python3 scripts/fetch_real_client.py --version $REAL_GUI_VERSION)"
+  fi
   python3 -c "
 import json
 d = json.load(open('$DEPS_JSON'))
@@ -720,6 +762,39 @@ for m in plan['modset']:
     echo "$HOST base-version-mismatch detected=${BV:-absent}" >> "$RESULTS_DIR/failures.txt"
   fi
 
+  # ---------- [2b-A] 主轨（V9.7 红线 1，SA-1.4）：真实混淆客户端 GUI 截图验证 ----------
+  # 桩 TitleScreen（副轨 [2b-B]）只能证明注入链在桩上工作，不能证明真实混淆客户端
+  # 上菜单出现。主轨调用 scripts/real_client_gui_test.sh：Xvfb 帧缓冲下以
+  # -javaagent nexus-loader 启动真实 Mojang 客户端（版本 = [0c] 解析），轮询
+  # [NEXUS-GUI-PROOF]，红线 1 四断言缺一即 FAILED：(1) PROOF 特征日志 (2) 真实截图
+  # >50KB (3) 无 VerifyError/APPLICATION_ERROR (4) crash-reports/ 为空。
+  # 工作目录独立于副轨 $GUI_DIR（副轨会 rm -f 同名 xvfb.out 等残留）；stdout/stderr
+  # 经 tee 原样透传并落盘 runner_stdout.out；PIPESTATUS[0] 取子脚本退出码（pipefail
+  # 下管道整体状态不等于子脚本状态）。REAL_GUI_RC!=0 -> failures.txt + 立即 exit 1
+  # （崩溃零容忍：副轨与联合判定均不再执行；资产缺失 rc=2 同样不放行——无真实截图
+  # 即未验证）。
+  GUI_OK=1
+  GUI_REAL_DIR="$STAGE/gui_real"; mkdir -p "$GUI_REAL_DIR"
+  GUI_REAL_OUT="$GUI_REAL_DIR/runner_stdout.out"
+  GUI_REAL_JSON="$GUI_REAL_DIR/real_client_gui.json"
+  GUI_REAL_RC=0
+  echo "   -- [2b-A] 真实客户端 GUI 主轨（real_client_gui_test.sh version=$REAL_GUI_VERSION timeout=${TIMEOUT_REAL_GUI}s work=$GUI_REAL_DIR）"
+  bash "$ROOT/scripts/real_client_gui_test.sh" --version "$REAL_GUI_VERSION" \
+      --work "$GUI_REAL_DIR" --timeout "$TIMEOUT_REAL_GUI" 2>&1 | tee "$GUI_REAL_OUT"
+  GUI_REAL_RC=${PIPESTATUS[0]}
+  if ! grep -q '^REAL-CLIENT-GUI:' "$GUI_REAL_OUT" 2>/dev/null; then
+    # 子脚本未产出判定行（exit 2 资产缺失 / 64 参数错误只打 FATAL 到 stderr）
+    echo "REAL-CLIENT-GUI: FAIL (real_client_gui_test.sh exit=$GUI_REAL_RC 未产出判定行; 见 $GUI_REAL_OUT)"
+  fi
+  if [ "$GUI_REAL_RC" != "0" ]; then
+    GUI_OK=0
+    [ "$GUI_REAL_RC" = "2" ] && echo "   HINT: 真实客户端资产缺失 -> python3 scripts/fetch_real_client.py --version $REAL_GUI_VERSION"
+    echo "$HOST real-client-gui-failed rc=$GUI_REAL_RC" >> "$RESULTS_DIR/failures.txt"
+    echo "===== DUAL-END RUN COMPLETE WITH FAILURES（真实客户端 GUI 主轨未通过，红线 1 零容忍） ====="
+    exit 1
+  fi
+
+  # ---------- [2b-B] 副轨（V9.6 R1-2 桩回归，保留）：ClientHarness --verify-gui ----------
   # V9.2 红线 1：F3 GUI 注入行为级证据（GUI 验证 JVM，真实 Mixin 织入）
   # V9.6 R1-2（SA-1.2）：双重验证——
   #   (a) 虚拟显示（xvfb-run；损坏时直启 Xvfb）下启动被测 GUI 验证 JVM
@@ -730,7 +805,6 @@ for m in plan['modset']:
   #   (c) 红线 3 负面断言：VerifyError / APPLICATION_ERROR / crash-reports 非空
   #       -> 立即 FAILED 行 + exit 1。
   # 显示包装层完全不可用 -> 回退原无头方式并标记 GUI_SHOT=SKIP（其余断言照常）。
-  GUI_OK=1
   GUI_DIR="$STAGE/gui"; mkdir -p "$GUI_DIR"
   GUI_OUT="$GUI_DIR/gui.out"
   GUI_SHOT="SKIP"
@@ -898,11 +972,13 @@ INNER_EOS
     HOSTS_FAILED=$((HOSTS_FAILED+1))
   fi
 
-  # ---------- [3] 联合判定 + 结果落盘 ----------
+  # ---------- [3] 联合判定 + 结果落盘（V9.7：real_client_gui.json 经 --real-client-gui-*
+  # 双通道合入 judge -> realClientGui 字段；主轨已 PASS 才会走到这里） ----------
   if python3 scripts/dual_end_judge.py --host "$HOST" --stage "$STAGE" \
       --plan "$PLAN_JSON" --out "$RESULTS_DIR" \
       --server-done "$DONE" --round-summary "$SUMMARY" --stopped-clean "$STOP_CLEAN" \
-      --gui-ok "$GUI_OK"; then
+      --gui-ok "$GUI_OK" \
+      --real-client-gui-json "$GUI_REAL_JSON" --real-client-gui-rc "$GUI_REAL_RC"; then
     HOST_VERDICT=$(python3 -c "
 import json
 r = json.load(open('$RESULTS_DIR/dual_$HOST.json'))
@@ -935,9 +1011,10 @@ print('joint: %s' % json.dumps(s['jointCounts'], ensure_ascii=False))
 for h in sorted(s['perHost']):
     p = s['perHost'][h]
     b = s['baseVersionAsserts'][h]
-    print('  %-8s %-26s BASE-VERSION %s(期望 %s)=%s dualOkRate=%s'
+    print('  %-8s %-26s BASE-VERSION %s(期望 %s)=%s dualOkRate=%s realClientGui=%s'
           % (h, p['hostVerdict'], b['detected'] or '<absent>', b['expected'],
-             'PASS' if b['ok'] else 'FAIL', p['dualOkRate']))
+             'PASS' if b['ok'] else 'FAIL', p['dualOkRate'],
+             'PASS' if p.get('realClientGuiOk') else 'FAIL'))
 "
 echo "end:    $(date -u +%FT%TZ)"
 if [ "$HOSTS_FAILED" = "0" ]; then

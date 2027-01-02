@@ -123,6 +123,131 @@ public interface Server {
     /** 热修复 #21（Round 5：Chunky 真实调用）。 */
     org.bukkit.plugin.ServicesManager getServicesManager();
 
+    // ==================== R1-7（SA-1.7）：深层 API 行为级补全 ====================
+
+    /**
+     * 按值类型取注册表（1.13+ 注册表面）。
+     * 沙箱语义：委托 {@code Registry.lookup(Class)}——命中返真实常量池注册表
+     * （MATERIAL/EFFECT/ATTRIBUTE/…），未知类型返空注册表（不返 null，遍历/流安全）。
+     *
+     * @param type 值类型
+     * @param <T> 值类型
+     * @return 注册表（永不 null）
+     */
+    default <T extends org.bukkit.Keyed> org.bukkit.Registry<T> getRegistry(Class<T> type) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getRegistry",
+                "getRegistry(java.lang.Class)");
+        // 类型 → 常量注册表（未知类型空注册表，避免调用方 NPE）
+        return org.bukkit.Registry.lookup(type);
+    }
+
+    /**
+     * 按名取世界。
+     * 沙箱语义：查找语义——隔离桩无世界注册表面时未命中返 null（真实 API 契约）。
+     *
+     * @param name 世界名
+     * @return 世界或 null
+     */
+    default org.bukkit.World getWorld(String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getWorld", "getWorld(java.lang.String)");
+        // 查找语义：未命中返 null（与 Bukkit.getWorld 同构）
+        return null;
+    }
+
+    /**
+     * 按 UUID 取世界（1.16+）。
+     * 沙箱语义：同 {@link #getWorld(String)}，未命中返 null。
+     *
+     * @param uuid 世界 UUID
+     * @return 世界或 null
+     */
+    default org.bukkit.World getWorld(UUID uuid) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getWorld", "getWorld(java.util.UUID)");
+        // 查找语义：未命中返 null
+        return null;
+    }
+
+    /**
+     * 按键取进度（1.12+）。
+     * 沙箱语义：隔离桩无进度数据面，未命中返 null（插件普遍判空后跳过）。
+     *
+     * @param key 进度键
+     * @return 进度或 null
+     */
+    default org.bukkit.advancement.Advancement getAdvancement(org.bukkit.NamespacedKey key) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getAdvancement",
+                "getAdvancement(org.bukkit.NamespacedKey)");
+        // 无进度数据面：null（真实 API 契约）
+        return null;
+    }
+
+    /**
+     * 取封禁列表（1.13.4+ 面含嵌套枚举 BanList.Type）。
+     * 沙箱语义：返回<strong>有状态</strong>列表实例（add→isBanned→getBanEntry 往返成立，
+     * 内存存储不落盘）——原生成面无此方法，插件（EssentialsX/LuckPerms）调用即 NSME。
+     *
+     * @param type 封禁目标类型
+     * @return 封禁列表（永不 null）
+     */
+    default org.bukkit.BanList getBanList(final org.bukkit.BanList.Type type) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getBanList",
+                "getBanList(org.bukkit.BanList$Type)");
+        // 有状态承载：每类型独立记录表（内存，不写 banned-*.json）
+        final java.util.Map<String, org.bukkit.BanEntry> entries = new java.util.LinkedHashMap<>();
+        return new org.bukkit.BanList() {
+            @Override
+            public org.bukkit.BanEntry addBan(String target, String reason, java.util.Date expires,
+                    String source) {
+                // 真实记录：写入即生效（isBanned/getBanEntry 可读回）
+                org.bukkit.BanEntry entry = new org.bukkit.BanEntry(target, reason, expires, source);
+                entries.put(target, entry);
+                return entry;
+            }
+
+            @Override
+            public java.util.Set getBanEntries() {
+                // 只读快照（遍历安全）
+                return java.util.Collections.unmodifiableSet(
+                        new java.util.LinkedHashSet<>(entries.values()));
+            }
+
+            @Override
+            public org.bukkit.BanEntry getBanEntry(String target) {
+                // 按目标查记录（未命中 null）
+                return target == null ? null : entries.get(target);
+            }
+
+            @Override
+            public boolean isBanned(String target) {
+                // 记录命中即封禁（过期条目视为未封禁，与真实语义一致）
+                org.bukkit.BanEntry entry = target == null ? null : entries.get(target);
+                return entry != null && !entry.hasExpired();
+            }
+
+            @Override
+            public void pardon(String target) {
+                // 真移除（未命中 no-op）
+                if (target != null) {
+                    entries.remove(target);
+                }
+            }
+        };
+    }
+
+    /**
+     * 取计分板管理器。
+     * 沙箱语义：返回轻量实现（主计分板/新建计分板均为隔离实例，无持久化面）。
+     *
+     * @return 计分板管理器（永不 null）
+     */
+    default org.bukkit.scoreboard.ScoreboardManager getScoreboardManager() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getScoreboardManager",
+                "getScoreboardManager()");
+        // 接口全 default 成员：匿名承载（无计分板状态面）
+        return new org.bukkit.scoreboard.ScoreboardManager() {
+        };
+    }
+
     // ==================== R7-12：LuckPerms P2 server/Folia 杂项（bukkit_gap_report.md §4-17~22） ====================
 
     /** R7-12：真实 Bukkit 面——实体选择器求值（#17，BukkitCommandExecutor）。 */

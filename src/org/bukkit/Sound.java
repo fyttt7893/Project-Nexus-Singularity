@@ -1,7 +1,8 @@
 package org.bukkit;
+import nexus.runtime.BehaviorProbe;
 
 /** org.bukkit.Sound（内核 API 面，Chunky 引用）。 */
-public enum Sound {
+public enum Sound implements org.bukkit.Keyed {
     ENTITY_EXPERIENCE_ORB_PICKUP,
     BLOCK_NOTE_BLOCK_PLING,
     UI_BUTTON_CLICK,
@@ -45,5 +46,18 @@ public enum Sound {
     ENTITY_ZOMBIE_VILLAGER_CURE,
     ITEM_AXE_STRIP,
     ITEM_BOOK_PAGE_TURN,
-    ITEM_BOOK_PUT
+    ITEM_BOOK_PUT;
+
+    /**
+     * 声音键（minecraft:<小写常量名>）。
+     * 沙箱语义：编译期常量名派生（真实 Bukkit 同形），插件以它做配置键/比较，不再返 null。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.Sound.getKey", "getKey()");
+        // 常量名 → minecraft 键（与 vanilla 声音事件键一致）
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
+    }
 }

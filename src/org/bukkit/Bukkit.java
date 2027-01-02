@@ -244,6 +244,33 @@ public final class Bukkit {
         return d != null ? d.intValue() : 0;
     }
 
+    // ==================== R1-7（SA-1.7）：深层 API 行为级补全 ====================
+
+    /**
+     * 按值类型取注册表（静态门面，与 {@code Server#getRegistry} 同构）。
+     * 沙箱语义：委托 {@code Registry.lookup(Class)}——命中返真实常量池注册表，未知类型
+     * 返空注册表（不返 null，遍历/流安全）。
+     *
+     * @param type 值类型
+     * @param <T> 值类型
+     * @return 注册表（永不 null）
+     */
+    public static <T extends org.bukkit.Keyed> org.bukkit.Registry<T> getRegistry(Class<T> type) {
+        BehaviorProbe.record("org.bukkit.Bukkit.getRegistry",
+                "(Ljava/lang/Class;)Lorg/bukkit/Registry;");
+        Server s = __nexus_server;
+        if (s != null) {
+            try {
+                return s.getRegistry(type);
+            } catch (Throwable t) {
+                BehaviorProbe.record("org.bukkit.Bukkit.getRegistry",
+                        "forward failed: " + t.getClass().getSimpleName());
+            }
+        }
+        // 未绑定 Server 时直接走静态注册表（常量池不依赖宿主）
+        return org.bukkit.Registry.lookup(type);
+    }
+
     /** 世界列表。未绑定时语义默认值为不可变空列表（无世界）。 */
     public static java.util.List<World> getWorlds() {
         BehaviorProbe.record("org.bukkit.Bukkit.getWorlds", "()Ljava/util/List;");

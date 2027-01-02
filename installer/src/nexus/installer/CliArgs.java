@@ -14,7 +14,7 @@ import java.util.List;
  *   --target <dir>          目标 .minecraft / 服务端目录
  *   --version <ver>         基础 Minecraft 版本（inheritsFrom；缺省自动探测）
  *   --jar <file>            nexus-loader.jar 路径（缺省取安装器同目录）
- *   --mirror <url>          依赖下载镜像（缺省 Maven Central + Fabric Maven）
+ *   --mirror <url>          预留选项（自包含单库安装不下载任何外部依赖，当前无效果）
  *   --offline               禁用网络（本地 dist/lib 部署，缺失即失败）
  *   --verbose               详细输出
  *   --help / -h             用法
@@ -190,8 +190,8 @@ public final class CliArgs {
                 + "  --target <dir|ver>   目标 .minecraft / 服务端目录；取值为 MC 版本形态\n"
                 + "                       （如 1.21.1 / 24w06a）时等价 --version（双模式）\n"
                 + "  --version <ver>      基础 Minecraft 版本（缺省自动探测）\n"
-                + "  --jar <file>         nexus-loader.jar 路径（缺省安装器同目录）\n"
-                + "  --mirror <url>       依赖镜像（缺省 Maven Central + Fabric Maven）\n"
+                + "  --jar <file>         nexus-loader.jar 路径（缺省安装器同目录：universal > fat > thin）\n"
+                + "  --mirror <url>       预留选项（单库自包含安装不下载外部依赖，当前无效果）\n"
                 + "  --offline            禁用网络（本地部署，缺失即失败）\n"
                 + "  --verbose            详细输出\n"
                 + "  --help               本帮助\n"

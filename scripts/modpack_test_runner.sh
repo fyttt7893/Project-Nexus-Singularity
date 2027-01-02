@@ -1,6 +1,26 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v9.9 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
+# modpack_test_runner.sh v10.0 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v10.0 变更（Round 1，SA-1.14 runner 加固）—— per-round 结构化结果 + 轮询锁死 + 单实例锁：
+#   * per-round JSON：每轮结束写 results/modpack/round_<N>.json（round/verdict=PASS|FAILED/
+#     functional/failed/elapsed_s/mode/slots/stamp_dir）——真实模式 1 轮 = 1 个并发批次
+#     （launch_batch），dry-run 1 轮 = 1 个选中 wave，--legacy-fetch 1 轮 = 1 个整合包 boot。
+#     每次运行重写全套（单实例锁内清理上一轮 round_*.json，幂等）。
+#   * MODPACK-SUMMARY 行：全部轮次结束后打印（并落在 STAMPDIR/summary.txt 末行）——
+#     rounds/round_failed/functional/failed/elapsed 计数；任一轮 verdict=FAILED → 非零退出
+#     （真实模式 exit 1；dry-run 占位 .rc 恒 0 → 恒 PASS、rc=0 语义不变；--depscan-strict
+#     exit 3 优先级不变；--legacy-fetch round_failed>0 亦 exit 1）。
+#   * 红线 3（后台轮询锁死）：--legacy-fetch 服务端 Popen 后必须 while+sleep(3s) 轮询至
+#     "Done (" / NEXUS-ROUND-SUMMARY / crash 标记（"Exception in thread \"main\"" / LinkageError）
+#     / 进程退出 之一（带 deadline），禁止 nohup 后直接返回；本轮补 crash 标记提前终止
+#     （原仅 proc.poll()+Done+SUMMARY）。真实模式并发批次后台子壳全部 wait 收割 +
+#     jobs -p 自检 0 残留。
+#   * 单实例锁：flock results/modpack.lock（原 /tmp/nexus_modpack/runner.lock → 仓库级锁，
+#     覆盖 --legacy-fetch 与主流程；--clean 在锁前退出不受影响）。
+#   * 入口顺序加固：先 cd 仓库根再加锁/建时间戳目录（修复旧版 --out 相对路径时 STAMPDIR
+#     创建目录与写入目录不一致的隐患）。
+#   * 参数与既有行为全兼容（--dry-run/--mods-dir/--limit/--wave/-j/--depscan*/--verify-cmd/
+#     --slot-timeout/--clean/--legacy-fetch/--keep* 语义均不变）。
 # v9.9 变更（R5-12，SA-5.12）—— R4-6 REQUESTS 消账（预期 FAILED 语义 + strict 门禁）：
 #   * 预期 FAILED 类别语义完善（REQUESTS#1）：depscan.json 的 B/F 清单（「预期FAILED:
 #     缺依赖」）在真跑结果中逐槽标注——per-slot 回显/失败明细加 [预期FAILED:缺依赖]
@@ -108,6 +128,11 @@ FAILED_NOENTRY=0       # R5-12：失败槽中 no-entrypoint（RECOGNIZED_ISOLATE
 FAILED_NEEDS_FIX=0     # R5-12：失败槽中需修复口径 = failed - expected - no_entrypoint
 EXECUTED_COUNT=0
 CLEANUP_LEFTOVER=0     # R3-4：收尾 ps 计数断言的残留 ClientHarness 进程数（0=无泄漏）
+REPO_ROOT=""           # v10.0：仓库根绝对路径（入口 cd 后设定）
+ROUNDS_DIR=""          # v10.0：results/modpack 绝对路径（per-round round_<N>.json 落盘目录）
+ROUND_SEQ=0            # v10.0：已写 round_<N>.json 个数（1 起始轮次编号）
+ROUND_FAILED_TOTAL=0   # v10.0：verdict=FAILED 的轮数（>0 → 汇总后非零退出）
+RUN_T0=0               # v10.0：main()/legacy 起点 SECONDS（MODPACK-SUMMARY 总耗时）
 # 缺省验证入口（逐字提取自 master_test_runner_v8.sh [8/8]；详见下方「验证入口」节）
 DEFAULT_VERIFY_TEMPLATE="{JAVA} -Dnexus.side=client -Dnexus.home='{NEXUS_HOME}' -cp '{LOADER_CP}' nexus.load.ClientHarness '{JAR}'"
 
@@ -773,12 +798,59 @@ run_slot() {
   fi
 }
 
+# ---------------------------------------------------------------- per-round 结构化结果（v10.0，SA-1.14）
+# 每轮结束写 results/modpack/round_<N>.json：round/verdict(PASS|FAILED)/functional/failed/
+# elapsed_s/mode/slots/stamp_dir。任一轮 FAILED → ROUND_FAILED_TOTAL>0 → 汇总后非零退出
+# （dry-run 占位 .rc 恒 0 → 恒 PASS，rc=0 占位语义不变）。写失败仅告警（可从 .rc/.out 重建）。
+count_slot_rcs() {  # $..=槽位 ID → stdout "<functional> <failed>"（.rc 缺失按失败计，fail-closed）
+  local func=0 fail=0 id rc
+  for id in "$@"; do
+    rc="$(cat "$SLOTS_DIR/${id}.rc" 2>/dev/null || printf '1')"
+    if [ "$rc" = "0" ]; then func=$((func + 1)); else fail=$((fail + 1)); fi
+  done
+  printf '%d %d' "$func" "$fail"
+}
+
+write_round_json() {  # $1=functional $2=failed $3=耗时s $4..=槽位ID → results/modpack/round_<N>.json
+  local func="$1" fail="$2" dur="$3"; shift 3
+  [ -n "$ROUNDS_DIR" ] || return 0
+  mkdir -p "$ROUNDS_DIR" 2>/dev/null || { warn "无法创建 $ROUNDS_DIR（round json 跳过）"; return 0; }
+  ROUND_SEQ=$((ROUND_SEQ + 1))
+  local n="$ROUND_SEQ"
+  local verdict="PASS"
+  if [ "$fail" -gt 0 ]; then
+    verdict="FAILED"
+    ROUND_FAILED_TOTAL=$((ROUND_FAILED_TOTAL + 1))
+  fi
+  local arr="" s
+  for s in "$@"; do arr="${arr}\"${s}\","; done
+  arr="${arr%,}"
+  local f="$ROUNDS_DIR/round_${n}.json"
+  if ! {
+    printf '{\n'
+    printf '  "round": %d,\n' "$n"
+    printf '  "verdict": "%s",\n' "$verdict"
+    printf '  "functional": %d,\n' "$func"
+    printf '  "failed": %d,\n' "$fail"
+    printf '  "elapsed_s": %d,\n' "$dur"
+    printf '  "mode": "%s",\n' "$( [ "$DRY_RUN" -eq 1 ] && echo dry-run || echo real )"
+    printf '  "slots": [%s],\n' "$arr"
+    printf '  "stamp_dir": "%s"\n' "$STAMPDIR"
+    printf '}\n'
+  } > "$f" 2>/dev/null; then
+    warn "round_${n}.json 写入失败（$f）"
+    return 0
+  fi
+  log "round_${n}.json → $f（verdict=$verdict functional=$func failed=$fail ${dur}s）"
+}
+
 # ---------------------------------------------------------------- 真实模式并发（R3-4，R2-13 REQUESTS#2）
 # launch_batch：一块 = 至多 -j N 个选中槽位 → 后台子壳并发启动（任务表 pid→SLOT-ID
 # 回显可对账）→ wait 全量收割；挂死槽位 JVM 已由 run_slot 的 timeout 组杀，wait 后无孤儿。
 # N=1 即单槽位分块（与 v9.6 串行语义等价）。
 launch_batch() {  # $1=批次号 $2=总批数 $3..=选中槽位下标（0 起始）
   local b="$1" total="$2"; shift 2
+  local t0=$SECONDS
   local -A ptab=()      # 后台任务表：pid → SLOT-ID
   local -a ids=()       # 按启动顺序回显（关联数组遍历顺序不确定）
   local idx id
@@ -793,6 +865,11 @@ launch_batch() {  # $1=批次号 $2=总批数 $3..=选中槽位下标（0 起始
   for pid in "${!ptab[@]}"; do
     wait "$pid" || true
   done
+  # v10.0（SA-1.14）：批次 = 1 轮——wait 全量收割后按本批 .rc 统计并写 per-round JSON
+  # （红线 3：后台子壳必须 wait 收割，禁止启动后直接返回）
+  local func=0 fail=0
+  read -r func fail <<< "$(count_slot_rcs "${ids[@]}")"
+  write_round_json "$func" "$fail" "$((SECONDS - t0))" "${ids[@]}"
 }
 
 # merged_slot_report：并发完成后按编号顺序 per-slot rc 合并回显（输出 per-slot 重定向
@@ -841,19 +918,30 @@ execute_slots() {
   [ "$n_sel" -gt 0 ] || { log "选择过滤（--wave/--limit）后无槽位可执行"; return 0; }
   local total_waves=$(( (SLOT_COUNT + JOBS - 1) / JOBS ))
   if [ "$DRY_RUN" -eq 1 ]; then
-    # dry-run：占位排队（R1-14 相同 wave 结构；仅选中槽位落盘排队行）
-    local i=1 w=1 end s
+    # dry-run：占位排队（R1-14 相同 wave 结构；仅选中槽位落盘排队行）；v10.0：每个选中
+    # wave = 1 轮，wait 收割后写 round_<N>.json（占位 .rc 恒 0 → 恒 PASS，rc=0 语义不变）
+    local i=1 w=1 end s t0 wid
+    local -a wave_ids=()
     while [ "$i" -le "$SLOT_COUNT" ]; do
       end=$(( i + JOBS - 1 ))
       [ "$end" -gt "$SLOT_COUNT" ] && end=$SLOT_COUNT
+      wave_ids=()
       if wave_has_selected "$i" "$end"; then
         log "wave $w/$total_waves: 占位排队 slot#$i..#$end（dry-run, 无 JVM）"
       fi
+      t0=$SECONDS
       for (( s = i; s <= end; s++ )); do
         is_selected $((s - 1)) || continue
-        ( run_slot "$(printf 'SLOT-%04d' "$s")" "$(slot_jar $((s - 1)))" "$s" ) &
+        wid="$(printf 'SLOT-%04d' "$s")"
+        ( run_slot "$wid" "$(slot_jar $((s - 1)))" "$s" ) &
+        wave_ids+=("$wid")
       done
       wait
+      if [ "${#wave_ids[@]}" -gt 0 ]; then
+        local wf=0 wl=0
+        read -r wf wl <<< "$(count_slot_rcs "${wave_ids[@]}")"
+        write_round_json "$wf" "$wl" "$((SECONDS - t0))" "${wave_ids[@]}"
+      fi
       i=$(( end + 1 )); w=$(( w + 1 ))
     done
   else
@@ -876,6 +964,10 @@ execute_slots() {
       b=$((b + 1)); launch_batch "$b" "$n_batches" "${chunk[@]}"
     fi
   fi
+  # v10.0 红线 3 自检：全部后台批次/占位子壳 wait 收割后，不得残留后台任务
+  local bg_left
+  bg_left="$(jobs -p | grep -c . || true)"
+  [ "$bg_left" -eq 0 ] || warn "红线 3 自检: 仍有 ${bg_left} 个后台任务未收割（应为 0，请核查）"
   # dry-run：把每槽位占位输出回显（即规定的 `echo "[MODPACK-SLOT] <jar> queued"`）；
   # 真实模式：并发完成后按编号顺序 per-slot rc 合并回显（并发完成顺序非确定，
   # 此为确定性全量视图；明细仍在各 .out/.rc）
@@ -982,7 +1074,8 @@ manifest = json.load(open(os.path.join(root, "modpacks", "manifest.json")))
 ready = [p for p in manifest["packs"] if p.get("status") == "downloaded" and p.get("mods_extracted", 0) > 0]
 print("packs ready to boot: %d (of %d candidates)" % (len(ready), len(manifest["packs"])))
 
-for pack in ready:
+for pack_no, pack in enumerate(ready, 1):
+    t0_pack = time.time()   # v10.0：per-round 耗时（round_<N>.json elapsed_s）
     slug = pack["slug"]
     pack_dir = os.path.join(root, "modpacks", slug)
     mods_src = os.path.join(pack_dir, "mods")
@@ -1031,6 +1124,11 @@ for pack in ready:
                             + props + ["-jar", "server.jar", "nogui"],
                             cwd=server_dir, stdout=out, stderr=subprocess.STDOUT,
                             stdin=subprocess.DEVNULL)
+    # 红线 3（v10.0 加固）：Popen 后必须 while+sleep(3s) 轮询至 "Done (" /
+    # NEXUS-ROUND-SUMMARY / crash 标记 / 进程退出 之一（带 deadline），禁止 nohup 后直接返回。
+    def crash_marked(text):
+        return ('Exception in thread "main"' in text) or ("LinkageError" in text[:8000])
+
     done = False
     deadline = time.time() + 600
     while time.time() < deadline:
@@ -1041,6 +1139,9 @@ for pack in ready:
                 body = f.read()
             if "Done (" in body:
                 done = True
+                break
+            if crash_marked(body):
+                print("   crash 标记命中 boot.log → 提前终止 Done 轮询（本轮判 FAILED）")
                 break
         except FileNotFoundError:
             pass
@@ -1057,6 +1158,13 @@ for pack in ready:
                 if "NEXUS-ROUND-SUMMARY" in body:
                     probed = True
                     break
+            except FileNotFoundError:
+                pass
+            try:
+                with open(os.path.join(pack_dir, "boot.log"), errors="replace") as f:
+                    if crash_marked(f.read()):
+                        print("   crash 标记命中 boot.log → 提前终止 SUMMARY 轮询")
+                        break
             except FileNotFoundError:
                 pass
             time.sleep(3)
@@ -1089,12 +1197,33 @@ for pack in ready:
                     verdict="REACHED_DONE" if done else "BOOT_FAILED")
     with open(os.path.join(pack_dir, "verdict.json"), "w") as f:
         json.dump(verdict, f, indent=1, ensure_ascii=False)
-    print("   verdict: %s (done=%s probed=%s loaded=%d failed=%d isolated=%d)"
-          % (verdict["verdict"], done, probed, loaded, failed, isolated))
+    # v10.0（SA-1.14）：每整合包 boot = 1 轮 → results/modpack/round_<N>.json
+    # （verdict=PASS 当且仅当 reached Done；functional/failed 为 loader 判定计数）
+    elapsed = int(time.time() - t0_pack)
+    rd = os.path.join(root, "results", "modpack")
+    os.makedirs(rd, exist_ok=True)
+    with open(os.path.join(rd, "round_%d.json" % pack_no), "w") as f:
+        json.dump(dict(round=pack_no, slug=slug,
+                       verdict="PASS" if done else "FAILED",
+                       functional=functional, failed=failed, elapsed_s=elapsed,
+                       mode="legacy-fetch", legacy_verdict=verdict["verdict"],
+                       mods=n, probed=probed,
+                       crashed_before_done=bool(crash and not done)),
+                  f, indent=1, ensure_ascii=False)
+    print("   verdict: %s (done=%s probed=%s loaded=%d failed=%d isolated=%d, round_%d %ds)"
+          % (verdict["verdict"], done, probed, loaded, failed, isolated, pack_no, elapsed))
 PY
 
-  python3 - <<'PY'
-import glob, json, os
+  # v10.0（SA-1.14）：汇总阶段读回 per-round JSON，打印 MODPACK-SUMMARY 行；任一轮
+  # verdict=FAILED → python exit 1 → legacy 流程非零退出（传递到脚本退出码）
+  local legacy_rc=0
+  python3 - <<'PY' || legacy_rc=$?
+import glob, json, os, re, sys
+
+def rnum(p):
+    m = re.search(r"round_(\d+)\.json$", p)
+    return int(m.group(1)) if m else 0
+
 rows = [json.load(open(f)) for f in sorted(glob.glob("modpacks/*/verdict.json"))]
 manifest = json.load(open("modpacks/manifest.json"))
 unavailable = [p for p in manifest["packs"] if p.get("status") not in ("downloaded",)]
@@ -1104,6 +1233,10 @@ summary = dict(total_candidates=len(manifest["packs"]),
                failed=[r for r in rows if not r.get("done")],
                unavailable=[dict(slug=p["slug"], status=p.get("status")) for p in unavailable],
                rows=rows)
+rounds = [json.load(open(f)) for f in sorted(glob.glob("results/modpack/round_*.json"), key=rnum)]
+round_failed = [r for r in rounds if r.get("verdict") == "FAILED"]
+summary["rounds"] = len(rounds)
+summary["round_failed"] = len(round_failed)
 with open("results/modpacks_summary.json", "w") as f:
     json.dump(summary, f, indent=1, ensure_ascii=False)
 print("=== MODPACK SUMMARY: %d booted / %d downloaded / %d unavailable-or-over-budget ==="
@@ -1111,14 +1244,24 @@ print("=== MODPACK SUMMARY: %d booted / %d downloaded / %d unavailable-or-over-b
 for r in rows:
     print("  %-32s %-12s mods=%-4d loaded=%-4d failed=%d"
           % (r["slug"], r["verdict"], r["mods"], r["nexus_loaded"], r["failed_diagnosed"]))
+print("MODPACK-SUMMARY mode=legacy-fetch rounds=%d round_failed=%d functional=%d failed=%d"
+      % (len(rounds), len(round_failed),
+         sum(r.get("functional", 0) for r in rounds),
+         sum(r.get("failed", 0) for r in rounds)))
+sys.exit(1 if round_failed else 0)
 PY
   echo "=== LEGACY MODPACK TEST RUNNER COMPLETE ==="
+  if [ "$legacy_rc" -ne 0 ]; then
+    warn "legacy: 存在 FAILED 轮次（round_failed>0）→ exit 1（详见 results/modpack/round_*.json）"
+  fi
+  return "$legacy_rc"
 }
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v9.9 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v10.0 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
+  RUN_T0=$SECONDS   # v10.0：MODPACK-SUMMARY 总耗时起点
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
 
   detect_extractor
@@ -1244,6 +1387,10 @@ main() {
       printf 'process_cleanup_leftover_clientharness=%d\n' "$CLEANUP_LEFTOVER"
     fi
     printf 'stamp_dir=%s\n' "$STAMPDIR"
+    # v10.0（SA-1.14）：全部轮次结束打印 MODPACK-SUMMARY 行（任一轮 FAILED → 非零退出）
+    printf 'MODPACK-SUMMARY mode=%s rounds=%d round_failed=%d functional=%d failed=%d elapsed=%ds rounds_dir=%s\n' \
+      "$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real )" "$ROUND_SEQ" "$ROUND_FAILED_TOTAL" \
+      "$(( EXECUTED_COUNT - FAILED_COUNT ))" "$FAILED_COUNT" "$((SECONDS - RUN_T0))" "$ROUNDS_DIR"
   } | tee "$STAMPDIR/summary.txt"
   log "完成: 结果目录 $STAMPDIR（LATEST 指针已更新）"
   # V9.2 红线 5 同构：真实模式存在失败槽位 → 非零退出（dry-run 保持恒 0 占位语义）
@@ -1258,8 +1405,8 @@ main() {
       exit 3
     fi
   fi
-  if [ "$DRY_RUN" -eq 0 ] && [ "$FAILED_COUNT" -gt 0 ]; then
-    warn "真实模式存在 $FAILED_COUNT 个失败槽位（预期FAILED:缺依赖 $FAILED_EXPECTED / NO-ENTRYPOINT $FAILED_NOENTRY / 需修复 $FAILED_NEEDS_FIX）→ exit 1（详见 $SUMMARY_DIR/failed_summary.txt）"
+  if [ "$DRY_RUN" -eq 0 ] && { [ "$FAILED_COUNT" -gt 0 ] || [ "$ROUND_FAILED_TOTAL" -gt 0 ]; }; then
+    warn "真实模式存在 $FAILED_COUNT 个失败槽位 / $ROUND_FAILED_TOTAL 个 FAILED 轮次（预期FAILED:缺依赖 $FAILED_EXPECTED / NO-ENTRYPOINT $FAILED_NOENTRY / 需修复 $FAILED_NEEDS_FIX）→ exit 1（详见 $SUMMARY_DIR/failed_summary.txt 与 $ROUNDS_DIR/round_*.json）"
     exit 1
   fi
 }
@@ -1271,8 +1418,26 @@ if [ "$CLEAN" -eq 1 ]; then
   do_clean
 fi
 
+# v10.0（SA-1.14）：先定位仓库根（per-round 结果/单实例锁/相对 --out 均以仓库根为基准），
+# 再加单实例锁——修复旧版 --out 相对路径时 STAMPDIR 创建目录与写入目录不一致的隐患。
+cd "$(dirname "$0")/.." || die "无法定位仓库根"
+REPO_ROOT="$(pwd)"
+ROUNDS_DIR="$REPO_ROOT/results/modpack"
+
+# 单实例锁（v10.0：flock results/modpack.lock，覆盖主流程与 --legacy-fetch；防止两个实例
+# 同时解包/写 /tmp/nexus_modpack 或交叉写 results/modpack。--clean 已在锁前退出，不受影响）
+if command -v flock >/dev/null 2>&1; then
+  mkdir -p "$ROUNDS_DIR" || die "无法创建 $ROUNDS_DIR"
+  exec 9>"$REPO_ROOT/results/modpack.lock"
+  flock -n 9 || die "另一 modpack_test_runner 实例正在运行（锁: $REPO_ROOT/results/modpack.lock）"
+fi
+
+# v10.0：per-round JSON 每次运行重写全套（单实例锁内清理上一轮 round_*.json，幂等）
+mkdir -p "$ROUNDS_DIR" || die "无法创建 $ROUNDS_DIR"
+rm -f -- "$ROUNDS_DIR"/round_*.json
+log "per-round 结果目录: $ROUNDS_DIR（上一轮 round_*.json 已清理）"
+
 if [ "$LEGACY_FETCH" -eq 1 ]; then
-  cd "$(dirname "$0")/.." || die "无法定位仓库根"
   legacy_fetch_flow
   exit $?
 fi
@@ -1287,14 +1452,6 @@ SUMMARY_DIR="$STAMPDIR/summary"
 MANIFEST_CSV="$STAMPDIR/manifest.csv"
 SLOTS_CSV="$STAMPDIR/slots.csv"
 mkdir -p "$STAMPDIR" "$SLOTS_DIR" "$SUMMARY_DIR" || die "无法创建 $STAMPDIR"
-
-# 并发互斥锁（防止两个实例同时解包/写 /tmp/nexus_modpack）
-if command -v flock >/dev/null 2>&1; then
-  exec 9>"$WORKBASE/runner.lock"
-  flock -n 9 || die "另一 modpack_test_runner 实例正在运行（$WORKBASE/runner.lock）"
-fi
-
-cd "$(dirname "$0")/.." || die "无法定位仓库根"
 
 LOG="$STAMPDIR/run.out"
 if main "$@" 2>&1 | tee -a "$LOG"; then

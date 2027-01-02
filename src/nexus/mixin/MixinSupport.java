@@ -159,6 +159,20 @@ public final class MixinSupport {
 
             MixinBootstrap.init();
 
+            // V9.7 红线 4：refmap 运行时重映射主路径激活。
+            // 机制（javap 实测 sponge-mixin）：DeclaredTarget.of(String) ->
+            // MixinInfo.remapClassName -> MixinConfig.remapClassName ->
+            // RemappingReferenceMapper（仅当 REFMAP_REMAP=true 且配置带非默认
+            // refmap JSON 时由 MixinConfig 包装）-> RemapperChain ->
+            // NexusIRemapper.map/mapMethodName。mojmap 目标 TitleScreen 与
+            // 注入方法 init 在此双重重映射为宿主 obf 名（fof/aT_），
+            // "target ... was not found" 在 PREPARE 期根除。
+            if (System.getProperty("mixin.env.remapRefMap") == null) {
+                System.setProperty("mixin.env.remapRefMap", "true");
+                NexusLogger.info("mixin.env.remapRefMap pinned to true "
+                        + "(V9.7 IRemapper target-remap path)");
+            }
+
             // R1-1 任务 B：混淆宿主挂载运行时 IRemapper（mojmap→obf 类/成员重映射，
             // 须先于任何配置 PREPARE）。非混淆宿主绝不挂载（前向方向无意义且危险）。
             if (host.obfuscated()) {
@@ -168,18 +182,54 @@ public final class MixinSupport {
                         + host.summary() + ")");
             }
 
+            // V9.7：trampoline 内核加载器注入（真实客户端按钮注入的最后一环）。
+            // 注入代码调用的是 bootstrap 副本 NexusHooks（appendBootstrapHooks），
+            // 其 kernelLoader 字段必须反射写入——bootstrap 副本优先，无 agent 模式
+            // （ClientHarness 直跑）回退内核加载器副本。
+            try {
+                Class<?> hooks = null;
+                try {
+                    hooks = Class.forName("nexus.hooks.NexusHooks", true, null);
+                } catch (Throwable noBootstrapCopy) {
+                    hooks = Class.forName("nexus.hooks.NexusHooks");
+                }
+                hooks.getMethod("setKernelLoader", ClassLoader.class)
+                        .invoke(null, MixinSupport.class.getClassLoader());
+            } catch (Throwable t) {
+                NexusLogger.warn("TitleScreen trampoline kernel loader arm failed: " + t);
+            }
+
             // ---------------- 任务 A：配置分片动态注册 ----------------
             // core 分片：仅 SentinelMixin（任何宿主都存在，永不毒化）
             addConfig("nexus.mixins.json");
 
-            // title 分片：混淆宿主 → 仅 obf 分片；mojmap 桩宿主 → 仅 mojmap 分片；
-            // 两者皆不可见 → 都不注册（无目标解析面，PREPARE 毒化不可能发生）
-            if (host.obfTitle != null) {
+            // V9.7 红线 4：title 分片三态决策（单路径注入，杜绝双按钮）：
+            //   ① 混淆宿主 + IRemapper 已挂载 + refmap 资源在位 → mojmap 分片
+            //      （目标名经 RemapperChain 解析为 fof——IRemapper 主路径）；
+            //   ② 混淆宿主但重映射前置缺失（IRemapper 未挂载/refmap 缺失）→ obf
+            //      分片（硬 obf 目标直击 fof.aT_()，向后兼容兜底）；
+            //   ③ mojmap 桩宿主 → mojmap 分片（无重映射，直击桩 init()）。
+            boolean remapPathReady = host.obfuscated()
+                    && nexus.translate.NexusIRemapper.active() != null
+                    && refmapResourceVisible("nexus-title-mojmap.refmap.json");
+            if (remapPathReady) {
+                addConfig("nexus-title-mojmap.mixins.json");
+                NexusLogger.info("title shard registered: nexus-title-mojmap.mixins.json "
+                        + "(V9.7 IRemapper path: targets remapped "
+                        + "net.minecraft.client.gui.screens.TitleScreen -> "
+                        + (host.obfTitle == null ? "obf" : host.obfTitle)
+                        + ", init -> " + (host.obfTitleVersion == null ? "obf" : host.obfTitleVersion)
+                        + "; obf shard NOT registered — single-injection invariant)");
+            } else if (host.obfTitle != null) {
                 addConfig("nexus-title-obf.mixins.json");
                 NexusLogger.info("title shard registered: nexus-title-obf.mixins.json "
                         + "(obf host, TitleScreen=" + host.obfTitle
                         + ", target=" + host.obfTitleVersion
-                        + "; mojmap shard NOT registered)");
+                        + "; mojmap shard NOT registered"
+                        + (host.obfuscated() ? "; IRemapper path prerequisites missing: active="
+                                + (nexus.translate.NexusIRemapper.active() != null)
+                                + ", refmap=" + refmapResourceVisible("nexus-title-mojmap.refmap.json")
+                                : "") + ")");
             } else if (host.mojmapTitleVisible) {
                 addConfig("nexus-title-mojmap.mixins.json");
                 NexusLogger.info("title shard registered: nexus-title-mojmap.mixins.json "
@@ -469,6 +519,19 @@ public final class MixinSupport {
         }
         ClassLoader sys = ClassLoader.getSystemClassLoader();
         return sys != null && sys.getResource(resource) != null;
+    }
+
+    /**
+     * V9.7 红线 4：refmap 资源在位性判定（重映射主路径前置条件之一）。
+     * 混淆宿主上若 refmap JSON 缺失，MixinConfig 得到默认 mapper（readOnly），
+     * RemappingReferenceMapper 不会包装 → mojmap 目标名不可解析 → 必须回退 obf 分片。
+     */
+    private static boolean refmapResourceVisible(String resource) {
+        try {
+            return hostResourceVisible(resource);
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**

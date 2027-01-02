@@ -1,51 +1,55 @@
-# Round 1 Agent 8 — R1-8 JarJar 嵌套依赖运行时提取强化
+# Round 1 · SA-1.8 JarJarExtractor 递归提取加固
 
-Task ID: R1-8 | STATUS: DONE
-名下文件: src/nexus/load/JarJarExtractor.java（新建；原逻辑内嵌于 NexusKernel.java L747-795，未动）
+## STATUS
 
-## 现状（只读理解）
-- NexusKernel.buildLoader L618-622: `collectJarJar(file, home, jarJarExtras, new HashSet<>())`
-  → jarJarExtras 进入 SRG 重映射循环（L709-717）并作为舱 extras 挂载（L723-726）。
-- 旧 extractJarJar：META-INF/jarjar/*.jar + META-INF/jars/*.jar →
-  home/nexus-remapped/jarjar/<modjar名>/；整容器级 Throwable 捕获（单条损坏条目中断同容器其余条目）；
-  冲突仅按 size 比较（同 size 不同内容静默保留旧、不同 size last-wins 覆盖）；无深度上限、无穿越防护。
+DONE — 四项真实变体全部落地并自检通过（22+ 项断言 ALL PASS），`JarJarExtractor.java` 单文件编译通过，JDK-only 零新增依赖。
 
-## 改动清单（新建 src/nexus/load/JarJarExtractor.java，行为级强化，目标目录/挂载顺序与旧实现兼容）
-1. 嵌套递归深度上限 MAX_NESTING_DEPTH=8 + 路径环检测（visitKey=toRealPath 判重，
-   符号链接/同物理文件归并；超限 warn "[JARJAR] max nesting depth 8 reached"）。
-2. SHA-256 冲突决策：临时文件边拷边算哈希；同路径同内容 → 复用首个并打印清单行；
-   同路径不同内容 → 保留首个 + warn "[JARJAR] conflict: keep first ... discard ..."；槽位哈希注册表缓存。
-3. 条目级容错：getInputStream/拷贝抛 ZipException/IOException → warn "corrupt entry skipped"
-   / "entry extraction failed, skipped"，不中断同容器其余条目；容器级 ZipException 单独记账。
-4. 提取清单行：每个成功槽位 `[JARJAR] extracted <abs path> (<bytes> bytes)`（NexusLogger.result，
-   stdout + nexus-loader.log 双写），保留旧 JARJAR-EXTRACTED 汇总行。
-5. 穿越防护：条目名拒绝绝对路径/空字节/反斜杠/`..`/`.`段（isSafeEntryName）；目标 normalize 后
-   必须仍在 jarjar 根内（isUnderRoot）；目标自身与目标父目录链符号链接逐级检查（containsSymlink），
-   违规 warn + 跳过；容器名 safeDirName 兜底。
-6. 原子性：tmp-<nano> 临时文件 + Files.move(REPLACE_EXISTING)，无 .tmp 残留。
+## CHANGES（仅 src/nexus/load/JarJarExtractor.java）
 
-## 编译验证
-`/home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 -cp "lib/*" -sourcepath src -d /tmp/r1a8 src/nexus/load/JarJarExtractor.java` → exit 0（仅注解处理器 Note）。
-共存验证：NexusKernel.java（未改）与新文件同 sourcepath 编译通过。
+1. **metadata.json 缺失兜底**
+   - 新增 `readDeclared()`：读取 `META-INF/jarjar/metadata.json`，解析为「声明路径 -> sha256」映射（JDK-only 极简 JSON 游标解析器 `JsonCursor`，兼容 `{"jars":[...]}` 与任意嵌套形态，字符串转义/`\uXXXX` 全支持）。
+   - 清单缺失 / 不可读 / 不可解析 / 无可用声明 -> 回退目录扫描全量提取，日志 `[JARJAR] metadata.json missing or unusable in <jar>; directory-scan fallback for N nested jar(s)`。
+   - 清单在位时按 Forge 运行时语义只装载声明项（未声明条目 `[JARJAR] undeclared nested jar ignored`）；声明了但容器内缺失 -> `[JARJAR] declared but absent in container`。
+   - 清单给出 sha256 时做完整性校验，不一致拒绝落盘（`[JARJAR] sha256 mismatch, entry rejected`），防被替换/损坏的内嵌库进舱。
+   - Fabric jij（`META-INF/jars/`）无清单概念，始终全量，且不触发兜底告警（避免每个 Fabric mod 刷噪音）。
 
-## 自测结果（/tmp/R1a8JarJarTest.java + /tmp/r1a8test-work，不进仓库）
-双层嵌套 outer→mid→innermost（字节级一致）+ Fabric jij、条目级 deflate 头破坏 ZipException
-（跳过+日志，兄弟 after.jar 存活）、垃圾嵌套容器容错、`../..` 穿越拒绝（无越界文件）、
-同名容器 SHA-256 冲突（VERSION-ONE 保留、VERSION-TWO 丢弃有日志）、自引用环终止（提取一次）、
-10 层链深度截断（8 层）、二次提取复用（5 行清单复打）、符号链接目录拒写：
-`==== passed=31 failed=0 ====`（全 PASS）。
+2. **嵌套再嵌套 + zip-bomb 保险丝**
+   - 递归深度上限沿用 `MAX_NESTING_DEPTH = 8`（含环检测）。
+   - 新增 `MAX_ENTRY_BYTES = 64MB`（单条目）与 `MAX_TOTAL_BYTES = 512MB`（单 JVM 累计），`transferWithBudget()` 流式计数熔断；声明尺寸超限条目在解压前快速否决；累计预算耗尽只告警一次（`BUDGET_WARNED` 闸）。
+   - 熔断按条目级容错处理（`BudgetExceededException` 被逐条捕获、跳过、记录），不中断整轮提取。
+   - metadata.json 自身读取上限 1MB（`readBounded`），防元数据当炸弹。
+
+3. **路径穿越规范化拒绝**
+   - 新增 `normalizeEntryName()`：折叠 `./` 与重复分隔符，遇 `..` 段、绝对路径、反斜杠、空字节、空名抛 `IllegalArgumentException`。
+   - 条目循环先规范化再二次安全校验（`isSafeEntryName`），拒绝项打 `[JARJAR] path traversal rejected: entry <raw> ... (原因)`；目标仍须 `isUnderRoot` 落在 jarjar 根内。
+   - 清单里的声明路径同样走规范化安全校验（`../x.jar` 直接忽略并告警）。
+
+4. **已提取缓存（CRC32 + size）**
+   - 新增 `EXTRACT_CACHE`：键 = `CRC32:size:规范化条目名` -> 已落盘槽位绝对路径。
+   - 两级命中：① 同 JVM 内存表命中且槽位尺寸一致 -> 零解压零哈希复用；② 跨 JVM 冷启动 -> 槽位尺寸 == 条目声明尺寸且磁盘 CRC32 == 条目 CRC32 即复用（只读磁盘算 CRC，不解压 zip 条目）。
+   - 无指纹（CRC/size 未知）或内容不符一律按未命中处理，回落完整解压 + SHA 冲突决策，避免误复用。
+   - 命中日志 `[JARJAR] cache hit <slot> (<bytes> bytes, crc32 <hex>) — reuse extracted slot, decompression skipped`。
+   - 新增自检面：`cacheHitCount()`、`decompressedBytes()`（原有 `extractedCount()` 语义不变，缓存命中计入）。
+
+5. 全部新增逻辑带中文注释 + `[JARJAR]` 前缀日志；公有 API 仅新增常量与两个只读自检方法，`collectJarJar/extractJarJar` 签名与行为完全兼容（NexusKernel / ClientHarness 调用点无需改动）。
+
+## COMPILE
+
+```
+cd /home/z/my-project/nexus-main && /home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 -nowarn \
+  -proc:none -cp "lib/*" -sourcepath src -d /tmp/sa1_8_classes src/nexus/load/JarJarExtractor.java
+# 退出码 0，无 error / warning
+```
+
+自检脚手架（不入库，`/home/z/.sa18-test`）：`Sa18JarJarSelfTest` 覆盖
+metadata 缺失兜底、嵌套两层递归、声明集过滤、sha256 拒绝、`../` 穿越拒绝、
+缓存命中零解压、70MB 条目快速否决、谎报 size 的流式熔断、JSON 解析、Fabric jij 不刷告警
+—— `SA18-SELFTEST: ALL PASS`（24 项 CHECK 全 PASS）。
+
+门禁旁证：`python3 tools/ast_analyzer.py src` -> EMPTY_BODY=0 / UOE=0 / NOT_IMPL=0 / MARKER=0（仅存量 2 项：`OpenGLRendererBridge.degradedAvailable` LITERAL_BODY、`org.bukkit.Registry` EMPTY_CTOR，均非本文件）；`coverage_checker` empty=2（同上存量）。注：跑分析器会重新生成 `tools/ast_report.json`（内容等价，仅时间戳/扫描计数刷新）。
 
 ## REQUESTS
-- 【NexusKernel.java 接线（本代理禁改，请 owner 执行）】将 L747-795 的
-  `collectJarJar` / `extractJarJar` 方法体替换为对 nexus.load.JarJarExtractor 的委托
-  （公有方法签名完全一致）：
-  ```java
-  private static void collectJarJar(Path jar, Path home, java.util.List<Path> out, java.util.Set<Path> seen) {
-      nexus.load.JarJarExtractor.collectJarJar(jar, home, out, seen);
-  }
-  static java.util.List<Path> extractJarJar(Path modJar, Path home) {
-      return nexus.load.JarJarExtractor.extractJarJar(modJar, home);
-  }
-  ```
-  调用点（buildLoader L622、SRG 循环 L713-716）与挂载语义无需任何改动；未接线前旧实现行为不变、
-  与新类共存编译通过。接线后混沌断言可 grep `[JARJAR] extracted`。
+
+1. **依赖方全量编译当前被并行改动的其他文件阻断**：`EcosystemDetector.java:410`（illegal start of expression）、`ForgeSrgRemapper.java:290/296/422/714`、`DropInSandbox.java:306`、`MixinConflictGuard.kernelShardBlockedForThirdParty` 缺符号 —— 与本文件无关（本文件独立编译干净），请对应 SA 修复后再做一次全量 `javac` 回归。
+2. **同名内嵌库跨容器冲突（设计遗留，未擅自改路径契约）**：提取目录按「容器 jar 文件名」命名，若两个不同容器带同名不同内容的内嵌库（如都叫 `common.jar`），现有 SHA 冲突决策会「保留首个」并丢弃后者，可能挂错库。若要彻底消除，需把嵌套容器目录名加上内容指纹（如 `<name>-<sha8>`），但这会改变既有 `nexus-remapped/jarjar/<mod>/` 路径契约与日志锚点，建议主代理裁定后再做。
+3. `metadata.json` 的 sha256 校验按「不匹配即拒绝落盘」实现（安全优先）。若后续真实 Forge 语料出现清单哈希与文件字节不一致的合法案例（例如清单记录的是重签名前的哈希），需要降级为「告警但放行」——建议 R2 用真实 create/flywheel jar 验证一轮。

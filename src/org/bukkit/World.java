@@ -75,7 +75,34 @@ public interface World {
 
     default Chunk getChunkAt(int x, int z) {
         BehaviorProbe.record("org.bukkit.World.getChunkAt", "getChunkAt(int,int)");
-        return null;
+        // R1-7 行为级：轻量区块实例（坐标/世界真实，方块面经 getBlockAt 派发）——
+        // 原返 null，Chunky/WorldEdit 调 getChunkAt(...).getBlock(...) 立刻 NPE
+        final World world = this;
+        return new Chunk() {
+            @Override
+            public int getX() {
+                // 真实区块坐标（构造入参）
+                return x;
+            }
+
+            @Override
+            public int getZ() {
+                // 真实区块坐标
+                return z;
+            }
+
+            @Override
+            public World getWorld() {
+                // 归属世界（构造期捕获，稳定引用）
+                return world;
+            }
+
+            @Override
+            public org.bukkit.block.Block getBlock(int localX, int y, int localZ) {
+                // 区块内坐标 0..15 → 世界绝对坐标（与真实 CraftChunk 语义一致）
+                return world.getBlockAt((x << 4) + (localX & 0xF), y, (z << 4) + (localZ & 0xF));
+            }
+        };
     }
 
     default Chunk getChunkAt(int x, int z, boolean generate) {
@@ -104,7 +131,92 @@ public interface World {
 
     default org.bukkit.block.Block getBlockAt(int x, int y, int z) {
         BehaviorProbe.record("org.bukkit.World.getBlockAt", "getBlockAt(int,int,int)");
-        return null;
+        // R1-7 行为级：轻量方块实例（坐标/世界/位置真实；材质为 AIR——隔离舱无方块
+        // 状态层）。原返 null，WorldEdit/CoreProtect 的 getBlockAt(...).getType() 直接 NPE。
+        final World world = this;
+        final int bx = x;
+        final int by = y;
+        final int bz = z;
+        return new org.bukkit.block.Block() {
+            @Override
+            public org.bukkit.Material getType() {
+                BehaviorProbe.record("org.bukkit.block.Block.getType", "getType()");
+                // 无方块状态层：AIR（"空方块"语义，插件判空后跳过）
+                return org.bukkit.Material.AIR;
+            }
+
+            @Override
+            public Location getLocation() {
+                // 真实坐标 + 归属世界（每次新实例，与真实语义一致）
+                return new Location(world, bx, by, bz);
+            }
+
+            @Override
+            public World getWorld() {
+                // 归属世界
+                return world;
+            }
+
+            @Override
+            public int getX() {
+                return bx;
+            }
+
+            @Override
+            public int getY() {
+                return by;
+            }
+
+            @Override
+            public int getZ() {
+                return bz;
+            }
+
+            @Override
+            public org.bukkit.block.Block getRelative(int modX, int modY, int modZ) {
+                // 相对偏移 → 相邻方块（世界坐标系）
+                return world.getBlockAt(bx + modX, by + modY, bz + modZ);
+            }
+
+            @Override
+            public org.bukkit.block.Block getRelative(org.bukkit.block.BlockFace face) {
+                // 面向偏移：按 BlockFace 的 modX/Y/Z 派发（null 面 no-op 返自身）
+                if (face == null) {
+                    return this;
+                }
+                return world.getBlockAt(bx + face.getModX(), by + face.getModY(), bz + face.getModZ());
+            }
+
+            @Override
+            public Chunk getChunk() {
+                // 世界坐标 → 区块坐标（>>4）
+                return world.getChunkAt(bx >> 4, bz >> 4);
+            }
+
+            @Override
+            public org.bukkit.block.data.BlockData getBlockData() {
+                // 真实 BlockData 载体（材质 AIR）
+                return new org.bukkit.block.data.BlockData(org.bukkit.Material.AIR);
+            }
+
+            @Override
+            public boolean isEmpty() {
+                // AIR 即空方块（真实语义）
+                return true;
+            }
+
+            @Override
+            public boolean isLiquid() {
+                // 非液体
+                return false;
+            }
+
+            @Override
+            public org.bukkit.block.Biome getBiome() {
+                // 隔离舱无群系图层：默认平原（稳定值）
+                return org.bukkit.block.Biome.PLAINS;
+            }
+        };
     }
 
     default int getMinHeight() {

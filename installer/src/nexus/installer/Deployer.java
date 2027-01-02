@@ -9,8 +9,14 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 部署器：本地优先（安装器同目录 dist/lib + nexus-loader.jar），缺失回退下载。
+ * 部署器：本地优先（安装器同目录 loader jar），内嵌回退，缺失回退下载。
  * 每个库部署到 .minecraft/libraries/<maven-layout>，部署后真实 SHA1 校验。
+ *
+ * SA-1.3：自包含单库红线下的实际调用面只有 deployLoader（loader 本体）；
+ * localLoaderJar 的候选（--jar > universal > fat > thin > 内嵌提取）在 InstallerMain
+ * 写盘前门经 loaderHardVerify（自包含 + 非桩）过滤后才会到达这里，因此 libraries/ 下
+ * 不会落盘任何含 net/minecraft / com/mojang 桩的 jar。deployLibrary 的通用依赖路径
+ * （本地 dist/lib -> 内嵌 maven/ -> 下载）仅为 deployLoader 的直部署失败回退保留。
  */
 public final class Deployer {
 
@@ -37,7 +43,13 @@ public final class Deployer {
         this.verbose = verbose;
     }
 
-    /** nexus-loader.jar 本地路径（安装器同目录，或 --jar 显式；V9.2 优先自包含 fat jar）。 */
+    /**
+     * nexus-loader.jar 本地路径（安装器同目录，或 --jar 显式；V9.2 优先自包含 jar）。
+     * 优先级：--jar 显式 > nexus-loader-universal.jar > nexus-loader-fat.jar > nexus-loader.jar
+     * > 安装器内嵌 universal 提取（V9.4：HMCL "从本地文件安装" 会把安装器单独拷到临时目录）。
+     * 注意：此处只做"存在性"选择，不做质量判定——返回值必经 InstallerMain.loaderHardVerify
+     * （自包含 asm/gson + 无宿主桩）写盘前门，fat/thin 即使被选中也不会在缺陷下落盘。
+     */
     public Path localLoaderJar(String explicit) {
         if (explicit != null) {
             Path p = Path.of(explicit);

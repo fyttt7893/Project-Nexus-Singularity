@@ -17,11 +17,14 @@ import java.util.Map;
  *
  * 行为：
  *  [1] 环境检测（OS / Java / .minecraft 定位 / 已装版本真实解析）
- *  [2] 定位 nexus-loader.jar + 本地 dist/lib（安装器同目录），缺失回退下载
- *  [3] 部署全部依赖到 .minecraft/libraries/<maven-layout>（SHA1 校验）
- *  [4] 生成 versions/NexusLoader/NexusLoader.json（完整依赖树 + jvmArguments 注入）
+ *  [2] 定位 loader jar（--jar > 同目录 universal > fat > thin > 安装器内嵌提取）
+ *  [3] 写盘前硬校验门：loader 必须自包含（内嵌 asm/gson）且非桩（无 net/minecraft、
+ *      com/mojang 条目）；不满足即退出 3 且零写盘（client / server 同规）
+ *  [4] 仅部署自包含 loader 单库到 .minecraft/libraries/<maven-layout>（SHA1 校验）；
+ *      不部署、不下载内嵌清单中的任何内部库
+ *  [5] 生成 versions/NexusLoader/NexusLoader.json（libraries 仅 1 项 + jvmArguments 注入）
  *      + nexus-installer.json sidecar（启动器发现面）
- *  [5] 服务端模式：--installServer 部署 + 生成 nexus-server 启动脚本
+ *  [6] 服务端模式：--installServer 部署 + 生成 nexus-server 启动脚本
  *
  * 退出码：0 成功 | 1 参数错误 | 2 环境错误 | 3 下载/校验失败
  */
@@ -108,41 +111,39 @@ public final class InstallerMain {
         System.out.println("[装载] nexus-loader " + loaderVersion + " <- " + loaderJar);
 
         DependencyGraph graph = DependencyGraph.fromEmbeddedManifest();
-        System.out.println("[依赖] 内嵌清单: " + graph.size() + " 项");
         boolean selfContained = isSelfContained(loaderJar);
-        System.out.println("[依赖] loader 自包含: " + selfContained
-                + (selfContained ? "（跳过 " + graph.size() + " 项内部库部署，不触发任何联网下载）" : ""));
-        // V9.6 红线（前置门）：version.json 只允许声明自包含单库，而内核没有任何
-        // 运行期依赖发现机制——thin loader 作为唯一声明库在 HMCL classpath 上找
-        // 不到 asm/gson，实例启动即崩。非自包含 loader 必须在写盘前拒绝，绝不
-        // 生成“看似成功实则坏”的 version.json（V9.3 前 29 项内部库 404 崩溃的镜像面）。
-        if (!selfContained && cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
-            System.err.println("[失败] " + loaderJar + " 非自包含（未内嵌 asm/gson）："
-                    + "单库 version.json 红线下无法生成可用实例；"
+        System.out.println("[依赖] 内嵌清单: " + graph.size() + " 项（仅诊断；自包含单库安装不部署、不下载）");
+        System.out.println("[依赖] loader 自包含: " + selfContained);
+        // V9.6 红线（写盘前门，client / server 同规）：loader 必须自包含（内嵌 asm/gson）
+        // 且非桩（无 net/minecraft、com/mojang 条目），任一不满足即在写盘前拒绝。
+        // 内核没有任何运行期依赖发现机制——thin loader 作为唯一声明库在 HMCL classpath 上
+        // 找不到 asm/gson，实例启动即崩；loader 位于启动器 classpath 首位——桩类会遮蔽
+        // 真实宿主类（TitleScreen 变桩、Mixin 目标错乱）。
+        // SA-1.3 修复：此前硬校验只在落盘后执行，而 dist/nexus-loader-fat.jar 自包含却含
+        // 数千宿主桩，能通过 isSelfContained 门 -> 先被整包拷进 libraries/ 再被拒，
+        // 留下"看似成功实则坏"的部分写盘；现把同一校验前移到任何写盘之前。
+        String sourceDefect = loaderHardVerify(loaderJar);
+        if (sourceDefect != null) {
+            System.err.println("[失败] " + loaderJar + " " + sourceDefect
+                    + "：单库 version.json 红线下不生成可用实例，已在写盘前拒绝；"
                     + "请改用 nexus-loader-universal.jar（或含内嵌 universal 的安装器）");
             return 3;
         }
 
-        // ================= [4] 部署 =================
+        // ================= [4] 部署（仅自包含 loader 单库） =================
         Deployer.Result result = new Deployer.Result();
         Path librariesRoot = mcRoot.resolve("libraries");
 
-        // nexus-loader 本体
-        if (!deployer.deployLoader(loaderJar, loaderVersion, librariesRoot, result)) {
-            System.err.println("[失败] nexus-loader.jar 部署未完成");
-            return 3;
-        }
-        // 依赖树（本地优先，缺省下载）
+        // nexus-loader 本体——version.json / install_profile / sidecar 的唯一声明库。
+        // 单库红线：绝不把内嵌清单（DependencyGraph）里的内部库写入声明或落盘，
+        // 那正是 V9.3 前 29 项坐标 -> HMCL 逐项联网 -> 404 崩溃的回归入口。
         List<LibrarySpec> specs = new ArrayList<>();
         specs.add(new LibrarySpec("io.github.nexusloader", "nexus-loader",
                 loaderVersion, LibrarySpec.sha1Of(loaderJar), Files.size(loaderJar),
                 DependencyGraph.NEXUS_REPO_MAVEN));
-        if (!selfContained) {
-            for (DependencyGraph.Dep dep : graph.all()) {
-                LibrarySpec spec = LibrarySpec.of(dep.coordinate, dep.sha1, dep.size, dep.repo);
-                deployer.deployLibrary(spec, dep.localFile, librariesRoot, result);
-                specs.add(spec);
-            }
+        if (!deployer.deployLoader(loaderJar, loaderVersion, librariesRoot, result)) {
+            System.err.println("[失败] nexus-loader.jar 部署未完成");
+            return 3;
         }
         System.out.println("[部署] 拷贝=" + result.copied + " 已存在=" + result.skipped
                 + " 下载=" + result.downloaded + " 缺失=" + result.missing);
@@ -175,14 +176,18 @@ public final class InstallerMain {
             return 3;
         }
 
-        // V9.6：落盘 loader 硬校验——存在 + 可读 + 自包含（内嵌 asm/gson）+ 非桩
-        // （无 net/minecraft、com/mojang 桩类）。loader 位于启动器 classpath 首位，
-        // 桩类会遮蔽真实宿主类（V9.3 实测 ClassNotFound TitleScreen 的根因之一）。
+        // V9.6：落盘 loader 硬校验（纵深防御）——与写盘前门同一规则，复核真实落盘的
+        // 字节：存在 + 可读 + 自包含（内嵌 asm/gson）+ 非桩（无 net/minecraft、com/mojang）。
         Path deployedLoader = librariesRoot.resolve(specs.get(0).mavenPath());
         String loaderDefect = loaderHardVerify(deployedLoader);
         if (loaderDefect != null) {
             System.err.println("[失败] 落盘 loader 硬校验未通过（" + loaderDefect + "）: "
-                    + deployedLoader);
+                    + deployedLoader + "；已删除该落盘副本");
+            try {
+                Files.deleteIfExists(deployedLoader);
+            } catch (IOException io) {
+                System.err.println("[警告] 删除缺陷落盘副本失败: " + io.getMessage());
+            }
             return 3;
         }
         System.out.println("[校验] loader 硬校验通过（存在/可读/自包含/非桩）");
@@ -191,9 +196,10 @@ public final class InstallerMain {
         if (cli.mode == CliArgs.Mode.INSTALL_CLIENT) {
             Path versionDir = mcRoot.resolve("versions").resolve(
                     VersionJsonGenerator.VERSION_ID);
-            // V9.3：version.json 只声明自包含 fat loader（1 项）。旧实现声明 29 项
+            // V9.3：version.json 只声明自包含 loader（1 项）。旧实现声明 29 项
             // 内部依赖，HMCL 逐项联网下载；nightconfig 等坐标 404 即安装崩溃。
-            // fat jar 已内含 asm/gson/fabric-loader 等全部依赖，无需外部库。
+            // 自包含 jar 已内含 asm/gson/fabric-loader 等全部依赖，无需外部库。
+            // generate()/sidecarManifest() 内置单库红线（条目数 / 坐标 / 自托管 url）硬门。
             List<LibrarySpec> versionSpecs = new ArrayList<>();
             versionSpecs.add(specs.get(0));
             Map<String, Object> versionJson =
@@ -224,7 +230,9 @@ public final class InstallerMain {
         }
 
         // ================= [6] 服务端模式 =================
-        // --installServer：loader 部署到服务端目录 + nexus-server 启动脚本
+        // --installServer：loader 部署到服务端目录 + nexus-server 启动脚本。
+        // 写盘前门已保证 loader 自包含且非桩：-javaagent 会进入系统 classpath，
+        // 桩类同样会遮蔽真实服务端类；thin loader 则因缺 asm/gson 启动即崩。
         Path serverLoader = mcRoot.resolve("nexus-loader.jar");
         Files.createDirectories(mcRoot);
         java.nio.file.StandardCopyOption copyOpt = java.nio.file.StandardCopyOption.REPLACE_EXISTING;
@@ -235,7 +243,8 @@ public final class InstallerMain {
         return 0;
     }
 
-    /** V9.6：落盘 loader 硬校验（返回 null=通过；否则返回缺陷描述）。 */
+    /** V9.6：loader 硬校验（返回 null=通过；否则返回缺陷描述）。
+     *  写盘前门与落盘复核共用同一规则：存在 / 可读 / 自包含 / 非桩。 */
     static String loaderHardVerify(Path loaderJar) {
         if (!Files.isRegularFile(loaderJar)) {
             return "文件不存在";
@@ -250,6 +259,8 @@ public final class InstallerMain {
             if (zf.getEntry("com/google/gson/Gson.class") == null) {
                 return "非自包含（缺 com/google/gson/Gson）";
             }
+            // 按条目名前缀判定（不看内容）：桩类位于启动器 classpath 首位会遮蔽真实宿主类，
+            // 任一 net/minecraft、com/mojang 条目即拒（含非 .class 资源，防止以资源名夹带）。
             java.util.Enumeration<? extends java.util.zip.ZipEntry> it = zf.entries();
             while (it.hasMoreElements()) {
                 String entry = it.nextElement().getName();

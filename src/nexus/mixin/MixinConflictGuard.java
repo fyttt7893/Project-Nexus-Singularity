@@ -66,6 +66,14 @@ import nexus.core.NexusLogger;
  *     ——门禁同时可见持久化决策与本会话首轮仲裁败方）；auto 仲裁败方落盘
  *     标签 reconcile-auto（MixinConflictHandler.DECIDED_BY_RECONCILE_AUTO），
  *     本类配置级键识别面（.json 后缀 + user-menu/reconcile-auto 双标签）兼容。
+ *  8. R5-10 内核分片红线（SA-1.10 冲突处置加固）：<b>内核 title 分片是 GUI 红线面，
+ *     禁用 = 菜单消失</b>——nexus.mixins.json / nexus-title-*.mixins.json /
+ *     nexus-server-obf.mixins.json / nexus-presence.mixins.json 永不参与仲裁、
+ *     永不被 {@link #isRegistrationBlocked}/{@link #isDisabled} 判禁（白名单早退，
+ *     先于矩阵与持久化键查询）；第三方 mod 声明与内核同名配置时以内核为准
+ *     （collect/register 排除出矩阵 + 一行 {@code [MIXIN-GUARD]} 日志 + 门禁阻断
+ *     第三方侧同名注册）；持久化决策文件损坏/条目畸变时安全回退（不抛异常、
+ *     全量放行 + WARN，见 {@link #safePersistedSnapshot}）。
  *
  * 目标类采集优先级（T3-M 修复：sponge 标准配置没有顶层 "targets" 字段，
  * 真实目标只存在于 mixin 类字节码的 @Mixin 注解里，必须读 class 文件）：
@@ -135,6 +143,48 @@ public final class MixinConflictGuard {
     private static final Set<String> CHAINABLE_WEAVES =
             Set.of("inject", "accessor", "invoker", "wrapoperation");
 
+    // ---------------- R5-10：内核分片红线（SA-1.10 冲突处置加固） ----------------
+    // 内核 title 分片是 GUI 红线面，禁用 = 菜单消失：nexus-title-*.mixins.json 织入
+    // TitleScreen.init（F3 菜单 / 标题屏入口），一旦被仲裁败方落盘、持久化文件里
+    // 畸变/人工编辑的 DISABLE_MIXIN 键、或第三方同名配置遮蔽矩阵条目而禁用，真实
+    // 客户端的主菜单与 F3 控制面将整体消失——而用户唯一的接管面（菜单）恰恰依赖
+    // 该分片，损失不可自愈。故内核分片在本类恒为"不可仲裁、不可禁用"的白名单面。
+    /**
+     * 内核 mixin 分片白名单（配置名精确匹配；资源根级名称，与 MixinSupport.boot
+     * 注册名逐字一致）。注意：白名单只放宽"禁用"判定，不放宽"第三方同名声明"——
+     * 第三方 jar 内出现这些名字的配置以内核为准（见 {@link #noteKernelNameShadow}）。
+     */
+    public static final Set<String> KERNEL_MIXIN_CONFIGS = Set.of(
+            "nexus.mixins.json",
+            "nexus-title-obf.mixins.json",
+            "nexus-title-mojmap.mixins.json",
+            "nexus-server-obf.mixins.json",
+            "nexus-presence.mixins.json");
+    /** 版本化 title 分片命名模式前缀（未来新增 nexus-title-&lt;profile&gt;.mixins.json 自动入白名单）。 */
+    private static final String KERNEL_TITLE_PREFIX = "nexus-title-";
+    private static final String MIXINS_JSON_SUFFIX = ".mixins.json";
+    /** 内核自身的 modId 命名空间（内核 jar 不经 mods/ 扫描，仅作语义兜底）。 */
+    private static final String[] KERNEL_OWNER_MOD_IDS = { "nexus", "nexusloader" };
+    /**
+     * R5-10 第三方同名声明登记：第三方 mod（非内核命名空间）在 jar 内声明了与内核
+     * 分片同名的配置 → 名字进入本集合（排除出矩阵/仲裁；门禁据此阻断第三方侧的
+     * 同名注册，内核自身注册恒放行）。
+     */
+    private static final Set<String> KERNEL_NAME_SHADOWS = ConcurrentHashMap.newKeySet();
+    /** 同名声明日志去重键（modId::configName，每对一行 [MIXIN-GUARD]）。 */
+    private static final Set<String> KERNEL_SHADOW_NOTED = ConcurrentHashMap.newKeySet();
+    /** 持久化表中毒化内核分片的 DISABLE_MIXIN 条目（内核名）单次告警去重。 */
+    private static final Set<String> KERNEL_POISON_NOTED = ConcurrentHashMap.newKeySet();
+    /** 门禁面阻断第三方同名注册的单次告警去重（按配置名）。 */
+    private static final Set<String> KERNEL_GATE_NOTED = ConcurrentHashMap.newKeySet();
+    /** R5-10 持久化决策表读取失败/畸变条目的单次聚合告警开关（避免逐查询刷屏）。 */
+    private static volatile boolean persistedUnreadableNoted;
+    private static volatile boolean persistedMalformedNoted;
+    private static volatile boolean persistedDisabledLookupNoted;
+    /** R5-10 报告面：最近一次 safePersistedSnapshot 被丢弃的畸变条目数 / 读取失败标记。 */
+    private static volatile int lastPersistedMalformedEntries;
+    private static volatile boolean lastPersistedReadFailed;
+
     /** target class -> configs（多租户即冲突候选）。 */
     private static final Map<String, List<MixinConfig>> MATRIX =
             new TreeMap<>();
@@ -199,8 +249,17 @@ public final class MixinConflictGuard {
                             + "' not present in jar (skipped, mod load continues)");
                     continue;
                 }
-                parseConfig(jf, e, artifact.modId.isEmpty()
-                        ? jar.getFileName().toString() : artifact.modId, cfg);
+                String modId = artifact.modId.isEmpty()
+                        ? jar.getFileName().toString() : artifact.modId;
+                // R5-10：第三方 jar 内声明与内核分片同名的配置 → 以内核为准，不入矩阵
+                //（也不做无意义的 ASM 解析）。内核 title 分片是 GUI 红线面，禁用 = 菜单消失；
+                // 同名条目一旦入矩阵会遮蔽 BY_NAME 的内核名键，使内核自身注册被第三方的
+                // 仲裁败诉态误伤。
+                if (isKernelShard(cfg) && !isKernelOwner(modId)) {
+                    noteKernelNameShadow(modId, cfg, jar.getFileName().toString());
+                    continue;
+                }
+                parseConfig(jf, e, modId, cfg);
             }
         } catch (Throwable t) {
             NexusLogger.warn("MixinConflictGuard: cannot read " + jar.getFileName() + ": "
@@ -211,12 +270,150 @@ public final class MixinConflictGuard {
     /**
      * 配置入矩阵（parseConfig 与 R2-10 selfTest 合成注册共用登记面；幂等性由
      * 调用方保证——parseConfig 按 jar 内唯一配置名登记，selfTest 用全新合成名）。
+     *
+     * <p>R5-10：第三方（非内核命名空间）以内核分片名登记 → 以内核为准：不登记、
+     * 不遮蔽内核名键（BY_NAME/MATRIX 均不进），仅登记同名声明并打一行
+     * {@code [MIXIN-GUARD]}（见 {@link #noteKernelNameShadow}）。内核 title 分片是
+     * GUI 红线面，禁用 = 菜单消失——同名第三方条目若入矩阵，会以第三方的仲裁败诉态
+     * 污染内核名的禁用判定。</p>
      */
     static void register(MixinConfig cfg) {
+        if (cfg == null) {
+            return;
+        }
+        if (isKernelShard(cfg.configName) && !isKernelOwner(cfg.modId)) {
+            noteKernelNameShadow(cfg.modId, cfg.configName, null);
+            return;
+        }
         BY_NAME.put(cfg.configName, cfg);
         for (String t : cfg.targets) {
             MATRIX.computeIfAbsent(t, k -> new ArrayList<>()).add(cfg);
         }
+    }
+
+    // ---------------- R5-10：内核分片白名单 / 同名声明处置面 ----------------
+
+    /**
+     * 是否内核 mixin 分片（白名单精确名 或 版本化 title 分片命名模式
+     * {@code nexus-title-<profile>.mixins.json}）。配置名按资源根级名称精确比较
+     * （内核分片均为 jar 根级资源；带路径的同名第三方资源是另一个配置，不在此列）。
+     */
+    public static boolean isKernelShard(String configName) {
+        if (configName == null) {
+            return false;
+        }
+        String n = configName.trim();
+        if (KERNEL_MIXIN_CONFIGS.contains(n)) {
+            return true;
+        }
+        return n.length() > KERNEL_TITLE_PREFIX.length() + MIXINS_JSON_SUFFIX.length()
+                && n.startsWith(KERNEL_TITLE_PREFIX) && n.endsWith(MIXINS_JSON_SUFFIX);
+    }
+
+    /** 内核自身命名空间判定（modId nexus / nexusloader；内核 jar 实际不经 mods/ 扫描）。 */
+    private static boolean isKernelOwner(String modId) {
+        if (modId == null) {
+            return false;
+        }
+        String m = modId.trim().toLowerCase(java.util.Locale.ROOT);
+        for (String k : KERNEL_OWNER_MOD_IDS) {
+            if (k.equals(m)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * R5-10 第三方同名声明登记（以内核为准）：记入 {@link #KERNEL_NAME_SHADOWS}
+     * （门禁据此阻断第三方侧的同名注册）并打一行 {@code [MIXIN-GUARD]} 说明
+     * （每 modId::configName 一行，重启不重复刷屏以外的重复调用静默）。
+     */
+    private static void noteKernelNameShadow(String modId, String configName, String source) {
+        KERNEL_NAME_SHADOWS.add(configName);
+        String key = modId + "::" + configName;
+        if (KERNEL_SHADOW_NOTED.add(key)) {
+            NexusLogger.warn("[MIXIN-GUARD] third-party mod '" + modId + "'"
+                    + (source == null ? "" : " (" + source + ")")
+                    + " declares mixin config '" + configName
+                    + "' named like a kernel shard -> kernel shard wins: third-party entry"
+                    + " EXCLUDED from conflict matrix/arbitration and its same-name registration"
+                    + " is gated (kernel title shard is the GUI red line: disabling it = menu gone)");
+        }
+    }
+
+    /** R5-10 报告/自检面：本会话观测到的第三方同名声明配置名（排序副本）。 */
+    public static List<String> kernelNameShadows() {
+        List<String> out = new ArrayList<>(KERNEL_NAME_SHADOWS);
+        Collections.sort(out);
+        return out;
+    }
+
+    /**
+     * R5-10 持久化决策表安全读取：<b>决策文件损坏时安全回退——不抛异常、全量放行
+     * + WARN</b>。ConflictResolver.init 已对整文件解析失败做 warn+空表；本面补齐
+     * 读取侧的两类残余缺口：(a) 快照读取抛出（任何 Throwable）→ 返回空表 + 单次 WARN
+     * （空表 = 无任何禁用键 = 全部 mixin 配置放行）；(b) 条目畸变（null 键/值、
+     * action 空——Gson 对 {@code {"k": null}} / {@code {"k": {}}} 不报错，但下游
+     * {@code d.action} 会 NPE）→ 逐条丢弃 + 单次聚合 WARN（被丢弃条目视为"无决策"
+     * = 该配置放行）。绝不抛出。
+     */
+    static Map<String, ConflictResolver.Decision> safePersistedSnapshot() {
+        lastPersistedMalformedEntries = 0;
+        lastPersistedReadFailed = false;
+        Map<String, ConflictResolver.Decision> raw;
+        try {
+            raw = ConflictResolver.persistedSnapshot();
+        } catch (Throwable t) {
+            lastPersistedReadFailed = true;
+            if (!persistedUnreadableNoted) {
+                persistedUnreadableNoted = true;
+                NexusLogger.warn("MixinConflictGuard: persisted conflict decisions UNREADABLE ("
+                        + t.getClass().getName() + ": " + t.getMessage()
+                        + ") -> safe fallback: no config treated as disabled (all mixin"
+                        + " configs pass through); inspect config/nexus-conflicts.json");
+            }
+            return Collections.emptyMap();
+        }
+        if (raw == null || raw.isEmpty()) {
+            return Collections.emptyMap();
+        }
+        Map<String, ConflictResolver.Decision> out = new LinkedHashMap<>();
+        int malformed = 0;
+        for (Map.Entry<String, ConflictResolver.Decision> e : raw.entrySet()) {
+            String k = e.getKey();
+            ConflictResolver.Decision d = e.getValue();
+            if (k == null || k.isEmpty() || d == null || d.action == null || d.action.isBlank()) {
+                malformed++;
+                continue;
+            }
+            out.put(k, d);
+        }
+        lastPersistedMalformedEntries = malformed;
+        if (malformed > 0 && !persistedMalformedNoted) {
+            persistedMalformedNoted = true;
+            NexusLogger.warn("MixinConflictGuard: " + malformed + " malformed persisted"
+                    + " decision entry/entries ignored (null key/decision or blank action;"
+                    + " treated as NO decision -> affected mixin configs pass through);"
+                    + " inspect config/nexus-conflicts.json");
+        }
+        return out;
+    }
+
+    /**
+     * R5-10 持久化表中是否存在毒化内核分片的配置级 DISABLE_MIXIN 键
+     * （{@code MIXIN_TARGET|mixin:<kernelShard>|<anyMod>}）。用于早退放行时的
+     * 单次 WARN（条目随后由 {@link #pruneStaleDisables} 对账清除）。
+     */
+    private static boolean hasPoisonedKernelDisable(String configName) {
+        String prefix = "MIXIN_TARGET|mixin:" + configName + "|";
+        for (Map.Entry<String, ConflictResolver.Decision> e : safePersistedSnapshot().entrySet()) {
+            if (e.getKey().startsWith(prefix)
+                    && "DISABLE_MIXIN".equals(e.getValue().action)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -231,6 +428,11 @@ public final class MixinConflictGuard {
         lastCoExistTargets = 0;
         lastMethodLevelConflicts = 0;
         lastOpaqueConflicts = 0;
+        // R5-10：同名声明登记面同步复位（selfTest 跨场景隔离）
+        KERNEL_NAME_SHADOWS.clear();
+        KERNEL_SHADOW_NOTED.clear();
+        KERNEL_GATE_NOTED.clear();
+        KERNEL_POISON_NOTED.clear();
     }
 
     /**
@@ -283,21 +485,44 @@ public final class MixinConflictGuard {
      * 卸载与重装之间未启动则旧决策保留（auto 幂等仲裁语义所需，非缺陷）。
      * 幂等；纯 JVM（ConflictResolver 未 init）下 persist 落盘自动跳过。
      *
+     * <p>R5-10 加固：(a) <b>内核分片毒化条目自愈</b>——配置级键的 configName 命中
+     * 内核分片白名单（{@link #isKernelShard}）的 DISABLE_MIXIN 条目一律清除 + RESULT
+     * {@code MIXIN-DISABLE-PRUNED(kernel-shard)}（内核 title 分片是 GUI 红线面，禁用 =
+     * 菜单消失；该类条目无论来源——畸变文件/人工编辑/旧版本同名遮蔽——永不生效）；
+     * (b) <b>决策文件损坏安全回退</b>——快照经 {@link #safePersistedSnapshot}（读取
+     * 抛出 → 空表 + WARN = 全量放行；畸变条目丢弃），对账过程任何 Throwable 被捕获
+     * + 单次 WARN，计数归零返回 0，绝不阻断 analyze/boot。</p>
+     *
      * @return 本次清除的陈旧配置级禁用条数
      */
     public static int pruneStaleDisables() {
-        Map<String, ConflictResolver.Decision> snapshot = ConflictResolver.persistedSnapshot();
         lastStaleDisabledPruned = 0;
         lastStaleTargetDecisions = 0;
         lastStaleTargetRemoved = 0;
+        try {
+            int pruned = pruneStaleDisables0();
+            lastStaleDisabledPruned = pruned;
+            return pruned;
+        } catch (Throwable t) {
+            NexusLogger.warn("MixinConflictGuard: pruneStaleDisables failed ("
+                    + t.getClass().getName() + ": " + t.getMessage()
+                    + ") -> safe fallback: persisted decisions left untouched, no config"
+                    + " treated as disabled by this reconciliation step (all mixin configs"
+                    + " pass through); inspect config/nexus-conflicts.json");
+            return 0;
+        }
+    }
+
+    private static int pruneStaleDisables0() {
+        Map<String, ConflictResolver.Decision> snapshot = safePersistedSnapshot();
+        int pruned = 0;
+        int staleTargets = 0;
+        int staleRemoved = 0;
         if (snapshot.isEmpty()) {
             return 0;
         }
         Set<String> configKeys = registeredConfigKeys();
         Set<String> modIds = registeredModIds();
-        int pruned = 0;
-        int staleTargets = 0;
-        int staleRemoved = 0;
         for (Map.Entry<String, ConflictResolver.Decision> e : snapshot.entrySet()) {
             String key = e.getKey();
             ConflictResolver.Decision d = e.getValue();
@@ -311,6 +536,19 @@ public final class MixinConflictGuard {
             }
             String xName = rest.substring(0, bar);
             String partiesField = rest.substring(bar + 1);
+            // R5-10：内核分片毒化条目——无论当事 mod 是否在扫描、无论来源标签，一律
+            // 清除。内核 title 分片是 GUI 红线面，禁用 = 菜单消失；isRegistrationBlocked
+            // / isDisabled 已对内核名早退放行（条目本就不生效），此处把文件里的毒化
+            // 条目物理清掉，避免持续误导诊断。
+            if (isKernelShard(xName) && partiesField.indexOf(',') < 0) {
+                ConflictResolver.enableMixin(partiesField, xName);
+                pruned++;
+                NexusLogger.result("MIXIN-DISABLE-PRUNED(kernel-shard): " + partiesField + " :: "
+                        + xName + " is a kernel shard (GUI red line: disabling the title shard"
+                        + " = menu gone) and is never arbitrable -> poisoned persisted entry"
+                        + " cleared");
+                continue;
+            }
             // 配置级键形（disableMixin 写入）：xName=configName、parties=单一 modId。
             // 识别面：.json 后缀（目标类名不可能）+ decidedBy 标签（user-menu/
             // reconcile-auto——后者是 R1-10 REQ2 落地后的预期标签，见 REQUESTS）。
@@ -370,6 +608,9 @@ public final class MixinConflictGuard {
      * 注册表补齐。未知配置名返回 false（放行，交由上游防线）。
      */
     public static boolean isDisabledConfig(String configName) {
+        if (isKernelShard(configName)) {
+            return false; // R5-10：内核分片永不禁用（GUI 红线面）
+        }
         MixinConfig c = configName == null ? null : BY_NAME.get(configName);
         return c != null && isDisabled(c.modId, c.configName);
     }
@@ -378,10 +619,16 @@ public final class MixinConflictGuard {
      * R3-10 织入跳过门禁（MixinSupport.addConfig 在 Mixins.addConfiguration
      * 之前调用；boot 次序时序契约见 MixinSupport.addConfig 注释）。语义：
      *  <ul>
+     *   <li><b>R5-10 内核分片白名单早退</b>（先于矩阵与持久化键查询）：<b>内核 title
+     *       分片是 GUI 红线面，禁用 = 菜单消失</b>——nexus.mixins.json /
+     *       nexus-title-*.mixins.json / nexus-server-obf.mixins.json /
+     *       nexus-presence.mixins.json 永不被任何持久化决策（菜单手禁 / 仲裁败方 /
+     *       畸变或人工编辑的条目）阻断注册，恒放行；唯一例外是"第三方同名声明且
+     *       内核本会话未注册该分片"的注册尝试（以内核为准，见
+     *       {@link #kernelShardBlockedForThirdParty}）；</li>
      *   <li><b>矩阵已知配置</b>（当前扫描在册）→ {@link #isDisabled} 全语义：
      *       持久化配置级禁用 + 目标级决策（对手方在场的精化判定）；</li>
-     *   <li><b>矩阵未知配置</b>（内核分片——内核 jar 不经 mods/ 扫描，永不入
-     *       矩阵；或 boot 早期矩阵未建）→ 持久化配置级键直查
+     *   <li><b>矩阵未知配置</b>（boot 早期矩阵未建）→ 持久化配置级键直查
      *       （{@code MIXIN_TARGET|mixin:<configName>|<modId>}，任意当事 modId，
      *       action=DISABLE_MIXIN）。目标级键以目标类名为键、无法从配置名反查，
      *       矩阵未知时不判定（返回 false 放行）——内核分片恒为仲裁胜方
@@ -389,10 +636,18 @@ public final class MixinConflictGuard {
      *  </ul>
      * 未知/空/非 .json 键形配置名返回 false（放行，交由上游防线）。实时语义：
      *  菜单 enableMixin 回滚即刻生效（R2-10 契约）。
+     *  R5-10：持久化表经 {@link #safePersistedSnapshot} 读取——决策文件损坏时
+     *  安全回退（不抛异常、全量放行 + WARN）。
      */
     public static boolean isRegistrationBlocked(String configName) {
         if (configName == null || configName.isEmpty()) {
             return false;
+        }
+        // R5-10 内核分片早退：内核 title 分片是 GUI 红线面，禁用 = 菜单消失。
+        // 必须先于 BY_NAME（第三方同名条目可能遮蔽内核名键）与持久化键直查——
+        // 持久化文件里任何针对内核名的 DISABLE_MIXIN 条目一律忽略（analyze() 对账清除）。
+        if (isKernelShard(configName)) {
+            return kernelShardBlockedForThirdParty(configName);
         }
         MixinConfig known = BY_NAME.get(configName);
         if (known != null) {
@@ -403,7 +658,7 @@ public final class MixinConflictGuard {
         }
         String prefix = "MIXIN_TARGET|mixin:" + configName + "|";
         for (Map.Entry<String, ConflictResolver.Decision> e
-                : ConflictResolver.persistedSnapshot().entrySet()) {
+                : safePersistedSnapshot().entrySet()) {
             String key = e.getKey();
             if (!key.startsWith(prefix) || !"DISABLE_MIXIN".equals(e.getValue().action)) {
                 continue;
@@ -417,6 +672,57 @@ public final class MixinConflictGuard {
             }
         }
         return false;
+    }
+
+    /**
+     * R5-10 内核分片名的门禁分支（{@link #isRegistrationBlocked} 白名单早退面）。
+     * 返回 false = 放行（内核自身注册的常态）；唯一返回 true 的情形是
+     * <b>第三方同名声明 + 内核本会话未注册该分片</b>——以内核为准：第三方不得借
+     * 内核名把内核按宿主配置刻意不注册的分片（如混淆宿主上的 nexus-title-mojmap）
+     * 拉入 transformer 会话（同名资源由内核 classloader 优先解析 = 注册的是内核分片，
+     * 目标不可见会 PREPARE 毒化；见 MixinSupport.boot 的分片注册门控）。
+     * 三重保护确保内核自身注册永不被此分支误伤：
+     *  <ol>
+     *   <li>无第三方同名声明（KERNEL_NAME_SHADOWS 不含）→ 恒放行；</li>
+     *   <li>调用发生在 MixinSupport.boot() 同步区内（内核分片注册的唯一调用点，
+     *       持有 MixinSupport.class 监视器）→ 恒放行；</li>
+     *   <li>内核已注册该分片（MixinSupport 注册账本含该名）→ 放行（第三方同名
+     *       注册由 addConfig 幂等面吸收，不会重复进入会话）。</li>
+     *  </ol>
+     * 另：持久化表存在针对内核名的 DISABLE_MIXIN 条目时打一行 WARN（条目被忽略，
+     * 随后由 {@link #pruneStaleDisables} 清除）——内核 title 分片是 GUI 红线面，
+     * 禁用 = 菜单消失，此类条目永不做数。
+     */
+    private static boolean kernelShardBlockedForThirdParty(String configName) {
+        if (hasPoisonedKernelDisable(configName) && KERNEL_POISON_NOTED.add(configName)) {
+            NexusLogger.warn("[MIXIN-GUARD] kernel shard '" + configName
+                    + "' has a persisted DISABLE_MIXIN entry -> IGNORED (kernel title shard"
+                    + " is the GUI red line: disabling it = menu gone); shard registers"
+                    + " unconditionally and the poisoned entry is pruned on next analyze()");
+        }
+        if (!KERNEL_NAME_SHADOWS.contains(configName)) {
+            return false;
+        }
+        if (Thread.holdsLock(MixinSupport.class)) {
+            return false; // 内核 boot() 同步区内注册：内核自身，恒放行
+        }
+        boolean kernelRegistered;
+        try {
+            kernelRegistered = MixinSupport.registeredConfigsSnapshot().contains(configName);
+        } catch (Throwable t) {
+            kernelRegistered = false; // 账本不可读：按"未注册"处理（下方仍受同名声明前置约束）
+        }
+        if (kernelRegistered) {
+            return false;
+        }
+        if (KERNEL_GATE_NOTED.add(configName)) {
+            NexusLogger.warn("[MIXIN-GUARD] same-name registration of kernel shard '"
+                    + configName + "' by a third-party mod BLOCKED -> kernel shard wins"
+                    + " (the kernel did not register this shard on the current host by"
+                    + " design; a third-party declaration must not pull it into the"
+                    + " transformer session — kernel title shard is the GUI red line)");
+        }
+        return true;
     }
 
     /**
@@ -743,6 +1049,9 @@ public final class MixinConflictGuard {
             // 持久化禁用清单自动应用：被禁配置不作为冲突当事方
             Map<String, List<MixinConfig>> byMod = new TreeMap<>();
             for (MixinConfig c : e.getValue()) {
+                if (isKernelShard(c.configName)) {
+                    continue; // R5-10 兜底：内核分片永不为仲裁当事方（register 已排除同名第三方）
+                }
                 if (isDisabled(c.modId, c.configName)) {
                     continue;
                 }
@@ -876,14 +1185,34 @@ public final class MixinConflictGuard {
         return CHAINABLE_WEAVES.contains(kind);
     }
 
-    /** 配置当前是否被禁用（持久化决策自动应用路径）。 */
+    /**
+     * 配置当前是否被禁用（持久化决策自动应用路径）。
+     * R5-10：内核分片白名单早退——内核 title 分片是 GUI 红线面，禁用 = 菜单消失，
+     * 任何持久化键/目标级决策对内核名恒返回 false；持久化表查询全程容错
+     * （读取抛出 → 视为未禁用 = 放行 + 单次 WARN）。
+     */
     public static boolean isDisabled(String modId, String configName) {
-        String key = modId + "::" + configName;
+        if (isKernelShard(configName)) {
+            return false; // R5-10：内核分片永不禁用（GUI 红线面）
+        }
+        String mid = modId == null ? "" : modId;
+        String key = mid + "::" + configName;
         Boolean cached = DISABLED_CACHE.get(key);
         if (cached != null) {
             return cached;
         }
-        boolean disabled = ConflictResolver.mixinDisabled(modId, configName);
+        boolean disabled;
+        try {
+            disabled = ConflictResolver.mixinDisabled(mid, configName);
+        } catch (Throwable t) {
+            disabled = false; // 决策表不可读：安全回退 = 放行
+            if (!persistedDisabledLookupNoted) {
+                persistedDisabledLookupNoted = true;
+                NexusLogger.warn("MixinConflictGuard: mixinDisabled lookup failed ("
+                        + t.getClass().getName() + ": " + t.getMessage()
+                        + ") -> safe fallback: config treated as NOT disabled (passes through)");
+            }
+        }
         if (!disabled) {
             // v9.1-t3M 修复：自动仲裁键按 target 持久化（与 configName 键断裂）——
             // 该 config 覆盖的任一 target 上本 mod 仲裁败诉即视为禁用。
@@ -892,8 +1221,8 @@ public final class MixinConflictGuard {
             // 盲信持久化条目，败方会被早已卸载的对手方永久禁用）。
             for (Map.Entry<String, List<MixinConfig>> e : MATRIX.entrySet()) {
                 for (MixinConfig c : e.getValue()) {
-                    if (configName.equals(c.configName) && modId.equals(c.modId)
-                            && disabledByTargetDecision(modId, e.getKey())) {
+                    if (configName.equals(c.configName) && mid.equals(c.modId)
+                            && disabledByTargetDecision(mid, e.getKey())) {
                         disabled = true;
                         break;
                     }
@@ -920,13 +1249,13 @@ public final class MixinConflictGuard {
         String prefix = "MIXIN_TARGET|mixin:" + target + "|";
         Set<String> present = registeredModIds();
         for (Map.Entry<String, ConflictResolver.Decision> e
-                : ConflictResolver.persistedSnapshot().entrySet()) {
+                : safePersistedSnapshot().entrySet()) {
             String key = e.getKey();
             if (!key.startsWith(prefix)) {
                 continue;
             }
             ConflictResolver.Decision d = e.getValue();
-            if (!"DISABLE_MIXIN".equals(d.action) || modId.equals(d.winner)) {
+            if (d == null || !"DISABLE_MIXIN".equals(d.action) || modId.equals(d.winner)) {
                 continue;
             }
             boolean self = false;
@@ -1104,6 +1433,11 @@ public final class MixinConflictGuard {
         // R3-10：按指纹物理删除面 + 织入跳过账本（MixinSupport 侧）
         m.put("staleTargetDecisionsRemoved", lastStaleTargetRemoved);
         m.put("registrationSkipped", MixinSupport.skippedConfigs());
+        // R5-10：内核分片红线面（白名单 / 第三方同名声明 / 持久化表健康度）
+        m.put("kernelShardWhitelist", new TreeSet<>(KERNEL_MIXIN_CONFIGS));
+        m.put("kernelNameShadows", kernelNameShadows());
+        m.put("persistedDecisionsMalformed", lastPersistedMalformedEntries);
+        m.put("persistedDecisionsReadFailed", lastPersistedReadFailed);
         m.put("reconciler", MixinConflictHandler.describeMap());
         List<Map<String, Object>> matrix = new ArrayList<>();
         int shown = 0;

@@ -74,6 +74,28 @@ public final class NexusHooks {
     private static volatile Object titleScreen;
 
     /**
+     * V9.7：内核加载器引用（nexus-kernel URLClassLoader，由 MixinSupport.boot 反射注入）。
+     * 真实客户端的 TitleScreen（fof 等）由 app/bundler 加载器装载，其对 agent jar 与
+     * 内核加载器均不可见——trampoline 委托 TitleScreenHook 时必须用本加载器解析，
+     * 否则按钮注入（真实菜单出现的前提）在真实客户端上永远走不到。
+     */
+    private static volatile ClassLoader kernelLoader;
+
+    /** V9.7：内核侧（MixinSupport.boot）注入内核加载器引用（幂等）。 */
+    public static void setKernelLoader(ClassLoader loader) {
+        if (loader != null) {
+            kernelLoader = loader;
+            System.out.println("[NexusLoader] TitleScreen trampoline kernel loader armed ("
+                    + loader.getName() + ")");
+        }
+    }
+
+    /** V9.7：按钮点击回调（ASM 生成的 OnPress 实现类调用——bootstrap 可见，零依赖）。 */
+    public static void onNexusButtonPressed() {
+        System.out.println("[NexusLoader] Nexus button pressed on TitleScreen (real client)");
+    }
+
+    /**
      * 版本化 TitleScreen mixin（nexus-title-obf 分片 / mojmap 分片）注入的 init
      * 尾部调用点。<b>必须 JDK-only</b>：真实 bundler 客户端的 TitleScreen（fof 等）
      * 由 bundler URLClassLoader（parent=平台加载器）装载，注入代码解析的接收器必须
@@ -82,25 +104,46 @@ public final class NexusHooks {
      *
      * <p>语义：① 记录 TitleScreen 引用；② 打印 [NEXUS-GUI-PROOF] 特征行（纯反射
      * children 计数，bootstrap 安全）；③ best-effort 反射委托 TitleScreenHook.onInit
-     * （mojmap/harness 类路径可见时执行真实按钮注入；不可见时降级日志，绝不崩溃）。
+     * （V9.7：优先 screen 加载器 → 内核加载器双路解析，真实客户端按钮注入落地）。
      * 这与 R7-13 REQUEST 的「JDK-only trampoline，勿直接加白名单」方案一致。</p>
      */
     public static void onTitleScreenInit(Object screen) {
         titleScreen = screen;
         System.out.println("[NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: "
                 + reflectiveChildrenCount(screen));
-        try {
-            Class<?> hook = Class.forName("nexus.gui.TitleScreenHook", true,
-                    screen.getClass().getClassLoader());
-            hook.getMethod("onInit", Object.class).invoke(null, screen);
-        } catch (Throwable delegationUnavailable) {
-            // 真实 bundler 客户端：TitleScreenHook 对宿主加载器不可见（预期路径）——
-            // trampoline 已完成证明记录，降级不崩溃
-            System.out.println("[NexusLoader] TitleScreen trampoline: reflective delegation to "
-                    + "TitleScreenHook unavailable on this classloader ("
-                    + delegationUnavailable.getClass().getSimpleName()
-                    + ") - proof recorded, no crash");
+        // V9.7：双路委托——screen 加载器（mojmap/桩宿主）→ 内核加载器（真实混淆客户端）
+        Throwable firstFailure = null;
+        ClassLoader screenLoader = screen.getClass().getClassLoader();
+        ClassLoader kernel = kernelLoader;
+        if (screenLoader != null) {
+            try {
+                invokeTitleScreenHook(screenLoader, screen);
+                return;
+            } catch (Throwable t) {
+                firstFailure = t;
+            }
         }
+        if (kernel != null && kernel != screenLoader) {
+            try {
+                invokeTitleScreenHook(kernel, screen);
+                return;
+            } catch (Throwable t) {
+                if (firstFailure != null) {
+                    t.addSuppressed(firstFailure);
+                }
+                firstFailure = t;
+            }
+        }
+        System.out.println("[NexusLoader] TitleScreen trampoline: reflective delegation to "
+                + "TitleScreenHook unavailable ("
+                + (firstFailure == null ? "no loader" : firstFailure.getClass().getSimpleName())
+                + ") - proof recorded, no crash");
+    }
+
+    /** V9.7：经指定加载器反射委托 TitleScreenHook.onInit（按钮真实注入）。 */
+    private static void invokeTitleScreenHook(ClassLoader loader, Object screen) throws Exception {
+        Class<?> hook = Class.forName("nexus.gui.TitleScreenHook", true, loader);
+        hook.getMethod("onInit", Object.class).invoke(null, screen);
     }
 
     /** 纯反射 children 计数（JDK-only；找 List 型字段取最大 size，失败 -1）。 */

@@ -24,7 +24,9 @@ javadoc 内形如 `add*/register*` 的文本，其 `*/` 子串与编译器语义
 
 用法：
     python3 tools/ast_analyzer.py <src_dir> [-o report.json]
-只读：不修改任何源文件。默认报告输出到 <脚本目录>/ast_report.json。
+    python3 tools/ast_analyzer.py <src_dir> --asm-injection-gate   # ASM 注入门模式
+只读：不修改任何源文件。默认报告输出到 <脚本目录>/ast_report.json
+（--asm-injection-gate 模式不写报告，只输出 PASS/FAIL 与证据，退出码 0/1）。
 """
 
 import argparse
@@ -584,18 +586,249 @@ def iter_java_files(root):
     return out
 
 
+# ---------------- ASM 手写注入检测（--asm-injection-gate；code_review.sh [4/8] 子引擎 B） ----------------
+# 红线 1/8：MC 类字节只允许 Mixin 注入，禁止手写 ASM 生成/改写 net/minecraft 类。
+# 正则 + 上下文判定（无需完整 AST），两条判定：
+#   A. 显式生成 MC 类名：ClassWriter.visit(version, access, name, ...) 的 name 实参
+#      （字符串字面量，或文件内 `String <ident> = "..."` 常量/局部变量初始化式的
+#      首个字面量——允许 "+" 拼接前缀）以 net/minecraft（或 net.minecraft）开头 → FAIL。
+#   B. 重写 MC 类字节：同文件 ClassReader + ClassWriter 并存（读入既有字节再写出 =
+#      改写器），且存在 MC 字节输入证据（任一）：
+#        b1. new ClassReader("…net/minecraft…")（点名直读 MC 类字节）；
+#        b2. getResource*("…net/minecraft…")（按 MC 类名取宿主类资源流）；
+#        b3. JVM instrument 改写器（ClassFileTransformer/addTransformer/
+#            classBeingRedefined）+ 文件含 MC 类字面（v6 HostWeaver 形态）。
+# 白名单（整文件豁免判定 B；判定 A 仍受检——白名单理由是"生成自有新类 / 只读校验
+# mod 类"，不是"允许生成 MC 类"）：
+#   nexus/gui/TitleScreenHook.java —— 生成 nexus/gui/NexusOnPressImpl*（跨包实现宿主
+#       签名接口，宿主字节零接触，合法）；
+#   JavaVersionTranspiler.java（实际位于 nexus/compat/）—— ClassReader 只读校验
+#       mod 类字节、无 ClassWriter（合法）。
+# 已知边界（与 code_review.sh [4/8] 内联引擎 R1∧R2∧R3 互补，不回退）：b1/b2/b3 之外
+# 的"斜杠整串字面 + 手动读宿主字节再改写"形态由内联引擎把守；本引擎保持简单判定。
+
+# 白名单条目 = (相对 src 根路径或纯文件名, 豁免理由, 是否豁免判定 A)。
+# 判定 B（MC 字节重写）对全部白名单条目豁免；判定 A（生成 MC 类名）仅对
+# allow_mc_gen=True 的条目豁免（当前仅 LegacySurface——其存在意义就是生成
+# MC 名旧版桩注入隔离舱）。TitleScreenHook / JavaVersionTranspiler 的白名单
+# 理由是"生成自有新类 / 只读校验 mod 类"，不是"允许生成 MC 类"，判定 A 仍受检。
+ASM_GATE_WHITELIST = (
+    ('nexus/gui/TitleScreenHook.java',
+     '生成自有新类 nexus/gui/NexusOnPressImpl*（跨包实现宿主签名接口，宿主字节零接触）',
+     False),
+    ('JavaVersionTranspiler.java',
+     'ClassReader 只读校验 mod 类字节（无 ClassWriter，不重写任何宿主类）',
+     False),
+    # R2-15 复核归档扩展（SA-1.15 实现期发现，非任务规格原始两条——见
+    # progress/round_1_agent_15.md REQUESTS）：生成 1.16.5 Material 旧版桩
+    # （44 官方枚举常量），经 NexusClassLoader.defineGenerated 注入 mod 隔离舱，
+    # 宿主 MC 字节零接触——与 code_review.sh [4/8] 内联引擎 W2-OK 复核结论一致。
+    ('LegacySurface.java',
+     '生成 net/minecraft Material 旧版桩注入 mod 隔离舱（R2-15 复核 W2-OK：宿主字节零接触）',
+     True),
+)
+
+_ASM_MC_PREFIXES = ('net/minecraft', 'net.minecraft')
+
+_ASM_CW_RE = re.compile(r'\b(?:LoaderAware)?ClassWriter\b')
+_ASM_CR_RE = re.compile(r'\bClassReader\b')
+_ASM_CV_RE = re.compile(r'\b(?:ClassVisitor|MethodVisitor|FieldVisitor)\b')
+_ASM_CW_VAR_RE = re.compile(r'\bClassWriter\s+([A-Za-z_$][\w$]*)')
+_ASM_CW_NEW_RE = re.compile(r'\b([A-Za-z_$][\w$]*)\s*=\s*new\s+[\w.]*ClassWriter\s*\(')
+# cw.visit(version, access, name, ...)：name = 第 3 实参（字面量或标识符）
+_ASM_VISIT_RE = re.compile(
+    r'\b([A-Za-z_$][\w$]*)\s*\.\s*visit\s*\(\s*[^,()]+,\s*[^,()]+,\s*'
+    r'(?:"([^"]*)"|([A-Za-z_$][\w$.]*))')
+
+
+def strip_comments_keep_strings(text):
+    """只剥注释、保留字符串/字符字面量内容（ASM 门需要字面量里的类名证据）。
+
+    与 strip_comments（抹空字面量内容）互补：// 与 /* */ 注释替换为等长空白
+    （保留换行以维持行号），字符串与字符字面量原样保留。注释里提及
+    ClassWriter/net.minecraft 不算代码证据。
+    """
+    out = []
+    i, n = 0, len(text)
+    in_line = in_block = in_str = in_chr = False
+    while i < n:
+        c = text[i]
+        nxt = text[i + 1] if i + 1 < n else ''
+        if in_line:
+            out.append(c if c == '\n' else ' ')
+            in_line = (c != '\n')
+            i += 1
+            continue
+        if in_block:
+            if c == '*' and nxt == '/':
+                out.append('  ')
+                i += 2
+                in_block = False
+                continue
+            out.append('\n' if c == '\n' else ' ')
+            i += 1
+            continue
+        if in_str:
+            out.append(c)
+            if c == '\\':
+                out.append(nxt)
+                i += 2
+                continue
+            if c == '"':
+                in_str = False
+            i += 1
+            continue
+        if in_chr:
+            out.append(c)
+            if c == '\\':
+                out.append(nxt)
+                i += 2
+                continue
+            if c == "'":
+                in_chr = False
+            i += 1
+            continue
+        if c == '/' and nxt == '/':
+            in_line = True
+            out.append('  ')
+            i += 2
+            continue
+        if c == '/' and nxt == '*':
+            in_block = True
+            out.append('  ')
+            i += 2
+            continue
+        if c == '"':
+            in_str = True
+            out.append(c)
+            i += 1
+            continue
+        if c == "'":
+            in_chr = True
+            out.append(c)
+            i += 1
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
+
+
+def _asm_resolve_name(code, ident):
+    """把 visit(...) 的 name 实参标识符解析为字符串常量首个字面量（允许 "+" 拼接）。"""
+    if not ident:
+        return None
+    tail = ident.split('.')[-1]
+    m = re.search(r'\bString\s+' + re.escape(tail) + r'\s*=\s*"([^"]*)"', code)
+    return m.group(1) if m else None
+
+
+def asm_injection_gate(root):
+    """--asm-injection-gate 主流程：返回退出码（0=PASS / 1=FAIL）。不写 ast_report.json。"""
+    files = iter_java_files(root)
+    n_cw = n_cr = n_cv = 0
+    gen_checked = 0
+    whitelisted = []
+    rewriters = []
+    fails = []          # [(rel, [证据行...])]
+    for path in files:
+        rel = os.path.relpath(path, root).replace(os.sep, '/')
+        try:
+            with open(path, encoding='utf-8', errors='replace') as f:
+                raw = f.read()
+        except OSError:
+            continue
+        code = strip_comments_keep_strings(raw)
+        has_cw = bool(_ASM_CW_RE.search(code))
+        has_cr = bool(_ASM_CR_RE.search(code))
+        has_cv = bool(_ASM_CV_RE.search(code))
+        if not (has_cw or has_cr or has_cv):
+            continue
+        if has_cw:
+            n_cw += 1
+        if has_cr:
+            n_cr += 1
+        if has_cv:
+            n_cv += 1
+        wl = None
+        wl_mc_gen = False
+        for pat, reason, mc_gen_ok in ASM_GATE_WHITELIST:
+            if rel == pat or os.path.basename(rel) == os.path.basename(pat):
+                wl = reason
+                wl_mc_gen = mc_gen_ok
+                break
+        if wl:
+            whitelisted.append((rel, wl))
+        # ---- A. 显式生成 MC 类名（白名单文件同样受检，allow_mc_gen 条目除外）----
+        cw_vars = set(_ASM_CW_VAR_RE.findall(code)) | set(_ASM_CW_NEW_RE.findall(code))
+        if not (wl and wl_mc_gen):
+            for m in _ASM_VISIT_RE.finditer(code):
+                recv = m.group(1)
+                if recv not in cw_vars and not re.search(r'Opcodes|ACC_', m.group(0)):
+                    continue  # 非 ClassWriter 接收者且无 ASM 访问标志上下文——不判
+                value = m.group(2) if m.group(2) is not None \
+                    else _asm_resolve_name(code, m.group(3))
+                if value is None:
+                    continue  # 名称来自运行时参数（如 syntheticExitClass(internalName)）——无法静态判定
+                gen_checked += 1
+                if value.startswith(_ASM_MC_PREFIXES):
+                    ln = code.count('\n', 0, m.start()) + 1
+                    fails.append((rel, ['行%d: ClassWriter.visit 生成类名 "%s" 以 net/minecraft '
+                                        '开头（MC 类只允许 Mixin 生成/注入）' % (ln, value)]))
+        # ---- B. 对 net/minecraft 类做 ClassWriter 重写（白名单文件豁免本判定）----
+        if wl is None and has_cw and has_cr:
+            rewriters.append(rel)
+            why = []
+            if re.search(r'new\s+ClassReader\s*\(\s*"[^"]*net[/\\.]minecraft', code):
+                why.append('new ClassReader("…net/minecraft…")：点名直读 MC 类字节进入改写管线')
+            if re.search(r'\bgetResource\w*\s*\([^)]*net[/\\.]minecraft', code):
+                why.append('getResource*(…net/minecraft…)：按 MC 类名读取宿主类资源')
+            if (re.search(r'\bClassFileTransformer\b|\bclassBeingRedefined\b'
+                          r'|\baddTransformer\s*\(', code)
+                    and re.search(r'net[/\\.]minecraft', code)):
+                why.append('JVM instrument 改写器（ClassFileTransformer/addTransformer/'
+                           'classBeingRedefined）+ MC 类字面：按 MC 类名过滤改写宿主字节')
+            if why:
+                fails.append((rel, why))
+
+    print('ast_analyzer: --asm-injection-gate scanned %d files '
+          '(ClassWriter=%d, ClassReader=%d, ClassVisitor/MethodVisitor=%d)'
+          % (len(files), n_cw, n_cr, n_cv))
+    for rel, reason in whitelisted:
+        print('  [WHITELIST] %s — %s' % (rel, reason))
+    if fails:
+        print('[ASM-INJECTION] FAIL — 检测到手写 ASM 注入 net/minecraft 类'
+              '（MC 类字节只允许 Mixin；红线 1）：')
+        for rel, why in fails:
+            print('  %s' % rel)
+            for w in why:
+                print('    证据: %s' % w)
+        return 1
+    print('[ASM-INJECTION] PASS — 无 net/minecraft 类名生成（%d 处 ClassWriter.visit '
+          'name 实参受检）/ 无 MC 类 ClassWriter 重写（ClassReader+ClassWriter '
+          '改写管线 %d 个均无 MC 字节输入证据；白名单 %d 个）'
+          % (gen_checked, len(rewriters), len(whitelisted)))
+    return 0
+
+
 def main(argv=None):
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser(description='NexusLoader AST 空壳扫描器')
     ap.add_argument('src', help='扫描根目录（如 src）')
     ap.add_argument('-o', '--output', default=None,
                     help='JSON 报告路径（默认 <tools>/ast_report.json）')
+    ap.add_argument('--asm-injection-gate', action='store_true',
+                    help='ASM 手写注入检测模式（code_review.sh [4/8] 子引擎 B）：'
+                         'ClassWriter.visit 生成的类名以 net/minecraft 开头、或对 '
+                         'net/minecraft 类做 ClassWriter 重写 → 退出码 1；'
+                         '只读扫描，不写 ast_report.json')
     args = ap.parse_args(argv)
 
     root = os.path.abspath(args.src)
     if not os.path.isdir(root):
         print('ast_analyzer: no such directory: %s' % root, file=sys.stderr)
         return 2
+    if args.asm_injection_gate:
+        return asm_injection_gate(root)
     out_path = os.path.abspath(args.output) if args.output \
         else os.path.join(here, 'ast_report.json')
 

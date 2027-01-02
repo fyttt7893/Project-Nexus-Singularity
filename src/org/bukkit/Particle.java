@@ -4,7 +4,23 @@ package org.bukkit;
 
 import nexus.runtime.BehaviorProbe;
 
-public enum Particle {
+/**
+ * org.bukkit.Particle（粒子枚举，1.20.5+/1.21 命名面补全）。
+ *
+ * <p>R1-7 行为级补全：原枚举仅 15 个常量（生成面按池内引用截断），重型插件
+ * （WorldGuard/EssentialsX/Dynmap/ItemsAdder）引用 {@code Particle.CLOUD}、
+ * {@code Particle.FLAME}、{@code Particle.CRIT} 等常量时 {@code getstatic} 直接
+ * NoSuchFieldError。本版按真实 Bukkit（1.20.5+ 命名）补全常用常量，并让
+ * {@link #getDataType()} 返回真实载荷类型（插件据它决定 spawnParticle 传参）。
+ *
+ * <p>沙箱语义：常量池与键均为编译期常量（无宿主状态）；{@code getDataType()} 按真实
+ * 映射返回（DUST→DustOptions、DUST_COLOR_TRANSITION→DustTransition、BLOCK→BlockData、
+ * ITEM→ItemStack、VIBRATION→Vibration，其余 Void.class），保证插件侧 {@code ==} 比较成立。
+ */
+public enum Particle implements org.bukkit.Keyed {
+
+    // ==================== 原生成面常量（顺序保持，ordinal 兼容） ====================
+
     BLOCK,
     CRIMSON_SPORE,
     DUST,
@@ -19,16 +35,112 @@ public enum Particle {
     SWEEP_ATTACK,
     WAX_OFF,
     WAX_ON,
-    WITCH;
+    WITCH,
 
+    // ==================== R1-7 补齐：1.20.5+/1.21 常用粒子（避免插件 NoSuchFieldError） ====================
 
+    POOF,
+    EXPLOSION_EMITTER,
+    BUBBLE,
+    SPLASH,
+    FISHING,
+    FLAME,
+    UNDERWATER,
+    CRIT,
+    LARGE_SMOKE,
+    EFFECT,
+    ENTITY_EFFECT,
+    AMBIENT_ENTITY_EFFECT,
+    DRIPPING_WATER,
+    DRIPPING_LAVA,
+    ANGRY_VILLAGER,
+    MYCELIUM,
+    NOTE,
+    LAVA,
+    CLOUD,
+    ITEM_SNOWBALL,
+    ITEM_SLIME,
+    BARRIER,
+    ITEM,
+    RAIN,
+    ELDER_GUARDIAN,
+    DRAGON_BREATH,
+    END_ROD,
+    DAMAGE_INDICATOR,
+    TOTEM,
+    SPIT,
+    SQUID_INK,
+    BUBBLE_POP,
+    CURRENT_DOWN,
+    NAUTILUS,
+    DOLPHIN,
+    SNEEZE,
+    CAMPFIRE_COSY_SMOKE,
+    CAMPFIRE_SIGNAL_SMOKE,
+    COMPOSTER,
+    FLASH,
+    GUST,
+    GUST_EMITTER_LARGE,
+    GUST_EMITTER_SMALL,
+    EGG_CRACK,
+    DUST_PLUME,
+    WHITE_SMOKE,
+    GLOW,
+    SMALL_FLAME,
+    SNOWFLAKE,
+    CHERRY_LEAVES,
+    SHRIEK,
+    SCULK_SOUL,
+    SCULK_CHARGE,
+    SCULK_CHARGE_POP,
+    SONIC_BOOM,
+    DUST_COLOR_TRANSITION,
+    VIBRATION,
+    INFESTED,
+    TRIAL_SPAWNER_DETECTION,
+    TRIAL_SPAWNER_DETECTION_OMINOUS,
+    VAULT_CONNECTION,
+    WARPED_SPORE,
+    SPORE_BLOSSOM_AIR,
+    DRIPPING_HONEY,
+    FALLING_HONEY,
+    FALLING_NECTAR,
+    LANDING_HONEY;
+
+    /**
+     * 粒子数据类型（spawnParticle 的第三个参数类型）。
+     * 沙箱语义：按真实映射返回——{@code Void.class} 表示无载荷，插件侧
+     * {@code if (p.getDataType() == Void.class)} 判定成立（原生成面返 null 使该判定恒假）。
+     *
+     * @return 载荷类型（永不 null）
+     */
     public java.lang.Class getDataType() {
-        BehaviorProbe.record("org.bukkit.Particle.getDataType", "getDataType()");
-        return null;
+        BehaviorProbe.record("org.bukkit.Particle.getDataType", "getDataType(): " + name());
+        // 真实载荷映射（与 Bukkit Particle#dataType 一致；其余均为 Void）
+        switch (this) {
+            case DUST:
+                return org.bukkit.Particle$DustOptions.class;
+            case DUST_COLOR_TRANSITION:
+                return org.bukkit.Particle$DustTransition.class;
+            case BLOCK:
+                return org.bukkit.block.data.BlockData.class;
+            case ITEM:
+                return org.bukkit.inventory.ItemStack.class;
+            default:
+                return Void.class;
+        }
     }
 
+    /**
+     * 粒子键（minecraft:<小写常量名>）。
+     * 沙箱语义：常量名派生（真实 Bukkit 同形），插件以它比对粒子类型。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
     public org.bukkit.NamespacedKey getKey() {
-        BehaviorProbe.record("org.bukkit.Particle.getKey", "getKey()");
-        return null;
+        BehaviorProbe.record("org.bukkit.Particle.getKey", "getKey(): " + name());
+        // 常量名 → minecraft 键
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
     }
 }

@@ -386,6 +386,36 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         return hostMember;
     }
 
+    /**
+     * SA-1.5 R1：链 B 第二数据源——宿主 ProguardMappings 视图缺席/未命中（内核重试面
+     * BridgeContext(null,null,tiny) 即此形态）时，经运行时 {@link nexus.translate.NexusIRemapper}
+     * 解析：obf owner --[unmap]--&gt; mojmap owner；mojmap 名 --[mapMethodName/mapFieldName]--&gt;
+     * 宿主 obf 名。IRemapper 未挂载 / 任一步 miss 返回 null（绝不抛出；绝不硬编码混淆名）。
+     */
+    public static String resolveMojmapMemberOnObfFallback(String obfOwnerInternal,
+            String mojmapMemberName, String runtimeDesc, boolean isField) {
+        if (obfOwnerInternal == null || mojmapMemberName == null) {
+            return null;
+        }
+        try {
+            nexus.translate.NexusIRemapper ir = nexus.translate.NexusIRemapper.active();
+            if (ir == null) {
+                return null;
+            }
+            String mojmapOwner = ir.unmap(obfOwnerInternal);
+            if (mojmapOwner == null || mojmapOwner.equals(obfOwnerInternal)) {
+                return null; // 非 MC 类或表缺项：原样返回即 miss
+            }
+            String mojmapDesc = ir.unmapDesc(runtimeDesc);
+            String hit = isField
+                    ? ir.mapFieldName(mojmapOwner, mojmapMemberName, mojmapDesc)
+                    : ir.mapMethodName(mojmapOwner, mojmapMemberName, mojmapDesc);
+            return hit != null && !hit.equals(mojmapMemberName) ? hit : null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     // ================= 桥接口 =================
 
     static {
@@ -426,19 +456,28 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
             }
             return null;
         }
-        if (ns == NsmeBridgeRegistry.Namespace.MOJMAP_MEMBER_ON_OBF_OWNER
-                && context.hostMappings != null) {
-            NsmeBridgeRegistry.ProguardMappingsHost host = context.hostMappings;
-            String mojmapOwner = host.mojmapOf(symbol.owner);
-            if (mojmapOwner == null) {
-                return null;
+        if (ns == NsmeBridgeRegistry.Namespace.MOJMAP_MEMBER_ON_OBF_OWNER) {
+            if (context.hostMappings != null) {
+                NsmeBridgeRegistry.ProguardMappingsHost host = context.hostMappings;
+                String mojmapOwner = host.mojmapOf(symbol.owner);
+                if (mojmapOwner != null) {
+                    String argsOnly = symbol.field ? "" : argsOnly(
+                            NsmeBridgeSrgMember.backTranslateDesc(host, symbol.desc));
+                    String hostMember = host.hostMemberOf(mojmapOwner, symbol.name, argsOnly);
+                    if (hostMember != null) {
+                        return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, hostMember,
+                                "proguard-mojmap-on-obf");
+                    }
+                }
             }
-            String argsOnly = symbol.field ? "" : argsOnly(
-                    NsmeBridgeSrgMember.backTranslateDesc(host, symbol.desc));
-            String hostMember = host.hostMemberOf(mojmapOwner, symbol.name, argsOnly);
-            if (hostMember != null) {
-                return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, hostMember,
-                        "proguard-mojmap-on-obf");
+            // SA-1.5 R1：宿主映射视图缺席/未命中 → 运行时 IRemapper 第二数据源
+            // （内核重试面 BridgeContext(null,null,tiny) 即此形态；TOP3 balm
+            // fromNamespaceAndPath 实证面在此可解析）。
+            String viaRemapper = resolveMojmapMemberOnObfFallback(symbol.owner, symbol.name,
+                    symbol.desc, symbol.field);
+            if (viaRemapper != null) {
+                return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, viaRemapper,
+                        "iremapper-mojmap-on-obf");
             }
         }
         return null;

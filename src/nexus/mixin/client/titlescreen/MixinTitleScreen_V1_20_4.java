@@ -24,6 +24,10 @@ public abstract class MixinTitleScreen_V1_20_4 {
 
     @Inject(method = "aN_()V", at = @At("TAIL"), remap = false)
     private void nexus$onInit(CallbackInfo ci) {
+        // V9.7 红线 1（真实截图+特征日志双重验证）：打印本处理器的运行时证据，
+        // 确认注入确实执行在混淆宿主 fdg 上（而非仅凭配置推断）。
+        System.out.println("[NEXUS-TITLE-MIXIN] " + this.getClass().getName()
+                + " init TAIL reached (mixin=" + "MixinTitleScreen_V1_20_4" + ")");
         NexusHooks.onTitleScreenInit(this);
     }
 }

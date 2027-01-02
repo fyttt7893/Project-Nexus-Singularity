@@ -1,14 +1,81 @@
-# CHANGELOG — NexusLoader（v1 → v9.6）
+# CHANGELOG — NexusLoader（v1 → v9.7）
 
 > **口径声明**：以下全部条目取自仓库内存世的真实证据——`README.md`、
 > `REPORT_v2.md` … `REPORT_v6.md`、`REVIEW_REPORT.md`、`REVIEW_REPORT_v3.md`、
-> `REVIEW_REPORT_v4.md`、`RECOVERY_V9.md`、`results_v8_0/` 聚合产物与 `scripts/` 源码。
+> `REVIEW_REPORT_v4.md`、`RECOVERY_V9.md`、`results_v8_0/` 聚合产物与 `scripts/` 源码；
+> v9.7 条目另以 `tools/`、`resources/` 实查与 `lib/sponge-mixin.jar` javap 字节码为据
+> （设计文档 `docs/real_client_gui_proof.md`）。
 > 两次沙箱回收造成的失传内容（v7 会话、v8 战报正文、v9 工作树）均如实标注，
 > **不虚构任何数字**；无存证的内容以"未存证"明示。
 
 ---
 
-## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · 当前，Round 1/2/3/4/5/6/7/8 完成，Round 9 进行中）
+## v9.7（2027-01-02，真实客户端 GUI 证明链 · 当前，Round 1 进行中）
+
+- **动机（关闭 v9.6 GUI 证据边界）**：v9.6 双端 GUI 段的被测对象是 ClientHarness
+  桩 TitleScreen（mojmap 宿主 1.21.1），四个 obf 宿主无头跑并如实记
+  `guiProofOk=false`（`results/dual_end/summary.json`）；`ANALYSIS_REPORT.md` §6.1
+  明示"真实 MC 客户端渲染栈未验证"。v9.7 以**真实 Mojang 客户端 + 真实混淆
+  `TitleScreen(fof).init()` 真执行**为证据对象，双证 = Xvfb 帧缓冲真实截图 +
+  `[NEXUS-GUI-PROOF]` 特征日志，崩溃面零容忍。
+- **真实客户端截图验证链（三件套，设计文档 `docs/real_client_gui_proof.md`）**：
+  `scripts/fetch_real_client.py`（piston-meta 版本清单 → `real_client/<ver>/` 下
+  client jar + libraries（linux `rules` 过滤 + natives 解压）+ 全量 assets，SHA1 幂等，
+  产出 `classpath.txt` / `launch.properties`）；`scripts/real_client_gui_test.sh`
+  （五阶段：资产硬门禁 → `Xvfb :97 -screen 0 1024x768x24 -fbdir` 帧缓冲 →
+  `-javaagent:dist/nexus-loader.jar` 启动真实客户端（`-Djava.awt.headless=false
+  -Dmixin.env.remapRefMap=true`）→ 5s 轮询 PROOF / 致命标记 / 进程退出 / 420s 超时 →
+  PROOF 后 8s 截图 + 断言；退出码 0=PASS / 1=FAILED / 2=资产缺失）；
+  `tools/xwd2png.py`（Xvfb `Xvfb_screen0` XWD1 大端头解析 → Pillow PNG，零外部工具，
+  另打印 nonblank 占比）。产物 `real_client_gui.out` / `real_client_screenshot.png` /
+  `real_client_gui.json`（proof/screenshot/shotBytes/crashReports/fatalMarkers/
+  mixinAppliedFoF/targetMissing/elapsedSec）。
+- **目标重映射机制（`mixin.env.remapRefMap` + refmap JSON + NexusIRemapper）**：
+  javap 实测 `lib/sponge-mixin.jar`（fabric fork `0.17.5+mixin.0.8.7`）调用链——
+  `-Dmixin.env.remapRefMap=true` 即 `MixinEnvironment$Option.REFMAP_REMAP`；
+  `MixinConfig` 初始化读插件 `getRefMapperConfig()`/`mixin.refmap.json` 的 refmap JSON
+  （`ReferenceMapper.read`），非默认 mapper 且开关为真时以
+  `RemappingReferenceMapper.of(env, refMapper)` 包装并绑定 `env.getRemappers()`
+  （`RemapperChain`）；mixin PREPARE 期 `MixinInfo.readDeclaredTargets` →
+  `DeclaredTarget.of(String)` → `MixinInfo.remapClassName` →
+  `MixinConfig.remapClassName` → `MemberInfo.remapUsing(RemapperChain)` →
+  `src/nexus/translate/NexusIRemapper.java` 的 `map/mapMethodName/mapFieldName/
+  mapDesc`（`TitleScreen → fof`、`init()V → aT_()V`，未知名原名直通、绝不抛异常）。
+  挂载点 `src/nexus/mixin/MixinSupport.java`：`MixinBootstrap.init()` 后、任何
+  `addConfig` 前，仅混淆宿主 `NexusIRemapper.activate(host.version)`（日志
+  `[NEXUS] Runtime IRemapper active: N mappings, host=<版本>`）；数据源
+  `resources/nexus/obf/runtime_mappings.tiny`（203 条，`# version` 行消歧五宿主
+  TitleScreen obf 名 doy/eeb/fdg/fof/fhk）或 `-Dmixin.env.refMapRemappingFile`。
+  **如实注记**：树内 title-obf 分片五个版本化 mixin 为硬 obf 目标
+  （`@Mixin(targets = "fof", remap = false)`，`src/nexus/mixin/client/titlescreen/`），
+  配置无 `refmap` 键——无 refmap JSON 时 Mixin 回落默认 mapper、链路不参与目标名
+  解析；现网混淆宿主证据来自硬 obf 目标 + IRemapper 自检（`fof ↔ TitleScreen`
+  往返）+ `openAliasResource` 别名兜底（`TitleScreen.class → fof.class`）。
+  refmap JSON 接入与否由主代理裁定（REQUEST，见进度档）。
+- **红线断言清单（零容忍，`scripts/real_client_gui_test.sh` 六条缺一即 FAILED）**：
+  ① `[NEXUS-GUI-PROOF]` 特征日志必须出现；② 真实截图存在且 **> 50000 字节**；
+  ③ `crash-reports/` 必须为空；④ `VerifyError|APPLICATION_ERROR` 命中 = 0；
+  ⑤ `was not found`（Mixin 目标缺失）= 0；⑥ `Mixin applied to fof` ≥ 1。轮询期
+  `VerifyError|APPLICATION_ERROR|MixinApplyError|Exception in thread "main"` 任一
+  命中即 FATAL 早停，不以进程退出码掩盖崩溃。字面量与
+  `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`），脚本内
+  为独立常量未接单一来源（REQUEST）。
+- **版本化 mixin 处理器旁证**：`MixinTitleScreen_V1_21_1` 等 init TAIL 新增
+  `[NEXUS-TITLE-MIXIN] <mixin 类名> init TAIL reached` 行，确认注入确实执行在混淆
+  宿主 fof 上（非仅凭配置推断）。
+- **状态（设计入档，未真跑存证）**：三件套入树；`real_client/1.21.1/` 已有
+  client jar + libraries + natives，`classpath.txt`/`launch.properties` 待
+  fetch 脚本生成；入档时树内**无** `real_client_gui.json` / 截图产物，**不宣称
+  PASS**。设计缺口如实记：脚本复用既有可用 `DISPLAY` 时置空帧缓冲目录 → 截图
+  分支跳过 → 必 FAILED（无头环境不受影响，修法 = 改走 xwd/`tools/ScreenCapture.java`
+  兜底）。文档指标按 v9.7 Round 1 在途复算回填（`tools/verify_docs.py`，终值见
+  `DOCUMENTATION.md` 终态指标节）：并行子代理落码致门禁 1/3 在途红项——
+  LITERAL_BODY 2 处 `src/nexus/render/opengl/OpenGLRendererBridge.java` /
+  `src/nexus/translate/nsme/NsmeBridgeRegistry.java`、EMPTY_CTOR 1 处
+  `src/org/bukkit/Registry.java`（文档只回填复算值不改代码，
+  集成期由主代理重算）。本段由 SA-1.16 入档。
+
+## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · Round 1/2/3/4/5/6/7/8 完成，Round 9 进行中）
 
 - **根因（单配置 PREPARE 毒化）**：`resources/nexus.mixins.json` 单配置混载
   Sentinel + mojmap F3 GUI + 五版本化 obf TitleScreen/DedicatedServer mixin。

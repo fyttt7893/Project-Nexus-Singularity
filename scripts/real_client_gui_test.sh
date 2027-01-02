@@ -1,0 +1,174 @@
+#!/usr/bin/env bash
+# real_client_gui_test.sh — V9.7 红线 1/2：真实 Minecraft 客户端 GUI 注入
+# 截图 + 特征日志双重验证（绝对证据链）。
+#
+# 与 ClientHarness --verify-gui（桩 TitleScreen）的本质区别：本脚本启动
+# 【真实 Mojang 客户端】（piston-meta client.jar + 全量 libraries + assets），
+# 经 -javaagent 挂 NexusLoader，等真实 TitleScreen(fof).init() 执行，
+# 断言 [NEXUS-GUI-PROOF] 特征日志 + Xvfb 帧缓冲真实截图（>50KB），
+# VerifyError / APPLICATION_ERROR / crash-reports 非空 => 立即 FAILED。
+#
+# 用法:
+#   bash scripts/real_client_gui_test.sh --version 1.21.1 --work <dir> [--timeout 420]
+# 产出（--work 目录）:
+#   real_client_gui.out      客户端全量 stdout/stderr（含 [NEXUS-GUI-PROOF]）
+#   real_client_screenshot.png  真实标题界面截图（Xvfb 帧缓冲 -> PNG）
+#   real_client_gui.json     结构化判定（PROOF/截图/崩溃三面）
+# 退出码: 0=PASS; 1=FAILED（含崩溃/无 PROOF/截图缺失或过小）; 2=资产缺失
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+
+JDK="${JDK:-/home/z/my-project/tools/jdk21}"
+VERSION="1.21.1"
+WORK=""
+TIMEOUT=600
+XMX="${REAL_CLIENT_XMX:-1400M}"
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --version) VERSION="${2:?}"; shift 2 ;;
+    --work) WORK="${2:?}"; shift 2 ;;
+    --timeout) TIMEOUT="${2:?}"; shift 2 ;;
+    *) echo "FATAL: unknown arg: $1" >&2; exit 64 ;;
+  esac
+done
+[ -n "$WORK" ] || { echo "FATAL: --work required" >&2; exit 64; }
+mkdir -p "$WORK"
+OUT="$WORK/real_client_gui.out"
+SHOT="$WORK/real_client_screenshot.png"
+JSON="$WORK/real_client_gui.json"
+CP_FILE="$ROOT/real_client/$VERSION/classpath.txt"
+LAUNCH_PROP="$ROOT/real_client/$VERSION/launch.properties"
+
+fail() { echo "REAL-CLIENT-GUI: FAIL ($1)"; echo "{\"verdict\":\"FAILED\",\"reason\":\"$1\"}" > "$JSON"; exit 1; }
+
+# ---------------- [1] 资产就位硬门禁 ----------------
+[ -f "$CP_FILE" ] || { echo "FATAL: real client assets missing ($CP_FILE); run: python3 scripts/fetch_real_client.py --version $VERSION" >&2; exit 2; }
+[ -x "$JDK/bin/java" ] || { echo "FATAL: JDK missing: $JDK" >&2; exit 2; }
+getprop() { sed -n "s/^$1=//p" "$LAUNCH_PROP" | head -1; }
+ASSET_INDEX="$(getprop assetIndex)"
+MAIN_CLASS="$(getprop mainClass)"
+NATIVES="$(getprop natives)"
+ASSETS_DIR="$(getprop assetsDir)"
+JAVA_MAJOR="$(getprop javaVersion)"
+[ -n "$ASSET_INDEX" ] && [ -n "$MAIN_CLASS" ] && [ -n "$NATIVES" ] || fail "launch.properties incomplete"
+
+echo "== [1/5] real client assets: version=$VERSION assetIndex=$ASSET_INDEX natives=$NATIVES"
+
+# ---------------- [2] 虚拟显示（Xvfb + 帧缓冲目录，截图零外部工具） ----------------
+FB_DIR="$WORK/fb"
+mkdir -p "$FB_DIR"
+DISPLAY_NUM="${REAL_CLIENT_DISPLAY:-97}"
+XVFB_PID=""
+if [ -n "${DISPLAY:-}" ] && xdpyinfo >/dev/null 2>&1; then
+  echo "== [2/5] using existing DISPLAY=$DISPLAY"
+  FB_DIR=""
+else
+  Xvfb ":$DISPLAY_NUM" -screen 0 1024x768x24 -fbdir "$FB_DIR" \
+    >"$WORK/xvfb.out" 2>&1 &
+  XVFB_PID=$!
+  export DISPLAY=":$DISPLAY_NUM"
+  for i in $(seq 1 40); do
+    [ -f "$FB_DIR/Xvfb_screen0" ] && break
+    sleep 0.5
+  done
+  [ -f "$FB_DIR/Xvfb_screen0" ] || { kill "$XVFB_PID" 2>/dev/null; fail "Xvfb framebuffer unavailable"; }
+  echo "== [2/5] Xvfb started (display=$DISPLAY, fbdir=$FB_DIR)"
+fi
+
+# ---------------- [3] 启动真实客户端 + Nexus javaagent ----------------
+GAME_DIR="$WORK/game"
+mkdir -p "$GAME_DIR"
+# V9.7：预置 options.txt 跳过首次启动无障碍引导（onboardAccessibility）——
+# 否则客户端停在 "Welcome to Minecraft!" 引导界面，TitleScreen.init() 永不执行
+# （实测截图证据：引导界面 1024x768 渲染正常但无 PROOF）。
+cat > "$GAME_DIR/options.txt" <<'OPTS'
+onboardAccessibility:false
+OPTS
+CP="$(tr '\n' ':' < "$CP_FILE")"
+LOG_ARGS=""
+# 混淆宿主：IRemapper 主路径（refmap 目标重映射 TitleScreen->fof）
+JVM_OPTS="-Xmx$XMX -Xms512M -XX:MaxMetaspaceSize=384m"
+JVM_OPTS="$JVM_OPTS -Djava.awt.headless=false -Dmixin.env.remapRefMap=true"
+JVM_OPTS="$JVM_OPTS -Dnexus.side=client -Dnexus.home=$GAME_DIR"
+JVM_OPTS="$JVM_OPTS -Djava.library.path=$NATIVES -Dorg.lwjgl.librarypath=$NATIVES"
+echo "== [3/5] launching REAL Minecraft client $VERSION (javaagent=nexus-loader, Xmx=$XMX)"
+( cd "$GAME_DIR" && exec "$JDK/bin/java" $JVM_OPTS \
+    -javaagent:"$ROOT/dist/nexus-loader.jar=nexus.home=$GAME_DIR" \
+    -cp "$CP" "$MAIN_CLASS" \
+    --username NexusProof --version "$VERSION" --gameDir "$GAME_DIR" \
+    --assetsDir "$ASSETS_DIR" --assetIndex "$ASSET_INDEX" \
+    --accessToken 0 --userType legacy --width 1024 --height 768 ) \
+  >"$OUT" 2>&1 &
+CLIENT_PID=$!
+trap 'kill $CLIENT_PID 2>/dev/null; [ -n "$XVFB_PID" ] && kill $XVFB_PID 2>/dev/null' EXIT INT TERM
+echo "   client pid=$CLIENT_PID"
+
+# ---------------- [4] 轮询（红线 3：sleep 轮询直到 PROOF 或崩溃或超时） ----------------
+echo "== [4/5] polling for [NEXUS-GUI-PROOF] / crash markers (timeout ${TIMEOUT}s)"
+PROOF_SEEN=0
+CRASH_SEEN=""
+ELAPSED=0
+while [ "$ELAPSED" -lt "$TIMEOUT" ]; do
+  if grep -q "\[NEXUS-GUI-PROOF\]" "$OUT" 2>/dev/null; then
+    PROOF_SEEN=1
+    echo "   [${ELAPSED}s] GUI PROOF detected"
+    break
+  fi
+  CRASH_SEEN="$(grep -m1 -E "VerifyError|APPLICATION_ERROR|MixinApplyError|Exception in thread \"main\"" "$OUT" 2>/dev/null || true)"
+  if [ -n "$CRASH_SEEN" ]; then
+    echo "   [${ELAPSED}s] FATAL marker: $CRASH_SEEN"
+    break
+  fi
+  if ! kill -0 "$CLIENT_PID" 2>/dev/null; then
+    echo "   [${ELAPSED}s] client exited before PROOF"
+    break
+  fi
+  sleep 5
+  ELAPSED=$((ELAPSED + 5))
+done
+
+# ---------------- [5] 截图 + 断言 ----------------
+echo "== [5/5] capturing screenshot from Xvfb framebuffer"
+SHOT_OK=0
+if [ -n "$FB_DIR" ] && [ -f "$FB_DIR/Xvfb_screen0" ]; then
+  # 等待标题界面完全渲染（PROOF 之后再给 8s，让按钮/贴图完成绘制）
+  [ "$PROOF_SEEN" = "1" ] && sleep 8
+  if python3 tools/xwd2png.py "$FB_DIR/Xvfb_screen0" "$SHOT" >>"$WORK/shot.log" 2>&1 \
+      && [ -f "$SHOT" ]; then
+    SHOT_SIZE=$(stat -c%s "$SHOT" 2>/dev/null || echo 0)
+    [ "$SHOT_SIZE" -gt 50000 ] && SHOT_OK=1
+    echo "   screenshot: $SHOT ($SHOT_SIZE bytes)"
+  fi
+fi
+
+CRASH_DIR="$GAME_DIR/crash-reports"
+CRASH_REPORTS=0
+[ -d "$CRASH_DIR" ] && [ -n "$(ls -A "$CRASH_DIR" 2>/dev/null)" ] && CRASH_REPORTS=1
+FATALS="$(grep -c -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null || echo 0)"
+MIXIN_APPLIED="$(grep -c "Mixin applied to fof" "$OUT" 2>/dev/null || echo 0)"
+TARGET_MISSING="$(grep -c "was not found" "$OUT" 2>/dev/null || echo 0)"
+
+kill "$CLIENT_PID" 2>/dev/null
+sleep 2
+kill -9 "$CLIENT_PID" 2>/dev/null
+[ -n "$XVFB_PID" ] && kill "$XVFB_PID" 2>/dev/null
+trap - EXIT INT TERM
+
+echo "   PROOF=$PROOF_SEEN SHOT_OK=$SHOT_OK crashReports=$CRASH_REPORTS fatalMarkers=$FATALS mixinAppliedFoF=$MIXIN_APPLIED targetMissing=$TARGET_MISSING"
+printf '{"verdict":"%s","proof":%s,"screenshot":%s,"shotBytes":%s,"crashReports":%s,"fatalMarkers":%s,"mixinAppliedFoF":%s,"targetMissing":%s,"elapsedSec":%s}\n' \
+  PENDING "$PROOF_SEEN" "$SHOT_OK" "${SHOT_SIZE:-0}" "$CRASH_REPORTS" "$FATALS" "$MIXIN_APPLIED" "$TARGET_MISSING" "$ELAPSED" > "$JSON"
+
+# 红线 1 强制断言（缺一即 FAILED）
+[ "$PROOF_SEEN" = "1" ] || fail "no [NEXUS-GUI-PROOF] in real client log"
+[ "$SHOT_OK" = "1" ] || fail "real screenshot missing or <=50000 bytes"
+[ "$CRASH_REPORTS" = "0" ] || fail "crash-reports/ non-empty"
+[ "$FATALS" = "0" ] || fail "VerifyError/APPLICATION_ERROR markers present"
+[ "$TARGET_MISSING" = "0" ] || fail "@Mixin target ... was not found (runtime remap broken)"
+[ "$MIXIN_APPLIED" -ge 1 ] || fail "Mixin applied to fof evidence missing"
+
+sed -i 's/"verdict":"PENDING"/"verdict":"PASS"/' "$JSON"
+echo "REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)"
+exit 0

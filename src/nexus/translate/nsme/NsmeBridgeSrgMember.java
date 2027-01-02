@@ -249,38 +249,115 @@ public final class NsmeBridgeSrgMember implements NsmeBridgeRegistry.Bridge {
 
     // ================= 反射门面（运行期兜底重试） =================
 
-    /** 宿主加载器上定位方法（名称 + 完整 desc；找不到返回 null——调用方保留真实诊断）。 */
+    /** 宿主加载器上定位方法（名称 + 完整 desc；找不到返回 null——调用方保留真实诊断）。
+     * SA-1.5 R1：委托深化版（superclass + 接口 BFS，默认方法/父接口声明可达；
+     * 旧语义为其子集——精确 desc、不初始化类、异常全吞）。 */
     public static Method findHostMethod(ClassLoader hostLoader, String ownerInternal,
             String memberName, String desc) {
-        Class<?> c = load(hostLoader, ownerInternal);
-        while (c != null) {
-            for (Method m : c.getDeclaredMethods()) {
-                if (m.getName().equals(memberName)
-                        && org.objectweb.asm.Type.getMethodDescriptor(m).equals(desc)) {
-                    m.setAccessible(true);
-                    return m;
+        return findHostMethodDeep(hostLoader, java.util.Collections.singletonList(ownerInternal),
+                memberName, desc);
+    }
+
+    /** 宿主加载器上定位字段（类型 desc 匹配；找不到返回 null）。
+     * SA-1.5 R1：委托深化版（superclass + 接口 BFS，接口常量字段可达）。 */
+    public static Field findHostField(ClassLoader hostLoader, String ownerInternal,
+            String fieldName, String desc) {
+        return findHostFieldDeep(hostLoader, java.util.Collections.singletonList(ownerInternal),
+                fieldName, desc);
+    }
+
+    // ========== SA-1.5 R1：继承链查找加深（接口默认方法回退 + 多 owner 候选） ==========
+
+    /** BFS 节点上限（类层级有限；防御性防异常形态下的无界扫描）。 */
+    private static final int HIERARCHY_NODE_LIMIT = 4096;
+
+    /**
+     * 深化方法定位：对每个 owner 候选（obf / mojmap / 前向映射形态）加载后，沿
+     * superclass + 接口 BFS（seen 集防菱形重复）查找 name + 完整 desc 精确成员——
+     * 接口默认方法、父接口声明（如 DataComponentGetter.get(kp)）、父类声明成员
+     * 均可达。只读（initialize=false）、setAccessible、全程吞异常；未命中返回 null。
+     */
+    public static Method findHostMethodDeep(ClassLoader hostLoader, List<String> ownerCandidates,
+            String memberName, String desc) {
+        if (memberName == null || desc == null || ownerCandidates == null) {
+            return null;
+        }
+        try {
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            java.util.ArrayDeque<Class<?>> queue = new java.util.ArrayDeque<>();
+            for (String owner : ownerCandidates) {
+                Class<?> c = load(hostLoader, owner);
+                if (c != null && seen.add(c.getName())) {
+                    queue.add(c);
                 }
             }
-            c = c.getSuperclass();
+            int nodes = 0;
+            while (!queue.isEmpty() && nodes++ < HIERARCHY_NODE_LIMIT) {
+                Class<?> c = queue.poll();
+                for (Method m : c.getDeclaredMethods()) {
+                    if (m.getName().equals(memberName)
+                            && org.objectweb.asm.Type.getMethodDescriptor(m).equals(desc)) {
+                        m.setAccessible(true);
+                        return m;
+                    }
+                }
+                enqueueParents(c, seen, queue);
+            }
+        } catch (Throwable t) {
+            // 绝不抛出：未命中语义
         }
         return null;
     }
 
-    /** 宿主加载器上定位字段（类型 desc 匹配；找不到返回 null）。 */
-    public static Field findHostField(ClassLoader hostLoader, String ownerInternal,
+    /** 深化字段定位（同 {@link #findHostMethodDeep}；类型 desc 用 ASM Type 精确比较）。 */
+    public static Field findHostFieldDeep(ClassLoader hostLoader, List<String> ownerCandidates,
             String fieldName, String desc) {
-        Class<?> c = load(hostLoader, ownerInternal);
-        while (c != null) {
-            for (Field f : c.getDeclaredFields()) {
-                if (f.getName().equals(fieldName)
-                        && ("L" + f.getType().getName().replace('.', '/') + ";").equals(desc)) {
-                    f.setAccessible(true);
-                    return f;
+        if (fieldName == null || desc == null || ownerCandidates == null) {
+            return null;
+        }
+        try {
+            java.util.Set<String> seen = new java.util.HashSet<>();
+            java.util.ArrayDeque<Class<?>> queue = new java.util.ArrayDeque<>();
+            for (String owner : ownerCandidates) {
+                Class<?> c = load(hostLoader, owner);
+                if (c != null && seen.add(c.getName())) {
+                    queue.add(c);
                 }
             }
-            c = c.getSuperclass();
+            int nodes = 0;
+            while (!queue.isEmpty() && nodes++ < HIERARCHY_NODE_LIMIT) {
+                Class<?> c = queue.poll();
+                for (Field f : c.getDeclaredFields()) {
+                    if (f.getName().equals(fieldName)
+                            && org.objectweb.asm.Type.getDescriptor(f.getType()).equals(desc)) {
+                        f.setAccessible(true);
+                        return f;
+                    }
+                }
+                enqueueParents(c, seen, queue);
+            }
+        } catch (Throwable t) {
+            // 绝不抛出：未命中语义
         }
         return null;
+    }
+
+    /** 父类 + 接口入队（seen 去重；单点异常不扩散）。 */
+    private static void enqueueParents(Class<?> c, java.util.Set<String> seen,
+            java.util.ArrayDeque<Class<?>> queue) {
+        try {
+            Class<?> sup = c.getSuperclass();
+            if (sup != null && seen.add(sup.getName())) {
+                queue.add(sup);
+            }
+            for (Class<?> itf : c.getInterfaces()) {
+                if (seen.add(itf.getName())) {
+                    queue.add(itf);
+                }
+            }
+        } catch (Throwable ignored) {
+            // 直通
+        }
     }
 
     /** SRG 方法名解析 + 宿主定位一步完成（findHostMethod(resolveMethodName(...))）。 */

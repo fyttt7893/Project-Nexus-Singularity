@@ -1,51 +1,78 @@
-# Round 1 Agent 6 (R1-6): SRG 运行时成员映射链路强化
+# Round 1 — SA-1.6 ForgeSrgRemapper 运行时映射加固
 
-STATUS: DONE
+## STATUS
+DONE — 仅改动 `src/nexus/translate/ForgeSrgRemapper.java`（1224 → 1600 行），编译通过，
+沙箱自检通过（缺口降级 / 空链安全 / 缓存一致性 / 链式 remap 端到端）。
 
-## 改动清单（仅 src/nexus/translate/ForgeSrgRemapper.java，无新建文件；其余既有文件零触碰）
+## CHANGES（全部含中文注释 + [SRG] 结构化日志）
 
-1. **运行时解析全链 `resolveMethod/resolveField`（新增 public API）**：
-   SRG owner 精确键 → SRG 全局 desc 键 → SRG 名称全局键（srg id 全局唯一，desc 失配兜底）
-   → mojmap 阶段（owner/desc 译 mojmap 后查宿主 ProGuard）→ 原名。
-   - miss 只记日志：`recordMiss` 输出 owner/name/desc 三元组（去重 256 / warn 32 上限，防千级残留引用日志风暴；T3-O 实测残留可达 798–1647/jar），`missTotal()` 聚合。
-   - 全 try/catch 包裹，**任何映射缺陷不抛异常、不中断加载**（回退原名 → 运行期真实可诊断错误）。
-2. **全局键 desc 形态变体（治 NSME/NSFE 实证）**：每个成功 join 的成员预置 4 形态 desc 键——
-   SRG 时代 / mojmap / mod 版 obf（语料噪声）/ **宿主 obf**（新增 `translateDescToHost`）。
-   jar 级重映射后残留 SRG 名的调用点（owner/desc 已被 ClassRemapper 译为宿主 obf 形态，
-   即 dual_end 实证 `x.m_137492_(Ljava/lang/String;Lvk;)` NSME、`cou f_256750_` NSFE 形态）
-   在 TranslationEngine 二遍扫描的**现有 raw `methodGlobalKeys/fieldGlobalKeys.get(name+desc)`
-   读取路径上即可命中**（未改 TranslationEngine 一行）。
-3. **名称全局键 `methodNameGlobal/fieldNameGlobal`**：ProGuard 复杂类型行使字段 desc 缺失
-   （`ProguardMappings.parse` 跳过 → keyDesc=null → 全局部键零条目，create f_256750_ NSFE
-   实证路径）与跨版本签名形变的最后防线。
-4. **链懒加载缓存 `CHAIN_CACHE`（ChainKey = tsrg 路径+size+mtime+两侧 ProGuard 实例同一性）**：
-   remapForgeSrgForHost 此前对主 jar + 每个 JarJar 内嵌库逐一全量重建（tsrg 两遍扫描 + ~10^5
-   成员逆索引），现同输入组合只构建一次。
-5. **mojmap 回退数据源**：构建期回填 `hostMappingsRef/tsrg2Era` + 新表 `modClassToMojmap`
-   （TSRG1: SRG→mojmap；TSRG2: 恒等），支撑 mojmap 阶段 owner/desc 翻译。
-6. **运行时描述符桥 `mapDescRuntime`**：desc 内部名（Lnet/minecraft/...;）经 classMap 译为宿主
-   obf，供加载期/反射路径调用。
-7. asmRemapper 委托 resolveMethod/resolveField（保持 Remapper 语义：未解析返回原名）。
-8. 数据源勘验：findTsrg 候选（mcp_config_<v>.zip / forge_tsrg_<v>.tsrg / joined_<v>.tsrg）与
-   prepare_assets.py 产出命名一致，路径无缺陷（本沙箱无 mappings 资产可实测，如实标注）。
+### 1. 链式 remap 补全（核心要求：SRG->mojmap 之后必须再走 mojmap->obf）
+- 新增 SA-1.6 链尾段：`activeIRemapper()` / `chainClassViaIRemapper` /
+  `chainMethodViaIRemapper` / `chainFieldViaIRemapper`——`NexusIRemapper.active()`
+  非 null 时作为 mojmap->obf 第二段的回退数据源（宿主 ProGuard 优先、miss 后接链尾；
+  tiny 成员行 desc 为全描述符，方法侧按全 mojmap desc 精确匹配，desc 为 null 时按
+  owner+名匹配；未挂载/miss/passthrough 一律返回 null，绝不抛异常）。
+- 挂载点（宿主 ProGuard 缺失或未命中处）：
+  - `resolveViaMojmapMethod` / `resolveViaMojmapField`（④ mojmap 阶段）——原
+    `hostMappingsRef == null` 早退放宽为「ProGuard 与链尾均不可用才退」；
+  - `twoStageMethod` / `twoStageField`（R6-6 两段链）——同型放宽 + 双候选 desc
+    （宿主 obf 优先 / mod 版 obf 优先）各走一次链尾，ProGuard 优先序保持不变；
+  - `resolveRecordAccessor`（⑤ L4 record-accessor 桥）新增 ③ 级链尾；
+  - 类链：`buildUncached` 类行在宿主 ProGuard miss 时经链尾补全
+    （计数 `chainedViaIRemapper=` 并入 chain built 日志）；
+  - `asmRemapper().map`（classMap miss → `mapClassChained`）与
+    `mapDescRuntime`（逐 L 名 classMap miss → 链尾）——反射 desc 桥与字节码
+    重映射共用同一链式语义。
+- 链尾首次命中打 `[SRG] chained remap engaged via NexusIRemapper
+  (mojmap->obf fallback): kind=<class|method|field> <detail>`（每 kind 一行去重）。
 
-## 验证
-- 编译（任务命令）：`javac -encoding UTF-8 -cp "lib/*" -sourcepath src -d /tmp/r1a6
-  src/nexus/translate/ForgeSrgRemapper.java` → exit 0。
-- 下游兼容编译：TranslationEngine/TinyRemapperIntegration/ProguardMappings/
-  ObfuscationReflectionHelper/NexusKernel 全部 exit 0（公共 API 兼容，既有字段/方法签名未动）。
-- 合成语料端到端（TSRG1+TSRG2 双链，/tmp 隔离）：41/41 断言 PASS——含 NSME 形态
-  （host-desc 变体经 TranslationEngine 现有 raw 读取路径命中）、NSFE 形态、名称级兜底、
-  mojmap 阶段、miss 三元组日志、链缓存复用/区分、remapClass 端到端（owner/name/desc 三键齐换）。
-  测试文件运行后已清理，不入库。
+### 2. 映射表缺口诊断（[SRG] WARN 一行，不抛异常）
+- `build()` 前置守卫：tsrg 缺失 → 打一行 `[SRG] WARN mapping table missing: tsrg=...`
+  并返回 `EMPTY_CHAIN`（全解析 miss、原名保留、remapClass 恒等，加载不中断）；
+  mod/host ProGuard 为 null → 打一行缺口 WARN（键区分 mod/host 侧，同形态去重）
+  并以 `EMPTY_PROGUARD` 单例空表降级构建（srg->mojmap 名表照常建立，第二段此后
+  由链尾补全；单例保证 ChainKey 身份稳定、降级构建仍命中链缓存）。
+- 既有日志加 [SRG] 前缀：`cross-version bridge UNAVAILABLE/armed/build failed`、
+  `mapping miss kind=... owner/name/desc`（原文 "ForgeSrgRemapper: SRG ... miss"）。
 
-## REQUESTS（非本人领地）
-1. **TranslationEngine.NamespaceRemapper（R1-5/SA-1.1）**：将 `srg.methodGlobalKeys.get(name+desc)`
-   / `srg.fieldGlobalKeys.get(name+desc)` 替换为 `srg.resolveMethod(owner,name,desc)` /
-   `srg.resolveField(owner,name,desc)`（null→保留原名）——可额外获得名称级兜底（desc 缺失字段，
-   如 f_256750_）+ mojmap 阶段 + miss 日志；字段描述符可走 `srg.mapDescRuntime(desc)`。
-2. **资产脚本**：补宿主版 mcp_config zip（现仅 mod 侧 1.16.5/1.19.2/1.20.1）以支撑跨版本
-   SRG-id 桥（T3-O 遗留边界 2：stepOn 签名形变类）。
-3. **ObfuscationReflectionHelper（net.minecraftforge.fml.common，SA-1.1 领地）**：findField/
-   methodExists 未接 SRG 链（docstring 声称按链查询，实现为纯反射）——建议经
-   TranslationSession.srgChain().resolveField/resolveMethod 回退 SRG 名再抛真实异常。
+### 3. 查找路径全缓存（ConcurrentHashMap，含负缓存哨兵）
+- `methodResolveCache` / `fieldResolveCache`：resolveMethod/resolveField 拆为
+  公开包装 + `*Uncached`，同 (owner,name,desc) 重复调用零重解析；
+- `classChainCache` / `descRuntimeCache`（类名链式解析、运行时 desc 桥）；
+- `modDescCache` / `descMojmapHostFirstCache` / `descMojmapModFirstCache`
+  （desc 翻译原为每次逐字符重建）；
+- `ownerCandidatesCache`（owner 候选形态原为每次分配 List；返回列表只读约定）；
+- `DESC_TO_HOST_CACHE`（translateDescToHost 静态缓存，构建期 ~10^5 成员行变体键
+  预译热路径；key = 宿主表身份戳 + desc）。
+- 缓存键含链尾身份戳 `chainStamp()`：NexusIRemapper 后挂载/换实例时键自动分离，
+  旧链尾（null）下的负缓存不污染新链尾（自检第 7 项实证：注入 active 后同三元组
+  重新解析命中 aT_）。
+
+### 4. 其他加固
+- `isSrgMemberName(null)` 防 NPE（红线：任何输入不抛异常；签名与匹配语义不变）。
+- 类 javadoc 增补 SA-1.6 段落（背景 = Mekanism NSME 复跑根因之一：SRG 链只到
+  mojmap 便停）。
+
+## COMPILE
+```
+cd /home/z/my-project/nexus-main && /home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 \
+  -nowarn -proc:none -cp "lib/*" -sourcepath src -d /tmp/sa1_6_classes \
+  src/nexus/translate/ForgeSrgRemapper.java
+```
+结果：**COMPILE_OK**（仅既存 deprecation note）。
+附加验证：
+- 直接调用方编译通过：TinyRemapperIntegration / nsme.SrgGapReport /
+  nsme.NsmeBridgeSrgMember / ObfuscationReflectionHelper（签名零破坏）。
+- 沙箱自检（/tmp，已清理；不触碰 MixinEnvironment、不跑真实游戏）PASS：
+  1) tsrg 缺失 → 单行 [SRG] WARN + 空链，resolve* 返回 null 不抛；
+  2) hostProguard=MISSING 降级构建成功（srgMethodToMojmap=34298 /
+     srgFieldToMojmap=31003 名表完整）；
+  3) 无链尾时解析链安全返回 null（[SRG] mapping miss 诊断行）；
+  4) resolve/desc 桥重复调用结果一致（缓存）；
+  5) 反射注入 active IRemapper 后端到端链式命中：
+     TitleScreen → fof（class）、TitleScreen.init()V → aT_（method）。
+
+## REQUESTS
+- 无阻塞。建议后续（非本任务文件）：NexusKernel 侧可在 NexusIRemapper.activate()
+  之后打一行关联日志，便于 grep 确认「SRG 链尾可用窗口」与 mod 加载时序的关系；
+  NsmeBridgeSrgMember.isSrgMemberName 镜像实现可同步加 null 守卫（彼处包私有）。

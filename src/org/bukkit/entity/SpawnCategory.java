@@ -12,6 +12,7 @@ public enum SpawnCategory {
 
     public java.lang.String toString() {
         BehaviorProbe.record("org.bukkit.entity.SpawnCategory.toString", "toString()");
-        return null;
+        // R1-7：枚举名（原返 null，插件日志/字符串拼接会出现 "null"）
+        return name();
     }
 }

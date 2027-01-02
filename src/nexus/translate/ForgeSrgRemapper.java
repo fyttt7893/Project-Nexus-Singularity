@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipFile;
 
 import org.objectweb.asm.ClassReader;
@@ -77,6 +78,21 @@ import nexus.core.NexusLogger;
  *     1.20.4 tsrg 行 73480（owner clf = C_243506_，field g），1.20.1 对照行
  *     66056（owner ceg，同 id 256750 跨版稳定）；1.20.4→1.20.4 与 1.20.1→1.20.4
  *     链实测 f_256750_ → 宿主 obf 'g'（/home/z/r6a5_selftest，8 checks PASS）。
+ *
+ * SA-1.6（Round 1 运行时映射加固）：
+ *   - 链式 remap 补全：NexusIRemapper.active() 非 null（Mixin 运行时 mojmap->obf
+ *     表已挂载）时，SRG->mojmap 之后的 mojmap->obf 第二段在宿主 ProGuard 缺失/
+ *     未命中处必须再走该链（chained remap）——否则混淆宿主上 mojmap 名仍解析
+ *     失败（Mekanism NSME 复跑根因之一：SRG 链只到 mojmap 便停）。覆盖面：
+ *     成员 mojmap 阶段（resolveViaMojmap*）、R6-6 两段链（twoStage*）、record
+ *     accessor 桥（③ 级）、类链（asmRemapper.map / mapDescRuntime）。
+ *   - 映射表缺口前置诊断：tsrg 缺失 / 两侧 ProGuard 为 null 时打一行 [SRG] WARN
+ *     说明缺口（同缺口形态去重），空表降级构建或空链直返，绝不抛异常中断加载。
+ *   - 查找路径全缓存（ConcurrentHashMap）：resolveMethod/resolveField 结果（含负
+ *     缓存哨兵）、desc 翻译（mod->mojmap / mojmap 双优先序 / 运行时桥 / 宿主
+ *     变体键预译）、owner 候选形态、类名链式解析——原实现每次调用逐字符重建
+ *     desc、分配候选 List；缓存键含链尾身份戳（NexusIRemapper 挂载状态变化
+ *     自动分离新旧缓存，旧链尾负缓存不污染新链尾）。
  */
 
 public final class ForgeSrgRemapper {
@@ -138,6 +154,51 @@ public final class ForgeSrgRemapper {
     private final java.util.Set<String> missSeen = java.util.Collections.newSetFromMap(
             new java.util.LinkedHashMap<String, Boolean>());
     private int missLogged;
+
+    // ==================== SA-1.6：运行时查找缓存（ConcurrentHashMap） ====================
+    /** SA-1.6：方法解析结果缓存（key = 链尾身份戳|owner|name|desc；负缓存用
+     * NULL_SENTINEL——同三元组重复调用零重解析，miss 日志首记后不重复计）。 */
+    private final ConcurrentHashMap<String, String> methodResolveCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：字段解析结果缓存（语义同 methodResolveCache）。 */
+    private final ConcurrentHashMap<String, String> fieldResolveCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：类名链式解析缓存（classMap miss -> NexusIRemapper 链尾；key 含链尾戳）。 */
+    private final ConcurrentHashMap<String, String> classChainCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：运行时 desc 桥缓存（mapDescRuntime；key 含链尾戳）。 */
+    private final ConcurrentHashMap<String, String> descRuntimeCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：mod 命名空间 desc -> mojmap 缓存（modDescToMojmap 热路径）。 */
+    private final ConcurrentHashMap<String, String> modDescCache = new ConcurrentHashMap<>();
+    /** SA-1.6：desc -> mojmap 缓存（宿主 obf 优先序，descToMojmap(false)）。 */
+    private final ConcurrentHashMap<String, String> descMojmapHostFirstCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：desc -> mojmap 缓存（mod 版 obf 优先序，descToMojmap(true)）。 */
+    private final ConcurrentHashMap<String, String> descMojmapModFirstCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：owner -> mojmap 候选形态缓存（ownerCandidates 原为每次分配 List；
+     * 表为构建期定长，缓存安全；返回列表只读约定——调用方仅迭代，勿改）。 */
+    private final ConcurrentHashMap<String, java.util.List<String>> ownerCandidatesCache =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：translateDescToHost 静态缓存（key = 宿主表身份戳 + desc；构建期
+     * ~10^5 成员行的变体键预译热路径）。 */
+    private static final ConcurrentHashMap<String, String> DESC_TO_HOST_CACHE =
+            new ConcurrentHashMap<>();
+    /** SA-1.6：负缓存哨兵（ConcurrentHashMap 不容 null value）。 */
+    private static final String NULL_SENTINEL = "<srg-null-sentinel>";
+    /** SA-1.6：映射表缺口 WARN 去重（同缺口形态只打一行）。 */
+    private static final java.util.Set<String> GAP_WARNED =
+            ConcurrentHashMap.newKeySet();
+    /** SA-1.6：链式 remap 首次命中日志去重（按 kind 一行，结构化 [SRG] 前缀）。 */
+    private static final java.util.Set<String> CHAIN_HIT_LOGGED =
+            ConcurrentHashMap.newKeySet();
+    /** SA-1.6：空 ProGuard 表（build 入参 null 时的降级替代——全表 miss 安全；
+     * 单例保证 ChainKey 身份稳定，降级构建同样命中链缓存）。 */
+    private static final ProguardMappings EMPTY_PROGUARD = new ProguardMappings();
+    /** SA-1.6：空链（tsrg 数据源缺失时的返回值——全解析 miss、原名保留、
+     * remapClass 恒等，加载不中断）。 */
+    private static final ForgeSrgRemapper EMPTY_CHAIN = new ForgeSrgRemapper();
 
     /** 一个方法映射：srcOwner + srg 名 + mod 命名空间描述符 -> 宿主 obf 名。
      * srcOwner/srcDesc 必须是 MOD 字节码引用形态（tiny-remapper 匹配键），
@@ -220,6 +281,32 @@ public final class ForgeSrgRemapper {
 
     public static ForgeSrgRemapper build(Path modTsrg, ProguardMappings modMappings,
             ProguardMappings hostMappings) throws Exception {
+        // SA-1.6：映射表缺口前置诊断（打一行 [SRG] WARN，绝不抛异常）——
+        // ① tsrg 数据源缺失：无法构建任何 SRG 表，返回空链（全解析 miss →
+        //    SRG 名原样保留，运行期报真实可诊断错误，加载不中断）；
+        // ② 两侧 ProGuard 为 null：以空表替代降级构建——srg->mojmap 名表照常
+        //    建立，mojmap->obf 第二段此后由 NexusIRemapper 链尾补全（active 时）。
+        if (modTsrg == null || !Files.isRegularFile(modTsrg)) {
+            warnGapOnce("tsrg:" + modTsrg, "tsrg=" + modTsrg
+                    + " — SRG chain NOT built (empty chain returned, srg names"
+                    + " kept as-is; load NOT interrupted)");
+            return EMPTY_CHAIN;
+        }
+        if (modMappings == null || hostMappings == null) {
+            // 缺口形态键区分 mod/host 侧（同形态只打一行）
+            warnGapOnce("proguard-null:mod=" + (modMappings == null)
+                    + ",host=" + (hostMappings == null),
+                    "modProguard=" + (modMappings == null ? "MISSING" : "ok")
+                    + " hostProguard=" + (hostMappings == null ? "MISSING" : "ok")
+                    + " — substituting EMPTY tables (degraded build; mojmap->obf"
+                    + " falls back to NexusIRemapper when active; load NOT interrupted)");
+            if (modMappings == null) {
+                modMappings = EMPTY_PROGUARD;
+            }
+            if (hostMappings == null) {
+                hostMappings = EMPTY_PROGUARD;
+            }
+        }
         ChainKey key = new ChainKey(modTsrg, modMappings, hostMappings);
         ForgeSrgRemapper hit = CHAIN_CACHE.get(key);
         if (hit != null) {
@@ -241,6 +328,8 @@ public final class ForgeSrgRemapper {
         ForgeSrgRemapper out = new ForgeSrgRemapper();
         // ---- 类链：mod 字节码类引用 -> obf(mod) -> mojmap -> obf(host) ----
         int classesMapped = 0;
+        // SA-1.6：经 NexusIRemapper 链尾补全的类映射计数（宿主 ProGuard 缺口面）。
+        int classesChained = 0;
         // ---- Pass 1：tsrg 版本探测 + obf->srg 类名表（v1 描述符译名与键位需要全表，
         //      而类行按 obf 字典序排列，成员行可能引用后文类——两遍扫描必须）----
         Map<String, String> obfToSrg = new HashMap<>(8192);
@@ -328,6 +417,15 @@ public final class ForgeSrgRemapper {
                         // 阶段的 owner/desc 翻译源；与宿主是否可解析无关）。
                         out.modClassToMojmap.putIfAbsent(modKey, mojmap.replace('.', '/'));
                         String hostObf = hostMappings.obfInternal(mojmap);
+                        if (hostObf == null) {
+                            // SA-1.6：宿主 ProGuard 未覆盖（server 表缺 client-only 类 /
+                            // 宿主表整体缺失）时接 NexusIRemapper 链尾（mojmap->obf
+                            // chained remap）——混淆宿主上 mojmap 类名同样不可解析。
+                            hostObf = chainClassViaIRemapper(mojmap.replace('.', '/'));
+                            if (hostObf != null) {
+                                classesChained++;
+                            }
+                        }
                         if (hostObf != null) {
                             if (!hostObf.equals(modKey)
                                     && !hostObf.equals(out.classMap.get(modKey))) {
@@ -473,6 +571,7 @@ public final class ForgeSrgRemapper {
         }
         NexusLogger.info("ForgeSrgRemapper: chain built tsrg=" + (tsrg2 ? "v2" : "v1")
                 + " classes=" + classesMapped
+                + " chainedViaIRemapper=" + classesChained
                 + " methods=" + methodsMapped + " fields=" + fieldsMapped
                 + " unmapped=" + unmapped
                 + " nameGlobal=" + out.methodNameGlobal.size() + "/" + out.fieldNameGlobal.size()
@@ -609,7 +708,12 @@ public final class ForgeSrgRemapper {
             @Override
             public String map(String internalName) {
                 String mapped = classMap.get(internalName);
-                return mapped != null ? mapped : internalName;
+                if (mapped != null) {
+                    return mapped;
+                }
+                // SA-1.6：classMap 未命中（宿主 ProGuard 缺口）时接 NexusIRemapper
+                // 链尾（mojmap->obf；带缓存）。链尾未挂载/未命中时原名直通（同旧行为）。
+                return mapClassChained(internalName);
             }
 
             @Override
@@ -641,6 +745,20 @@ public final class ForgeSrgRemapper {
      *    ->（宿主 ProGuard）obf——覆盖本链 tsrg 代际外的 id（无 tsrg 版本的
      *    残余 SRG 形态）与 build 期宿主键 miss 的重试 */
     public String resolveMethod(String owner, String name, String desc) {
+        // SA-1.6：解析结果缓存——同 (owner,name,desc,链尾身份) 重复调用直取，
+        // 零重解析（负缓存哨兵：未解析三元组亦缓存，miss 日志首记后不重复计）。
+        String cacheKey = chainStamp() + '|' + owner + '|' + name + '|'
+                + (desc == null ? "" : desc);
+        String cached = methodResolveCache.get(cacheKey);
+        if (cached != null) {
+            return NULL_SENTINEL.equals(cached) ? null : cached;
+        }
+        String mapped = resolveMethodUncached(owner, name, desc);
+        methodResolveCache.put(cacheKey, mapped == null ? NULL_SENTINEL : mapped);
+        return mapped;
+    }
+
+    private String resolveMethodUncached(String owner, String name, String desc) {
         try {
             String d = desc == null ? "" : desc;
             String mapped = methodKeys.get(owner + "/" + name + d);
@@ -674,6 +792,19 @@ public final class ForgeSrgRemapper {
     /** R1-6 运行时字段名解析全链（语义同 resolveMethod：①-④ 后接 R6-6 跨版
      * 两段链尾部）。 */
     public String resolveField(String owner, String name, String desc) {
+        // SA-1.6：解析结果缓存（语义同 resolveMethod——含负缓存哨兵与链尾身份戳）。
+        String cacheKey = chainStamp() + '|' + owner + '|' + name + '|'
+                + (desc == null ? "" : desc);
+        String cached = fieldResolveCache.get(cacheKey);
+        if (cached != null) {
+            return NULL_SENTINEL.equals(cached) ? null : cached;
+        }
+        String mapped = resolveFieldUncached(owner, name, desc);
+        fieldResolveCache.put(cacheKey, mapped == null ? NULL_SENTINEL : mapped);
+        return mapped;
+    }
+
+    private String resolveFieldUncached(String owner, String name, String desc) {
         try {
             String d = desc == null ? "" : desc;
             String mapped = fieldKeys.get(owner + "/" + name + d);
@@ -684,7 +815,7 @@ public final class ForgeSrgRemapper {
                 }
             }
             if (mapped == null) {
-                mapped = resolveViaMojmapField(owner, name);
+                mapped = resolveViaMojmapField(owner, name, d);
             }
             if (mapped == null && isSrgMemberName(name)) {
                 // R6-6：跨版两段链（回退链尾部）
@@ -704,7 +835,12 @@ public final class ForgeSrgRemapper {
      * ProGuard 成员表（其键空间 = 宿主版 mojmap）。TSRG2 时代类引用本就是
      * mojmap（恒等直入）；类不在表（client-only 类）时按 net/minecraft/ 前缀直判。 */
     private String resolveViaMojmapMethod(String owner, String name, String desc) {
-        if (hostMappingsRef == null || owner == null) {
+        if (owner == null) {
+            return null;
+        }
+        // SA-1.6：早退放宽——宿主 ProGuard 缺失时仍可走 NexusIRemapper 链尾
+        //（chained remap：mojmap 名之后必须再走 mojmap->obf 第二段）。
+        if (hostMappingsRef == null && activeIRemapper() == null) {
             return null;
         }
         String mojmapOwner = modClassToMojmap.get(owner);
@@ -714,9 +850,19 @@ public final class ForgeSrgRemapper {
             }
             mojmapOwner = owner;
         }
-        String argsMojmap = argsOnly(modDescToMojmap(desc));
-        return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
-                mojmapOwner.replace('/', '.'), name, argsMojmap));
+        String fullMojmap = modDescToMojmap(desc);
+        String argsMojmap = argsOnly(fullMojmap);
+        String ownerDot = mojmapOwner.replace('/', '.');
+        // ① 宿主 ProGuard（args-only 键，原行为）
+        if (hostMappingsRef != null) {
+            String obf = hostMappingsRef.memberToObf.get(
+                    ProguardMappings.memberKey(ownerDot, name, argsMojmap));
+            if (obf != null) {
+                return obf;
+            }
+        }
+        // ② SA-1.6：NexusIRemapper 链尾（全 mojmap desc 精确匹配；未挂载/miss 返回 null）
+        return chainMethodViaIRemapper(ownerDot, name, fullMojmap);
     }
 
     /** R4-3（L4 record-accessor 桥）：TSRG2 record 组件 accessor 的解析回退。
@@ -747,7 +893,8 @@ public final class ForgeSrgRemapper {
             mojmapOwner = owner;
         }
         String ownerDot = mojmapOwner.replace('/', '.');
-        String argsMojmap = argsOnly(modDescToMojmap(desc));
+        String fullMojmap = modDescToMojmap(desc);
+        String argsMojmap = argsOnly(fullMojmap);
         // ① 宿主 record accessor 方法（组件名 = accessor 名，Java record 语义）
         String hostMethod = hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
                 ownerDot, component, argsMojmap));
@@ -755,13 +902,22 @@ public final class ForgeSrgRemapper {
             return hostMethod;
         }
         // ② R3-5 建议：宿主 record 字段 obf 名即 accessor 方法名（末级兜底）
-        return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
+        String hostField = hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
                 ownerDot, component, ""));
+        if (hostField != null) {
+            return hostField;
+        }
+        // ③ SA-1.6：NexusIRemapper 链尾（宿主 ProGuard 双键均 miss 时的 mojmap->obf）
+        return chainMethodViaIRemapper(ownerDot, component, fullMojmap);
     }
 
     /** mojmap 回退阶段（字段）。 */
-    private String resolveViaMojmapField(String owner, String name) {
-        if (hostMappingsRef == null || owner == null) {
+    private String resolveViaMojmapField(String owner, String name, String desc) {
+        if (owner == null) {
+            return null;
+        }
+        // SA-1.6：早退放宽（语义同 resolveViaMojmapMethod——链尾可用时不裸退）。
+        if (hostMappingsRef == null && activeIRemapper() == null) {
             return null;
         }
         String mojmapOwner = modClassToMojmap.get(owner);
@@ -771,8 +927,17 @@ public final class ForgeSrgRemapper {
             }
             mojmapOwner = owner;
         }
-        return hostMappingsRef.memberToObf.get(ProguardMappings.memberKey(
-                mojmapOwner.replace('/', '.'), name, ""));
+        String ownerDot = mojmapOwner.replace('/', '.');
+        // ① 宿主 ProGuard（字段键无 desc 维度，原行为）
+        if (hostMappingsRef != null) {
+            String obf = hostMappingsRef.memberToObf.get(
+                    ProguardMappings.memberKey(ownerDot, name, ""));
+            if (obf != null) {
+                return obf;
+            }
+        }
+        // ② SA-1.6：NexusIRemapper 链尾（字段 desc 取 mojmap 形态；null 时按名匹配）
+        return chainFieldViaIRemapper(ownerDot, name, modDescToMojmap(desc));
     }
 
     // ==================== R6-6：跨版 SRG 两段链（dispatch_plan R6-7） ====================
@@ -828,7 +993,12 @@ public final class ForgeSrgRemapper {
      * 全链一致命名空间翻译，候选间均为精确键查找，错候选只 miss 不错配）。 */
     private String twoStageMethod(String owner, String name, String desc,
             ForgeSrgRemapper src) {
-        if (src.hostMappingsRef == null || owner == null) {
+        if (owner == null) {
+            return null;
+        }
+        // SA-1.6：早退放宽——宿主 ProGuard 缺失时两段链第二段改走 NexusIRemapper
+        // 链尾（SRG id -> mojmap 名之后的 mojmap->obf chained remap）。
+        if (src.hostMappingsRef == null && activeIRemapper() == null) {
             return null;
         }
         String mojmapName = src.srgMethodToMojmap.get(name);
@@ -843,27 +1013,48 @@ public final class ForgeSrgRemapper {
         for (String mojmapOwner : src.ownerCandidates(owner)) {
             String ownerDot = mojmapOwner.replace('/', '.');
             if (desc != null) {
-                String a1 = argsOnly(src.descToMojmap(desc, false)); // 宿主 obf 优先
-                String hostObf = src.hostMappingsRef.memberToObf.get(
-                        ProguardMappings.memberKey(ownerDot, mojmapName, a1));
-                if (hostObf != null) {
-                    return hostObf;
+                // 双候选 desc：宿主 obf 优先（full1）与 mod 版 obf 优先（full2）
+                String full1 = src.descToMojmap(desc, false);
+                String full2 = src.descToMojmap(desc, true);
+                String a1 = argsOnly(full1); // 宿主 obf 优先
+                if (src.hostMappingsRef != null) {
+                    String hostObf = src.hostMappingsRef.memberToObf.get(
+                            ProguardMappings.memberKey(ownerDot, mojmapName, a1));
+                    if (hostObf != null) {
+                        return hostObf;
+                    }
                 }
-                String a2 = argsOnly(src.descToMojmap(desc, true)); // mod 版 obf 优先
-                if (!a2.equals(a1)) {
-                    hostObf = src.hostMappingsRef.memberToObf.get(
+                String a2 = argsOnly(full2); // mod 版 obf 优先
+                if (!a2.equals(a1) && src.hostMappingsRef != null) {
+                    String hostObf = src.hostMappingsRef.memberToObf.get(
                             ProguardMappings.memberKey(ownerDot, mojmapName, a2));
                     if (hostObf != null) {
                         return hostObf;
                     }
                 }
+                // SA-1.6：两候选 desc 各走一次 NexusIRemapper 链尾（全 mojmap desc
+                // 精确匹配；错候选只 miss 不错配——优先序保持 ProGuard 先行）
+                String chained = chainMethodViaIRemapper(ownerDot, mojmapName, full1);
+                if (chained == null && !full2.equals(full1)) {
+                    chained = chainMethodViaIRemapper(ownerDot, mojmapName, full2);
+                }
+                if (chained != null) {
+                    return chained;
+                }
             }
             if (accessorForm) {
                 // 末级兜底：宿主 record 字段 obf 名即 accessor 方法名（R4-3 ② 同型）
-                String hostObf = src.hostMappingsRef.memberToObf.get(
-                        ProguardMappings.memberKey(ownerDot, mojmapName, ""));
-                if (hostObf != null) {
-                    return hostObf;
+                if (src.hostMappingsRef != null) {
+                    String hostObf = src.hostMappingsRef.memberToObf.get(
+                            ProguardMappings.memberKey(ownerDot, mojmapName, ""));
+                    if (hostObf != null) {
+                        return hostObf;
+                    }
+                }
+                // SA-1.6：accessor 无 desc 形态的链尾（按名匹配，IRemapper 内部消歧）
+                String chained = chainMethodViaIRemapper(ownerDot, mojmapName, null);
+                if (chained != null) {
+                    return chained;
                 }
             }
         }
@@ -872,7 +1063,11 @@ public final class ForgeSrgRemapper {
 
     /** R6-6：两段链字段侧（owner 双候选，同 twoStageMethod）。 */
     private String twoStageField(String owner, String name, ForgeSrgRemapper src) {
-        if (src.hostMappingsRef == null || owner == null) {
+        if (owner == null) {
+            return null;
+        }
+        // SA-1.6：早退放宽（语义同 twoStageMethod——链尾可用时不裸退）。
+        if (src.hostMappingsRef == null && activeIRemapper() == null) {
             return null;
         }
         String mojmapName = src.srgFieldToMojmap.get(name);
@@ -884,11 +1079,19 @@ public final class ForgeSrgRemapper {
             return null;
         }
         for (String mojmapOwner : src.ownerCandidates(owner)) {
-            String hostObf = src.hostMappingsRef.memberToObf.get(
-                    ProguardMappings.memberKey(mojmapOwner.replace('/', '.'),
-                            mojmapName, ""));
-            if (hostObf != null) {
-                return hostObf;
+            String ownerDot = mojmapOwner.replace('/', '.');
+            // ① 宿主 ProGuard（字段键无 desc 维度，原行为）
+            if (src.hostMappingsRef != null) {
+                String hostObf = src.hostMappingsRef.memberToObf.get(
+                        ProguardMappings.memberKey(ownerDot, mojmapName, ""));
+                if (hostObf != null) {
+                    return hostObf;
+                }
+            }
+            // ② SA-1.6：NexusIRemapper 链尾（owner+名匹配；宿主 ProGuard 缺口补全）
+            String chained = chainFieldViaIRemapper(ownerDot, mojmapName, null);
+            if (chained != null) {
+                return chained;
             }
         }
         return null;
@@ -899,6 +1102,13 @@ public final class ForgeSrgRemapper {
      * owner 形态）；③ mod 版 obf 表（语料噪声形态）；④ mojmap 直通（快照代
      * mod 的类引用即 mojmap——NeoForm 运行时））。 */
     private java.util.List<String> ownerCandidates(String owner) {
+        // SA-1.6：候选形态缓存——原实现每次调用分配 List + 3 次表查询；表为构建期
+        // 定长（modClassToMojmap/两侧 ProGuard 构建后不变），缓存安全。返回列表
+        // 只读约定（调用方仅迭代，勿改）。
+        java.util.List<String> cachedCandidates = ownerCandidatesCache.get(owner);
+        if (cachedCandidates != null) {
+            return cachedCandidates;
+        }
         java.util.List<String> out = new java.util.ArrayList<>(3);
         String viaModNs = modClassToMojmap.get(owner);
         if (viaModNs != null) {
@@ -919,6 +1129,7 @@ public final class ForgeSrgRemapper {
         if (out.isEmpty() && owner.startsWith("net/minecraft/")) {
             out.add(owner);
         }
+        ownerCandidatesCache.put(owner, out);
         return out;
     }
 
@@ -937,6 +1148,14 @@ public final class ForgeSrgRemapper {
     private String descToMojmap(String desc, boolean modObfFirst) {
         if (desc == null || desc.indexOf('L') < 0) {
             return desc;
+        }
+        // SA-1.6：翻译缓存——两优先序各自成表（依赖均为构建期定长：modClassToMojmap
+        // 与两侧 ProGuard 构建后不再变化，缓存安全）；热路径原为每次逐字符重建。
+        ConcurrentHashMap<String, String> cache = modObfFirst
+                ? descMojmapModFirstCache : descMojmapHostFirstCache;
+        String cachedDesc = cache.get(desc);
+        if (cachedDesc != null) {
+            return cachedDesc;
         }
         StringBuilder sb = new StringBuilder(desc.length());
         for (int i = 0; i < desc.length();) {
@@ -971,7 +1190,9 @@ public final class ForgeSrgRemapper {
                 i++;
             }
         }
-        return sb.toString();
+        String translated = sb.toString();
+        cache.put(desc, translated);
+        return translated;
     }
 
     /** R6-6：跨版桥缓存（key = mappings 目录 + 宿主 ProGuard 身份）。 */
@@ -1045,22 +1266,23 @@ public final class ForgeSrgRemapper {
             Path[] src = locateBridgeSources(mappingsDir);
             if (src == null) {
                 CROSS_BRIDGE_FAILED.add(key);
-                NexusLogger.warn("ForgeSrgRemapper: cross-version SRG bridge UNAVAILABLE"
+                NexusLogger.warn("[SRG] cross-version bridge UNAVAILABLE"
                         + " (no paired mcp_config_<ver>.zip + <ver>_client_mappings.txt in "
-                        + mappingsDir + ")");
+                        + mappingsDir + "; srg ids stay unresolved on this chain)"
+                        + " — load NOT interrupted");
                 return null;
             }
             ForgeSrgRemapper bridge = build(src[0],
                     ProguardMappings.loadCached(src[1]), hostMappings);
             CROSS_BRIDGES.put(key, bridge);
-            NexusLogger.info("ForgeSrgRemapper: cross-version SRG bridge armed"
+            NexusLogger.info("[SRG] cross-version bridge armed"
                     + " (tsrg=" + src[0].getFileName() + " proguard=" + src[1].getFileName()
                     + " -> host obf)");
             return bridge;
         } catch (Throwable t) {
             CROSS_BRIDGE_FAILED.add(key);
-            NexusLogger.warn("ForgeSrgRemapper: cross-version SRG bridge build failed"
-                    + " (" + t + ")");
+            NexusLogger.warn("[SRG] cross-version bridge build failed"
+                    + " (" + t + ") — load NOT interrupted");
             return null;
         }
     }
@@ -1100,6 +1322,12 @@ public final class ForgeSrgRemapper {
         if (desc == null || desc.indexOf('L') < 0) {
             return desc;
         }
+        // SA-1.6：mod 命名空间 desc -> mojmap 翻译缓存（resolve* 热路径，每次调用
+        // 原为逐字符重建；仅依赖构建期定长的 modClassToMojmap，缓存安全）。
+        String cachedDesc = modDescCache.get(desc);
+        if (cachedDesc != null) {
+            return cachedDesc;
+        }
         StringBuilder sb = new StringBuilder(desc.length());
         for (int i = 0; i < desc.length();) {
             char ch = desc.charAt(i);
@@ -1117,7 +1345,9 @@ public final class ForgeSrgRemapper {
                 i++;
             }
         }
-        return sb.toString();
+        String translated = sb.toString();
+        modDescCache.put(desc, translated);
+        return translated;
     }
 
     /** mojmap 描述符 -> 宿主 obf 描述符（逐 L-名经宿主 ProGuard classToObf；未映射
@@ -1125,6 +1355,13 @@ public final class ForgeSrgRemapper {
     static String translateDescToHost(String mojmapDesc, ProguardMappings hostMappings) {
         if (mojmapDesc == null || mojmapDesc.indexOf('L') < 0) {
             return mojmapDesc;
+        }
+        // SA-1.6：静态缓存（key = 宿主表身份戳 + desc；构建期 ~10^5 成员行的变体键
+        // 预译热路径）。身份戳碰撞最坏多生成一个等价变体键（值由 srg 名决定，无错配面）。
+        String cacheKey = System.identityHashCode(hostMappings) + "|" + mojmapDesc;
+        String cached = DESC_TO_HOST_CACHE.get(cacheKey);
+        if (cached != null) {
+            return cached;
         }
         StringBuilder sb = new StringBuilder(mojmapDesc.length());
         for (int i = 0; i < mojmapDesc.length();) {
@@ -1143,7 +1380,9 @@ public final class ForgeSrgRemapper {
                 i++;
             }
         }
-        return sb.toString();
+        String translated = sb.toString();
+        DESC_TO_HOST_CACHE.put(cacheKey, translated);
+        return translated;
     }
 
     /** R1-6：运行时描述符桥——desc 内部类名经 classMap 译为宿主 obf
@@ -1151,6 +1390,13 @@ public final class ForgeSrgRemapper {
     public String mapDescRuntime(String desc) {
         if (desc == null || desc.indexOf('L') < 0) {
             return desc;
+        }
+        // SA-1.6：运行时 desc 桥缓存（反射路径重复 desc 零重译；key 含链尾身份戳——
+        // NexusIRemapper 后挂载时自动分离旧缓存）。
+        String cacheKey = chainStamp() + '|' + desc;
+        String cached = descRuntimeCache.get(cacheKey);
+        if (cached != null) {
+            return cached;
         }
         StringBuilder sb = new StringBuilder(desc.length());
         for (int i = 0; i < desc.length();) {
@@ -1162,6 +1408,11 @@ public final class ForgeSrgRemapper {
                 }
                 String internal = desc.substring(i + 1, end);
                 String mapped = classMap.get(internal);
+                if (mapped == null) {
+                    // SA-1.6：classMap 未命中接 NexusIRemapper 链尾（mojmap->obf）——
+                    // 反射路径的 desc 桥与字节码重映射共用同一链式语义。
+                    mapped = chainClassViaIRemapper(internal);
+                }
                 sb.append('L').append(mapped != null ? mapped : internal).append(';');
                 i = end + 1;
             } else {
@@ -1169,7 +1420,9 @@ public final class ForgeSrgRemapper {
                 i++;
             }
         }
-        return sb.toString();
+        String translated = sb.toString();
+        descRuntimeCache.put(cacheKey, translated);
+        return translated;
     }
 
     /** R1-6：SRG 成员 miss 诊断日志（owner/name/desc 三元组）。去重限量：
@@ -1185,9 +1438,9 @@ public final class ForgeSrgRemapper {
                 }
                 if (missLogged < 32) {
                     missLogged++;
-                    NexusLogger.warn("ForgeSrgRemapper: SRG " + kind + " mapping miss"
+                    NexusLogger.warn("[SRG] mapping miss kind=" + kind
                             + " owner=" + owner + " name=" + name + " desc=" + desc
-                            + " (chain srg->mojmap exhausted, original name kept;"
+                            + " (chain srg->mojmap->obf exhausted, original name kept;"
                             + " load NOT interrupted)");
                 }
             }
@@ -1206,10 +1459,134 @@ public final class ForgeSrgRemapper {
         return tsrg2Era;
     }
 
-    /** srg 成员名形态（TSRG1 func_/field_，TSRG2 m_/f_）。 */
+    // ==================== SA-1.6：运行时映射加固（chained remap 链尾 / 缺口诊断 / 缓存） ====================
+    //
+    // 语义：SRG 链产出的中间名是 mojmap；宿主 ProGuard（hostMappingsRef）是其
+    // mojmap->obf 第二段的原生数据源，但该表可缺失（engine.hostMappings() 为 null）
+    // 或未覆盖（server 表缺 client-only 类/成员）。NexusIRemapper.active() 是
+    // Mixin 运行时挂载的 mojmap->obf 表（tiny），active 非 null 时作为第二段的
+    // 链式回退（chained remap）——否则混淆宿主上残留 mojmap 名必然解析失败。
+
+    /** SA-1.6：活跃 NexusIRemapper（mojmap->obf 链尾数据源）；绝不抛异常。 */
+    private static NexusIRemapper activeIRemapper() {
+        try {
+            return NexusIRemapper.active();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** SA-1.6：链尾身份戳——参与全部含链尾语义的缓存键（IRemapper 后挂载/换实例
+     * 时键自动分离，旧链尾（null）下的负缓存不会污染新链尾）。 */
+    private static String chainStamp() {
+        NexusIRemapper ir = activeIRemapper();
+        return ir == null ? "0" : Integer.toString(System.identityHashCode(ir));
+    }
+
+    /** SA-1.6：类名 mojmap->obf 链尾（internal 形态进/出）。未挂载/未命中（含
+     * mojmap==obf 的未混淆类）返回 null；绝不抛异常。 */
+    static String chainClassViaIRemapper(String internalName) {
+        NexusIRemapper ir = activeIRemapper();
+        if (ir == null || internalName == null) {
+            return null;
+        }
+        try {
+            String obf = ir.map(internalName);
+            if (obf != null && !obf.equals(internalName)) {
+                chainHitLogOnce("class", internalName + " -> " + obf);
+                return obf;
+            }
+            return null;
+        } catch (Throwable t) {
+            return null; // 链尾绝不抛（R1-6 容错语义）
+        }
+    }
+
+    /** SA-1.6：方法名 mojmap->obf 链尾（owner 点号 + 全 mojmap desc 精确匹配——
+     * IRemapper 的 tiny 成员行 desc 为全描述符；desc 为 null 时其内部跳过 desc
+     * 校验按 owner+名匹配）。未挂载/miss 返回 null。 */
+    static String chainMethodViaIRemapper(String mojmapOwnerDot, String mojmapName,
+            String fullMojmapDesc) {
+        NexusIRemapper ir = activeIRemapper();
+        if (ir == null || mojmapName == null) {
+            return null;
+        }
+        try {
+            String obf = ir.mapMethodName(mojmapOwnerDot, mojmapName, fullMojmapDesc);
+            if (obf != null && !obf.equals(mojmapName)) {
+                chainHitLogOnce("method", mojmapOwnerDot + "/" + mojmapName + " -> " + obf);
+                return obf;
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** SA-1.6：字段名 mojmap->obf 链尾（desc 可空——tiny 字段行无 desc 列时按名匹配）。 */
+    static String chainFieldViaIRemapper(String mojmapOwnerDot, String mojmapName,
+            String mojmapFieldDesc) {
+        NexusIRemapper ir = activeIRemapper();
+        if (ir == null || mojmapName == null) {
+            return null;
+        }
+        try {
+            String obf = ir.mapFieldName(mojmapOwnerDot, mojmapName, mojmapFieldDesc);
+            if (obf != null && !obf.equals(mojmapName)) {
+                chainHitLogOnce("field", mojmapOwnerDot + "/" + mojmapName + " -> " + obf);
+                return obf;
+            }
+            return null;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** SA-1.6：类名链式解析的缓存包装（asmRemapper.map 的 classMap miss 路径；
+     * 负缓存哨兵 + 链尾身份戳）。未配置链尾/未命中返回原 internalName（同旧行为）。 */
+    private String mapClassChained(String internalName) {
+        if (internalName == null) {
+            return null;
+        }
+        String cacheKey = chainStamp() + '|' + internalName;
+        String cached = classChainCache.get(cacheKey);
+        if (cached != null) {
+            return NULL_SENTINEL.equals(cached) ? internalName : cached;
+        }
+        String chained = chainClassViaIRemapper(internalName);
+        classChainCache.put(cacheKey, chained == null ? NULL_SENTINEL : chained);
+        return chained != null ? chained : internalName;
+    }
+
+    /** SA-1.6：映射表缺口 WARN——同缺口形态只打一行（[SRG] 结构化前缀），绝不抛异常。 */
+    private static void warnGapOnce(String gapKey, String detail) {
+        try {
+            if (GAP_WARNED.add(gapKey)) {
+                NexusLogger.warn("[SRG] WARN mapping table missing: " + detail);
+            }
+        } catch (Throwable ignored) {
+            // 诊断路径绝不抛
+        }
+    }
+
+    /** SA-1.6：链式 remap 首次命中日志（每 kind 一行，[SRG] 结构化前缀——供
+     * grep 验证 NexusIRemapper 链尾真实生效；去重防日志风暴）。 */
+    private static void chainHitLogOnce(String kind, String detail) {
+        try {
+            if (CHAIN_HIT_LOGGED.add(kind)) {
+                NexusLogger.info("[SRG] chained remap engaged via NexusIRemapper"
+                        + " (mojmap->obf fallback): kind=" + kind + " " + detail);
+            }
+        } catch (Throwable ignored) {
+            // 诊断路径绝不抛
+        }
+    }
+
+    /** srg 成员名形态（TSRG1 func_/field_，TSRG2 m_/f_）。SA-1.6：null 入参防
+     * NPE（红线：任何输入不抛异常）。 */
     static boolean isSrgMemberName(String name) {
-        return name.startsWith("func_") || name.startsWith("field_")
-                || name.startsWith("m_") || name.startsWith("f_");
+        return name != null && (name.startsWith("func_") || name.startsWith("field_")
+                || name.startsWith("m_") || name.startsWith("f_"));
     }
 
     /** 用本链重映射单个 class 字节（ASM ClassRemapper 纯改名：类名/成员名/描述符/

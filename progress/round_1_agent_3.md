@@ -1,45 +1,48 @@
-# Round 1 Agent 3 — Installer 依赖纯净度审计 (R1-3)
+# Round 1 · SA-1.3 安装器 version.json 依赖净化与自包含核验
 
-STATUS: DONE
+STATUS: DONE（21/21 安装器沙箱断言通过；编译通过；仅改动自有文件）
 
-任务：version.json 绝对干净（仅 io.github.nexusloader:nexus-loader 单库）防回归审计 + 硬化。
-范围：installer/src/**、scripts/test_installer.sh（其余只读；未跑 build.sh、未碰 dist/ 内容、禁 git 遵守）。
+## CHANGES
 
-## 审计矩阵
+范围：`installer/src/nexus/installer/{InstallerMain,VersionJsonGenerator,InstallProfileBuilder,Deployer,CliArgs}.java`、`scripts/test_installer.sh`。未触碰 `dist/`、`build.sh`、任何 `net/minecraft` 类；无新增依赖；无 git 写操作；未跑游戏测试。
 
-| # | 审计点 | 状态 | 证据 |
-|---|--------|------|------|
-| 1 | versionSpecs 仅含 nexus-loader 单库，无 com.mojang/org.ow2.asm/com.google 外漏 | **PASS** | InstallerMain L175-176 `versionSpecs.add(specs.get(0))`（specs[0] 恒为 io.github.nexusloader:nexus-loader）；sidecar/install_profile 同用 versionSpecs。产物实测 libraries==1（STRUCTURE_OK 1 libs verified） |
-| 2 | 内嵌 install_profile.json 仅声明单库 | **PASS（产物）/ FAIL（--emit 入口，已修）** | dist/nexus-installer.jar 实测内嵌 profile libraries=1（io.github.nexusloader:nexus-loader:2.0.0，filePath=maven/… 与 jar 内条目一致，SHA1 对账通过）；但 InstallProfileBuilder --emit 旧实现把内嵌清单 30 项全量写入 versionInfo.libraries（build.sh 未调用它，属休眠回归雷）→ 已修为单库 |
-| 3 | universal jar 剔除 net/minecraft 与 com/mojang 桩 | **PASS** | build_fatjar.py --universal `is_excluded` 剔除两前缀；实测 dist/nexus-loader-universal.jar：net/minecraft=0、com/mojang=0、asm/gson/fabric-loader/mixin 全在（fat jar 对照：桩 4782+712，仅自测用） |
-| 4 | localLoaderJar 优先级 universal→fat→thin + 内嵌 install_profile filePath 提取 | **PASS** | Deployer L41-89 顺序正确；内嵌提取读 /install_profile.json install.filePath→资源 /maven/<layout>；测试 [8] 单文件场景实测通过。已补 filePath 前导 '/' 归一化 |
-| 5 | 安装后硬校验（存在+可读+非桩） | **PARTIAL→已硬化** | 旧：仅存在+SHA1（specs 循环）。「非桩」缺失；且 thin loader 客户端安装会静默生成单库坏实例。新增：①客户端模式前置门（非自包含 loader 拒绝、零写盘）；②loaderHardVerify（存在/可读/内嵌 asm+gson/无 net/minecraft、com/mojang 桩类）落盘后强校验，失败 exit 3 |
-| 6 | 单文件安装器自包含提取路径可用 | **PASS** | 测试 [8]（隔离目录，--offline）实测 exit 0 且 libraries 布局落位；embedded universal 探针全过 |
+### 审查结论（要求 1：version.json 依赖净化）
+- 生成链 `InstallerMain -> VersionJsonGenerator.generate()/sidecarManifest() -> InstallProfileBuilder.build()`：`libraries` 仅 `io.github.nexusloader:nexus-loader:<ver>` 1 项；`downloads.artifact.path` 指向本地 `libraries/` maven 布局，`url` 为 Nexus 自托管仓库（GitHub raw，非 central/fabricmc/mojang）；安装器已落盘并 SHA1 校验，HMCL 不会触发下载。运行期 `install_profile.json`、sidecar、安装器内嵌 `install_profile.json`（dist 产物）均为单库。
+- 残留净化：
+  - `VersionJsonGenerator.sidecarManifest()` 原 `mirrors` 写入 `https://repo.maven.apache.org/maven2` + `https://maven.fabricmc.net`（29 库时代残留）→ 改为仅 Nexus 自托管仓库，并加 `selfContained: true`。
+  - `CliArgs` 帮助文本原宣传 `--mirror 缺省 Maven Central + Fabric Maven`（`--mirror` 实际从未被消费）→ 改为"预留选项，单库自包含安装不下载外部依赖"。
+- 生成点硬门（防回归）：新增 `VersionJsonGenerator.assertSingleLoaderLibrary()`，`generate()` / `sidecarManifest()` 入口强制：条目数 == 1、坐标必须是 loader、`artifact.url` 必须以 Nexus 仓库为前缀且不命中 `FORBIDDEN_HOSTS`（maven.apache.org / maven.fabricmc.net / meta.fabricmc.net / libraries.minecraft.net / launchermeta.mojang.com / mojang.com），违反直接抛 `IllegalStateException`，不再依赖调用方"只传 specs.get(0)"的约定。
+- 移除 `InstallerMain` 中 `if (!selfContained) { 部署内嵌清单 29 项 }` 分支：写盘前门保证 loader 必自包含，该分支（Central/Fabric 坐标部署 + 下载入口）成为死代码，删除后安装器在结构上无法再部署内嵌清单中的任何内部库。`DependencyGraph` 仅保留诊断日志。
 
-## 测试结果
+### 审查结论（要求 2：universal 优先级 / 内嵌提取 / 桩）
+- `Deployer.localLoaderJar` 优先级 `--jar > nexus-loader-universal.jar > nexus-loader-fat.jar > nexus-loader.jar > 安装器内嵌 universal 提取` 正确；内嵌提取走 `/install_profile.json -> install.filePath -> /maven/<layout>`，路径归一化已处理前导 `/`。dist 内嵌 universal SHA1 `249191928917…` 与 `dist/nexus-loader-universal.jar` 一致，`net/minecraft`、`com/mojang` 条目数均为 0。
+- **发现真实隐患（已修复）**：`dist/nexus-loader-fat.jar` 自包含（含 asm/gson/fabric-loader/mixin）但含 **4783 个 `net/minecraft/` + 712 个 `com/mojang/` 条目**。旧逻辑写盘前只做 `isSelfContained` 门 → fat jar 通过 → `deployLoader` 整包拷入 `libraries/io/github/nexusloader/nexus-loader/2.0.0/` → 落盘后 `loaderHardVerify` 才拒绝（退出 3），**桩 jar 已残留在启动器 classpath 首位**。触发条件：安装器同目录缺 universal 而有 fat（或 `--jar` 指向 fat）。
+- **发现隐患 2（已修复）**：`--installServer` 原无任何门：thin `dist/nexus-loader.jar`（377 桩、非自包含）会直接被拷为 `nexus-loader.jar` 作为 `-javaagent` 进入系统 classpath（桩遮蔽 + 缺 asm/gson 启动即崩），且离线模式仍尝试部署 29 项内部库。
+- 修复：`loaderHardVerify`（存在/可读/自包含/非桩）前移为**写盘前门，client / server 同规**，不满足即退出 3 且零写盘；落盘后复核保留为纵深防御，并在复核失败时删除缺陷落盘副本。`InstallProfileBuilder --emit` 的内嵌面同样改用 `loaderHardVerify`（原仅 `isSelfContained`，含桩 fat 会被内嵌为 universal）。
 
-- `bash scripts/test_installer.sh`（当前 dist 产物 = 旧构建，12 断言中 11 过）：**[8b] 如实暴露旧构建缺前置门**（thin 部分写盘后才失败：拷贝=1 缺失=30）。脚本本身不触发 build.sh（已通读确认），无并行冲突。
-- 修复后 classes 重打包到 /tmp（未动 dist/）跑同一脚本：**12/12 全过**，含新增 [8b]「thin 拒绝且零写盘」。
-- `--emit` 验证：universal → 单库+真 SHA1+filePath=maven/…；thin → 拒绝（IllegalStateException）。
-- 编译：`tools/jdk21/bin/javac -encoding UTF-8 -cp "lib/*" -sourcepath src -d /tmp/r1a3`（installer 全包 10 文件）→ OK。
+### 测试脚本 `scripts/test_installer.sh`
+- 被测对象默认改为**从当前 `installer/src` 现场编译打包**（资源复用 dist 真实 universal；`install_profile.json` 经 `InstallProfileBuilder --emit` 真实路径生成），不再只跑陈旧 `dist/nexus-installer.jar`；`INSTALLER_JAR=<path>` 可切换为验收预构建产物。`dist/` 不被修改。
+- 新增断言：`--help` 零外部镜像宣传；自包含安装 `downloaded=0`；`-javaagent` 指向唯一声明库路径；`artifact.url` 仅自托管仓库；version.json / 运行期 install_profile / sidecar 文本级零外部仓库引用；`libraries/` 仅 1 个 jar 且零 `net/minecraft`、`com/mojang` 条目；sidecar 单库 + mirrors 仅自托管。
+- 新增红线负例（零写盘：无 `versions/NexusLoader`、无 `libraries/`、无 `nexus-loader.jar`/启动脚本，且原因文本匹配）：含桩自包含 loader（在真实 universal 上追加两条桩名探针条目，非真实类）在 client / `--jar` / server 三路径均拒绝；thin loader 在 client / server 均拒绝。
+- 阴性对照：`INSTALLER_JAR=dist/nexus-installer.jar`（旧类）跑新脚本 → 15 通过 / 6 失败（help 外部镜像、sidecar mirrors 残留、含桩 loader 三路径部分写盘、server 接受 thin 并尝试部署 29 项），证明新断言确实捕获历史缺陷而非空转。
 
-## 改动清单
+## COMPILE
+`cd /home/z/my-project/nexus-main && /home/z/my-project/tools/jdk21/bin/javac -encoding UTF-8 -nowarn -proc:none -cp "lib/*" -sourcepath src -d /tmp/sa1_3_classes $(find installer/src -name '*.java')` → **OK，15 classes**（仅原有 unchecked 提示）。
 
-1. **installer/src/nexus/installer/InstallerMain.java**
-   - 客户端前置门：`!selfContained && INSTALL_CLIENT` → 明确报错 exit 3（写盘前拒绝，杜绝"单库声明 thin loader"坏实例）。
-   - 新增 `loaderHardVerify(Path)`（存在/可读/自包含 asm+gson/无 MC 桩类）并在 specs 校验后对落盘 loader 强校验。
-   - "跳过 30 项"硬编码改 `graph.size()`；`isSelfContained`/`readLoaderVersion` 改包内可见（供 --emit 复用）。
-2. **installer/src/nexus/installer/InstallProfileBuilder.java**
-   - `--emit` 重写：只生成自包含单库 profile（sha1/size 取真实 loader jar；dist 探测顺序与 Deployer 一致；thin 拒绝）；filePath 写 `maven/<layout>`（内嵌面契约，Deployer 提取兼容）。
-3. **installer/src/nexus/installer/Deployer.java**
-   - 内嵌提取 filePath 前导 '/' 归一化（防 "//maven/…" 静默查空）。
-4. **scripts/test_installer.sh**
-   - JDK 探测链（$JDK → tools/jdk21 → 历史路径，沙箱漂移容错）。
-   - [4b] 运行期 + 内嵌 install_profile 均断言 libraries==1 且为 nexus-loader；桩类检查由仅 TitleScreen 扩为任意 net/minecraft、com/mojang 条目。
-   - 新增 [8b]：thin loader 客户端安装必须被拒绝且零写盘（version.json 不落、libraries 无部分部署）。
+## TEST
+`JDK=/home/z/my-project/tools/jdk21 bash scripts/test_installer.sh` → **RESULT: 21 passed / 0 failed**
+- [1] --help 用法 ✓ / --help 零外部镜像宣传 ✓
+- [2] --installClient 退出 0 ✓ / 零下载 ✓
+- [3] NexusLoader.json 生成 ✓ / 结构（id/inheritsFrom/javaagent/add-opens/libraries==1/SHA1/url 自托管）✓ / 零外部仓库引用 ✓
+- [4] loader maven 布局落位 ✓ / 1/1 依赖在位 ✓ / libraries 仅 1 jar 零桩 ✓
+- [4b] install_profile 运行期+内嵌单库、SHA1 一致、universal 自包含零桩 ✓
+- [5] sidecar 生成 ✓ / 单库 + mirrors 仅自托管 ✓
+- [6] 幂等重装 ✓　[7] 未知选项退出 1 ✓　[8] 单文件离线自包含 ✓
+- [8b] thin client 拒绝零写盘 ✓　[8c] 含桩 loader client 拒绝零写盘 ✓　[8d] `--jar` 含桩拒绝零写盘 ✓
+- [8e] server 含桩拒绝零写盘 ✓ / server thin 拒绝零写盘 ✓
 
 ## REQUESTS
-
-1. **主代理请重跑 `scripts/build.sh` 再跑 `scripts/test_installer.sh`**：当前 dist/nexus-installer.jar 为旧构建，官方脚本 11/12（[8b] 失败是预期的旧缺陷暴露信号）；重建后应 12/12（已用 /tmp 重打包验证）。
-2. 服务端模式行为硬化说明：`--installServer` + thin loader 现在会被落盘硬校验拒绝（旧版静默产出启动即坏的 server 脚本——内核无运行期依赖发现机制）；如需恢复旧宽容行为请裁决。
-3. build.sh 的内嵌 profile 由内联 Python 生成（正确）；建议后续统一改用修复后的 `InstallProfileBuilder --emit` 单一代码路径，消除双实现漂移风险（未动 build.sh——非本任务名下）。
+1. **`dist/nexus-loader-fat.jar` 含 5.5k 宿主桩条目，且 `scripts/build.sh` 的内嵌回退链 `universal -> fat -> thin`（两处 `cp ... || cp ... || cp ...`，约 L484-496）与内嵌 `install_profile.json` 的 Python 生成段均无桩/自包含校验**——若某次构建缺 universal，会把含桩 fat 内嵌为 HMCL 提取目标。建议（非我所有文件）：build.sh 内嵌面改调 `java -cp <installer classes> nexus.installer.InstallProfileBuilder --emit ...`（已带单库/自包含/非桩门），或至少在回退链上拒绝含 `net/minecraft`、`com/mojang` 条目的 jar；并评估是否退役 fat jar 或在 `build_fatjar.py --universal` 之外不再产出含桩产物。
+2. 行为变更确认：`--installServer` 现与 client 同规拒绝非自包含/含桩 loader（原先会"成功"生成启动即坏的服务端部署）。若需保留 thin + 外部 libraries 的服务端形态，需先给服务端启动脚本补 classpath 与运行期依赖机制，再放开该门。
+3. `nexus-installer-manifest.json`（build.sh 生成，29 项含 Central/Fabric/Mojang 坐标）仍内嵌于安装器，但安装器已不消费（仅诊断日志）。建议后续构建直接不再内嵌，消除"29 项"字样的误导面。
+4. `dist/nexus-installer.jar` 为旧类产物，需由负责人运行 `scripts/build.sh` 重建后方包含本轮修复（本轮未改 `dist/`）。

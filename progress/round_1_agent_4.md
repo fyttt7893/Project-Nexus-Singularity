@@ -1,41 +1,91 @@
-# Round 1 Agent SA-1.4 (Task R1-4): 严格测试断言强化
+# SA-1.4（Round 1）：dual_end_test_runner.sh GUI 段接入【真实客户端截图验证】（V9.7 红线 1）
 
-STATUS: DONE
+## STATUS: DONE（脚本接线 + 语法验证 + 零进程桩测试完成；未启动任何游戏/真实客户端进程）
 
-## 目标（V9.6 红线 3：负面断言零容忍）
-"没崩溃=通过"盲区根除：VerifyError/APPLICATION_ERROR 一出现立即 FAILED + exit 1；GUI 运行必须含 [NEXUS-GUI-PROOF] 与 "Mixin applied to"；crash-reports 非空即 FAILED；摘要输出 NEGATIVE-GATE 行；保留 BASE-VERSION 精确匹配与 Env=CLIENT。
+- 开工 / 收工：Round 1
+- 改动文件（仅拥有的两个）：`scripts/dual_end_test_runner.sh`、`scripts/dual_end_judge.py`
+- 未动：`scripts/real_client_gui_test.sh`（主代理文件，只读消费其 CLI 契约）、`tools/xwd2png.py`、
+  `gate_literals.*`、任何 Java 源；无 git 操作。
 
-## 改动清单（全部完成，bash -n / py_compile / 离线 smoke 全过）
-1. **scripts/master_test_runner_v8.sh**（核心植入）
-   - 新增 `neg_trip()`：负面门禁触发 → 打印 `FATAL [NEGATIVE-GATE]` + `NEGATIVE-GATE: TRIPPED (<原因>)` + 记 failures.txt + 杀 server/gateway 进程 + **脚本级 exit 1**（旧实现仅计数/continue）。
-   - GUI 槽位（$RDIR/gui/gui.out）：负面门禁先行（VerifyError / APPLICATION_ERROR / crash-reports 非空 → 立即 exit 1）；正向断言 4 标记（Env=CLIENT、F3 GUI 注入成功标记、**[NEXUS-GUI-PROOF]**、**"Mixin applied to"**，grep -qF 逐个断言，缺失记 failures：gui-marker-missing）；新增 GUI_RC 断言（124 超时 / 非零退出码均记 FAILED）。
-   - 客户端槽位：harness-sideclient.out / harness-qsl-real.out 产出后立即负面门禁；client crash-reports 非空 → exit 1。
-   - 服务端实例：server/crash-reports 非空 → exit 1（服务端停止后检查）。
-   - 轮末 V9.5 复扫（net/client/gui）从"仅记 failures"升级为 neg_trip 立即 exit 1。
-   - 摘要新增 `NEGATIVE-GATE: OK`（正常跑完）/ TRIPPED 路径在 neg_trip 内提前输出。
-   - 保留：BASE-VERSION 精确匹配（$BV != $HOST 即 FAILED）、Env=CLIENT。
-2. **scripts/dual_end_judge.py**（同构强化）
-   - 新增 `negative_gate_scan()`：GUI 槽位 + client/NN/harness.out + server/client/gui/client-NN crash-reports 零容忍扫描；命中 → HOST_NEGATIVE_GATE + 退出码 10。
-   - 新增 `gui_proof_scan()`：独立断言 stage/gui/gui.out 的 4 标记（不信任 --gui-ok 单通道）；缺失 → HOST_GUI_INJECTION_MISSING（--gui-ok=0 路径保留）。
-   - client_results：槽位输出含 VerifyError/APPLICATION_ERROR → 该 mod crashed=True（CLIENT_FAIL 联合判定）→ HOST_CLIENT_FAILURES 保留并强化。
-   - 退出码：0=HOST_OK；10=负面门禁；1=其他非 HOST_OK（旧实现恒 return 0——judge 层从不反馈失败，已修正）；64=plan 缺失。
-   - JSON 新增 negativeGate{tripped,reasons,slotHits} / guiProof{...}；summary.json 新增 negativeGateHosts / guiProofMissingHosts；控制台输出 NEGATIVE-GATE 行。
-   - 离线 smoke（合成 stage，未跑真实游戏）：OK→exit 0；GUI 标记缺失→HOST_GUI_INJECTION_MISSING exit 1；harness VerifyError→HOST_NEGATIVE_GATE exit 10；crash-reports 非空→exit 10；gui APPLICATION_ERROR→exit 10；--gui-ok=0 / BASE-VERSION 不匹配路径保留验证通过。
-3. **scripts/acceptance_v8.sh**：[4b] 负面门禁（VerifyError/APPLICATION_ERROR + server/crash-reports 非空 → FAIL 计数）+ 摘要 NEGATIVE-GATE 行；离线逻辑 smoke 通过。
-4. **宽松分支收紧（任务 5 清单）**
-   - master_v8 网络证据：四类（STATUS_JSON=/NEXUS_HANDSHAKE=/经网关 STATUS_JSON=/LOGIN_EVIDENCE=）原先只打印（`|| true` + `|| echo absent`），现硬断言记 failures。
-   - master_v8 RCON：会话失败原先仅 echo，现记 failures。
-   - master_v8 GUI 超时（RC=124）：原先仅提示，现记 FAILED。
-   - dual_end_judge：恒 return 0 → 非零退出（见上）。
-   - master_test_runner_v4.sh / master_test_runner.sh(v3)（遗留）：`verify_round | tee` 吞退出码 + 脚本恒 exit 0 → 捕获 PIPESTATUS 记 failures + 终态失败即 exit 1（对齐 v8 红线 5）。
-   - scripts/aggregate_v8.py：新增 negativeGate / negativeGateEvents 维度（读 master_v8.log 的 NEGATIVE-GATE 行）。
-   - 已审未改：verify_round.py（V9.5 已收紧：RCON 证据门、Loaded-successfully 回退限制、drop-in 沙箱通过态）；test_installer.sh（本就全断言 + exit 1）；run_round*.sh（单轮回放调试工具，非门禁）。
+## CHANGES
 
-## 设计决策（重要）
-- 槽位级负面门禁 grep 面 = GUI/客户端/net 槽位输出 + crash-reports；**不含**服务端 nexus-loader.log/run.out —— 其中 per-mod FAILED_DIAGNOSED 诊断串（含 VerifyError 字样，历史 round_1 有 6 处）属 verify_round/joint_verdict 计数面，混入会把"已知失败模组"升级为"整轮中止"，与计数判定重复（两脚本均注释说明）。历史上 client/net 槽位 16 轮 0 命中，门禁无假阳性。
-- [NEXUS-GUI-PROOF] 必须用 grep -qF（方括号是正则元字符，ERE 会变字符类误匹配）。
+### scripts/dual_end_test_runner.sh（949 -> 1025 行）
 
-## REQUESTS
-1. **SA-1.1**：请确保 Mixin 应用路径输出字面 `[NEXUS] Mixin applied to <目标>`——master_v8 GUI 槽位与 dual_end_judge 均断言固定子串 "Mixin applied to"（大小写敏感）。
-2. **SA-1.2**：TitleScreenHook 请输出字面 `[NEXUS-GUI-PROOF]`，且 --verify-gui 运行需打印 `Env=CLIENT`；dual_end judge 现已独立断言 stage/gui/gui.out 的 4 标记（runner --gui-ok=1 不再充分）；judge 非零退出（1/10）已被 dual_end_test_runner.sh 的 if 分支正确计数（兼容，仅提示文案不同）。
-3. **主代理**：在 SA-1.1/SA-1.2 特征日志落地前，GUI 槽位会按设计记 FAIL（预期红灯，非回归）；dual_end 重跑预计现 BOTH_FAIL 家族的 VerifyError 客户端槽会触发 HOST_NEGATIVE_GATE（exit 10）——这正是零容忍语义。
+| 行号区间 | 改动 |
+|---|---|
+| L9-13 | 用法行补 `--timeout-real-gui 420` |
+| L20-22 | 头部流程新增 `[0c]` 真实客户端资产版本解析说明 |
+| L33-56 | `[2b]` 段描述改为双轨语义：`[2b-A]` 主轨（真实 Mojang 客户端，红线 1 四断言：PROOF 日志 / 截图>50KB / 无 VerifyError·APPLICATION_ERROR / crash-reports 空；退出码 0/1/2 语义；REAL-CLIENT-GUI 行透传；!=0 立即 exit 1）+ `[2b-B]` 副轨（V9.6 R1-2 桩回归保留）；`[3]` 补 realClientGui 合并说明 |
+| L64-68 | 退出码注释：真实客户端主轨失败（含 rc=2 资产缺失）均 exit 1 |
+| L102-104 | 默认值 `TIMEOUT_REAL_GUI=420` |
+| L107-108 | `usage()` 的 `sed -n '2,41p'` 修正为 `'2,58p'`（原区间在 V9.6 头部加长后已截断"启动参数来源"块——顺手修正，加同步注释） |
+| L115-119, L132-133, L143 | usage 文本 / `--timeout-real-gui` 参数解析 / 正整数校验 |
+| L335-346 | **新增 `[0c]` 解析块**：`REAL_GUI_VERSION=$CLIENT_HOST`；若 `real_client/$CLIENT_HOST/classpath.txt` 缺失且 `real_client/1.21.1/classpath.txt` 存在 -> 回退 1.21.1 并打一行说明；两者皆无保持 `$CLIENT_HOST`（交给主轨脚本以 rc=2 报缺失）。只做 `[ -f ]` 探测，不起进程 |
+| L348-355 | dry-run 块新增 `REAL-CLIENT-GUI: DRYRUN (version=... 资产就位/缺失 ...)`（dry-run 不启动 Xvfb/java，语义保持） |
+| L765-795 | **新增 `[2b-A]` 主轨**：`GUI_REAL_DIR=$STAGE/gui_real`；`bash scripts/real_client_gui_test.sh --version "$REAL_GUI_VERSION" --work "$GUI_REAL_DIR" --timeout "$TIMEOUT_REAL_GUI" 2>&1 \| tee runner_stdout.out`；`GUI_REAL_RC=${PIPESTATUS[0]}`；无 `^REAL-CLIENT-GUI:` 行时合成 FAIL 行；`GUI_REAL_RC!=0` -> `GUI_OK=0` + rc=2 打 fetch 提示 + `failures.txt` 记 `real-client-gui-failed rc=N` + 立即 `exit 1`（副轨与 judge 不再执行） |
+| L797-808 | `[2b-B]` 副轨注释重标（原 ClientHarness --verify-gui 逻辑逐字保留，仅把 `GUI_OK=1` 初始化上移到主轨块） |
+| L975-981 | judge 调用新增 `--real-client-gui-json "$GUI_REAL_JSON" --real-client-gui-rc "$GUI_REAL_RC"` |
+| L1010-1017 | 汇总打印每宿主新增 `realClientGui=PASS/FAIL` 列 |
+
+### scripts/dual_end_judge.py（454 -> 574 行）
+
+| 行号区间 | 改动 |
+|---|---|
+| L18-23, L31-49, L59-66 | docstring：新参数、宿主判定链（含 `HOST_REAL_CLIENT_GUI_FAILED`）、V9.7 红线 1 四断言复验说明 |
+| L119-123 | 常量 `REAL_GUI_JSON / REAL_GUI_OUT / REAL_GUI_DIR="gui_real" / REAL_GUI_MIN_SHOT_BYTES=50000`（与 real_client_gui_test.sh 同阈值） |
+| L204-252 | `negative_gate_scan` 扫描面扩展：`gui_real/real_client_gui.out` 的 NEGATIVE_MARKERS + `gui_real/game/crash-reports` 非空 -> `HOST_NEGATIVE_GATE`（exit 10） |
+| L279-331 | **新增 `real_client_gui_assert(stage, json_path, runner_rc)`**：双通道（runner 退出码==0 且 JSON verdict==PASS）+ 四断言独立复验（proof==1 / screenshot==1 且 shotBytes>50000 / fatalMarkers==0 / crashReports==0）；JSON 缺失=未验证；返回记录含 `failures[]`、`assertOk` |
+| L368-373, L389-391 | 参数 `--real-client-gui-json`（缺省 `<stage>/gui_real/real_client_gui.json`）、`--real-client-gui-rc`（缺省 0）；调用 |
+| L419-422 | 判定链：BASE-VERSION 之后、副轨 GUI 之前 -> `not real_gui["assertOk"]` => `HOST_REAL_CLIENT_GUI_FAILED`（exit 1） |
+| L472-473 | 结果 JSON 新增字段 `realClientGui`（完整记录） |
+| L499-500, L531-532 | summary.json：`perHost[h].realClientGuiOk` + 顶层 `realClientGuiFailedHosts`（旧结果 JSON 无该字段视为未验证） |
+| L552-559 | 控制台 `REAL-CLIENT-GUI: PASS (...)` / `REAL-CLIENT-GUI: FAIL (原因列表)` |
+
+## COMPILE
+
+```
+$ bash -n scripts/dual_end_test_runner.sh            -> OK (exit 0)
+$ python3 -m py_compile scripts/dual_end_judge.py    -> OK (exit 0)
+$ python3 scripts/gate_literals.py --check           -> gate_literals CHECK: OK (37 literals)
+$ bash scripts/dual_end_test_runner.sh --help        -> usage 完整输出到"cwd=server/）"行
+```
+
+### 零进程桩测试（/tmp 合成数据，已清理）
+
+judge 合成 stage（plan 1 mod + nexus-report + gui/gui.out 四标记 + client/01 槽位）：
+
+| 场景 | exit | verdict |
+|---|---|---|
+| JSON PASS + rc=0 | 0 | HOST_OK（`REAL-CLIENT-GUI: PASS`） |
+| JSON FAILED + rc=1 | 1 | HOST_REAL_CLIENT_GUI_FAILED |
+| JSON 缺失 + rc=2 | 1 | HOST_REAL_CLIENT_GUI_FAILED |
+| JSON PASS 但 rc=1 | 1 | HOST_REAL_CLIENT_GUI_FAILED |
+| JSON PASS 但 shotBytes=2048 | 1 | HOST_REAL_CLIENT_GUI_FAILED（红线1(2)） |
+| JSON PASS 但 crashReports=1 | 1 | HOST_REAL_CLIENT_GUI_FAILED（红线1(4)） |
+| real_client_gui.out 含 VerifyError（JSON 伪装 PASS） | 10 | HOST_NEGATIVE_GATE |
+| 旧 dual_*.json（无 realClientGui）合并 summary | - | realClientGuiFailedHosts=['1.20.4']，新宿主 True |
+
+runner 片段抽取测试（`[0c]` 块 + `[2b-A]` 块，以桩 `real_client_gui_test.sh` 替身）：
+- CLIENT_HOST=1.20.4 无资产 -> 回退 1.21.1 + 说明行；DRYRUN 行在资产就位/缺失两种情况均打印；
+- 桩 exit 0 -> `REAL-CLIENT-GUI: PASS` 行原样透传，块继续（GUI_OK=1）；
+- 桩 exit 1/2 -> `REAL-CLIENT-GUI: FAIL` 行透传，failures.txt 记账，块 exit 1；rc=2 追加 fetch 提示；
+- 桩 exit 2 且无判定行（真实脚本资产缺失路径）-> 合成 `REAL-CLIENT-GUI: FAIL (... 未产出判定行)`。
+
+真实仓库 `--dry-run --hosts 1.21.1`：在 `[0]` 资产门禁 exit 2（预存缺失 MITE/BTWMod4/TConstruct-1.16.5 三 jar，
+属 T2-K 对账单，非本次改动），未到达 [0c]；[0c]/DRYRUN 行由上述片段测试覆盖。
+
+## 设计说明 / REQUESTS
+
+1. **工作目录**：任务示例写 `--work "$GUI_DIR"`，实际使用独立的 `$STAGE/gui_real`（副轨 `$STAGE/gui`
+   会 `rm -f xvfb.out` 等同名文件，且 judge 以 `gui/gui.out` 为副轨扫描面）。产物路径：
+   `results/dual_end/work/<host>/gui_real/{real_client_gui.out,real_client_screenshot.png,real_client_gui.json,runner_stdout.out}`。
+2. **rc=2 处理**：按"任何失败立即 exit 1"执行；runner 的 exit 2 保留给 `[0]` 资产门禁（dry-run 对账单）。
+   真实客户端资产目前只有 `real_client/1.21.1/{client-1.21.1.jar,libraries,natives}`，**尚无 classpath.txt /
+   launch.properties**（fetch_real_client.py 未跑完）-> 真实执行时主轨会 rc=2 -> exit 1，需主代理先补齐资产。
+3. **每宿主一次真实客户端启动**（5 宿主 ≈ 5 次，每次 ≤420s），与副轨 per-host 设计一致；如需只跑一次可加
+   `REAL_GUI_ONCE` 复用开关（未实现，避免超范围）。
+4. **real_client_gui_test.sh 风险提示**（主代理文件，未改）：若运行环境存在可用的 `DISPLAY`（xdpyinfo 可达），
+   该脚本会走"existing DISPLAY"分支并置 `FB_DIR=""`，随后截图段因 `[ -n "$FB_DIR" ]` 不成立而 SHOT_OK=0 -> 必 FAILED。
+   本沙箱 DISPLAY 未设置、xdpyinfo 缺失，不受影响；建议该脚本在该分支也回退 Xvfb -fbdir，或 runner 侧以 `env -u DISPLAY` 调用。
+5. 主轨失败时立即 exit 1，不写 dual_<host>.json（与既有 GUI 红线 3 路径一致）；`summary.json` 可能保留上一轮内容，
+   证据以 `failures.txt` + `gui_real/runner_stdout.out` 为准。

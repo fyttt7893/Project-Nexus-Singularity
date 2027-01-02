@@ -38,8 +38,14 @@ import org.bukkit.util.Vector;
  * R6-12 继承链归一：真实 API 形态 Player extends HumanEntity（HumanEntity extends
  * LivingEntity, AnimalTamer, InventoryHolder；Entity 经 LivingEntity 传递继承）。
  * hasPermission 等权限面单点声明归 Permissible 链（本接口 extends CommandSender）。
+ *
+ * <p>R1-7（SA-1.7 深层 API 补全）：按 Paper 真实形态补 {@code net.kyori.adventure.audience.Audience}
+ * 超型——Paper 编译的插件对 {@code Player#sendActionBar(Component)}/{@code sendMessage(Component)}/
+ * {@code showTitle(Title)} 的调用为 {@code invokeinterface}，缺少该超型即 NSME。Audience 全部成员
+ * 均为 default（无新增抽象方法，现有实现类零改动即可继续编译）。
  */
-public interface Player extends HumanEntity, CommandSender {
+public interface Player extends HumanEntity, CommandSender,
+        net.kyori.adventure.audience.Audience {
 
     String getDisplayName();
 
@@ -187,7 +193,8 @@ public interface Player extends HumanEntity, CommandSender {
     default org.bukkit.attribute.AttributeInstance getAttribute(
             org.bukkit.attribute.Attribute attribute) {
         BehaviorProbe.record("org.bukkit.entity.Player.getAttribute", "getAttribute(Attribute)");
-        return null;
+        // R1-7 行为级：per-player 属性状态舱派发（真实基值 + 修饰器表，写入可读回）
+        return org.bukkit.attribute.AttributeInstance.Holder.of(this, attribute);
     }
 
     default Location getEyeLocation() {
@@ -247,10 +254,31 @@ public interface Player extends HumanEntity, CommandSender {
         return getHealth() <= 0.0D;
     }
 
+    /**
+     * 当前生效的药水效果。
+     * 沙箱语义：与 LivingEntity 同状态舱的只读快照（add→getActive 往返成立）。
+     *
+     * @return 效果集合（永不 null）
+     */
+    @Override
+    default java.util.Collection<PotionEffect> getActivePotionEffects() {
+        BehaviorProbe.record("org.bukkit.entity.Player.getActivePotionEffects",
+                "getActivePotionEffects()");
+        // 只读快照（与 LivingEntity 同舱，避免双状态不一致）
+        return java.util.Collections.unmodifiableCollection(
+                new java.util.ArrayList<>(
+                        org.bukkit.entity.LivingEntity.__NexusState.of(this).potionEffects.values()));
+    }
+
     default boolean addPotionEffect(PotionEffect effect) {
         BehaviorProbe.record("org.bukkit.entity.Player.addPotionEffect",
                 "addPotionEffect(PotionEffect)");
-        return false;
+        // R1-7 行为级：真状态舱（与 LivingEntity 侧同舱），hasPotionEffect 可读回
+        if (effect == null) {
+            throw new IllegalArgumentException("Potion effect cannot be null");
+        }
+        org.bukkit.entity.LivingEntity.__NexusState.of(this).potionEffects.put(effect.getType(), effect);
+        return true;
     }
 
     default boolean addPotionEffects(Collection<PotionEffect> effects) {
@@ -269,12 +297,18 @@ public interface Player extends HumanEntity, CommandSender {
     default boolean hasPotionEffect(PotionEffectType type) {
         BehaviorProbe.record("org.bukkit.entity.Player.hasPotionEffect",
                 "hasPotionEffect(PotionEffectType)");
-        return false;
+        // R1-7 行为级：按类型查真状态舱（原恒 false 使 add→has 往返断裂）
+        return type != null
+                && org.bukkit.entity.LivingEntity.__NexusState.of(this).potionEffects.containsKey(type);
     }
 
     default void removePotionEffect(PotionEffectType type) {
         BehaviorProbe.record("org.bukkit.entity.Player.removePotionEffect",
                 "removePotionEffect(PotionEffectType)");
+        // R1-7 行为级：真移除（未命中 no-op，与真实 API 一致）
+        if (type != null) {
+            org.bukkit.entity.LivingEntity.__NexusState.of(this).potionEffects.remove(type);
+        }
     }
 
     default <T extends Projectile> T launchProjectile(Class<T> projectile) {
@@ -333,6 +367,51 @@ public interface Player extends HumanEntity, CommandSender {
     default void sendTitle(String title, String subtitle, int fadeIn, int stay, int fadeOut) {
         BehaviorProbe.record("org.bukkit.entity.Player.sendTitle",
                 "sendTitle(String,String,int,int,int)");
+    }
+
+    // ==================== R1-7：adventure 消息面（Paper 真实形态） ====================
+
+    /**
+     * action bar 消息（Paper adventure 面）。
+     * 沙箱语义：隔离舱无客户端连接，消息静默丢弃（不抛异常——插件把"已发送"当成功继续流程）。
+     *
+     * @param message 消息组件
+     */
+    @Override
+    default void sendActionBar(net.kyori.adventure.text.Component message) {
+        BehaviorProbe.record("org.bukkit.entity.Player.sendActionBar",
+                "sendActionBar(net.kyori.adventure.text.Component)");
+        // 静默丢弃：无客户端会话（不伪造失败，避免插件中断消息流程）
+    }
+
+    /**
+     * action bar 消息（ComponentLike 重载）。
+     * 沙箱语义：转为 Component 后走同一条静默路径。
+     *
+     * @param message 消息组件（可为 Component/文本等 ComponentLike）
+     */
+    @Override
+    default void sendActionBar(net.kyori.adventure.text.ComponentLike message) {
+        BehaviorProbe.record("org.bukkit.entity.Player.sendActionBar",
+                "sendActionBar(net.kyori.adventure.text.ComponentLike)");
+        // null 按真实 adventure 语义抛 NPE（调用方能感知入参错误）
+        if (message == null) {
+            throw new NullPointerException("message");
+        }
+        sendActionBar(message.asComponent());
+    }
+
+    /**
+     * 聊天消息（Component 重载）。
+     * 沙箱语义：隔离舱无客户端会话，消息静默丢弃（与 sendActionBar 同构）。
+     *
+     * @param message 消息组件
+     */
+    @Override
+    default void sendMessage(net.kyori.adventure.text.Component message) {
+        BehaviorProbe.record("org.bukkit.entity.Player.sendMessage",
+                "sendMessage(net.kyori.adventure.text.Component)");
+        // 静默丢弃：无客户端会话（记录探针便于行为审计）
     }
 
     default void swingMainHand() {

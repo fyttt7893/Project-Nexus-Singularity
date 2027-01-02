@@ -141,8 +141,15 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 
 1. **GUI 无头渲染验证路径**：`nexus gui` 与 V9-03 验证的是纯 AWT 无头渲染管线
    （四标签页 PNG 落盘、非单色、字节数），**不等价**于真实 MC 客户端渲染栈
-   （LWJGL/GLFW 帧循环、纹理上传、着色器）——后者未验证，不虚构结论；
-   F12 的 `src/nexus/render/opengl/OpenGLRendererBridge.java` 无头后端是独立桥面。
+   （LWJGL/GLFW 帧循环、纹理上传、着色器）；F12 的
+   `src/nexus/render/opengl/OpenGLRendererBridge.java` 无头后端是独立桥面。
+   v9.6 双端 GUI 段（ClientHarness 桩 TitleScreen + xvfb 截图）仍不覆盖真实客户端。
+   **v9.7 补齐（设计入档，未真跑存证）**：`scripts/real_client_gui_test.sh` +
+   `scripts/fetch_real_client.py` + `tools/xwd2png.py` 组成真实 Mojang 客户端证明链
+   （Xvfb `-fbdir` 帧缓冲截图 > 50000 字节 + `[NEXUS-GUI-PROOF]` 特征日志 +
+   crash-reports/VerifyError/`was not found` 零容忍，设计文档
+   `docs/real_client_gui_proof.md`）；入档时树内无 `real_client_gui.json` 产物，
+   真实客户端渲染栈结论**仍待真跑存证**，不虚构。
 2. **v8 FAILED 家族未重跑**：v8 判定 FAILED_DIAGNOSED 388/1168（出处：
    `results_v8_0/master_v8_summary.json`）；v8 战报正文随沙箱回收失传，
    其失败槽位的"下一层修复路径"未经本轮复测，不把 v6 报告 §3 的修复路径
@@ -161,8 +168,10 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 | 目录 | 内容 |
 |---|---|
 | `src/` | 源码树（手写内核 + 生成域 net/minecraft、org/bukkit、net/minecraftforge、net/neoforged、org/quiltmc、me/ichun、cpw/mods、com/mojang 等） |
-| `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py 等） |
-| `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py 等） |
+| `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py、xwd2png.py（v9.7 XWD→PNG）等） |
+| `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）等） |
+| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md）与继承链产物（inheritance/） |
+| `real_client/` | 真实 Mojang 客户端资产（1.21.1 client jar + libraries + natives + assets；v9.7 证明链输入） |
 | `dist/` | 构建制品与 maven/lib/fixtures 布局 |
 | `verifier-src/` | nexus-verifier 轮次验收 mod 源码 |
 | `legacy-stubs/` | 1.16.5 mojmap 存根 |
@@ -187,7 +196,24 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
+> **v9.7 Round 1 在途快照**（2027-01-02，SA-1.16 文档同步复算回填，具体值以表内
+> 锚点为准）：并行子代理在途落码致门禁 1/3 红项——LITERAL_BODY 2 处
+> `src/nexus/render/opengl/OpenGLRendererBridge.java` /
+> `src/nexus/translate/nsme/NsmeBridgeRegistry.java`、EMPTY_CTOR 1 处
+> `src/org/bukkit/Registry.java`；集成时由主代理重算回填。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30429 || 状态化数 | <!--VERIFY:metric=methods.stateful--> 1584 || 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25469 || 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3376 || API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 || 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 || AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7787 || 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 || 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 || 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 || 空壳分类 NOT_IMPL | <!--VERIFY:metric=findings.NOT_IMPL--> 0 || 空壳分类 MARKER | <!--VERIFY:metric=findings.MARKER--> 0 || 空壳分类 EMPTY_CTOR | <!--VERIFY:metric=findings.EMPTY_CTOR--> 0 |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30675 | `tools/coverage_checker.py` |
+| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25508 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3582 | `tools/coverage_checker.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.0 | `tools/coverage_checker.py` |
+| 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7788 | `tools/ast_analyzer.py` |
+| 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 | `tools/ast_analyzer.py` |
+| 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 | `tools/ast_analyzer.py` |
+| 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 | `tools/ast_analyzer.py` |
+| 空壳分类 NOT_IMPL | <!--VERIFY:metric=findings.NOT_IMPL--> 0 | `tools/ast_analyzer.py` |
+| 空壳分类 MARKER | <!--VERIFY:metric=findings.MARKER--> 0 | `tools/ast_analyzer.py` |
+| 空壳分类 EMPTY_CTOR | <!--VERIFY:metric=findings.EMPTY_CTOR--> 0 | `tools/ast_analyzer.py` |

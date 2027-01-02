@@ -39,7 +39,8 @@ public class Villager$Profession {
 
     public java.lang.String toString() {
         BehaviorProbe.record("org.bukkit.entity.Villager$Profession.toString", "toString()");
-        return null;
+        // R1-7：真实常量名（原返 null，字符串拼接会出现 "null"）
+        return name();
     }
 
     public java.lang.String translationKey() {

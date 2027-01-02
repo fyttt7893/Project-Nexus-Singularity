@@ -90,11 +90,27 @@ public interface LivingEntity extends org.bukkit.entity.Entity, org.bukkit.entit
         }
     }
 
+    /**
+     * 当前生效的药水效果（真实 Bukkit 面：LivingEntity#getActivePotionEffects）。
+     * 沙箱语义：返回状态舱内真实效果的只读快照（addPotionEffect 后即可见）；
+     * 树内原缺失该方法，EssentialsX/MythicMobs/mcMMO 调用即 NSME。
+     *
+     * @return 效果集合（永不 null）
+     */
+    default java.util.Collection<org.bukkit.potion.PotionEffect> getActivePotionEffects() {
+        BehaviorProbe.record("org.bukkit.entity.LivingEntity.getActivePotionEffects",
+                "getActivePotionEffects()");
+        // 只读快照：状态舱内真实效果（无效果时为空集合，永不 null）
+        return java.util.Collections.unmodifiableCollection(
+                new java.util.ArrayList<>(__NexusState.of(this).potionEffects.values()));
+    }
+
     default org.bukkit.attribute.AttributeInstance getAttribute(
             org.bukkit.attribute.Attribute attribute) {
         BehaviorProbe.record("org.bukkit.entity.LivingEntity.getAttribute",
                 "getAttribute(org.bukkit.attribute.Attribute)");
-        return null;
+        // R1-7 行为级：状态舱派发（真实基值 + 修饰器表，同实体同属性恒同一实例）
+        return org.bukkit.attribute.AttributeInstance.Holder.of(this, attribute);
     }
 
     default org.bukkit.inventory.EntityEquipment getEquipment() {

@@ -4,7 +4,7 @@ package org.bukkit.entity;
 
 import nexus.runtime.BehaviorProbe;
 
-public enum EntityType {
+public enum EntityType implements org.bukkit.Keyed {
     ALLAY,
     AREA_EFFECT_CLOUD,
     ARMADILLO,
@@ -125,6 +125,22 @@ public enum EntityType {
     TROPICAL_FISH,
     TURTLE,
     UNKNOWN,
+    // ==================== R1-7 补齐：真实 Bukkit 常量（避免插件 NoSuchFieldError） ====================
+    BIRCH_BOAT,
+    BIRCH_CHEST_BOAT,
+    BOAT,
+    CHEST_BOAT,
+    ENDER_CRYSTAL,
+    ENDER_SIGNAL,
+    EYE_OF_ENDER,
+    EVOKER_FANGS,
+    LAVA,
+    LEASH_KNOT,
+    LIGHTNING,
+    MARKER,
+    OMINOUS_ITEM_SPAWNER,
+    POTION,
+    SNOWMAN,
     VEX,
     VILLAGER,
     VINDICATOR,
@@ -149,24 +165,52 @@ public enum EntityType {
         return null;
     }
 
+    /**
+     * 按名查实体类型（真实 API 已 @Deprecated 但仍在池内引用面）。
+     * 沙箱语义：大小写不敏感查常量池（真实语义）；未命中返 null（真实 API 契约）。
+     *
+     * @param p0 实体类型名（"pig" / "PIG"）
+     * @return 实体类型或 null
+     */
+    @Deprecated
     public static org.bukkit.entity.EntityType fromName(java.lang.String p0) {
         BehaviorProbe.record("org.bukkit.entity.EntityType.fromName", "fromName(java.lang.String)");
+        // 大小写不敏感查表（原返 null 使配置解析恒失败）
+        if (p0 == null) {
+            return null;
+        }
+        for (org.bukkit.entity.EntityType type : values()) {
+            if (type.name().equalsIgnoreCase(p0)) {
+                return type;
+            }
+        }
         return null;
     }
 
+    /**
+     * 对应的 Bukkit 实体接口类。
+     * 沙箱语义：隔离舱无逐类型的实体接口映射表，统一返回 {@code Entity.class}
+     * （不返 null——插件常直接 {@code getEntityClass().isAssignableFrom(...)}）。
+     *
+     * @return 实体接口类（永不 null）
+     */
     public java.lang.Class getEntityClass() {
         BehaviorProbe.record("org.bukkit.entity.EntityType.getEntityClass", "getEntityClass()");
-        return null;
+        // 统一兜底 Entity.class：避免调用方 NPE（精确映射未桥接）
+        return org.bukkit.entity.Entity.class;
     }
 
-    public org.bukkit.NamespacedKey getKey() {
-        BehaviorProbe.record("org.bukkit.entity.EntityType.getKey", "getKey()");
-        return null;
-    }
 
+    /**
+     * 实体类型注册名（如 "pig"）。
+     * 沙箱语义：返回真实注册名（键的路径段）——原返 null，插件做配置键/日志即 NPE。
+     *
+     * @return 注册名（永不 null）
+     */
     public java.lang.String getName() {
-        BehaviorProbe.record("org.bukkit.entity.EntityType.getName", "getName()");
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.EntityType.getName", "getName(): " + name());
+        // 注册名 = 键路径段（与 vanilla 实体 id 一致）
+        return name().toLowerCase(java.util.Locale.ROOT);
     }
 
     public short getTypeId() {
@@ -174,23 +218,101 @@ public enum EntityType {
         return 0;
     }
 
+    /**
+     * 是否为生物实体（可施加药水/生命值）。
+     * 沙箱语义：非生物类型（掉落物/载具/展示实体/投射物等）为 false，其余 true——
+     * 原恒 false 会让 MythicMobs 等插件跳过全部生物逻辑。
+     *
+     * @return 是否生物
+     */
     public boolean isAlive() {
-        BehaviorProbe.record("org.bukkit.entity.EntityType.isAlive", "isAlive()");
-        return false;
+        BehaviorProbe.record("org.bukkit.entity.EntityType.isAlive", "isAlive(): " + name());
+        // 非生物类型黑名单（vanilla 语义：无 LivingEntity 实现的类型）
+        switch (this) {
+            case ITEM:
+            case EXPERIENCE_ORB:
+            case ARROW:
+            case SPECTRAL_ARROW:
+            case SNOWBALL:
+            case ENDER_PEARL:
+            case ENDER_SIGNAL:
+            case EYE_OF_ENDER:
+            case TNT:
+            case FALLING_BLOCK:
+            case FIREWORK:
+            case MINECART:
+            case CHEST_MINECART:
+            case COMMAND_BLOCK_MINECART:
+            case FURNACE_MINECART:
+            case HOPPER_MINECART:
+            case SPAWNER_MINECART:
+            case TNT_MINECART:
+            case BOAT:
+            case BIRCH_BOAT:
+            case BIRCH_CHEST_BOAT:
+            case CHEST_BOAT:
+            case ITEM_FRAME:
+            case GLOW_ITEM_FRAME:
+            case PAINTING:
+            case ENDER_CRYSTAL:
+            case AREA_EFFECT_CLOUD:
+            case EVOKER_FANGS:
+            case LIGHTNING:
+            case MARKER:
+            case INTERACTION:
+            case OMINOUS_ITEM_SPAWNER:
+            case ITEM_DISPLAY:
+            case BLOCK_DISPLAY:
+            case TEXT_DISPLAY:
+                return false;
+            default:
+                return true;
+        }
     }
 
+    /**
+     * 是否可通过命令/生成蛋生成。
+     * 沙箱语义：除 PLAYER/UNKNOWN 等不可生成类型外均为 true（原恒 false 会让刷怪逻辑全灭）。
+     *
+     * @return 是否可生成
+     */
     public boolean isSpawnable() {
-        BehaviorProbe.record("org.bukkit.entity.EntityType.isSpawnable", "isSpawnable()");
-        return false;
+        BehaviorProbe.record("org.bukkit.entity.EntityType.isSpawnable", "isSpawnable(): " + name());
+        // 玩家/未知不可生成；其余类型均可生成（vanilla 语义）
+        return this != PLAYER && this != UNKNOWN;
     }
 
+    /** 枚举名（真实 Bukkit 语义：EntityType#toString = 常量名）。 */
+    @Override
     public java.lang.String toString() {
-        BehaviorProbe.record("org.bukkit.entity.EntityType.toString", "toString()");
-        return null;
+        BehaviorProbe.record("org.bukkit.entity.EntityType.toString", "toString(): " + name());
+        // 枚举名（原返 null，字符串拼接会出现 "null"）
+        return name();
     }
 
+    /**
+     * 翻译键（{@code entity.minecraft.<id>}，客户端国际化用）。
+     * 沙箱语义：按 vanilla 规则拼装（原返 null，插件做国际化文本即 NPE）。
+     *
+     * @return 翻译键（永不 null）
+     */
     public java.lang.String translationKey() {
         BehaviorProbe.record("org.bukkit.entity.EntityType.translationKey", "translationKey()");
-        return null;
+        // vanilla 翻译键规则：entity.minecraft.<id>
+        return "entity.minecraft." + name().toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /**
+     * 实体类型键（minecraft:<小写常量名>）。
+     * 沙箱语义：常量名派生（真实 Bukkit 为 minecraft:allay 等小写形态），插件以它做
+     * 实体配置键/刷怪笼键——原生成面返 null 直接 NPE。
+     *
+     * @return 键（永不 null）
+     */
+    @Override
+    public org.bukkit.NamespacedKey getKey() {
+        BehaviorProbe.record("org.bukkit.entity.EntityType.getKey", "getKey(): " + name());
+        // 常量名 → minecraft 键（vanilla 实体 id 即小写常量名）
+        return org.bukkit.NamespacedKey.minecraft(name().toLowerCase(java.util.Locale.ROOT));
     }
 }

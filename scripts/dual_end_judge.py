@@ -15,6 +15,12 @@
   --stopped-clean 0|1     是否优雅退出（非 kill -9）
   --gui-ok 0|1            F3 GUI 注入行为级证据（runner 通道；judge 另独立断言
                           stage/gui/gui.out 特征日志，双通道都不信任单一来源）
+  --real-client-gui-json <path>
+                          V9.7 红线 1：真实混淆客户端 GUI 验证判定 JSON
+                          （real_client_gui_test.sh --work 产出；缺省
+                          <stage>/gui_real/real_client_gui.json）
+  --real-client-gui-rc N  runner 通道：real_client_gui_test.sh 退出码（0=PASS；
+                          1=FAILED；2=资产缺失）。与 JSON 双通道复验
 
 判定（红线 11：两端都真实跑过才算数）：
   判定值等级（CompatVerdict label 真实集合）：
@@ -22,7 +28,7 @@
     RECOGNIZED_ISOLATED(3) > ISOLATED_PROBED(2) > ISOLATED_TIMEOUT(1) >
     FAILED_DIAGNOSED(0) = UNREADABLE(0)
   “≥RECOGNIZED” = 等级 >= RECOGNIZED_ISOLATED(3)。
-  联合判定优先级（先到先得）：
+  per-mod 联合判定（joint_verdict，先到先得）：
     负面门禁命中       -> HOST_NEGATIVE_GATE（最高优先级，零容忍）
     服务端崩 & 客户端崩     -> BOTH_FAIL
     服务端崩（未到 Done）   -> SERVER_FAIL（整宿主全部 mod）
@@ -33,6 +39,14 @@
     仅服务端 >= RECOGNIZED  -> SERVER_ONLY
     仅客户端 >= RECOGNIZED  -> CLIENT_ONLY
     两端均 < RECOGNIZED     -> BOTH_FAIL
+  宿主判定链（先到先得）：
+    负面门禁命中             -> HOST_NEGATIVE_GATE
+    服务端崩                 -> HOST_SERVER_CRASH
+    BASE-VERSION 断言失败     -> HOST_BASE_VERSION_MISMATCH
+    真实客户端 GUI 无 PASS 证据 -> HOST_REAL_CLIENT_GUI_FAILED（V9.7 红线 1，见下）
+    GUI 特征日志缺失 / --gui-ok=0 -> HOST_GUI_INJECTION_MISSING
+    客户端任一模组 CLIENT_FAIL/BOTH_FAIL -> HOST_CLIENT_FAILURES
+    其余                     -> HOST_OK
 
 BASE-VERSION 断言（红线：版本检测准确）：
   从 stage/nexus-loader.log + stage/server/run.out grep `BASE-VERSION: <v> (from <src>)`；
@@ -41,6 +55,15 @@ BASE-VERSION 断言（红线：版本检测准确）：
 V9.6 红线 1（GUI 特征日志，与 master_test_runner_v8.sh 同构）：
   stage/gui/gui.out 必须含 Env=CLIENT / [NEXUS-GUI-PROOF] / "Mixin applied to"
   / 注入成功标记——任一缺失即 HOST_GUI_INJECTION_MISSING（--gui-ok=0 同判）。
+
+V9.7 红线 1（真实客户端 GUI，SA-1.4）：桩 TitleScreen 验证不能证明真实混淆客户端
+  菜单出现。runner [2b-A] 主轨 real_client_gui_test.sh 产出 real_client_gui.json，
+  judge 双通道复验：runner 退出码 == 0 且 JSON verdict == PASS 且四断言独立成立
+  ——(1) proof==1（[NEXUS-GUI-PROOF]）(2) screenshot==1 且 shotBytes>50000
+  (3) fatalMarkers==0（VerifyError/APPLICATION_ERROR）(4) crashReports==0；
+  JSON 缺失 = 无证据 = 未验证。任一不满足即 HOST_REAL_CLIENT_GUI_FAILED。
+  真实客户端输出 gui_real/real_client_gui.out 与 gui_real/game/crash-reports 同时
+  纳入下方负面门禁扫描面。
 
 V9.6 红线 3（负面断言零容忍，与 master_test_runner_v8.sh 同构）：
   任何客户端/GUI 槽位输出出现 VerifyError 或 APPLICATION_ERROR，或被测实例
@@ -92,6 +115,12 @@ NEG_PATTERNS = gates.NEGATIVE_MARKERS
 # V9.6 红线 1：GUI 特征日志（与 master_test_runner_v8.sh 同构；任一缺失即
 # HOST_GUI_INJECTION_MISSING）→ 契约 GUI_PROOF_MARKERS
 GUI_PROOF_MARKERS = gates.GUI_PROOF_MARKERS
+
+# V9.7 红线 1（SA-1.4）：真实混淆客户端 GUI 验证产物（real_client_gui_test.sh --work）
+REAL_GUI_JSON = "real_client_gui.json"       # 结构化判定（verdict/proof/screenshot/...）
+REAL_GUI_OUT = "real_client_gui.out"         # 真实客户端全量 stdout/stderr（负面扫描面）
+REAL_GUI_DIR = "gui_real"                    # runner [2b-A] 工作目录（stage 相对）
+REAL_GUI_MIN_SHOT_BYTES = 50000              # 截图下限（与 real_client_gui_test.sh 同值）
 
 
 def rank(label):
@@ -183,8 +212,10 @@ def client_results(stage):
 def negative_gate_scan(stage):
     """V9.6 红线 3：负面断言零容忍扫描。
 
-    扫描面：GUI 槽位（stage/gui/gui.out）、客户端槽位（stage/client/NN/harness.out）、
-    被测实例 crash-reports 目录（server / client / gui / client/NN）。
+    扫描面：GUI 槽位（stage/gui/gui.out）、真实客户端 GUI 主轨（V9.7：
+    stage/gui_real/real_client_gui.out，与 real_client_gui_test.sh 的 FATALS grep
+    同文件同模式）、客户端槽位（stage/client/NN/harness.out）、被测实例
+    crash-reports 目录（server / client / gui / gui_real/game / client/NN）。
     服务端 nexus-loader.log / run.out 中的 per-mod FAILED_DIAGNOSED 诊断串
     （含 VerifyError 字样）属判定计数面（joint_verdict / verify_round），
     不在槽位级门禁 grep 面（与 master_test_runner_v8.sh 轮末复扫同构）。
@@ -200,6 +231,13 @@ def negative_gate_scan(stage):
     for bad in NEG_PATTERNS:
         if bad in gui_out:
             hit("gui", bad + " in gui.out")
+    # V9.7 红线 1/3：真实客户端主轨输出同属槽位级门禁面（崩溃零容忍）
+    real_out_path = os.path.join(stage, REAL_GUI_DIR, REAL_GUI_OUT)
+    if os.path.isfile(real_out_path):
+        real_out = read_text(real_out_path)
+        for bad in NEG_PATTERNS:
+            if bad in real_out:
+                hit(REAL_GUI_DIR, bad + " in " + REAL_GUI_OUT)
     for d in sorted(glob.glob(os.path.join(stage, "client", "*"))):
         if not os.path.isdir(d):
             continue
@@ -209,7 +247,9 @@ def negative_gate_scan(stage):
                 hit(os.path.relpath(d, stage), bad + " in harness.out")
     crash_dirs = [os.path.join(stage, "server", "crash-reports"),
                   os.path.join(stage, "client", "crash-reports"),
-                  os.path.join(stage, "gui", "crash-reports")]
+                  os.path.join(stage, "gui", "crash-reports"),
+                  # V9.7：真实客户端 --work 目录下的 game/（real_client_gui_test.sh GAME_DIR）
+                  os.path.join(stage, REAL_GUI_DIR, "game", "crash-reports")]
     crash_dirs += glob.glob(os.path.join(stage, "client", "*", "crash-reports"))
     for cr in crash_dirs:
         try:
@@ -234,6 +274,61 @@ def gui_proof_scan(stage):
         return False, ["stage/gui/gui.out missing (GUI verify JVM never ran)"]
     missing = [m for m in GUI_PROOF_MARKERS if m not in gui_out]
     return (not missing), missing
+
+
+def real_client_gui_assert(stage, json_path, runner_rc):
+    """V9.7 红线 1（SA-1.4）：真实混淆客户端 GUI 验证判定合入联合判定。
+
+    双通道不信任单一来源：runner 通道（real_client_gui_test.sh 退出码）+ 独立读取
+    real_client_gui.json 复验红线 1 四断言——
+      (1) proof == 1        [NEXUS-GUI-PROOF] 特征日志出现
+      (2) screenshot == 1 且 shotBytes > 50000   真实截图（Xvfb 帧缓冲 -> PNG）
+      (3) fatalMarkers == 0 客户端输出无 VerifyError / APPLICATION_ERROR
+      (4) crashReports == 0 crash-reports/ 为空
+    且 verdict 字段必须为 PASS。JSON 缺失/不可读 = 无证据 = 未验证（assertOk=False）。
+    返回记录 dict（原样写入结果 JSON 的 realClientGui 字段；failures 列空即通过）。"""
+    path = json_path or os.path.join(stage, REAL_GUI_DIR, REAL_GUI_JSON)
+    try:
+        rc = int(runner_rc)
+    except (TypeError, ValueError):
+        rc = None
+    rec = dict(json=path, present=False, runnerExitCode=rc, verdict=None,
+               proof=None, screenshot=None, shotBytes=None, crashReports=None,
+               fatalMarkers=None, mixinAppliedFoF=None, targetMissing=None,
+               elapsedSec=None, reason=None, minShotBytes=REAL_GUI_MIN_SHOT_BYTES,
+               failures=[], assertOk=False)
+    data = load_json(path)
+    if not isinstance(data, dict):
+        rec["failures"].append("%s 缺失或不可读（真实客户端 GUI 主轨未产出判定 = 未验证）"
+                               % (path if json_path else REAL_GUI_DIR + "/" + REAL_GUI_JSON))
+        return rec
+    rec["present"] = True
+    for k in ("verdict", "proof", "screenshot", "shotBytes", "crashReports",
+              "fatalMarkers", "mixinAppliedFoF", "targetMissing", "elapsedSec",
+              "reason"):
+        rec[k] = data.get(k)
+    if rc != 0:
+        rec["failures"].append("runner 通道：real_client_gui_test.sh 退出码 %r != 0" % runner_rc)
+    if data.get("verdict") != "PASS":
+        rec["failures"].append("verdict=%r != PASS%s"
+                               % (data.get("verdict"),
+                                  "（%s）" % data["reason"] if data.get("reason") else ""))
+    if data.get("proof") != 1:
+        rec["failures"].append("红线1(1) [NEXUS-GUI-PROOF] 特征日志缺失（proof=%r）"
+                               % data.get("proof"))
+    shot = data.get("shotBytes")
+    if data.get("screenshot") != 1 or not isinstance(shot, int) \
+            or shot <= REAL_GUI_MIN_SHOT_BYTES:
+        rec["failures"].append("红线1(2) 真实截图缺失或 <=%d 字节（screenshot=%r shotBytes=%r）"
+                               % (REAL_GUI_MIN_SHOT_BYTES, data.get("screenshot"), shot))
+    if data.get("fatalMarkers") != 0:
+        rec["failures"].append("红线1(3) VerifyError/APPLICATION_ERROR 标记存在（fatalMarkers=%r）"
+                               % data.get("fatalMarkers"))
+    if data.get("crashReports") != 0:
+        rec["failures"].append("红线1(4) crash-reports/ 非空（crashReports=%r）"
+                               % data.get("crashReports"))
+    rec["assertOk"] = not rec["failures"]
+    return rec
 
 
 def joint_verdict(server_crash, client_crash, srv_rank, cli_rank):
@@ -270,6 +365,11 @@ def main():
     ap.add_argument("--stopped-clean", default="1", choices=["0", "1"])
     # V9.2：F3 GUI 注入行为级证据（0 = 未检测到强制标记）
     ap.add_argument("--gui-ok", default="1", choices=["0", "1"])
+    # V9.7 红线 1（SA-1.4）：真实混淆客户端 GUI 验证（runner [2b-A] 主轨双通道）
+    ap.add_argument("--real-client-gui-json", default=None,
+                    help="real_client_gui_test.sh 判定 JSON（缺省 <stage>/gui_real/real_client_gui.json）")
+    ap.add_argument("--real-client-gui-rc", default="0",
+                    help="runner 通道：real_client_gui_test.sh 退出码（0=PASS）")
     args = ap.parse_args()
 
     plan = load_json(args.plan) or {}
@@ -286,6 +386,9 @@ def main():
     neg_reasons, neg_slot_hits = negative_gate_scan(args.stage)
     # V9.6 红线 1：GUI 特征日志独立断言（与 --gui-ok 双通道）
     gui_ok, gui_missing = gui_proof_scan(args.stage)
+    # V9.7 红线 1：真实客户端 GUI 判定合入（runner 退出码 + JSON 四断言双通道）
+    real_gui = real_client_gui_assert(args.stage, args.real_client_gui_json,
+                                      args.real_client_gui_rc)
 
     mods, joint_counts = [], {}
     for m in modset:
@@ -313,6 +416,10 @@ def main():
         host_verdict = "HOST_SERVER_CRASH"
     elif not base["assertOk"]:
         host_verdict = "HOST_BASE_VERSION_MISMATCH"
+    elif not real_gui["assertOk"]:
+        # V9.7 红线 1：真实混淆客户端 GUI 无 PASS 证据（runner 退出码 != 0 / JSON 缺失
+        # 或 verdict != PASS / 四断言任一不成立），不得判 HOST_OK（先于副轨桩判定）
+        host_verdict = "HOST_REAL_CLIENT_GUI_FAILED"
     elif args.gui_ok == "0" or not gui_ok:
         # V9.2/V9.6 红线 1：F3 GUI 注入无行为级证据（--gui-ok 通道或 judge 独立
         # 特征日志断言失败），不得判 HOST_OK
@@ -362,6 +469,8 @@ def main():
                           slotHits=neg_slot_hits),
         guiProof=dict(runnerFlagOk=args.gui_ok == "1", assertOk=gui_ok,
                       missingMarkers=gui_missing),
+        # V9.7 红线 1：真实混淆客户端 GUI 验证证据面（runner [2b-A] 主轨双通道）
+        realClientGui=real_gui,
         verdict=host_verdict,
     )
 
@@ -386,7 +495,9 @@ def main():
                           roundSummary=r["server"]["roundSummary"],
                           baseVersion=r["server"]["baseVersion"]["detected"],
                           negativeGateTripped=bool(r.get("negativeGate", {}).get("tripped")),
-                          guiProofOk=bool(r.get("guiProof", {}).get("assertOk")))
+                          guiProofOk=bool(r.get("guiProof", {}).get("assertOk")),
+                          # V9.7：旧结果 JSON 无此字段 = 无真实客户端证据 -> False（不放行）
+                          realClientGuiOk=bool((r.get("realClientGui") or {}).get("assertOk")))
         base_asserts[h] = dict(expected=r["server"]["baseVersion"]["expected"],
                                detected=r["server"]["baseVersion"]["detected"],
                                ok=r["server"]["baseVersion"]["assertOk"])
@@ -417,6 +528,8 @@ def main():
             h for h, p in per_host.items() if p.get("negativeGateTripped")),
         guiProofMissingHosts=sorted(
             h for h, p in per_host.items() if not p.get("guiProofOk", True)),
+        realClientGuiFailedHosts=sorted(
+            h for h, p in per_host.items() if not p.get("realClientGuiOk")),
         perHost=per_host,
         verdictDistribution=dict(server=dist_srv, client=dist_cli),
     )
@@ -436,6 +549,14 @@ def main():
     if not gui_ok:
         print("GUI-PROOF: MISSING %s (runner --gui-ok=%s)"
               % (gui_missing, args.gui_ok))
+    # V9.7 红线 1：真实客户端 GUI 判定行（runner [2b-A] 主轨双通道复验结果）
+    if real_gui["assertOk"]:
+        print("REAL-CLIENT-GUI: PASS (runnerRc=%s verdict=%s proof=%s shotBytes=%s "
+              "fatalMarkers=%s crashReports=%s)"
+              % (real_gui["runnerExitCode"], real_gui["verdict"], real_gui["proof"],
+                 real_gui["shotBytes"], real_gui["fatalMarkers"], real_gui["crashReports"]))
+    else:
+        print("REAL-CLIENT-GUI: FAIL (%s)" % "; ".join(real_gui["failures"]))
     # V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构；
     # R3-1 改契约字面量，输出与旧内联逐字一致）
     if neg_reasons:
