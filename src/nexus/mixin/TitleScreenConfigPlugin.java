@@ -39,9 +39,28 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public String getRefMapperConfig() {
-        nexus.runtime.BehaviorProbe.record("nexus.mixin.TitleScreenConfigPlugin.getRefMapperConfig",
-                "getRefMapperConfig()");
-        return nexus.runtime.BehaviorProbe.typedDefault(String.class);
+        // V9.7 红线 4：按宿主版本返回 refmap 资源名（MixinConfig 在 JSON 无 refmap 键时
+        // 以插件值为准——javap 实测 MixinConfig 初始化序）。
+        // 混淆宿主：版本化 refmap 提供 init()V -> obf init 名（aT_ 等）的映射——
+        // RemappingReferenceMapper.remapWithContext 对 JSON 命中值直接采用（miss 才走
+        // RemapperChain.mapMethodName(null,...) 的全局歧义直通），注入点由此可解析。
+        // mojmap/桩宿主：空表（链上无 IRemapper，init()V 原名直通）。
+        try {
+            String version = hostVersion();
+            if (version != null && remapPathActive()) {
+                String obfInit = TitleScreenMappings.init(version);
+                if (obfInit != null) {
+                    String name = "nexus-title-mojmap-" + version + ".refmap.json";
+                    NexusLogger.info("TitleScreenConfigPlugin: versioned refmap for " + version
+                            + " -> " + name + " (init()V -> " + obfInit + " ()V)");
+                    return name;
+                }
+            }
+        } catch (Throwable t) {
+            NexusLogger.warn("TitleScreenConfigPlugin.getRefMapperConfig failed: " + t
+                    + " - falling back to identity refmap");
+        }
+        return "nexus-title-mojmap.refmap.json";
     }
 
     @Override
@@ -79,10 +98,36 @@ public class TitleScreenConfigPlugin implements IMixinConfigPlugin {
             return applies;
         }
         // mojmap 版本：仅当 mojmap 类可见且无混淆映射生效时应用
-        boolean applies = obfTarget == null && hostResourceVisible(MOJMAP_RESOURCE);
+        // V9.7 红线 4：混淆宿主上若 IRemapper 重映射路径已激活（remapRefMap=true +
+        // RemapperChain 挂载），mojmap 目标名在 PREPARE 期被 DeclaredTarget.of 重映射
+        // 为 obf 类（fof）——此时 mojmap mixin 必须放行（旧逻辑 obfTarget!=null 即 skip
+        // 是真实客户端菜单缺失的直接根因：插件跳过 -> fof changed=false）。
+        if (obfTarget != null) {
+            boolean remapPath = remapPathActive();
+            NexusLogger.info("F3 GUI mixin gate: " + mixinClassName + " target="
+                    + MOJMAP_TITLESCREEN + " -> " + (remapPath
+                            ? "APPLY (V9.7 IRemapper remap path: " + MOJMAP_TITLESCREEN
+                                    + " -> " + obfTarget + ")"
+                            : "skip (obf host, IRemapper path inactive)"));
+            return remapPath;
+        }
+        boolean applies = hostResourceVisible(MOJMAP_RESOURCE);
         NexusLogger.info("F3 GUI mixin gate: " + mixinClassName + " target="
                 + MOJMAP_TITLESCREEN + " -> " + (applies ? "APPLY" : "skip"));
         return applies;
+    }
+
+    /**
+     * V9.7：IRemapper 重映射路径激活判定（remapRefMap 属性 + RemapperChain 挂载）。
+     * 与 MixinSupport.boot 的 title 分片三态决策同一前置条件（单一事实源）。
+     */
+    private static boolean remapPathActive() {
+        try {
+            return "true".equalsIgnoreCase(System.getProperty("mixin.env.remapRefMap"))
+                    && nexus.translate.NexusIRemapper.active() != null;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     @Override

@@ -602,28 +602,36 @@ def iter_java_files(root):
 # mod 类"，不是"允许生成 MC 类"）：
 #   nexus/gui/TitleScreenHook.java —— 生成 nexus/gui/NexusOnPressImpl*（跨包实现宿主
 #       签名接口，宿主字节零接触，合法）；
-#   JavaVersionTranspiler.java（实际位于 nexus/compat/）—— ClassReader 只读校验
+#   nexus/compat/JavaVersionTranspiler.java —— ClassReader 只读校验
 #       mod 类字节、无 ClassWriter（合法）。
 # 已知边界（与 code_review.sh [4/8] 内联引擎 R1∧R2∧R3 互补，不回退）：b1/b2/b3 之外
 # 的"斜杠整串字面 + 手动读宿主字节再改写"形态由内联引擎把守；本引擎保持简单判定。
 
-# 白名单条目 = (相对 src 根路径或纯文件名, 豁免理由, 是否豁免判定 A)。
+# 白名单条目 = (相对 src 根的精确路径, 豁免理由, 是否豁免判定 A)。
 # 判定 B（MC 字节重写）对全部白名单条目豁免；判定 A（生成 MC 类名）仅对
 # allow_mc_gen=True 的条目豁免（当前仅 LegacySurface——其存在意义就是生成
 # MC 名旧版桩注入隔离舱）。TitleScreenHook / JavaVersionTranspiler 的白名单
 # 理由是"生成自有新类 / 只读校验 mod 类"，不是"允许生成 MC 类"，判定 A 仍受检。
+#
+# R2-14 防过匹配（SA-2.14）：匹配只认精确相对路径，不再按纯文件名匹配——
+# 原实现 `os.path.basename(rel) == os.path.basename(pat)` 会让另一包下同名的
+# 新文件（如 nexus/evil/TitleScreenHook.java、nexus/load/JavaVersionTranspiler.java）
+# 被静默白名单放行（后者实为 F11 mod 类改写器，含 ClassWriter，与"只读校验"
+# 理由不符）。nexus/load/JavaVersionTranspiler.java 改写对象 = mod 类字节且无
+# b1/b2/b3 证据，去掉白名单后按判定 B 自身通过（R2-14 实测）；同名新文件若直读
+# MC 字节则 FAIL。负样本由 code_review.sh --selftest 样本⑤ 把守。
 ASM_GATE_WHITELIST = (
     ('nexus/gui/TitleScreenHook.java',
      '生成自有新类 nexus/gui/NexusOnPressImpl*（跨包实现宿主签名接口，宿主字节零接触）',
      False),
-    ('JavaVersionTranspiler.java',
+    ('nexus/compat/JavaVersionTranspiler.java',
      'ClassReader 只读校验 mod 类字节（无 ClassWriter，不重写任何宿主类）',
      False),
     # R2-15 复核归档扩展（SA-1.15 实现期发现，非任务规格原始两条——见
     # progress/round_1_agent_15.md REQUESTS）：生成 1.16.5 Material 旧版桩
     # （44 官方枚举常量），经 NexusClassLoader.defineGenerated 注入 mod 隔离舱，
     # 宿主 MC 字节零接触——与 code_review.sh [4/8] 内联引擎 W2-OK 复核结论一致。
-    ('LegacySurface.java',
+    ('nexus/translate/LegacySurface.java',
      '生成 net/minecraft Material 旧版桩注入 mod 隔离舱（R2-15 复核 W2-OK：宿主字节零接触）',
      True),
 )
@@ -751,8 +759,9 @@ def asm_injection_gate(root):
             n_cv += 1
         wl = None
         wl_mc_gen = False
+        # R2-14：精确路径匹配（禁止按 basename 过匹配——同名新文件不得被静默放行）
         for pat, reason, mc_gen_ok in ASM_GATE_WHITELIST:
-            if rel == pat or os.path.basename(rel) == os.path.basename(pat):
+            if rel == pat:
                 wl = reason
                 wl_mc_gen = mc_gen_ok
                 break

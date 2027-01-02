@@ -360,8 +360,40 @@ public final class NexusIRemapper implements IRemapper {
             return false;
         }
         try {
-            org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment()
-                    .getRemappers().add(r);
+            // V9.7 根修：RemapperChain 是 MixinEnvironment 实例级（每相位一份），
+            // 而配置/注入器在 DEFAULT 相位读链——只挂 getCurrentEnvironment()
+            // （boot 期 = PREINIT）会导致 DEFAULT 链为空：目标类名与注入成员名
+            // 全部不重映射（SA-2.1 自检实证：PREINIT size=1 / INIT size=0 /
+            // DEFAULT size=0）。此处对 PREINIT/INIT/DEFAULT 三相位全部挂载（幂等）。
+            int mounted = 0;
+            java.util.Set<String> seenEnv = new java.util.HashSet<>();
+            for (org.spongepowered.asm.mixin.MixinEnvironment.Phase phase
+                    : new org.spongepowered.asm.mixin.MixinEnvironment.Phase[] {
+                        org.spongepowered.asm.mixin.MixinEnvironment.Phase.PREINIT,
+                        org.spongepowered.asm.mixin.MixinEnvironment.Phase.INIT,
+                        org.spongepowered.asm.mixin.MixinEnvironment.Phase.DEFAULT }) {
+                try {
+                    org.spongepowered.asm.mixin.MixinEnvironment env =
+                            org.spongepowered.asm.mixin.MixinEnvironment.getEnvironment(phase);
+                    if (env == null) {
+                        continue;
+                    }
+                    // 相位环境可能是同一实例（按实例 identity 去重，防重复挂载）
+                    if (!seenEnv.add(Integer.toString(System.identityHashCode(env)))) {
+                        continue;
+                    }
+                    env.getRemappers().add(r);
+                    mounted++;
+                } catch (Throwable phaseFailure) {
+                    NexusLogger.warn("NexusIRemapper: mount failed for phase " + phase
+                            + ": " + phaseFailure);
+                }
+            }
+            if (mounted == 0) {
+                NexusLogger.warn("NexusIRemapper: no phase environment accepted the remapper"
+                        + " — runtime remap NOT mounted");
+                return false;
+            }
         } catch (Throwable t) {
             NexusLogger.warn("NexusIRemapper: environment mount failed: " + t);
             return false;

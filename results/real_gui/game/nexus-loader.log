@@ -1,0 +1,88 @@
+[2027-01-02 06:41:13.937Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L3)
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 命中 -> 1.21.1（net.minecraft.client.main.Main --username NexusProof --version 1.21.1 --gameDir /home/z/my-project/nexus-main/results...）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 client-1.21.1.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 57 个条目）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 命中 com.mojang.blaze3d.systems.RenderSystem 可解析（loader=AppClassLoader source=file:/home/z/my-project/nexus-main/real_client/1.21.1/client-1.21.1.jar）-> 1.16-family【家族级类特征估计，非精确版本号】
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 未命中（cwd/上级无 versions 目录或子目录名非版本形态）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 0 个 jar 无版本特征）
+[2027-01-02 06:41:13.941Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L3
+[2027-01-02 06:41:13.942Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client
+[2027-01-02 06:41:13.942Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=client evidence=forced by -Dnexus.side=client
+[2027-01-02 06:41:13.977Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 cacheHits=0 nestBridges=0/0 highestIncoming=none
+[2027-01-02 06:41:13.982Z] [WARN] [NexusLoader] F12-GLFW-DEGRADE currentWindow: host carries no GLFW; window op runs with headless semantics (loop stays alive)
+[2027-01-02 06:41:13.986Z] [INFO] [NexusLoader] [F12] GL-PROBE no display/GL context (awtHeadless=false gl11=false glfw=false window=-1) -> degraded-available result (no GL calls issued, nothing blocks)
+[2027-01-02 06:41:13.991Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
+[2027-01-02 06:41:13.994Z] [INFO] [NexusLoader] [F12] GL-PROBE degradedAvailable=true headless=true context=false softwareRenderer=false vbo=skipped version=unknown renderer=unknown vendor=unknown
+[2027-01-02 06:41:13.994Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
+[2027-01-02 06:41:13.994Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
+[2027-01-02 06:41:14.019Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 06:41:14.019Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 06:41:14.020Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 06:41:14.020Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 06:41:14.021Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: api-face
+[2027-01-02 06:41:14.021Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: configspec-configure
+[2027-01-02 06:41:14.022Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: forge-lazy-of
+[2027-01-02 06:41:14.031Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 06:41:14.032Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 06:41:14.032Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 06:41:14.044Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2027-01-02 06:41:14.071Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main/results/real_gui/game baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2027-01-02 06:41:14.085Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
+[2027-01-02 06:41:14.085Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
+[2027-01-02 06:41:14.085Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-02 06:41:14.126Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-02 06:41:14.134Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-02 06:41:14.135Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-02 06:41:14.153Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-02 06:41:14.204Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 06:41:14.239Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 06:41:14.239Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 06:41:14.277Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-02 06:41:14.278Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 06:41:14.286Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-02 06:41:14.810Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 06:41:14.810Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 06:41:14.816Z] [INFO] [NexusLoader] [NEXUS] Runtime IRemapper active: 119771 mappings (8305 classes, 111466 members), host=1.21.1
+[2027-01-02 06:41:14.908Z] [INFO] [NexusLoader] title shard registered: nexus-title-mojmap.mixins.json (V9.7 IRemapper path: targets remapped net.minecraft.client.gui.screens.TitleScreen -> fof, init -> 1.21.1; obf shard NOT registered — single-injection invariant)
+[2027-01-02 06:41:14.909Z] [INFO] [NexusLoader] presence mixins SKIPPED (obfuscated host=1.21.1 — versioned capture shard (nexus-server-obf) active)
+[2027-01-02 06:41:14.914Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=CLIENT, obfTitle=fof, obfDedicated=apn, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
+[2027-01-02 06:41:14.915Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 06:41:14.915Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 06:41:14.916Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-02 06:41:14.916Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-title-mojmap.mixins.json, nexus.mixins.json])
+[2027-01-02 06:41:14.917Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
+[2027-01-02 06:41:14.996Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.client; host-visibility-gated F3 GUI mixins)
+[2027-01-02 06:41:15.010Z] [INFO] [NexusLoader] TitleScreenConfigPlugin: versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)
+[2027-01-02 06:41:15.097Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 06:41:15.098Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 06:41:15.102Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 06:41:15.102Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 06:41:15.110Z] [INFO] [NexusLoader] F3 GUI mixin gate: nexus.mixin.client.MixinTitleScreen target=net.minecraft.client.gui.screens.TitleScreen -> APPLY (V9.7 IRemapper remap path: net.minecraft.client.gui.screens.TitleScreen -> fof)
+[2027-01-02 06:41:15.119Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[2027-01-02 06:41:15.147Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 06:41:15.222Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 06:41:15.225Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2027-01-02 06:41:15.226Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 06:41:15.230Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 06:41:15.230Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2027-01-02 06:41:15.231Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 06:41:15.231Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 06:41:15.232Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2027-01-02 06:41:15.232Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2027-01-02 06:41:15.232Z] [WARN] [NexusLoader] TranslationEngine unavailable (mappings missing for 1.21.1): cross-version rewrite DISABLED, calls fail with REAL errors
+[2027-01-02 06:41:15.241Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-02 06:41:15.242Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2027-01-02 06:41:15.275Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
+[2027-01-02 06:41:15.297Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[2027-01-02 06:41:15.304Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/results/real_gui/game/nexus-report.json
+[2027-01-02 06:41:21.289Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 06:41:21.303Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
+[2027-01-02 06:41:21.304Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.client.MixinTitleScreen -> fof
+[2027-01-02 06:41:21.305Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
+[2027-01-02 06:41:21.306Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.client.MixinTitleScreen -> fof
+[2027-01-02 06:41:21.321Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to fof
+[2027-01-02 06:41:21.321Z] [INFO] [NexusLoader] Mixin transform fof: 12492B -> 13070B (changed=true)
+[2027-01-02 06:41:27.226Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.
+[2027-01-02 06:41:27.229Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.

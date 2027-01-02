@@ -35,7 +35,11 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$WORK" ] || { echo "FATAL: --work required" >&2; exit 64; }
+# V9.7 R2-1：绝对化——后续 cd "$GAME_DIR" 后相对 --gameDir/--work 会解析到嵌套路径，
+# 预置 options.txt（onboardAccessibility:false）与 crash-reports 断言全部错位
+# （SA-2.15 实证：真实游戏目录变成 <work>/game/<work>/game/）。
 mkdir -p "$WORK"
+WORK="$(cd "$WORK" && pwd)"
 OUT="$WORK/real_client_gui.out"
 SHOT="$WORK/real_client_screenshot.png"
 JSON="$WORK/real_client_gui.json"
@@ -147,9 +151,9 @@ fi
 CRASH_DIR="$GAME_DIR/crash-reports"
 CRASH_REPORTS=0
 [ -d "$CRASH_DIR" ] && [ -n "$(ls -A "$CRASH_DIR" 2>/dev/null)" ] && CRASH_REPORTS=1
-FATALS="$(grep -c -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null || echo 0)"
-MIXIN_APPLIED="$(grep -c "Mixin applied to fof" "$OUT" 2>/dev/null || echo 0)"
-TARGET_MISSING="$(grep -c "was not found" "$OUT" 2>/dev/null || echo 0)"
+FATALS="$(grep -c -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null || true)"
+MIXIN_APPLIED="$(grep -c "Mixin applied to fof" "$OUT" 2>/dev/null || true)"
+TARGET_MISSING="$(grep -c "was not found" "$OUT" 2>/dev/null || true)"
 
 kill "$CLIENT_PID" 2>/dev/null
 sleep 2
@@ -167,6 +171,7 @@ printf '{"verdict":"%s","proof":%s,"screenshot":%s,"shotBytes":%s,"crashReports"
 [ "$CRASH_REPORTS" = "0" ] || fail "crash-reports/ non-empty"
 [ "$FATALS" = "0" ] || fail "VerifyError/APPLICATION_ERROR markers present"
 [ "$TARGET_MISSING" = "0" ] || fail "@Mixin target ... was not found (runtime remap broken)"
+MIXIN_APPLIED="${MIXIN_APPLIED:-0}"
 [ "$MIXIN_APPLIED" -ge 1 ] || fail "Mixin applied to fof evidence missing"
 
 sed -i 's/"verdict":"PENDING"/"verdict":"PASS"/' "$JSON"

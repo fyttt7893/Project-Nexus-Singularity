@@ -5,7 +5,8 @@
 #   1. fetch_round_v8.py：64 严格配额槽位（缓存 SHA1 复核）+ 7 场景 fixture
 #   2. 宿主池 [1.16.5, 1.18.2, 1.20.4, 1.21.1, 24w06a] 轮转（16 轮全覆盖 5 宿主）
 #   3. 真实启动 JVM：java -javaagent:nexus-loader.jar -jar server.jar nogui
-#   4. 等待 Done + NEXUS-ROUND-SUMMARY（64 组件探测完成）
+#   4. 等待 Done + NEXUS-ROUND-SUMMARY（64 组件探测完成；while+sleep 轮询，
+#      crash 标记 VerifyError/APPLICATION_ERROR/主线程异常命中即该轮 FAILED）
 #   5. 【F8 网络验证】服务端存活期：
 #      a. HeadlessClient --status（真实 MC 协议 handshake+status+ping+login 探测）
 #      b. HeadlessClient --nexus（Nexus 通道握手 + 注册表同步帧交换）
@@ -13,6 +14,9 @@
 #   6. RCON 真实功能验收（list / nexus-verify / nexus diag 菜单命令 / 各 mod 命令分发）
 #   7. 【F7 双端验证】ClientHarness（-Dnexus.side=client + 真实 client.jar 类路径）
 #      对 fixture-sideclient + 真实 QSL jar 执行 client 入口选择
+#   7.5 【V9.7 真实客户端 GUI】每轮一次（非每宿主）：real_client_gui_test.sh
+#      （真实 Mojang 客户端 + javaagent，TitleScreen 注入 + Xvfb 截图双证据；
+#      资产缺失 → SKIP(assets)；rc!=0 → 记 FAILED 继续不中断整轮）
 #   8. 归档 results/round_N/{latest.log, nexus-loader.log, nexus-report.json, manifest,
 #      rcon.log, net/, client/, verify.txt, summary.txt}
 set -uo pipefail
@@ -169,6 +173,74 @@ crash_reports_nonempty() {  # crash_reports_nonempty <dir> → 非空输出文�
   return 1
 }
 
+# ---------------- V9.7 红线 3（SA-2.4）：服务端等待循环崩溃标记轮询 ----------------
+# 命中即 FATAL + 该轮 FAILED（记 results/failures.txt → 末尾非零退出），继续下一轮
+# 不中断主控（与 neg_trip 的脚本级 exit 1 区分：崩溃发生在服务端启动/探测期，
+# 止损该轮即可，剩余轮次仍有验收价值）。
+# 崩溃面 = 宿主 JVM 级特征：VerifyError / APPLICATION_ERROR / 主线程未捕获异常。
+# per-mod 诊断行（NexusLogger 双写 run.out + nexus-loader.log 的
+# "NEXUS-MOD … :: java.lang.VerifyError: …" / CastShim 降级告警等）属 verify_round
+# 计数面，不是宿主崩溃——一律带 "[NexusLoader]" 标签，过滤后仍命中才算崩溃
+# （与下方轮末负面门禁"服务端诊断串不在门禁 grep 面"的既有边界一致）。
+LIT_CRASH_MAIN_THREAD='Exception in thread "main"' # real_client_gui_test.sh:120 同款崩溃标记（gate_literals.sh 非本代理名下，暂内联）
+SERVER_CRASH_MARKERS=("${NEGATIVE_MARKERS[@]}" "$LIT_CRASH_MAIN_THREAD")
+server_crash_marker() {  # → stdout 命中行（空=无宿主级崩溃）；rc 0=命中 / 1=无
+  local __m __args=() __line
+  for __m in "${SERVER_CRASH_MARKERS[@]}"; do __args+=(-e "$__m"); done
+  __line="$(grep -hF "${__args[@]}" "logs/round_${RND:-X}_run.out" nexus-loader.log 2>/dev/null \
+      | grep -vF -e '[NexusLoader]' -e "$LIT_NEXUS_MOD" | head -1)"
+  if [ -n "$__line" ]; then echo "$__line"; return 0; fi
+  return 1
+}
+server_crash_fail() {  # server_crash_fail "<阶段>" "<命中行>"：该轮记 FAILED（轮级+全局）
+  local __stage="$1" __hit="$2"
+  echo "FATAL: server crash marker during ${__stage}: ${__hit}" | tee -a results/master_v8.log
+  echo "${RND:--} server-crash-marker[${__stage}] host=${HOST:--} line=${__hit:0:200}" >> results/failures.txt
+  if [ -n "${RDIR:-}" ]; then
+    mkdir -p "$RDIR"
+    { echo "${RND:--} SERVER-CRASH-MARKER stage=${__stage} host=${HOST:--}"
+      echo "marker: $__hit"
+      echo "hint: 完整栈见 run.out / nexus-loader.log（per-mod 诊断行已排除，此为宿主级崩溃）"
+    } > "$RDIR/failures.txt" 2>/dev/null || true
+    cp "logs/round_${RND:-X}_run.out" "$RDIR/run.out" 2>/dev/null || true
+    cp nexus-loader.log "$RDIR/nexus-loader.log" 2>/dev/null || true
+    cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || true
+  fi
+}
+
+# ---------------- V9.7 真实客户端 GUI 验证（SA-2.4：每轮一次，非每宿主） ----------------
+# 真实 Mojang 客户端（piston-meta client.jar + libraries + assets）经 -javaagent 挂
+# NexusLoader → TitleScreen(fof).init() 注入 + Xvfb 帧缓冲截图双重证据
+# （scripts/real_client_gui_test.sh）。仅当 real_client/<ver>/classpath.txt 就位时执行，
+# 否则打印 SKIP(assets)（不记失败）。rc!=0 → 记 FAILED 并继续（不中断整轮；崩溃/截图
+# 判定由该脚本自带断言负责，此处不 neg_trip——真实 GUI 失败不该终止剩余轮次）。
+# 每轮调用点：轮末归档前（正常路径）。早停轮（fetch 失败 / no-done / BASE-VERSION
+# 不符 / HARNESS-WIPEOUT）该轮已 FAILED，跳过以省 ~10min/轮 算力（同 WIPEOUT 跳过
+# F8/RCON/双端的既有纪律）。
+REAL_GUI_VERSION="${REAL_GUI_VERSION:-1.21.1}"
+REAL_GUI_TIMEOUT="${REAL_GUI_TIMEOUT:-600}"
+real_client_gui_slot() {  # 每轮结束前调用一次；恒 return 0（失败走 failures.txt）
+  local __cp="$ROOT/real_client/$REAL_GUI_VERSION/classpath.txt"
+  local __work="results/master_v8/real_gui_r${ROUND:-X}"
+  local __rc=0
+  if [ ! -f "$__cp" ]; then
+    echo "REAL-CLIENT-GUI: SKIP(assets) (missing $__cp)" | tee -a results/master_v8.log
+    return 0
+  fi
+  mkdir -p results/master_v8
+  rm -rf "$__work"  # 清陈旧 crash-reports（残留会污染下一轮 crash-reports 断言）
+  echo "-- [7.7/8] V9.7 真实客户端 GUI 验证（version=$REAL_GUI_VERSION timeout=${REAL_GUI_TIMEOUT}s，每轮一次）" | tee -a results/master_v8.log
+  bash scripts/real_client_gui_test.sh --version "$REAL_GUI_VERSION" --work "$__work" \
+      --timeout "$REAL_GUI_TIMEOUT" >> results/master_v8.log 2>&1 || __rc=$?
+  if [ "$__rc" -ne 0 ]; then
+    echo "   FAIL REAL-CLIENT-GUI: rc=$__rc (evidence: $__work)" | tee -a results/master_v8.log
+    echo "${RND:--} real-client-gui-failed rc=$__rc host=${HOST:--}" >> results/failures.txt
+  else
+    echo "   REAL-CLIENT-GUI: PASS (evidence: $__work)" | tee -a results/master_v8.log
+  fi
+  return 0
+}
+
 
 echo "-- [0.6/8] v8 阻塞式验收门禁（F7 侧别 + F10 伪装网关 + F11 转译 + F12 桥）"
 if bash scripts/acceptance_v8.sh 1.21.1 >> results/master_v8.log 2>&1; then
@@ -257,11 +329,24 @@ EOF
 
   echo "-- [5/8] 等待 Done（最长 600s）+ 探测完成（最长 900s）"
   DONE=0
-  for i in $(seq 1 300); do
+  CRASH_HIT=""
+  i=0
+  # V9.7 红线 3：while+sleep 轮询（Done / crash 标记 / 进程存活三面，2s 一拍，上限 300 拍）
+  while [ "$i" -lt 300 ]; do
     if grep -qF "$LIT_SERVER_DONE" logs/round_${RND}_run.out logs/latest.log 2>/dev/null; then DONE=1; break; fi
+    CRASH_HIT="$(server_crash_marker)" || true
+    if [ -n "$CRASH_HIT" ]; then break; fi
     if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
     sleep 2
+    i=$((i + 1))
   done
+  # V9.7 红线 3：crash 标记命中 → FATAL + 该轮 FAILED，继续下一轮（末尾汇总非零退出）
+  if [ -n "$CRASH_HIT" ]; then
+    server_crash_fail "Done wait" "$CRASH_HIT"
+    tail -30 logs/round_${RND}_run.out | tee -a results/master_v8.log
+    pkill -9 -f "server.jar" 2>/dev/null || true
+    continue
+  fi
   if [ "$DONE" != "1" ]; then
     echo "FATAL: server did not reach Done in 600s" | tee -a results/master_v8.log
     tail -30 logs/round_${RND}_run.out | tee -a results/master_v8.log
@@ -340,8 +425,13 @@ EOF
   SUMMARY=0
   WIPEOUT=0
   PREMAIN_HIT=0
-  for j in $(seq 1 450); do
+  CRASH_HIT=""
+  j=0
+  # V9.7 红线 3：while+sleep 轮询（SUMMARY / crash 标记 / 自毁采样 / 进程存活四面，2s 一拍，上限 450 拍）
+  while [ "$j" -lt 450 ]; do
     if grep -qF "$LIT_ROUND_SUMMARY" nexus-loader.log 2>/dev/null; then SUMMARY=1; break; fi
+    CRASH_HIT="$(server_crash_marker)" || true
+    if [ -n "$CRASH_HIT" ]; then break; fi
     # 自毁判定采样：前 3 拍逐拍（premain 栈 JVM 启动即已落 run.out）+ 之后每 15 拍（~30s）
     if [ $(( j % 15 )) -eq 0 ] || [ "$j" -le 3 ]; then
       NEXUSMOD_LINES=$(grep -hcF "$LIT_NEXUS_MOD" nexus-loader.log logs/round_${RND}_run.out 2>/dev/null | awk '{s+=$1} END {print s+0}')
@@ -352,8 +442,17 @@ EOF
     fi
     if ! kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null; then break; fi
     sleep 2
+    j=$((j + 1))
   done
   echo "   probes summary: $SUMMARY (waited ~$((j*2))s)"
+
+  # V9.7 红线 3：探测期 crash 标记命中 → FATAL + 该轮 FAILED，继续下一轮
+  # （优先于 WIPEOUT 判定：宿主级崩溃证据比"探测链未启动"更具体）
+  if [ -n "$CRASH_HIT" ]; then
+    server_crash_fail "probes wait" "$CRASH_HIT"
+    pkill -9 -f "server.jar" 2>/dev/null || true
+    continue
+  fi
 
   # HARNESS-WIPEOUT 失败处理：F8/RCON/双端段在自灭下无意义 → 跳过（continue），
   # 证据归档 + 双层 failures.txt（轮级含根因摘要行 + 全局计数行供末尾退出码判定）。
@@ -407,6 +506,18 @@ except Exception:
   [ "$HOST_PROTO" = "753" ] && GW_CLIENT_PROTO=758
   ( exec "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --gateway-run 25564 25565 "$GW_CLIENT_PROTO" "$HOST_PROTO" > "$RDIR/net/gateway-process.log" 2>&1 & echo $! > "$RDIR/net/gateway.pid" )
+  # V9.7 红线 3：网关就绪改 while+sleep 轮询到 GATEWAY_RUNNING 完成标记（原裸 sleep 3：
+  # 网关绑定慢于 3s 时 status-via-gateway 证据缺失 → 假 FAILED）；上限 30s + 3s 稳态窗口。
+  # 完成标记字面量锚点 HeadlessClient.java:253（gate_literals.sh 非本代理名下，暂内联）。
+  GW_READY=0
+  GW_TICK=0
+  while [ "$GW_TICK" -lt 30 ]; do
+    if grep -qF "GATEWAY_RUNNING" "$RDIR/net/gateway-process.log" 2>/dev/null; then GW_READY=1; break; fi
+    kill -0 "$(cat "$RDIR/net/gateway.pid" 2>/dev/null)" 2>/dev/null || break
+    sleep 1
+    GW_TICK=$((GW_TICK + 1))
+  done
+  echo "   gateway ready=$GW_READY (waited ${GW_TICK}s for GATEWAY_RUNNING)"
   sleep 3
   "$JAVABIN" -cp "dist/nexus-loader.jar:dist/lib/*" nexus.net.HeadlessClient \
       --status 127.0.0.1 25564 "$GW_CLIENT_PROTO" > "$RDIR/net/status-via-gateway.log" 2>&1 || true
@@ -460,9 +571,18 @@ except Exception:
 
   echo "-- [8/8] 优雅停止 + F7 双端 harness + 归档"
   pkill -f "server.jar" 2>/dev/null || true
-  for i in $(seq 1 30); do
+  i=0
+  # V9.7 红线 3：while+sleep 轮询等待优雅退出（2s 一拍，上限 30 拍=60s）+ 崩溃标记监测
+  while [ "$i" -lt 30 ]; do
     kill -0 "$(cat server/.pid 2>/dev/null)" 2>/dev/null || break
+    CRASH_HIT="$(server_crash_marker)" || true
+    if [ -n "$CRASH_HIT" ]; then
+      # 停止期崩溃：记 FAILED 后照常归档（证据保留），不中断本轮收尾
+      server_crash_fail "graceful stop" "$CRASH_HIT"
+      break
+    fi
     sleep 2
+    i=$((i + 1))
   done
   pkill -9 -f "server.jar" 2>/dev/null || true
 
@@ -497,6 +617,10 @@ except Exception:
   # V9.6 红线 3：客户端实例 crash-reports 非空即 FAILED（立即 exit 1）
   CRN=$(crash_reports_nonempty "$RDIR/client/crash-reports" 2>/dev/null) \
       && neg_trip "round $RND client slots: crash-reports non-empty ($CRN files)" || true
+
+  # V9.7（SA-2.4）：真实客户端 GUI 验证——每轮一次（非每宿主），轮末归档前执行；
+  # classpath.txt 缺失 → SKIP(assets)；rc!=0 → 记 FAILED 并继续（不中断整轮）。
+  real_client_gui_slot
 
   cp server/logs/latest.log "$RDIR/latest.log" 2>/dev/null || cp logs/round_${RND}_run.out "$RDIR/latest.log"
   cp logs/round_${RND}_run.out "$RDIR/run.out" 2>/dev/null || true

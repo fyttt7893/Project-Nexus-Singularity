@@ -10,7 +10,7 @@
 
 ---
 
-## v9.7（2027-01-02，真实客户端 GUI 证明链 · 当前，Round 1 进行中）
+## v9.7（2027-01-02，真实客户端 GUI 证明链 · 当前，Round 1 完成 / Round 2 进行中）
 
 - **动机（关闭 v9.6 GUI 证据边界）**：v9.6 双端 GUI 段的被测对象是 ClientHarness
   桩 TitleScreen（mojmap 宿主 1.21.1），四个 obf 宿主无头跑并如实记
@@ -44,14 +44,27 @@
   挂载点 `src/nexus/mixin/MixinSupport.java`：`MixinBootstrap.init()` 后、任何
   `addConfig` 前，仅混淆宿主 `NexusIRemapper.activate(host.version)`（日志
   `[NEXUS] Runtime IRemapper active: N mappings, host=<版本>`）；数据源
-  `resources/nexus/obf/runtime_mappings.tiny`（203 条，`# version` 行消歧五宿主
+  `resources/nexus/obf/runtime_mappings.tiny`（Round 1 SA-1.1 由 203 条摘要扩为
+  Mojang 官方 1.21.1 client ProGuard 映射全量 **119,771 条**——1.21.1 块 119,607 条
+  由 `tools/gen_runtime_mappings.py` 幂等生成，`# version` 行消歧五宿主
   TitleScreen obf 名 doy/eeb/fdg/fof/fhk）或 `-Dmixin.env.refMapRemappingFile`。
-  **如实注记**：树内 title-obf 分片五个版本化 mixin 为硬 obf 目标
-  （`@Mixin(targets = "fof", remap = false)`，`src/nexus/mixin/client/titlescreen/`），
+  真实客户端日志实测 `Runtime IRemapper active: 119771 mappings (8305 classes,
+  111466 members), host=1.21.1`。
+  **如实注记（Round 1 入档时点）**：当时树内 title-obf 分片五个版本化 mixin 为硬 obf
+  目标（`@Mixin(targets = "fof", remap = false)`，`src/nexus/mixin/client/titlescreen/`），
   配置无 `refmap` 键——无 refmap JSON 时 Mixin 回落默认 mapper、链路不参与目标名
-  解析；现网混淆宿主证据来自硬 obf 目标 + IRemapper 自检（`fof ↔ TitleScreen`
+  解析；当时混淆宿主证据来自硬 obf 目标 + IRemapper 自检（`fof ↔ TitleScreen`
   往返）+ `openAliasResource` 别名兜底（`TitleScreen.class → fof.class`）。
-  refmap JSON 接入与否由主代理裁定（REQUEST，见进度档）。
+  **Round 1 集成后主代理实测期已接入 refmap 通道**：
+  `resources/nexus-title-mojmap.refmap.json`（`{"mappings": {}}`——空表但为非默认
+  mapper，足以触发 `RemappingReferenceMapper.of` 包装）+ `nexus-title-mojmap.mixins.json`
+  增 `"refmap"` 键；`src/nexus/mixin/MixinSupport.java` title 分片改为三态决策
+  （混淆宿主 + IRemapper 已挂载 + refmap 资源在位 → 仅注册 mojmap 分片，obf 分片
+  不注册，单注入不变量；重映射前置缺失 → obf 分片兜底；mojmap 桩宿主 → mojmap
+  分片）；`src/nexus/mixin/client/MixinTitleScreen.java` 改为
+  `@Mixin(targets = "net.minecraft.client.gui.screens.TitleScreen", remap = true)`。
+  真实客户端日志实证 `Remapping refMap nexus-title-mojmap.refmap.json using remapper
+  chain` → `Mixin applied to fof`（见下"真实客户端实测进展"段）。
 - **红线断言清单（零容忍，`scripts/real_client_gui_test.sh` 六条缺一即 FAILED）**：
   ① `[NEXUS-GUI-PROOF]` 特征日志必须出现；② 真实截图存在且 **> 50000 字节**；
   ③ `crash-reports/` 必须为空；④ `VerifyError|APPLICATION_ERROR` 命中 = 0；
@@ -63,17 +76,96 @@
 - **版本化 mixin 处理器旁证**：`MixinTitleScreen_V1_21_1` 等 init TAIL 新增
   `[NEXUS-TITLE-MIXIN] <mixin 类名> init TAIL reached` 行，确认注入确实执行在混淆
   宿主 fof 上（非仅凭配置推断）。
-- **状态（设计入档，未真跑存证）**：三件套入树；`real_client/1.21.1/` 已有
-  client jar + libraries + natives，`classpath.txt`/`launch.properties` 待
-  fetch 脚本生成；入档时树内**无** `real_client_gui.json` / 截图产物，**不宣称
-  PASS**。设计缺口如实记：脚本复用既有可用 `DISPLAY` 时置空帧缓冲目录 → 截图
-  分支跳过 → 必 FAILED（无头环境不受影响，修法 = 改走 xwd/`tools/ScreenCapture.java`
-  兜底）。文档指标按 v9.7 Round 1 在途复算回填（`tools/verify_docs.py`，终值见
-  `DOCUMENTATION.md` 终态指标节）：并行子代理落码致门禁 1/3 在途红项——
-  LITERAL_BODY 2 处 `src/nexus/render/opengl/OpenGLRendererBridge.java` /
+- **状态（Round 1 入档时点，设计入档、未真跑存证）**：三件套入树；
+  `real_client/1.21.1/` 已有 client jar + libraries + natives，`classpath.txt`/
+  `launch.properties` 待 fetch 脚本生成；当时树内**无** `real_client_gui.json` /
+  截图产物，**不宣称 PASS**。设计缺口如实记：脚本复用既有可用 `DISPLAY` 时置空
+  帧缓冲目录 → 截图分支跳过 → 必 FAILED（无头环境不受影响，修法 = 改走
+  xwd/`tools/ScreenCapture.java` 兜底）。文档指标按 v9.7 Round 1 在途复算回填
+  （`tools/verify_docs.py`，终值见 `DOCUMENTATION.md` 终态指标节）：并行子代理
+  落码致门禁 1/3 在途红项——LITERAL_BODY 2 处
+  `src/nexus/render/opengl/OpenGLRendererBridge.java` /
   `src/nexus/translate/nsme/NsmeBridgeRegistry.java`、EMPTY_CTOR 1 处
-  `src/org/bukkit/Registry.java`（文档只回填复算值不改代码，
-  集成期由主代理重算）。本段由 SA-1.16 入档。
+  `src/org/bukkit/Registry.java`（Round 2 复算时六类已归零，见下）。本段由
+  SA-1.16 入档；真跑进展见下"真实客户端实测进展"段。
+- **Round 1 完成（16/16 子代理，SA-1.1..SA-1.16，进度档 `progress/round_1_agent_*.md`）**：
+  SA-1.1 `NexusIRemapper` 内置 tiny 映射表 203 → 119,771 条（`tools/gen_runtime_mappings.py`
+  解析 Mojang 官方 1.21.1 client ProGuard 映射，幂等；全表 load 0.8–1.2s，selfTest PASS）；
+  SA-1.2 五个版本化 TitleScreen mixin（`MixinTitleScreen_V1_16_5/V1_18_2/V1_20_4/V1_21_1/V24W06A`）
+  init TAIL 新增 `[NEXUS-TITLE-MIXIN] <类名> init TAIL reached` 运行时证据行；
+  SA-1.3 安装器 version.json 依赖净化（sidecar `mirrors` 去 maven central/fabricmc 残留，
+  仅 Nexus 自托管仓库 + `selfContained: true`；`scripts/test_installer.sh` 21/21）；
+  SA-1.4 `scripts/dual_end_test_runner.sh` GUI 段接入真实客户端截图验证（消费
+  `real_client_gui_test.sh` CLI 契约，`scripts/dual_end_judge.py` 454 → 574 行）；
+  SA-1.5 NSME Top-5 攻坚——新增 `src/nexus/translate/nsme/NsmeTopPatternResolver.java`
+  （owner/desc/name 三段归一 + API 面 ASM 只读成员表 + 反射深查）并接线
+  `NsmeBridgeSrgMember` / `NsmeBridgeFabricMember` / `NsmeBridgeRegistry` / `NsmeBridgeConsumption`；
+  SA-1.6 `src/nexus/translate/ForgeSrgRemapper.java` 链式 remap 补全（SRG → mojmap 后
+  再接 NexusIRemapper 链尾 → obf；1224 → 1600 行）；
+  SA-1.7 Bukkit 深层 API 行为级补全 29 文件（`src/org/bukkit/Registry.java` class → 接口 +
+  真实常量池、AttributeInstance/PotionEffectType/Player adventure 面/World 等；
+  自检 70 断言）；
+  SA-1.8 `src/nexus/load/JarJarExtractor.java` 递归提取加固（metadata.json 缺失兜底、
+  声明项校验、JDK-only `JsonCursor`；22+ 断言）；
+  SA-1.9 `src/nexus/load/DropInSandbox.java` 沙箱语义加固（子优先 URL 序
+  `sandboxUrls`/`auditUrlOrder`、`isParentDelegated` 白名单父委派谓词、SANDBOXED
+  证据字段、卸载清理；20+ 断言）；
+  SA-1.10 `src/nexus/mixin/MixinConflictGuard.java` / `MixinConflictHandler.java`
+  内核分片白名单早退 + 毒化条目自愈 + 决策文件损坏安全回退（selfTest 48 → 60 断言）；
+  SA-1.11 `src/nexus/load/EcosystemDetector.java` 遗留生态检测加固（FishModMod
+  三信号 / mcmod.info / CURSED_FABRIC 特征 / `[ECOSYS]` 日志；24 件合成 jar 探针）；
+  SA-1.12 `src/nexus/load/JavaVersionTranspiler.java` record/sealed 真实降级
+  （ASM Tree 改写 + `RecordBridge`、CRC32 LRU 缓存、net/minecraft 红线直通；
+  datafixerupper/authlib 真实 jar 实测）；
+  SA-1.13 `src/nexus/render/opengl/OpenGLRendererBridge.java` 无头/软件渲染加固
+  （`probeCapabilities` 无上下文不触 GL、llvmpipe 识别、探测缓存、JNI 触点 try-catch）；
+  SA-1.14 `scripts/modpack_test_runner.sh` v9.9 → v10.0（per-round 结构化 JSON、
+  `MODPACK-SUMMARY` 行、FAILED 非零退出、后台轮询锁死修复、仓库级 flock）；
+  SA-1.15 审查门禁 7/7 → 8/8（`scripts/code_review.sh`：[4/8] 双引擎 ASM 手写注入检测
+  `tools/ast_analyzer.py --asm-injection-gate`，新增 [8/8] GUI 证据链静态检查 G1–G3）；
+  SA-1.16 文档同步（`docs/real_client_gui_proof.md` 设计入档 + 三文档指标回填，
+  verify_docs missing=0）。
+- **真实客户端实测进展（Round 2，SA-2.15 入档；详录 `docs/real_client_gui_proof.md` §8）**：
+  ① **环境**：真实 Mojang 1.21.1 客户端（`real_client/1.21.1/client-1.21.1.jar` +
+  55 个库 + natives，`classpath.txt`/`launch.properties` 已由 fetch 脚本生成，assets
+  索引 17 全量）经 `-javaagent:dist/nexus-loader.jar` 启动；JDK 21.0.13.1
+  （`/home/z/my-project/tools/jdk21`）；`Xvfb :97 -screen 0 1024x768x24 -fbdir`；
+  Mesa gallium 25.0.7 软件光栅（`swrast_dri.so` llvmpipe，沙箱无 GPU）。② **首次
+  渲染证据**：客户端进程存活并真实建窗渲染，`tools/xwd2png.py` 转出 1024×768 PNG
+  **215,721 字节**、nonblank=**0.887**（本档以同一算法复算一致）——画面为**首次启动
+  无障碍引导界面**（"Welcome to Minecraft!"），非标题界面，日志无 `[NEXUS-GUI-PROOF]`。
+  ③ **缺陷 1（引导界面阻塞 TitleScreen）**：客户端停在引导界面，`TitleScreen.init()`
+  永不执行 → 修复：`scripts/real_client_gui_test.sh` [3] 段预置
+  `<work>/game/options.txt` `onboardAccessibility:false`——**但该修复被脚本路径缺陷
+  击穿**（见 ⑤）。④ **缺陷 2
+  （`TitleScreenConfigPlugin` 可见性门控 skip 重映射路径）**：`shouldApplyMixin` 旧逻辑
+  在混淆宿主上 `obfTarget != null` 即对 mojmap `MixinTitleScreen` 返回 skip——即便
+  IRemapper 已把目标重映射为 fof，插件跳过导致 fof `changed=false`、菜单缺失 →
+  修复：新增 `remapPathActive()`（`mixin.env.remapRefMap=true` 且
+  `NexusIRemapper.active() != null`，与 `MixinSupport.boot` 三态决策同一前置）为真即
+  APPLY，日志 `F3 GUI mixin gate: ... -> APPLY (V9.7 IRemapper remap path:
+  net.minecraft.client.gui.screens.TitleScreen -> fof)`。⑤ **修复后复跑实测**
+  （2027-01-02 05:50Z 起跑，`--work results/real_gui --timeout 600`，日志
+  `results/real_gui/real_client_gui.out`）：`title shard registered:
+  nexus-title-mojmap.mixins.json (V9.7 IRemapper path ...)` → `Remapping refMap
+  nexus-title-mojmap.refmap.json using remapper chain` → `F3 GUI mixin gate ... APPLY` →
+  `Runtime IRemapper alias: net/minecraft/client/gui/screens/TitleScreen.class -> fof.class`
+  → **`Mixin applied to fof`** / `Mixin transform fof: 12492B -> 13055B (changed=true)`
+  （红线 ⑥ 满足，缺陷 2 修复生效）。**终态（06:00:52Z）：`REAL-CLIENT-GUI: FAIL
+  (no [NEXUS-GUI-PROOF] in real client log)`**，`results/real_gui/real_client_gui.json` =
+  `{"verdict":"FAILED","reason":"no [NEXUS-GUI-PROOF] in real client log"}`；
+  `real_client_screenshot.png` 215,721 B / nonblank 0.887——**MD5 与首跑引导界面截图
+  完全相同**（`0c0613ad…`），VLM 判读仍为无障碍引导界面（"Welcome to Minecraft!"，
+  按钮 Narrator: OFF / Accessibility Settings... / Language... / Continue）；红线
+  ③④⑤ 满足（无 crash-reports、0 致命标记、0 目标缺失），① 未满足。
+  **根因（树内实证）**：脚本先 `cd "$GAME_DIR"` 再以相对路径 `--gameDir
+  results/real_gui/game` 启动 → 客户端实际游戏目录为
+  `results/real_gui/game/results/real_gui/game/`（`nexus-report.json`/`logs/`/`saves/`
+  均落于此），该目录**无 options.txt** → 预置的 `onboardAccessibility:false` 从未被
+  读取 → 引导界面照常出现 → `TitleScreen.init()` 仍不执行。修法 = 脚本对 `--work`
+  取 `realpath`（REQUEST，`scripts/real_client_gui_test.sh` 非本代理文件）。
+  如实附注：Mixin DEBUG 行 `Class version 65 required is higher than ...
+  (JAVA_17 supports class version 61)`（compatLevel 提示，未阻断注入）。
 
 ## v9.6（2027-01-01，Mixin 配置分片 + 运行时重映射 · Round 1/2/3/4/5/6/7/8 完成，Round 9 进行中）
 

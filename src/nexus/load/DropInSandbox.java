@@ -69,6 +69,14 @@ import nexus.mixin.MixinSupport;
  *       非该类型舱按 URLClassLoader/AutoCloseable/反射兜底，全程永不抛出。</li>
  * </ol>
  *
+ * <p><b>SA-2.8 装载路径接线</b>（本版落地，上述策略由 {@link NexusClassLoader} 真实调用）：
+ * ① dropInSandbox 构造器 URL 序改由 {@link #sandboxUrls} 构造；② P1/P2 全部舱内
+ * define 经 {@link #gateBayDefine} 唯一闸门（P1/P2 前置谓词同步升级
+ * {@link #isParentDelegated}，白名单默认空集 -> 与 isVanillaSlot 判定逐字等价；
+ * P3 findClass / P4 defineGenerated 刻意保持 isVanillaSlot，裸定义与引擎垫片面恒封死）；
+ * ③ {@link NexusClassLoader#unload()} 对 dropin 舱先经 {@link #releaseBayState}
+ * 清算证据台账，再走既有反注册 + close 卸载序。</p>
+ *
  * <h2>架构摘要（守卫语义基准）</h2>
  *
  * <h3>类定义路径（NexusClassLoader 内全部 defineClass 调用点）</h3>
@@ -911,21 +919,10 @@ public final class DropInSandbox {
      */
     public static void unloadBay(ClassLoader bay, String bayName) {
         String name = bayName != null ? bayName : String.valueOf(bay);
-        // 1) 证据清算（先于关舱：卸载后 jar 条目不可读，证据必须先落袋）
-        try {
-            EvidenceLedger ledger = bayName == null ? null : BAY_EVIDENCE.remove(bayName);
-            if (ledger != null) {
-                SandboxEvidence head = ledger.first();
-                NexusLogger.result("[DROPIN] UNLOAD: 舱 " + name + " 证据清算 "
-                        + ledger.size() + " 条（首例 " + head + "）");
-                ledger.clear();
-            } else {
-                NexusLogger.info("[DROPIN] UNLOAD: 舱 " + name + " 无证据台账（零替换类证据）");
-            }
-        } catch (Throwable ledgerFailure) {
-            NexusLogger.warn("[DROPIN] UNLOAD: 证据清算异常（继续卸载序）: "
-                    + ledgerFailure);
-        }
+        // 1) 舱状态清算（证据台账 + Mixin 留痕；先于关舱——关舱后 jar 条目不可读，
+        //    证据必须先落袋）。SA-2.8：抽为 releaseBayState 供 NexusClassLoader.unload()
+        //    直接复用（该路径 unloadBay 会回调 unload()，故必须走不递归子集）。
+        releaseBayState(bayName);
         // 2) 类加载器卸载序（复用 NexusClassLoader.unload，语义不漂移）
         try {
             if (bay instanceof NexusClassLoader) {
@@ -952,7 +949,46 @@ public final class DropInSandbox {
             NexusLogger.warn("[DROPIN] UNLOAD: 舱 " + name + " 卸载异常（已留痕，不外抛）: "
                     + unloadFailure);
         }
-        // 3) Mixin 跳过留痕按舱清理（bayName| 前缀键）
+        // 3) Mixin 跳过留痕清理已并入 releaseBayState（SA-2.8，随 1) 一并执行）
+    }
+
+    /**
+     * SA-2.8 兼容缝（unloadBay 的舱状态清算子集，永不抛出）：
+     * <ol>
+     *   <li>证据台账清算——移除舱台账并落 [DROPIN] UNLOAD 汇总（先于关舱，
+     *       关舱后 jar 条目不可读）；</li>
+     *   <li>Mixin 跳过留痕按舱清理（bayName| 前缀键），防跨轮日志静默。</li>
+     * </ol>
+     *
+     * <p>存在理由：{@link #unloadBay} 对 NexusClassLoader 舱会回调其
+     * {@link NexusClassLoader#unload()}；而 SA-2.8 起 {@code NexusClassLoader.unload()}
+     * 对 dropin 舱也要执行 unloadBay 语义（SA-1.9 REQUESTS #3）——若反向直接调用
+     * unloadBay 将无限互相递归，故抽出这个<b>不含加载器卸载动作</b>的子集供
+     * {@code NexusClassLoader.unload()} 复用（反注册与 close() 由该 unload() 自身
+     * 的既有卸载序承担）。外部调用方仍应使用 {@link #unloadBay}（完整语义）。</p>
+     *
+     * @param bayName 舱名（证据台账分区键；null 按 anonymous 分区——与
+     *                {@link #ledgerFor} 的匿名键一致）
+     */
+    public static void releaseBayState(String bayName) {
+        // 1) 证据台账清算
+        try {
+            EvidenceLedger ledger = bayName == null ? null : BAY_EVIDENCE.remove(bayName);
+            if (ledger != null) {
+                SandboxEvidence head = ledger.first();
+                NexusLogger.result("[DROPIN] UNLOAD: 舱 " + bayName + " 证据清算 "
+                        + ledger.size() + " 条（首例 " + head + "）");
+                ledger.clear();
+            } else {
+                NexusLogger.info("[DROPIN] UNLOAD: 舱 "
+                        + (bayName == null ? "nexus-dropin-anonymous" : bayName)
+                        + " 无证据台账（零替换类证据）");
+            }
+        } catch (Throwable ledgerFailure) {
+            NexusLogger.warn("[DROPIN] UNLOAD: 证据清算异常（继续卸载序）: "
+                    + ledgerFailure);
+        }
+        // 2) Mixin 跳过留痕按舱清理（bayName| 前缀键）
         try {
             String prefix = (bayName == null ? "nexus-dropin-anonymous" : bayName) + "|";
             MIXIN_SKIP_LOGGED.removeIf(key -> key != null && key.startsWith(prefix));

@@ -31,6 +31,13 @@ import nexus.translate.TranslationEngine;
  *
  * 卸载支持（R-02）：unload() 反注册 EventBus 订阅、关闭句柄；所有生成的类
  * （NxAdapters / 旧版 Material 面）按本加载器记账，不污染宿主。
+ *
+ * <p>SA-2.8（SA-1.9 REQUESTS 兑现）：drop-in 沙箱策略接线——dropInSandbox=true 时
+ * ① URL 序由 {@link DropInSandbox#sandboxUrls} 构造（modJar 首位子优先）；
+ * ② P1/P2 全部舱内 define 经 {@link DropInSandbox#gateBayDefine} 唯一闸门
+ * （白名单外 net.minecraft.** 拒绝 / 白名单内强制 Mixin 管线）；
+ * ③ unload() 先经 {@link DropInSandbox#releaseBayState} 清算证据台账再走既有卸载序。
+ * 非 drop-in 路径行为完全不变。
  */
 public final class NexusClassLoader extends URLClassLoader
         implements TranslationEngine.IsolatedLoaderApi {
@@ -115,10 +122,17 @@ public final class NexusClassLoader extends URLClassLoader
         this(name, jar, session, false, extraJars);
     }
 
-    /** v4 F6：drop-in 沙箱构造器（替换类重定向宿主，附加类隔离加载）。 */
+    /** v4 F6：drop-in 沙箱构造器（替换类重定向宿主，附加类隔离加载）。
+     *
+     * <p>SA-2.8（SA-1.9 REQUESTS #1 兑现）：dropInSandbox=true 时 URL 序改由
+     * {@link DropInSandbox#sandboxUrls} 构造（策略源固化"modJar 首位、extras 在后"
+     * 的子优先序；modJar URL 构造失败返回空序而非以 extras 充数）。非 drop-in 路径
+     * 仍走 {@link #toUrls}，行为一字不变。</p> */
     public NexusClassLoader(String name, Path jar, TranslationEngine.TranslationSession session,
             boolean dropInSandbox, Path... extraJars) {
-        super(name, toUrls(jar, extraJars), NexusClassLoader.class.getClassLoader());
+        super(name, dropInSandbox
+                ? DropInSandbox.sandboxUrls(jar, extraJars)
+                : toUrls(jar, extraJars), NexusClassLoader.class.getClassLoader());
         this.session = session;
         this.hostFallback = session != null && session.active ? Boolean.TRUE : null;
         this.dropInSandbox = dropInSandbox;
@@ -204,7 +218,11 @@ public final class NexusClassLoader extends URLClassLoader
             if (!isParentFirst(name)) {
                 // T3-L：沙箱谓词统一收拢至 DropInSandbox（三处定义路径唯一策略源，
                 // 消除重复硬编码的回归面；v4 F6 语义不变）。
-                boolean sandboxRedirect = DropInSandbox.isVanillaSlot(dropInSandbox, name);
+                // SA-2.8（SA-1.9 REQUESTS #1 兑现）：谓词升级为 isParentDelegated
+                // （= isVanillaSlot 且不在白名单）——白名单默认空集，判定与 v4 F6 /
+                // T3-L 逐字等价；未来白名单放行的槽位从此处放行到
+                // defineThroughPipeline 的 gateBayDefine（Mixin 管线强制）。
+                boolean sandboxRedirect = DropInSandbox.isParentDelegated(dropInSandbox, name);
                 if (sandboxRedirect) {
                     DropInSandbox.logRedirect(sandboxRedirectLog, name,
                             "drop-in replacement class NOT defined in bay");
@@ -256,8 +274,10 @@ public final class NexusClassLoader extends URLClassLoader
             // 这里），宿主原版类被舱内副本遮蔽 -> drop-in 场景瞬崩。守卫语义：
             // dropInSandbox 中 net.minecraft.* 不得经第二路径定义（只认宿主/父链）。
             // T3-L：谓词收拢至 DropInSandbox（V4-07 回归防护唯一策略源，语义不变）。
+            // SA-2.8：与 P1 同步升级 isParentDelegated（白名单默认空集 -> 等价）；
+            // 白名单放行槽位抵达 defineThroughPipeline 后由 gateBayDefine 强制 Mixin 管线。
             if (!isSelfDefined(name)
-                    && !DropInSandbox.isVanillaSlot(dropInSandbox, name)) {
+                    && !DropInSandbox.isParentDelegated(dropInSandbox, name)) {
                 String resource = name.replace('.', '/') + ".class";
                 byte[] bytes = readResourceWithRetry(resource);
                 if (bytes != null) {
@@ -300,6 +320,21 @@ public final class NexusClassLoader extends URLClassLoader
         if (already != null) {
             return already;
         }
+        // SA-2.8（SA-1.9 REQUESTS #1 兑现）：舱内 define 唯一闸门——P1/P2 两路
+        // 的全部 defineClass 都必须先经 gateBayDefine 裁决：
+        //   - 非 drop-in 舱 / 非 net.minecraft 槽位：原字节码直通（零行为变化）；
+        //   - drop-in 舱 + 白名单外 net.minecraft.**：拒绝（返回 null -> CNFE，
+        //     替换类不得遮蔽宿主真类；P1/P2 前置谓词已拦截，此处为防御纵深——
+        //     新增定义路径不得绕过本闸门）；
+        //   - drop-in 舱 + 白名单内槽位：放行但强制 MixinSupport.transform 管线
+        //     （注入不因沙箱绕过；白名单当前为空集，见 DropInSandbox 白名单治理）。
+        byte[] gated = DropInSandbox.gateBayDefine(dropInSandbox, name, bytes, getName());
+        if (gated == null) {
+            throw new ClassNotFoundException(name
+                    + " (drop-in sandbox: gateBayDefine refused bay define;"
+                    + " host original preserved)");
+        }
+        bytes = gated;
         // v8 F11：Java 跨版本字节码转译（必须先于 ExitGuard——ExitGuard 对
         // "过新"字节码会拒绝解析；版本头改写后 ASM 验证、JVM Verifier 全链放行）
         bytes = nexus.load.JavaVersionTranspiler.transpileIfNeeded(name, bytes);
@@ -610,6 +645,9 @@ public final class NexusClassLoader extends URLClassLoader
     @Override
     protected Class<?> findClass(String name) throws ClassNotFoundException {
         // T3-L：谓词收拢至 DropInSandbox（与 loadClass 两路同源，消除硬编码重复）。
+        // SA-2.8：此处刻意保持 isVanillaSlot（不随 P1/P2 升级 isParentDelegated）——
+        // P3 是 URLClassLoader 裸定义回退面，白名单槽位的合法 define 只能走
+        // defineThroughPipeline（经 gateBayDefine 强制 Mixin 管线），裸定义面恒封死。
         if (DropInSandbox.isVanillaSlot(dropInSandbox, name)) {
             throw new ClassNotFoundException(name
                     + " (drop-in sandbox: vanilla replacement slots never defined in bay)");
@@ -645,6 +683,15 @@ public final class NexusClassLoader extends URLClassLoader
      */
     public void unload() {
         closed = true;
+        // SA-2.8（SA-1.9 REQUESTS #3 兑现）：dropin 舱卸载语义 = unloadBay——
+        // 证据台账清算必须先于 close()（关舱后 jar 条目不可读，证据先落袋）。
+        // 反注册（EventBus / Forge 总线）与 close() 由下方既有卸载序承担；
+        // unloadBay 对 NexusClassLoader 舱正是回调本 unload()，故此处只接其
+        // 不递归子集 releaseBayState（证据清算 + Mixin 留痕按舱清理），防互相递归。
+        // 非 drop-in 舱零调用、零行为变化。
+        if (dropInSandbox) {
+            DropInSandbox.releaseBayState(getName());
+        }
         // 1) 反注册本加载器在共享 EventBus 的全部订阅（R-02 泄漏链 A 的根治）
         try {
             Class.forName("nexus.api.NexusEventBus", true, getParent())

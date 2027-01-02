@@ -82,12 +82,20 @@ Sentinel 致 `Sentinel marker MISSING`）；（2）**`src/nexus/translate/NexusI
 mapFieldName/mapDesc`（`TitleScreen → fof`、`init()V → aT_()V`）。挂载点
 `src/nexus/mixin/MixinSupport.java`：`MixinBootstrap.init()` 后、任何 `addConfig` 前，
 仅混淆宿主 `NexusIRemapper.activate(host.version)`；数据源
-`resources/nexus/obf/runtime_mappings.tiny`（203 条，`# version` 行消歧五宿主
-TitleScreen obf 名 doy/eeb/fdg/fof/fhk）或 `-Dmixin.env.refMapRemappingFile` 外部表。
-如实注记：无 refmap JSON 时 Mixin 回落默认 mapper、该链不参与目标名解析；树内
-title-obf 分片五个版本化 mixin 为硬 obf 目标（`@Mixin(targets = "fof", remap = false)`，
-`src/nexus/mixin/client/titlescreen/`），现网混淆宿主证据来自硬 obf 目标 + IRemapper
-自检 + `openAliasResource` 别名兜底（`TitleScreen.class → fof.class`）。
+`resources/nexus/obf/runtime_mappings.tiny`（Round 1 SA-1.1 由 203 条摘要扩为 Mojang 官方
+1.21.1 client ProGuard 映射全量 119,771 条，`tools/gen_runtime_mappings.py` 幂等生成；
+`# version` 行消歧五宿主 TitleScreen obf 名 doy/eeb/fdg/fof/fhk）或
+`-Dmixin.env.refMapRemappingFile` 外部表。如实注记（Round 1 入档时点）：无 refmap JSON 时
+Mixin 回落默认 mapper、该链不参与目标名解析；title-obf 分片五个版本化 mixin 为硬 obf
+目标（`@Mixin(targets = "fof", remap = false)`，`src/nexus/mixin/client/titlescreen/`），
+IRemapper 自检 + `openAliasResource` 别名兜底（`TitleScreen.class → fof.class`）为兜底层。
+**v9.7 Round 2 补注**：refmap 通道已接入——`resources/nexus-title-mojmap.refmap.json`
+（`{"mappings": {}}` 非默认 mapper）+ `nexus-title-mojmap.mixins.json` 增 `"refmap"` 键，
+`src/nexus/mixin/MixinSupport.java` title 分片三态决策（IRemapper 就绪 → 仅注册 mojmap
+分片，单注入不变量），`src/nexus/mixin/TitleScreenConfigPlugin.java` 门控在重映射路径
+激活时放行 mojmap `MixinTitleScreen`（`remapPathActive()`）；真实客户端日志实证
+`Remapping refMap nexus-title-mojmap.refmap.json using remapper chain` → `Mixin applied to fof`
+（`docs/real_client_gui_proof.md` §4 更新 / §8.4）。
 
 **bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d；bootstrap 白名单
 v2 为 Round 6 集成，commit e6901639）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
@@ -157,7 +165,7 @@ jdk21 约定 → `/home/z/my-project/tools/jdk21` → 历史路径 → PATH 上�
 无 javac 则 FATAL 退出。
 
 `scripts/build.sh` 各阶段（实测阶段名；v9.1 起 `[0/8]` 为审查门禁前置——
-`bash scripts/code_review.sh`，7/7 PASS 方可继续，见 §6）：
+`bash scripts/code_review.sh`，8/8 PASS 方可继续，见 §6）：
 
 | 阶段 | 内容 |
 |---|---|
@@ -331,26 +339,49 @@ shotBytes/crashReports/fatalMarkers/mixinAppliedFoF/targetMissing/elapsedSec`）
 字面量与 `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`），
 脚本内为独立 grep 常量（未接单一来源，REQUEST）。
 
-**状态（如实）**：设计入档；`real_client/1.21.1/` 已有 client jar + libraries +
-natives，`classpath.txt`/`launch.properties` 待 fetch 脚本生成；入档时树内无
-`real_client_gui.json` 真跑产物，**不宣称 PASS**。已知设计缺口：复用既有可用
-`DISPLAY`（`xdpyinfo` 成功）时帧缓冲目录置空 → 截图分支跳过 → 必 FAILED（无头
-环境不受影响；修法 = 改走 xwd / `tools/ScreenCapture.java` 兜底）。
+**状态（v9.7 Round 2 实测，2027-01-02；详录 `docs/real_client_gui_proof.md` §8）**：
+真实客户端已在 Xvfb + Mesa llvmpipe + JDK 21 下实跑——帧缓冲截图 1024×768 / 215,721 B /
+nonblank 0.887，画面为**首次启动无障碍引导界面**（VLM 判读；非标题界面，无 PROOF）；
+由此发现两个真实缺陷：① 引导界面阻塞 `TitleScreen.init()` → 脚本预置 `options.txt`
+`onboardAccessibility:false`；② `src/nexus/mixin/TitleScreenConfigPlugin.java` 旧可见性门控
+在混淆宿主上 skip 重映射路径 → `remapPathActive()` 为真即 APPLY。复跑终态（06:00:52Z）
+`REAL-CLIENT-GUI: FAIL (no [NEXUS-GUI-PROOF] in real client log)`：缺陷 ② 修复生效
+（`Mixin applied to fof` / `Mixin transform fof: 12492B -> 13055B (changed=true)`，红线 ⑥；
+③④⑤ 亦满足），缺陷 ① 修复**未生效**——脚本 `cd "$GAME_DIR"` 后以相对 `--gameDir`/
+`nexus.home` 启动，客户端真实游戏目录漂移为 `<work>/game/results/real_gui/game/`（无
+options.txt），终帧 MD5 与首跑引导界面完全相同。阻断级修法 = 脚本对 `--work` 取
+`realpath`（§8.5 R2-1），**仍不宣称 PASS**。已知设计缺口：复用既有可用 `DISPLAY`
+（`xdpyinfo` 成功）时帧缓冲目录置空 → 截图分支跳过 → 必 FAILED（无头环境不受影响；
+修法 = 改走 xwd / `tools/ScreenCapture.java` 兜底）。
 
 ## 6. 审查门禁与文档查证用法
 
-### 6.1 五道门禁：`bash scripts/code_review.sh`
+### 6.1 八道门禁（红线 8）：`bash scripts/code_review.sh`
+
+> 编号史：v9.1 五门 → v9.6 R1-15 重排为 `[1/8]`..`[7/8]` + 附加 `[9]/[10]` →
+> v9.7 Round 1 SA-1.15 升级为 **8/8**（[4/8] 双引擎、新增 [8/8]）→ 附加门禁顺延
+> `[9]/[10]/[11]`。以下按脚本头注释实查（1226 行）。
 
 | # | 门禁 | 通过条件 |
 |---|---|---|
-| 1 | `python3 tools/ast_analyzer.py src` | 六类空壳发现全 0（EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR） |
-| 2 | `rg` 空壳标记扫描 src/ | `TODO|FIXME|XXX\b|placeholder|UnsupportedOperationException` 命中数 = 0（行为化后源码不应残留，白名单机制不做） |
-| 3 | `python3 tools/coverage_checker.py src` | 退出码 0（API 面覆盖率 100%、empty=0） |
-| 4 | `python3 tools/verify_docs.py` | 文档查证 missing=0 |
-| 5 | `python3 tools/stub_eraser.py --check` | 无未终清发现 |
+| `[1/8]` | `python3 tools/ast_analyzer.py src` | 六类空壳发现全 0（EMPTY_BODY/LITERAL_BODY/UOE/NOT_IMPL/MARKER/EMPTY_CTOR） |
+| `[2/8]` | 注释感知扫描 src/ 代码级标记 | `TODO|FIXME|XXX|STUB|placeholder` 命中数 = 0（真实 UOE 抛出由 [1/8] AST 把守） |
+| `[3/8]` | AST 空方法体检测（复用 [1/8] 输出） | 方法体三类（EMPTY_BODY/LITERAL_BODY/EMPTY_CTOR）逐类 = 0，并与 `tools/ast_report.json` 契约交叉验证 |
+| `[4/8]` | ASM 手写注入检测（双引擎，任一 FAIL 即 FAIL） | ① 内联引擎：`src/nexus/**` / `src/org/**` 下 ClassWriter/visit* 直接改写 `net.minecraft.*` 或混淆表类字节 → FAIL；② `python3 tools/ast_analyzer.py src --asm-injection-gate`（SA-1.15）；白名单 `nexus/gui/TitleScreenHook.java`、`JavaVersionTranspiler`、`LegacySurface`（仅豁免"生成 MC 名"）。`--selftest` 为隔离样本负自检（Round 2 SA-2.14） |
+| `[5/8]` | Mixin 目标可见性 | `@Mixin` 目标三命名空间可解析（mojmap / 混淆表 / src 类）+ `resources/*.mixins.json` 注册完备（双向无死项）+ 混淆/mojmap 目标必须由带可见性门控插件的配置承载 |
+| `[6/8]` | `python3 tools/verify_docs.py` | 文档查证 missing=0 |
+| `[7/8]` | `python3 tools/coverage_checker.py src` | 退出码 0（API 面覆盖率 100%、empty=0） |
+| `[8/8]` | 真实 GUI 证据链静态检查（SA-1.15，不跑游戏） | G1 `src/nexus/hooks/NexusHooks.java` 含 `[NEXUS-GUI-PROOF]` 代码级字面量；G2 `scripts/real_client_gui_test.sh` 含 `Mixin applied to fof` 与 `crash-reports` 断言；G3 `resources/nexus-title-mojmap.mixins.json` 的 refmap 配置存在（显式 `refmap` 键或默认约定 `resources/nexus-title-mojmap.refmap.json`） |
 
-任一 FAIL → 退出非 0（`CODE REVIEW: PASS 7/7` 为全绿终态；build.sh `[0/8]`
-前置调用，未过不构建）。
+附加门禁（红线 8 之外，FAIL 同样阻断、SKIP 不阻断）：`[9]` `python3 tools/stub_eraser.py --check`
+无未终清发现；`[10]` `python3 tools/inheritance_checker.py --no-stats` 继承图自洽（map 存在才
+启用，`build/` 优先回退 `docs/inheritance/`）；`[11]` `python3 tools/bootstrap_whitelist_check.py`
+bootstrap 白名单闭包自检（`dist/nexus-loader.jar` 存在才启用，R7-1）。
+
+任一 FAIL → 退出非 0（`CODE REVIEW: PASS 8/8` 为全绿终态；build.sh `[0/8]`
+前置调用，未过不构建）。语义边界：全绿只证明"源码静态面"健康，**不证明 kernel 扫描
+路径健康**（R7-15 标注，见 §5.4）；`[8/8]` 只证 GUI 证据链静态要素齐备，真实客户端上的
+PROOF/截图/mixin 生效以 `scripts/real_client_gui_test.sh` 运行为准（§5.5）。
 
 ### 6.2 行为化管线（主代理）
 
@@ -379,7 +410,7 @@ python3 tools/coverage_checker.py src          # 覆盖率 100% / empty=0
 
 输出 `checked=N references, missing=M`；M>0 退出码 1。回填流程：主代理管线
 跑 §6.2 → 以实测值替换"终态指标"节的占位槽位（锚点不动）→ 重跑本工具至
-missing=0 → `bash scripts/code_review.sh` 至 5/5。
+missing=0 → `bash scripts/code_review.sh` 至 8/8。
 
 ---
 
@@ -388,23 +419,25 @@ missing=0 → `bash scripts/code_review.sh` 至 5/5。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **v9.7 Round 1 在途快照**（2027-01-02，SA-1.16 文档同步时
+> **锚点口径**：下表为 **v9.7 Round 2 快照**（2027-01-02，SA-2.15 文档同步时
 > `tools/verify_docs.py` 复算回填，具体值以表内锚点为准）。相对 Round 8 集成值
-> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1 并行子代理在途落码；
-> 门禁 1/3 在途红项：LITERAL_BODY 2 处
-> `src/nexus/render/opengl/OpenGLRendererBridge.java`、
-> `src/nexus/translate/nsme/NsmeBridgeRegistry.java`，EMPTY_CTOR 1 处
-> `src/org/bukkit/Registry.java`——文档只回填复算值不改代码，**成员计数与六类
-> 计数于 Round 1 集成时由主代理重算回填**（verify_docs 对在途漂移会如实报
-> missing，属预期；文件引用面不受影响）。
+> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1 十六子代理落码（Bukkit 深层
+> API 补全、NSME Top-5、ForgeSrgRemapper 链式 remap 等）；Round 1 在途期的门禁 1/3
+> 红项（LITERAL_BODY 2 处 / EMPTY_CTOR 1 处）已由各属主收口。**本快照复算时点
+> （06:03Z）Round 2 并行子代理仍在落码**：复算值相对 05:54Z 基线已漂移（方法总数
+> 30676 → 30767、手写 3583 → 3673、文件 7788 → 7791，两次回填间仍在变动），并出现两个在途红项——
+> `bodies.empty=1`（coverage_checker）与 `findings.UOE=1`（`tools/ast_report.json`：
+> `src/nexus/bukkit/BukkitApiSelfTest.java` 第 852 行 `proxy` 方法）。文档只回填复算值
+> 不改代码，两项均非文档属主文件；verify_docs 对后续漂移会如实报 missing，属预期，
+> 文件引用面不受影响。
 > 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7788 | `tools/ast_analyzer.py` |
-| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.0 | `tools/coverage_checker.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7791 | `tools/ast_analyzer.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30675 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30803 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25508 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3582 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25507 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3711 | `tools/coverage_checker.py` |

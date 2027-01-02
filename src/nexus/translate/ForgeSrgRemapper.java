@@ -93,6 +93,17 @@ import nexus.core.NexusLogger;
  *     变体键预译）、owner 候选形态、类名链式解析——原实现每次调用逐字符重建
  *     desc、分配候选 List；缓存键含链尾身份戳（NexusIRemapper 挂载状态变化
  *     自动分离新旧缓存，旧链尾负缓存不污染新链尾）。
+ *
+ * SA-2.5（Round 2 链式重映射自检入口）：
+ *   - {@link #selfTest()}：纯 JVM 可重复自检（不触碰 MixinEnvironment、不启动游戏、
+ *     不修改任何 net/minecraft 类）。A 段：无 tsrg 表 → 空链 + 同形态单行 WARN、
+ *     全解析 null/恒等、绝不抛异常；B 段：最小 SRG 内存表（func_12345_a→init 等
+ *     3 条核心 + 1 条 L-desc 样本）在宿主 ProGuard 缺失形态下，经反射注入伪
+ *     NexusIRemapper（active()==null 时 load("1.21.1")，包内可见；finally 还原）
+ *     验证 SRG 名→mojmap→obf 两段均命中——mapMethodName / mapFieldName / desc 三面；
+ *     C 段：产线 build() 路径（临时最小 tsrg + 内存 mod ProGuard + 宿主 ProGuard
+ *     缺失）复验构建期类链与 SRG 时代 desc 经链尾补全。
+ *   - {@link #main(String[])}：命令行入口，打印 selfTest 单行结果（FAIL 退出码 2）。
  */
 
 public final class ForgeSrgRemapper {
@@ -1587,6 +1598,294 @@ public final class ForgeSrgRemapper {
     static boolean isSrgMemberName(String name) {
         return name != null && (name.startsWith("func_") || name.startsWith("field_")
                 || name.startsWith("m_") || name.startsWith("f_"));
+    }
+
+    // ==================== SA-2.5（Round 2）：链式重映射自检入口（纯 JVM） ====================
+    //
+    // 语义：SA-1.6 的链式 remap（SRG -> mojmap -> obf，NexusIRemapper 链尾）需要可重复
+    // 自检。selfTest() 不触碰 MixinEnvironment、不启动游戏、不修改任何 net/minecraft
+    // 类；仅在 NexusIRemapper.active()==null 时反射注入一个「伪」NexusIRemapper
+    //（load("1.21.1") 内置表，package-private 同包可调）并在 finally 还原——已有
+    // 挂载实例时直接复用，不写静态字段。任何环境缺口（内置表缺失/锚定样本不在表内）
+    // 返回单行 [SRG] selftest WARN，不抛异常。
+
+    /** SA-2.5：自检锚定样本（TSRG1 时代 mod 字节码类引用形态 net/minecraft/src/C_XXXX_）。 */
+    private static final String ST_SRG_OWNER = "net/minecraft/src/C_1234_";
+    /** SA-2.5：desc 内嵌 L 类型样本（验证 SRG 时代 desc -> mojmap desc 翻译段喂给链尾）。 */
+    private static final String ST_SRG_ARG_OWNER = "net/minecraft/src/C_2345_";
+    private static final String ST_MOJMAP_OWNER = "net/minecraft/client/gui/screens/TitleScreen";
+    private static final String ST_MOJMAP_ARG = "net/minecraft/client/gui/GuiGraphics";
+    /** ProguardMappings / IRemapper owner 键为 mojmap FQCN 点号形态（与产线 ownerDot 一致）。 */
+    private static final String ST_MOJMAP_OWNER_DOT = ST_MOJMAP_OWNER.replace('/', '.');
+    private static final String ST_MOJMAP_ARG_DOT = ST_MOJMAP_ARG.replace('/', '.');
+    private static final String ST_SRG_DESC = "(L" + ST_SRG_ARG_OWNER + ";IIF)V";
+    private static final String ST_MOJMAP_DESC = "(L" + ST_MOJMAP_ARG + ";IIF)V";
+
+    /** SA-2.5：自检断言聚合（checks 全量计数；fails/ok 标签拼入单行结果）。 */
+    private static final class SelfTestReport {
+        int checks;
+        final java.util.List<String> fails = new java.util.ArrayList<>();
+        final java.util.List<String> ok = new java.util.ArrayList<>();
+
+        void check(boolean cond, String failDetail, String okLabel) {
+            checks++;
+            if (cond) {
+                ok.add(okLabel);
+            } else {
+                fails.add(failDetail);
+            }
+        }
+    }
+
+    /** SA-2.5：NexusLogger 内存快照中含指定子串的行数（WARN 单行去重断言用）。 */
+    private static int countLogLine(String needle) {
+        int n = 0;
+        for (String line : NexusLogger.tail()) {
+            if (line.contains(needle)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /**
+     * SA-2.5：链式重映射自检（纯 JVM，不触碰 MixinEnvironment；绝不抛异常）。
+     * <ul>
+     *   <li>A 段（无 tsrg 表）：build(null/缺失路径) 返回 EMPTY_CHAIN，同缺口形态只打
+     *       一行 [SRG] WARN；空链 resolve* 为 null、asmRemapper/mapDescRuntime 恒等；</li>
+     *   <li>B 段（最小 SRG 内存表）：TSRG1 形态——类引用 net/minecraft/src/C_1234_、
+     *       func_12345_a→init、field_12346_b→fading、func_12347_c→renderBackground
+     *       （desc 含 L 类型 C_2345_→GuiGraphics）；宿主/mod ProGuard 均 null（纯链尾
+     *       场景）。链尾未挂载时原名保留；注入伪 NexusIRemapper 后 mapMethodName /
+     *       mapFieldName / desc 三面均经「SRG→mojmap→obf」两段命中，desc 失配保持原名；</li>
+     *   <li>C 段（产线 build() 路径）：临时最小 tsrg + 内存 mod ProGuard + 宿主 ProGuard
+     *       缺失 → 构建期类链经链尾补全（classMap）、SRG 时代 desc 桥、成员两段链。</li>
+     * </ul>
+     * 返回单行 {@code "[SRG] selftest PASS: ..."} / {@code FAIL: ...} / {@code WARN: ...}
+     * （环境缺口：内置表缺失或锚定样本不在当前挂载表内）。
+     */
+    public static String selfTest() {
+        SelfTestReport rep = new SelfTestReport();
+        String tailDesc = "none";
+        String warnLine = null;
+        ForgeSrgRemapper mini = null;
+        NexusIRemapper prev = activeIRemapper();
+        java.lang.reflect.Field activeField = null;
+        boolean injected = false;
+        try {
+            // ---- A. 无 tsrg 表：空链 + 同形态单行 WARN，任何输入不抛异常 ----
+            Path missing = Path.of(System.getProperty("java.io.tmpdir", "."),
+                    "nexus-srg-selftest-missing-" + System.nanoTime() + ".tsrg");
+            int warnBefore = countLogLine(missing.toString());
+            ForgeSrgRemapper emptyNull = build(null, null, null);
+            ForgeSrgRemapper emptyMissing = build(missing, null, null);
+            ForgeSrgRemapper emptyAgain = build(missing, null, null);
+            int warnAfter = countLogLine(missing.toString());
+            rep.check(emptyNull == EMPTY_CHAIN && emptyMissing == EMPTY_CHAIN
+                    && emptyAgain == EMPTY_CHAIN,
+                    "no-tsrg build must return EMPTY_CHAIN (null=" + (emptyNull == EMPTY_CHAIN)
+                    + " missing=" + (emptyMissing == EMPTY_CHAIN) + ")",
+                    "noTsrg=EMPTY_CHAIN");
+            rep.check(warnAfter - warnBefore == 1,
+                    "no-tsrg WARN lines for same gap shape=" + (warnAfter - warnBefore)
+                    + " (expected exactly 1: deduped)", "noTsrg=warnOncePerShape");
+            rep.check(emptyMissing.sizeSummary() == 0
+                    && emptyMissing.resolveMethod(ST_SRG_OWNER, "func_12345_a", "()V") == null
+                    && emptyMissing.resolveField(ST_SRG_OWNER, "field_12346_b", "Z") == null,
+                    "empty chain must resolve method/field to null", "noTsrg=resolveNull");
+            Remapper emptyRm = emptyMissing.asmRemapper();
+            rep.check(ST_SRG_OWNER.equals(emptyRm.map(ST_SRG_OWNER))
+                    && "func_12345_a".equals(emptyRm.mapMethodName(ST_SRG_OWNER, "func_12345_a", "()V"))
+                    && "field_12346_b".equals(emptyRm.mapFieldName(ST_SRG_OWNER, "field_12346_b", "Z"))
+                    && ST_SRG_DESC.equals(emptyRm.mapDesc(ST_SRG_DESC))
+                    && ST_SRG_DESC.equals(emptyMissing.mapDescRuntime(ST_SRG_DESC)),
+                    "empty chain must be identity (class/method/field/desc)", "noTsrg=identity");
+
+            // ---- B. 最小 SRG 内存表（3 条核心 + 1 条 L-desc 样本），宿主/mod ProGuard 缺失 ----
+            mini = new ForgeSrgRemapper(); // 私有构造：同类内直接实例化，不触碰任何数据源
+            mini.tsrg2Era = false; // TSRG1：mod 类引用 = SRG 类名
+            mini.modClassToMojmap.put(ST_SRG_OWNER, ST_MOJMAP_OWNER);
+            mini.modClassToMojmap.put(ST_SRG_ARG_OWNER, ST_MOJMAP_ARG);
+            mini.srgMethodToMojmap.put("func_12345_a", "init");
+            mini.srgMethodToMojmap.put("func_12347_c", "renderBackground");
+            mini.srgFieldToMojmap.put("field_12346_b", "fading");
+            String mojmapOwnerInternal = ST_MOJMAP_OWNER;
+            String mojmapDesc = "(L" + mojmapOwnerInternal + ";)V";
+
+            if (prev == null) {
+                // B1. 链尾未挂载：全链 miss → 原名保留 / null（不抛异常）
+                Remapper miniRm0 = mini.asmRemapper();
+                rep.check(mini.resolveMethod(ST_SRG_OWNER, "func_12345_a", "()V") == null
+                        && "func_12345_a".equals(miniRm0.mapMethodName(ST_SRG_OWNER, "func_12345_a", "()V"))
+                        && "field_12346_b".equals(miniRm0.mapFieldName(ST_SRG_OWNER, "field_12346_b", "Z"))
+                        && mojmapOwnerInternal.equals(miniRm0.map(mojmapOwnerInternal)),
+                        "without chain tail the mini table must keep original names", "noTail=identity");
+            }
+
+            // ---- 链尾注入（active()==null 时 load("1.21.1")，反射写私有静态 active，finally 还原） ----
+            NexusIRemapper tail = prev;
+            if (tail == null) {
+                tail = NexusIRemapper.load("1.21.1"); // package-private：同包可调
+                if (tail == null || tail.mappingCount() == 0) {
+                    warnLine = "[SRG] selftest WARN: NexusIRemapper builtin table unavailable"
+                            + " (entryCount=0; need nexus/obf/runtime_mappings.tiny on classpath)"
+                            + " — chain tail NOT verifiable, chained checks skipped; load NOT interrupted";
+                    tail = null;
+                } else {
+                    activeField = NexusIRemapper.class.getDeclaredField("active");
+                    if (!activeField.trySetAccessible()) {
+                        activeField.setAccessible(true);
+                    }
+                    activeField.set(null, tail);
+                    injected = true;
+                    tailDesc = "selfloaded-1.21.1(entries=" + tail.mappingCount() + ")";
+                }
+            } else {
+                tailDesc = "premounted-active(entries=" + tail.mappingCount() + ")";
+            }
+
+            if (tail != null) {
+                // 锚定样本必须被链尾自身认识（否则该表无法验证链式——WARN 语义，不抛）
+                String expMethod = tail.mapMethodName(ST_MOJMAP_OWNER_DOT, "init", "()V");
+                String expMethodDesc = tail.mapMethodName(ST_MOJMAP_OWNER_DOT, "renderBackground", ST_MOJMAP_DESC);
+                String expField = tail.mapFieldName(ST_MOJMAP_OWNER_DOT, "fading", null);
+                String expClass = tail.map(mojmapOwnerInternal);
+                boolean anchorOk = expMethod != null && !"init".equals(expMethod)
+                        && expMethodDesc != null && !"renderBackground".equals(expMethodDesc)
+                        && expField != null && !"fading".equals(expField)
+                        && expClass != null && !expClass.equals(mojmapOwnerInternal);
+                if (!anchorOk) {
+                    warnLine = "[SRG] selftest WARN: active NexusIRemapper table (" + tailDesc
+                            + ") lacks anchor sample TitleScreen/init/renderBackground/fading"
+                            + " — chain tail NOT verifiable on this table; load NOT interrupted";
+                } else {
+                    if (injected) {
+                        // 自加载 1.21.1 表：独立硬编码真值（非循环自证）
+                        rep.check("aT_".equals(expMethod) && "b".equals(expMethodDesc)
+                                && "y".equals(expField) && "fof".equals(expClass),
+                                "1.21.1 anchor ground truth mismatch: init=" + expMethod
+                                + " renderBackground=" + expMethodDesc + " fading=" + expField
+                                + " TitleScreen=" + expClass,
+                                "anchor=1.21.1 ground truth (aT_/b/y/fof)");
+                    }
+
+                    // B2. 方法面：SRG 名 --(srgMethodToMojmap)--> init --(链尾)--> obf
+                    Remapper miniRm = mini.asmRemapper();
+                    String m = miniRm.mapMethodName(ST_SRG_OWNER, "func_12345_a", "()V");
+                    String mResolved = mini.resolveMethod(ST_SRG_OWNER, "func_12345_a", "()V");
+                    rep.check(expMethod.equals(m) && expMethod.equals(mResolved),
+                            "mapMethodName(func_12345_a,()V)=" + m + " resolve=" + mResolved
+                            + " (expected " + expMethod + ")", "chain method func_12345_a->init->" + expMethod);
+                    // desc 面（方法）：SRG 时代 desc --(modClassToMojmap)--> mojmap desc --(链尾精确匹配)--> obf
+                    String md = miniRm.mapMethodName(ST_SRG_OWNER, "func_12347_c", ST_SRG_DESC);
+                    rep.check(expMethodDesc.equals(md),
+                            "mapMethodName(func_12347_c," + ST_SRG_DESC + ")=" + md
+                            + " (expected " + expMethodDesc + ")", "chain methodDesc func_12347_c->renderBackground->" + expMethodDesc);
+                    // desc 失配：宁可不映射，绝不映射错（链尾 desc 精确匹配语义）
+                    String mm = miniRm.mapMethodName(ST_SRG_OWNER, "func_12345_a", "(I)V");
+                    rep.check("func_12345_a".equals(mm),
+                            "desc-mismatch must keep original name, got " + mm, "chain descMismatch=(I)V kept");
+                    // 字段面：SRG 名 --(srgFieldToMojmap)--> fading --(链尾)--> obf
+                    String f = miniRm.mapFieldName(ST_SRG_OWNER, "field_12346_b", "Z");
+                    String fResolved = mini.resolveField(ST_SRG_OWNER, "field_12346_b", "Z");
+                    rep.check(expField.equals(f) && expField.equals(fResolved),
+                            "mapFieldName(field_12346_b,Z)=" + f + " resolve=" + fResolved
+                            + " (expected " + expField + ")", "chain field field_12346_b->fading->" + expField);
+                    // 类面：classMap miss --(mapClassChained/链尾)--> obf
+                    String c = miniRm.map(mojmapOwnerInternal);
+                    String cRt = mini.asmRemapper().map(mojmapOwnerInternal.replace('/', '.'));
+                    rep.check(expClass.equals(c) && expClass.equals(cRt),
+                            "map(TitleScreen)=" + c + " dots-form=" + cRt + " (expected " + expClass + ")",
+                            "chain class TitleScreen->" + expClass);
+                    // desc 面：运行时 desc 桥 + ASM mapDesc 逐 L 名经链尾
+                    String d1 = mini.mapDescRuntime(mojmapDesc);
+                    String d2 = miniRm.mapDesc(mojmapDesc);
+                    String expDesc = "(L" + expClass + ";)V";
+                    rep.check(expDesc.equals(d1) && expDesc.equals(d2),
+                            "desc bridge mapDescRuntime=" + d1 + " asm.mapDesc=" + d2
+                            + " (expected " + expDesc + ")", "chain desc " + mojmapDesc + "->" + expDesc);
+
+                    // ---- C. 产线 build() 路径：临时最小 tsrg + 内存 mod ProGuard + 宿主 ProGuard 缺失 ----
+                    Path tmpDir = Files.createTempDirectory("nexus-srg-selftest");
+                    Path tsrg = tmpDir.resolve("joined.tsrg");
+                    Files.writeString(tsrg, "abc " + ST_SRG_OWNER + "\n"
+                            + "\taq ()V func_12345_a\n"
+                            + "\tas field_12346_b\n"
+                            + "\tar (Ldef;IIF)V func_12347_c\n"
+                            + "def " + ST_SRG_ARG_OWNER + "\n", StandardCharsets.UTF_8);
+                    try {
+                        ProguardMappings modPg = new ProguardMappings();
+                        modPg.obfToClass.put("abc", ST_MOJMAP_OWNER_DOT);
+                        modPg.classToObf.put(ST_MOJMAP_OWNER_DOT, "abc");
+                        modPg.obfToClass.put("def", ST_MOJMAP_ARG_DOT);
+                        modPg.classToObf.put(ST_MOJMAP_ARG_DOT, "def");
+                        // ProguardMappings 键为 args-only 描述符（热修复 #9 语义；与真实 parse 一致）
+                        modPg.memberToObf.put(ST_MOJMAP_OWNER_DOT + "/init" + argsOnly("()V"), "aq");
+                        modPg.memberToObf.put(ST_MOJMAP_OWNER_DOT + "/renderBackground" + argsOnly(ST_MOJMAP_DESC), "ar");
+                        modPg.memberToObf.put(ST_MOJMAP_OWNER_DOT + "/fading", "as");
+                        modPg.fieldDesc.put(ST_MOJMAP_OWNER_DOT + "/fading", "Z");
+                        // hostMappings=null → 缺口 WARN + EMPTY 表降级；类链/成员第二段全部经链尾
+                        ForgeSrgRemapper built = build(tsrg, modPg, null);
+                        Remapper builtRm = built.asmRemapper();
+                        String bc = builtRm.map(ST_SRG_OWNER);
+                        String bm = builtRm.mapMethodName(ST_SRG_OWNER, "func_12345_a", "()V");
+                        String bf = builtRm.mapFieldName(ST_SRG_OWNER, "field_12346_b", "Z");
+                        String bd = built.mapDescRuntime("(L" + ST_SRG_OWNER + ";)V");
+                        String bmd = builtRm.mapMethodName(ST_SRG_OWNER, "func_12347_c", ST_SRG_DESC);
+                        rep.check(!built.isTsrg2Era() && expClass.equals(bc) && expMethod.equals(bm)
+                                && expField.equals(bf) && ("(L" + expClass + ";)V").equals(bd)
+                                && expMethodDesc.equals(bmd),
+                                "build-path mismatch: tsrg2=" + built.isTsrg2Era() + " class=" + bc
+                                + " method=" + bm + " field=" + bf + " desc=" + bd
+                                + " methodDesc=" + bmd,
+                                "buildPath tsrg1 class/method/field/desc via chain tail");
+                    } finally {
+                        Files.deleteIfExists(tsrg);
+                        Files.deleteIfExists(tmpDir);
+                    }
+                }
+            }
+        } catch (Throwable t) {
+            rep.fails.add("unexpected exception: " + t);
+        } finally {
+            if (injected) {
+                try {
+                    activeField.set(null, prev); // 还原（prev == null）
+                } catch (Throwable restoreErr) {
+                    rep.fails.add("active IRemapper restore failed: " + restoreErr);
+                }
+            }
+        }
+        // 链尾还原 + 缓存键链尾身份戳分离（还原后同三元组回到未挂载形态的结果）
+        rep.check(activeIRemapper() == prev, "active IRemapper not restored (prev=" + prev + ")",
+                "tailRestored");
+        if (mini != null && prev == null) {
+            String after = mini.resolveMethod(ST_SRG_OWNER, "func_12345_a", "()V");
+            rep.check(after == null, "after tail restore resolve must be null again, got " + after,
+                    "cacheStampSeparated");
+        }
+        // 环境缺口 WARN 仅在无断言失败时作为结果行（A 段失败仍须报 FAIL，不被 WARN 掩盖）
+        if (warnLine != null && rep.fails.isEmpty()) {
+            return warnLine + " | passed checks=" + rep.checks + " fails=0";
+        }
+        String line = rep.fails.isEmpty()
+                ? "[SRG] selftest PASS: checks=" + rep.checks + " tail=" + tailDesc
+                + "; " + String.join("; ", rep.ok)
+                : "[SRG] selftest FAIL: checks=" + rep.checks + " failed=" + rep.fails.size()
+                + "; " + String.join("; ", rep.fails) + " | ok: " + String.join("; ", rep.ok)
+                + (warnLine == null ? "" : " | env: " + warnLine);
+        return line;
+    }
+
+    /** SA-2.5：命令行自检入口（纯 JVM）：
+     * {@code java -cp "/tmp/sa2_5_classes:build/classes:lib/*" nexus.translate.ForgeSrgRemapper}
+     * 打印 selfTest 单行结果；退出码 0 = PASS/WARN（环境缺口非失败），2 = FAIL。 */
+    public static void main(String[] args) {
+        String line = selfTest();
+        System.out.println(line);
+        if (line.contains(" selftest FAIL")) {
+            System.exit(2);
+        }
     }
 
     /** 用本链重映射单个 class 字节（ASM ClassRemapper 纯改名：类名/成员名/描述符/

@@ -111,21 +111,23 @@ public final class NexusHooks {
         titleScreen = screen;
         System.out.println("[NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: "
                 + reflectiveChildrenCount(screen));
-        // V9.7：双路委托——screen 加载器（mojmap/桩宿主）→ 内核加载器（真实混淆客户端）
+        // V9.7：双路委托——内核加载器优先（TitleScreenHook 的 ASM 依赖只在内核链可见；
+        // 实测教训：app 加载器能看见 agent-jar 副本却看不见 lib/asm.jar -> NCDFE），
+        // screen 加载器兜底（mojmap/桩宿主同加载器形态）。
         Throwable firstFailure = null;
         ClassLoader screenLoader = screen.getClass().getClassLoader();
         ClassLoader kernel = kernelLoader;
-        if (screenLoader != null) {
+        if (kernel != null) {
             try {
-                invokeTitleScreenHook(screenLoader, screen);
+                invokeTitleScreenHook(kernel, screen);
                 return;
             } catch (Throwable t) {
                 firstFailure = t;
             }
         }
-        if (kernel != null && kernel != screenLoader) {
+        if (screenLoader != null && screenLoader != kernel) {
             try {
-                invokeTitleScreenHook(kernel, screen);
+                invokeTitleScreenHook(screenLoader, screen);
                 return;
             } catch (Throwable t) {
                 if (firstFailure != null) {
@@ -146,28 +148,53 @@ public final class NexusHooks {
         hook.getMethod("onInit", Object.class).invoke(null, screen);
     }
 
-    /** 纯反射 children 计数（JDK-only；找 List 型字段取最大 size，失败 -1）。 */
+    /** 纯反射 children 计数（JDK-only；字段扫描 + 公开方法回退，失败 -1）。 */
     private static int reflectiveChildrenCount(Object screen) {
-        try {
-            int best = -1;
-            for (java.lang.reflect.Field f : screen.getClass().getDeclaredFields()) {
-                if (!java.util.List.class.isAssignableFrom(f.getType())) {
-                    continue;
-                }
-                try {
-                    f.setAccessible(true);
-                    Object v = f.get(screen);
-                    if (v instanceof java.util.List && ((java.util.List<?>) v).size() > best) {
-                        best = ((java.util.List<?>) v).size();
+        int best = -1;
+        // 路径一：类层次 List 型字段取最大 size
+        for (Class<?> c = screen.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+            try {
+                for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+                    if (!java.util.List.class.isAssignableFrom(f.getType())) {
+                        continue;
                     }
-                } catch (Throwable ignored) {
-                    // 单字段失败继续
+                    try {
+                        f.setAccessible(true);
+                        Object v = f.get(screen);
+                        if (v instanceof java.util.List && ((java.util.List<?>) v).size() > best) {
+                            best = ((java.util.List<?>) v).size();
+                        }
+                    } catch (Throwable ignored) {
+                        // 单字段失败继续
+                    }
+                }
+            } catch (Throwable ignored) {
+                // 单类失败继续
+            }
+        }
+        if (best >= 0) {
+            return best;
+        }
+        // 路径二：公开无参返回 List 的实例方法（1.21.1 Screen.children() 形态）
+        try {
+            for (java.lang.reflect.Method m : screen.getClass().getMethods()) {
+                if (m.getParameterCount() == 0
+                        && java.util.List.class.isAssignableFrom(m.getReturnType())
+                        && m.getDeclaringClass() != Object.class) {
+                    try {
+                        Object v = m.invoke(screen);
+                        if (v instanceof java.util.List) {
+                            return ((java.util.List<?>) v).size();
+                        }
+                    } catch (Throwable ignored) {
+                        // 单方法失败继续
+                    }
                 }
             }
-            return best;
-        } catch (Throwable t) {
-            return -1;
+        } catch (Throwable ignored) {
+            // 反射整体失败：-1
         }
+        return -1;
     }
 
     /** TitleScreen 捕获证明面（/nexus diag 与测试读取）。 */

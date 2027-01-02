@@ -555,7 +555,13 @@ public final class TranslationEngine {
                 || owner.startsWith("com/destroystokyo/paper/"));
     }
 
-    /** mojmap(目标版本) -> 宿主 obf 的 ASM Remapper（含方法/字段/层级回退）。 */
+    /**
+     * mojmap(目标版本) -> 宿主 obf 的 ASM Remapper（含方法/字段/层级回退）。
+     * SA-2.10 起额外放行「obf owner + mojmap 成员名」形态（SA-1.5 REQUESTS #1 兑现）：
+     * owner 已是宿主 obf（如 fof）而成员名残留 mojmap（如 init）时，经
+     * {@link #resolveObfOwnerMojmapName} 反向归一 owner 后映射成员名（-> aT_），
+     * 每符号一行 [TRANSLATE] 日志；未知直通、绝不抛异常。
+     */
     final class NamespaceRemapper extends Remapper {
         private final TranslationSession session;
         private final Map<String, String> methodCache = new HashMap<>();
@@ -617,6 +623,15 @@ public final class TranslationEngine {
                     return host;
                 }
             }
+            // SA-2.10（SA-1.5 REQUESTS #1 兑现）：obf owner + mojmap 字段名放行（链序
+            // ProGuard→SRG→Fabric→obf-owner-mojmap-name；见 resolveObfOwnerMojmapName）。
+            String obfOwnerField = resolveObfOwnerMojmapName(owner, name, desc, true);
+            if (obfOwnerField != null) {
+                return obfOwnerField;
+            }
+            if (isObfOwner(owner)) {
+                logTranslate(true, owner, name, desc, null, "miss");
+            }
             return name;
         }
 
@@ -629,8 +644,12 @@ public final class TranslationEngine {
             // 解析——srg id 全局唯一，全局部键与 owner 无关。
             // R3-6：intermediary 形成员名同样放行（owner 为宿主 obf / class_ 形态时
             // mapFieldName 的 ProGuard/SRG 链均不适用，Fabric 回退在 resolveMethodName 内）。
+            // SA-2.10（SA-1.5 REQUESTS #1 兑现）：obf owner + mojmap 成员名形态（NSME
+            // 残余模式：mod 字节引用宿主 obf owner 如 fof 却保留 mojmap 成员名如 init）
+            // 放行入链——isObfOwner 命中（宿主 ProGuard 反向表或 NexusIRemapper 反向表）
+            // 才付解析开销，其余非 MC owner 保持既有零开销直通。
             if (!owner.startsWith("net/minecraft/") && !ForgeSrgRemapper.isSrgMemberName(name)
-                    && !isIntermediaryName(name)) {
+                    && !isIntermediaryName(name) && !isObfOwner(owner)) {
                 return name;
             }
             String cacheKey = owner + "/" + name + desc;
@@ -683,8 +702,132 @@ public final class TranslationEngine {
                     return host;
                 }
             }
+            // SA-2.10（SA-1.5 REQUESTS #1 兑现）：obf owner + mojmap 方法名放行（链序
+            // ProGuard→walkHierarchy→SRG→Fabric→obf-owner-mojmap-name→recordUnmapped）。
+            // NSME 残余模式：mod 字节引用宿主 obf owner（如 1.21.1 TitleScreen=fof）却
+            // 保留 mojmap 成员名（如 init）——此前各链均 miss 直通 → 运行期 NSME；
+            // 此处 unmap(owner) 得 mojmap owner，再映射得宿主 obf 成员名（如 aT_）。
+            String obfOwnerMethod = resolveObfOwnerMojmapName(owner, name, desc, false);
+            if (obfOwnerMethod != null) {
+                return obfOwnerMethod;
+            }
+            if (isObfOwner(owner)) {
+                logTranslate(false, owner, name, desc, null, "miss");
+            }
             session.recordUnmapped(owner + "." + name);
             return name;
+        }
+
+        /**
+         * SA-2.10（SA-1.5 REQUESTS #1 兑现）：obf owner + mojmap 成员名的加载期放行。
+         * 解析序（任一命中即返回；全程 try-catch 绝不抛异常，未知直通保留真实诊断）：
+         * <ol>
+         *   <li>宿主 ProGuard 反向表：{@code obfToClass(owner)}（obf internal → mojmap
+         *       FQCN）→ {@code memberToObf(mojmapOwner, name, args)}；方法额外经
+         *       {@link #walkHierarchy} 沿宿主真实类层级回退（覆盖父类/父接口声明成员）；</li>
+         *   <li>{@link NexusIRemapper} 双向表（未挂载即跳过）：{@code unmap(owner)} 得
+         *       mojmap owner，再 {@code mapMethodName/mapFieldName(mojmapOwner, name, desc)}
+         *       得宿主 obf 成员名；desc 含 obf 类型时先 {@code unmapDesc} 归一为 mojmap
+         *       形态双试一次（tiny 表成员 desc 为 mojmap 形态）。</li>
+         * </ol>
+         * 命中/未解各记一行 {@code [TRANSLATE]} 日志（from→to，每符号一次，供 NSME
+         * 报告工具解析）；构造器/{@code <clinit>} 与未知名不参与。
+         */
+        String resolveObfOwnerMojmapName(String owner, String name, String desc, boolean field) {
+            try {
+                if (owner == null || owner.isEmpty() || name == null || name.isEmpty()
+                        || "<init>".equals(name) || "<clinit>".equals(name)) {
+                    return null; // 构造器/类初始化器不参与成员改名（既有语义保持）
+                }
+                String argsOnly = field ? "" : argsOnlyDesc(desc);
+                // 数据源 1：宿主 ProGuard 反向表（owner obf internal → mojmap FQCN）。
+                String mojmapOwner = hostMappings.obfToClass.get(owner);
+                if (mojmapOwner != null) {
+                    String viaProguard = hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                            mojmapOwner, name, argsOnly));
+                    if (viaProguard != null && !viaProguard.equals(name)) {
+                        logTranslate(field, owner, name, desc, viaProguard, "proguard");
+                        return viaProguard;
+                    }
+                    if (!field) {
+                        String walked = walkHierarchy(mojmapOwner, name, argsOnly,
+                                new java.util.HashSet<>());
+                        if (walked != null && !walked.equals(name)) {
+                            logTranslate(field, owner, name, desc, walked, "proguard-hierarchy");
+                            return walked;
+                        }
+                    }
+                }
+                // 数据源 2：NexusIRemapper（未挂载/非反向表内 owner → 未知直通）。
+                NexusIRemapper remapper = NexusIRemapper.active();
+                if (remapper == null) {
+                    return null;
+                }
+                String moj = remapper.unmap(owner);
+                if (moj == null || moj.equals(owner)) {
+                    return null;
+                }
+                String[] descs;
+                if (desc == null) {
+                    descs = new String[] {null};
+                } else {
+                    String unmapped = remapper.unmapDesc(desc);
+                    descs = unmapped.equals(desc) ? new String[] {desc}
+                            : new String[] {desc, unmapped};
+                }
+                for (String d : descs) {
+                    String to = field ? remapper.mapFieldName(moj, name, d)
+                            : remapper.mapMethodName(moj, name, d);
+                    if (to != null && !to.equals(name)) {
+                        logTranslate(field, owner, name, desc, to, "iremapper");
+                        return to;
+                    }
+                }
+            } catch (Throwable ignored) {
+                // 红线：放行链绝不抛异常，未知直通（真实 NSME 可诊断）
+            }
+            return null;
+        }
+
+        /** SA-2.10：owner 是否为已知宿主 obf 类名（ProGuard 反向表或 IRemapper 反向表）。 */
+        private boolean isObfOwner(String owner) {
+            try {
+                if (owner == null || owner.isEmpty() || owner.startsWith("net/minecraft/")) {
+                    return false;
+                }
+                if (hostMappings.obfToClass.containsKey(owner)) {
+                    return true;
+                }
+                NexusIRemapper remapper = NexusIRemapper.active();
+                return remapper != null && !owner.equals(remapper.unmap(owner));
+            } catch (Throwable ignored) {
+                return false;
+            }
+        }
+
+        /** SA-2.10：[TRANSLATE] 日志去重集（每符号一行；有界防刷屏）。 */
+        private static final java.util.Set<String> TRANSLATE_LOGGED =
+                ConcurrentHashMap.newKeySet();
+
+        /** SA-2.10：[TRANSLATE] 单行日志（from→to；to=null 记 MISS，供 NSME 报告工具消费）。 */
+        private static void logTranslate(boolean field, String owner, String name,
+                String desc, String to, String source) {
+            try {
+                if (to == null && ("<init>".equals(name) || "<clinit>".equals(name))) {
+                    return; // 构造器/类初始化器不参与成员改名：有意跳过，非 MISS
+                }
+                String key = (field ? "F:" : "M:") + owner + "." + name + desc + "->" + to;
+                if (TRANSLATE_LOGGED.size() >= 4096 || !TRANSLATE_LOGGED.add(key)) {
+                    return;
+                }
+                String symbol = field ? owner + "." + name + ":" + desc
+                        : owner + "." + name + (desc == null ? "" : desc);
+                NexusLogger.info("[TRANSLATE] " + (field ? "FIELD " : "METHOD ") + symbol
+                        + " -> " + (to == null ? "MISS" : to)
+                        + " (obf-owner + mojmap-name passthrough, via=" + source + ")");
+            } catch (Throwable ignored) {
+                // 日志失败绝不影响放行
+            }
         }
 
         private String walkHierarchy(String mojmapOwner, String name, String argsOnly,

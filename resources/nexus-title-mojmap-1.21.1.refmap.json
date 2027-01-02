@@ -1,0 +1,7 @@
+{
+  "mappings": {
+    "nexus/mixin/client/MixinTitleScreen": {
+      "init()V": "aT_()V"
+    }
+  }
+}

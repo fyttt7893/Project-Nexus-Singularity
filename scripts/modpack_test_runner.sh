@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v10.0 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
+# modpack_test_runner.sh v10.1 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v10.1 变更（Round 2，SA-2.13）—— 资产预检（--preflight）+ 真跑前置自动预检：
+#   * --preflight：只读资产检查（0 进程 / 0 JVM / 不加锁、不建时间戳目录、不清理 round_*.json），
+#     逐项打印 OK/MISSING 清单 + 末行 PREFLIGHT-PASS / PREFLIGHT-FAIL（missing=N），exit 0/2。
+#     检查项：[1] modpacks/manifest.json；[2] 各整合包资产（status=downloaded 的包逐项检查
+#     modpacks/<slug>/mods/*.jar 或 manifest file 字段所指包文件 .mrpack 等；
+#     unavailable-on-modrinth 仅计数不参与判据）；[3] versions/<host>/server-<host>.jar
+#     （host = 位置参数，缺省 1.20.1）；[4] dist/nexus-loader.jar。
+#   * 真跑模式（非 dry-run 主流程与 --legacy-fetch）启动前自动调用同一预检：任一资产 MISSING
+#     → exit 2 并打印重建命令（python3 scripts/fetch_modpack.py ... /
+#     scripts/fetch_deps_and_assets.sh --only host,mods）——fail-closed，防语料/宿主被
+#     环境清除后盲跑；dry-run 不预检（0 JVM 占位、rc 恒 0 语义不变）。自动预检位于单实例锁内、
+#     round_*.json 清理之前（预检失败不破坏上一轮结果）。
 # v10.0 变更（Round 1，SA-1.14 runner 加固）—— per-round 结构化结果 + 轮询锁死 + 单实例锁：
 #   * per-round JSON：每轮结束写 results/modpack/round_<N>.json（round/verdict=PASS|FAILED/
 #     functional/failed/elapsed_s/mode/slots/stamp_dir）——真实模式 1 轮 = 1 个并发批次
@@ -85,6 +97,8 @@
 #   bash scripts/modpack_test_runner.sh --verify-cmd '<F7 template>' 1.20.4 # 完整模板见「验证入口」节（F7 完整示例）
 #   bash scripts/modpack_test_runner.sh --clean --keep 2                  # 清理 /tmp/nexus_modpack 历史目录
 #   bash scripts/modpack_test_runner.sh --legacy-fetch 1.20.1             # 旧 v8 fetch+boot 流程（真实测试）
+#   bash scripts/modpack_test_runner.sh --preflight                      # 只读资产预检（0 进程，exit 0/2）
+#   bash scripts/modpack_test_runner.sh --preflight 1.21.1                # 预检并按 host=1.21.1 检查 server jar
 #
 # 测试钩子（仅用于验证降级路径）：MODPACK_RUNNER_NO_PY7ZR=1 视为 py7zr 不存在。
 set -uo pipefail
@@ -103,6 +117,9 @@ NESTED_PACKS=1          # 1=展开 7z 内嵌套整合包 zip（mods/*.jar → �
 WORKBASE="$WORKBASE_DEFAULT"
 VERIFY_CMD=""
 LEGACY_FETCH=0
+PREFLIGHT=0             # --preflight（v10.1）：只读资产预检模式（不启动任何进程，exit 0/2）
+PREFLIGHT_MISSING=0     # v10.1：预检 MISSING 项计数（>0 → FAIL）
+PREFLIGHT_ITEMS=0       # v10.1：预检参与判据的条目总数（OK+MISSING，不含 INFO）
 KEEP_MERGED=0
 HOST="1.20.1"          # 旧接口：位置参数 hostVersion
 VOL_COUNT=0            # --mods-dir 模式下 find_volumes 不执行，保持 0
@@ -174,6 +191,7 @@ parse_args() {
       --keep-merged)  KEEP_MERGED=1 ;;
       --no-nested)   NESTED_PACKS=0 ;;
       --legacy-fetch) LEGACY_FETCH=1 ;;
+      --preflight)   PREFLIGHT=1 ;;   # v10.1：只读资产预检（与其他运行模式互斥，优先退出）
       --clean)       CLEAN=1 ;;
       -h|--help)     usage; exit 0 ;;
       --)            shift; while [ $# -gt 0 ]; do HOST="$1"; shift; done; break ;;
@@ -1053,6 +1071,155 @@ do_clean() {
   exit 0
 }
 
+# ---------------------------------------------------------------- 资产预检（v10.1，SA-2.13）
+# 只读资产检查（0 进程 / 0 JVM / 不写仓库）：
+#   [1] modpacks/manifest.json（整合包语料清单）
+#   [2] 各整合包资产：status=downloaded 的包逐项检查 modpacks/<slug>/mods/*.jar 或
+#       manifest file 字段所指包文件（.mrpack 等；fetch_modpack.py 产物布局为
+#       modpacks/<slug>/{<file>, index.json, mods/}）；unavailable-on-modrinth 仅计数
+#       不参与判据（Modrinth 无该包 ≠ 资产丢失）
+#   [3] versions/<host>/server-<host>.jar（host = 位置参数，缺省 1.20.1）
+#   [4] dist/nexus-loader.jar
+# 每项打印 OK/MISSING，末行 PREFLIGHT-PASS / PREFLIGHT-FAIL（missing=N）；返回 0/1。
+# --preflight 模式 exit 0/2；真跑模式（非 dry-run）启动前自动调用同一预检，缺失即 exit 2
+# 并打印重建命令（fail-closed：防语料/宿主被环境清除后盲跑）。cwd 必须为仓库根（入口已 cd）。
+preflight_line() {  # $1=OK|MISSING|INFO $2=资产名 $3=详情（可空）
+  printf '[PREFLIGHT] %-7s %s%s\n' "$1" "$2" "${3:+ — $3}"
+}
+
+print_rebuild_hints() {
+  cat <<'EOS'
+[PREFLIGHT] 重建命令（按缺失项补齐后重跑；均幂等可反复执行）：
+  python3 scripts/fetch_modpack.py --budget 3500 --count 16     # [1][2] modpacks 语料（manifest + mrpack + mods/）
+  bash scripts/fetch_deps_and_assets.sh --only host,mods        # [3] 宿主 server jar（+ mods 语料）
+  bash scripts/build.sh                                          # [4] dist/nexus-loader.jar
+EOS
+}
+
+# pack_asset_status <slug> <manifest-file字段> → stdout 命中详情；返回 0=OK 1=MISSING
+# 判定优先级：mods/*.jar ≥1 → manifest file 所指包文件 → slug 目录下任意 *.mrpack（兜底）
+pack_asset_status() {
+  local slug="$1" file="$2" d="modpacks/$1"
+  local njar=""
+  if [ -d "$d/mods" ]; then
+    njar="$(find "$d/mods" -maxdepth 1 -name '*.jar' -type f 2>/dev/null | wc -l | tr -d ' ')"
+    if [ "${njar:-0}" -gt 0 ]; then
+      printf 'mods/ %s jars' "$njar"
+      return 0
+    fi
+  fi
+  if [ -n "$file" ] && [ -f "$d/$file" ]; then
+    printf 'file %s' "$file"
+    return 0
+  fi
+  local mr=""
+  mr="$(find "$d" -maxdepth 1 -name '*.mrpack' -type f 2>/dev/null | head -n 1)"
+  if [ -n "$mr" ]; then
+    printf 'mrpack %s' "$(basename "$mr")"
+    return 0
+  fi
+  return 1
+}
+
+run_preflight() {  # → PREFLIGHT_MISSING/PREFLIGHT_ITEMS；返回 0=PASS 1=FAIL
+  PREFLIGHT_MISSING=0
+  PREFLIGHT_ITEMS=0
+  local ok=0 miss=0
+  printf '=== PREFLIGHT modpack_test_runner v10.1 (host=%s) — 只读资产检查，不启动任何进程 ===\n' "$HOST"
+
+  # ---- [1] modpacks/manifest.json
+  if [ -f modpacks/manifest.json ]; then
+    preflight_line OK modpacks/manifest.json
+    ok=$((ok + 1))
+  else
+    preflight_line MISSING modpacks/manifest.json "fetch_modpack.py 未跑或语料被环境清除"
+    miss=$((miss + 1))
+  fi
+
+  # ---- [2] 各整合包资产（manifest 可解析时逐包；解析失败计 1 项 MISSING）
+  local -a packs=()
+  local n_dl=0 n_unavail=0 mf_scan_done=0 row st slug file detail
+  if [ -f modpacks/manifest.json ]; then
+    if ! command -v python3 >/dev/null 2>&1; then
+      preflight_line MISSING modpacks/manifest.json "无 python3，无法解析逐包资产"
+      miss=$((miss + 1))
+    else
+      mapfile -t packs < <(python3 - modpacks/manifest.json <<'PY'
+import json, sys
+try:
+    m = json.load(open(sys.argv[1]))
+except Exception as e:
+    print("ERR\t\tmanifest 不可解析: %s" % e)
+    raise SystemExit
+for p in m.get("packs", []):
+    st = p.get("status", "")
+    if st == "downloaded":
+        print("DL\t%s\t%s" % (p.get("slug", ""), p.get("file", "")))
+    else:
+        print("NA\t%s\t%s" % (p.get("slug", ""), st))
+PY
+      )
+      mf_scan_done=1
+      for row in ${packs[@]+"${packs[@]}"}; do
+        st=""; slug=""; file=""
+        IFS=$'\t' read -r st slug file <<< "$row"
+        case "$st" in
+          NA)  n_unavail=$((n_unavail + 1)) ;;
+          ERR) mf_scan_done=0
+              preflight_line MISSING modpacks/manifest.json "$file"
+              miss=$((miss + 1)) ;;
+          DL)  n_dl=$((n_dl + 1))
+              detail=""
+              if detail="$(pack_asset_status "$slug" "$file")"; then
+                preflight_line OK "modpacks/$slug" "$detail"
+                ok=$((ok + 1))
+              else
+                preflight_line MISSING "modpacks/$slug" "无 mods/*.jar、无 ${file:-<file>}、无 *.mrpack"
+                miss=$((miss + 1))
+              fi ;;
+        esac
+      done
+      # 语料空壳：manifest 存在但无 status=downloaded 包（unavailable 不可装载）→ 判据失败
+      if [ "$mf_scan_done" -eq 1 ] && [ "$n_dl" -eq 0 ]; then
+        preflight_line MISSING "modpacks/ 语料" "manifest 无 status=downloaded 包（unavailable-on-modrinth $n_unavail 个）"
+        miss=$((miss + 1))
+      fi
+    fi
+  fi
+  if [ "$n_unavail" -gt 0 ]; then
+    preflight_line INFO "modpacks/ 语料" "unavailable-on-modrinth $n_unavail 个（不参与判据）"
+  fi
+
+  # ---- [3] versions/<host>/server-<host>.jar
+  local srv="versions/$HOST/server-$HOST.jar"
+  if [ -f "$srv" ]; then
+    preflight_line OK "$srv" "$(stat -c%s "$srv") 字节"
+    ok=$((ok + 1))
+  else
+    preflight_line MISSING "$srv" "host=$HOST；现有宿主目录: $(find versions -maxdepth 1 -mindepth 1 -type d -printf '%f ' 2>/dev/null)"
+    miss=$((miss + 1))
+  fi
+
+  # ---- [4] dist/nexus-loader.jar
+  if [ -f dist/nexus-loader.jar ]; then
+    preflight_line OK dist/nexus-loader.jar "$(stat -c%s dist/nexus-loader.jar) 字节 + dist/lib/*.jar ×$(find dist/lib -maxdepth 1 -name '*.jar' 2>/dev/null | wc -l | tr -d ' ')"
+    ok=$((ok + 1))
+  else
+    preflight_line MISSING dist/nexus-loader.jar "先构建（bash scripts/build.sh）"
+    miss=$((miss + 1))
+  fi
+
+  PREFLIGHT_MISSING=$miss
+  PREFLIGHT_ITEMS=$((ok + miss))
+  if [ "$miss" -eq 0 ]; then
+    printf 'PREFLIGHT-PASS items=%d missing=0 host=%s\n' "$PREFLIGHT_ITEMS" "$HOST"
+    return 0
+  fi
+  printf 'PREFLIGHT-FAIL items=%d missing=%d host=%s\n' "$PREFLIGHT_ITEMS" "$miss" "$HOST"
+  print_rebuild_hints
+  return 1
+}
+
 # ---------------------------------------------------------------- 旧 v8 流程（--legacy-fetch 完整保留）
 legacy_fetch_flow() {
   echo "=== LEGACY v8 FETCH+BOOT FLOW (host=$HOST) — 真实测试由主代理统一调度 ==="
@@ -1259,7 +1426,7 @@ PY
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v10.0 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v10.1 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
   RUN_T0=$SECONDS   # v10.0：MODPACK-SUMMARY 总耗时起点
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
@@ -1424,12 +1591,32 @@ cd "$(dirname "$0")/.." || die "无法定位仓库根"
 REPO_ROOT="$(pwd)"
 ROUNDS_DIR="$REPO_ROOT/results/modpack"
 
+# v10.1（SA-2.13）：--preflight 只读资产预检——锁前退出（不建锁、不建时间戳目录、
+# 不清理 round_*.json、不启动任何进程）；exit 0=PASS / 2=FAIL。与其他运行模式互斥（优先）。
+if [ "$PREFLIGHT" -eq 1 ]; then
+  if run_preflight; then
+    exit 0
+  fi
+  exit 2
+fi
+
 # 单实例锁（v10.0：flock results/modpack.lock，覆盖主流程与 --legacy-fetch；防止两个实例
 # 同时解包/写 /tmp/nexus_modpack 或交叉写 results/modpack。--clean 已在锁前退出，不受影响）
 if command -v flock >/dev/null 2>&1; then
   mkdir -p "$ROUNDS_DIR" || die "无法创建 $ROUNDS_DIR"
   exec 9>"$REPO_ROOT/results/modpack.lock"
   flock -n 9 || die "另一 modpack_test_runner 实例正在运行（锁: $REPO_ROOT/results/modpack.lock）"
+fi
+
+# v10.1（SA-2.13）：真跑模式（非 dry-run 主流程与 --legacy-fetch）启动前自动跑同一预检；
+# 任一资产 MISSING → exit 2（重建命令随 PREFLIGHT-FAIL 输出），不启动任何 JVM/服务端。
+# dry-run 不预检（0 JVM 占位、rc 恒 0 语义不变）；位于 round_*.json 清理之前，预检失败
+# 不破坏上一轮 per-round 结果。
+if [ "$DRY_RUN" -eq 0 ] || [ "$LEGACY_FETCH" -eq 1 ]; then
+  if ! run_preflight; then
+    err "真跑前置预检失败（missing=$PREFLIGHT_MISSING）→ exit 2；按上方重建命令补齐资产后重跑"
+    exit 2
+  fi
 fi
 
 # v10.0：per-round JSON 每次运行重写全套（单实例锁内清理上一轮 round_*.json，幂等）

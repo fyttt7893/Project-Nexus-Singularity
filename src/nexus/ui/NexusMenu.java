@@ -30,8 +30,9 @@ import nexus.net.NexusChannels;
  *   diag                 诊断（环境/侧别/通道/注册表指纹/冲突矩阵 + [CAPTURE] 六层捕获链
  *                        + [BOOT] nexus-boot-failed.txt 回显 + [PROBE] 探测心跳）
  *   gui                  F3 四标签页 GUI 无头渲染（PNG 落盘 dist/gui，打印路径与字节数）
- *   mixin list [modId]   混入矩阵
- *   mixin disable <modId> <config>   禁用冲突 mixin（持久化，F4 手动接管）
+ *   mixin list [modId]   混入矩阵（内核分片标注 [KERNEL-SHARD: locked]）
+ *   mixin disable <modId> <config>   禁用冲突 mixin（持久化，F4 手动接管；
+ *                        内核分片 nexus*.mixins.json 一律拒绝 —— SA-2.9 GUI 红线回执）
  *   mixin enable <modId> <config>    重新启用
  *   menu                 进入交互循环（-Dnexus.menu=true 时启动即进入）
  */
@@ -133,7 +134,8 @@ public final class NexusMenu {
     private static String help() {
         return "NexusMenu commands: mods | toggle <modId> | override <jar> <eco> <mc> | "
                 + "diag | gui | mixin list [modId] | mixin disable <modId> <config> | "
-                + "mixin enable <modId> <config> | channels | conflicts | help";
+                + "mixin enable <modId> <config> | channels | conflicts | help\n"
+                + "(kernel shards nexus*.mixins.json are locked: mixin disable refuses them)";
     }
 
     // ---------- mods / toggle ----------
@@ -455,9 +457,7 @@ public final class NexusMenu {
             return mixinList(parts.length > 2 ? parts[2] : null);
         }
         if ("disable".equals(parts[1]) && parts.length >= 4) {
-            nexus.conflict.ConflictResolver.disableMixin(parts[2], parts[3]);
-            MixinConflictGuard.refreshDisabled();
-            return "mixin config " + parts[3] + " of " + parts[2] + " DISABLED (persisted)";
+            return mixinDisable(parts[2], parts[3]);
         }
         if ("enable".equals(parts[1]) && parts.length >= 4) {
             nexus.conflict.ConflictResolver.enableMixin(parts[2], parts[3]);
@@ -466,6 +466,42 @@ public final class NexusMenu {
         }
         return "usage: mixin list [modId] | mixin disable <modId> <config> | "
                 + "mixin enable <modId> <config>";
+    }
+
+    // ---------- 内核分片红线：菜单禁用拒绝回执（SA-2.9，兑现 SA-1.10 REQUESTS 2） ----------
+
+    /**
+     * 内核分片拒绝回执的日志行前/后缀（单行 WARN；selfTest / 脚本 grep 面）。
+     * 完整形态：{@code [MIXIN-GUARD] kernel shard <name> cannot be disabled (GUI red-line surface)}。
+     */
+    static final String MIXIN_GUARD_PREFIX = "[MIXIN-GUARD] kernel shard ";
+    static final String MIXIN_GUARD_SUFFIX = " cannot be disabled (GUI red-line surface)";
+
+    /**
+     * 菜单侧 mixin 禁用入口（纯 JVM 可调用，无 AWT 依赖）。
+     *
+     * <p>SA-2.9：内核 mixin 分片（{@code nexus.mixins.json} / {@code nexus-title-*.mixins.json}
+     * / {@code nexus-server-obf.mixins.json} / {@code nexus-presence.mixins.json}，判定面为
+     * {@link MixinConflictGuard#isKernelShard}）是 GUI 红线面——内核 title 分片织入真实
+     * 客户端菜单，禁用 = 菜单消失且唯一接管面随之消失。Round 1（SA-1.10）已让仲裁/
+     * 门禁对其恒放行（落盘条目被忽略并在下次 analyze 对账清除），但本菜单此前仍回
+     * "DISABLED (persisted)"——UX 撒谎。此处前置拒绝：单行 {@code [MIXIN-GUARD]} 日志、
+     * 不调用 disableMixin（不落盘 = 持久化状态天然回滚）、回执明示拒绝原因。</p>
+     *
+     * @param modId      组件 id（仅用于回执与持久化键）
+     * @param configName mixin 配置名（资源根级名称）
+     * @return 人类可读回执（拒绝原因 / 已持久化结果）
+     */
+    public static String mixinDisable(String modId, String configName) {
+        if (MixinConflictGuard.isKernelShard(configName)) {
+            String name = configName == null ? "null" : configName.trim();
+            NexusLogger.warn(MIXIN_GUARD_PREFIX + name + MIXIN_GUARD_SUFFIX);
+            return "REFUSED: kernel shard '" + name + "' cannot be disabled (GUI red-line "
+                    + "surface; nothing persisted, shard stays registered)";
+        }
+        nexus.conflict.ConflictResolver.disableMixin(modId, configName);
+        MixinConflictGuard.refreshDisabled();
+        return "mixin config " + configName + " of " + modId + " DISABLED (persisted)";
     }
 
     private static String mixinList(String modId) {
@@ -491,14 +527,19 @@ public final class NexusMenu {
             sb.append("  ").append(e.getKey()).append(" <- ");
             List<String> tenants = new ArrayList<>();
             for (MixinConflictGuard.MixinConfig c : e.getValue()) {
-                String state = nexus.conflict.ConflictResolver.mixinDisabled(c.modId, c.configName)
-                        ? " [DISABLED]" : "";
+                // SA-2.9：内核分片恒不可禁用（白名单早退，毒化条目被忽略/对账清除）——
+                // 即便持久化表残留旧 DISABLE_MIXIN 条目也不标 [DISABLED]，改标锁定态
+                String state = MixinConflictGuard.isKernelShard(c.configName)
+                        ? " [KERNEL-SHARD: locked]"
+                        : nexus.conflict.ConflictResolver.mixinDisabled(c.modId, c.configName)
+                                ? " [DISABLED]" : "";
                 tenants.add(c.modId + ":" + c.configName + "(" + c.priority + ")" + state);
             }
             sb.append(String.join(", ", tenants)).append('\n');
             shown++;
         }
-        sb.append("(conflicts shown = multi-tenant targets; disable via mixin disable)");
+        sb.append("(conflicts shown = multi-tenant targets; disable via mixin disable; "
+                + "kernel shards are locked and cannot be disabled)");
         return sb.toString();
     }
 

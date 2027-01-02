@@ -1,3 +1,0 @@
-[2027-01-02 05:40:17.143Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
-[2027-01-02 05:40:17.187Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/results/real_gui/game/results/real_gui/game/nexus-report.json
-[2027-01-02 05:40:23.342Z] [INFO] [NexusLoader] Mixin transform fof: 12492B -> 12492B (changed=false)

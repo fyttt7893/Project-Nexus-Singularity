@@ -147,16 +147,50 @@ public final class TitleScreenHook {
                 narration = null;
             }
         }
-        Object button = buttonClass
-                .getConstructor(int.class, int.class, int.class, int.class,
-                        componentClass, onPressClass, narrationClass)
-                .newInstance(4, 4, 120, 20, caption, onPress, narration);
+        Object button = newButton(buttonClass, onPressClass, narrationClass,
+                componentClass, caption, onPress, narration);
         Method add = findAdd(screen.getClass(), addName, renderableClass);
         if (add == null) {
             throw new NoSuchMethodException(addName + "(Renderable)");
         }
         add.invoke(screen, button);
         return 1;
+    }
+
+    /**
+     * V9.7：按钮构造双路径——①声明构造器 + setAccessible（getConstructor 要求 public，
+     * 混淆宿主上 7 参构造器非 public 时 NoSuchMethodException——真实 1.21.1 实证）；
+     * ②Button$Builder API 兜底（builder(Component,OnPress) -> bounds(IIII) -> build()，
+     * obf 名来自 titlescreen.properties 的 builder/bounds/build 键，缺键时按
+     * 1.20.4+ 家族约定 a/a 解析）。
+     */
+    private static Object newButton(Class<?> buttonClass, Class<?> onPressClass,
+            Class<?> narrationClass, Class<?> componentClass, Object caption,
+            Object onPress, Object narration) throws Exception {
+        // 路径一：声明构造器（可访问性放宽）
+        try {
+            java.lang.reflect.Constructor<?> ctor = buttonClass.getDeclaredConstructor(
+                    int.class, int.class, int.class, int.class,
+                    componentClass, onPressClass, narrationClass);
+            ctor.setAccessible(true);
+            return ctor.newInstance(4, 4, 120, 20, caption, onPress, narration);
+        } catch (NoSuchMethodException declaredMissing) {
+            // 继续 Builder 兜底
+        }
+        // 路径二：Builder API
+        String v = System.getProperty("nexus.baseGameVersion");
+        Class<?> builderClass = Class.forName(
+                buttonClass.getName() + "$Builder", false, buttonClass.getClassLoader());
+        java.lang.reflect.Method builder = buttonClass.getMethod(
+                System.getProperty("nexus.obf.builder", "a"), componentClass, onPressClass);
+        Object b = builder.invoke(null, caption, onPress);
+        java.lang.reflect.Method bounds = builderClass.getMethod(
+                System.getProperty("nexus.obf.bounds", "a"),
+                int.class, int.class, int.class, int.class);
+        bounds.invoke(b, 4, 4, 120, 20);
+        java.lang.reflect.Method build = builderClass.getMethod(
+                System.getProperty("nexus.obf.build", "a"));
+        return build.invoke(b);
     }
 
     /**
@@ -294,15 +328,20 @@ public final class TitleScreenHook {
 
     /** 在类层次上查找 addRenderableOnly(Renderable)（宿主真实 Screen API）。 */
     private static Method findAdd(Class<?> type, String name, Class<?> renderable) {
+        // V9.7：addRenderableOnly 在 1.21.1 是 protected（fod.a(fjp) 实测）——
+        // getMethod 只返回 public 必 miss；改用 getDeclaredMethod + setAccessible
+        // 逐层上溯（ unnamed module 全包开放，跨加载器可访问）。
         for (Class<?> c = type; c != null; c = c.getSuperclass()) {
             try {
-                Method m = c.getMethod(name, renderable);
+                Method m = c.getDeclaredMethod(name, renderable);
                 if (!m.isAccessible()) {
                     m.setAccessible(true);
                 }
                 return m;
             } catch (NoSuchMethodException ignored) {
                 // 继续向父类查找
+            } catch (Throwable accessFailure) {
+                // setAccessible 失败（极端安全策略）：继续上溯
             }
         }
         return null;

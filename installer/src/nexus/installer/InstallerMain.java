@@ -335,11 +335,17 @@ public final class InstallerMain {
         return null;
     }
 
-    /** 从 loader jar 的 manifest 读版本（真实 MANIFEST.MF 解析）。 */
+    /** 从 loader jar 的 manifest 读版本（真实 MANIFEST.MF 解析）。
+     *  SA-2.2：无 MANIFEST.MF 的 zip（或 manifest 不可读）按缺省版本处理并放行到
+     *  loaderHardVerify 给出缺陷原因——此前 getManifest()==null 直接 NPE，畸形 loader
+     *  会以"[安装器错误]"崩溃退出 2（而非干净的写盘前拒绝退出 3）。 */
     static String readLoaderVersion(Path loaderJar) {
         try (java.util.jar.JarFile jf = new java.util.jar.JarFile(loaderJar.toFile())) {
-            String v = jf.getManifest().getMainAttributes()
-                    .getValue("Implementation-Version");
+            java.util.jar.Manifest manifest = jf.getManifest();
+            if (manifest == null) {
+                return "2.0.0";
+            }
+            String v = manifest.getMainAttributes().getValue("Implementation-Version");
             return v != null ? v : "2.0.0";
         } catch (IOException e) {
             return "2.0.0";

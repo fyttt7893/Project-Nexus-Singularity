@@ -1,5 +1,22 @@
 package nexus.gui;
 
+import java.awt.BorderLayout;
+import java.awt.Canvas;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.Frame;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Label;
+import java.awt.Rectangle;
+import java.awt.Robot;
+import java.awt.Window;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseWheelEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.awt.image.BufferedImage;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +27,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+
+import javax.imageio.ImageIO;
 
 import nexus.core.ModArtifact;
 import nexus.core.NexusLogger;
@@ -41,7 +61,11 @@ import nexus.runtime.BehaviorProbe;
  *   <li><b>Mixin Conflicts</b> —— {@code nexus.conflict.ConflictResolver}
  *       的 pending/persistedSnapshot 真实冲突与决策 + {@code nexus.mixin.
  *       MixinConflictGuard} 的多租户矩阵；每项启用/禁用复选框接线到
- *       ConflictResolver.disableMixin/enableMixin 真实持久化 API。</li>
+ *       ConflictResolver.disableMixin/enableMixin 真实持久化 API。
+ *       <b>SA-2.9 内核分片红线</b>：内核 mixin 分片（nexus.mixins.json /
+ *       nexus-title-*.mixins.json / nexus-server-obf / nexus-presence）不渲染
+ *       复选框，改渲染置灰只读行（[locked]），程序化禁用路径一律拒绝并打
+ *       {@code [MIXIN-GUARD]} 日志、不落盘。</li>
  * </ol>
  *
  * <p><b>反射桥说明</b>：ConflictResolver、MixinConflictGuard 与
@@ -104,6 +128,29 @@ public class GuiNexusConfig extends Screen {
      * 不触碰 NexusKernel（引用仅在握手路径），反射调用运行时零副作用。
      */
     static final String CLASS_NEXUS_CHANNELS = "nexus.net.NexusChannels";
+
+    // ---------- SA-2.9：内核分片红线（GUI 侧拒绝回执） ----------
+
+    /**
+     * 内核分片拒绝回执的日志行前/后缀（单行 WARN；与 NexusMenu 同文案，
+     * selfTest / 脚本 grep 面）。完整形态：
+     * {@code [MIXIN-GUARD] kernel shard <name> cannot be disabled (GUI red-line surface)}。
+     */
+    static final String MIXIN_GUARD_PREFIX = "[MIXIN-GUARD] kernel shard ";
+    static final String MIXIN_GUARD_SUFFIX = " cannot be disabled (GUI red-line surface)";
+    /**
+     * 内核分片精确名保守兜底（仅当 MixinConflictGuard 类不可加载/方法缺席时启用；
+     * 权威判定面仍是 Guard.isKernelShard，正常路径不读本表）。与 Guard.KERNEL_MIXIN_CONFIGS 逐字一致。
+     */
+    static final List<String> KERNEL_SHARD_FALLBACK_NAMES = List.of(
+            "nexus.mixins.json",
+            "nexus-title-obf.mixins.json",
+            "nexus-title-mojmap.mixins.json",
+            "nexus-server-obf.mixins.json",
+            "nexus-presence.mixins.json");
+    /** 版本化 title 分片命名模式（{@code nexus-title-<profile>.mixins.json}）。 */
+    static final String KERNEL_TITLE_PREFIX = "nexus-title-";
+    static final String MIXINS_JSON_SUFFIX = ".mixins.json";
 
     /** 标题文字色（亮蓝强调）。 */
     private static final int COLOR_TITLE = 0x7EC8E3;
@@ -533,11 +580,12 @@ public class GuiNexusConfig extends Screen {
 
     private void buildMixinConflictsTab() {
         List<Widget> page = tabContents.get(TAB_MIXIN_CONFLICTS);
-        page.add(new TextPanel(CONTENT_X, CONTENT_Y, CONTENT_W, 30, List.of(
+        page.add(new TextPanel(CONTENT_X, CONTENT_Y, CONTENT_W, 44, List.of(
                 "NexusLoader F3 · Mixin Conflicts",
-                "来源: ConflictResolver + MixinConflictGuard (反射桥接真实 API)"),
+                "来源: ConflictResolver + MixinConflictGuard (反射桥接真实 API)",
+                "内核分片 nexus*.mixins.json 为 GUI 红线面 · 不可禁用（显示为置灰 [locked] 行）"),
                 COLOR_TITLE, COLOR_MUTE));
-        page.add(new ScrollList(CONTENT_X, CONTENT_Y + 34, CONTENT_W, 140,
+        page.add(new ScrollList(CONTENT_X, CONTENT_Y + 48, CONTENT_W, 126,
                 mixinConflictLines()));
         List<MixinTenant> tenants = conflictingMixinTenants();
         int y = CONTENT_Y + 178;
@@ -551,6 +599,17 @@ public class GuiNexusConfig extends Screen {
         int shown = Math.min(tenants.size(), MAX_MIXIN_SWITCHES);
         for (int i = 0; i < shown; i++) {
             MixinTenant tenant = tenants.get(i);
+            if (isKernelShard(tenant.configName)) {
+                // SA-2.9：内核分片不渲染复选框（CheckboxWidget 无置灰态，且本类不拥有该
+                // 控件），改为置灰只读行——用户无法从 GUI 选择禁用；程序化路径由
+                // setMixinEnabled 二次拒绝（不落盘 + [MIXIN-GUARD] 日志）
+                page.add(new TextPanel(CONTENT_X, y, CONTENT_W, CheckboxWidget.ROW_HEIGHT,
+                        List.of("[locked] " + tenant.modId + " :: " + tenant.configName
+                                + " — 内核分片，不可禁用（GUI 红线面）"),
+                        COLOR_MUTE, COLOR_MUTE));
+                y += CheckboxWidget.ROW_HEIGHT;
+                continue;
+            }
             page.add(new CheckboxWidget(CONTENT_X, y, CONTENT_W,
                     CheckboxWidget.ROW_HEIGHT,
                     tenant.modId + " :: " + tenant.configName + " — 启用该 mixin",
@@ -672,11 +731,60 @@ public class GuiNexusConfig extends Screen {
         return Boolean.TRUE.equals(result);
     }
 
+    // ---------------- SA-2.9：内核分片红线（GUI 侧拒绝回执） ----------------
+
+    /**
+     * 是否内核 mixin 分片（GUI 红线面，不可禁用）。权威判定面为
+     * {@code MixinConflictGuard.isKernelShard}（反射桥，保持本包零依赖独立编译不变量）；
+     * Guard 不可加载/方法缺席时退 {@link #fallbackKernelShard}（fail-closed：
+     * 红线面宁可多拒，不可放过）。配置名按资源根级名称精确比较，带路径同名第三方资源不在此列。
+     */
+    static boolean isKernelShard(String configName) {
+        if (configName == null) {
+            return false;
+        }
+        Object verdict = new ReflectionBridge(CLASS_MIXIN_GUARD).call("isKernelShard", configName);
+        if (verdict instanceof Boolean) {
+            return (Boolean) verdict;
+        }
+        return fallbackKernelShard(configName);
+    }
+
+    /**
+     * 内核分片保守兜底判定（五精确名 或 {@code nexus-title-<profile>.mixins.json} 模式；
+     * 与 Guard.isKernelShard 同语义）。仅 Guard 不可用时启用，见 {@link #isKernelShard}。
+     */
+    static boolean fallbackKernelShard(String configName) {
+        if (configName == null) {
+            return false;
+        }
+        String n = configName.trim();
+        if (KERNEL_SHARD_FALLBACK_NAMES.contains(n)) {
+            return true;
+        }
+        return n.length() > KERNEL_TITLE_PREFIX.length() + MIXINS_JSON_SUFFIX.length()
+                && n.startsWith(KERNEL_TITLE_PREFIX) && n.endsWith(MIXINS_JSON_SUFFIX);
+    }
+
     /**
      * 切换 mixin 启用态并立即持久化（ConflictResolver.enableMixin/disableMixin
      * 反射 + MixinConflictGuard.refreshDisabled 缓存刷新）。
+     *
+     * <p>SA-2.9 内核分片红线：{@code enable=false} 且配置名为内核分片 → <b>拒绝</b>：
+     * 单行 {@code [MIXIN-GUARD] kernel shard <name> cannot be disabled (GUI red-line surface)}
+     * 日志、不调用 disableMixin（不落盘 = 持久化状态天然回滚）、返回 false 供调用方回滚 UI。
+     * 内核分片在 Mixin Conflicts 页已渲染为置灰 [locked] 行（无复选框），本判定是
+     * 程序化路径（复选框回调 / 反射调用）的二次防线。enable=true 恒放行（等价于
+     * 清除可能残留的毒化条目）。</p>
+     *
+     * @return 操作是否真实生效（拒绝/反射不可用均 false）
      */
-    static void setMixinEnabled(String modId, String configName, boolean enable) {
+    static boolean setMixinEnabled(String modId, String configName, boolean enable) {
+        if (!enable && isKernelShard(configName)) {
+            String name = configName == null ? "null" : configName.trim();
+            NexusLogger.warn(MIXIN_GUARD_PREFIX + name + MIXIN_GUARD_SUFFIX);
+            return false;
+        }
         ReflectionBridge resolver = new ReflectionBridge(CLASS_CONFLICT_RESOLVER);
         boolean done = resolver.callVoid(enable ? "enableMixin" : "disableMixin",
                 modId, configName);
@@ -684,6 +792,416 @@ public class GuiNexusConfig extends Screen {
             new ReflectionBridge(CLASS_MIXIN_GUARD).callVoid("refreshDisabled");
             NexusLogger.result("F3-GUI-MIXIN-" + (enable ? "ENABLED" : "DISABLED")
                     + ": " + modId + " :: " + configName + " (persisted)");
+        }
+        return done;
+    }
+
+    // ==================== 真实窗口截图链入口（V9.7） ====================
+
+    /** 截图链入口：真实窗口宽（像素）。 */
+    public static final int WINDOW_WIDTH = 1024;
+    /** 截图链入口：真实窗口高（像素）。 */
+    public static final int WINDOW_HEIGHT = 768;
+    /** 窗口自 SHOWN 起默认保持时长（ms）：覆盖外部 Xvfb -fbdir 抓帧窗口。 */
+    public static final long DEFAULT_HOLD_MS = 10_000L;
+    /** SHOWN 后、Robot 截图前的渲染沉降等待（ms）。 */
+    static final long SETTLE_MS = 3_000L;
+    /** 真实窗口内界面四周最小留白（像素）。 */
+    private static final int WINDOW_MARGIN = 16;
+    /** 真实窗口底色（比界面底色更深，截图上可区分窗口区与界面区）。 */
+    private static final int WINDOW_BACKGROUND = 0x14161A;
+    /** 真实窗口标题/状态文字色。 */
+    private static final int WINDOW_TEXT = 0x9AA4B2;
+    /** 截图链入口用法行（--help 打印）。 */
+    static final String SCREENSHOT_ENTRY_USAGE =
+            "usage: java [-Djava.awt.headless=false] -cp <classes:lib/*> nexus.gui.GuiNexusConfig"
+            + " --screenshot <output.png> --work <dir> [--hold <ms>=10000] [--tab <0..3>=0]"
+            + " | --help";
+
+    /**
+     * AWT 配置界面截图链入口：把本界面（真实 Tab/控件）显示到 1024x768 的
+     * 真实 java.awt.Frame，保持一段时间后退出——证明配置 GUI 在 Xvfb 无头环境真实渲染。
+     *
+     * <p>流程：① {@link AwtGuiRenderer#isDisplayAvailable()} 探测先行（Toolkit 加载：
+     * headless / HeadlessException / 本地库缺失 / X server 不可达均打印
+     * {@code GUI-CONFIG-AWT: DEGRADED} 降级行，不抛异常）→ ② 组装界面（数据源与
+     * F3 菜单同源）并四页离屏 PNG 落盘 {@code <work>/gui-config-tabs/}（无显示环境但
+     * headless 时也执行，作为渲染真实的旁证）→ ③ 探测失败则退出码 3 结束（不伪造截图）→
+     * ④ 创建 Frame + Canvas（2x 高分辨率帧，点击/滚轮直接分发到真实控件），
+     * 首帧绘制后打印 {@code GUI-CONFIG-AWT: SHOWN (1024x768, tabs=N)} →
+     * ⑤ 沉降 {@value #SETTLE_MS}ms 后用 java.awt.Robot 截屏写到 {@code --screenshot}
+     * （XTEST 不可用时打印 HINT 行改走 Xvfb -fbdir 外部截图，{@code SHOT-SOURCE=none}）→
+     * ⑥ 窗口自 SHOWN 起保持 {@code --hold}（缺省 {@value #DEFAULT_HOLD_MS}ms）后 dispose 退出 0。
+     * 摘要行同时写入 {@code <work>/gui-config-awt.txt}。</p>
+     *
+     * <p>退出码：0 = 真实窗口已显示并保持；2 = 参数错误；3 = 显示环境不可用（降级）；
+     * 1 = 其他异常。</p>
+     *
+     * @param args {@code --screenshot <png>} {@code --work <dir>} {@code --hold <ms>} {@code --tab <n>}
+     */
+    public static void main(String[] args) {
+        System.exit(runScreenshotEntry(args));
+    }
+
+    /**
+     * 截图链入口主体（返回退出码，便于自测调用不杀 JVM）。
+     *
+     * @param args 同 {@link #main} 参数
+     * @return 退出码（0/1/2/3，语义见 {@link #main}）
+     */
+    static int runScreenshotEntry(String[] args) {
+        Path screenshot = null;
+        Path work = null;
+        long holdMs = DEFAULT_HOLD_MS;
+        int initialTab = TAB_MOD_LIST;
+        try {
+            for (int i = 0; i < args.length; i++) {
+                switch (args[i]) {
+                    case "--screenshot":
+                        screenshot = Paths.get(args[++i]);
+                        break;
+                    case "--work":
+                        work = Paths.get(args[++i]);
+                        break;
+                    case "--hold":
+                        holdMs = Long.parseLong(args[++i]);
+                        break;
+                    case "--tab":
+                        initialTab = Integer.parseInt(args[++i]);
+                        break;
+                    case "--help":
+                    case "-h":
+                        System.out.println(SCREENSHOT_ENTRY_USAGE);
+                        return 0;
+                    default:
+                        System.out.println("GUI-CONFIG-AWT: UNKNOWN-ARG " + args[i]);
+                        System.out.println(SCREENSHOT_ENTRY_USAGE);
+                        return 2;
+                }
+            }
+            if (holdMs < 0) {
+                throw new IllegalArgumentException("--hold must be >= 0: " + holdMs);
+            }
+        } catch (RuntimeException e) {
+            System.out.println("GUI-CONFIG-AWT: BAD-ARGS " + e.getClass().getSimpleName()
+                    + ": " + e.getMessage());
+            System.out.println(SCREENSHOT_ENTRY_USAGE);
+            return 2;
+        }
+        List<String> summary = new ArrayList<>();
+        Frame frame = null;
+        try {
+            // ① 显示环境探测先行（Toolkit 加载暴露 libXtst 缺失 / X server 不可达；降级行不抛异常）
+            boolean displayOk = AwtGuiRenderer.isDisplayAvailable();
+            boolean offscreenOk = displayOk || AwtGuiRenderer.isHeadless();
+            GuiNexusConfig screen = build();
+            emit(summary, "GUI-CONFIG-AWT: BUILD tabs=" + TAB_TITLES.size()
+                    + " widgets=" + screen.widgets().size()
+                    + " headless=" + AwtGuiRenderer.isHeadless()
+                    + " display=" + System.getenv("DISPLAY")
+                    + " displayAvailable=" + displayOk);
+
+            // ② 四页离屏真实渲染（无显示环境但 headless 时仍是渲染真实的旁证）
+            if (work != null && offscreenOk) {
+                List<Path> pngs = screen.renderEachTab(work.resolve("gui-config-tabs"));
+                long bytes = 0;
+                for (Path png : pngs) {
+                    bytes += Files.size(png);
+                }
+                emit(summary, "GUI-CONFIG-AWT: OFFSCREEN pages=" + pngs.size()
+                        + " bytes=" + bytes + " dir=" + work.toAbsolutePath().resolve("gui-config-tabs"));
+            }
+            screen.selectTab(initialTab);
+
+            // ③ 显示环境不可用 → 降级退出 3（不伪造截图）
+            if (!displayOk) {
+                emit(summary, "GUI-CONFIG-AWT: DEGRADED exit=3 (no real window shown;"
+                        + " offscreen PNGs under --work are render evidence only)");
+                writeSummary(work, summary);
+                return 3;
+            }
+
+            // ④ 真实 Frame 1024x768 + Canvas（首帧由 EDT 绘制）
+            frame = new Frame("NexusLoader Config (AWT " + WINDOW_WIDTH + "x" + WINDOW_HEIGHT + ")");
+            frame.setLayout(new BorderLayout());
+            Label status = new Label(" ", Label.CENTER);
+            ConfigCanvas canvas = new ConfigCanvas(screen, status::setText);
+            frame.add(canvas, BorderLayout.CENTER);
+            frame.add(status, BorderLayout.SOUTH);
+            frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+            frame.setLocation(0, 0);
+            frame.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosing(WindowEvent e) {
+                    e.getWindow().dispose();
+                }
+            });
+            long shownAt = System.currentTimeMillis();
+            frame.setVisible(true);
+            if (!canvas.awaitFirstPaint(SETTLE_MS)) {
+                emit(summary, "GUI-CONFIG-AWT: WARN first paint not observed within " + SETTLE_MS + "ms");
+            }
+            emit(summary, "GUI-CONFIG-AWT: SHOWN (" + WINDOW_WIDTH + "x" + WINDOW_HEIGHT
+                    + ", tabs=" + TAB_TITLES.size() + ")");
+            System.out.flush();
+
+            // ⑤ 沉降 3s → Robot 截屏（XTEST 不可用则提示 Xvfb -fbdir 外部截图）
+            sleepQuietly(SETTLE_MS - (System.currentTimeMillis() - shownAt));
+            boolean robotOk = captureWithRobot(frame, screenshot, summary);
+
+            // ⑥ 自 SHOWN 起保持 holdMs（外部 fbdir 抓帧窗口），然后 dispose
+            sleepQuietly(holdMs - (System.currentTimeMillis() - shownAt));
+            frame.dispose();
+            emit(summary, "GUI-CONFIG-AWT: CLOSED heldMs=" + (System.currentTimeMillis() - shownAt)
+                    + " tab=" + screen.selectedTab() + " shotSource=" + (robotOk ? "robot" : "none")
+                    + " exit=0");
+            writeSummary(work, summary);
+            return 0;
+        } catch (Throwable t) {
+            System.err.println("GUI-CONFIG-AWT: FAIL " + t.getClass().getName() + ": " + t.getMessage());
+            t.printStackTrace(System.err);
+            emit(summary, "GUI-CONFIG-AWT: FAIL " + t.getClass().getSimpleName() + ": " + t.getMessage()
+                    + " exit=1");
+            writeSummary(work, summary);
+            return 1;
+        } finally {
+            if (frame != null) {
+                frame.dispose();
+            }
+        }
+    }
+
+    /**
+     * Robot 真实截屏：截取窗口所在屏幕区域写入 screenshot（null 则只统计不落盘）。
+     * 任何失败（XTEST 缺失 / AWTException / HeadlessException）只打印 HINT 与
+     * {@code SHOT-SOURCE=none} 行并返回 false——绝不伪造截图文件。
+     */
+    private static boolean captureWithRobot(Window window, Path screenshot, List<String> summary) {
+        try {
+            Rectangle bounds = window.getBounds();
+            BufferedImage shot = new Robot().createScreenCapture(bounds);
+            if (screenshot != null) {
+                if (screenshot.getParent() != null) {
+                    Files.createDirectories(screenshot.getParent());
+                }
+                ImageIO.write(shot, "png", screenshot.toFile());
+            }
+            emit(summary, "GUI-CONFIG-AWT: SHOT-SOURCE=robot path=" + screenshot
+                    + " bytes=" + (screenshot == null ? 0 : Files.size(screenshot))
+                    + " region=" + bounds.width + "x" + bounds.height
+                    + " nonblank=" + String.format(Locale.ROOT, "%.3f", nonblankRatio(shot)));
+            return true;
+        } catch (Throwable t) {
+            emit(summary, "GUI-CONFIG-AWT: HINT Robot unavailable (" + t.getClass().getSimpleName()
+                    + ": " + t.getMessage() + ") -- capture via Xvfb -fbdir + tools/xwd2png.py"
+                    + " while the window is held");
+            emit(summary, "GUI-CONFIG-AWT: SHOT-SOURCE=none");
+            return false;
+        }
+    }
+
+    /**
+     * 非空白占比（与 tools/xwd2png.py 同口径）：64x64 采样中与首像素色差 &gt;24 的像素比例。
+     */
+    static double nonblankRatio(BufferedImage image) {
+        final int grid = 64;
+        int differ = 0;
+        int first = 0;
+        for (int gy = 0; gy < grid; gy++) {
+            for (int gx = 0; gx < grid; gx++) {
+                int rgb = image.getRGB(gx * image.getWidth() / grid, gy * image.getHeight() / grid);
+                if (gx == 0 && gy == 0) {
+                    first = rgb;
+                }
+                if (Math.abs(((rgb >> 16) & 0xFF) - ((first >> 16) & 0xFF))
+                        + Math.abs(((rgb >> 8) & 0xFF) - ((first >> 8) & 0xFF))
+                        + Math.abs((rgb & 0xFF) - (first & 0xFF)) > 24) {
+                    differ++;
+                }
+            }
+        }
+        return differ / (double) (grid * grid);
+    }
+
+    /** 打印并记录摘要行。 */
+    private static void emit(List<String> summary, String line) {
+        summary.add(line);
+        System.out.println(line);
+    }
+
+    /** 摘要落盘 {@code <work>/gui-config-awt.txt}（work 为 null 时跳过）。 */
+    private static void writeSummary(Path work, List<String> summary) {
+        if (work == null) {
+            return;
+        }
+        try {
+            Files.createDirectories(work);
+            Files.write(work.resolve("gui-config-awt.txt"),
+                    String.join("\n", summary).getBytes(StandardCharsets.UTF_8));
+        } catch (java.io.IOException e) {
+            System.err.println("GUI-CONFIG-AWT: WARN summary write failed: " + e);
+        }
+    }
+
+    /** 可中断的静默睡眠（负值忽略）。 */
+    private static void sleepQuietly(long ms) {
+        if (ms <= 0) {
+            return;
+        }
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /**
+     * 真实窗口画布：用 {@link AwtGuiRenderer} 以整数倍缩放（按画布尺寸自适应，
+     * 1024x768 下为 2x）重绘当前标签页并居中贴图；鼠标点击/滚轮按缩放逆映射后
+     * 直接分发到 {@link Screen#onMouseClick}/{@link Screen#onScroll}（真实控件链，
+     * TabBar 切页 / ScrollList 滚动即生效）。
+     */
+    static final class ConfigCanvas extends Canvas {
+
+        private static final long serialVersionUID = 1L;
+        private static final Font WINDOW_FONT = new Font(Font.SANS_SERIF, Font.PLAIN, 13);
+
+        private final transient GuiNexusConfig screen;
+        private final transient java.util.function.Consumer<String> status;
+        private final transient Object lock = new Object();
+        private transient BufferedImage image;
+        private transient boolean painted;
+
+        ConfigCanvas(GuiNexusConfig screen, java.util.function.Consumer<String> status) {
+            this.screen = screen;
+            this.status = status;
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    int scale = imageScale();
+                    if (scale <= 0) {
+                        return;
+                    }
+                    int sx = (int) Math.floor((e.getX() - offsetX()) / (double) scale);
+                    int sy = (int) Math.floor((e.getY() - offsetY()) / (double) scale);
+                    if (screen.onMouseClick(sx, sy)) {
+                        rerender();
+                        repaint();
+                    }
+                }
+            });
+            addMouseWheelListener(this::onWheel);
+        }
+
+        private void onWheel(MouseWheelEvent e) {
+            screen.onScroll(e.getWheelRotation());
+            rerender();
+            repaint();
+        }
+
+        /**
+         * 当前帧缩放倍率（帧宽 / 逻辑宽；无帧为 0）。注意必须写全限定名：本类继承
+         * {@code Component implements ImageObserver}，其常量 WIDTH=1/HEIGHT=2 会遮蔽
+         * 外围类同名字段（曾导致帧被建成 4x8 像素的空帧）。
+         */
+        int imageScale() {
+            synchronized (lock) {
+                return image == null ? 0 : image.getWidth() / GuiNexusConfig.WIDTH;
+            }
+        }
+
+        /** 界面在画布中的水平居中偏移。 */
+        int offsetX() {
+            BufferedImage img = current();
+            return (getWidth() - (img == null ? 0 : img.getWidth())) / 2;
+        }
+
+        /** 界面在画布中的垂直居中偏移。 */
+        int offsetY() {
+            BufferedImage img = current();
+            return (getHeight() - (img == null ? 0 : img.getHeight())) / 2;
+        }
+
+        private BufferedImage current() {
+            synchronized (lock) {
+                return image;
+            }
+        }
+
+        /** 按画布尺寸重绘当前页（整数缩放，至少 1x，至多 4x）。 */
+        void rerender() {
+            int scale = fitScale();
+            AwtGuiRenderer renderer = new AwtGuiRenderer();
+            renderer.begin(GuiNexusConfig.WIDTH, GuiNexusConfig.HEIGHT, scale);
+            screen.renderAll(renderer);
+            renderer.end();
+            BufferedImage next = renderer.frameImage();
+            synchronized (lock) {
+                image = next;
+            }
+            status.accept(TAB_TITLES.get(screen.selectedTab())
+                    + "  ·  tab " + (screen.selectedTab() + 1) + "/" + TAB_TITLES.size()
+                    + "  ·  frame " + next.getWidth() + "x" + next.getHeight()
+                    + "  ·  click a tab / scroll a list -- real GuiNexusConfig widgets");
+        }
+
+        private int fitScale() {
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= WINDOW_MARGIN * 2 || h <= WINDOW_MARGIN * 2) {
+                return 1;
+            }
+            return Math.max(1, Math.min(4,
+                    Math.min((w - WINDOW_MARGIN * 2) / GuiNexusConfig.WIDTH,
+                            (h - WINDOW_MARGIN * 2) / GuiNexusConfig.HEIGHT)));
+        }
+
+        @Override
+        public void paint(Graphics g) {
+            BufferedImage img = current();
+            if (img == null) {
+                rerender();
+                img = current();
+            }
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setColor(new Color(WINDOW_BACKGROUND));
+            g2.fillRect(0, 0, getWidth(), getHeight());
+            g2.setFont(WINDOW_FONT);
+            g2.setColor(new Color(WINDOW_TEXT));
+            g2.drawString("NexusLoader Config GUI  ·  java.awt real window " + WINDOW_WIDTH + "x"
+                    + WINDOW_HEIGHT + "  ·  DISPLAY=" + System.getenv("DISPLAY")
+                    + "  ·  tab: " + TAB_TITLES.get(screen.selectedTab()), 8, 18);
+            if (img != null) {
+                int ox = offsetX();
+                int oy = offsetY();
+                g2.drawImage(img, ox, oy, null);
+                g2.setColor(new Color(0x3A3F4A));
+                g2.drawRect(ox - 1, oy - 1, img.getWidth() + 1, img.getHeight() + 1);
+            }
+            synchronized (lock) {
+                painted = true;
+                lock.notifyAll();
+            }
+        }
+
+        @Override
+        public void update(Graphics g) {
+            paint(g);
+        }
+
+        /** 等待首帧绘制（EDT paint 通知）。 */
+        boolean awaitFirstPaint(long timeoutMs) throws InterruptedException {
+            long deadline = System.currentTimeMillis() + timeoutMs;
+            synchronized (lock) {
+                while (!painted) {
+                    long remain = deadline - System.currentTimeMillis();
+                    if (remain <= 0) {
+                        return false;
+                    }
+                    lock.wait(remain);
+                }
+                return true;
+            }
         }
     }
 
@@ -737,6 +1255,16 @@ public class GuiNexusConfig extends Screen {
             try {
                 Method m = clazz.getMethod(method, String.class, String.class);
                 return m.invoke(null, a, b);
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+
+        /** 调用 (String) 单参静态方法（SA-2.9：MixinConflictGuard.isKernelShard）；失败返回 null。 */
+        Object call(String method, String a) {
+            try {
+                Method m = clazz.getMethod(method, String.class);
+                return m.invoke(null, a);
             } catch (Throwable t) {
                 return null;
             }

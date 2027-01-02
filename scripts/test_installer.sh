@@ -10,6 +10,14 @@
 #  - 新增红线断言：version.json / sidecar 零外部仓库引用（maven central / fabricmc / mojang）；
 #    自包含但含宿主桩名的 loader 在 client / server / --jar 三条路径均被写盘前拒绝且零写盘；
 #    thin loader 在 server 模式同样拒绝（此前 server 模式无任何门）。
+# SA-2.2 变更（含桩 jar 拒绝回归扩展）：
+#  - 夹具从零构造最小 jar（真实 class 字节：META-INF/MANIFEST.MF + net/minecraft/placeholder.class
+#    + nexus 类），证明写盘前门不依赖 dist universal 的其它内容；
+#  - 零写盘判定升级为"目标目录零条目"（零文件 + 零子目录），强于"缺少某几个路径"；
+#  - 补正例基线：自包含无桩 jar 在 client / server 均正常安装（libraries/ 仅 nexus-loader 单库）；
+#  - --jar 含桩 fat jar 双形态（最小构造自包含+桩 / 真实历史缺陷件 dist/nexus-loader-fat.jar）；
+#  - install_profile.json 内嵌形态同过 loaderHardVerify：构建期 --emit 拒绝 + 运行期内嵌提取拒绝；
+#  - 门的健壮性：无 MANIFEST.MF / 非 zip loader 必须干净拒绝（退出 3），不得崩溃退出 2。
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -25,6 +33,7 @@ JAVACBIN="$JDK/bin/javac"
 JARBIN="$JDK/bin/jar"
 UNIVERSAL="$ROOT/dist/nexus-loader-universal.jar"
 THIN_SRC="$ROOT/dist/nexus-loader.jar"
+FAT_SRC="$ROOT/dist/nexus-loader-fat.jar"
 PREBUILT="$ROOT/dist/nexus-installer.jar"
 PASS=0
 FAIL=0
@@ -39,8 +48,12 @@ FORBID_RE='maven\.apache\.org|maven\.fabricmc\.net|meta\.fabricmc\.net|libraries
 
 # ---------- 临时目录与清理 ----------
 TMC=""; BUILD=""; EMPTY=""; THIN=""; STUB=""; SRV=""; EXPL=""; PROBE=""
+FIX=""; MINC=""; MINS=""; CLEAN=""; CLEANS=""; EJAR=""; FARJ=""; FATD=""
+EMB=""; EMBT=""; EMIT=""; NOMT=""; BADT=""
 cleanup() {
-  rm -rf "$TMC" "$BUILD" "$EMPTY" "$THIN" "$STUB" "$SRV" "$EXPL" "$PROBE" 2>/dev/null
+  rm -rf "$TMC" "$BUILD" "$EMPTY" "$THIN" "$STUB" "$SRV" "$EXPL" "$PROBE" \
+    "$FIX" "$MINC" "$MINS" "$CLEAN" "$CLEANS" "$EJAR" "$FARJ" "$FATD" \
+    "$EMB" "$EMBT" "$EMIT" "$NOMT" "$BADT" 2>/dev/null
 }
 trap cleanup EXIT
 
@@ -51,6 +64,7 @@ trap cleanup EXIT
 [ -f "$UNIVERSAL" ] || fatal "$UNIVERSAL missing (run build.sh; 自包含 loader 来源)"
 [ -f "$PREBUILT" ] || fatal "$PREBUILT missing (run build.sh; 内嵌依赖清单来源)"
 [ -f "$THIN_SRC" ] || fatal "$THIN_SRC missing (run build.sh; thin loader 负例来源)"
+[ -f "$FAT_SRC" ] || fatal "$FAT_SRC missing (run build.sh; 历史缺陷件 fat jar 负例来源)"
 
 # ---------- 被测对象：默认现场构建自 installer/src；INSTALLER_JAR 可指定预构建产物 ----------
 if [ -n "${INSTALLER_JAR:-}" ]; then
@@ -98,6 +112,36 @@ make_stub_loader() {  # $1 = 输出 jar 路径
   cp "$UNIVERSAL" "$out"
   (cd "$pd" && "$JARBIN" uf "$out" net/minecraft/STUB_PROBE.txt com/mojang/STUB_PROBE.txt)
   rm -rf "$pd"
+}
+# ---------- 夹具：从零构造的最小 jar（SA-2.2；真实 class 字节，不依赖 dist universal） ----------
+# 与 make_stub_loader（真实 universal + 桩名条目）互补：仅含 MANIFEST.MF +
+# net/minecraft/placeholder.class + 一个 nexus 类，证明写盘前门对"任意含桩 jar"生效，
+# 且拒绝不依赖 universal 的其它内容。loaderHardVerify 按条目名前缀判定桩，故追加的
+# 自包含探针（asm/gson）也只需条目名在场（内容为探针文本，用于命中"含桩"分支而非"非自包含"）。
+make_min_jar() {  # $1 = 输出 jar；$2.. = 追加条目名（可选）
+  local out="$1"; shift
+  local pd cls e
+  pd="$(mktemp -d /tmp/nexus-f9-min-XXXXXX)"
+  cls="$pd/cls"
+  mkdir -p "$pd/src/net/minecraft" "$pd/src/nexus/loader" "$cls"
+  printf 'package net.minecraft;\npublic final class placeholder {}\n' \
+    > "$pd/src/net/minecraft/placeholder.java"
+  printf 'package nexus.loader;\npublic final class Placeholder {}\n' \
+    > "$pd/src/nexus/loader/Placeholder.java"
+  "$JAVACBIN" -encoding UTF-8 -nowarn -proc:none -d "$cls" \
+    "$pd/src/net/minecraft/placeholder.java" "$pd/src/nexus/loader/Placeholder.java" \
+    || fatal "最小夹具 class 编译失败"
+  for e in "$@"; do
+    mkdir -p "$cls/$(dirname "$e")"
+    echo "SA-2.2 name probe (not a real class)" > "$cls/$e"
+  done
+  printf 'Manifest-Version: 1.0\nImplementation-Version: 2.0.0\n' > "$pd/MANIFEST.MF"
+  (cd "$cls" && "$JARBIN" cfm "$out" "$pd/MANIFEST.MF" .) || fatal "最小夹具打包失败"
+  rm -rf "$pd"
+}
+# 零写盘判定（SA-2.2 强化）：目标目录零条目 = 零文件 + 零子目录
+dir_empty() {  # $1 = 目标目录；空 -> 0
+  [ "$(find "$1" -mindepth 1 2>/dev/null | wc -l)" -eq 0 ]
 }
 # 基础版本夹具（vanilla 1.21.1 最小 JSON）
 seed_mc_dir() {  # $1 = 目标 .minecraft 目录
@@ -448,6 +492,246 @@ if [ "$S2" -eq 3 ] && [ ! -e "$SRV/nexus-loader.jar" ] && [ ! -e "$SRV/nexus-ser
   ok "服务端模式：thin loader 被拒绝（退出 3，原因=非自包含）且零写盘"
 else
   bad "服务端模式 thin loader 未被拒绝（RC=$S2）：$(tail -2 "$SRV/out-thin.txt")"
+fi
+
+# ---------- [9] SA-2.2：最小含桩 jar（MANIFEST + net/minecraft/placeholder.class + nexus 类）----------
+# 与 [8c]（真实 universal + 桩名条目）互补：夹具从零构造，证明门不依赖 universal 的其它内容；
+# 目标目录为全空临时目录（不预置 versions/），日志落在目录之外 -> 可断言"零条目"（最强零写盘）。
+FIX="$(mktemp -d /tmp/nexus-f9-fix-XXXXXX)"
+MINSTUB="$FIX/min-stub.jar"
+make_min_jar "$MINSTUB"   # 非自包含（无 asm/gson）且含 net/minecraft/placeholder.class
+MINC="$(mktemp -d /tmp/nexus-f9-minc-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$MINC" --version 1.21.1 \
+    --jar "$MINSTUB" --offline > "$FIX/minc.out" 2>&1
+MRC=$?
+if [ "$MRC" -eq 3 ] && dir_empty "$MINC" \
+   && grep -qE "非自包含|含宿主桩类" "$FIX/minc.out"; then
+  ok "最小含桩 jar --installClient 写盘前拒绝（退出 3）且目标目录零条目（零文件/零子目录）"
+else
+  bad "最小含桩 jar 客户端安装未被正确拒绝（RC=$MRC）：$(tail -2 "$FIX/minc.out")"
+fi
+MINS="$(mktemp -d /tmp/nexus-f9-mins-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installServer "$MINS" --version 1.21.1 \
+    --jar "$MINSTUB" --offline > "$FIX/mins.out" 2>&1
+MSRC=$?
+if [ "$MSRC" -eq 3 ] && dir_empty "$MINS" \
+   && grep -qE "非自包含|含宿主桩类" "$FIX/mins.out"; then
+  ok "最小含桩 jar --installServer 写盘前拒绝（退出 3）且目标目录零条目（无 nexus-loader.jar/启动脚本）"
+else
+  bad "最小含桩 jar 服务端安装未被正确拒绝（RC=$MSRC）：$(tail -2 "$FIX/mins.out")"
+fi
+
+# ---------- [10] SA-2.2：自包含无桩 jar 正常安装（正例基线：门不误伤干净 loader）----------
+CLEAN="$(mktemp -d /tmp/nexus-f9-clean-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$CLEAN" --version 1.21.1 \
+    --jar "$UNIVERSAL" --offline > "$FIX/clean.out" 2>&1
+CRC=$?
+CRES=$(python3 - "$CLEAN" "$UNIVERSAL" <<'PY'
+import hashlib, os, sys, zipfile
+tmc, uni = sys.argv[1:3]; errs = []
+root = os.path.join(tmc, "libraries")
+jars = [os.path.join(dp, f) for dp, _, fs in os.walk(root) for f in fs if f.endswith(".jar")]
+if len(jars) != 1:
+    errs.append("libraries/ 应仅有 nexus-loader 单库，实得 %d 个 jar: %s"
+                % (len(jars), [os.path.basename(j) for j in jars]))
+else:
+    j = jars[0]
+    if not os.path.basename(j).startswith("nexus-loader-"):
+        errs.append("唯一 jar 非 nexus-loader: " + os.path.basename(j))
+    if "io/github/nexusloader/nexus-loader" not in j.replace(os.sep, "/"):
+        errs.append("唯一 jar 不在 nexus-loader maven 布局下: " + j)
+    if hashlib.sha1(open(j, "rb").read()).hexdigest() != \
+            hashlib.sha1(open(uni, "rb").read()).hexdigest():
+        errs.append("落盘 loader 与源 universal 字节不一致（SHA1）")
+    with zipfile.ZipFile(j) as z:
+        stubs = [n for n in z.namelist()
+                 if n.startswith("net/minecraft/") or n.startswith("com/mojang/")]
+    if stubs:
+        errs.append("落盘 loader 含宿主桩 %d 个" % len(stubs))
+if not os.path.isfile(os.path.join(tmc, "versions/NexusLoader/NexusLoader.json")):
+    errs.append("缺少 versions/NexusLoader/NexusLoader.json")
+print("CLEAN_ERR: " + "; ".join(errs) if errs else "CLEAN_OK")
+PY
+)
+if [ "$CRC" -eq 0 ] && [ "$CRES" = "CLEAN_OK" ]; then
+  ok "自包含无桩 jar --installClient 正常安装：libraries/ 仅 nexus-loader 单库（字节一致、零桩）"
+else
+  bad "自包含无桩 jar 客户端安装异常（RC=$CRC）：$CRES $(tail -2 "$FIX/clean.out")"
+fi
+CLEANS="$(mktemp -d /tmp/nexus-f9-cleans-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installServer "$CLEANS" --version 1.21.1 \
+    --jar "$UNIVERSAL" --offline > "$FIX/cleans.out" 2>&1
+CSRC=$?
+CSRES=$(python3 - "$CLEANS" "$UNIVERSAL" <<'PY'
+import hashlib, os, sys, zipfile
+d, uni = sys.argv[1:3]; errs = []
+lj = os.path.join(d, "nexus-loader.jar")
+if not os.path.isfile(lj):
+    errs.append("缺少 nexus-loader.jar")
+else:
+    if hashlib.sha1(open(lj, "rb").read()).hexdigest() != \
+            hashlib.sha1(open(uni, "rb").read()).hexdigest():
+        errs.append("服务端 nexus-loader.jar 与源 universal 字节不一致（SHA1）")
+    with zipfile.ZipFile(lj) as z:
+        stubs = [n for n in z.namelist()
+                 if n.startswith("net/minecraft/") or n.startswith("com/mojang/")]
+    if stubs:
+        errs.append("服务端 loader 含宿主桩 %d 个" % len(stubs))
+for s in ("nexus-server.sh", "nexus-server.bat"):
+    if not os.path.isfile(os.path.join(d, s)):
+        errs.append("缺少启动脚本 " + s)
+print("SRV_ERR: " + "; ".join(errs) if errs else "SRV_OK")
+PY
+)
+if [ "$CSRC" -eq 0 ] && [ "$CSRES" = "SRV_OK" ]; then
+  ok "自包含无桩 jar --installServer 正常部署：nexus-loader.jar 字节一致、零桩、启动脚本在位"
+else
+  bad "自包含无桩 jar 服务端部署异常（RC=$CSRC）：$CSRES $(tail -2 "$FIX/cleans.out")"
+fi
+
+# ---------- [11] SA-2.2：--jar 指向含桩 fat jar（最小构造 + 真实历史缺陷件）----------
+# 最小 fat 形态：自包含探针（asm/gson 条目名）齐备 -> 唯一缺陷是桩 -> 必须命中"含宿主桩类"分支
+FATSTUB="$FIX/min-fat-stub.jar"
+make_min_jar "$FATSTUB" org/objectweb/asm/ClassReader.class com/google/gson/Gson.class
+EJAR="$(mktemp -d /tmp/nexus-f9-ejar-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$EJAR" --version 1.21.1 \
+    --jar "$FATSTUB" --offline > "$FIX/ejar.out" 2>&1
+ERC2=$?
+if [ "$ERC2" -eq 3 ] && dir_empty "$EJAR" && grep -q "含宿主桩类" "$FIX/ejar.out"; then
+  ok "--jar 指向最小含桩 fat jar 被拒绝（退出 3，原因=含宿主桩类）且目标目录零条目"
+else
+  bad "--jar 最小含桩 fat jar 未被正确拒绝（RC=$ERC2）：$(tail -2 "$FIX/ejar.out")"
+fi
+# 真实历史缺陷件：dist/nexus-loader-fat.jar（自包含但含数千 net/minecraft 桩；SA-1.3 的原始发现）
+FARJ="$(mktemp -d /tmp/nexus-f9-farj-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$FARJ" --version 1.21.1 \
+    --jar "$FAT_SRC" --offline > "$FIX/farj.out" 2>&1
+FRC=$?
+if [ "$FRC" -eq 3 ] && dir_empty "$FARJ" && grep -q "含宿主桩类" "$FIX/farj.out"; then
+  ok "--jar 指向真实 dist/nexus-loader-fat.jar（历史缺陷件）被拒绝（退出 3）且目标目录零条目"
+else
+  bad "--jar 真实 fat jar 未被拒绝（RC=$FRC）：$(tail -2 "$FIX/farj.out")"
+fi
+# 同目录候选优先级（无 --jar）：nexus-loader-fat.jar 被 Deployer 选中同样不得落盘
+FATD="$(mktemp -d /tmp/nexus-f9-fatd-XXXXXX)"
+cp "$INSTALLER" "$FATD/nexus-installer.jar"
+cp "$FAT_SRC" "$FATD/nexus-loader-fat.jar"   # 唯一同级候选（无 universal/thin）
+"$JAVABIN" -jar "$FATD/nexus-installer.jar" --installClient "$FATD" --version 1.21.1 \
+    --offline > "$FIX/fatd.out" 2>&1
+FDRC=$?
+if [ "$FDRC" -eq 3 ] && [ ! -e "$FATD/versions" ] && [ ! -e "$FATD/libraries" ] \
+   && grep -q "nexus-loader-fat.jar" "$FIX/fatd.out" && grep -q "含宿主桩类" "$FIX/fatd.out"; then
+  ok "同目录候选 nexus-loader-fat.jar 被选中后仍写盘前拒绝（退出 3，零写盘；候选优先级不绕过门）"
+else
+  bad "同目录 fat 候选未被正确拒绝（RC=$FDRC）：$(tail -2 "$FIX/fatd.out")"
+fi
+
+# ---------- [12] SA-2.2：install_profile.json 内嵌形态同过 loaderHardVerify ----------
+# [12a] 构建期内嵌清单生成门：InstallProfileBuilder --emit 对含桩 loader 拒绝产出
+EMIT="$(mktemp -d /tmp/nexus-f9-emit-XXXXXX)"
+"$JAVABIN" -cp "$INSTALLER" nexus.installer.InstallProfileBuilder \
+    --emit "$EMIT/bad.json" 1.21.1 --loader-jar "$FATSTUB" > "$EMIT/bad.out" 2>&1
+BRC=$?
+if [ "$BRC" -ne 0 ] && [ ! -e "$EMIT/bad.json" ] && grep -q "桩" "$EMIT/bad.out"; then
+  ok "InstallProfileBuilder --emit 拒绝含桩 loader（非零退出、零产出文件、原因=含宿主桩类）"
+else
+  bad "--emit 未拒绝含桩 loader（RC=$BRC, 产出文件=$([ -e "$EMIT/bad.json" ] && echo yes || echo no)）"
+fi
+# [12b] 正例：干净 universal 正常产出单库内嵌清单（sha1 与真实 universal 一致）
+"$JAVABIN" -cp "$INSTALLER" nexus.installer.InstallProfileBuilder \
+    --emit "$EMIT/good.json" 1.21.1 --loader-jar "$UNIVERSAL" > "$EMIT/good.out" 2>&1
+GRC=$?
+GRES=$(python3 - "$EMIT/good.json" "$UNIVERSAL" <<'PY'
+import hashlib, json, os, sys
+p, uni = sys.argv[1:3]; errs = []
+if not os.path.isfile(p):
+    errs.append("未产出 install_profile.json")
+else:
+    prof = json.load(open(p, encoding="utf-8"))
+    libs = prof.get("versionInfo", {}).get("libraries") or []
+    if len(libs) != 1 or not libs[0].get("name", "").startswith("io.github.nexusloader:nexus-loader:"):
+        errs.append("内嵌清单应为 loader 单库，实得 %s" % [l.get("name", "?") for l in libs])
+    else:
+        sha = hashlib.sha1(open(uni, "rb").read()).hexdigest()
+        got = libs[0].get("downloads", {}).get("artifact", {}).get("sha1")
+        if got != sha:
+            errs.append("内嵌清单 sha1 与 universal 不一致: %s != %s" % (got, sha))
+    fp = prof.get("install", {}).get("filePath", "")
+    if not fp.startswith("maven/io/github/nexusloader/nexus-loader/"):
+        errs.append("install.filePath 非内嵌 maven 布局: " + str(fp))
+print("EMIT_ERR: " + "; ".join(errs) if errs else "EMIT_OK")
+PY
+)
+if [ "$GRC" -eq 0 ] && [ "$GRES" = "EMIT_OK" ]; then
+  ok "InstallProfileBuilder --emit 对干净 universal 正常产出单库内嵌清单（sha1 一致、filePath=maven 布局）"
+else
+  bad "--emit 正例异常（RC=$GRC）：$GRES"
+fi
+# [12c] 运行期内嵌面：安装器内嵌 universal 被替换为含桩 jar -> 提取后仍过写盘前门
+# （HMCL "从本地文件安装" 场景：安装器单独拷到临时目录，无同级 loader，只能走内嵌提取）
+EMB="$(mktemp -d /tmp/nexus-f9-emb-XXXXXX)"
+cp "$INSTALLER" "$EMB/nexus-installer.jar"
+IFP="$(python3 -c "
+import json, zipfile
+z = zipfile.ZipFile('$EMB/nexus-installer.jar')
+print(json.loads(z.read('install_profile.json'))['install']['filePath'])" 2>/dev/null)"
+case "$IFP" in
+  maven/io/github/nexusloader/nexus-loader/*) ;;
+  *) IFP="";;
+esac
+if [ -z "$IFP" ]; then
+  bad "内嵌 install_profile.filePath 不可解析（无法构造内嵌含桩安装器）"
+else
+  mkdir -p "$EMB/patch/$(dirname "$IFP")"
+  cp "$FATSTUB" "$EMB/patch/$IFP"
+  (cd "$EMB/patch" && "$JARBIN" uf "$EMB/nexus-installer.jar" "$IFP") || bad "构造内嵌含桩安装器失败"
+  EMBT="$(mktemp -d /tmp/nexus-f9-embt-XXXXXX)"
+  "$JAVABIN" -jar "$EMB/nexus-installer.jar" --installClient "$EMBT" --version 1.21.1 \
+      --offline > "$EMB/out.txt" 2>&1
+  EBRC=$?
+  if [ "$EBRC" -eq 3 ] && dir_empty "$EMBT" && grep -q "含宿主桩类" "$EMB/out.txt"; then
+    ok "内嵌含桩 universal 的安装器 --installClient 写盘前拒绝（退出 3）且目标目录零条目"
+  else
+    bad "内嵌含桩 universal 未被拒绝（RC=$EBRC）：$(tail -2 "$EMB/out.txt")"
+  fi
+  # 证据：拒绝对象是内嵌提取件（Deployer 内嵌回退路径），而非任何同级 jar
+  if grep -q "nexus-loader-universal-" "$EMB/out.txt"; then
+    ok "拒绝对象来自 install_profile.filePath 内嵌提取（Deployer 内嵌回退路径同过 loaderHardVerify）"
+  else
+    bad "未走内嵌提取路径（输出无 nexus-loader-universal-* 提取件）：$(tail -2 "$EMB/out.txt")"
+  fi
+fi
+
+# ---------- [13] SA-2.2：门的健壮性 —— 畸形 loader 必须干净拒绝（退出 3），不得崩溃 ----------
+# 无 MANIFEST.MF 的 zip：readLoaderVersion 须容错（此前 getManifest()==null -> NPE -> 退出 2）
+NOMANI="$FIX/min-nomani.jar"
+python3 - "$MINSTUB" "$NOMANI" <<'PY'
+import sys, zipfile
+src, dst = sys.argv[1:3]
+with zipfile.ZipFile(src) as zi, zipfile.ZipFile(dst, "w") as zo:
+    for n in zi.namelist():
+        if n != "META-INF/MANIFEST.MF":
+            zo.writestr(n, zi.read(n))
+PY
+NOMT="$(mktemp -d /tmp/nexus-f9-nom-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$NOMT" --version 1.21.1 \
+    --jar "$NOMANI" --offline > "$FIX/nom.out" 2>&1
+NRC=$?
+if [ "$NRC" -eq 3 ] && dir_empty "$NOMT" && ! grep -q "安装器错误" "$FIX/nom.out"; then
+  ok "无 MANIFEST.MF 的含桩 jar 被干净拒绝（退出 3，非 NPE 崩溃退出 2）且零写盘"
+else
+  bad "无 manifest loader 未被干净拒绝（RC=$NRC）：$(tail -3 "$FIX/nom.out")"
+fi
+# 非 zip 文件：--jar 指向任意文件同样不得崩溃（jar 不可解析分支）
+printf 'not a zip at all\n' > "$FIX/notjar.bin"
+BADT="$(mktemp -d /tmp/nexus-f9-badt-XXXXXX)"
+"$JAVABIN" -jar "$INSTALLER" --installClient "$BADT" --version 1.21.1 \
+    --jar "$FIX/notjar.bin" --offline > "$FIX/badt.out" 2>&1
+JRC=$?
+if [ "$JRC" -eq 3 ] && dir_empty "$BADT" && grep -q "不可解析" "$FIX/badt.out"; then
+  ok "--jar 指向非 zip 文件被拒绝（退出 3，原因=jar 不可解析）且零写盘"
+else
+  bad "非 zip loader 未被干净拒绝（RC=$JRC）：$(tail -3 "$FIX/badt.out")"
 fi
 
 # ---------- 汇总 ----------

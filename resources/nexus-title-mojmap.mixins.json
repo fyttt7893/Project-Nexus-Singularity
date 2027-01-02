@@ -4,11 +4,10 @@
   "package": "nexus.mixin.client",
   "plugin": "nexus.mixin.TitleScreenConfigPlugin",
   "compatibilityLevel": "JAVA_17",
-  "refmap": "nexus-title-mojmap.refmap.json",
   "mixins": [
     "MixinTitleScreen"
   ],
   "injectors": {
-    "defaultRequire": 0
+    "defaultRequire": 1
   }
 }

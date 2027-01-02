@@ -33,6 +33,14 @@ verify_docs.py — NexusLoader 三文档查证器（v9.1 重建，T2-H）。
 
 输出：`checked=N references, missing=M` + 明细；M>0 退出码 1。
 
+--fix 自动回填模式（Round 2 / SA-2.16）：
+  对 `<!--VERIFY:metric=KEY--> value` 形态的指标行，按工具复算值原地回填
+  （只替换数字本身，保留 % / 千分位 / 小数位书写风格，行内其它文本不动；
+  PENDING-BACKFILL 占位同样回填）。回填后立即重跑校验并输出
+  `verify_docs --fix: updated N metrics, missing=M`。仅回填数字型指标：
+  取值非数字、锚点越界/非契约键、或复算源不可用的指标一律跳过并 WARN
+  （不猜值）。无 --fix 时行为与 v9.1 完全一致。
+
 Python3 标准库，无第三方依赖。工具输出解析为多策略宽松实现
 （JSON / Python dict 字面量 / 中英文摘要正则）；若 T2-G 工具的实际输出
 格式与全部策略不匹配，请在 _parse_coverage_output / _parse_ast_output
@@ -604,12 +612,129 @@ def verify(docs):
     return checked, missing, details
 
 
+def _format_metric_value(old_raw, value, metric):
+    """按旧值书写风格（% / 千分位 / 小数位）格式化复算值。
+
+    old_raw 可为 PENDING-BACKFILL（无风格信息时按契约默认：整数 -> %d，
+    coverage.percent -> 一位小数）。
+    """
+    is_pct = "%" in old_raw
+    has_comma = "," in old_raw
+    is_float = isinstance(value, float) and not value.is_integer()
+    if metric == "coverage.percent" or "." in old_raw or is_float:
+        m = re.search(r"\d+\.(\d+)", old_raw)
+        decimals = len(m.group(1)) if m else 1
+        num = "%.*f" % (decimals, value)
+    else:
+        num = "%d" % int(round(value))
+    if has_comma:
+        int_part, _, frac = num.partition(".")
+        sign = "-" if int_part.startswith("-") else ""
+        digits = int_part[len(sign):]
+        num = sign + format(int(digits), ",") + (("." + frac) if frac else "")
+    # 保留数字与 % 之间原有的空白（只改数字，不改其它文本）
+    ws_m = re.search(r"\s+%", old_raw)
+    ws = ws_m.group(0)[:-1] if ws_m else ""
+    return num + ws + ("%" if is_pct else "")
+
+
+def fix_docs(docs):
+    """--fix 模式：按复算值原地回填数字型指标。
+
+    返回 (updated, warnings)。只改 `<!--VERIFY:metric=KEY-->` 锚点后同行的
+    数字（或 PENDING-BACKFILL 占位）；取值非数字、锚点越界/非契约键、
+    复算源不可用 -> WARN 跳过，不猜值。已与复算一致的值不重写。
+    """
+    updated = 0
+    warnings = []
+    for d in docs:
+        path = os.path.join(REPO_ROOT, d)
+        if not os.path.isfile(path):
+            print("FATAL: 文档不存在: %s" % d, file=sys.stderr)
+            sys.exit(2)
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        lines = text.splitlines(keepends=True)
+        in_metric = _sections(lines)
+        changed = False
+        for lineno, line in enumerate(lines, 1):
+            new_line = line
+            shift = 0  # 同行多处回填的位移补偿
+            for m in ANCHOR_RE.finditer(line):
+                metric = m.group(1)
+                if not in_metric[lineno - 1]:
+                    warnings.append("%s:%d metric 锚点 %s 在终态指标章节之外，跳过回填"
+                                    % (d, lineno, metric))
+                    continue
+                if metric not in KNOWN_METRICS:
+                    warnings.append("%s:%d metric 锚点 %s 不是契约键，跳过回填"
+                                    % (d, lineno, metric))
+                    continue
+                tail = line[m.end():]
+                vm = VALUE_RE.search(tail)
+                if not vm:
+                    warnings.append("%s:%d metric %s 后无非数字取值，跳过回填（不猜值）"
+                                    % (d, lineno, metric))
+                    continue
+                raw = vm.group(1)
+                actual, source = recompute_metric(metric)
+                if actual is None:
+                    warnings.append("%s:%d metric %s 无法复算（%s），跳过回填（不猜值）"
+                                    % (d, lineno, metric, source))
+                    continue
+                try:
+                    actual_num = float(actual)
+                except (TypeError, ValueError):
+                    warnings.append("%s:%d metric %s 复算结果不可解析: %r，跳过回填"
+                                    % (d, lineno, metric, actual))
+                    continue
+                tol = 0.0005 if metric == "coverage.percent" else 0.0
+                if raw != VALUE_PENDING:
+                    try:
+                        claimed = float(raw.replace(",", "").replace("%", "").strip())
+                    except ValueError:
+                        warnings.append("%s:%d metric %s 取值不可解析: %r，跳过回填"
+                                        % (d, lineno, metric, raw))
+                        continue
+                    if abs(claimed - actual_num) <= tol:
+                        continue  # 已一致，不重写
+                new_raw = _format_metric_value(raw, actual_num, metric)
+                start = m.end() + vm.start(1) + shift
+                end = m.end() + vm.end(1) + shift
+                new_line = new_line[:start] + new_raw + new_line[end:]
+                shift += len(new_raw) - (vm.end(1) - vm.start(1))
+                updated += 1
+                changed = True
+                print("  [fix] %s:%d %s: %s -> %s（%s 复算）"
+                      % (d, lineno, metric, raw, new_raw, source))
+            if new_line != line:
+                lines[lineno - 1] = new_line
+        if changed:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("".join(lines))
+    return updated, warnings
+
+
 def main():
     parser = argparse.ArgumentParser(description="NexusLoader 三文档查证器")
     parser.add_argument("--docs", nargs="*", default=None,
                         help="覆盖默认文档清单（默认 %s）" % ", ".join(DOCS))
+    parser.add_argument("--fix", action="store_true",
+                        help="按复算值自动回填数字型指标（只改数字；"
+                             "非数字/无法复算的指标 WARN 跳过），回填后重跑校验")
     args = parser.parse_args()
     docs = args.docs if args.docs else list(DOCS)
+
+    if args.fix:
+        updated, warnings = fix_docs(docs)
+        for w in warnings:
+            print("WARN %s" % w)
+        checked, missing, details = verify(docs)
+        for d, lineno, reason in missing:
+            print("MISSING %s:%d %s" % (d, lineno, reason))
+        print("verify_docs --fix: updated %d metrics, missing=%d"
+              % (updated, len(missing)))
+        return 1 if missing else 0
 
     checked, missing, details = verify(docs)
 

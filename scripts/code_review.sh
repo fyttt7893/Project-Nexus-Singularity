@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # scripts/code_review.sh — NexusLoader 审查门禁（红线 8 = 8 道门禁 + 3 道附加门禁）。
 #
-# 用法：bash scripts/code_review.sh   （build.sh [0/8] 前置调用；主代理管线第 5 步）
+# 用法：bash scripts/code_review.sh              （build.sh [0/8] 前置调用；主代理管线第 5 步）
+#       bash scripts/code_review.sh --selftest   （Round 2 SA-2.14：[4/8] 豁免负样本自检——
+#                                                 在 /tmp 构造隔离样本根复用门 4 双引擎判定，
+#                                                 打印 SELFCHECK PASS/FAIL；不走默认门禁路径，
+#                                                 不触碰仓库源码；详见 run_review_selftest）
 #
 # 红线 8 —— 每次提交前必须全绿的 8 道门禁（任一 FAIL → 退出码 1；全 PASS →
 # "CODE REVIEW: PASS 8/8"）：
@@ -160,7 +164,11 @@ import re, sys
 from pathlib import Path
 
 root = Path(sys.argv[1])
-MARK = re.compile(r"\b(TODO|FIXME|XXX|STUB|placeholder|UnsupportedOperationException)\b")
+# V9.7 R2：UOE 只查【抛出点】（throw new UnsupportedOperationException）——
+# 测试断言 catch/assertThrows 与 Class 字面引用是合法行为契约面，
+# 真实 UOE 桩体由 [1/8] AST 扫描（UOE=0）把守，此处不再误伤。
+MARK = re.compile(r"\b(TODO|FIXME|XXX|STUB|placeholder)\b")
+UOE_THROW = re.compile(r"throw\s+new\s+(?:java\.lang\.)?UnsupportedOperationException\b")
 # 注释剥离（保持行号：把注释内容替换为空格）。字符串字面量保留——代码级残留要扫。
 def strip_comments(text):
     out = []
@@ -210,7 +218,7 @@ for p in sorted(root.joinpath("src").rglob("*.java")):
     except OSError:
         continue
     for ln, line in enumerate(stripped.splitlines(), 1):
-        if MARK.search(line):
+        if MARK.search(line) or UOE_THROW.search(line):
             print(f"{p.relative_to(root)}:{ln}:{line.strip()[:120]}")
 PYGATE2
 )" || true
@@ -356,10 +364,17 @@ PYGATE3
 #         Material 桩面）——生成 ≠ 改写宿主字节，不判 FAIL，提示复核。
 # 已知边界（残留风险，注释如实声明）：以斜杠整串字面 + 手动 getResource 读宿主
 # MC 字节再改写的形态仅落到 WARN——当前代码库无此形态，若出现请人工升级判定。
-gate4_asm() {
-  echo "== [4/8] ASM 手写注入检测（双引擎：内联 R1∧R2∧R3 + ast_analyzer --asm-injection-gate；MC/混淆类字节只允许 Mixin；红线 1） =="
-  local out rc=0
-  out="$(python3 - "$ROOT" <<'PYGATE4'
+#
+# R2-14 结构说明：引擎 A 的内联 Python 提取为 gate4_inline_engine（$1=扫描根，默认
+# $ROOT），引擎 B 提取为 gate4_engine_b（$1=src 根，默认 src）；gate4_asm 以仓库根
+# 调用二者（默认门禁路径判定逻辑不变），--selftest 以 /tmp 隔离样本根复用同一实现
+# 做负样本判定——保证自检测的就是门禁实际跑的代码，而非复刻副本。
+# 引擎 A 的 FAIL_REVIEWED 豁免表带「形态锁」（见该表注释）：豁免按 路径 + 证据种类
+# 双键生效，同名文件出现复核形态外的证据（如 JVM instrument 改写器特征）即 [DRIFT]
+# 回归 FAIL——豁免不得过匹配放行形态漂移。
+gate4_inline_engine() {
+  local scan_root="${1:-$ROOT}"
+  python3 - "$scan_root" <<'PYGATE4'
 import os, re, sys
 
 root = sys.argv[1]
@@ -469,14 +484,24 @@ OBF_LIT = re.compile(r'"([A-Za-z0-9][A-Za-z0-9_$]{0,19})"')
 # 自测合成面：ClassReader 仅用于 trace() 只读断言，ClassWriter 仅生成合成 fixture
 # 类（synth/*），engine.rewrite 改写对象 = 合成 mod 字节（豁免 E2 同义），宿主 MC
 # 字节零接触。MC 点名字面 = fixture 构造引用（NEW/INVOKESPECIAL owner）。
+#
+# R2-14 形态锁（SA-2.14 负样本自检 --selftest 把守）：豁免按「路径 + 证据种类」双键
+# 生效。条目第 4 元 = 复核形态允许的 R3 证据种类集合（与下方 why 分类同词：
+# INSTR=JVM instrument 改写器特征 / MC=MC 类点名字面 / OBF=混淆表类字面 /
+# OBF_DESC=混淆表描述符字面）。同名文件的实际证据种类一旦超出允许集（如新增
+# ClassFileTransformer/addTransformer/classBeingRedefined 改写器特征）= 形态漂移
+# → 豁免失效，打 [DRIFT] 标记按普通违例 FAIL；路径不在表内的新文件天然不豁免。
+# 正控：真实自测文件的证据种类 = {MC}（R9-16 复核形态）。
+EVID_INSTR, EVID_MC, EVID_OBF, EVID_OBF_DESC = 'INSTR', 'MC', 'OBF', 'OBF_DESC'
 FAIL_REVIEWED = {
     'src/nexus/selftest/ResourceLocationBridgeSelfTest.java': (
         'R9-16', 'W1-OK 改写面复核',
         '自测合成面：ClassReader 仅 trace() 只读断言；ClassWriter 仅生成 synth/* '
-        'fixture（模拟 mod 侧 new ResourceLocation(...)）；rewrite 对象=合成 mod 字节'),
+        'fixture（模拟 mod 侧 new ResourceLocation(...)）；rewrite 对象=合成 mod 字节',
+        (EVID_MC,)),
 }
 
-fails, warns, gen_exempt, remap_exempt = [], [], [], []
+fails, warns, gen_exempt, remap_exempt, drifts = [], [], [], [], []
 for base in ('src/nexus', 'src/org'):
     base_dir = os.path.join(root, base)
     if not os.path.isdir(base_dir):
@@ -500,6 +525,7 @@ for base in ('src/nexus', 'src/org'):
             has_writer = bool(WRITER.search(code))
             if has_reader and has_writer:
                 # ---- 改写器：判定 MC 宿主目标证据（R3）----
+                # why = [(证据种类, 证据行)]；种类供 FAIL_REVIEWED 形态锁比对。
                 why = []
                 if INSTR.search(code) and (DOT_MC.search(code) or SLASH_MC.search(code)
                                            or any(m.group(1) in OBF_CLASSES
@@ -508,27 +534,37 @@ for base in ('src/nexus', 'src/org'):
                                                                 for l in lines))):
                     ln = next((i + 1 for i, l in enumerate(lines)
                                if INSTR.search(l) and not l.lstrip().startswith('import ')), 0)
-                    why.append('行%d: JVM instrument 改写器（ClassFileTransformer/'
-                               'addTransformer/classBeingRedefined）+ MC/混淆类字面'
-                               % ln)
+                    why.append((EVID_INSTR,
+                                '行%d: JVM instrument 改写器（ClassFileTransformer/'
+                                'addTransformer/classBeingRedefined）+ MC/混淆类字面'
+                                % ln))
                 for i, l in enumerate(lines):
                     for m in DOT_MC.finditer(l):
-                        why.append('行%d: MC 类点名字面 "%s"' % (i + 1, m.group(1)))
+                        why.append((EVID_MC, '行%d: MC 类点名字面 "%s"' % (i + 1, m.group(1))))
                 for i, l in enumerate(lines):
                     if '@' in l and 'Mixin' in l:
                         continue  # @Mixin targets 引用混淆类是合法用法（归 [5/8]）
                     for m in OBF_LIT.finditer(l):
                         if m.group(1) in OBF_CLASSES:
-                            why.append('行%d: 混淆表类字面 "%s"' % (i + 1, m.group(1)))
+                            why.append((EVID_OBF, '行%d: 混淆表类字面 "%s"' % (i + 1, m.group(1))))
                     if OBF_DESC:
                         dm = OBF_DESC.search(l)
                         if dm:
-                            why.append('行%d: 混淆表类描述符字面 "L%s;"' % (i + 1, dm.group(1)))
+                            why.append((EVID_OBF_DESC,
+                                        '行%d: 混淆表类描述符字面 "L%s;"' % (i + 1, dm.group(1))))
                 if why and rel in FAIL_REVIEWED:
-                    # V9.7：已人工复核的改写器（自测合成面）——豁免 FAIL，保留 WARN 可见性
                     rev = FAIL_REVIEWED[rel]
-                    warns.append((rel, 'W3 已复核改写器（%s）' % rev[2]))
-                    remap_exempt.append(rel)
+                    # R2-14 形态锁：证据种类必须 ⊆ 复核形态允许集，否则 = 形态漂移，
+                    # 豁免失效（不得静默放行同名文件的形态漂移）。
+                    kinds = {k for k, _ in why}
+                    drift_kinds = kinds.difference(rev[3])
+                    if drift_kinds:
+                        drifts.append((rel, rev[0], sorted(drift_kinds), sorted(rev[3])))
+                        fails.append((rel, why, emit))
+                    else:
+                        # V9.7：已人工复核的改写器（自测合成面）——豁免 FAIL，保留 WARN 可见性
+                        warns.append((rel, 'W3 已复核改写器（%s）' % rev[2]))
+                        remap_exempt.append(rel)
                 elif why:
                     fails.append((rel, why, emit))
                 else:
@@ -605,24 +641,41 @@ for rel, msg in warns:
               % (rel, msg, tag[2], tag[0]))
     else:
         print('  [4/8][WARN] %s: %s（未复核——新形态，请人工判定）' % (rel, msg))
+for rel, rev_id, bad_kinds, allowed in drifts:
+    print('[4/8][DRIFT] %s 偏离 FAIL_REVIEWED 复核形态（%s）：出现复核形态外的证据种类 %s'
+          '（复核允许 %s）——豁免失效，按普通违例判定'
+          % (rel, rev_id, '+'.join(bad_kinds), '+'.join(allowed)))
+# 豁免明细在 PASS/FAIL 两分支均输出（--selftest 据此核对"自有生成放行"样本）。
+print('[4/8] 豁免明细: 生成自有新类 %d 个（%s）' % (
+    len(gen_exempt), ', '.join(os.path.basename(p) for p in gen_exempt) or '-'))
+print('[4/8] 豁免明细: 第三方/mod 字节改写器 %d 个（%s）' % (
+    len(remap_exempt), ', '.join(os.path.basename(p) for p in remap_exempt) or '-'))
 if fails:
     print('[4/8] FAIL — 内联引擎：手写 ASM 改写 net.minecraft.*/混淆表类字节（MC 类只允许 Mixin；红线 1）：')
     for rel, why, emit in fails:
         print('  %s' % rel)
         print('    字节发射点: 行 %s' % ', '.join('%d(%s)' % e for e in emit[:10]))
-        for w in why[:8]:
+        for _, w in why[:8]:
             print('    证据: %s' % w)
-    print('[4/8] 豁免明细: 生成自有新类 %d 个（%s）' % (
-        len(gen_exempt), ', '.join(os.path.basename(p) for p in gen_exempt) or '-'))
-    print('[4/8] 豁免明细: 第三方/mod 字节改写器 %d 个（%s）' % (
-        len(remap_exempt), ', '.join(os.path.basename(p) for p in remap_exempt) or '-'))
     sys.exit(1)
 print('[4/8] PASS — 内联引擎：无手写 ASM 改写 MC/混淆类字节（豁免：生成自有新类 %d 个 / 第三方-mod '
       '改写器 %d 个；WARN %d 条（%d 条复核 OK 归档（R2-15/R9-16），%d 条待复核））'
       % (len(gen_exempt), len(remap_exempt), len(warns), reviewed, len(warns) - reviewed))
 sys.exit(0)
 PYGATE4
-)" || rc=$?
+}
+
+# 引擎 B：tools/ast_analyzer.py --asm-injection-gate（Round 1 SA-1.15）——$1 = src 根
+# （默认 src；--selftest 以临时样本根调用）。只读门模式（不写 ast_report.json），
+# 退出码 0=PASS / 1=FAIL，输出由调用方透传。
+gate4_engine_b() {
+  python3 tools/ast_analyzer.py "${1:-src}" --asm-injection-gate
+}
+
+gate4_asm() {
+  echo "== [4/8] ASM 手写注入检测（双引擎：内联 R1∧R2∧R3 + ast_analyzer --asm-injection-gate；MC/混淆类字节只允许 Mixin；红线 1） =="
+  local out rc=0
+  out="$(gate4_inline_engine "$ROOT")" || rc=$?
   printf '%s\n' "$out"
   if [ "$rc" -ne 0 ]; then
     note_fail
@@ -634,7 +687,7 @@ PYGATE4
     return 0
   fi
   local outb rcb=0
-  outb="$(python3 tools/ast_analyzer.py src --asm-injection-gate 2>&1)" || rcb=$?
+  outb="$(gate4_engine_b src 2>&1)" || rcb=$?
   printf '%s\n' "$outb"
   if [ "$rcb" -ne 0 ]; then
     echo "[4/8] FAIL — ast_analyzer 引擎 B（--asm-injection-gate）退出码 $rcb（生成 net/minecraft 类名或重写 MC 类字节，见上证据）"
@@ -1148,6 +1201,326 @@ gate11_bootstrap_whitelist() {
   fi
   echo "[11] PASS — 白名单解析期可达引用闭包 ⊆ 白名单 ∪ JDK（WARN 供人工核，不阻断）"
 }
+
+# ---------------------------------------------------------------------------
+# --selftest：[4/8] 豁免负样本自检（Round 2 SA-2.14）
+# ---------------------------------------------------------------------------
+# 背景：Round 1 集成的 FAIL_REVIEWED 豁免表（引擎 A）与 ASM_GATE_WHITELIST（引擎 B）
+# 都是"按路径放行"的静态豁免——豁免必须防止过匹配：新文件 / 同名文件形态漂移不得被
+# 静默放行。本模式在 /tmp/review_selftest_<ts>/ 下为每个样本构造独立 src 树（独立
+# 扫描根 → 退出码即该样本的门 4 判定，样本之间互不遮蔽），复用门 4 的两个引擎函数
+# （gate4_inline_engine / gate4_engine_b——与默认门禁路径同一实现，不是复刻副本）
+# 逐样本判定并核对期望，终态行 SELFCHECK PASS/FAIL（退出码 0/1）。
+#
+# 样本（门 4 综合 = 引擎 A rc ∨ 引擎 B rc；括号内为该样本专门证明的引擎）：
+#   ⓪ 正控     真实 src：ResourceLocationBridgeSelfTest.java 仍按复核形态豁免
+#               期望 引擎A 输出含 [EXEMPT-REVIEWED] 且无 [DRIFT]（形态锁不误伤真实文件）
+#   ① 新文件   src/nexus/inject/NewHostWeaver.java：ClassReader+ClassWriter+MC 点名字面
+#               期望 门4=FAIL（引擎A=FAIL：路径不在豁免表，不得放行）
+#   ② 同名漂移 src/nexus/selftest/ResourceLocationBridgeSelfTest.java：保留复核形态
+#               （synth/* fixture + MC 点名字面）并新增 ClassFileTransformer/addTransformer
+#               期望 门4=FAIL（引擎A=FAIL 且含 [DRIFT] 偏离标记：形态锁生效，不得静默豁免）
+#   ③ 自有生成 src/nexus/gen/OwnClassGen.java：纯 ClassWriter 生成自有类，无 MC 字面
+#               期望 门4=PASS（引擎A/B 均 0；豁免明细"生成自有新类"含 OwnClassGen.java）
+#   ④ 干净文件 src/nexus/clean/PlainService.java：无任何 ASM 用法
+#               期望 门4=PASS（引擎A/B 均 0）
+#   ⑤ 白名单同名新文件（引擎 B 负样本）src/nexus/evil/TitleScreenHook.java：与白名单
+#               nexus/gui/TitleScreenHook.java 同名但位于另一包，new ClassReader("net/minecraft/…")
+#               期望 门4=FAIL（引擎B=FAIL：白名单按精确路径匹配，不得按文件名过匹配）
+#
+# 隔离性：只写 /tmp 临时目录（trap EXIT 清理）；引擎 A 纯读、引擎 B 门模式不写
+# ast_report.json；不调用 note_fail、不触碰 FAILED；无参数的默认门禁路径不受影响。
+st_run_gate4() {
+  # $1 = 样本根（其下含 src/）。设置 ST_A/ST_B = 引擎 A/B 退出码，ST_G = 门 4 综合，
+  # ST_A_OUT/ST_B_OUT = 两引擎输出（供标记核对与证据透传）。
+  ST_A=0; ST_B=0; ST_G=0
+  ST_A_OUT="$(gate4_inline_engine "$1" 2>&1)" || ST_A=$?
+  ST_B_OUT="$(gate4_engine_b "$1/src" 2>&1)" || ST_B=$?
+  if [ "$ST_A" -ne 0 ] || [ "$ST_B" -ne 0 ]; then
+    ST_G=1
+  fi
+}
+
+st_expect() {
+  # $1 = 标签，$2 = 实际，$3 = 期望（字符串等值）
+  ST_TOTAL=$((ST_TOTAL + 1))
+  if [ "$2" = "$3" ]; then
+    echo "    [OK]  $1 = $2（期望 $3）"
+  else
+    echo "    [BAD] $1 = $2（期望 $3）"
+    ST_BAD=$((ST_BAD + 1))
+  fi
+}
+
+st_expect_has() {
+  # $1 = 标签，$2 = 固定子串，$3 = 被检文本
+  ST_TOTAL=$((ST_TOTAL + 1))
+  if printf '%s\n' "$3" | grep -qF -- "$2"; then
+    echo "    [OK]  $1 含「$2」"
+  else
+    echo "    [BAD] $1 缺「$2」"
+    ST_BAD=$((ST_BAD + 1))
+  fi
+}
+
+st_expect_lacks() {
+  # $1 = 标签，$2 = 固定子串，$3 = 被检文本（不得包含）
+  ST_TOTAL=$((ST_TOTAL + 1))
+  if printf '%s\n' "$3" | grep -qF -- "$2"; then
+    echo "    [BAD] $1 不应含「$2」"
+    ST_BAD=$((ST_BAD + 1))
+  else
+    echo "    [OK]  $1 不含「$2」"
+  fi
+}
+
+st_dump() {
+  # 引擎输出缩进透传（自检证据可读）
+  printf '%s\n' "$1" | sed 's/^/      | /'
+}
+
+run_review_selftest() {
+  local dir
+  dir="/tmp/review_selftest_$(date +%s)_$$"
+  mkdir -p "$dir/c1/src/nexus/inject" "$dir/c2/src/nexus/selftest" \
+           "$dir/c3/src/nexus/gen" "$dir/c4/src/nexus/clean" "$dir/c5/src/nexus/evil"
+  # dir 已是展开后的定值，须在注册 trap 时固化
+  # shellcheck disable=SC2064
+  trap "rm -rf '$dir'" EXIT
+  ST_BAD=0
+  ST_TOTAL=0
+  echo "== [SELFCHECK] code_review.sh --selftest：[4/8] 豁免负样本自检（SA-2.14；双引擎 = 默认门禁同一实现） =="
+  echo "样本根: $dir（每样本独立 src 树，退出时清理）"
+
+  # ---- 样本①：新文件（不在任何豁免表），改写器点名 MC 类 ----
+  cat > "$dir/c1/src/nexus/inject/NewHostWeaver.java" <<'JAVA'
+package nexus.inject;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+/** SA-2.14 负样本①：新文件，ClassReader+ClassWriter 改写器 + MC 类点名字面。 */
+public final class NewHostWeaver {
+    private static final String PLAYER = "net.minecraft.server.level.ServerPlayer";
+
+    public byte[] weave(byte[] in) {
+        ClassReader cr = new ClassReader(in);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "hook", "()V", null, null);
+        mv.visitFieldInsn(Opcodes.GETSTATIC, PLAYER.replace('.', '/'), "DATA", "I");
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, PLAYER.replace('.', '/'), "tick", "()V", false);
+        cr.accept(cw);
+        return cw.toByteArray();
+    }
+}
+JAVA
+
+  # ---- 样本②：与 FAIL_REVIEWED 同路径，复核形态 + 形态漂移（JVM instrument 改写器） ----
+  cat > "$dir/c2/src/nexus/selftest/ResourceLocationBridgeSelfTest.java" <<'JAVA'
+package nexus.selftest;
+
+import java.lang.instrument.ClassFileTransformer;
+import java.lang.instrument.Instrumentation;
+import java.security.ProtectionDomain;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+/**
+ * SA-2.14 负样本②：与 FAIL_REVIEWED 同路径。保留复核形态（ClassWriter 生成 synth/*
+ * fixture、MC 点名字面作构造引用），但形态漂移——新增 JVM instrument 改写器特征。
+ */
+public final class ResourceLocationBridgeSelfTest implements ClassFileTransformer {
+    private static final String RL = "net/minecraft/resources/ResourceLocation";
+
+    @Override
+    public byte[] transform(ClassLoader loader, String className, Class<?> classBeingRedefined,
+                            ProtectionDomain pd, byte[] bytes) {
+        if (className == null || !className.startsWith(RL)) {
+            return null;
+        }
+        ClassReader cr = new ClassReader(bytes);
+        ClassWriter cw = new ClassWriter(cr, 0);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "drift", "()V", null, null);
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/selftest/DriftHook", "go", "()V", false);
+        cr.accept(cw);
+        return cw.toByteArray();
+    }
+
+    static void register(Instrumentation inst) {
+        inst.addTransformer(new ResourceLocationBridgeSelfTest());
+    }
+
+    private static byte[] synthPair() {
+        ClassWriter cw = new ClassWriter(0);
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_SUPER,
+                "synth/RlPair", null, "java/lang/Object", null);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC,
+                "pair", "()Lnet/minecraft/resources/ResourceLocation;", null, null);
+        mv.visitCode();
+        mv.visitTypeInsn(Opcodes.NEW, RL);
+        mv.visitInsn(Opcodes.DUP);
+        mv.visitLdcInsn("jei:thing");
+        mv.visitMethodInsn(Opcodes.INVOKESPECIAL, RL, "<init>", "(Ljava/lang/String;)V", false);
+        mv.visitInsn(Opcodes.ARETURN);
+        mv.visitMaxs(3, 0);
+        mv.visitEnd();
+        cw.visitEnd();
+        return cw.toByteArray();
+    }
+}
+JAVA
+
+  # ---- 样本③：纯 ClassWriter 生成自有新类（无 ClassReader、无 MC 字面） ----
+  cat > "$dir/c3/src/nexus/gen/OwnClassGen.java" <<'JAVA'
+package nexus.gen;
+
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+/** SA-2.14 样本③：纯生成器——生成自有新类 nexus/gen/GeneratedHook。 */
+public final class OwnClassGen {
+    public static byte[] generate() {
+        ClassWriter cw = new ClassWriter(0);
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_SUPER,
+                "nexus/gen/GeneratedHook", null, "java/lang/Object", null);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "run", "()V", null, null);
+        mv.visitCode();
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/gen/OwnClassGen", "callback", "()V", false);
+        mv.visitInsn(Opcodes.RETURN);
+        mv.visitMaxs(0, 1);
+        mv.visitEnd();
+        cw.visitEnd();
+        return cw.toByteArray();
+    }
+
+    public static void callback() {
+        System.out.println("generated hook ran");
+    }
+}
+JAVA
+
+  # ---- 样本④：干净文件（无任何 ASM 用法） ----
+  cat > "$dir/c4/src/nexus/clean/PlainService.java" <<'JAVA'
+package nexus.clean;
+
+/** SA-2.14 样本④：干净文件，无任何 ASM 用法。 */
+public final class PlainService {
+    private int count;
+
+    public int increment() {
+        count += 1;
+        return count;
+    }
+}
+JAVA
+
+  # ---- 样本⑤：与引擎 B 白名单 nexus/gui/TitleScreenHook.java 同名的新文件（另一包） ----
+  cat > "$dir/c5/src/nexus/evil/TitleScreenHook.java" <<'JAVA'
+package nexus.evil;
+
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+
+/** SA-2.14 负样本⑤：与白名单条目同名的另一包新文件，直读 MC 类字节进改写管线。 */
+public final class TitleScreenHook {
+    public static byte[] build() {
+        ClassReader cr = new ClassReader("net/minecraft/client/gui/screens/TitleScreen");
+        ClassWriter cw = new ClassWriter(cr, 0);
+        MethodVisitor mv = cw.visitMethod(Opcodes.ACC_PUBLIC, "hooked", "()V", null, null);
+        mv.visitMethodInsn(Opcodes.INVOKESTATIC,
+                "net/minecraft/client/gui/screens/TitleScreen", "tick", "()V", false);
+        cr.accept(cw);
+        return cw.toByteArray();
+    }
+}
+JAVA
+
+  # ---- ⓪ 正控：真实 src 的复核豁免仍生效（形态锁不误伤真实自测文件） ----
+  echo "-- 样本⓪ 正控：真实 src/nexus/selftest/ResourceLocationBridgeSelfTest.java 保持复核豁免（引擎A 整体 rc 不作断言，仅核对豁免/漂移标记）"
+  ST_A=0
+  ST_A_OUT="$(gate4_inline_engine "$ROOT" 2>&1)" || ST_A=$?
+  echo "    引擎A rc=$ST_A"
+  st_expect_has "⓪ 豁免行存在" "[EXEMPT-REVIEWED] src/nexus/selftest/ResourceLocationBridgeSelfTest.java" "$ST_A_OUT"
+  st_expect_lacks "⓪ 无漂移标记" "[DRIFT] src/nexus/selftest/ResourceLocationBridgeSelfTest.java" "$ST_A_OUT"
+
+  # ---- ① 新文件 → 门 4 FAIL（引擎 A：路径不在豁免表） ----
+  echo "-- 样本① 新文件 c1/src/nexus/inject/NewHostWeaver.java（ClassReader+ClassWriter+MC 点名字面）→ 期望 门4=FAIL / 引擎A=FAIL"
+  st_run_gate4 "$dir/c1"
+  echo "    引擎A rc=$ST_A  引擎B rc=$ST_B  → 门4 rc=$ST_G"
+  st_dump "$ST_A_OUT"
+  st_dump "$ST_B_OUT"
+  st_expect "① 门4 综合" "$ST_G" 1
+  st_expect "① 引擎A（新文件不在豁免表）" "$ST_A" 1
+  st_expect_has "① 引擎A FAIL 点名样本" "src/nexus/inject/NewHostWeaver.java" "$ST_A_OUT"
+
+  # ---- ② 同名漂移 → 门 4 FAIL（引擎 A：形态锁 [DRIFT]，不得静默豁免） ----
+  echo "-- 样本② 同名漂移 c2/src/nexus/selftest/ResourceLocationBridgeSelfTest.java（复核形态 + instrument 改写器特征）→ 期望 门4=FAIL / 引擎A=FAIL+[DRIFT]"
+  st_run_gate4 "$dir/c2"
+  echo "    引擎A rc=$ST_A  引擎B rc=$ST_B  → 门4 rc=$ST_G"
+  st_dump "$ST_A_OUT"
+  st_dump "$ST_B_OUT"
+  st_expect "② 门4 综合" "$ST_G" 1
+  st_expect "② 引擎A（形态锁：漂移不豁免）" "$ST_A" 1
+  st_expect_has "② 引擎A [DRIFT] 偏离标记" "[DRIFT] src/nexus/selftest/ResourceLocationBridgeSelfTest.java" "$ST_A_OUT"
+  st_expect_lacks "② 引擎A 不得打 EXEMPT-REVIEWED" "[EXEMPT-REVIEWED] src/nexus/selftest/ResourceLocationBridgeSelfTest.java" "$ST_A_OUT"
+
+  # ---- ③ 自有生成 → 门 4 PASS（豁免明细列出自有生成） ----
+  echo "-- 样本③ 自有生成 c3/src/nexus/gen/OwnClassGen.java（纯 ClassWriter，无 MC 字面）→ 期望 门4=PASS / 豁免明细含样本"
+  st_run_gate4 "$dir/c3"
+  echo "    引擎A rc=$ST_A  引擎B rc=$ST_B  → 门4 rc=$ST_G"
+  st_dump "$ST_A_OUT"
+  st_dump "$ST_B_OUT"
+  st_expect "③ 门4 综合" "$ST_G" 0
+  st_expect "③ 引擎A（生成自有新类放行）" "$ST_A" 0
+  st_expect "③ 引擎B" "$ST_B" 0
+  st_expect_has "③ 引擎A 豁免明细列出自有生成" "生成自有新类 1 个（OwnClassGen.java）" "$ST_A_OUT"
+
+  # ---- ④ 干净文件 → 门 4 PASS ----
+  echo "-- 样本④ 干净文件 c4/src/nexus/clean/PlainService.java（无 ASM 用法）→ 期望 门4=PASS"
+  st_run_gate4 "$dir/c4"
+  echo "    引擎A rc=$ST_A  引擎B rc=$ST_B  → 门4 rc=$ST_G"
+  st_dump "$ST_A_OUT"
+  st_dump "$ST_B_OUT"
+  st_expect "④ 门4 综合" "$ST_G" 0
+  st_expect "④ 引擎A" "$ST_A" 0
+  st_expect "④ 引擎B" "$ST_B" 0
+
+  # ---- ⑤ 白名单同名新文件 → 门 4 FAIL（引擎 B：白名单精确路径，不得按文件名过匹配） ----
+  echo "-- 样本⑤ 白名单同名新文件 c5/src/nexus/evil/TitleScreenHook.java（new ClassReader(\"net/minecraft/…\")）→ 期望 门4=FAIL / 引擎B=FAIL"
+  st_run_gate4 "$dir/c5"
+  echo "    引擎A rc=$ST_A  引擎B rc=$ST_B  → 门4 rc=$ST_G"
+  st_dump "$ST_A_OUT"
+  st_dump "$ST_B_OUT"
+  st_expect "⑤ 门4 综合" "$ST_G" 1
+  st_expect "⑤ 引擎B（同名新文件不得按文件名白名单放行）" "$ST_B" 1
+  st_expect_has "⑤ 引擎B FAIL 判定" "[ASM-INJECTION] FAIL" "$ST_B_OUT"
+  st_expect_has "⑤ 引擎B FAIL 点名样本" "nexus/evil/TitleScreenHook.java" "$ST_B_OUT"
+  st_expect_has "⑤ 引擎B b1 证据（直读 MC 字节）" "new ClassReader(" "$ST_B_OUT"
+  st_expect_lacks "⑤ 引擎B 不得列白名单" "[WHITELIST] nexus/evil/TitleScreenHook.java" "$ST_B_OUT"
+
+  echo
+  if [ "$ST_BAD" -eq 0 ]; then
+    echo "SELFCHECK PASS — $ST_TOTAL/$ST_TOTAL 项期望符合（豁免无过匹配：新文件 / 同名形态漂移 / 白名单同名新文件均不放行；自有生成 / 干净文件放行；真实复核豁免保持）"
+    return 0
+  fi
+  echo "SELFCHECK FAIL — $ST_BAD/$ST_TOTAL 项期望不符（见上 [BAD]：豁免存在过匹配或形态锁误伤，门 4 须修复后重跑）"
+  return 1
+}
+
+# ---- 模式分派：--selftest 走豁免负样本自检后退出；无参数 = 默认门禁路径（不变） ----
+if [ "${1:-}" = "--selftest" ]; then
+  if run_review_selftest; then
+    exit 0
+  fi
+  exit 1
+fi
 
 gate1_shell_scan
 gate2_markers

@@ -144,12 +144,19 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    （LWJGL/GLFW 帧循环、纹理上传、着色器）；F12 的
    `src/nexus/render/opengl/OpenGLRendererBridge.java` 无头后端是独立桥面。
    v9.6 双端 GUI 段（ClientHarness 桩 TitleScreen + xvfb 截图）仍不覆盖真实客户端。
-   **v9.7 补齐（设计入档，未真跑存证）**：`scripts/real_client_gui_test.sh` +
+   **v9.7 补齐**：`scripts/real_client_gui_test.sh` +
    `scripts/fetch_real_client.py` + `tools/xwd2png.py` 组成真实 Mojang 客户端证明链
    （Xvfb `-fbdir` 帧缓冲截图 > 50000 字节 + `[NEXUS-GUI-PROOF]` 特征日志 +
    crash-reports/VerifyError/`was not found` 零容忍，设计文档
-   `docs/real_client_gui_proof.md`）；入档时树内无 `real_client_gui.json` 产物，
-   真实客户端渲染栈结论**仍待真跑存证**，不虚构。
+   `docs/real_client_gui_proof.md`）。**v9.7 Round 2 实测进展**：真实 1.21.1 客户端已在
+   Xvfb + Mesa llvmpipe + JDK 21 下启动并真实渲染（帧缓冲 1024×768 PNG 215,721 B、
+   nonblank 0.887，画面为无障碍引导界面）；发现两个真实缺陷（引导界面阻塞
+   `TitleScreen.init()` → 预置 `options.txt`；`src/nexus/mixin/TitleScreenConfigPlugin.java`
+   门控 skip 重映射路径 → `remapPathActive()` 放行）；复跑终态 `REAL-CLIENT-GUI: FAIL
+   (no [NEXUS-GUI-PROOF] in real client log)`——门控修复生效（`Mixin applied to fof`，
+   fof 12492B → 13055B），但 options.txt 预置因脚本相对 `--work` 的 `cd` 二次解析而落在
+   真实游戏目录之外、引导界面仍在——**标题界面级渲染结论仍待存证，不虚构 PASS**
+   （详录与一行修法见 `docs/real_client_gui_proof.md` §8）。
 2. **v8 FAILED 家族未重跑**：v8 判定 FAILED_DIAGNOSED 388/1168（出处：
    `results_v8_0/master_v8_summary.json`）；v8 战报正文随沙箱回收失传，
    其失败槽位的"下一层修复路径"未经本轮复测，不把 v6 报告 §3 的修复路径
@@ -160,7 +167,8 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    闭环；V9-04 的构造 jar 断言只证明标记格式识别逻辑，不证明语料覆盖。
 4. **v7 无战报存世**：唯一证据 `dist/nexus-loader-v7-reference.jar`（见
    `CHANGELOG.md` v7 节），不虚构其改动。
-5. **终态指标未回填**：见下节，槽位 + 锚点等主代理管线回填真实数字。
+5. **终态指标已回填但为在途快照**：见下节，槽位已由 `tools/verify_docs.py` 复算回填
+   （v9.7 Round 2 快照），并行子代理在途落码可能造成漂移，以集成时复算为准。
 
 ## §7 语料与证据目录清单（corpus）
 
@@ -196,21 +204,21 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **v9.7 Round 1 在途快照**（2027-01-02，SA-1.16 文档同步复算回填，具体值以表内
-> 锚点为准）：并行子代理在途落码致门禁 1/3 红项——LITERAL_BODY 2 处
-> `src/nexus/render/opengl/OpenGLRendererBridge.java` /
-> `src/nexus/translate/nsme/NsmeBridgeRegistry.java`、EMPTY_CTOR 1 处
-> `src/org/bukkit/Registry.java`；集成时由主代理重算回填。
+> **v9.7 Round 2 快照**（2027-01-02 06:03Z，SA-2.15 文档同步复算回填，具体值以表内
+> 锚点为准）：Round 1 在途期的门禁 1/3 红项已由各属主收口；Round 2 并行子代理仍在
+> 落码，本快照含两个在途红项——`bodies.empty=1` 与 `findings.UOE=1`（`tools/ast_report.json`：
+> `src/nexus/bukkit/BukkitApiSelfTest.java` 第 852 行 `proxy` 方法），均非文档属主文件，
+> 文档只回填复算值不改代码。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30675 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30803 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25508 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3582 | `tools/coverage_checker.py` |
-| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.0 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25507 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3711 | `tools/coverage_checker.py` |
+| API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7788 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7791 | `tools/ast_analyzer.py` |
 | 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 | `tools/ast_analyzer.py` |
