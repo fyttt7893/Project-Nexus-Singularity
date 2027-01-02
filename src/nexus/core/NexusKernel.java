@@ -7,8 +7,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.time.OffsetDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,7 +18,7 @@ import nexus.api.NexusEventBus;
 import nexus.load.EntrypointInvoker;
 import nexus.load.NexusClassLoader;
 import nexus.mixin.MixinSupport;
-import nexus.report.JsonReport;
+import nexus.report.ReportState;
 import nexus.scan.ModScanner;
 
 /**
@@ -35,7 +33,6 @@ public final class NexusKernel {
 
     private static final AtomicBoolean BOOTED = new AtomicBoolean(false);
     private static final NexusEventBus EVENT_BUS = new NexusEventBus();
-    private static final DateTimeFormatter TS = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
 
     /** v9：boot 前占位与检测终值均不使用 "unknown"（VersionDetector 契约）。 */
     private static String baseVersion = VersionDetector.UNRESOLVED;
@@ -244,6 +241,34 @@ public final class NexusKernel {
         final List<ModArtifact> hostFinal = hostDelegated;
         final List<ModArtifact> quarantineFinal = quarantined;
         final List<ModArtifact> unreadableFinal = unreadable;
+        // ---- SA-3.3：报告账本——分流即登记全部工件，判定逐舱即时落盘 ----
+        // 旧实现把全部判定攒到探测收尾才一次性写报告：探测环抛出 / harness 900s 窗口
+        // 到期停止服务端 / JVM 被 kill → 磁盘上没有报告 → 全槽 ABSENT_FROM_REPORT。
+        // 账本语义见 nexus.report.ReportState：host 委托在分流时即为终态、直接入账；
+        // 隔离舱与不可读工件登记为待探（unprobedArtifacts 带原因），判定一出即入账
+        // + 原子写盘；harness 任意时刻停止服务端，磁盘上都是「已完成判定 + 未探清单」。
+        final ReportState report = new ReportState(home.resolve("nexus-report.json"),
+                staticReportHeader(hostDelegated, quarantined));
+        for (ModArtifact a : hostDelegated) {
+            report.record(a, CompatVerdict.HOST_DELEGATED, hostDelegatedDiagnostic());
+        }
+        for (ModArtifact a : unreadable) {
+            report.expect(a, "awaiting probe (routed unreadable: no readable classes or metadata)");
+        }
+        for (ModArtifact a : quarantined) {
+            report.expect(a, "awaiting probe (isolated bay)");
+        }
+        report.persistQuietly(ReportState.PHASE_TRIAGE);
+        // JVM 退出兜底：harness 在探测收尾前停止服务端（SIGTERM 触发钩子；SIGKILL 无法
+        // 兜底——逐舱落盘已把损失压到「当前舱」）。已完成（complete=true）时零操作。
+        try {
+            Runtime.getRuntime().addShutdownHook(new Thread(
+                    () -> report.shutdownFlush("JVM shutdown before this artifact was probed "
+                            + "(harness stop / host exit while probes were running)"),
+                    "nexus-report-shutdown-flush"));
+        } catch (Throwable shutdownHookFailure) {
+            NexusLogger.warn("report shutdown hook not registered: " + shutdownHookFailure);
+        }
         // R7-4 probe 心跳：probe 线程静默死亡时 harness 只能等满 900s 超时窗口才能
         // 判定失败。每 15s 一条 NEXUS-PROBE-BEAT <done>/<total>（NexusLogger.result，
         // 对齐 SENTINEL-BEAT 内存快照标记行模式）。done 从日志快照数 NEXUS-MOD
@@ -271,15 +296,19 @@ public final class NexusKernel {
             Thread resourceWatchdog = startHostResourceWatchdog();
             Throwable fatal = null;
             try {
-                Map<String, Object> report = runProbes(home, hostFinal, quarantineFinal, unreadableFinal);
-                try {
-                    JsonReport.write(home.resolve("nexus-report.json"), report);
-                    NexusLogger.result("nexus-report.json written to " + home.resolve("nexus-report.json"));
-                } catch (Exception e) {
-                    NexusLogger.error("report write failed", e);
-                }
+                runProbes(home, quarantineFinal, unreadableFinal, report);
+                // SA-3.3：终态快照先原子落盘，再发 NEXUS-ROUND-SUMMARY——harness grep 到
+                // SUMMARY 行时报告必然已在磁盘（旧序：SUMMARY 在 runProbes 内先发、报告
+                // 在其后才写，harness 命中即 stop 存在竞态；探测环抛出时更是整份不落盘）。
+                report.finish(NexusKernel::richSections);
+                NexusLogger.result("nexus-report.json written to " + home.resolve("nexus-report.json")
+                        + " (" + report.judged() + "/" + report.expected() + " judged, "
+                        + report.persistStats() + ")");
+                NexusLogger.result("NEXUS-ROUND-SUMMARY: " + report.summaryLine());
             } catch (Throwable t) {
                 fatal = t;
+                // SA-3.3：探测环异常不再吞掉已完成判定——未探工件标注中止原因后照常落盘
+                report.abort(t);
             } finally {
                 PROBES_LIVE.set(false);
                 probeThrottleEngaged = false;
@@ -317,19 +346,17 @@ public final class NexusKernel {
         return done;
     }
 
-    /** 顺序探测隔离舱内全部 jar 并返回结构化结果。 */
-    private static Map<String, Object> runProbes(Path home, List<ModArtifact> host,
-            List<ModArtifact> quarantined, List<ModArtifact> unreadable) {
+    /**
+     * 顺序探测隔离舱内全部 jar；每个判定经 {@link ReportState} 入账并即时落盘
+     * （SA-3.3：报告不再依赖探测环走到最后一行；返回 void，终态快照由调用方 finish）。
+     */
+    private static void runProbes(Path home, List<ModArtifact> quarantined,
+            List<ModArtifact> unreadable, ReportState report) {
         NexusContext context = new NexusContext(baseVersion, fabricHost ? "fabric-host" : "vanilla-host", EVENT_BUS);
         Path infraJar = findInfraJar(home);
-        Map<String, Object> results = new LinkedHashMap<>();
-        List<Map<String, Object>> entries = new ArrayList<>();
-        int nexusLoaded = 0;
-        int isolatedProbed = 0;
-        int recognized = 0;
-        int timeout = 0;
         // R2-4：NSME/NSFE 诊断亚族计数（R1-5 五亚族，报告维度 nsmeFamilyCounts）
         final Map<String, Integer> nsmeFamilyCounts = new LinkedHashMap<>();
+        report.setNsmeFamilyCounts(nsmeFamilyCounts);
 
         // v3 生态补全：forge-like 批次声明 + 宿主生命周期等待器
         int forgeCount = 0;
@@ -347,11 +374,12 @@ public final class NexusKernel {
         final List<nexus.forge.ForgeKernel.ModLoadResult> forgePendingResults = new ArrayList<>();
         final List<NexusClassLoader> forgePendingLoaders = new ArrayList<>();
 
-
         for (ModArtifact a : unreadable) {
-            Map<String, Object> m = artifactEntry(a, CompatVerdict.UNREADABLE, "no readable classes or metadata");
-            entries.add(m);
-            NexusLogger.result("NEXUS-MOD " + describe(a) + " -> UNREADABLE");
+            String diagnostic = "no readable classes or metadata";
+            report.record(a, CompatVerdict.UNREADABLE, diagnostic);
+            report.persistQuietly(ReportState.PHASE_PROBING);
+            NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + CompatVerdict.UNREADABLE.label
+                    + " :: " + diagnostic);
         }
         for (ModArtifact a : quarantined) {
             hostResourceGate(); // R8-11：看门狗压力置位时工件间让出调度窗口
@@ -365,7 +393,7 @@ public final class NexusKernel {
                 // 世界加载前 onEnable -> IndexOutOfBounds）：真实 Bukkit 语义中
                 // 插件在世界加载完成后启用——bukkit 系等待 worlds 就绪。
                 if (a.ecosystem.isBukkitLike()) {
-                    awaitWorldsReady(engineRef(), 180);
+                    awaitWorldsReady(engineRef(), hostReadinessWaitSeconds());
                 }
                 boolean needsHostCapture = isVerifier
                         || a.ecosystem.isFabricLike()
@@ -376,13 +404,7 @@ public final class NexusKernel {
                     // 在宿主捕获前探测 → hostLoader 仍为 system → NCDFE）：
                     // verifier / fabric / quilt / forge 的探测必须等待 DedicatedServer
                     // 捕获（宿主 bundler 加载器就绪，MC/log4j/brigadier 可经宿主回退解析）。
-                    for (int i = 0; i < 180; i++) {
-                        nexus.translate.TranslationEngine eng = nexus.translate.TranslationEngine.get();
-                        if (eng != null && eng.bridge().dedicatedServer() != null) {
-                            break;
-                        }
-                        Thread.sleep(1000);
-                    }
+                    awaitHostCapture();
                     // v4 F7/F8：宿主捕获完成 -> 侧别补判 + 注册表指纹重算
                     nexus.load.SideDetector.refreshFromRuntime();
                     nexus.net.RegistrySyncEngine.invalidateCache();
@@ -420,6 +442,10 @@ public final class NexusKernel {
                     forgePendingArtifacts.add(a);
                     forgePendingResults.add(r);
                     forgePendingLoaders.add(loader);
+                    // SA-3.3：账本标注该舱处于 forge 批次等待（宿主生命周期投递后才定
+                    // verdict）——探测环若在批次收尾前中止，报告如实说明其未判原因。
+                    report.expectReason(a, "forge batch: constructed, awaiting host lifecycle events "
+                            + "for verdict (batch finalization)");
                     continue;
                 } else {
                     EntrypointInvoker.ProbeResult r = EntrypointInvoker.probe(
@@ -492,33 +518,19 @@ public final class NexusKernel {
                     }
                 }
             }
-            switch (verdict) {
-                case NEXUS_LOADED:
-                    nexusLoaded++;
-                    break;
-                case FUNCTIONAL_VERIFIED:
-                    nexusLoaded++; // 归入加载成功计数 + 单独 functional 计数
-                    break;
-                case FAILED_DIAGNOSED:
-                    isolatedProbed++;
-                    break;
-                case ISOLATED_PROBED:
-                    isolatedProbed++;
-                    break;
-                case RECOGNIZED_ISOLATED:
-                    recognized++;
-                    break;
-                case TIMEOUT:
-                    timeout++;
-                    break;
-                default:
-                    break;
+            // SA-3.3：判定链尾部（亚族标注 / 入账 / 日志）逐项容错——单舱任何一步抛出
+            // 不再击穿探测环（旧实现此处抛出 = runProbes 整体死亡 = 报告永不落盘）。
+            try {
+                // R2-4：NSME/NSFE 家族诊断亚族接线（parse+classify+annotate，文本前缀
+                // "SRG_MEMBER: ..." 形态 + nsmeFamilyCounts 计数；不可解析保留原始诊断）。
+                // 置于全部内容判定（F1 自动补全等）之后，不扰动既有分支。
+                diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
+            } catch (Throwable annotateFailure) {
+                diagnostic = diagnostic + " [nsme-annotate failed: " + annotateFailure + "]";
             }
-            // R2-4：NSME/NSFE 家族诊断亚族接线（parse+classify+annotate，文本前缀
-            // "SRG_MEMBER: ..." 形态 + nsmeFamilyCounts 计数；不可解析保留原始诊断）。
-            // 置于全部内容判定（F1 自动补全等）之后，不扰动既有分支。
-            diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
-            entries.add(artifactEntry(a, verdict, diagnostic));
+            // SA-3.3：三态必落盘——判定即入账 + 原子写盘（计数由账本从 verdict 推导）
+            report.record(a, verdict, diagnostic);
+            report.persistQuietly(ReportState.PHASE_PROBING);
             NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
                     + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
             if (verdict.isLoadedOk() && verdict != CompatVerdict.HOST_DELEGATED) {
@@ -529,39 +541,49 @@ public final class NexusKernel {
         // v3：forge-like 批次收尾——宿主生命周期事件投递后统一计算 verdict
         if (!forgePendingArtifacts.isEmpty()) {
             nexus.forge.ForgeKernel fk = nexus.forge.ForgeKernel.get();
-            boolean fired = fk.awaitLifecycle(240_000L);
-            List<String> forgeCommands = fk.commandsRegistered();
+            boolean fired = false;
+            List<String> forgeCommands;
+            try {
+                fired = fk.awaitLifecycle(240_000L);
+                forgeCommands = fk.commandsRegistered();
+            } catch (Throwable batchFailure) {
+                // SA-3.3：批次等待/命令表自身异常不击穿收尾——按「宿主生命周期未投递」
+                // 继续逐舱判定（诊断保留真实异常，不伪造 executed 计数）
+                NexusLogger.error("forge batch finalization degraded (awaitLifecycle/commandsRegistered threw)",
+                        batchFailure);
+                forgeCommands = new ArrayList<>();
+            }
             for (int i = 0; i < forgePendingArtifacts.size(); i++) {
                 ModArtifact a = forgePendingArtifacts.get(i);
                 nexus.forge.ForgeKernel.ModLoadResult r = forgePendingResults.get(i);
                 NexusClassLoader loader = forgePendingLoaders.get(i);
                 CompatVerdict verdict;
                 String diagnostic;
-                long executed = fk.handlersExecutedBy(a.modId);
-                if (r.constructed() && executed > 0) {
-                    verdict = CompatVerdict.FUNCTIONAL_VERIFIED;
-                    diagnostic = "lifecycle handlers real-executed " + executed
-                            + "x on host events; " + r.diagnostic;
-                } else if (r.constructed()) {
-                    verdict = CompatVerdict.NEXUS_LOADED;
-                    diagnostic = "constructed + setup OK; no lifecycle handlers executed"
-                            + (fired ? "" : " (host lifecycle not fired in 240s window)") + "; " + r.diagnostic;
-                } else {
+                try {
+                    long executed = fk.handlersExecutedBy(a.modId);
+                    if (r.constructed() && executed > 0) {
+                        verdict = CompatVerdict.FUNCTIONAL_VERIFIED;
+                        diagnostic = "lifecycle handlers real-executed " + executed
+                                + "x on host events; " + r.diagnostic;
+                    } else if (r.constructed()) {
+                        verdict = CompatVerdict.NEXUS_LOADED;
+                        diagnostic = "constructed + setup OK; no lifecycle handlers executed"
+                                + (fired ? "" : " (host lifecycle not fired in 240s window)") + "; " + r.diagnostic;
+                    } else {
+                        verdict = CompatVerdict.FAILED_DIAGNOSED;
+                        diagnostic = r.diagnostic;
+                    }
+                    // R2-4：NSME/NSFE 亚族接线（forge 批次收尾路径，同主循环）
+                    diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
+                } catch (Throwable finalizeFailure) {
+                    // SA-3.3：单舱收尾异常 → 该舱记 FAILED_DIAGNOSED（诊断保真），其余舱照常
                     verdict = CompatVerdict.FAILED_DIAGNOSED;
-                    diagnostic = r.diagnostic;
+                    diagnostic = "forge batch finalization exception: " + finalizeFailure
+                            + "; " + r.diagnostic;
                 }
-                switch (verdict) {
-                    case NEXUS_LOADED:
-                    case FUNCTIONAL_VERIFIED:
-                        nexusLoaded++;
-                        break;
-                    default:
-                        isolatedProbed++;
-                        break;
-                }
-                // R2-4：NSME/NSFE 亚族接线（forge 批次收尾路径，同主循环）
-                diagnostic = annotateNsmeSubfamily(diagnostic, nsmeFamilyCounts);
-                entries.add(artifactEntry(a, verdict, diagnostic));
+                // SA-3.3：批次判定同样即时入账落盘（计数由账本从 verdict 推导）
+                report.record(a, verdict, diagnostic);
+                report.persistQuietly(ReportState.PHASE_PROBING);
                 NexusLogger.result("NEXUS-MOD " + describe(a) + " -> " + verdict.label
                         + (diagnostic.isEmpty() ? "" : " :: " + diagnostic));
                 if (verdict.isLoadedOk() && verdict != CompatVerdict.HOST_DELEGATED) {
@@ -579,61 +601,68 @@ public final class NexusKernel {
                         + " (real labels in host Brigadier dispatcher)");
             }
         }
-        for (ModArtifact a : host) {
-            entries.add(artifactEntry(a, CompatVerdict.HOST_DELEGATED,
-                    "version-matched for " + baseVersion + "; initialization by host fabric-loader (see latest.log)"));
-        }
+    }
 
-        results.put("generatedAt", OffsetDateTime.now().format(TS));
-        results.put("nexusLoaderVersion", version());
-        results.put("baseGameVersion", baseVersion);
-        results.put("hostMode", fabricHost ? "fabric" : "vanilla");
-        results.put("mixinPipeline", fabricHost
+    /**
+     * SA-3.3：终态快照的子系统维度（旧 runProbes 尾部 results.put 面，键名不变）。
+     * 逐项容错：单个 describeMap 抛出只把该项降级为 unavailable 说明，不再击穿整份
+     * 报告（旧实现任一抛出 = 探测线程死亡 = 零报告）。
+     */
+    private static Map<String, Object> richSections() {
+        Map<String, Object> m = new LinkedHashMap<>();
+        // v4 报告面：F7 侧别 / F8 网络 / F2 冲突 / F4 混入 / F1 自动补全
+        putSection(m, "sideDetection", nexus.load.SideDetector::describe);
+        putSection(m, "channels", nexus.net.NexusChannels::describeMap);
+        putSection(m, "registrySync", nexus.net.RegistrySyncEngine::describeMap);
+        putSection(m, "conflicts", nexus.conflict.ConflictResolver::describeMap);
+        putSection(m, "mixinMatrix", nexus.mixin.MixinConflictGuard::describeMap);
+        putSection(m, "autoContent", nexus.translate.ContentInjector::describeMap);
+        return m;
+    }
+
+    /** 单维度容错装配（richSections 子项）。 */
+    private static void putSection(Map<String, Object> target, String key,
+            java.util.function.Supplier<Object> section) {
+        try {
+            target.put(key, section.get());
+        } catch (Throwable t) {
+            target.put(key, "unavailable: " + t.getClass().getName() + ": " + t.getMessage());
+        }
+    }
+
+    /**
+     * SA-3.3：分流时已知的静态报告头（键名与旧报告一致；每次快照原样并入，
+     * generatedAt 由账本逐次打戳）。drop-in 清单在分流阶段已定（markDropIn 于分流）。
+     */
+    private static Map<String, Object> staticReportHeader(List<ModArtifact> host,
+            List<ModArtifact> quarantined) {
+        Map<String, Object> h = new LinkedHashMap<>();
+        h.put("nexusLoaderVersion", version());
+        h.put("baseGameVersion", baseVersion);
+        h.put("hostMode", fabricHost ? "fabric" : "vanilla");
+        h.put("mixinPipeline", fabricHost
                 ? "DELEGATED_TO_HOST (fabric-loader)"
                 : (mixinOnline ? "ONLINE" : "OFFLINE"));
-        results.put("javaVersion", System.getProperty("java.version"));
-        // v4 报告面：F7 侧别 / F8 网络 / F2 冲突 / F4 混入 / F1 自动补全
-        results.put("sideDetection", nexus.load.SideDetector.describe());
-        results.put("channels", nexus.net.NexusChannels.describeMap());
-        results.put("registrySync", nexus.net.RegistrySyncEngine.describeMap());
-        results.put("conflicts", nexus.conflict.ConflictResolver.describeMap());
-        results.put("mixinMatrix", nexus.mixin.MixinConflictGuard.describeMap());
-        results.put("autoContent", nexus.translate.ContentInjector.describeMap());
+        h.put("javaVersion", System.getProperty("java.version"));
         List<String> dropInNames = new ArrayList<>();
         for (ModArtifact a : quarantined) {
             if (a.isDropIn()) {
                 dropInNames.add(a.file.getFileName().toString());
             }
         }
-        if (!host.isEmpty()) {
-            for (ModArtifact a : host) {
-                if (a.isDropIn()) {
-                    dropInNames.add(a.file.getFileName().toString());
-                }
+        for (ModArtifact a : host) {
+            if (a.isDropIn()) {
+                dropInNames.add(a.file.getFileName().toString());
             }
         }
-        results.put("dropInSandboxed", dropInNames);
-        Map<String, Object> summary = new LinkedHashMap<>();
-        summary.put("total", host.size() + quarantined.size() + unreadable.size());
-        summary.put("hostDelegated", host.size());
-        summary.put("nexusLoaded", nexusLoaded);
-        summary.put("isolatedProbed", isolatedProbed);
-        summary.put("recognizedIsolated", recognized);
-        summary.put("timeout", timeout);
-        summary.put("unreadable", unreadable.size());
-        // R2-4：NSME/NSFE 亚族维度（R1-5 五亚族；空 map = 本轮无该家族诊断）
-        summary.put("nsmeFamilyCounts", nsmeFamilyCounts);
-        results.put("summary", summary);
-        results.put("artifacts", entries);
-        NexusLogger.result("NEXUS-ROUND-SUMMARY: total=" + summary.get("total")
-                + " host=" + summary.get("hostDelegated")
-                + " loaded=" + summary.get("nexusLoaded")
-                + " probed=" + summary.get("isolatedProbed")
-                + " recognized=" + summary.get("recognizedIsolated")
-                + " timeout=" + summary.get("timeout")
-                + " unreadable=" + summary.get("unreadable")
-                + (nsmeFamilyCounts.isEmpty() ? "" : " nsmeFamilyCounts=" + nsmeFamilyCounts));
-        return results;
+        h.put("dropInSandboxed", dropInNames);
+        return h;
+    }
+
+    /** 宿主委托舱的诊断文本（分流即终态；与旧报告文案一致）。 */
+    private static String hostDelegatedDiagnostic() {
+        return "version-matched for " + baseVersion
+                + "; initialization by host fabric-loader (see latest.log)";
     }
 
     static nexus.translate.TranslationEngine engineRef() {
@@ -961,6 +990,64 @@ public final class NexusKernel {
             }
         }
         NexusLogger.warn("awaitWorldsReady: timeout after " + timeoutSeconds + "s (probing continues)");
+        hostReadinessWaitExpired = true;
+    }
+
+    /** 宿主就绪等待的首次完整上限（秒；与旧实现逐舱 180s 一致）。 */
+    private static final long HOST_READINESS_FULL_SECONDS = 180L;
+    /** 某次完整等待耗尽后，后续舱的就绪等待宽限（秒）。 */
+    private static final long HOST_READINESS_GRACE_SECONDS = 15L;
+    /** 某次宿主就绪等待已耗尽完整上限（此后逐舱只给宽限）。 */
+    private static volatile boolean hostReadinessWaitExpired;
+    /** 引擎缺席跳过等待的一次性日志标记。 */
+    private static volatile boolean captureSkipLogged;
+
+    /** 当前舱的宿主就绪等待上限：首次完整上限，已耗尽过则宽限。 */
+    private static long hostReadinessWaitSeconds() {
+        return hostReadinessWaitExpired ? HOST_READINESS_GRACE_SECONDS : HOST_READINESS_FULL_SECONDS;
+    }
+
+    /**
+     * SA-3.3：等待 DedicatedServer 捕获（{@code bridge().dedicatedServer()} 非空），
+     * 上限受 {@link #hostReadinessWaitSeconds()} 约束。
+     *
+     * <p>根因背景（「探测超时未落盘」族）：每个 fabric / forge / bukkit / verifier 舱
+     * 探测前都空等宿主捕获最多 180s（awaitWorldsReady 同为 180s）。宿主捕获不发生时
+     * （mappings 缺失 → TranslationEngine 为 null；或 bundler 宿主捕获 Mixin 被跳过
+     * ——R4 capture 域），16 舱 × 180s 远超 harness 900s 探测窗口：NEXUS-ROUND-SUMMARY
+     * 永不到达 → harness 停服 → 旧实现一份报告都不落盘 → 全槽 ABSENT_FROM_REPORT
+     * （dual 1.21.1 4/4 ABSENT 即此形态）。</p>
+     *
+     * <p>策略：① 引擎为 null 时捕获面根本不存在（instance 仅在 premain boot 赋值），
+     * 直接不等待、日志一次；② 首次等待保持 180s 完整上限（慢启动宿主语义不变）；
+     * ③ 一旦某次等待耗尽仍未捕获，后续舱只给 15s 宽限——宿主捕获是一次性事件，此前
+     * 已耗尽完整窗口仍未发生，再为每舱重复整窗等待只会拖垮探测相。</p>
+     */
+    private static void awaitHostCapture() throws InterruptedException {
+        nexus.translate.TranslationEngine eng = nexus.translate.TranslationEngine.get();
+        if (eng == null) {
+            if (!captureSkipLogged) {
+                captureSkipLogged = true;
+                NexusLogger.warn("awaitHostCapture: TranslationEngine unavailable (mappings missing for "
+                        + baseVersion + ") — DedicatedServer capture cannot occur; per-artifact capture "
+                        + "wait skipped (host fallback unavailable, probes continue)");
+            }
+            return;
+        }
+        long limit = hostReadinessWaitSeconds();
+        long deadline = System.currentTimeMillis() + limit * 1000L;
+        while (System.currentTimeMillis() < deadline) {
+            if (eng.bridge().dedicatedServer() != null) {
+                return;
+            }
+            Thread.sleep(1000);
+        }
+        if (!hostReadinessWaitExpired) {
+            hostReadinessWaitExpired = true;
+            NexusLogger.warn("awaitHostCapture: timeout after " + limit
+                    + "s without host capture — later artifacts get a "
+                    + HOST_READINESS_GRACE_SECONDS + "s grace instead of repeating the full wait");
+        }
     }
 
     /**
@@ -1467,14 +1554,6 @@ public final class NexusKernel {
         return null;
     }
 
-    private static Map<String, Object> artifactEntry(ModArtifact a, CompatVerdict verdict, String diagnostic) {
-        Map<String, Object> m = new LinkedHashMap<>(a.toMap());
-        m.put("verdict", verdict.label);
-        m.put("diagnostic", diagnostic);
-        m.put("quarantined", a.quarantineFile() != null);
-        return m;
-    }
-
     private static String describe(ModArtifact a) {
         String targets = a.declaredMcVersions.isEmpty()
                 ? String.join(",", a.versionRanges)
@@ -1483,26 +1562,61 @@ public final class NexusKernel {
                 a.ecosystem, a.modId, a.version, targets.isEmpty() ? "?" : targets);
     }
 
+    /**
+     * SA-3.3：mods/ 与 plugins/ 扫描——每个 jar 必须进入探测队列（报告 per-mod 判定的
+     * 前提）。
+     * <ul>
+     *   <li>扩展名大小写不敏感：旧实现 {@code DirectoryStream(dir, "*.{jar,litemod}")}
+     *       的 glob 匹配大小写敏感，{@code Foo.JAR} 被静默跳过 → 永不探测 → 报告缺席；</li>
+     *   <li>一层子目录兼容：{@code mods/<sub>/x.jar} 同样入队（旧实现只看顶层）；
+     *       只下探一层，不做无限递归（防符号链接环 / 隔离舱目录误扫）；</li>
+     *   <li>{@code .jar.disabled} 仍不入队（禁用语义保持）；</li>
+     *   <li>scanDeep 自身抛出（非 zip / IO 错误）不再丢弃工件：构造 UNKNOWN / 0 class
+     *       的占位工件，分流归入 unreadable → 报告落 UNREADABLE 判定（旧实现仅记日志，
+     *       该 jar 在报告中缺席）。</li>
+     * </ul>
+     */
     private static void scanDirectory(Path dir, List<ModArtifact> out) {
         if (!Files.isDirectory(dir)) {
             return;
         }
-        try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir, "*.{jar,litemod}")) {
-            List<Path> jars = new ArrayList<>();
-            for (Path p : ds) {
-                jars.add(p);
+        List<Path> jars = new ArrayList<>();
+        collectModFiles(dir, jars, 1);
+        jars.sort(java.util.Comparator.comparing(p -> p.getFileName().toString()));
+        for (Path p : jars) {
+            try {
+                out.add(ModScanner.scanDeep(p));
+            } catch (Exception e) {
+                NexusLogger.error("scan crashed on " + p.getFileName(), e);
+                ModArtifact.Builder fallbackArtifact = ModArtifact.builder(p);
+                fallbackArtifact.source = "scan crashed: " + e.getClass().getSimpleName() + ": " + e.getMessage();
+                out.add(fallbackArtifact.build());
             }
-            jars.sort(java.util.Comparator.comparing(p -> p.getFileName().toString()));
-            for (Path p : jars) {
-                try {
-                    out.add(ModScanner.scanDeep(p));
-                } catch (Exception e) {
-                    NexusLogger.error("scan crashed on " + p.getFileName(), e);
+        }
+    }
+
+    /** 递归收集 mod 文件（depth = 允许下探的子目录层数；1 = 一层）。 */
+    private static void collectModFiles(Path dir, List<Path> out, int depth) {
+        try (DirectoryStream<Path> ds = Files.newDirectoryStream(dir)) {
+            for (Path p : ds) {
+                if (Files.isRegularFile(p)) {
+                    if (isModFile(p)) {
+                        out.add(p);
+                    }
+                } else if (depth > 0 && Files.isDirectory(p)) {
+                    collectModFiles(p, out, depth - 1);
                 }
             }
         } catch (Exception e) {
             NexusLogger.error("cannot scan " + dir, e);
         }
+    }
+
+    /** 扩展名判定（大小写不敏感）：.jar / .litemod；.jar.disabled 等变体不入队。 */
+    static boolean isModFile(Path p) {
+        String name = p.getFileName().toString();
+        String lower = name.toLowerCase(java.util.Locale.ROOT);
+        return lower.endsWith(".jar") || lower.endsWith(".litemod");
     }
 
     /** agent 参数 "k=v,k2=v2" 中解析 nexus.home。 */

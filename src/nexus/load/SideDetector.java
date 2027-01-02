@@ -24,6 +24,11 @@ import nexus.core.NexusLogger;
  *  5. 版本化 Mixin 运行时捕获（nexus-server-obf.mixins.json →
  *     MixinDedicatedServer_V* → NexusHooks → engine.bridge().dedicatedServer()）补判
  *
+ * <p>SA-3.9 证据增强：客户端判定无论命中哪条通道，三级证据
+ * （L1 -Dnexus.side / L2 sun.java.command 特征 / L3 宿主类存在性）全部落入
+ * evidence 字符串（{@link #clientEvidenceChain}）——判定可复核，单通道命中不再
+ * 掩盖其余通道状态。</p>
+ *
  * 任一通道命中即 reconfirm：输出 SIDE-DETECTION-CONFIRMED（一次性）与
  * SIDE-DETECTION 状态行——env=standalone 只在全部通道确实无证据时出现。
  */
@@ -95,6 +100,88 @@ public final class SideDetector {
     private SideDetector() {
     }
 
+    // ==================== SA-3.9 客户端判定三级证据链 ====================
+
+    /**
+     * 客户端判定三级证据链（全部真实探测，不猜测）：
+     *  L1 显式声明：-Dnexus.side 实际值（client=HIT / server / unset / 其他值原样）；
+     *  L2 启动参数特征：sun.java.command 中命中的客户端特征参数集
+     *     （--username/--accessToken/--assetIndex 家族；无命中如实记 none）+ 命令串摘要；
+     *  L3 宿主类存在性：net.minecraft.client.main.Main /
+     *     net.minecraft.client.Minecraft 在 内核链/线程上下文/宿主桥 三链上的
+     *     可解析性（initialize=false，无静态初始化副作用）。
+     * 任一通道判出 CLIENT 时整串并入 evidence，供 harness 报告与日志回溯复核。
+     */
+    static String clientEvidenceChain() {
+        StringBuilder sb = new StringBuilder(160);
+        // L1：显式声明
+        String forced = System.getProperty("nexus.side");
+        sb.append("L1[-Dnexus.side=").append(forced == null ? "unset" : forced).append(']');
+        // L2：启动参数特征
+        String cmd = System.getProperty("sun.java.command", "");
+        List<String> hits = new ArrayList<>();
+        for (String marker : CLIENT_ARG_MARKERS) {
+            if (cmd != null && cmd.contains(marker)) {
+                hits.add(marker);
+            }
+        }
+        sb.append(" | L2[sun.java.command client-markers=")
+                .append(hits.isEmpty() ? "none" : hits.toString());
+        if (cmd != null && !cmd.isEmpty()) {
+            sb.append(" cmd=").append(abbreviate(cmd));
+        }
+        sb.append(']');
+        // L3：宿主类存在性
+        sb.append(" | L3[").append(clientClassPresence()).append(']');
+        return sb.toString();
+    }
+
+    /** L3：客户端入口类三链存在性探测（内核链 -> 线程上下文 -> 宿主桥；均不初始化）。 */
+    static String clientClassPresence() {
+        ClassLoader kernel = SideDetector.class.getClassLoader();
+        ClassLoader context = Thread.currentThread().getContextClassLoader();
+        ClassLoader host = hostLoader();
+        for (String probe : CLIENT_PROBES) {
+            if (probeOn(probe, kernel)) {
+                return probe + " resolvable via kernel-loader";
+            }
+            if (probeOn(probe, context)) {
+                return probe + " resolvable via context-loader(" + context + ")";
+            }
+            if (probeOn(probe, host)) {
+                return probe + " resolvable via host-loader(" + host + ")";
+            }
+        }
+        return "client classes unresolved on kernel/context/host chains"
+                + " (obfuscated-or-absent host; no false positive)";
+    }
+
+    /** 宿主桥加载器（TranslationEngine 未启动时 null——仅内核/上下文链探测）。 */
+    private static ClassLoader hostLoader() {
+        try {
+            nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
+            if (engine != null && engine.bridge() != null) {
+                return engine.bridge().hostLoader();
+            }
+        } catch (Throwable ignored) {
+            // 引擎未启动：无宿主链
+        }
+        return null;
+    }
+
+    /** 单加载器类存在性探测（initialize=false，绝无静态初始化副作用）。 */
+    private static boolean probeOn(String fqn, ClassLoader loader) {
+        if (loader == null) {
+            return false;
+        }
+        try {
+            Class.forName(fqn, false, loader);
+            return true;
+        } catch (Throwable absent) {
+            return false;
+        }
+    }
+
     // ==================== presence mixin 回调（被动确认） ====================
 
     /**
@@ -107,7 +194,8 @@ public final class SideDetector {
             mixinEvidence = "presence mixin: " + source + " <init> executed";
             NexusLogger.result("F7-PRESENCE client entry class loaded via " + source);
             if (current != Env.CLIENT) {
-                reconfirm(Env.CLIENT, mixinEvidence);
+                // SA-3.9：mixin 命中同样落三级证据链（L3 此时必命中——入口类已被执行）
+                reconfirm(Env.CLIENT, mixinEvidence + " || " + clientEvidenceChain());
             }
         }
     }
@@ -171,7 +259,8 @@ public final class SideDetector {
         // 通道 1：显式声明
         String forced = System.getProperty("nexus.side");
         if ("client".equals(forced)) {
-            reconfirm(Env.CLIENT, "forced by -Dnexus.side=client");
+            // SA-3.9：CLIENT 判定一律附三级证据链（L1/L2/L3 全落 evidence）
+            reconfirm(Env.CLIENT, "forced by -Dnexus.side=client || " + clientEvidenceChain());
             return current;
         }
         if ("server".equals(forced)) {
@@ -180,29 +269,24 @@ public final class SideDetector {
         }
         // 通道 2：presence mixin 被动确认（类加载先于 boot 时已就绪）
         if (mixinConfirmed != null) {
-            reconfirm(mixinConfirmed, mixinEvidence);
+            reconfirm(mixinConfirmed, mixinConfirmed == Env.CLIENT
+                    ? mixinEvidence + " || " + clientEvidenceChain() : mixinEvidence);
             return current;
         }
         // 通道 3：启动参数解析
         Env fromArgs = scanCommandLine();
         if (fromArgs != null) {
-            reconfirm(fromArgs, "launch-arg evidence in sun.java.command (nogui/--universe family): "
-                    + abbreviate(System.getProperty("sun.java.command", "")));
+            String why = "launch-arg evidence in sun.java.command (nogui/--universe family): "
+                    + abbreviate(System.getProperty("sun.java.command", ""));
+            reconfirm(fromArgs, fromArgs == Env.CLIENT ? why + " || " + clientEvidenceChain() : why);
             return current;
         }
         // 通道 4：类存在性探测（兜底：仅 unobfuscated/mojmap 宿主命中）
-        ClassLoader host = null;
-        try {
-            nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
-            if (engine != null && engine.bridge() != null) {
-                host = engine.bridge().hostLoader();
-            }
-        } catch (Throwable ignored) {
-            // 引擎未启动：仅内核链探测
-        }
+        ClassLoader host = hostLoader();
         for (String probe : CLIENT_PROBES) {
             if (probeClass(probe, host)) {
-                reconfirm(Env.CLIENT, probe + " resolvable (host=" + host + ")");
+                reconfirm(Env.CLIENT, probe + " resolvable (host=" + host + ")"
+                        + " || " + clientEvidenceChain());
                 return current;
             }
         }
@@ -214,7 +298,8 @@ public final class SideDetector {
         }
         current = Env.STANDALONE;
         evidence = "no client/server probe class resolvable (obfuscated host + no launch-arg "
-                + "evidence yet; versioned server-mixin runtime capture remains active)";
+                + "evidence yet; versioned server-mixin runtime capture remains active)"
+                + " || " + clientEvidenceChain();
         NexusLogger.warn("SIDE-DETECTION: env=standalone evidence=" + evidence
                 + " (passive channels pending)");
         return current;

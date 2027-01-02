@@ -1,8 +1,13 @@
+#!/usr/bin/env bash
 # gate_literals.sh — NexusLoader 验收特征日志字面量契约（R2-11 单一来源）
 #
 # 用法（bash 消费方）:
 #   source "$(cd "$(dirname "$0")" && pwd)/gate_literals.sh"
 #   grep -qF "$LIT_GUI_PROOF" <日志>        # 固定字符串匹配（-F，防正则误匹配）
+#
+# 自检（直接执行、不启动游戏；R3-14 SA-3.14 新增——此前该命令静默 exit 0 假绿）:
+#   bash scripts/gate_literals.sh --check   # 委托同目录 gate_literals.py --check 后退出
+#   （source 进消费方时 BASH_SOURCE[0] != $0，永不触发委托/exit，语义不变）
 #
 # 纪律（R1-4 REQUESTS 落地）:
 #   1. 所有验收/判定脚本的特征断言一律引用本文件变量 + 固定字符串匹配
@@ -12,8 +17,12 @@
 #   3. 本文件行格式严格限定为 LIT_<NAME>='<value>'（单引号、值内无单引号、
 #      行尾可附 # 注释）——python 侧 gate_literals.py 按此格式解析，保持
 #      bash/python 双侧单一来源；修改值请同步核对契约清单
-#      （progress/round_2_agent_11.md）。
+#      （初版 progress/archive_v96/round_2_agent_11.md；R3-1 扩 35；
+#      R3-14 真实客户端断言链扩 43：progress/round_3_agent_14.md）。
 #   4. 特征串必须与 src/ 实际输出逐字一致（勿凭记忆改）；各值旁注有 src 锚点。
+#   5. R3-14 双向锚点：gate_literals.py ANCHORS 登记了真实客户端断言链各字面量的
+#      产出方（打印该串的 Java/脚本）与断言方（grep -qF / assertIn 消费）文件，
+#      --check 要求两侧逐字命中——改值或改消费方任一侧而不同步即 FAIL。
 
 # ---------- V9.6 核心正向契约（R1-4 定锚的最小集） ----------
 # GUI 注入行为级证据（TitleScreenHook.GUI_PROOF_PREFIX，src/nexus/gui/TitleScreenHook.java:37）
@@ -96,8 +105,39 @@ LIT_SIDE_DETECTION_CLIENT='SIDE-DETECTION-CONFIRMED: env=client'
 LIT_RESOURCE_WARN='NEXUS-RESOURCE-WARN'
 LIT_RESOURCE_DIAG='NEXUS-RESOURCE-DIAG'
 
+# ---------- V9.7 真实客户端断言链（R3-14 SA-3.14 接入；Round 2 新增字面量） ----------
+# 真实客户端 GUI 判定行前缀（real_client_gui_test.sh:49/178 行首 "REAL-CLIENT-GUI: <判定> ..."；
+# dual_end_test_runner.sh:785 以 grep -q '^REAL-CLIENT-GUI:' 判定子脚本是否产出终态行）
+LIT_REAL_CLIENT_GUI_LINE_PREFIX='REAL-CLIENT-GUI:'
+# 真实客户端 GUI 通过终态行（real_client_gui_test.sh:178 "REAL-CLIENT-GUI: PASS (proof+screenshot+
+# mixin-applied-to-fof, no crash)"；dual_end_judge.py:554 同前缀复验行；test_dual_judge.py:289 assertIn）
+LIT_REAL_CLIENT_GUI_PASS='REAL-CLIENT-GUI: PASS'
+# 真实客户端 GUI 失败终态行（real_client_gui_test.sh:49 fail() "REAL-CLIENT-GUI: FAIL (<原因>)"；
+# dual_end_test_runner.sh:787 合成行；dual_end_judge.py:559；test_dual_judge.py:296 assertIn）
+LIT_REAL_CLIENT_GUI_FAIL='REAL-CLIENT-GUI: FAIL'
+# 版本化 TitleScreen 处理器运行时旁证行（SA-1.2；MixinTitleScreen_V1_16_5/V1_18_2/V1_20_4/
+# V1_21_1/V24W06A.java:29 "[NEXUS-TITLE-MIXIN] <类名> init TAIL reached (mixin=...)"；
+# 当前无脚本硬断言——V9.7 主路径为 mojmap mixin + IRemapper，版本化处理器被门控 skip）
+LIT_NEXUS_TITLE_MIXIN='[NEXUS-TITLE-MIXIN]' # 方括号=正则元字符，必须 grep -F
+# 混淆 TitleScreen(fof) 织入证据整串 = LIT_MIXIN_APPLIED 的 fof 特化（MixinSupport.java:600
+# "[NEXUS] Mixin applied to " + 运行时类名 fof；real_client_gui_test.sh:155/175 grep -c 断言 ≥1；
+# code_review.sh [8/8] G2 静态核验）
+LIT_MIXIN_APPLIED_FOF='Mixin applied to fof'
+# 版本化 refmap 选中证据行（TitleScreenConfigPlugin.java:54 "TitleScreenConfigPlugin: versioned refmap
+# for <版本> -> <refmap> (init()V -> <混淆名> ()V)"；docs/real_client_gui_proof.md §8.6 人工证据面，
+# 当前无脚本硬断言）
+LIT_VERSIONED_REFMAP='versioned refmap'
+
 # ---------- 组合列表（数组；与 gate_literals.py 的同名元组保持一致） ----------
 # GUI 槽位 4 标记（master_test_runner_v8.sh / dual_end_judge.py 断言顺序同构）
 GUI_PROOF_MARKERS=("$LIT_ENV_CLIENT" "$LIT_F3_GUI_INJECTED" "$LIT_GUI_PROOF" "$LIT_MIXIN_APPLIED")
 # 负面门禁标记（任一出现即零容忍 FAILED）
 NEGATIVE_MARKERS=("$LIT_VERIFY_ERROR" "$LIT_APPLICATION_ERROR")
+# 真实客户端 GUI 终态判定行族（互斥：同现即矛盾；均以 LIT_REAL_CLIENT_GUI_LINE_PREFIX 为行首）
+REAL_CLIENT_GUI_VERDICTS=("$LIT_REAL_CLIENT_GUI_PASS" "$LIT_REAL_CLIENT_GUI_FAIL")
+
+# ---------- 直接执行自检委托（source 场景不触发；见文件头） ----------
+if [[ "${BASH_SOURCE[0]}" == "$0" && "${1:-}" == "--check" ]]; then
+  python3 "$(cd "$(dirname "$0")" && pwd)/gate_literals.py" --check
+  exit $?
+fi

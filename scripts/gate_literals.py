@@ -15,6 +15,15 @@
 
 自检（干跑，不启动游戏）:
     python3 scripts/gate_literals.py --check
+    bash scripts/gate_literals.sh --check   # R3-14：委托本模块（此前静默 exit 0 假绿）
+
+--check 语义（R3-14 SA-3.14 扩展，三面一致，任一失败即 exit 1）:
+  1. 契约内部：最小集齐全/非空/无重复；组合列表 bash 数组 <-> python 元组同构。
+  2. 双向锚点（脚本断言 <-> 代码输出）：ANCHORS 登记的字面量必须在产出方
+     （打印该串的 Java/脚本）与断言方（grep -qF / assertIn 消费）文件中逐字出现；
+     Java 侧按运行时类名拼接的整串（如 "Mixin applied to fof"）以 base 前缀锚定。
+  3. 派生关系：REAL_CLIENT_GUI_PASS/FAIL 必须以 REAL_CLIENT_GUI_LINE_PREFIX 开头
+     （runner 以 grep -q '^REAL-CLIENT-GUI:' 判定终态行是否产出）。
 """
 
 import os
@@ -26,32 +35,48 @@ _SH_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gate_litera
 # 行格式严格限定：LIT_<NAME>='<value>'（值内无单引号；行尾可附 # 注释）。
 # 注意 ([^']*) 会原样保留尾随空格（BASE-VERSION:  / >>>  等契约依赖它）。
 _LINE_RE = re.compile(r"^LIT_([A-Z0-9_]+)='([^']*)'[ \t]*(?:#.*)?$")
+# 组合列表行格式：NAME=("$LIT_A" "$LIT_B" ...)（元素必须全部是 $LIT_ 引用，禁止裸字面量
+# 第二份拷贝；python 侧同名元组须同序同构，--check 校验）。
+_ARRAY_RE = re.compile(r'^([A-Z][A-Z0-9_]*)=\((.*)\)[ \t]*(?:#.*)?$')
+_ARRAY_ITEM_RE = re.compile(r'"\$LIT_([A-Z0-9_]+)"')
+_ARRAY_QUOTED_RE = re.compile(r'"[^"]*"')
 
 
 def _parse_sh(path):
     literals = {}
+    arrays = {}
     malformed = []
     with open(path, encoding="utf-8") as f:
         for ln, raw in enumerate(f, 1):
             line = raw.rstrip("\n")
-            if not line.startswith("LIT_"):
+            if line.startswith("LIT_"):
+                m = _LINE_RE.match(line)
+                if not m:
+                    malformed.append((ln, line))
+                    continue
+                if m.group(1) in literals:
+                    malformed.append((ln, "duplicate LIT_%s" % m.group(1)))
+                    continue
+                literals[m.group(1)] = m.group(2)
                 continue
-            m = _LINE_RE.match(line)
-            if not m:
-                malformed.append((ln, line))
-                continue
-            if m.group(1) in literals:
-                malformed.append((ln, "duplicate LIT_%s" % m.group(1)))
-                continue
-            literals[m.group(1)] = m.group(2)
+            m = _ARRAY_RE.match(line)
+            if m:
+                items = _ARRAY_ITEM_RE.findall(m.group(2))
+                if not items or len(items) != len(_ARRAY_QUOTED_RE.findall(m.group(2))):
+                    malformed.append((ln, "array %s 含非 $LIT_ 元素" % m.group(1)))
+                    continue
+                if m.group(1) in arrays:
+                    malformed.append((ln, "duplicate array %s" % m.group(1)))
+                    continue
+                arrays[m.group(1)] = tuple(items)
     if malformed:
         raise RuntimeError(
             "gate_literals.sh 存在无法解析/重复的 LIT_ 行: %r（契约文件损坏）" % malformed)
-    return literals
+    return literals, arrays
 
 
 try:
-    LITERALS = _parse_sh(_SH_PATH)
+    LITERALS, ARRAYS = _parse_sh(_SH_PATH)
 except OSError as e:
     raise RuntimeError(
         "缺少契约文件 %s（gate_literals.py 必须与 gate_literals.sh 同目录分发）: %s"
@@ -115,11 +140,63 @@ SIDE_DETECTION_CLIENT = _lit("SIDE_DETECTION_CLIENT")  # SIDE-DETECTION-CONFIRME
 RESOURCE_WARN = _lit("RESOURCE_WARN")              # NEXUS-RESOURCE-WARN（R8-11 看门狗）
 RESOURCE_DIAG = _lit("RESOURCE_DIAG")              # NEXUS-RESOURCE-DIAG（R8-11 全线程栈 dump）
 
-# ---------- 组合列表（与 gate_literals.sh 同名数组一致） ----------
+# ---------- V9.7 真实客户端断言链（R3-14 SA-3.14 接入；Round 2 新增字面量） ----------
+REAL_CLIENT_GUI_LINE_PREFIX = _lit("REAL_CLIENT_GUI_LINE_PREFIX")  # REAL-CLIENT-GUI:（终态行行首；runner grep 锚）
+REAL_CLIENT_GUI_PASS = _lit("REAL_CLIENT_GUI_PASS")    # REAL-CLIENT-GUI: PASS（real_client_gui_test.sh / dual_end_judge.py 输出）
+REAL_CLIENT_GUI_FAIL = _lit("REAL_CLIENT_GUI_FAIL")    # REAL-CLIENT-GUI: FAIL（同上 + runner 合成行）
+NEXUS_TITLE_MIXIN = _lit("NEXUS_TITLE_MIXIN")          # [NEXUS-TITLE-MIXIN]（SA-1.2 版本化处理器旁证行）
+MIXIN_APPLIED_FOF = _lit("MIXIN_APPLIED_FOF")          # Mixin applied to fof（MixinSupport 输出整串；MIXIN_APPLIED 的 fof 特化）
+VERSIONED_REFMAP = _lit("VERSIONED_REFMAP")            # versioned refmap（TitleScreenConfigPlugin 输出）
+
+# ---------- 组合列表（与 gate_literals.sh 同名数组一致；--check 校验同构） ----------
 # GUI 槽位 4 标记（顺序与 master_test_runner_v8.sh / dual_end_judge.py 同构）
 GUI_PROOF_MARKERS = (ENV_CLIENT, F3_GUI_INJECTED, GUI_PROOF, MIXIN_APPLIED)
 # 负面门禁标记（任一出现即零容忍 FAILED）
 NEGATIVE_MARKERS = (VERIFY_ERROR, APPLICATION_ERROR)
+# 真实客户端 GUI 终态判定行族（互斥：同现即矛盾；均以 REAL_CLIENT_GUI_LINE_PREFIX 为行首）
+REAL_CLIENT_GUI_VERDICTS = (REAL_CLIENT_GUI_PASS, REAL_CLIENT_GUI_FAIL)
+
+# ---------- R3-14 双向锚点（脚本断言 <-> 代码输出；--check 逐字核验） ----------
+# 路径相对仓库根（scripts/..）。语义：
+#   producers = 实际打印该字面量的代码/脚本；asserters = 对该字面量做 grep -qF / assertIn
+#   消费的脚本。--check 要求字面量在两侧每个文件中逐字出现（任一侧漂移即 FAIL）。
+#   base     = 派生项的基础契约名：Java 侧按运行时类名拼接（"[NEXUS] Mixin applied to " + fof），
+#              源码不可能逐字含整串 -> 产出方改核基础前缀，并要求本字面量 startswith 基础值。
+#   asserters 允许为空（旁证/人工证据行），但须在注释写明消费面。
+_TITLE_MIXIN_SOURCES = tuple(
+    "src/nexus/mixin/client/titlescreen/MixinTitleScreen_%s.java" % v
+    for v in ("V1_16_5", "V1_18_2", "V1_20_4", "V1_21_1", "V24W06A"))
+ANCHORS = {
+    # 终态行行首：real_client_gui_test.sh echo <-> dual_end_test_runner.sh grep -q '^REAL-CLIENT-GUI:'
+    "REAL_CLIENT_GUI_LINE_PREFIX": dict(
+        producers=("scripts/real_client_gui_test.sh",),
+        asserters=("scripts/dual_end_test_runner.sh",)),
+    # 通过终态行：real_client_gui_test.sh:178 / dual_end_judge.py:554 <-> test_dual_judge.py:289 assertIn
+    "REAL_CLIENT_GUI_PASS": dict(
+        producers=("scripts/real_client_gui_test.sh", "scripts/dual_end_judge.py"),
+        asserters=("scripts/test_dual_judge.py",)),
+    # 失败终态行：real_client_gui_test.sh:49 / dual_end_judge.py:559 / runner:787 合成 <-> test_dual_judge.py:296
+    "REAL_CLIENT_GUI_FAIL": dict(
+        producers=("scripts/real_client_gui_test.sh", "scripts/dual_end_judge.py",
+                   "scripts/dual_end_test_runner.sh"),
+        asserters=("scripts/test_dual_judge.py",)),
+    # SA-1.2 旁证行：5 个版本化处理器 println；无脚本硬断言（主路径 mojmap mixin + IRemapper，
+    # 版本化处理器门控 skip，R2 PASS 日志 0 命中）——见 progress/round_3_agent_14.md REQUESTS
+    "NEXUS_TITLE_MIXIN": dict(
+        producers=_TITLE_MIXIN_SOURCES,
+        asserters=()),
+    # fof 织入证据整串：MixinSupport.java:600 "[NEXUS] Mixin applied to " + 运行时类名
+    # <-> real_client_gui_test.sh:155/175 grep -c 断言 + code_review.sh [8/8] G2 静态核验
+    "MIXIN_APPLIED_FOF": dict(
+        base="MIXIN_APPLIED",
+        producers=("src/nexus/mixin/MixinSupport.java",),
+        asserters=("scripts/real_client_gui_test.sh", "scripts/code_review.sh")),
+    # 版本化 refmap 选中行：TitleScreenConfigPlugin.java:54；人工证据面（docs/real_client_gui_proof.md
+    # §8.6），无脚本硬断言
+    "VERSIONED_REFMAP": dict(
+        producers=("src/nexus/mixin/TitleScreenConfigPlugin.java",),
+        asserters=()),
+}
 
 
 # ---------- 固定字符串匹配助手（替代 grep -q / grep -qE） ----------
@@ -146,12 +223,58 @@ CORE_CONTRACT = (
     "GUI_PROOF", "MIXIN_APPLIED", "ENV_CLIENT", "BASE_VERSION_PREFIX",
     "NEGATIVE_GATE", "VERIFY_ERROR", "APPLICATION_ERROR",
 )
+# R3-14 真实客户端断言链最小集（--check 校验完整性 + 双向锚点）
+REAL_CLIENT_CONTRACT = (
+    "REAL_CLIENT_GUI_LINE_PREFIX", "REAL_CLIENT_GUI_PASS", "REAL_CLIENT_GUI_FAIL",
+    "NEXUS_TITLE_MIXIN", "MIXIN_APPLIED_FOF", "VERSIONED_REFMAP",
+)
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _read_text(path):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def _anchor_problems():
+    """双向锚点核验：产出方/断言方文件逐字含契约字面量（base 派生项产出方核基础前缀）。"""
+    problems = []
+    for name, spec in ANCHORS.items():
+        if name not in LITERALS:
+            problems.append("ANCHORS 引用了不存在的契约 LIT_%s" % name)
+            continue
+        value = LITERALS[name]
+        producer_needle = value
+        base = spec.get("base")
+        if base:
+            if base not in LITERALS:
+                problems.append("ANCHORS[%s] 的 base LIT_%s 不存在" % (name, base))
+                continue
+            if not value.startswith(LITERALS[base]):
+                problems.append("LIT_%s=%r 不以基础前缀 LIT_%s=%r 开头（派生关系断裂）"
+                                % (name, value, base, LITERALS[base]))
+            producer_needle = LITERALS[base]
+        if not spec["producers"]:
+            problems.append("ANCHORS[%s] 未登记产出方锚点" % name)
+        for role, files, needle in (("产出方", spec["producers"], producer_needle),
+                                    ("断言方", spec["asserters"], value)):
+            for rel in files:
+                text = _read_text(os.path.join(_ROOT, rel))
+                if text is None:
+                    problems.append("LIT_%s 的%s锚点文件缺失: %s" % (name, role, rel))
+                elif needle not in text:
+                    problems.append("LIT_%s=%r 未在%s逐字出现（契约漂移）: %s"
+                                    % (name, needle, role, rel))
+    return problems
 
 
 def _selfcheck():
-    """契约自检：最小集齐全、非空、无空值/重复、组合列表一致。"""
+    """契约自检：最小集齐全、非空、无空值/重复、组合列表 bash<->python 同构、双向锚点一致。"""
     problems = []
-    for name in CORE_CONTRACT:
+    for name in CORE_CONTRACT + REAL_CLIENT_CONTRACT:
         if name not in LITERALS:
             problems.append("缺少核心契约 LIT_%s" % name)
         elif not LITERALS[name]:
@@ -159,6 +282,21 @@ def _selfcheck():
     for name, val in LITERALS.items():
         if not val:
             problems.append("LIT_%s 为空串" % name)
+    # 组合列表：bash 数组（$LIT_ 引用序列）与 python 元组同序同构（R3-14 泛化，原两段硬编码比对）
+    for name, py_tuple in (("GUI_PROOF_MARKERS", GUI_PROOF_MARKERS),
+                           ("NEGATIVE_MARKERS", NEGATIVE_MARKERS),
+                           ("REAL_CLIENT_GUI_VERDICTS", REAL_CLIENT_GUI_VERDICTS)):
+        sh_items = ARRAYS.get(name)
+        if sh_items is None:
+            problems.append("gate_literals.sh 缺少数组 %s" % name)
+            continue
+        try:
+            sh_values = tuple(_lit(n) for n in sh_items)
+        except RuntimeError as e:
+            problems.append("数组 %s: %s" % (name, e))
+            continue
+        if sh_values != py_tuple:
+            problems.append("%s bash 数组与 python 元组不同构: %r vs %r" % (name, sh_values, py_tuple))
     if len(GUI_PROOF_MARKERS) != 4:
         problems.append("GUI_PROOF_MARKERS 应为 4 标记，实际 %d" % len(GUI_PROOF_MARKERS))
     if len(NEGATIVE_MARKERS) != 2:
@@ -167,6 +305,11 @@ def _selfcheck():
         problems.append("GUI_PROOF_MARKERS 组成与核心字面量不一致")
     if NEGATIVE_MARKERS != (VERIFY_ERROR, APPLICATION_ERROR):
         problems.append("NEGATIVE_MARKERS 组成与核心字面量不一致")
+    # 派生关系：终态判定行必须以行首前缀开头（runner grep -q '^REAL-CLIENT-GUI:' 的命中前提）
+    for v in REAL_CLIENT_GUI_VERDICTS:
+        if not v.startswith(REAL_CLIENT_GUI_LINE_PREFIX):
+            problems.append("终态行 %r 不以行首前缀 %r 开头" % (v, REAL_CLIENT_GUI_LINE_PREFIX))
+    problems.extend(_anchor_problems())
     return problems
 
 
@@ -179,12 +322,15 @@ def _main(argv):
                 print("  - %s" % p)
             return 1
         print("gate_literals CHECK: OK (%d literals, GUI_PROOF_MARKERS=%d, "
-              "NEGATIVE_MARKERS=%d)" % (len(LITERALS), len(GUI_PROOF_MARKERS),
-                                        len(NEGATIVE_MARKERS)))
+              "NEGATIVE_MARKERS=%d, REAL_CLIENT_GUI_VERDICTS=%d, anchors=%d)"
+              % (len(LITERALS), len(GUI_PROOF_MARKERS), len(NEGATIVE_MARKERS),
+                 len(REAL_CLIENT_GUI_VERDICTS), len(ANCHORS)))
         return 0
-    # 默认 dump：按 LIT_NAME=value 打印（供人工比对/下游调试）
+    # 默认 dump：按 LIT_NAME=value 打印（供人工比对/下游调试），组合列表附后
     for name in sorted(LITERALS):
         print("LIT_%s=%s" % (name, LITERALS[name]))
+    for name in sorted(ARRAYS):
+        print("%s=(%s)" % (name, " ".join("$LIT_%s" % n for n in ARRAYS[name])))
     return 0
 
 

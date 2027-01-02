@@ -1,12 +1,15 @@
-# V9.7 真实客户端 GUI 证明链（设计文档，SA-1.16 入档 2027-01-02；§8 实测记录由 SA-2.15 Round 2 补录）
+# V9.7 真实客户端 GUI 证明链（设计文档，SA-1.16 入档 2027-01-02；§8.1–8.5 实测记录由 SA-2.15 Round 2 补录；§8.6 PASS 终态由 SA-3.13 Round 3 补录）
 
 > **口径**：本文只陈述仓库内存世的事实——脚本/工具逐行核对、`lib/sponge-mixin.jar`
-> （fabric fork `0.17.5+mixin.0.8.7`）javap 字节码实测、`resources/` 配置实查。
+> （fabric fork `0.17.5+mixin.0.8.7`）javap 字节码实测、`resources/` 配置实查、
+> `results/real_gui/` 真跑产物实查。
 > §1–§7 为 Round 1 入档时点的设计与判定契约（当时树内**没有** `real_client_gui.json`
-> 真跑产物，**不宣称 PASS**）；Round 2 已在真实客户端上实跑三轮并发现两个真实缺陷
-> （其一已修复生效，其一的修复被脚本相对路径缺陷击穿），实录见 **§8**——复跑终态
-> `REAL-CLIENT-GUI: FAIL (no [NEXUS-GUI-PROOF] in real client log)`，整体
-> **不宣称 PASS**；阻断级修法见 §8.5 R2-1（脚本 `--work` 取 `realpath`）。
+> 真跑产物，**不宣称 PASS**）；§8.1–8.5 为 Round 2 真跑前两轮的实录（首启引导界面、
+> 修复后复跑 `REAL-CLIENT-GUI: FAIL`，两个真实缺陷与根因）；**§8.6 为 Round 2 终态：
+> 2027-01-02 06:41Z 复跑 `REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof,
+> no crash)`，六条红线全部满足**——真实 1.21.1 标题界面截图可见 "Nexus Loader" 按钮
+> （左上 4,4 / 120×20），`[NEXUS-GUI-PROOF] Children count` 8→9，`Mixin applied to fof`，
+> 零崩溃。§8.5 的 R2-1（脚本 `--work` 绝对化）已落地。
 
 ## 1. 背景与边界
 
@@ -40,7 +43,9 @@ V9.7 的目标即关闭该边界：**启动真实 Mojang 客户端**（piston-me
    轮询（40 × 0.5s）等待 `fb/Xvfb_screen0` 帧缓冲文件就位（截图零外部工具的
    关键——不依赖 scrot/xwd/ImageMagick）。
 3. **启动真实客户端 + javaagent**（Round 2 补：启动前预置 `<work>/game/options.txt`
-   `onboardAccessibility:false`，跳过首启无障碍引导界面——见 §8.3 缺陷 1）：
+   `onboardAccessibility:false`，跳过首启无障碍引导界面——见 §8.3 缺陷 1；Round 2 终态补：
+   `--work` 已在解析参数后绝对化 `WORK="$(cd "$WORK" && pwd)"`（脚本第 42 行，R2-1 落地），
+   预置文件现落在真实游戏目录，§8.6 实证引导界面已被跳过）：
    `java -Xmx1400M -Xms512M -XX:MaxMetaspaceSize=384m -Djava.awt.headless=false
    -Dmixin.env.remapRefMap=true -Dnexus.side=client -Dnexus.home=<work>/game
    -Djava.library.path=<natives> -Dorg.lwjgl.librarypath=<natives>
@@ -111,7 +116,43 @@ obf 分片兜底；mojmap 桩宿主 → mojmap 分片）。内置映射表同轮
 （`tools/gen_runtime_mappings.py`）。真实客户端日志已实证该链路（§8.4）：
 `Remapping refMap nexus-title-mojmap.refmap.json using remapper chain` → `Mixin applied to fof`。
 
-## 5. 红线断言清单（`real_client_gui_test.sh` 第 165–170 行——Round 2 实查，脚本现 175 行；缺一即 FAILED）
+**Round 2 终态更新（PASS 跑的三重根修，源码/资源实查，SA-3.13 入档）**：
+（a）**RemapperChain 全相位挂载**——`src/nexus/translate/NexusIRemapper.java` 的 `activate()` 原先只挂
+`getCurrentEnvironment()`（boot 期 = PREINIT 相位），而 Mixin 的 `RemapperChain` 是
+`MixinEnvironment` **实例级**（PREINIT / INIT / DEFAULT 各一份），配置与注入器在 DEFAULT 相位
+读链 → DEFAULT 链为空，目标类名与注入成员名全部不重映射（SA-2.1 自检实证：PREINIT size=1 /
+INIT size=0 / DEFAULT size=0）。现对三相位逐一 `MixinEnvironment.getEnvironment(phase).
+getRemappers().add(r)`（按实例 identity 去重，幂等；单相位失败仅 WARN）。
+（b）**版本化 refmap JSON ×5**——`resources/nexus-title-mojmap-{1.16.5,1.18.2,1.20.4,1.21.1,
+24w06a}.refmap.json`，各含 `nexus/mixin/client/MixinTitleScreen` 的 `init()V` → `b()V` /
+`b()V` / `aN_()V` / `aT_()V` / `aO_()V`（按宿主 obf init 名）；`src/nexus/mixin/
+TitleScreenConfigPlugin.getRefMapperConfig()` 在混淆宿主 + `remapPathActive()` 时按版本返回
+对应文件名（mojmap/桩宿主回落空表 `nexus-title-mojmap.refmap.json`）。`nexus-title-mojmap.
+mixins.json` 现为 `{"required": false, "minVersion": "0.8", "package": "nexus.mixin.client",
+"plugin": "nexus.mixin.TitleScreenConfigPlugin", "compatibilityLevel": "JAVA_17",
+"mixins": ["MixinTitleScreen"], "injectors": {"defaultRequire": 1}}`——**不再写死 `refmap` 键**
+（MixinConfig 在 JSON 无该键时以插件 `getRefMapperConfig()` 为准，javap 实测初始化序）。
+（c）**`injectors.defaultRequire = 1`**——注入点解析失败由"静默跳过"变为显式报错，杜绝
+"Mixin applied 但注入点丢失"的假阳性。真实客户端日志实证（§8.6）：
+`TitleScreenConfigPlugin: versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json
+(init()V -> aT_ ()V)` → `Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper
+chain` → `Mixin applied to fof` → `[NEXUS-GUI-PROOF] ... Children count: 8` → `9`。
+
+**按钮注入三修（Round 2 终态，`src/nexus/hooks/NexusHooks.java` / `src/nexus/gui/TitleScreenHook.java`）**：
+（a）**trampoline 内核加载器优先**——`MixinSupport.boot` 反射调用 `NexusHooks.setKernelLoader`
+注入 nexus-kernel URLClassLoader 引用（日志 `TitleScreen trampoline kernel loader armed
+(nexus-kernel)`）；`onTitleScreenInit` 委托 `TitleScreenHook.onInit` 时先经内核加载器
+`Class.forName("nexus.gui.TitleScreenHook", true, kernel)`，screen 加载器兜底（实测教训：
+app 加载器能看见 agent-jar 副本却看不见 `lib/asm.jar` → NCDFE）。
+（b）**Button Builder API 兜底**——`newButton` 先 `getDeclaredConstructor(int,int,int,int,
+Component,OnPress,Narration)+setAccessible`（7 参构造器在混淆宿主上非 public，真实 1.21.1
+实证 `NoSuchMethodException`），再兜底 `Button$Builder`：`builder(Component, OnPress)` →
+`bounds(4, 4, 120, 20)` → `build()`（obf 名取系统属性 `nexus.obf.builder/bounds/build`，缺省按
+1.20.4+ 家族约定 `a`/`a`/`a`；`resources/nexus/obf/titlescreen.properties` 现无该三键）。
+（c）**`findAdd` protected 上溯**——`addRenderableOnly` 在 1.21.1 为 protected（`fod.a(fjp)`），
+`getMethod` 只返回 public 必 miss；改 `getDeclaredMethod + setAccessible` 沿类层次逐层上溯。
+
+## 5. 红线断言清单（`scripts/real_client_gui_test.sh` 第 169–175 行——Round 2 终态实查，脚本现 179 行；Round 2 中段为第 165–170 行/175 行；缺一即 FAILED）
 
 | # | 断言 | 判定 | 失败原因串 |
 |---|---|---|---|
@@ -140,13 +181,16 @@ obf 分片兜底；mojmap 桩宿主 → mojmap 分片）。内置映射表同轮
 
 ## 7. 状态、诚实边界与 REQUEST
 
-> Round 2 补注：本节为 Round 1 入档时点状态；真跑进展与两个真实缺陷见 §8。
+> Round 2 补注：本节为 Round 1 入档时点状态；真跑进展与两个真实缺陷见 §8.1–8.5，
+> **Round 2 终态 `REAL-CLIENT-GUI: PASS` 见 §8.6**。
 > `classpath.txt`/`launch.properties` 已由 `scripts/fetch_real_client.py` 生成
 > （`real_client/1.21.1/`，56 行 classpath = client jar + 55 库）。REQUEST #1（有显示
 > 环境截图分支跳过）与 REQUEST #3（字面量单一来源）仍开放；REQUEST #2 的 nonblank
-> 判定在 §8 中作为人工复核指标使用（0.887）；REQUEST #4（refmap JSON）已落地（§4 更新）。
+> 判定在 §8 中作为人工复核指标使用（引导界面 0.887 / 标题界面 0.753——再次证明它不能区分
+> 画面内容，标题界面判别以 `[NEXUS-GUI-PROOF]` 为准）；REQUEST #4（refmap JSON）已落地
+> 并在 Round 2 终态升级为版本化 refmap ×5（§4 更新）。
 
-- **状态（Round 1 入档时点；Round 2 真跑终态见 §8）**：三件套已入树（脚本/工具逐行核对），`real_client/1.21.1/` 已有
+- **状态（Round 1 入档时点；Round 2 终态 PASS 见 §8.6）**：三件套已入树（脚本/工具逐行核对），`real_client/1.21.1/` 已有
   `client-1.21.1.jar` + `libraries/` + `natives/`；`classpath.txt` 与
   `launch.properties` 由 `fetch_real_client.py` 生成（入档时未在树）。
   入档时树内**无** `real_client_gui.json` / `real_client_screenshot.png`，
@@ -162,14 +206,17 @@ obf 分片兜底；mojmap 桩宿主 → mojmap 分片）。内置映射表同轮
   master/judge/modpack runner 三消费方同契约）。
 - REQUEST #4：混淆宿主 refmap JSON（配置 `refmap` 键或插件 `getRefMapperConfig`）
   若需让 §4 链路对 `remap = true` 目标生效，必须提供非默认 refmap JSON；是否
-  接入由主代理裁定（当前硬 obf 目标路径不依赖它）。
+  接入由主代理裁定（当前硬 obf 目标路径不依赖它）。**→ 已落地并升级**：Round 2
+  终态为版本化 refmap ×5，由插件 `getRefMapperConfig()` 按宿主版本返回（§4 更新）。
 
-## 8. 实测记录（Round 2，SA-2.15 入档 2027-01-02；全部取自树内/会话内真实产物）
+## 8. 实测记录（Round 2 三轮真跑：首启引导界面 → 修复后 FAIL → 终态 PASS；§8.1–8.5 由 SA-2.15 入档 2027-01-02，§8.6 PASS 终态由 SA-3.13 Round 3 入档；全部取自树内真实产物）
 
 > 口径：本节数字均可在当前沙箱复算——截图 PNG 字节数/尺寸/nonblank/MD5 以
 > `tools/xwd2png.py` 同一算法与 `md5sum` 复算；日志行以 `results/real_gui/real_client_gui.out`
-> 原文为据；源码/资源以树内实查为据。**终态：修复后复跑 `REAL-CLIENT-GUI: FAIL
-> (no [NEXUS-GUI-PROOF] in real client log)`，整体不宣称 PASS。**
+> 原文为据；源码/资源以树内实查为据。**§8.1–8.5 为中间态实录（当时终态
+> `REAL-CLIENT-GUI: FAIL (no [NEXUS-GUI-PROOF] in real client log)`）；§8.6 为
+> Round 2 终态 `REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)`，
+> 六条红线全部满足——以 §8.6 为准。**
 
 ### 8.1 环境
 
@@ -198,7 +245,7 @@ Round 1 集成后首跑（2027-01-02 05:39Z / 05:46Z 两次，Xvfb 帧缓冲 →
 零：无 `crash-reports/`、无 `VerifyError`/`APPLICATION_ERROR`）；但证据对象不是
 `TitleScreen`，红线 ①/⑥ 不满足，故不构成 PASS。
 
-### 8.3 发现的真实缺陷与修复状态
+### 8.3 发现的真实缺陷与修复状态（Round 2 中段时点；终态两缺陷均已闭环——见 §8.5 状态与 §8.6）
 
 | # | 缺陷（现象 → 根因） | 修复（树内实查） | 复跑后状态 |
 |---|---|---|---|
@@ -253,17 +300,97 @@ Accessibility Settings... / Language... / Continue）。即缺陷 1 的修复（
 class version 61)`（compatLevel 提示，未阻断注入）；轮询 600s 内进程存活、CPU 高位、
 RSS ≈ 1.2 GB（`-Xmx1400M`），帧缓冲持续刷新——画面为静态引导界面，不代表卡死。
 
-### 8.5 REQUEST（Round 2 新增，按优先级）
+### 8.5 REQUEST（Round 2 新增，按优先级；状态由 SA-3.13 按 Round 2 终态补注）
 
 - **R2-1（阻断级，一行修法）**：`scripts/real_client_gui_test.sh` 对 `--work` 取绝对路径
   （`WORK="$(realpath "$WORK")"`，在解析参数后、派生 `GAME_DIR` 前），消除 `cd
   "$GAME_DIR"` + 相对 `--gameDir`/`nexus.home` 的二次解析。修复后预置 `options.txt`
   才会落在真实游戏目录，引导界面才会被跳过——这是当前 `[NEXUS-GUI-PROOF]` 缺失的
-  **直接根因**（本代理无该脚本写权限，不改）。
+  **直接根因**（本代理无该脚本写权限，不改）。**→ 已落地**：脚本第 42 行
+  `WORK="$(cd "$WORK" && pwd)"`，§8.6 实证 `home=/home/z/my-project/nexus-main/results/real_gui/game`
+  与 `<work>/game/options.txt` 在位，引导界面被跳过。
 - R2-2：R2-1 修复后复跑；若 PROOF 仍缺失，再按 8.4 的日志断点（资源重载完成后无新行）
   排查 `setScreen(TitleScreen)` 之前的路径（OpenAL/无声卡、GC 压力等为候选，均未验证）。
+  **→ 已消解**：R2-1 修复后复跑直接 PASS（§8.6）；无声卡仅产生 `Error starting SoundSystem`
+  ERROR 行，客户端继续进入标题界面，不阻断。
 - R2-3：`tools/xwd2png.py` 的 nonblank 对非标题界面同样给出高占比（引导界面 0.887），
   只能证明"画面非空"、不能证明"到达标题界面"；不建议把它升级为 PASS 判定
-  （§7 REQUEST #2 的结论），标题界面判别应依赖 `[NEXUS-GUI-PROOF]`。
+  （§7 REQUEST #2 的结论），标题界面判别应依赖 `[NEXUS-GUI-PROOF]`。**→ 维持**：标题界面
+  截图 nonblank=0.753，与引导界面同量级，再次印证不可作判据。
 - R2-4：`real_client_gui.json` 建议补 `screenshotMd5` 字段，使"帧未变化"可直接机检
-  （本次靠人工 `md5sum` 比对才发现引导界面仍在）。
+  （本次靠人工 `md5sum` 比对才发现引导界面仍在）。**→ 仍开放**：终态 JSON 仍无该字段。
+
+### 8.6 Round 2 终态：`REAL-CLIENT-GUI: PASS`（2027-01-02 06:41Z；SA-3.13 Round 3 入档）
+
+> 证据全部取自树内 `results/real_gui/` 产物（06:41Z 跑，三件套原样落盘）与源码/资源实查；
+> 本节入档时未启动任何游戏进程。
+
+**终态产物**：`results/real_gui/real_client_gui.json` =
+`{"verdict":"PASS","proof":1,"screenshot":1,"shotBytes":478338,"crashReports":0,"fatalMarkers":0,
+"mixinAppliedFoF":1,"targetMissing":0,"elapsedSec":15}`——起跑到命中 PROOF **15s**
+（此前复跑 600s 超时 FAIL），随后 8s 截图 + 断言全部通过，脚本退出码 0、终态行
+`REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)`。
+
+**红线对照（终态）**：
+
+| # | 断言 | 实测（`results/real_gui/`） | 判定 |
+|---|---|---|---|
+| ① | `[NEXUS-GUI-PROOF]` | 命中 **4** 行（两个 init 轮次 × [trampoline 先计 / Hook 注入后复计]）：`Children count: 8` → `9`，再 `8` → `9`（06:41:27） | **PASS** |
+| ② | 截图 > 50000 B | `real_client_screenshot.png` **478,338 B**，1024×768 RGB，nonblank 0.753，MD5 `5f68fc2a654cf0f10be0ec58159929de`（`shot.log`：`XWD2PNG OK ... 1024x768 478338 bytes nonblank=0.753`） | **PASS** |
+| ③ | `crash-reports/` 空 | `<work>/game/crash-reports/` 不存在 | **PASS** |
+| ④ | `VerifyError\|APPLICATION_ERROR` = 0 | 0 | **PASS** |
+| ⑤ | `was not found` = 0 | 0 | **PASS** |
+| ⑥ | `Mixin applied to fof` ≥ 1 | 1（`Mixin transform fof: 12492B -> 13070B (changed=true)`） | **PASS** |
+
+**截图判读（`results/real_gui/real_client_screenshot.png`）**：本档以 VLM（`z-ai vision`，
+glm-5.3-flash）对 PNG 实判——**"Nexus Loader" 按钮位于标题界面左上角**（独立灰色按钮，
+非原版元素；对应 `TitleScreenHook.newButton` 的 `bounds(4, 4, 120, 20)`）；**Singleplayer /
+Multiplayer / Minecraft Realms 三主按钮与全景背景正常渲染**，底行 Options... / Quit Game 与
+左右两个图标按钮、MINECRAFT / JAVA EDITION 标志、青色闪烁标语、左下 "Minecraft 1.21.1"、
+右下 Mojang 版权行均在；**不是**无障碍引导界面（无 "Welcome to Minecraft!"）。像素旁证
+（Pillow 抽样）：按钮区（GUI 4,4 / 120×20，GUI scale 2 ≈ 像素 8,8–248,48）中心灰
+`(118,118,118)`，其右侧 `(52,55,57)` / 下方 `(37,40,43)` 为暗色全景区——按钮独立于全景绘制。
+与 §8.2/§8.4 引导界面截图（215,721 B，MD5 `0c0613ad…`）为**不同帧**。
+
+**日志时序（`results/real_gui/real_client_gui.out`，23,247 B，原文）**：
+
+| 时刻 (UTC) | 日志行 | 意义 |
+|---|---|---|
+| 06:41:13.937 | `BASE-VERSION: 1.21.1 (from L3)` | 宿主版本探测 |
+| 06:41:14.071 | `NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main/results/real_gui/game` | **R2-1 生效**：`--work` 已绝对化，游戏目录不再嵌套 |
+| 06:41:14.816 | `[NEXUS] Runtime IRemapper active: 119771 mappings (8305 classes, 111466 members), host=1.21.1` | §4 IRemapper（全相位挂载） |
+| — | `[NexusLoader] TitleScreen trampoline kernel loader armed (nexus-kernel)` | 按钮三修（a）：内核加载器注入 |
+| 06:41:14.908 | `title shard registered: nexus-title-mojmap.mixins.json (V9.7 IRemapper path: targets remapped ... -> fof, init -> 1.21.1; obf shard NOT registered — single-injection invariant)` | 三态决策走 IRemapper 分支 |
+| 06:41:15.010 | `TitleScreenConfigPlugin: versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)` | 三重根修（b）：版本化 refmap 选中 |
+| 06:41:15 | `Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper chain`（Mixin DEBUG） | refmap 经 RemapperChain 重映射 |
+| 06:41:15.110 | `F3 GUI mixin gate: nexus.mixin.client.MixinTitleScreen target=net.minecraft.client.gui.screens.TitleScreen -> APPLY (V9.7 IRemapper remap path: ... -> fof)` | 门控放行（§8.3 缺陷 2 修复） |
+| 06:41:15.304 | `nexus-report.json written to /home/z/my-project/nexus-main/results/real_gui/game/nexus-report.json` | 路径不再嵌套（对照 §8.4 的 `.../game/results/real_gui/game/`） |
+| 06:41:21 | `Mixing MixinTitleScreen from nexus-title-mojmap.mixins.json into fof` | Mixin 以 fof 为目标 |
+| 06:41:21.321 | `[NEXUS] Mixin applied to fof` + `Mixin transform fof: 12492B -> 13070B (changed=true)` | 红线 ⑥ |
+| 06:41:21 | `Environment: ... name=PROD` / `Setting user: NexusProof` / `Backend library: LWJGL version 3.3.3+5` | 客户端进入渲染初始化 |
+| 06:41:22 | `Reloading ResourceManager: vanilla` → 06:41:26–27 纹理图集 `Created: ...-atlas` ×14 | 资源重载完成 |
+| 06:41:26 | ALSA `cannot find card '0'` ×2 → `Error starting SoundSystem. Turning off sounds & music`（`IllegalStateException: Failed to open OpenAL device`） | 沙箱无声卡，客户端关闭声音后**继续**进入标题界面（不在致命标记契约内） |
+| 06:41:27 | `[NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 8` → `F3 GUI: TitleScreen init() injected successfully. Nexus button added.` → `[NEXUS-GUI-PROOF] ... Children count: 9`；随后第二个 init 轮次重复 `8` → `9` | **红线 ①**：trampoline 在 init 尾先计 children=8，`TitleScreenHook` 注入按钮后复计=9——按钮真实加入 Screen children |
+| — | 脚本 `[5/5]`：`shot.log` = `XWD2PNG OK /home/z/my-project/nexus-main/results/real_gui/real_client_screenshot.png 1024x768 478338 bytes nonblank=0.753`；断言落盘 `real_client_gui.json` verdict=PASS | **终态 PASS**（脚本 stdout 未落盘，以 JSON 与 shot.log 为据） |
+
+**达成路径（三重根修 + 按钮三修 + 脚本修复，详见 §4 / §3）**：① `NexusIRemapper` 的 `activate()`
+对 PREINIT / INIT / DEFAULT 三相位全部挂载（原只挂 PREINIT → DEFAULT 链空，注入成员名不重映射）；
+② 版本化 refmap JSON ×5 + 插件按版本返回（`init()V → aT_()V`）；③ `injectors.defaultRequire=1`；
+④ trampoline 内核加载器优先；⑤ Button Builder API 兜底；⑥ `findAdd` protected 上溯；
+⑦ 脚本 `--work` 绝对化（R2-1）。
+
+**诚实边界（如实）**：
+- 本次仅 **1.21.1** 一个真实混淆宿主跑通；1.16.5 / 1.18.2 / 1.20.4 / 24w06a 的版本化 refmap
+  已入树但**未在真实客户端上实证**。
+- 按钮证明到"**渲染入 Screen children + 截图可见**"为止；**点击**回调
+  （`NexusHooks.onNexusButtonPressed` → `[NexusLoader] Nexus button pressed on TitleScreen (real client)`）
+  未在真实客户端上实证（脚本无输入注入）。
+- 两个 init 轮次各注入一次（children 8→9 两次）：Minecraft 在窗口尺寸确定后会重建 Screen
+  并再次 `init()`，与日志时序一致，但本档未单独验证其成因（若为同一实例二次 init，则两按钮
+  同位 `4,4` 重叠、视觉不可区分；若为重建的新实例则旧实例随之丢弃）；VLM 判读左上角可见
+  "Nexus Loader" 按钮，未报告第二个。
+- 日志中的 `TranslationEngine unavailable (mappings missing for 1.21.1): cross-version rewrite
+  DISABLED`（WARN）、compatLevel DEBUG 提示、ALSA/OpenAL 无声卡 ERROR 均未阻断本次证明链，
+  但属如实存世的非绿项。
+- 截图判定仍以 VLM 人工复核为准（nonblank 不作判据，R2-3）；`real_client_gui.json` 仍无
+  `screenshotMd5`（R2-4 开放）。

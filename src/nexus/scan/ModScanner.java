@@ -1003,16 +1003,508 @@ public final class ModScanner {
         }
     }
 
-    /** "1.20.x" 等精确/通配进 declaredMcVersions；">=1.20 <1.21" 等区间进 versionRanges（以空格分隔的多段取首段粗粒度处理）。 */
+    /**
+     * fabric/quilt depends.minecraft 单条规格的粗分类（SA-3.7 加固）：
+     *   区间形态（"&gt;=1.20"/"&lt;1.21"/"[1.20,)"/"(,1.21]"/"~1.20"/"^1.20"/"=1.20"）
+     *   一律入 versionRanges——旧实现仅识别 &gt;/&lt; 前缀，"[1.20,)" 被误入
+     *   declaredMcVersions 后 {@link ModArtifact#supports} 的精确/.x 匹配永不命中
+     *   （fabric 宿主委托路径"过严"误判的一处根因：兼容区间内的 mod 被判不支持）；
+     *   通配 "1.20.*"/"1.20.X" 归一化为 "1.20.x" 入 declaredMcVersions（语义等价，
+     *   旧 matchesVersion 仅识别 .x 尾——"1.20.*" 此前永不匹配）；
+     *   其余（精确 "1.20.4"/"1.20.x"）仍入 declaredMcVersions（原行为不变）；
+     *   "*"/空 = fabric "任意版本"语义，不入任何列表（此前 "*" 入 declaredMcVersions
+     *   却永不匹配，等价于噪音）。
+     * 语义判定（含 &gt;=/&lt; 合取、~/^、Bukkit api-version 下界）以
+     * {@link #checkVersionGate} 为权威入口；本分类只保证既有 supports()/展示链
+     * 对 bracket 形态不再误判。
+     */
     private static void addOneVersionSpec(ModArtifact.Builder b, String spec) {
         if (spec == null || spec.isEmpty()) {
             return;
         }
         String s = spec.trim();
-        if (s.startsWith(">=") || s.startsWith("<=") || s.startsWith(">") || s.startsWith("<")) {
+        if (s.isEmpty() || "*".equals(s)) {
+            return;
+        }
+        char first = s.charAt(0);
+        if (first == '[' || first == '(') {
             b.versionRanges.add(s);
+            return;
+        }
+        if (s.startsWith(">=") || s.startsWith("<=") || s.startsWith(">")
+                || s.startsWith("<") || s.startsWith("=") || s.startsWith("~") || s.startsWith("^")) {
+            b.versionRanges.add(s);
+            return;
+        }
+        if (WILDCARD_VERSION.matcher(s).matches()) {
+            b.declaredMcVersions.add(s.substring(0, s.length() - 1) + "x");
+            return;
+        }
+        b.declaredMcVersions.add(s);
+    }
+
+    /** 通配版本形态：1.20.x / 1.20.X / 1.20.* / 1.x（尾段为通配符，其余段纯数字）。 */
+    private static final java.util.regex.Pattern WILDCARD_VERSION =
+            java.util.regex.Pattern.compile("\\d+(?:\\.\\d+)*\\.[xX*]");
+
+    // ---------- SA-3.7：MC 版本门禁（版本区间语义解析 + 宿主兼容判定） ----------
+
+    /**
+     * SA-3.7 版本门禁判定（探测前置守卫，{@link #checkVersionGate} 的返回值）。
+     * 语义：宿主版本落在声明区间内 → COMPATIBLE；全部声明规格可解析且宿主均在
+     * 区间外 → INCOMPATIBLE_VERSION（此类失败是测试配额/装错版本，不是加载器缺陷——
+     * 调用方应跳过探测避免无谓崩溃，并以 [VERSION-GATE] 证据行留痕）；未声明任何
+     * MC 版本约束 → UNDECLARED（不门禁，交由原探测路径）；声明规格或宿主版本无法
+     * 解析（未知区间语法/快照码/family 标签）→ UNPARSEABLE（保守放行 + WARN，
+     * 绝不因解析器能力不足误杀 mod）。
+     */
+    public enum VersionGate {
+        /** 宿主版本落在声明区间/精确值内（Bukkit 系 api-version 为下界：宿主 ≥ 声明即兼容）。 */
+        COMPATIBLE,
+        /** 全部声明规格可解析且宿主版本均在区间外——不进探测（跨大版本硬装崩溃的事前拦截）。 */
+        INCOMPATIBLE_VERSION,
+        /** 元数据未声明任何 MC 版本约束：不门禁（原探测路径不变）。 */
+        UNDECLARED,
+        /** 声明规格或宿主版本无法解析：保守放行（WARN 留痕，不臆断）。 */
+        UNPARSEABLE
+    }
+
+    /** 已留痕的 (artifact, host) 组合：同一工件多轮/多路径重复调用只落一行证据。 */
+    private static final java.util.Set<String> GATE_LOGGED =
+            java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * SA-3.7：单个工件对指定宿主 MC 版本的门禁判定（纯 JVM、无副作用除日志）。
+     * <ul>
+     *   <li>声明来源：fabric/quilt depends.minecraft（{@link #addOneVersionSpec} 分类后的
+     *       declaredMcVersions + versionRanges）、Forge/NeoForge mods.toml minecraft
+     *       versionRange（versionRanges）、mcmod.info/litemod/meddle mcversion
+     *       （declaredMcVersions，精确语义）、plugin.yml api-version（declaredMcVersions，
+     *       <b>下界语义</b>：Bukkit 真实行为是"插件要求至少该 API 版本"，新宿主向后兼容）。</li>
+     *   <li>区间语法（fabric semver + Forge maven 双方言）：精确 "1.20.4"、通配
+     *       "1.20.x"/"1.20.*"、bracket "[1.20,1.21)"/"[1.20,)"/"(,1.21]"/"[1.16.5]"、
+     *       操作符 "&gt;=1.20"/"&lt;1.21"/"&gt;x"/"&lt;=x"/"=x"、空格合取 "&gt;=1.20 &lt;1.21"（AND）、
+     *       tilde "~1.20"（=&gt;=1.20 &lt;1.21）、caret "^1.20"（=&gt;=1.20 &lt;2.0）、"*"（任意）。</li>
+     *   <li>比较语义：点分段数值比较，缺失尾段按 0 补齐（1.20 == 1.20.0，且 pre/rc
+     *       预发布段按 -1 自然小于正式版——"1.21-pre1" &lt; "1.21" 与 semver 一致）；
+     *       "+build" 元数据剥离；快照码（24w06a）/family 标签（1.16-family）不可精确
+     *       比较一律视为解析失败。</li>
+     *   <li>多规格 OR：声明列表任一命中即 COMPATIBLE；存在不可解析规格时不判
+     *       INCOMPATIBLE（不可解析分支可能恰好覆盖宿主，保守放行）。</li>
+     *   <li>证据行：INCOMPATIBLE → NexusLogger.result（[VERSION-GATE] ... 可 grep）；
+     *       UNPARSEABLE → warn；COMPATIBLE/UNDECLARED → info。</li>
+     * </ul>
+     * 建议调用点：NexusKernel.runProbes 的 quarantined 循环在 buildLoader 之前判定，
+     * INCOMPATIBLE_VERSION 直接落报告并 continue（不进探测）。
+     */
+    public static VersionGate checkVersionGate(ModArtifact a, String hostVersion) {
+        if (a == null) {
+            return VersionGate.UNDECLARED;
+        }
+        String host = normalizeHostVersion(hostVersion);
+        if (host == null) {
+            gateLog(a, String.valueOf(hostVersion), VersionGate.UNPARSEABLE,
+                    "host version not comparable, conservative pass");
+            return VersionGate.UNPARSEABLE;
+        }
+        if (a.declaredMcVersions.isEmpty() && a.versionRanges.isEmpty()) {
+            gateLog(a, host, VersionGate.UNDECLARED, "no MC version constraint declared");
+            return VersionGate.UNDECLARED;
+        }
+        boolean lowerBound = a.ecosystem != null && a.ecosystem.isBukkitLike();
+        boolean anyParsed = false;
+        boolean anyMatched = false;
+        java.util.List<String> unparsed = new ArrayList<>();
+        for (String spec : a.declaredMcVersions) {
+            Boolean r = lowerBound ? evalLowerBound(spec, host) : evalSpec(spec, host);
+            if (r == null) {
+                unparsed.add(spec);
+            } else {
+                anyParsed = true;
+                anyMatched |= r;
+            }
+        }
+        for (String spec : a.versionRanges) {
+            Boolean r = evalSpec(spec, host);
+            if (r == null) {
+                unparsed.add(spec);
+            } else {
+                anyParsed = true;
+                anyMatched |= r;
+            }
+        }
+        if (anyMatched) {
+            gateLog(a, host, VersionGate.COMPATIBLE, "host within declared MC constraint");
+            return VersionGate.COMPATIBLE;
+        }
+        if (anyParsed && unparsed.isEmpty()) {
+            gateLog(a, host, VersionGate.INCOMPATIBLE_VERSION,
+                    "host outside every declared constraint; probe skipped (version quota issue, not a loader defect)");
+            return VersionGate.INCOMPATIBLE_VERSION;
+        }
+        gateLog(a, host, VersionGate.UNPARSEABLE,
+                "unparsed spec(s) " + unparsed + ", conservative pass");
+        return VersionGate.UNPARSEABLE;
+    }
+
+    /** Bukkit api-version 下界语义：宿主 ≥ 声明即兼容（新宿主向后兼容旧 API 插件）。 */
+    private static Boolean evalLowerBound(String spec, String host) {
+        Integer c = cmpVer(host, spec);
+        return c == null ? null : c >= 0;
+    }
+
+    /** 规格串内的版本形态 token（供 {@link #crossesMinorVersion} 取各声明分支的次版本段）。 */
+    private static final java.util.regex.Pattern VERSION_TOKEN =
+            java.util.regex.Pattern.compile("\\d+(?:\\.\\d+)*");
+
+    /**
+     * SA-3.7 策略辅助：INCOMPATIBLE_VERSION 判定是否跨"次版本"（MC 主版本恒为 1，
+     * 真正的大版本边界是第二段：1.16.x → 1.20.x）。声明规格中任一版本 token 的次版本段
+     * 与宿主相同 → false（如 "[1.20,1.20.1]" 装到 1.20.4：作者上界保守，翻译引擎大概率
+     * 可桥接，调用方可选择仍探测）；全部 token 均不同次版本 → true（如 1.16.5 装到
+     * 1.20.4：跨大版本硬装崩溃，建议跳过探测）。宿主/声明不可比较时返回 false（保守）。
+     * 仅在 {@link #checkVersionGate} 判 INCOMPATIBLE_VERSION 后调用才有意义。
+     */
+    public static boolean crossesMinorVersion(ModArtifact a, String hostVersion) {
+        if (a == null) {
+            return false;
+        }
+        String host = normalizeHostVersion(hostVersion);
+        String[] hs = splitComparable(host);
+        if (hs == null || hs.length < 2) {
+            return false;
+        }
+        int hostMinor = looseVal(hs[1]);
+        boolean anyToken = false;
+        for (String spec : concatSpecs(a)) {
+            java.util.regex.Matcher m = VERSION_TOKEN.matcher(spec);
+            while (m.find()) {
+                String[] segs = splitComparable(m.group());
+                if (segs == null || segs.length < 2) {
+                    return false; // 无法定位次版本段：保守视为不跨（交给调用方原策略）
+                }
+                if (looseVal(segs[1]) == hostMinor) {
+                    return false;
+                }
+                anyToken = true;
+            }
+        }
+        return anyToken;
+    }
+
+    private static List<String> concatSpecs(ModArtifact a) {
+        List<String> out = new ArrayList<>(a.declaredMcVersions);
+        out.addAll(a.versionRanges);
+        return out;
+    }
+
+    /**
+     * 单条版本规格对宿主的判定；返回 null = 该规格不可解析（调用方保守放行）。
+     * 调用方保证 host 已通过 {@link #normalizeHostVersion}（可比较形态）。
+     */
+    private static Boolean evalSpec(String spec, String host) {
+        if (spec == null) {
+            return null;
+        }
+        String s = spec.trim();
+        if (s.isEmpty() || "*".equals(s) || "x".equalsIgnoreCase(s)) {
+            return Boolean.TRUE; // fabric "*"/空 = 任意版本
+        }
+        char first = s.charAt(0);
+        if (first == '[' || first == '(') {
+            return evalBracket(s, host);
+        }
+        return evalTokens(s, host);
+    }
+
+    /** bracket 区间：[a,b] / [a,b) / (a,b] / [a,) / (,b] / [a]（单版本 = 精确）。 */
+    private static Boolean evalBracket(String s, String host) {
+        char open = s.charAt(0);
+        char close = s.charAt(s.length() - 1);
+        if ((open != '[' && open != '(') || (close != ']' && close != ')')) {
+            return null;
+        }
+        boolean incLow = open == '[';
+        boolean incHigh = close == ']';
+        String body = s.substring(1, s.length() - 1).trim();
+        int comma = body.indexOf(',');
+        String low;
+        String high;
+        if (comma < 0) {
+            low = body; // "[1.16.5]"：单版本 bracket = 精确
+            high = body;
         } else {
-            b.declaredMcVersions.add(s);
+            low = body.substring(0, comma).trim();
+            high = body.substring(comma + 1).trim();
+        }
+        if (low.isEmpty() && high.isEmpty()) {
+            return null;
+        }
+        Boolean lowOk = low.isEmpty() ? Boolean.TRUE : boundSatisfied(cmpVer(host, low), incLow, true);
+        Boolean highOk = high.isEmpty() ? Boolean.TRUE : boundSatisfied(cmpVer(host, high), incHigh, false);
+        if (lowOk == null || highOk == null) {
+            return null;
+        }
+        return lowOk && highOk;
+    }
+
+    private static Boolean boundSatisfied(Integer cmp, boolean inclusive, boolean lower) {
+        if (cmp == null) {
+            return null;
+        }
+        if (lower) {
+            return inclusive ? cmp >= 0 : cmp > 0;
+        }
+        return inclusive ? cmp <= 0 : cmp < 0;
+    }
+
+    /** 空格分隔的合取链（fabric semver AND 语义）：">=1.20 <1.21"；任一 token 不可解析 → 整条不可解析。 */
+    private static Boolean evalTokens(String s, String host) {
+        boolean any = false;
+        for (String token : s.split("\\s+")) {
+            if (token.isEmpty()) {
+                continue;
+            }
+            Boolean r = evalToken(token, host);
+            if (r == null) {
+                return null;
+            }
+            if (!r) {
+                return Boolean.FALSE; // AND 短路
+            }
+            any = true;
+        }
+        return any ? Boolean.TRUE : null;
+    }
+
+    /** 单 token：操作符（&gt;= &lt;= &gt; &lt; = ~ ^）+ 版本，或裸精确/通配版本。 */
+    private static Boolean evalToken(String token, String host) {
+        String op = "";
+        String v = token;
+        if (token.startsWith(">=")) {
+            op = ">=";
+            v = token.substring(2);
+        } else if (token.startsWith("<=")) {
+            op = "<=";
+            v = token.substring(2);
+        } else if (token.startsWith(">")) {
+            op = ">";
+            v = token.substring(1);
+        } else if (token.startsWith("<")) {
+            op = "<";
+            v = token.substring(1);
+        } else if (token.startsWith("=")) {
+            op = "=";
+            v = token.substring(1);
+        } else if (token.startsWith("~")) {
+            op = "~";
+            v = token.substring(1);
+        } else if (token.startsWith("^")) {
+            op = "^";
+            v = token.substring(1);
+        }
+        String t = v.trim();
+        if (t.isEmpty()) {
+            return null;
+        }
+        if ("*".equals(t) || "x".equalsIgnoreCase(t) || WILDCARD_VERSION.matcher(t).matches()) {
+            return evalWildcard(t, host);
+        }
+        if ("~".equals(op)) {
+            return evalTilde(t, host);
+        }
+        if ("^".equals(op)) {
+            return evalCaret(t, host);
+        }
+        Integer c = cmpVer(host, t);
+        if (c == null) {
+            return null;
+        }
+        switch (op) {
+            case ">=":
+                return c >= 0;
+            case "<=":
+                return c <= 0;
+            case ">":
+                return c > 0;
+            case "<":
+                return c < 0;
+            case "=":
+                return c == 0;
+            default:
+                return c == 0; // 裸精确版本
+        }
+    }
+
+    /** 通配 "1.20.x"：宿主前缀段与声明前缀段逐段数值相等（缺失段按 0，故宿主 "1.20" 也命中）。 */
+    private static Boolean evalWildcard(String v, String host) {
+        String prefix = v.substring(0, v.length() - 1);
+        if (prefix.endsWith(".")) {
+            prefix = prefix.substring(0, prefix.length() - 1);
+        }
+        if (prefix.isEmpty()) {
+            return Boolean.TRUE; // "*" 单独 = 任意版本
+        }
+        String[] ps = splitComparable(prefix);
+        String[] hs = splitComparable(host);
+        if (ps == null || hs == null) {
+            return null;
+        }
+        for (int i = 0; i < ps.length; i++) {
+            int h = i < hs.length ? looseVal(hs[i]) : 0;
+            if (h != looseVal(ps[i])) {
+                return Boolean.FALSE;
+            }
+        }
+        return Boolean.TRUE;
+    }
+
+    /** tilde（semver）："~1.20" = &gt;=1.20 &lt;1.21；"~1.20.1" = &gt;=1.20.1 &lt;1.21.0。 */
+    private static Boolean evalTilde(String v, String host) {
+        String[] segs = splitComparable(v);
+        if (segs == null) {
+            return null;
+        }
+        Boolean r = halfOpenRange(host, v, bumpSegment(segs, segs.length >= 2 ? 1 : 0));
+        return r;
+    }
+
+    /** caret（semver）："^1.20" = &gt;=1.20 &lt;2.0（MC 版本主版本恒为 1，等价于锁定主版本）。 */
+    private static Boolean evalCaret(String v, String host) {
+        String[] segs = splitComparable(v);
+        if (segs == null) {
+            return null;
+        }
+        return halfOpenRange(host, v, bumpSegment(segs, 0));
+    }
+
+    /** [low, high) 半开区间判定（tilde/caret 共用）；任一界不可比较返回 null。 */
+    private static Boolean halfOpenRange(String host, String low, String high) {
+        Integer cl = cmpVer(host, low);
+        Integer ch = cmpVer(host, high);
+        if (cl == null || ch == null) {
+            return null;
+        }
+        return cl >= 0 && ch < 0;
+    }
+
+    /** 段递增：bump idx 段 +1，其后各段归零（"1.20"+idx1 → "1.21"；"1.20"+idx0 → "2.0"）。 */
+    private static String bumpSegment(String[] segs, int idx) {
+        String[] out = segs.clone();
+        out[idx] = String.valueOf(looseVal(out[idx]) + 1);
+        for (int i = idx + 1; i < out.length; i++) {
+            out[i] = "0";
+        }
+        return String.join(".", out);
+    }
+
+    /**
+     * 可比较版本段拆分：剥 "=" / "v" 前缀与 "+build" 元数据后按 [._-] 切段；
+     * 返回 null 表示不可精确比较——快照码（24w06a）、family 标签（1.16-family）、
+     * 单词段等一律拒绝（调用方保守放行，不臆断排序）。
+     */
+    private static String[] splitComparable(String v) {
+        if (v == null) {
+            return null;
+        }
+        String s = v.trim();
+        if (s.startsWith("=")) {
+            s = s.substring(1).trim();
+        }
+        if (s.startsWith("v") || s.startsWith("V")) {
+            s = s.substring(1);
+        }
+        int plus = s.indexOf('+');
+        if (plus >= 0) {
+            s = s.substring(0, plus); // semver 构建元数据不参与比较
+        }
+        if (s.isEmpty() || SNAPSHOT_CODE.matcher(s).matches()) {
+            return null;
+        }
+        String[] segs = s.split("[._-]");
+        for (String seg : segs) {
+            if (!seg.matches("\\d+|pre\\d*|rc\\d*|alpha\\d*|beta\\d*|snapshot\\d*")) {
+                return null;
+            }
+        }
+        return segs;
+    }
+
+    /** MC 快照码形态（24w06a / 17w14a）：无可靠数值序，门禁比较一律拒绝。 */
+    private static final java.util.regex.Pattern SNAPSHOT_CODE =
+            java.util.regex.Pattern.compile("\\d{2}w\\d{2}[a-z]");
+
+    /** 宿主版本形态：具体正式/预发布版本号（1.20.4 / 1.20 / 1.21-pre1 / 1.20.4-rc1）。 */
+    private static final java.util.regex.Pattern HOST_VERSION_FORM =
+            java.util.regex.Pattern.compile("\\d+(?:\\.\\d+)*(?:-pre\\d+|-rc\\d+)?");
+
+    /**
+     * 宿主版本归一化：null/空/"unresolved"（VersionDetector.UNRESOLVED）/非具体版本
+     * 形态（"1.16-family" 类标签、快照码）→ null（门禁不可判，保守放行 + WARN）。
+     */
+    private static String normalizeHostVersion(String hostVersion) {
+        if (hostVersion == null) {
+            return null;
+        }
+        String s = hostVersion.trim();
+        if (s.isEmpty() || "unresolved".equalsIgnoreCase(s)) {
+            return null;
+        }
+        if (s.startsWith("v") || s.startsWith("V")) {
+            s = s.substring(1);
+        }
+        int plus = s.indexOf('+');
+        if (plus >= 0) {
+            s = s.substring(0, plus);
+        }
+        if (!HOST_VERSION_FORM.matcher(s).matches()) {
+            return null;
+        }
+        return s;
+    }
+
+    /**
+     * 版本比较（点分段数值；缺失尾段按 0 补齐——与 {@link #compareMcLoose} 的
+     * -1 补齐语义不同：此处需要 "1.20"=="1.20.0" 且 "1.21-pre1"&lt;"1.21" 的 semver
+     * 序，pre/rc/alpha/beta 段经 {@link #looseVal} 取 -1 自然小于同位正式段）。
+     * 任一侧不可比较返回 null。
+     */
+    private static Integer cmpVer(String a, String b) {
+        String[] pa = splitComparable(a);
+        String[] pb = splitComparable(b);
+        if (pa == null || pb == null) {
+            return null;
+        }
+        int n = Math.max(pa.length, pb.length);
+        for (int i = 0; i < n; i++) {
+            int va = i < pa.length ? looseVal(pa[i]) : 0;
+            int vb = i < pb.length ? looseVal(pb[i]) : 0;
+            if (va != vb) {
+                return Integer.compare(va, vb);
+            }
+        }
+        return 0;
+    }
+
+    /** [VERSION-GATE] 证据行（同 artifact+host 去重）：INCOMPATIBLE 走 result 级供脚本 grep。 */
+    private static void gateLog(ModArtifact a, String host, VersionGate verdict, String detail) {
+        String file = a.file == null ? String.valueOf(a.modId) : a.file.getFileName().toString();
+        if (!GATE_LOGGED.add(file + "|" + host)) {
+            return;
+        }
+        String line = "[VERSION-GATE] " + file
+                + " eco=" + (a.ecosystem == null ? "?" : a.ecosystem.modrinthId)
+                + " declared=" + a.declaredMcVersions
+                + " ranges=" + a.versionRanges
+                + " host=" + host
+                + " -> " + verdict
+                + (detail == null || detail.isEmpty() ? "" : " (" + detail + ")");
+        if (verdict == VersionGate.INCOMPATIBLE_VERSION) {
+            nexus.core.NexusLogger.result(line);
+        } else if (verdict == VersionGate.UNPARSEABLE) {
+            nexus.core.NexusLogger.warn(line);
+        } else {
+            nexus.core.NexusLogger.info(line);
         }
     }
 

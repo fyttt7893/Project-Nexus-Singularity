@@ -23,6 +23,7 @@ import org.bukkit.plugin.messaging.Messenger;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 import org.bukkit.plugin.messaging.PluginMessageListenerRegistration;
 import org.bukkit.scheduler.BukkitScheduler;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.HandlerList;
@@ -46,6 +47,8 @@ public final class BukkitKernel {
     private static volatile BukkitKernel instance;
 
     private final NexusScheduler scheduler = new NexusScheduler();
+    /** SA-3.6：同步任务 pending 标记门面（对外唯一调度面；底层泵不变）。 */
+    private final PendingAwareScheduler schedulerFacade = new PendingAwareScheduler(scheduler);
     private final SimpleServicesManager servicesManager = new SimpleServicesManager();
     private final SimplePluginManager pluginManager = new SimplePluginManager();
     private final SimpleMessenger messenger = new SimpleMessenger();
@@ -72,39 +75,107 @@ public final class BukkitKernel {
         return instance;
     }
 
-    /** 单个插件的真实加载结果。 */
+    // ================= SA-3.6：生命周期分段诊断（[BUKKIT] 前缀） =================
+
+    /**
+     * Bukkit 诊断前缀（面板/日志统一 grep 锚点）。格式契约：无单引号、无大写 "Class "、
+     * 无 " <- "——不扰动 {@code NsmeBridgeRegistry.parse}（形态 A 取首对单引号、形态 B 取
+     * "Class ... does not have member field"）与 extract_verify_constraints.py 的链切分/
+     * 家族分类（首个 XxxError/XxxException 词仍为家族键）。
+     */
+    static final String DIAG_PREFIX = "[BUKKIT] ";
+
+    /** 生命周期阶段（声明序 = 真实加载序；诊断 {@code stage=} 取值）。 */
+    public static final String STAGE_DESCRIPTION = "DESCRIPTION";
+    public static final String STAGE_MAIN_CLASS = "MAIN_CLASS";
+    public static final String STAGE_CONSTRUCT = "CONSTRUCT";
+    public static final String STAGE_ON_LOAD = "ON_LOAD";
+    public static final String STAGE_COMMANDS = "COMMANDS";
+    public static final String STAGE_ON_ENABLE = "ON_ENABLE";
+    public static final String STAGE_HOST_BRIDGE = "HOST_BRIDGE";
+
+    static String diag(String stage, String pluginName, String detail) {
+        return DIAG_PREFIX + "stage=" + stage + " plugin="
+                + (pluginName == null || pluginName.isEmpty() ? "?" : pluginName)
+                + " :: " + detail;
+    }
+
+    /** 单插件加载结果。 */
     public static final class PluginLoadResult {
         public final JavaPlugin plugin;
         public final String commandLabels;
         public final String diagnostic;
+        /** SA-3.6：失败阶段（STAGE_* 常量）；成功为 null。 */
+        public final String stage;
 
         PluginLoadResult(JavaPlugin plugin, String commandLabels, String diagnostic) {
+            this(plugin, commandLabels, diagnostic, null);
+        }
+
+        PluginLoadResult(JavaPlugin plugin, String commandLabels, String diagnostic, String stage) {
             this.plugin = plugin;
             this.commandLabels = commandLabels;
             this.diagnostic = diagnostic;
+            this.stage = stage;
         }
     }
 
     /**
      * 真实加载一个 Bukkit 插件：类加载 + 生命周期 + 命令注册。
+     *
+     * <p>SA-3.6 加固：每个阶段（plugin.yml 解析 → 主类解析 → 构造 → onLoad → 命令注册 →
+     * onEnable → 宿主桥）独立标记，失败诊断形如
+     * {@code [BUKKIT] stage=ON_ENABLE plugin=X :: load failed: <异常链>}；主类解析失败附
+     * 舱内候选（纯 class 文件 superclass 链扫描，不加载类）；onEnable 抛错后按真实 Paper
+     * 语义 disablePlugin + 取消任务 + 反注册监听器/命令（防半启用插件被分发或定时器空转），
+     * 清理次生异常只附加到诊断、不吞主因。</p>
      */
     public PluginLoadResult loadPlugin(ModArtifact artifact, nexus.load.NexusClassLoader loader) {
-        String mainClass = artifact.entrypoints.isEmpty() ? "" : artifact.entrypoints.get(0);
+        String pluginName = "?";
+        String stage = STAGE_DESCRIPTION;
+        JavaPlugin plugin = null;
+        final int pendingBefore = pendingSyncTaskCount();
         // v6 修复：TCCL = 插件舱（与 ForgeKernel 同构：ServiceLoader/资源查找真实语义）。
         ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
         Thread.currentThread().setContextClassLoader(loader);
         try {
-        PluginDescriptionFile desc = PluginYaml.parse(loader);
+            PluginDescriptionFile desc = PluginYaml.parse(loader);
             if (desc == null) {
-                return new PluginLoadResult(null, "", "plugin.yml missing or unreadable");
+                String detail = describePluginYamlProblem(loader, artifact);
+                NexusLogger.warn(diag(stage, pluginName, detail));
+                return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
             }
-            Class<?> clazz = Class.forName(desc.getMain(), true, loader);
+            // SA-3.6：MiniYaml 对空标量返回 "{}"（plugin.yml "main:" 空值会得到 main="{}" → CNFE "{}"），
+            // 在描述阶段即判为必需键无效，而不是把垃圾值带进主类解析。
+            if (isBlankScalar(desc.getMain()) || isBlankScalar(desc.getName())) {
+                String detail = "plugin.yml present but required key is empty: name=" + safeKey(desc.getName())
+                        + ", main=" + safeKey(desc.getMain()) + " (Bukkit requires non-empty name and main)";
+                pluginName = isBlankScalar(desc.getName()) ? "?" : desc.getName();
+                NexusLogger.warn(diag(stage, pluginName, detail));
+                return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
+            }
+            pluginName = desc.getName();
+            stage = STAGE_MAIN_CLASS;
+            Class<?> clazz;
+            try {
+                clazz = Class.forName(desc.getMain(), true, loader);
+            } catch (Throwable t) {
+                // WorldEdit 7.2.x/7.3.x 真实案例：主类 <clinit> 版本门 ISE（ExceptionInInitializerError）
+                String detail = "main class " + desc.getMain()
+                        + " resolution/initialization failed: " + EntrypointDiagnostics.diagnose(t)
+                        + mainClassHints(loader, desc, true);
+                NexusLogger.warn(diag(stage, pluginName, detail));
+                return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
+            }
             if (!JavaPlugin.class.isAssignableFrom(clazz)) {
-                return new PluginLoadResult(null, "", "main class " + desc.getMain()
-                        + " does not extend org.bukkit.plugin.java.JavaPlugin");
+                String detail = "main class " + desc.getMain()
+                        + " does not extend org.bukkit.plugin.java.JavaPlugin"
+                        + mainClassHints(loader, desc, false);
+                NexusLogger.warn(diag(stage, pluginName, detail));
+                return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
             }
+            stage = STAGE_CONSTRUCT;
             org.bukkit.plugin.PluginBase.PENDING_DESCRIPTION.set(desc);
-            JavaPlugin plugin;
             try {
                 // R8-10：对齐真实 Bukkit JavaPluginLoader 构造语义——
                 // asSubclass(JavaPlugin.class) + getDeclaredConstructor() +
@@ -119,7 +190,9 @@ public final class BukkitKernel {
             }
             plugin.init(desc);
             pluginManager.register(plugin);
+            stage = STAGE_ON_LOAD;
             plugin.onLoad();
+            stage = STAGE_COMMANDS;
             // 命令注册必须先于 onEnable（真实 Bukkit 语义；Round 1 真实案例：
             // ServerRedirect 在 onEnable 中 getCommand("x").setExecutor(...) NPE）
             StringBuilder labels = new StringBuilder();
@@ -136,7 +209,9 @@ public final class BukkitKernel {
                 }
                 labels.append(e.getKey());
             }
+            stage = STAGE_ON_ENABLE;
             pluginManager.enablePlugin(plugin); // onEnable 真实执行
+            stage = STAGE_HOST_BRIDGE;
             for (String label : labels.toString().split(",")) {
                 if (!label.isEmpty()) {
                     org.bukkit.command.PluginCommand cmd = pluginManager.getPluginCommand(desc.getName(), label);
@@ -145,13 +220,368 @@ public final class BukkitKernel {
                     }
                 }
             }
+            int pendingDuring = pendingSyncTaskCount() - pendingBefore;
+            if (pendingDuring > 0) {
+                NexusLogger.info(diag(STAGE_ON_ENABLE, pluginName, pendingDuring
+                        + " sync scheduler task(s) marked PENDING (no server tick loop detected on this host)"));
+            }
             return new PluginLoadResult(plugin, labels.toString(), null);
         } catch (Throwable t) {
-            return new PluginLoadResult(null, "", "load failed: "
-                    + EntrypointDiagnostics.diagnose(t));
+            String detail = "load failed: " + EntrypointDiagnostics.diagnose(t);
+            String extra = cleanupAfterFailedLoad(stage, plugin);
+            if (extra != null) {
+                detail += " | " + extra;
+            }
+            NexusLogger.warn(diag(stage, pluginName, detail));
+            return new PluginLoadResult(null, "", diag(stage, pluginName, detail), stage);
         } finally {
             Thread.currentThread().setContextClassLoader(prevTccl);
         }
+    }
+
+    /**
+     * SA-3.6：失败后清理（真实 Paper 语义：onEnable 抛错 → disablePlugin → 取消任务 →
+     * 反注册监听器/命令）。每步独立 try/catch；次生异常拼入诊断尾（不吞主因）。
+     * 构造阶段失败（plugin==null）无可清理对象，直接返回 null。
+     */
+    private String cleanupAfterFailedLoad(String stage, JavaPlugin plugin) {
+        if (plugin == null) {
+            return null;
+        }
+        StringBuilder extra = new StringBuilder();
+        try {
+            // PluginBase.setEnabled(false)：已启用才会触发 onDisable（onLoad 前失败时为 no-op）
+            pluginManager.disablePlugin(plugin);
+        } catch (Throwable t) {
+            extra.append("disablePlugin-after-failure: ").append(EntrypointDiagnostics.diagnose(t));
+        }
+        try {
+            scheduler.cancelTasks(plugin); // 防失败插件的 runTaskTimer 在泵上永久空转
+        } catch (Throwable t) {
+            appendExtra(extra, "cancelTasks-after-failure", t);
+        }
+        try {
+            HandlerList.unregisterAll(plugin);
+        } catch (Throwable t) {
+            appendExtra(extra, "unregisterAll-after-failure", t);
+        }
+        try {
+            pluginManager.unregisterCommands(plugin); // 防半启用插件被 dispatch 命中
+        } catch (Throwable t) {
+            appendExtra(extra, "unregisterCommands-after-failure", t);
+        }
+        return extra.length() == 0 ? null : "cleanup: " + extra;
+    }
+
+    private static void appendExtra(StringBuilder extra, String what, Throwable t) {
+        if (extra.length() > 0) {
+            extra.append("; ");
+        }
+        extra.append(what).append(": ").append(EntrypointDiagnostics.diagnose(t));
+    }
+
+    /** 空标量判定：null / 空白 / MiniYaml 空值占位 "{}" / 字面 "null"。 */
+    static boolean isBlankScalar(String v) {
+        if (v == null) {
+            return true;
+        }
+        String t = v.trim();
+        return t.isEmpty() || "{}".equals(t) || "null".equals(t) || "''".equals(t) || "\"\"".equals(t);
+    }
+
+    private static String safeKey(String v) {
+        return v == null ? "<absent>" : isBlankScalar(v) ? "<empty:" + v.trim() + ">" : v;
+    }
+
+    /**
+     * SA-3.6：plugin.yml 缺失/不可解析的具体原因（PluginYaml.parse 对三种情形统一返 null，
+     * 此处分流：缺失 → 位置提示（嵌套路径/paper-plugin.yml）；存在 → 必需键缺失 vs YAML 语法错）。
+     */
+    private static String describePluginYamlProblem(nexus.load.NexusClassLoader loader,
+            ModArtifact artifact) {
+        try (java.io.InputStream in = loader.getResourceAsStream("plugin.yml")) {
+            if (in != null) {
+                String content = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                try {
+                    nexus.scan.MiniYaml yml = nexus.scan.MiniYaml.parse(content);
+                    String name = yml.get("name");
+                    String main = yml.get("main");
+                    if (isBlankScalar(name) || isBlankScalar(main)) {
+                        return "plugin.yml present but required key missing: name=" + safeKey(name)
+                                + ", main=" + safeKey(main);
+                    }
+                    return "plugin.yml present (name=" + name + ", main=" + main
+                            + ") but could not be converted to a PluginDescriptionFile";
+                } catch (RuntimeException e) {
+                    String msg = String.valueOf(e.getMessage());
+                    int nl = msg.indexOf('\n');
+                    if (nl > 0) {
+                        msg = msg.substring(0, nl);
+                    }
+                    return "plugin.yml present but YAML could not be parsed (tabs/indentation/structure?): "
+                            + e.getClass().getSimpleName() + ": " + msg;
+                }
+            }
+            JarScan scan = scanPluginBay(loader);
+            StringBuilder sb = new StringBuilder("plugin.yml not found at jar root");
+            if (!scan.pluginYmlPaths.isEmpty()) {
+                sb.append(" (found at ").append(scan.pluginYmlPaths)
+                        .append(" - Bukkit requires plugin.yml at the jar root)");
+            }
+            if (!scan.paperPluginYmlPaths.isEmpty()) {
+                sb.append("; paper-plugin.yml present at ").append(scan.paperPluginYmlPaths)
+                        .append(" (Paper-only loader format; classic plugin.yml missing)");
+            }
+            if (artifact != null && artifact.entrypoints != null && !artifact.entrypoints.isEmpty()) {
+                sb.append("; scanner entrypoint=").append(artifact.entrypoints.get(0));
+            }
+            sb.append("; eco=").append(artifact == null ? "?" : String.valueOf(artifact.ecosystem));
+            return sb.toString();
+        } catch (Exception e) {
+            return "plugin.yml unreadable via plugin class loader: " + e;
+        }
+    }
+
+    /**
+     * SA-3.6：主类解析失败提示（候选不猜测：只读舱内 class 文件的 superclass 链，
+     * 不加载/不定义任何类；候选 = 链终点为 org/bukkit/plugin/java/JavaPlugin 的具体类）。
+     */
+    private static String mainClassHints(nexus.load.NexusClassLoader loader, PluginDescriptionFile desc,
+            boolean resolutionFailed) {
+        try {
+            JarScan scan = scanPluginBay(loader);
+            String mainInternal = desc.getMain().replace('.', '/');
+            String mainPath = mainInternal + ".class";
+            StringBuilder sb = new StringBuilder();
+            if (!scan.classEntries.contains(mainInternal)) {
+                String ci = scan.classEntriesByLower.get(mainInternal.toLowerCase(java.util.Locale.ROOT));
+                if (ci != null) {
+                    sb.append(" | hint: case mismatch - jar contains ")
+                            .append(ci.replace('/', '.').replace(".class", ""))
+                            .append(" (plugin.yml main is case-sensitive)");
+                } else if (scan.classEntries.isEmpty()) {
+                    sb.append(" | hint: no .class entries visible in plugin bay URLs");
+                } else {
+                    sb.append(" | hint: ").append(mainPath).append(" not present in plugin bay");
+                }
+            } else {
+                sb.append(" | hint: ").append(mainPath).append(resolutionFailed
+                        ? " is present - failure is in static initializer/linkage (see chain)"
+                        : " is present and loadable (type mismatch, not a missing class)");
+            }
+            java.util.List<String> cands = scan.javaPluginSubclasses;
+            if (cands.isEmpty()) {
+                sb.append(" | candidate main classes: none (no class in bay extends org.bukkit.plugin.java.JavaPlugin)");
+            } else {
+                sb.append(" | candidate main classes (extend JavaPlugin): ")
+                        .append(String.join(", ", cands.subList(0, Math.min(5, cands.size()))));
+                if (cands.size() > 5) {
+                    sb.append(" (+").append(cands.size() - 5).append(" more)");
+                }
+            }
+            return sb.toString();
+        } catch (Throwable t) {
+            return " | hint: candidate scan failed: " + t.getClass().getSimpleName();
+        }
+    }
+
+    /** 舱内只读扫描结果（类路径集合 + superclass 表 + plugin.yml 位置）。 */
+    private static final class JarScan {
+        final java.util.Set<String> classEntries = new java.util.LinkedHashSet<>();
+        final java.util.Map<String, String> classEntriesByLower = new java.util.HashMap<>();
+        final java.util.Map<String, String> superByClass = new java.util.HashMap<>();
+        final java.util.Map<String, Integer> accessByClass = new java.util.HashMap<>();
+        final java.util.List<String> pluginYmlPaths = new java.util.ArrayList<>();
+        final java.util.List<String> paperPluginYmlPaths = new java.util.ArrayList<>();
+        java.util.List<String> javaPluginSubclasses = Collections.emptyList();
+    }
+
+    private static final String JAVA_PLUGIN_INTERNAL = "org/bukkit/plugin/java/JavaPlugin";
+    private static final int ACC_ABSTRACT = 0x0400;
+
+    /**
+     * 扫描舱加载器 URL 面（file: jar 走 ZipFile；file: 目录走 Files.walk；其余协议跳过）。
+     * 上限 20000 个类文件（超大 jar 防御）；读取每个 class 文件头部取 this/super/access。
+     */
+    private static JarScan scanPluginBay(ClassLoader loader) throws Exception {
+        JarScan scan = new JarScan();
+        if (!(loader instanceof java.net.URLClassLoader)) {
+            return scan;
+        }
+        for (java.net.URL url : ((java.net.URLClassLoader) loader).getURLs()) {
+            if (!"file".equals(url.getProtocol())) {
+                continue;
+            }
+            java.io.File root = new java.io.File(url.toURI());
+            if (root.isFile() && root.getName().endsWith(".jar")) {
+                try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(root)) {
+                    java.util.Enumeration<? extends java.util.zip.ZipEntry> en = zip.entries();
+                    while (en.hasMoreElements() && scan.classEntries.size() < 20000) {
+                        java.util.zip.ZipEntry e = en.nextElement();
+                        if (e.isDirectory()) {
+                            continue;
+                        }
+                        String name = e.getName();
+                        if (name.equals("plugin.yml") || name.endsWith("/plugin.yml")) {
+                            scan.pluginYmlPaths.add(name);
+                        } else if (name.equals("paper-plugin.yml") || name.endsWith("/paper-plugin.yml")) {
+                            scan.paperPluginYmlPaths.add(name);
+                        } else if (name.endsWith(".class") && !name.startsWith("META-INF/")
+                                && !name.endsWith("module-info.class") && !name.endsWith("package-info.class")) {
+                            try (java.io.InputStream in = zip.getInputStream(e)) {
+                                absorb(scan, name, in.readAllBytes());
+                            }
+                        }
+                    }
+                }
+            } else if (root.isDirectory()) {
+                java.util.List<java.nio.file.Path> files;
+                try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(root.toPath(), 8)) {
+                    files = walk.filter(p -> p.toString().endsWith(".class"))
+                            .collect(java.util.stream.Collectors.toList());
+                }
+                String base = root.toPath().toString();
+                for (java.nio.file.Path p : files) {
+                    if (scan.classEntries.size() >= 20000) {
+                        break;
+                    }
+                    String name = p.toString().substring(base.length()).replace(java.io.File.separatorChar, '/');
+                    if (name.startsWith("/")) {
+                        name = name.substring(1);
+                    }
+                    if (name.endsWith("module-info.class") || name.endsWith("package-info.class")
+                            || name.startsWith("META-INF/")) {
+                        continue;
+                    }
+                    absorb(scan, name, java.nio.file.Files.readAllBytes(p));
+                }
+            }
+        }
+        java.util.List<String> cands = new java.util.ArrayList<>();
+        for (String name : scan.superByClass.keySet()) {
+            Integer acc = scan.accessByClass.get(name);
+            if (acc != null && (acc & ACC_ABSTRACT) != 0) {
+                continue;
+            }
+            String cur = name;
+            for (int depth = 0; depth < 16 && cur != null; depth++) {
+                String sup = scan.superByClass.get(cur);
+                if (sup == null) {
+                    break;
+                }
+                if (JAVA_PLUGIN_INTERNAL.equals(sup)) {
+                    cands.add(name.replace('/', '.'));
+                    break;
+                }
+                cur = sup;
+            }
+        }
+        java.util.Collections.sort(cands);
+        scan.javaPluginSubclasses = cands;
+        return scan;
+    }
+
+    /** CONSTANT_Class 索引 -> 内部名（经 name_index 二级解析；越界/非 Utf8 返回 null）。 */
+    private static String classNameOf(String[] utf8, int[] classNameIdx, int classIdx) {
+        if (classIdx <= 0 || classIdx >= classNameIdx.length) {
+            return null;
+        }
+        int nameIdx = classNameIdx[classIdx];
+        if (nameIdx <= 0 || nameIdx >= utf8.length) {
+            return null;
+        }
+        return utf8[nameIdx];
+    }
+
+    private static void absorb(JarScan scan, String entryName, byte[] bytes) throws Exception {
+        String internal = entryName.substring(0, entryName.length() - ".class".length());
+        scan.classEntries.add(internal);
+        scan.classEntriesByLower.put(internal.toLowerCase(java.util.Locale.ROOT), internal);
+        Object[] hdr = parseClassHeader(bytes);
+        if (hdr != null) {
+            if (hdr[1] != null) {
+                scan.superByClass.put(internal, (String) hdr[1]);
+            }
+            scan.accessByClass.put(internal, (Integer) hdr[2]);
+        }
+    }
+
+    /**
+     * JVMS §4.1 class 文件头解析（magic/minor/major/cp_count → 变长常量池跳过 →
+     * access_flags/this_class/super_class）。返回 {thisInternal, superInternal|null, accessFlags}，
+     * 非法格式返回 null。只读字节，不经 ASM、不定义类。
+     */
+    static Object[] parseClassHeader(byte[] b) {
+        try {
+            java.io.DataInputStream in = new java.io.DataInputStream(
+                    new java.io.ByteArrayInputStream(b));
+            if (in.readInt() != 0xCAFEBABE) {
+                return null;
+            }
+            in.readUnsignedShort(); // minor
+            in.readUnsignedShort(); // major
+            int cpCount = in.readUnsignedShort();
+            String[] utf8 = new String[cpCount];   // CONSTANT_Utf8 -> 文本
+            int[] classNameIdx = new int[cpCount]; // CONSTANT_Class -> name_index（this/super 经此二级解析）
+            for (int i = 1; i < cpCount; i++) {
+                int tag = in.readUnsignedByte();
+                switch (tag) {
+                    case 1: // Utf8
+                        int len = in.readUnsignedShort();
+                        byte[] buf = new byte[len];
+                        in.readFully(buf);
+                        utf8[i] = new String(buf, java.nio.charset.StandardCharsets.UTF_8);
+                        break;
+                    case 3: case 4: // Integer/Float
+                        in.readInt();
+                        break;
+                    case 5: case 6: // Long/Double (2 slots)
+                        in.readLong();
+                        i++;
+                        break;
+                    case 7: // Class
+                        classNameIdx[i] = in.readUnsignedShort();
+                        break;
+                    case 8: case 16: case 19: case 20: // String/MethodType/Module/Package
+                        in.readUnsignedShort();
+                        break;
+                    case 9: case 10: case 11: case 12: case 17: case 18: // refs/NameAndType/Dynamic
+                        in.readInt();
+                        break;
+                    case 15: // MethodHandle: u1 ref_kind + u2 ref_index
+                        in.readUnsignedByte();
+                        in.readUnsignedShort();
+                        break;
+                    default:
+                        return null;
+                }
+            }
+            int access = in.readUnsignedShort();
+            int thisIdx = in.readUnsignedShort();
+            int superIdx = in.readUnsignedShort();
+            String thisName = classNameOf(utf8, classNameIdx, thisIdx);
+            if (thisName == null) {
+                return null;
+            }
+            return new Object[] {thisName, classNameOf(utf8, classNameIdx, superIdx), access};
+        } catch (java.io.IOException | IndexOutOfBoundsException | NegativeArraySizeException e) {
+            return null;
+        }
+    }
+
+    /** SA-3.6：本宿主无服务器主循环时被标记 PENDING 的 sync 任务总数（证据面）。 */
+    public int pendingSyncTaskCount() {
+        return schedulerFacade.pendingTotal();
+    }
+
+    /** SA-3.6：pending 台账摘要（按插件计数）。 */
+    public String pendingSyncSummary() {
+        return schedulerFacade.summary();
+    }
+
+    /** 当前宿主是否存在服务器主循环（DedicatedServer 已捕获）。 */
+    public boolean serverLoopAlive() {
+        return schedulerFacade.serverLoopAlive();
     }
 
     public HostCommandBridge hostBridge() {
@@ -267,7 +697,7 @@ public final class BukkitKernel {
 
         @Override
         public BukkitScheduler getScheduler() {
-            return scheduler;
+            return schedulerFacade;
         }
 
         @Override
@@ -436,6 +866,24 @@ public final class BukkitKernel {
             return commands.get(commandName.toLowerCase(java.util.Locale.ROOT));
         }
 
+        /** SA-3.6：按插件反注册命令（失败清理链；防半启用插件被 dispatch 命中）。 */
+        void unregisterCommands(Plugin plugin) {
+            if (plugin == null) {
+                return;
+            }
+            int removed = 0;
+            for (Map.Entry<String, PluginCommand> e : commands.entrySet()) {
+                if (e.getValue() != null && e.getValue().getPlugin() == plugin) {
+                    commands.remove(e.getKey());
+                    removed++;
+                }
+            }
+            if (removed > 0) {
+                NexusLogger.info(DIAG_PREFIX + "stage=CLEANUP plugin=" + plugin.getName()
+                        + " :: " + removed + " command(s) unregistered after failed load");
+            }
+        }
+
         /** Bukkit 命令分发（宿主 Brigadier 桥回调入） -> 插件真实 onCommand。 */
         public boolean dispatch(org.bukkit.command.CommandSender sender, String commandLine) {
             String trimmed = commandLine.trim();
@@ -472,7 +920,19 @@ public final class BukkitKernel {
         public void registerEvents(Listener listener, Plugin plugin) {
             int registered = 0;
             for (Class<?> c = listener.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
-                for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                java.lang.reflect.Method[] methods;
+                try {
+                    methods = c.getDeclaredMethods();
+                } catch (LinkageError e) {
+                    // LuckPerms 5.5.95 真实案例：监听器方法签名引用 net/kyori/adventure/text/Component，
+                    // 舱内缺失 → getDeclaredMethods0 NCDFE。定位到具体监听器类（落到插件自身代码层）。
+                    NexusLogger.warn(DIAG_PREFIX + "event registration failed: getDeclaredMethods on listener "
+                            + c.getName() + " (plugin " + plugin.getName() + ") threw "
+                            + e.getClass().getSimpleName() + ": " + e.getMessage()
+                            + " (a method signature on this listener references a class missing from the plugin bay/kernel chain)");
+                    throw e;
+                }
+                for (java.lang.reflect.Method m : methods) {
                     EventHandler anno = m.getAnnotation(EventHandler.class);
                     if (anno == null || m.getParameterCount() != 1) {
                         continue;
@@ -557,6 +1017,155 @@ public final class BukkitKernel {
 
         public Set<String> registeredCommandLabels() {
             return Collections.unmodifiableSet(commands.keySet());
+        }
+    }
+
+    // ================= SA-3.6：调度器 sync 任务 pending 标记门面 =================
+
+    /**
+     * 同步任务门面（对外唯一 BukkitScheduler 面；底层 {@link NexusScheduler} 泵不变）。
+     *
+     * <p>语义：宿主存在服务器主循环（DedicatedServer 已捕获）→ 直通；<b>无主循环</b>（客户端
+     * 宿主 / DedicatedServer 未捕获 / 纯 JVM）→ sync 任务（runTask / runTaskLater /
+     * scheduleSyncDelayedTask / runTaskTimer）记入 pending 台账并打 {@code [BUKKIT] scheduler: ... PENDING}
+     * 日志（前 8 条逐条，之后每 50 条一条），<b>仍投递底层泵执行</b>——不静默丢弃、不改变既有
+     * 插件行为（Chunky/LuckPerms 等依赖泵执行）；但明确告知主线程亲和性未保证。异步任务直通。</p>
+     */
+    final class PendingAwareScheduler implements BukkitScheduler {
+
+        private final NexusScheduler delegate;
+        private final Map<String, java.util.concurrent.atomic.AtomicInteger> pendingByPlugin =
+                new ConcurrentHashMap<>();
+        private final java.util.concurrent.atomic.AtomicInteger pendingTotal =
+                new java.util.concurrent.atomic.AtomicInteger();
+        private final java.util.concurrent.atomic.AtomicInteger logBudget =
+                new java.util.concurrent.atomic.AtomicInteger(8);
+        private volatile boolean serverLoopSeen;
+        private volatile long lastProbeMs;
+
+        PendingAwareScheduler(NexusScheduler delegate) {
+            this.delegate = delegate;
+        }
+
+        /** 探测服务器主循环（阳性缓存；阴性 1s 内不重探，防宿主桥诊断刷屏）。 */
+        boolean serverLoopAlive() {
+            if (serverLoopSeen) {
+                return true;
+            }
+            long now = System.currentTimeMillis();
+            if (now - lastProbeMs < 1000) {
+                return false;
+            }
+            lastProbeMs = now;
+            try {
+                TranslationEngine engine = TranslationEngine.get();
+                if (engine != null && engine.bridge() != null
+                        && engine.bridge().dedicatedServer() != null) {
+                    serverLoopSeen = true;
+                    NexusLogger.info(DIAG_PREFIX + "scheduler: server tick loop detected - sync tasks pass through unmarked");
+                    return true;
+                }
+            } catch (Throwable ignored) {
+                // 宿主桥未就绪 = 无主循环（真实状态）
+            }
+            return false;
+        }
+
+        private void noteSync(String kind, Plugin plugin, long delayTicks, long periodTicks, int taskId) {
+            String name = plugin == null ? "?" : plugin.getName();
+            pendingByPlugin.computeIfAbsent(name, k -> new java.util.concurrent.atomic.AtomicInteger()).incrementAndGet();
+            int n = pendingTotal.incrementAndGet();
+            int budget = logBudget.getAndDecrement();
+            if (budget > 0 || n % 50 == 0) {
+                NexusLogger.warn(DIAG_PREFIX + "scheduler: sync " + kind + " #" + taskId + " (plugin " + name
+                        + ", delay=" + delayTicks + " ticks"
+                        + (periodTicks > 0 ? ", period=" + periodTicks + " ticks" : "")
+                        + ") PENDING - no server tick loop detected on this host; executed on nexus-scheduler pool"
+                        + " instead of the main thread (main-thread affinity not guaranteed)");
+            }
+        }
+
+        int pendingTotal() {
+            return pendingTotal.get();
+        }
+
+        String summary() {
+            java.util.TreeMap<String, Integer> by = new java.util.TreeMap<>();
+            for (Map.Entry<String, java.util.concurrent.atomic.AtomicInteger> e : pendingByPlugin.entrySet()) {
+                by.put(e.getKey(), e.getValue().get());
+            }
+            return "pendingSyncTasks=" + pendingTotal.get() + " byPlugin=" + by
+                    + " serverLoopAlive=" + serverLoopSeen;
+        }
+
+        @Override
+        public BukkitTask runTask(Plugin plugin, Runnable task) {
+            boolean pending = !serverLoopAlive();
+            BukkitTask t = delegate.runTask(plugin, task);
+            if (pending) {
+                noteSync("runTask", plugin, 0, 0, t.getTaskId());
+            }
+            return t;
+        }
+
+        @Override
+        public BukkitTask runTaskLater(Plugin plugin, Runnable task, long delayTicks) {
+            boolean pending = !serverLoopAlive();
+            BukkitTask t = delegate.runTaskLater(plugin, task, delayTicks);
+            if (pending) {
+                noteSync("runTaskLater", plugin, delayTicks, 0, t.getTaskId());
+            }
+            return t;
+        }
+
+        @Override
+        public int scheduleSyncDelayedTask(Plugin plugin, Runnable task) {
+            return runTaskLater(plugin, task, 0L).getTaskId();
+        }
+
+        @Override
+        public int scheduleSyncDelayedTask(Plugin plugin, Runnable task, long delayTicks) {
+            return runTaskLater(plugin, task, delayTicks).getTaskId();
+        }
+
+        @Override
+        public BukkitTask runTaskTimer(Plugin plugin, Runnable task, long delayTicks, long periodTicks) {
+            boolean pending = !serverLoopAlive();
+            BukkitTask t = delegate.runTaskTimer(plugin, task, delayTicks, periodTicks);
+            if (pending) {
+                noteSync("runTaskTimer", plugin, delayTicks, periodTicks, t.getTaskId());
+            }
+            return t;
+        }
+
+        @Override
+        public BukkitTask runTaskAsynchronously(Plugin plugin, Runnable task) {
+            return delegate.runTaskAsynchronously(plugin, task); // 异步任务无主线程亲和语义：直通
+        }
+
+        @Override
+        public BukkitTask runTaskLaterAsynchronously(Plugin plugin, Runnable task, long delayTicks) {
+            return delegate.runTaskLaterAsynchronously(plugin, task, delayTicks);
+        }
+
+        @Override
+        public void cancelTasks(Plugin plugin) {
+            delegate.cancelTasks(plugin);
+        }
+
+        @Override
+        public void cancelTask(int taskId) {
+            delegate.cancelTask(taskId);
+        }
+
+        @Override
+        public boolean isQueued(int taskId) {
+            return delegate.isQueued(taskId);
+        }
+
+        @Override
+        public boolean isCurrentlyRunning(int taskId) {
+            return delegate.isCurrentlyRunning(taskId);
         }
     }
 

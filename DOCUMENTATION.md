@@ -96,6 +96,16 @@ IRemapper 自检 + `openAliasResource` 别名兜底（`TitleScreen.class → fof
 激活时放行 mojmap `MixinTitleScreen`（`remapPathActive()`）；真实客户端日志实证
 `Remapping refMap nexus-title-mojmap.refmap.json using remapper chain` → `Mixin applied to fof`
 （`docs/real_client_gui_proof.md` §4 更新 / §8.4）。
+**v9.7 Round 2 终态补注（PASS 跑的三重根修）**：（a）`NexusIRemapper.activate` 改为对
+PREINIT / INIT / DEFAULT **三相位** `MixinEnvironment.getRemappers()` 全部挂载（RemapperChain 为
+环境实例级，原只挂 PREINIT 时 DEFAULT 链空、注入成员名不重映射）；（b）**版本化 refmap
+JSON ×5** `resources/nexus-title-mojmap-{1.16.5,1.18.2,1.20.4,1.21.1,24w06a}.refmap.json`
+（`init()V` → `b()V`/`b()V`/`aN_()V`/`aT_()V`/`aO_()V`），由 `TitleScreenConfigPlugin.
+getRefMapperConfig()` 按宿主版本返回，`nexus-title-mojmap.mixins.json` 不再写死 `refmap` 键；
+（c）`injectors.defaultRequire=1`（注入点丢失由静默跳过变为显式报错）。日志实证
+`versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)` →
+`Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper chain` → `[NEXUS-GUI-PROOF]`
+（`docs/real_client_gui_proof.md` §4 / §8.6）。
 
 **bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d；bootstrap 白名单
 v2 为 Round 6 集成，commit e6901639）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
@@ -339,20 +349,25 @@ shotBytes/crashReports/fatalMarkers/mixinAppliedFoF/targetMissing/elapsedSec`）
 字面量与 `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`），
 脚本内为独立 grep 常量（未接单一来源，REQUEST）。
 
-**状态（v9.7 Round 2 实测，2027-01-02；详录 `docs/real_client_gui_proof.md` §8）**：
-真实客户端已在 Xvfb + Mesa llvmpipe + JDK 21 下实跑——帧缓冲截图 1024×768 / 215,721 B /
-nonblank 0.887，画面为**首次启动无障碍引导界面**（VLM 判读；非标题界面，无 PROOF）；
-由此发现两个真实缺陷：① 引导界面阻塞 `TitleScreen.init()` → 脚本预置 `options.txt`
-`onboardAccessibility:false`；② `src/nexus/mixin/TitleScreenConfigPlugin.java` 旧可见性门控
-在混淆宿主上 skip 重映射路径 → `remapPathActive()` 为真即 APPLY。复跑终态（06:00:52Z）
-`REAL-CLIENT-GUI: FAIL (no [NEXUS-GUI-PROOF] in real client log)`：缺陷 ② 修复生效
-（`Mixin applied to fof` / `Mixin transform fof: 12492B -> 13055B (changed=true)`，红线 ⑥；
-③④⑤ 亦满足），缺陷 ① 修复**未生效**——脚本 `cd "$GAME_DIR"` 后以相对 `--gameDir`/
-`nexus.home` 启动，客户端真实游戏目录漂移为 `<work>/game/results/real_gui/game/`（无
-options.txt），终帧 MD5 与首跑引导界面完全相同。阻断级修法 = 脚本对 `--work` 取
-`realpath`（§8.5 R2-1），**仍不宣称 PASS**。已知设计缺口：复用既有可用 `DISPLAY`
-（`xdpyinfo` 成功）时帧缓冲目录置空 → 截图分支跳过 → 必 FAILED（无头环境不受影响；
-修法 = 改走 xwd / `tools/ScreenCapture.java` 兜底）。
+**状态（v9.7 Round 2 终态，2027-01-02 06:41Z：`REAL-CLIENT-GUI: PASS`；详录 `docs/real_client_gui_proof.md` §8，终态 §8.6）**：
+真实 Mojang 1.21.1 客户端在 Xvfb + Mesa llvmpipe + JDK 21 下经 `-javaagent:dist/nexus-loader.jar`
+启动，**六条红线全部满足**——`results/real_gui/real_client_gui.json` =
+`{"verdict":"PASS","proof":1,"screenshot":1,"shotBytes":478338,"crashReports":0,"fatalMarkers":0,
+"mixinAppliedFoF":1,"targetMissing":0,"elapsedSec":15}`。真实截图
+`results/real_gui/real_client_screenshot.png`（1024×768，**478,338 B**，MD5 `5f68fc2a…`）经 VLM 判读：
+**"Nexus Loader" 按钮位于标题界面左上角**（4,4 / 120×20），Singleplayer / Multiplayer /
+Minecraft Realms 主按钮与全景背景正常渲染，非无障碍引导界面；日志 `[NEXUS-GUI-PROOF] …
+Children count: 8` → `9`（按钮真实加入 Screen children）、`Mixin applied to fof` /
+`Mixin transform fof: 12492B -> 13070B (changed=true)`、零 crash-reports / 零致命标记。
+达成路径：三重根修（`NexusIRemapper` RemapperChain 全相位挂载 + 版本化 refmap JSON ×5 +
+`defaultRequire=1`，见 §2 补注）+ 按钮注入三修（trampoline 内核加载器优先 / Button Builder
+API 兜底 / `findAdd` protected 上溯）+ 脚本 `--work` 绝对化（R2-1 落地，预置 `options.txt`
+生效、引导界面被跳过）。Round 2 中段的两次 FAIL 实录（引导界面阻塞、`--work` 相对路径二次
+解析）保留在 §8.1–8.5 作为根因存档。**边界（如实）**：仅 1.21.1 一个真实混淆宿主跑通（其余
+四宿主版本化 refmap 已入树未实证）；按钮点击未实证（仅渲染入 children + 截图可见）；沙箱无声卡
+产生 OpenAL ERROR 行但不阻断。已知设计缺口：复用既有可用 `DISPLAY`（`xdpyinfo` 成功）时帧缓冲
+目录置空 → 截图分支跳过 → 必 FAILED（无头环境不受影响；修法 = 改走 xwd /
+`tools/ScreenCapture.java` 兜底）。
 
 ## 6. 审查门禁与文档查证用法
 
@@ -419,25 +434,26 @@ missing=0 → `bash scripts/code_review.sh` 至 8/8。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **v9.7 Round 2 快照**（2027-01-02，SA-2.15 文档同步时
-> `tools/verify_docs.py` 复算回填，具体值以表内锚点为准）。相对 Round 8 集成值
-> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1 十六子代理落码（Bukkit 深层
-> API 补全、NSME Top-5、ForgeSrgRemapper 链式 remap 等）；Round 1 在途期的门禁 1/3
-> 红项（LITERAL_BODY 2 处 / EMPTY_CTOR 1 处）已由各属主收口。**本快照复算时点
-> （06:03Z）Round 2 并行子代理仍在落码**：复算值相对 05:54Z 基线已漂移（方法总数
-> 30676 → 30767、手写 3583 → 3673、文件 7788 → 7791，两次回填间仍在变动），并出现两个在途红项——
-> `bodies.empty=1`（coverage_checker）与 `findings.UOE=1`（`tools/ast_report.json`：
-> `src/nexus/bukkit/BukkitApiSelfTest.java` 第 852 行 `proxy` 方法）。文档只回填复算值
-> 不改代码，两项均非文档属主文件；verify_docs 对后续漂移会如实报 missing，属预期，
-> 文件引用面不受影响。
-> 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）。
+> **锚点口径**：下表为 **v9.7 Round 3 快照**（2027-01-02 06:50Z，SA-3.13 文档同步时
+> `tools/verify_docs.py --fix` 复算回填，具体值以表内锚点为准）。相对 Round 8 集成值
+> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1/2 子代理落码（Bukkit 深层
+> API 补全、NSME Top-5、ForgeSrgRemapper 链式 remap、真实客户端 PASS 的三重根修与
+> 按钮注入三修等）。**本快照复算时点 Round 3 并行子代理仍在落码**：本代理会话内只读复算与
+> `--fix` 回填的 methods.total 依次为 30817 → 30821 → 30853 → 30869 → 30904（约 3 分钟内
+> +87 方法）、files.scanned 7791 → 7793，均按"以运行时点为准"由 `--fix` 回填（终值以表内
+> 锚点为准，漂移序列见 `progress/round_3_agent_13.md`）；Round 2 快照的两个在途红项
+> （`bodies.empty=1`、`findings.UOE=1`）本次复算已归零，六类空壳全 0、empty=0、
+> 覆盖率 100.000%。文档只回填复算值不改代码；verify_docs 对后续漂移会如实报 missing，
+> 属预期，文件引用面不受影响。
+> 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）；Round 2 快照
+> （06:03Z）30767/1585/25508/3673/7791。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7791 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7793 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30803 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 30952 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
 | 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25507 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3711 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3860 | `tools/coverage_checker.py` |

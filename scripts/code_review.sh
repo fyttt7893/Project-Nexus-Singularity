@@ -359,7 +359,9 @@ PYGATE3
 #         标记，证据归档 progress/round_2_agent_15.md；文件若偏离复核形态，
 #         标记自动失效回归普通 WARN 待人工判定）：
 #     W1. 改写器含 MC 类斜杠整串字面但 R3 不成立（如 TranslationEngine 的
-#         LEGACY_PROVIDED 旧版 API 面清单）——按 E2 放行，提示确认改写目标非 MC 字节；
+#         LEGACY_PROVIDED 旧版 API 面清单 / 配方匹配模式；ForgePatchMemberBridge 的
+#         补丁成员 mojmap owner 匹配键兼 bay 桩 owner）——按 E2 放行，提示确认改写
+#         目标非 MC 字节；
 #     W2. 生成器输出 MC 名类（如 LegacySurface 在 mod 隔离加载器内生成旧版
 #         Material 桩面）——生成 ≠ 改写宿主字节，不判 FAIL，提示复核。
 # 已知边界（残留风险，注释如实声明）：以斜杠整串字面 + 手动 getResource 读宿主
@@ -587,11 +589,14 @@ for base in ('src/nexus', 'src/org'):
                 else:
                     gen_exempt.append(rel)
 
-# ---------- R2-15 WARN 复核归档：四条 WARN 均已按源码逐条复核为豁免形态 ----------
+# ---------- WARN 复核归档：每条 WARN 均已按源码逐条复核为豁免形态 ----------
 # 每条 = (期望 WARN 形态, 复核标记, 复核代理, 复核证据)。输出行注入 "W?-OK" 标记；
 # 文件若偏离复核形态（如生成面变改写器），标记自动失效回归普通 WARN。
 # 证据归档：R2-15 四条见 progress/round_2_agent_15.md 归档表；R9-16 一条见
-# progress/round_9_agent_16.md（[4/8] 复核段）。
+# progress/round_9_agent_16.md（[4/8] 复核段）；R3-15 新增 ForgePatchMemberBridge 一条 +
+# TranslationEngine（SA-2.10 改动后形态）再复核见 progress/round_3_agent_15.md（REVIEW 段）。
+# 同轮复核 NsmeBridgeConsumption（改写对象 = 内核桩字节，零 MC 字面）当前不产生 WARN，
+# 属 E2 直通豁免明细，不预归档（避免对未来新形态 W1 的无人工过目自动 OK）。
 WARN_REVIEWED = {
     'src/nexus/translate/LegacySurface.java': (
         'W2', 'W2-OK 生成面复核', 'R2-15',
@@ -599,11 +604,16 @@ WARN_REVIEWED = {
         '枚举常量），经 NexusClassLoader.defineGenerated 注入 mod 隔离舱'
         '（NexusKernel.java:732），宿主 MC 字节零接触'),
     'src/nexus/translate/TranslationEngine.java': (
-        'W1', 'W1-OK 改写面复核', 'R2-15',
+        'W1', 'W1-OK 改写面复核', 'R2-15+R3-15',
         'ClassReader+LoaderAwareClassWriter 改写对象 = 隔离舱 mod jar 字节'
-        '（NexusClassLoader.java:289 defineClass 前置）；MC 斜杠字面为配方匹配'
-        '模式与 LEGACY_PROVIDED 清单（舱内提供的旧版面，不参与重映射），'
-        '非宿主字节改写目标'),
+        '（rewriteCalls :376-379 / remapNamespace :489-492；调用点 '
+        'NexusClassLoader.defineThroughPipeline :351，舱内 defineClass 前置——宿主 MC '
+        '字节不经此管线，宿主类经 hostFallback/父链原样返回）；MC 斜杠字面为配方匹配'
+        '模式（:140-149）、RL_OWNER/适配器 checkcast（:168/:249/:253/:1009/:1019）与'
+        'LEGACY_PROVIDED 清单（:48，舱内提供的旧版面，不参与重映射），非宿主字节改写'
+        '目标；R3-15 再复核（SA-2.10 改动后）：NamespaceRemapper 的 obf-owner+'
+        'mojmap-name 放行链（:560-830）只改舱内字节内的引用名，obf 名仅见于 javadoc，'
+        '代码零新增 obf/MC 字面'),
     'src/nexus/gui/TitleScreenHook.java': (
         'W2', 'W2-OK 生成面复核', 'R2-15',
         '纯 ClassWriter(0)；生成自有新类 nexus/gui/NexusOnPressImpl$<hash>'
@@ -624,6 +634,16 @@ WARN_REVIEWED = {
         'TranslationEngine 改写面）；ClassReader（trace()）只读自测改写产物做'
         '指令断言不发射字节；MC 斜杠字面 = fixture 构造引用（NEW/INVOKESPECIAL '
         'owner），非宿主 MC 字节改写目标'),
+    # R3-15 复核归档（SA-9.3 R9-3 新增 Forge 补丁成员桥，新形态 W1）：舱内调用点重定向。
+    'src/nexus/translate/nsme/ForgePatchMemberBridge.java': (
+        'W1', 'W1-OK 改写面复核', 'R3-15',
+        'ClassReader(bytes)+ClassWriter(0) 改写对象 = 舱内 define 管线中的 mod 字节'
+        '（调用点 NexusClassLoader.defineThroughPipeline :359-360，紧随 engine.rewrite；'
+        '输入 = 舱内 jar 资源字节 readResourceWithRetry :282/:232，宿主 MC 字节零接触）；'
+        'MC 斜杠字面 = 补丁成员表 mojmapOwner（:87，调用点 owner 匹配键兼 bay 桩 '
+        'owner——重定向目标为 nexus-api.jar 桩的 Object 容忍重载，非宿主 '
+        'ItemPredicate 字节）与 selfTest 匹配样例（:275/:286）；手写 visitMethodInsn'
+        '（:229/:244）只改写 mod 类调用点的 owner/desc，不读不写任何 MC 类字节'),
 }
 
 reviewed = 0
@@ -631,6 +651,7 @@ for rel, msg in warns:
     tag = WARN_REVIEWED.get(rel)
     if rel in FAIL_REVIEWED and msg.startswith('W3 '):
         rev = FAIL_REVIEWED[rel]
+        reviewed += 1  # 已复核豁免（FAIL_REVIEWED 归档）计入复核 OK，待复核计数不失真
         print('  [4/8][EXEMPT-REVIEWED] %s: %s → 【%s：%s】' % (rel, msg, rev[0], rev[2]))
         continue
     if tag and msg.startswith(tag[0] + ' '):
@@ -659,7 +680,7 @@ if fails:
             print('    证据: %s' % w)
     sys.exit(1)
 print('[4/8] PASS — 内联引擎：无手写 ASM 改写 MC/混淆类字节（豁免：生成自有新类 %d 个 / 第三方-mod '
-      '改写器 %d 个；WARN %d 条（%d 条复核 OK 归档（R2-15/R9-16），%d 条待复核））'
+      '改写器 %d 个；WARN %d 条（%d 条复核 OK 归档（R2-15/R9-16/R3-15），%d 条待复核））'
       % (len(gen_exempt), len(remap_exempt), len(warns), reviewed, len(warns) - reviewed))
 sys.exit(0)
 PYGATE4

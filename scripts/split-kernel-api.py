@@ -59,6 +59,11 @@ FORCE_KEEP = (
     # 事件总线持有者（内核直接引用 + 跨 bay 类型同一）
     "net/minecraftforge/common/MinecraftForge",
     "net/neoforged/neoforge/common/NeoForge",
+    # V9.7 Round 3（SA-3.5）：ForgeKernel 批次级 LOAD_REGISTRIES 直接投递 RegisterEvent
+    # + 触达 ForgeRegistries——两者常量池均无 net/minecraft 引用（javap 实证），
+    # 仅为闭包下沉；内核域直接消费面与 ServerAboutToStartEvent 同构，强制留 agent jar
+    "net/minecraftforge/registries/RegisterEvent",
+    "net/minecraftforge/registries/ForgeRegistries",
 )
 
 
