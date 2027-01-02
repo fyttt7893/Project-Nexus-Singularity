@@ -583,6 +583,58 @@ public final class NsmeBridgeConsumption {
         return installed;
     }
 
+    // ================= 消费点 2b：客户端 forge-like 生命周期入口 → 预注入（SA-7.6） =================
+
+    /**
+     * SA-7.6（SA-6.16 R6-16-3(b) 兑现）：客户端 forge-like 生命周期的预注入入口——
+     * {@code EntrypointInvoker.invokeForgeClientLifecycle} 在 {@code ForgeKernel.loadModClient}
+     * 之前调用。缺口根因：SA-5.3 的 {@link #predefineInto} 只挂在服务端
+     * {@code NexusKernel.buildLoader}（批次建舱 define 时），ClientHarness 单舱 JVM 从不
+     * 经过 buildLoader → 种子面全冷，FarmersDelight-1.21.1 客户端 defineList /
+     * registerComponentType NSME 每轮冷启动必现。
+     *
+     * <p>语义与服务端消费点 2 对齐：① 跨 JVM 学习面恢复——{@code -Dnexus.home} 在位且本
+     * JVM 尚未 arm 时经 {@link #init} 幂等恢复 {@code data/nsme_decisions.json}（服务端
+     * boot 同调；属性缺席 / 文件缺席 = 零决策静默，仅种子面）；② {@link #predefineInto}
+     * （已学习缺员 ∪ 本舱 mod 字节需求命中的实证种子；需求门控 / 真类优先 / 巢集群语义
+     * 完全同服务端）。调用方必须保证先于任何舱内类解析（父链副本一旦入舱字典，影子
+     * 静默失效——见 predefineInto 注释）。</p>
+     *
+     * <p>全量容错：任何失败只 warn，绝不阻断客户端生命周期（服务端 buildLoader 同口径）。
+     * 返回实际预定义影子数（bay 为 null / 入口级失败 = 0）。</p>
+     */
+    public static int predefineIntoClientLifecycle(TranslationEngine.IsolatedLoaderApi bay,
+            String fileName) {
+        if (bay == null) {
+            return 0;
+        }
+        String modLabel = fileName == null ? String.valueOf(bay.asClassLoader().getName()) : fileName;
+        // ① 学习面恢复（幂等；-Dnexus.home 缺席 = 会话内模式，仅种子面）
+        try {
+            if (decisionsFile == null) {
+                String home = System.getProperty("nexus.home");
+                if (home != null && !home.isBlank()) {
+                    init(Path.of(home));
+                }
+            }
+        } catch (Throwable restoreFailure) {
+            NexusLogger.warn("NsmeBridgeConsumption: client learning-surface restore skipped for "
+                    + modLabel + ": " + restoreFailure.getClass().getSimpleName());
+        }
+        // ② 影子预定义（同服务端消费点 2：已学习缺员 ∪ 需求命中种子）
+        int installed = 0;
+        try {
+            installed = predefineInto(bay);
+        } catch (Throwable predefineFailure) {
+            NexusLogger.warn("NSME bridge client predefine skipped for " + modLabel + ": "
+                    + predefineFailure.getClass().getSimpleName());
+        }
+        NexusLogger.result("NSME-BRIDGE-CLIENT-PREDEFINE: file=" + modLabel
+                + " installed=" + installed + " learned=" + LEARNED_GAPS
+                + " bay=" + bay.asClassLoader().getName());
+        return installed;
+    }
+
     /**
      * R5-3（SA-5.3 重派）：本舱 mod 字节码需求命中的种子缺员集合。扫描舱的首个 URL
      * （mod jar；URLClassLoader 形态——NexusClassLoader 建舱序 jar 首位）全部 .class 条目的

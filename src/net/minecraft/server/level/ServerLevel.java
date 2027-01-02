@@ -5,7 +5,7 @@ package net.minecraft.server.level;
 
 import nexus.runtime.BehaviorProbe;
 
-public class ServerLevel extends net.minecraft.world.level.Level implements net.minecraft.world.level.BlockGetter, net.minecraft.world.level.LevelAccessor, net.minecraft.world.level.CollisionGetter, net.minecraft.world.level.ServerLevelAccessor {
+public class ServerLevel extends net.minecraft.world.level.Level implements net.minecraft.world.level.WorldGenLevel, net.minecraft.world.level.BlockGetter, net.minecraft.world.level.LevelAccessor, net.minecraft.world.level.CollisionGetter, net.minecraft.world.level.ServerLevelAccessor {
     private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
 
     public static net.minecraft.util.valueproviders.IntProvider RAIN_DELAY = null;

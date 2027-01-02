@@ -514,7 +514,8 @@ public final class EntrypointInvoker {
 
     /**
      * SA-4.8：forge-like 客户端环境完整客户端生命周期（真实 FML 客户端阶段序）：
-     * construct（注入式构造器逐尝试）-> static subscribe -> FMLCommonSetupEvent ->
+     * NSME 种子预注入（SA-7.6，先于任何舱内类解析）-> construct（注入式构造器逐尝试）->
+     * static subscribe -> FMLCommonSetupEvent ->
      * FMLClientSetupEvent（两代 MOD 总线）-> 批次级 LOAD_REGISTRIES / LOAD_COMPLETE。
      *
      * <p>判定口径：代表 @Mod 实例构造成功即 NEXUS_LOADED（与服务端 forge 批次收尾
@@ -528,6 +529,25 @@ public final class EntrypointInvoker {
      */
     private static ProbeResult invokeForgeClientLifecycle(ModArtifact artifact, List<String> entries,
             nexus.load.NexusClassLoader bay, List<String> notes) {
+        // SA-7.6（SA-6.16 R6-16-3(b)）：客户端 forge-like 生命周期入口的 NSME 种子预注入。
+        // SA-5.3 的 predefineInto 只挂服务端 ForgeKernel 批次（NexusKernel.buildLoader 建舱
+        // define 时），ClientHarness 单舱路径不经 buildLoader → 种子面全冷，FD-1.21.1 客户端
+        // defineList / registerComponentType NSME 每轮冷启动必现。此处与服务端同语义：按本舱
+        // mod 字节需求门控注入实证种子影子（+ -Dnexus.home 学习面恢复），且必须先于
+        // loadModClient 的任何舱内类解析（父链副本入舱字典后影子静默失效）。全量容错：
+        // 预注入失败只记 note，不阻断生命周期（判定口径不变）。
+        int nsmePredefined = 0;
+        try {
+            nsmePredefined = nexus.translate.nsme.NsmeBridgeConsumption
+                    .predefineIntoClientLifecycle(bay, artifact.file.getFileName().toString());
+        } catch (Throwable nsmeBridgeFailure) {
+            nexus.core.NexusLogger.warn("NSME bridge client predefine skipped for "
+                    + artifact.file.getFileName() + ": "
+                    + nsmeBridgeFailure.getClass().getSimpleName());
+        }
+        if (nsmePredefined > 0) {
+            notes.add("nsme-bridge client predefine=" + nsmePredefined + " shadow(s)");
+        }
         nexus.forge.ForgeKernel.ModLoadResult r;
         try {
             r = nexus.forge.ForgeKernel.get().loadModClient(artifact, bay, entries);

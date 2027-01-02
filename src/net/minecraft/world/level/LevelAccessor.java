@@ -13,11 +13,18 @@
 //   conflict that a direct `Level implements EntityGetter` would cause (this interface's own getPlayerByUUID default
 //   overrides EntityGetter's). LevelReader kept explicitly listed for backward compatibility of the edge list. Members
 //   untouched.
+// SA-7.16 (Round 7) EDGE WIRING (SA-6.9 REQUESTS #2 follow-up): + extends net.minecraft.world.level.LevelTimeAccess
+//   (new all-default interface: dayTime / getMoonBrightness / getTimeOfDay / getMoonPhase, see LevelTimeAccess.java).
+//   The extends list now matches real `dcx extends dci,ddd` 1:1 (plus the pre-existing explicit BlockGetter /
+//   BlockAndTintGetter / LevelReader tokens kept for compatibility). LevelTimeAccess extends LevelReader, which
+//   LevelAccessor already inherits -> diamond only, no new unrelated-defaults: its 4 members are declared nowhere else
+//   in the interface tree (Level.getTimeOfDay(float) and ServerLevel.getMoonBrightness() are class methods that simply
+//   override the new defaults). Level / ServerLevel become assignable to LevelTimeAccess. Members untouched.
 package net.minecraft.world.level;
 
 import nexus.runtime.BehaviorProbe;
 
-public interface LevelAccessor extends net.minecraft.world.level.BlockGetter, net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.LevelReader, net.minecraft.world.level.CommonLevelAccessor {
+public interface LevelAccessor extends net.minecraft.world.level.BlockGetter, net.minecraft.world.level.BlockAndTintGetter, net.minecraft.world.level.LevelReader, net.minecraft.world.level.CommonLevelAccessor, net.minecraft.world.level.LevelTimeAccess {
 
     default void addParticle(net.minecraft.core.particles.ParticleOptions p0, double p1, double p2, double p3, double p4, double p5, double p6) {
         BehaviorProbe.record("net.minecraft.world.level.LevelAccessor.addParticle", "addParticle(net.minecraft.core.particles.ParticleOptions,double,double,double,double,double,double)");

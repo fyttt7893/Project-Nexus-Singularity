@@ -30,7 +30,7 @@ F2 冲突询问与持久化、F3 内置 UI 菜单与 GUI、F4 Mixin 冲突不崩
 | `nexus.compat` | F11 共享头部工具：`ClassFileVersion`（转译器 canonical 实现在 `nexus.load`，R1-12 接线 `NexusClassLoader`） |
 | `nexus.conflict` | F2 冲突询问与持久化：`ConflictResolver`（config/nexus-conflicts.json、mixin 禁用决策） |
 | `nexus.core` | 内核编排（`NexusKernel`）/ 生态枚举（`Ecosystem`，含 7 历史加载器）/ 版本检测（`VersionDetector` 8 级回退）/ `NexusLogger` / `ModArtifact` / `Sentinel` / `CompatVerdict` |
-| `nexus.forge` | Forge 内核：`ForgeKernel`（@Mod 构造注入 + 注册管线）/ `ForgeEventBus` |
+| `nexus.forge` | Forge 内核：`ForgeKernel`（@Mod 构造注入 + 注册管线 + 批次级生命周期阶段派发——v9.7 Round 6 `fireRegisterCommandsStage` 舱存活期幂等派发 RegisterCommandsEvent / `awaitLifecycle` 主动驱动，SA-6.7）/ `ForgeEventBus` |
 | `nexus.gui` | F3 图形界面（9 类，纯 AWT 无头渲染）：`GuiRenderer` / `AwtGuiRenderer` / `Widget` / `Button` / `CheckboxWidget` / `TabBar` / `ScrollList` / `Screen` / `GuiNexusConfig`（四标签页：Mod List / Resource Porting / Diagnostics / Mixin Conflicts） |
 | `nexus.hooks` | 宿主织入钩子（`NexusHooks`，DedicatedServer 织入点） |
 | `nexus.load` | 隔离舱类加载核心：`NexusClassLoader`（child-first + ExitGuard→Mixin→翻译管线 + F6 drop-in 沙箱守卫）/ `EntrypointInvoker`（Quilt ModContainer 垫片）/ `ExitGuardTransformer` / `LoaderAwareClassWriter`（纯字节级帧计算）/ `FabricModRegistry`（ModContainer 注入）/ `SideDetector` / `ClientHarness` / `FinalSuperclassBreaker` / `CastShim` / `JavaVersionTranspiler`（F11 canonical，R1-12）/ `JarJarExtractor`（R1-8）/ `DropInSandbox`（R1-9）/ `EcosystemDetector`（R1-11） |
@@ -41,7 +41,7 @@ F2 冲突询问与持久化、F3 内置 UI 菜单与 GUI、F4 Mixin 冲突不崩
 | `nexus.runtime` | 行为探针运行时：`BehaviorProbe`（record/tail/recordedCount/typedDefault——行为化 API 面的留痕记账，parent-first 单探针） |
 | `nexus.scan` | 元数据识别：`ModScanner`（readFabric/readForge/readBukkit/readHistoricalLoaders + cursed/legacy 细分）/ `MiniToml` / `MiniYaml` / `JarIntrospector` / `DropInDetector` |
 | `nexus.selftest` | 自测体系（见 §5）：`SelfTest` / `SelfTestRunner` / `EngineSelfTest` / `V4SelfTest` / `V8SelfTest` / `V9SelfTest` |
-| `nexus.translate` | 跨版本翻译引擎：`TranslationEngine`（调用点拦截 + 适配器生成）/ `ForgeSrgRemapper`（SRG 三段链）/ `ProguardMappings` / `TinyRemapperIntegration`（intermediary→official）/ `ContentInjector`（F1 donor 内容库）/ `LegacyApiBridge` + `LegacySurface`（旧版语义面）/ `HostBridge` |
+| `nexus.translate` | 跨版本翻译引擎：`TranslationEngine`（调用点拦截 + 适配器生成；管线 [A] 调用点改写 / [B] 命名空间重映射 / [C] `InterfaceKindFilter` 接口形态守卫（Round 5 SA-5.6）/ [D] `ValueConversionBridge` 接口→record 值转换桥（Round 6 SA-6.1，运行期生成 `nexus.bridge.ArmorMaterialBridge`）；[A] 内 `visitFieldInsn` 字段 desc 改写面咨询 `hostFieldDescOverride`（Round 6 SA-6.5））/ `ForgeSrgRemapper`（SRG 三段链）/ `ProguardMappings` / `TinyRemapperIntegration`（intermediary→official）/ `ContentInjector`（F1 donor 内容库）/ `LegacyApiBridge` + `LegacySurface`（旧版语义面）/ `HostBridge`；`nsme` 子包 `NsmeBridgeConsumption`（种子门控 / 影子预注入）/ `NsmeTopPatternResolver`（Top-5 解析梯 + 字段 desc 咨询面） |
 | `nexus.ui` | F3 菜单命令面：`NexusMenu`（`/nexus` 命令注册进宿主 Brigadier + 控制台交互 + gui 无头渲染入口） |
 | `nexus.weaver` | 宿主织入（`HostWeaver`） |
 
@@ -127,7 +127,7 @@ ModArtifact——其 Builder 字段初始化引用 `nexus/core/Ecosystem`，boot
 命中 bootstrap 副本 NCDFE → premain 兜底吞异常 → kernel 扫描链整链未执行（混沌 R01/R02 73 槽
 HARNESS-WIPEOUT 全灭，R6-13 归因）；Round 6 集成裁定**剔除 ModArtifact**（改由内核加载器自副本解析，
 SideDetector 引用仅 filterForEnv 懒路径永不触发）——v1（加 Ecosystem）vs v2（剔除）方案对比与 v2 闭包
-完备性勘验由 SA-7.13（R7-13）专门归档，本段不重复；防再犯白名单闭包门禁（Round 7 R7-1 在途）固化后
+完备性勘验由 v9.6 Round 7 的 SA-7.13（R7-13）专门归档，本段不重复；防再犯白名单闭包门禁（v9.6 Round 7 R7-1 在途）固化后
 接入 `scripts/code_review.sh` 附加门禁；（3）
 **setVerifierLoader 门控**（仅 isVerifier 可设，R5-14 修正）；（4）**presence 语义门**（obf 宿主 server-obf 分片等价捕获）。
 诊断面 `HostBridge.captureDiagnostics()` 六层自检（L1 hooks 加载器/L2 静态捕获/L3 分片/L4 DS target/L5 侧别/L6 apn 可见性，/nexus diag）。实测 1.21.1 bundler 服务端捕获 + `Done`，acceptance 12/12（Round 6 集成复验仍 12/12）。
@@ -146,7 +146,7 @@ SIDE-DETECTION-CONFIRMED 正常输出。**残留缺口（R7-13 CRITICAL）**：t
 注入的 `nexus/gui/TitleScreenHook.onInit` 不在白名单——真实 bundler 客户端
 TitleScreen 解析 NCDFE（混沌桩客户端不可见，v1 同有，非 v2 回归），修法=JDK-only
 trampoline（勿直接加白名单——其 ASM/TitleScreenMappings 引用会静默降级）。
-详细矩阵：progress/round_7_agent_13.md。
+详细矩阵：progress/archive_v96/round_7_agent_13.md（v9.6 轮次进度档已归档至 `archive_v96/`；v9.7 Round 7 的同名编号 SA-7.13 为文档同步代理，见 `CHANGELOG.md` v9.7「Round 6 完成」段）。
 
 **TitleScreen bootstrap trampoline（v9.6 Round 7 已集成，commit cbb80828；上节残留缺口落地）**：
 title mixin init 尾部改调 `NexusHooks.onTitleScreenInit`（白名单 v2 闭包内、JDK-only——
@@ -343,6 +343,22 @@ GriefPrevention / Dynmap（CLIENT_ONLY，服务端 FAILED_DIAGNOSED）。`BASE-V
 `summary.json` 其余四宿主行仍沿用 04:55Z 旧值（1.20.4 行与树内 `results/real_gui_1204/` PASS 不一致，
 R4-3 开放）；混沌 16 轮的新 dist 复跑尚未执行。
 
+**v9.7 Round 6 集成后状态（commit `262963f`，2027-01-02 10:15Z；`dist/nexus-loader.jar` / `dist/nexus-loader-fat.jar` /
+`dist/lib/nexus-api.jar` 10:12Z 重建；SA-7.13 Round 7 入档）如实记录**：**双端与混沌均未以该 dist 复测**——
+`results/dual_end/summary.json` generatedAt 仍为 09:32:45Z（上段 Round 5 集成后 dist 的 7/14 结果），
+`results/master_v8.log` 仍为 08:24Z（旧 dist 混沌 16 轮）。Round 6 的 16 项修复（逐条见
+`CHANGELOG.md` v9.7「Round 6 完成」段，槽位→修法→残余索引见 `docs/round6_rootfix_map.md`）
+全部为"规定命令编译 + 纯 JVM 冒烟"级闭环，其中直接针对上段 09:32Z 失败队列的服务端根修四项：
+Botania `BotaniaAPI.<clinit>` 形态槽 VerifyError（SA-6.1 值转换桥）、IE `IModFileInfo.versionString()` NSME
+（SA-6.2）、GriefPrevention `FileConfiguration.isBoolean` NSME（SA-6.3）、Dynmap `dfy.q` NSFE 翻译期 desc 改写
+（SA-6.5）；EssentialsX 服务端 onEnable NPE 的真因是 `getBukkitVersion()` 违反 `<mc>-R<rev>[-SNAPSHOT]`
+契约（SA-6.4，第 3 层 `ChatColor.MAGIC` Round 6 入档时点开放——Round 7 并行落码已在工作树补入，未集成）。验收/归档链同轮变更：`scripts/verify_round.py` 新增
+kernel-dispatch 旁证（`[EVIDENCE:dispatch]`，显式否定文案否决，SA-6.14）、`scripts/rcon_client.py` 末行
+`RCON-SUMMARY sent=N received=M` + 会话不完整退出码 1（SA-6.12）、`scripts/master_test_runner_v8.sh` 早停路径
+同样归档 `plugins/` + `plugins_manifest.txt`（SA-6.13）——这些变更的效果同样要等下一次双端 / 混沌跑才能读出。
+复测观察点：`[FORGE] stage=REGISTER_COMMANDS mod=<id> handlers=N`（SA-6.7，N 预期 >0）、`[VALUE_CONVERSION]`
+与 `[TRANSLATE] FIELD … desc-rewrite` 行、`[BUKKIT]` 诊断尾段 `plugin log tail:`（SA-6.4 被吞主因回捞）。
+
 **验收面语义边界（R7-15 标注，R6-13 R01/R02 全灭实证）**：F3-GUI / F8 / RCON
 门通过只证明宿主进程本体健康（Done / 握手 / RCON 会话），**不证明 kernel 扫描链健康**（premain →
 NexusKernel.boot → mods 扫描 → nexus-probes → nexus-report.json 路径不在现行验收覆盖内，曾与混沌
@@ -437,6 +453,16 @@ RCON 未探针 / 负结果 9 / (b) 有监听无真实触发 20 / (c) 无可观�
 SA-5.10（plugins/ 归档 + `-p` 锚点）对 (a)/(c) 类证据的提升要在下一次混沌跑中才能读出；SA-5.9 的
 `HOST_PROBE_INCOMPLETE` / `probeIncompleteHosts` 已在 09:32Z 真实跑中记账（`incomplete=false`，absent 0/14）。
 
+**Round 6 完成（SA-7.13 入档；索引 `docs/round6_rootfix_map.md`）**：Round 6 已完成 16/16（SA-6.1..SA-6.16，累计 96 子代理；
+集成 commit `262963f`，逐条见 `CHANGELOG.md` v9.7「Round 6 完成」段）。主线 = 对 09:32Z dual_end 1.21.1
+失败队列 7 槽（Botania / FarmersDelight / IE / Jade / EssentialsX / GriefPrevention / Dynmap）做**源码级根修**，
+外加命令注册时机（SA-6.7 RegisterCommandsEvent 舱存活期派发——SA-5.12 b-1 类 9 槽的时序根因）、RCON
+证据链（SA-6.8 adventure Component→RCON 桥 + 异步输出收集 / SA-6.12 rcon_client 加固 / SA-6.14 verify_round
+dispatch 旁证）、MC 桩边接线（SA-6.9）、Forge FML 家族（SA-6.10）、渲染事件桩（SA-6.11）、早停归档（SA-6.13）、
+Jade 残余十项诊断清单（SA-6.15，零源码改动）。**验证边界**：全部为纯 JVM 冒烟级（各 15–71 断言），双端 /
+混沌均未以 10:12Z 重建的 dist 复测（§5.4 Round 6 段）；`results/real_gui_1204/` 与 `results/real_gui/` 的
+GUI 证据不受本轮影响（真实客户端 GUI 证明链未被 Round 6 改动）。
+
 ## 6. 审查门禁与文档查证用法
 
 ### 6.1 八道门禁（红线 8）：`bash scripts/code_review.sh`
@@ -502,29 +528,37 @@ missing=0 → `bash scripts/code_review.sh` 至 8/8。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **v9.7 Round 6 快照**（2027-01-02 09:48Z，SA-6.16 文档同步时
-> `tools/verify_docs.py --fix` 复算回填——入档前只读基线 `checked=342 references, missing=6`（全部为 Round 5 集成后
-> 的指标漂移：methods.total 31328→31335 / recorded 25674→25681 / files 7824→7825），`--fix` 后 `updated 13 metrics`，
-> 终值以表内锚点为准）。**Round 5 快照历史**（SA-5.16，09:00–09:03Z）：09:00Z `updated 13 metrics, missing=0`（Round 4
-> 集成后首次复算：31152→31221 / 3966→3988），09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（31221→31229→31306 /
-> 3988→3990→4060），Round 5 集成时表内值为 31328/1585/25674/4069/100.000/0/7824。相对 Round 4 快照（07:58Z：
-> 31152/1585/25601/3966/100.000/0/7823）的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）与
-> Round 6 并行子代理落码。**红项状态如实**：Round 4 在途红项与 Round 5 在途红项（`OpConsoleSender` 3 处 LITERAL_BODY /
-> empty=3 / 99.990%）均已在各自集成后归零（09:40Z 只读复算 empty=0 / 100.000% / 六类全 0）；**但 Round 6 并行落码
-> 在途又带来 1 处新的在途红项**——`bodies.empty=1`、`EMPTY_BODY=1`、覆盖率 99.997%（`src/nexus/bukkit/BukkitKernel.java`
-> `SwallowedCauseCapture.flush`，`tools/ast_report.json` 实查；其余五类为 0）——属并行落码中间态（本代理只改文档），
-> 文档只回填复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项在落码收尾前会 FAIL，需文件属主在 Round 6 收尾时归零；
-> verify_docs 对后续漂移会如实报 missing，属预期。
+> **锚点口径**：下表为 **v9.7 Round 7 快照**（2027-01-02，SA-7.13 文档同步 Round 7 时 `tools/verify_docs.py --fix`
+> 复算回填，具体值以表内锚点为准）。入档前只读基线 `checked=355 references, missing=0`（Round 6 集成 commit `262963f`
+> 后主代理 10:07Z 已回填一次：31495/1585/25716/4194/100.000/0/7824，六类全 0）；本代理 `--fix` 两次终跑均 missing=0：
+> 首次 `updated 10 metrics, missing=0`，末次 `updated 13 metrics, missing=0`（Round 7 并行落码漂移：methods 31495→31502→31659 /
+> recorded 25716→25721→25787 / handwritten 4194→4197→4287 / files 7824→7826→7822）。**Round 7 在途红项如实**：末次回填时
+> `bodies.empty=1` / `LITERAL_BODY=1` / 覆盖率 99.997%（`src/net/minecraft/core/MappedRegistry.java` `wrapAsHolder`，`tools/ast_report.json`
+> 10:27Z 实查；其余五类为 0）——属并行落码中间态，文档只回填不改代码，需文件属主在 Round 7 收尾时归零；详见
+> `progress/round_7_agent_13.md` VERIFY 段。
+> **Round 6 快照历史**（SA-6.16，09:48Z）：入档前只读基线 `checked=342 references,
+> missing=6`（Round 5 集成后漂移 31328→31335 / 25674→25681 / 7824→7825），`--fix` 后 `updated 13 metrics`，终值
+> 31495/1585/25716/4194 随后由集成回填定稿。**Round 5 快照历史**（SA-5.16，09:00–09:03Z）：09:00Z `updated 13 metrics,
+> missing=0`（Round 4 集成后首次复算：31152→31221 / 3966→3988），09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`
+> （31221→31229→31306 / 3988→3990→4060），Round 5 集成时表内值为 31328/1585/25674/4069/100.000/0/7824。相对 Round 4
+> 快照（07:58Z：31152/1585/25601/3966/100.000/0/7823）的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit
+> `4619aa7`）、Round 6 集成（commit `262963f`，+6361/−385 行）与各轮并行子代理落码。**红项状态如实**：Round 4 在途红项、
+> Round 5 在途红项（`OpConsoleSender` 3 处 LITERAL_BODY / empty=3 / 99.990%）与 Round 6 在途红项（`src/nexus/bukkit/BukkitKernel.java`
+> `SwallowedCauseCapture.flush` EMPTY_BODY 1 / 99.997%，SA-6.16 快照）**均已在各自集成后归零**——Round 6 该项由集成补
+> `BehaviorProbe.record` 留痕（本段入档时点 `tools/ast_report.json` 10:18Z：7824 文件 / 31495 成员 / 六类全 0，覆盖率
+> 100.000%）；**Round 7 并行落码在途又带来 1 处新的在途红项**（`MappedRegistry.wrapAsHolder` LITERAL_BODY，见上），需文件属主在
+> Round 7 收尾时归零；verify_docs 对后续漂移会如实报 missing，文档只回填不改代码。
 > 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）；Round 2 快照
 > （06:03Z）30767/1585/25508/3673/7791；Round 3 快照（06:50Z）30904/1585/25507/3812/7793；
-> Round 4 快照（07:58Z）31152/1585/25601/3966/7823；Round 5 集成值（09:20Z）31328/1585/25674/4069/7824。
+> Round 4 快照（07:58Z）31152/1585/25601/3966/7823；Round 5 集成值（09:20Z）31328/1585/25674/4069/7824；
+> Round 6 集成值（10:07Z 回填）31495/1585/25716/4194/7824。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
 | AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7824 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 31495 | `tools/coverage_checker.py` |
-| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25716 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4194 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31757 | `tools/coverage_checker.py` |
+| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1583 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25776 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4398 | `tools/coverage_checker.py` |

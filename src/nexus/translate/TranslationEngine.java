@@ -31,7 +31,9 @@ import nexus.core.NexusLogger;
  *       适配器方法调用（参数/返回值对象图翻译 + 动态代理）；
  *   [B] NamespaceRemapper：把存活的 net.minecraft.* 引用从 mod 目标命名空间
  *       重映射到宿主运行时命名空间（legacy-mojmap -> 宿主 obf；映射数据全部
- *       来自官方 ProGuard 文件，SHA1 校验）。
+ *       来自官方 ProGuard 文件，SHA1 校验）。SA-7.7 起 mojmap 表 miss 的名字再走
+ *       Spigot 类名链（Bukkit 插件按 Spigot 映射编译：RegistryBlockID/BlockPosition/
+ *       BiomeBase… -> mojmap -> 宿主 obf；表 data/mappings/spigot_class_names.properties）。
  *   [C] InterfaceKindFilter（SA-5.6）：[A] 链最上游的类头守卫——implements 表中
  *       重映射目标在宿主解析为 class/record 的接口（跨版 interface→record 形态变化，
  *       如 1.20.1 ArmorMaterial -> 1.21.1 final record csg）剔除并记
@@ -41,7 +43,11 @@ import nexus.core.NexusLogger;
  *       实参）时，栈顶改写为 `INVOKESTATIC nexus/bridge/<X>Bridge.toRecord(Object)`
  *       + `CHECKCAST <宿主 record>`：桥按 per-type 配方反射读取 mod 实例的访问器
  *       （SRG/mojmap 名）构造真实宿主 record（规范构造器），见下方 [D] 节。
- *
+ *       SA-7.9 Holder 包装桥：宿主目标方法在配方位的真实形参是 Holder<record>（1.21.1
+ *       ArmorItem.<init>(Holder<ArmorMaterial>,Type,Properties)）时，record 再经
+ *       `<X>Bridge.toHolder(Object)` 包成 Holder（注册表 wrapAsHolder → Holder.direct）
+ *       + `CHECKCAST <Holder>`，并把该调用的描述符改写为宿主真实描述符（只读宿主类字节判定）。
+ * *
  * 引擎配方当前覆盖（数据源：1.16.5 与宿主版本官方映射对比）：
  *   - getMaterial()Lnet/minecraft/world/level/material/Material;
  *     1.16.5 真实存在于 BlockBehaviour$BlockStateBase（obf ceg$a.c）与
@@ -84,6 +90,11 @@ public final class TranslationEngine {
             ClassLoader hostLoader) {
         if (instance != null) {
             return instance;
+        }
+        // SA-7.7：Spigot 类名表与宿主映射文件同目录（data/mappings/spigot_class_names.properties），
+        // 先记位置再 boot（懒加载面按此定位；-Dnexus.spigotClassNames 显式路径优先）。
+        if (mappingsFile != null) {
+            spigotClassNamesBeside = mappingsFile.toAbsolutePath().resolveSibling(SPIGOT_CLASS_NAMES_FILE);
         }
         try {
             ProguardMappings mappings = ProguardMappings.loadCached(mappingsFile);
@@ -398,6 +409,7 @@ public final class TranslationEngine {
                     ? scanMaxLocals(bytes) : Collections.<String, Integer>emptyMap();
             final int[] valueBridged = {0};
             final int[] valueStatic = {0};
+            final int[] valueHolderWrapped = {0};
             final List<String> valueSkipped = new ArrayList<>();
             ClassVisitor callRewriter = new ClassVisitor(Opcodes.ASM9, writer) {
                 @Override
@@ -528,7 +540,8 @@ public final class TranslationEngine {
             // 接口形态宿主零武装零改写）。仅 valueBridgeActive 时插入 visitor。
             ClassVisitor valueBridge = valueBridgeActive
                     ? new ValueConversionBridge(callRewriter, className, session, touched,
-                            armedRecipes, maxLocals, valueBridged, valueStatic, valueSkipped)
+                            armedRecipes, maxLocals, valueBridged, valueStatic, valueSkipped,
+                            valueHolderWrapped)
                     : callRewriter;
             reader.accept(new InterfaceKindFilter(valueBridge, className, session, touched,
                     kindDropped), 0);
@@ -540,6 +553,8 @@ public final class TranslationEngine {
                 NexusLogger.info("[VALUE_CONVERSION] " + className + ": " + valueBridged[0]
                         + " host-record sink(s) rewritten to bridge toRecord(Object)"
                         + "; " + valueStatic[0] + " sink(s) statically already host-typed (no rewrite)"
+                        + (valueHolderWrapped[0] > 0 ? "; " + valueHolderWrapped[0]
+                                + " Holder<record>-form host sink(s) wrapped (toHolder + call desc rewritten)" : "")
                         + (valueSkipped.isEmpty() ? "" : "; kept original: " + valueSkipped));
             }
             if (touched[0]) {
@@ -549,7 +564,9 @@ public final class TranslationEngine {
                                 + " host-non-interface target(s) dropped from implements table"
                                 : " legacy calls intercepted")
                         + (valueBridged[0] > 0 ? "; value-conversion: " + valueBridged[0]
-                                + " host-record sink(s) bridged" : "") + " -> "
+                                + " host-record sink(s) bridged" : "")
+                        + (valueHolderWrapped[0] > 0 ? "; holder-wrap: " + valueHolderWrapped[0]
+                                + " Holder<record> sink(s)" : "") + " -> "
                         + bytes.length + "B -> " + out.length + "B");
                 return out;
             }
@@ -874,6 +891,22 @@ public final class TranslationEngine {
      * 否则构造；失败 → ERROR（每 mod 类一次）+ 返回 null（槽为 null，使用点真实 NPE 可诊断；
      * 装载不阻断——与 SA-5.6 EVALUATION(c) "零值 record" 不同：失败不伪造零值语义）。
      * 红线：只改 mod 字节；宿主类只读字节头 / 反射调用公有构造器与访问器，不做任何 ASM 改写。
+     *
+     * <p>SA-7.9 Holder 包装桥（SA-6.1 REQUESTS #2 承接）：值转换后的 record 送入的宿主槽若
+     * 实际是 {@code Holder<record>} 形态（1.21.1 {@code ArmorItem.<init>(Holder<ArmorMaterial>,
+     * ArmorItem$Type, Item$Properties)}；mod 侧 1.20.1 为 {@code (ArmorMaterial, Type, Properties)}），
+     * 仅转换 record 仍在<b>执行期</b> NSME（{@code csf.<init>(Lcsg;...)} 在宿主不存在）。判定
+     * （{@link #hostHolderFormDesc}，静态、只读宿主类字节、按 owner.name.desc 缓存）：宿主类中
+     * 同名同参个数方法——非配方位与 mod 实参映射到宿主后的类型逐位一致、配方位为
+     * {@code L<Holder 宿主名>;} 的唯一候选 = Holder 形态（宿主存在与 mod 描述符完全一致的方法
+     * → 无需包装；零命中 / 多义 → 保持原指令，真实 NSME 可诊断）。命中时栈顶在 toRecord +
+     * checkcast record 之后追加 {@code INVOKESTATIC <X>Bridge.toHolder(Object)} + {@code CHECKCAST <Holder>}，
+     * 并把该调用指令的描述符改写为宿主真实描述符（已是宿主 record 的静态栈顶——如
+     * {@code getstatic DUMMY_ARMOR_MATERIAL} 再流入 ArmorItem.<init>——同样需包装，不计入"静态已是
+     * 宿主类型"跳过）。运行期（{@link #recordHolder}）：已是 Holder → 原样；否则 record →
+     * {@code BuiltInRegistries.<registryField>.wrapAsHolder(record)}（vanilla 语义：已注册 → intrusive
+     * Reference，否则 Holder.direct）→ 不可用时 {@code Holder.direct} 回退。mod→mod 调用（owner 为
+     * mod 类，宿主无此类字节）永远不命中：mod 侧槽仍为 record 本体。红线同上：不碰 net/minecraft 字节。
      */
     static final String VC_DEFENSE_MAP = "defense-map";
     static final String VC_INT = "int";
@@ -884,6 +917,14 @@ public final class TranslationEngine {
 
     static final String ARMOR_MATERIAL_MOJMAP = "net/minecraft/world/item/ArmorMaterial";
     static final String ARMOR_MATERIAL_BRIDGE = "nexus/bridge/ArmorMaterialBridge";
+    /** SA-7.9：Holder / Registry / BuiltInRegistries 的 mojmap internal（映射链解析面，斜杠形态）。 */
+    static final String HOLDER_MOJMAP = "net/minecraft/core/Holder";
+    static final String REGISTRY_MOJMAP = "net/minecraft/core/Registry";
+    static final String BUILT_IN_REGISTRIES_MOJMAP = "net/minecraft/core/registries/BuiltInRegistries";
+    /** 同上的点号 FQCN 形态（HostBridge.mcClass / mcMethod / ProguardMappings.memberKey 的 owner 键形态）。 */
+    static final String HOLDER_FQCN = HOLDER_MOJMAP.replace('/', '.');
+    static final String REGISTRY_FQCN = REGISTRY_MOJMAP.replace('/', '.');
+    static final String BUILT_IN_REGISTRIES_FQCN = BUILT_IN_REGISTRIES_MOJMAP.replace('/', '.');
 
     /** 宿主 record 的一个组件 ← mod 实现实例的一个访问器（SRG / mojmap / 宿主 obf 名三形态）。 */
     static final class RecordComponentRecipe {
@@ -912,20 +953,23 @@ public final class TranslationEngine {
         final String id;
         final String legacyInterface;
         final String bridgeInternal;
+        /** SA-7.9：该值在 BuiltInRegistries 中的注册表字段 mojmap 名（Holder 包装的 wrapAsHolder 面；null = 仅 Holder.direct）。 */
+        final String registryField;
         final List<RecordComponentRecipe> components;
 
         RecordRecipe(String id, String legacyInterface, String bridgeInternal,
-                List<RecordComponentRecipe> components) {
+                String registryField, List<RecordComponentRecipe> components) {
             this.id = id;
             this.legacyInterface = legacyInterface;
             this.bridgeInternal = bridgeInternal;
+            this.registryField = registryField;
             this.components = components;
         }
     }
 
     static RecordRecipe armorMaterialRecipe() {
         return new RecordRecipe("ArmorMaterial", ARMOR_MATERIAL_MOJMAP, ARMOR_MATERIAL_BRIDGE,
-                Arrays.asList(
+                "ARMOR_MATERIAL", Arrays.asList(
                         new RecordComponentRecipe("defense", "Ljava/util/Map;", VC_DEFENSE_MAP,
                                 "m_7366_", "getDefenseForType", "getDefense"),
                         new RecordComponentRecipe("enchantmentValue", "I", VC_INT,
@@ -996,7 +1040,11 @@ public final class TranslationEngine {
             return c;
         }
 
-        /** 舱内桥类字节：public static Object toRecord(Object) → TranslationEngine.recordValue(id, o)。 */
+        /**
+         * 舱内桥类字节：{@code public static Object toRecord(Object) → TranslationEngine.recordValue(id, o)}
+         * + SA-7.9 {@code public static Object toHolder(Object) → TranslationEngine.recordHolder(id, o)}
+         * （record → Holder；两方法同住一个桥类，valueBridgesDefined 幂等面不变）。
+         */
         byte[] bridgeBytes() {
             byte[] b = bridgeBytes;
             if (b != null) {
@@ -1019,6 +1067,17 @@ public final class TranslationEngine {
             mv.visitInsn(Opcodes.ARETURN);
             mv.visitMaxs(2, 1);
             mv.visitEnd();
+            org.objectweb.asm.MethodVisitor hv = cw.visitMethod(
+                    Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC, "toHolder",
+                    "(Ljava/lang/Object;)Ljava/lang/Object;", null, null);
+            hv.visitCode();
+            hv.visitLdcInsn(recipe.id);
+            hv.visitVarInsn(Opcodes.ALOAD, 0);
+            hv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/TranslationEngine",
+                    "recordHolder", "(Ljava/lang/String;Ljava/lang/Object;)Ljava/lang/Object;", false);
+            hv.visitInsn(Opcodes.ARETURN);
+            hv.visitMaxs(2, 1);
+            hv.visitEnd();
             org.objectweb.asm.MethodVisitor init = cw.visitMethod(Opcodes.ACC_PRIVATE,
                     "<init>", "()V", null, null);
             init.visitCode();
@@ -1282,6 +1341,138 @@ public final class TranslationEngine {
         return desc.substring(1, desc.length() - 1);
     }
 
+    // ---- [D] SA-7.9 Holder 包装桥：Holder<record> 形态宿主槽的静态判定 ----
+
+    /** owner.name.desc → 宿主真实描述符（"" = 已判定无需/不可包装；见 hostHolderFormDesc）。 */
+    private final Map<String, String> holderFormDescCache = new ConcurrentHashMap<>();
+    private static final String HOLDER_UNRESOLVED = "";
+    private volatile String holderHostCache;
+
+    /** Holder 的宿主 internal 名（1.21.1 = jm）；不可解析返回 null（每进程解析一次）。 */
+    String holderHost() {
+        String h = holderHostCache;
+        if (h == null) {
+            h = resolveHostTypeName(HOLDER_MOJMAP);
+            holderHostCache = h == null ? HOLDER_UNRESOLVED : h;
+            return h;
+        }
+        return HOLDER_UNRESOLVED.equals(h) ? null : h;
+    }
+
+    /**
+     * 调用 owner → 宿主 internal 名：已是宿主 obf（ProGuard 反向表命中，jar 级预重映射形态如
+     * csf）原样；mojmap 形态经映射链；mod / 平台类（宿主无此类）返回 null = 永不命中 Holder 形态。
+     */
+    String hostOwnerName(String owner) {
+        if (owner == null) {
+            return null;
+        }
+        if (hostMappings.obfToClass.containsKey(owner)) {
+            return owner;
+        }
+        if (!owner.startsWith("net/minecraft/") && !owner.startsWith("com/mojang/")) {
+            return null;
+        }
+        return resolveHostTypeName(owner);
+    }
+
+    /**
+     * SA-7.9：调用点的宿主 Holder 形态判定（只读宿主类字节，不定义不链接；按 owner.name.desc 缓存）。
+     * mod 实参在 {@code recipeArg[i]} 位为 record 本体、宿主同名同参个数方法在该位为
+     * {@code L<Holder 宿主名>;}（其余位与 mod 实参映射到宿主后的类型逐位一致）→ 返回该宿主方法的
+     * 真实描述符（调用指令改写用）。宿主存在与 mod 描述符完全一致的方法 → null（无需包装）；
+     * 零命中 / 多义 / 宿主类不可见 / Holder 不可解析 → null（保持原指令，真实 NSME 可诊断）。
+     */
+    String hostHolderFormDesc(String owner, String name, String idesc, boolean[] recipeArg) {
+        if (owner == null || name == null) {
+            return null;
+        }
+        String key = owner + "." + name + idesc;
+        String hit = holderFormDescCache.get(key);
+        if (hit != null) {
+            return hit.isEmpty() ? null : hit;
+        }
+        String resolved = resolveHolderFormDesc(owner, name, idesc, recipeArg);
+        holderFormDescCache.put(key, resolved == null ? HOLDER_UNRESOLVED : resolved);
+        return resolved;
+    }
+
+    private String resolveHolderFormDesc(String owner, String name, String idesc, boolean[] recipeArg) {
+        try {
+            String holderHost = holderHost();
+            String hostOwner = hostOwnerName(owner);
+            if (holderHost == null || hostOwner == null) {
+                return null;
+            }
+            HostClassBytes hostBytes = hostClassBytes(hostOwner, null);
+            if (hostBytes == null) {
+                return null;
+            }
+            final org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(idesc);
+            final String[] expected = new String[args.length];
+            for (int i = 0; i < args.length; i++) {
+                expected[i] = resolveHostTypeDesc(args[i].getDescriptor());
+                if (expected[i] == null) {
+                    return null; // 某实参类型宿主不可解析：无法逐位比对（保守）
+                }
+            }
+            final String holderDesc = "L" + holderHost + ";";
+            final String[] matched = {null};
+            final int[] exact = {0};
+            final int[] holderForm = {0};
+            new ClassReader(hostBytes.bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public MethodVisitor visitMethod(int access, String mname, String mdesc,
+                        String signature, String[] exceptions) {
+                    if (!name.equals(mname)) {
+                        return null;
+                    }
+                    org.objectweb.asm.Type[] hargs = org.objectweb.asm.Type.getArgumentTypes(mdesc);
+                    if (hargs.length != args.length) {
+                        return null;
+                    }
+                    boolean same = true;
+                    boolean holderShape = true;
+                    for (int i = 0; i < hargs.length; i++) {
+                        String actual = hargs[i].getDescriptor();
+                        if (i < recipeArg.length && recipeArg[i]) {
+                            if (!holderDesc.equals(actual)) {
+                                holderShape = false;
+                            }
+                            if (!expected[i].equals(actual)) {
+                                same = false;
+                            }
+                        } else if (!expected[i].equals(actual)) {
+                            same = false;
+                            holderShape = false;
+                        }
+                    }
+                    if (same) {
+                        exact[0]++;
+                    } else if (holderShape) {
+                        holderForm[0]++;
+                        matched[0] = mdesc;
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            if (exact[0] > 0) {
+                return null; // 宿主仍有 mod 形态方法：原调用正确，无需包装
+            }
+            if (holderForm[0] == 1) {
+                return matched[0];
+            }
+            if (holderForm[0] > 1) {
+                NexusLogger.info("[VALUE_CONVERSION] holder-wrap: " + owner + "." + name + idesc
+                        + " ambiguous (" + holderForm[0] + " Holder-form candidates on host "
+                        + hostOwner + "); call site kept original");
+            }
+            return null;
+        } catch (Throwable t) {
+            return null; // 判定失败 = 不改写（保持真实 NSME 可诊断）
+        }
+    }
+
     private static int storeOp(org.objectweb.asm.Type t) {
         switch (t.getSort()) {
             case org.objectweb.asm.Type.LONG:
@@ -1351,12 +1542,14 @@ public final class TranslationEngine {
         private final int[] bridged;
         private final int[] staticallyTyped;
         private final List<String> skipped;
+        /** SA-7.9：Holder<record> 形态宿主槽改写计数（toHolder + desc 改写）。 */
+        private final int[] holderWrapped;
         private final Map<String, Boolean> bridgeReady = new HashMap<>();
 
         ValueConversionBridge(ClassVisitor downstream, String className,
                 TranslationSession session, boolean[] touched,
                 Map<String, ArmedRecordRecipe> armed, Map<String, Integer> maxLocals,
-                int[] bridged, int[] staticallyTyped, List<String> skipped) {
+                int[] bridged, int[] staticallyTyped, List<String> skipped, int[] holderWrapped) {
             super(Opcodes.ASM9, downstream);
             this.className = className;
             this.session = session;
@@ -1366,6 +1559,7 @@ public final class TranslationEngine {
             this.bridged = bridged;
             this.staticallyTyped = staticallyTyped;
             this.skipped = skipped;
+            this.holderWrapped = holderWrapped;
         }
 
         /** 槽声明类型（internal 名：mod mojmap 形态或宿主 obf 形态）→ 已武装配方。 */
@@ -1428,26 +1622,49 @@ public final class TranslationEngine {
                     super.visitTypeInsn(Opcodes.CHECKCAST, r.hostTarget);
                 }
 
-                private void noteBridged(String what, ArmedRecordRecipe r) {
+                /** SA-7.9：栈顶宿主 record → Holder（桥 toHolder + checkcast Holder 宿主名）。 */
+                private void wrapTop(ArmedRecordRecipe r, String holderHost) {
+                    super.visitMethodInsn(Opcodes.INVOKESTATIC, r.recipe.bridgeInternal,
+                            "toHolder", "(Ljava/lang/Object;)Ljava/lang/Object;", false);
+                    super.visitTypeInsn(Opcodes.CHECKCAST, holderHost);
+                }
+
+                private void noteBridged(String what, ArmedRecordRecipe r, String holderHost) {
                     bridged[0]++;
                     touched[0] = true;
                     session.recordValueConversion(className + " :: " + mname + mdesc + " "
                             + what + " -> " + r.recipe.bridgeInternal + ".toRecord + checkcast "
-                            + r.hostTarget);
+                            + r.hostTarget + (holderHost == null ? ""
+                                    : " + toHolder + checkcast " + holderHost + " [holder-wrap]"));
+                    if (holderHost != null) {
+                        holderWrapped[0]++;
+                        session.recordValueHolderWrap();
+                    }
                 }
 
-                /** 栈顶槽处理：静态已是宿主类型 → 跳过；桥不可定义 → 保持原指令；否则转换。 */
-                private boolean atSink(String what, ArmedRecordRecipe r) {
-                    if (r.hostTarget.equals(lastProducedType)) {
+                /**
+                 * 栈顶槽处理：静态已是宿主类型且无需 Holder 包装 → 跳过；桥不可定义 → 保持原指令；
+                 * 否则转换（SA-7.9：holderHost 非 null = 宿主槽为 Holder<record> 形态，record 之后再
+                 * toHolder 包装——静态已是宿主 record 的栈顶也必须包装，不跳过）。
+                 */
+                private boolean atSink(String what, ArmedRecordRecipe r, String holderHost) {
+                    boolean staticallyHost = r.hostTarget.equals(lastProducedType);
+                    if (staticallyHost && holderHost == null) {
                         staticallyTyped[0]++;
                         return true;
                     }
                     if (!ensureBridge(r)) {
-                        skipped.add(what + " (bridge class not definable in bay)");
-                        return true;
+                        skipped.add(what + " (bridge class not definable in bay"
+                                + (holderHost == null ? "" : "; holder-wrap AND desc rewrite withheld") + ")");
+                        return false;
                     }
-                    convertTop(r);
-                    noteBridged(what, r);
+                    if (!staticallyHost) {
+                        convertTop(r);
+                    }
+                    if (holderHost != null) {
+                        wrapTop(r, holderHost);
+                    }
+                    noteBridged(what, r, holderHost);
                     return true;
                 }
 
@@ -1457,7 +1674,7 @@ public final class TranslationEngine {
                         ArmedRecordRecipe r = recipeForTypeDesc(desc);
                         if (r != null) {
                             atSink((opcode == Opcodes.PUTSTATIC ? "putstatic " : "putfield ")
-                                    + owner + "." + name + desc, r);
+                                    + owner + "." + name + desc, r, null);
                         }
                     }
                     lastProducedType = (opcode == Opcodes.GETFIELD
@@ -1471,7 +1688,7 @@ public final class TranslationEngine {
                         ArmedRecordRecipe r = recipeForTypeDesc(
                                 org.objectweb.asm.Type.getReturnType(mdesc).getDescriptor());
                         if (r != null) {
-                            atSink("areturn", r);
+                            atSink("areturn", r, null);
                         }
                     }
                     lastProducedType = null;
@@ -1488,7 +1705,12 @@ public final class TranslationEngine {
                 public void visitMethodInsn(int opcode, String owner, String iname,
                         String idesc, boolean isInterface) {
                     if (!noCode) {
-                        convertCallArgs(idesc, "invoke " + owner + "." + iname + idesc);
+                        // SA-7.9：宿主 Holder<record> 形态调用点返回宿主真实描述符（否则 null = 原 desc）
+                        String rewritten = convertCallArgs(owner, iname, idesc,
+                                "invoke " + owner + "." + iname + idesc);
+                        if (rewritten != null) {
+                            idesc = rewritten;
+                        }
                     }
                     lastProducedType = objectTypeName(
                             org.objectweb.asm.Type.getReturnType(idesc).getDescriptor());
@@ -1499,7 +1721,7 @@ public final class TranslationEngine {
                 public void visitInvokeDynamicInsn(String name, String idesc,
                         org.objectweb.asm.Handle bsm, Object... bsmArgs) {
                     if (!noCode) {
-                        convertCallArgs(idesc, "invokedynamic " + name + idesc);
+                        convertCallArgs(null, name, idesc, "invokedynamic " + name + idesc);
                     }
                     lastProducedType = objectTypeName(
                             org.objectweb.asm.Type.getReturnType(idesc).getDescriptor());
@@ -1510,26 +1732,60 @@ public final class TranslationEngine {
                  * 调用实参中的宿主 record 形态值：末位实参 = 栈顶直接转换；非末位实参 = 其上
                  * 实参自顶向下暂存到新局部槽 → 转换 → 原序回载。自末向前逐个处理，使暂存只触及
                  * 当前实参之上的值。
+                 *
+                 * <p>SA-7.9：先判定宿主目标方法在配方位是否为 Holder<record> 形态（{@link #hostHolderFormDesc}，
+                 * 仅 owner 为宿主类时有意义）；命中 → 每个配方位实参转换后再 toHolder 包装，并返回宿主
+                 * 真实描述符供调用指令改写（桥不可定义时包装与 desc 改写一并放弃——desc 与栈值类型
+                 * 必须一致，否则 VerifyError）。返回 null = 调用指令保持原描述符。
                  */
-                private void convertCallArgs(String idesc, String what) {
+                private String convertCallArgs(String owner, String iname, String idesc, String what) {
                     org.objectweb.asm.Type[] args =
                             org.objectweb.asm.Type.getArgumentTypes(idesc);
                     int n = args.length;
+                    ArmedRecordRecipe[] perArg = new ArmedRecordRecipe[n];
+                    boolean[] recipeArg = new boolean[n];
                     boolean any = false;
-                    for (int i = 0; i < n && !any; i++) {
-                        any = recipeForTypeDesc(args[i].getDescriptor()) != null;
+                    ArmedRecordRecipe anyRecipe = null;
+                    for (int i = 0; i < n; i++) {
+                        perArg[i] = recipeForTypeDesc(args[i].getDescriptor());
+                        if (perArg[i] != null) {
+                            recipeArg[i] = true;
+                            any = true;
+                            if (anyRecipe == null) {
+                                anyRecipe = perArg[i];
+                            }
+                        }
                     }
                     if (!any) {
-                        return;
+                        return null;
+                    }
+                    String hostDesc = hostHolderFormDesc(owner, iname, idesc, recipeArg);
+                    String holderHost = null;
+                    if (hostDesc != null) {
+                        holderHost = holderHost();
+                        if (holderHost == null) {
+                            hostDesc = null;
+                        } else {
+                            // 全部配方位共用同一桥类：桥不可定义 → 包装与 desc 改写一并放弃
+                            for (ArmedRecordRecipe r : perArg) {
+                                if (r != null && !ensureBridge(r)) {
+                                    skipped.add(what + " (holder-wrap: bridge class not definable in bay;"
+                                            + " desc rewrite withheld)");
+                                    hostDesc = null;
+                                    holderHost = null;
+                                    break;
+                                }
+                            }
+                        }
                     }
                     for (int i = n - 1; i >= 0; i--) {
-                        ArmedRecordRecipe r = recipeForTypeDesc(args[i].getDescriptor());
+                        ArmedRecordRecipe r = perArg[i];
                         if (r == null) {
                             continue;
                         }
                         String label = what + " arg[" + i + "/" + n + "]";
                         if (i == n - 1) {
-                            atSink(label, r);
+                            atSink(label, r, holderHost);
                             continue;
                         }
                         if (!ensureBridge(r)) {
@@ -1547,11 +1803,29 @@ public final class TranslationEngine {
                             super.visitVarInsn(storeOp(args[j]), slots[j]);
                         }
                         convertTop(r);
+                        if (holderHost != null) {
+                            wrapTop(r, holderHost);
+                        }
                         for (int j = i + 1; j < n; j++) {
                             super.visitVarInsn(loadOp(args[j]), slots[j]);
                         }
-                        noteBridged(label, r);
+                        noteBridged(label, r, holderHost);
                     }
+                    if (holderHost != null) {
+                        StringBuilder positions = new StringBuilder();
+                        for (int i = 0; i < n; i++) {
+                            if (perArg[i] != null) {
+                                positions.append(positions.length() == 0 ? "" : ",").append("arg[").append(i)
+                                        .append('/').append(n).append("]");
+                            }
+                        }
+                        NexusLogger.info("[VALUE_CONVERSION] holder-wrap " + className + " :: " + mname + mdesc
+                                + " " + what + " " + positions + " host sink form Holder<"
+                                + anyRecipe.hostTarget + ">=L" + holderHost + "; (host has no record-typed"
+                                + " overload); -> desc rewritten to " + hostDesc + " + "
+                                + anyRecipe.recipe.bridgeInternal + ".toHolder + checkcast " + holderHost);
+                    }
+                    return hostDesc;
                 }
 
                 // 其余产值/分支指令：栈顶静态类型未知（保守），不参与"静态已是宿主类型"跳过
@@ -1676,6 +1950,69 @@ public final class TranslationEngine {
                 return null; // Holder / Supplier：null（使用点真实 NPE 可诊断）
         }
     }
+
+    // ---- [D] SA-7.9 运行期 Holder 包装（舱内生成桥 toHolder → TranslationEngine.recordHolder） ----
+
+    private ArmedRecordRecipe armedRecipe(String recipeId) {
+        for (ArmedRecordRecipe candidate : armedRecordRecipes().values()) {
+            if (candidate.recipe.id.equals(recipeId)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * [D] SA-7.9 Holder<record> 形态宿主槽的运行期入口（舱内 {@code <X>Bridge.toHolder(Object)} 调用；
+     * 内核命名空间静态方法，按配方 id 分派）。已是 Holder → 原样；否则 mod 实例 / 宿主 record →
+     * record（{@link #convertToRecord}）→ {@code Holder<record>}。失败 → ERROR（每 mod 类一次）+ null
+     * （槽为 null，使用点真实 NPE 可诊断；装载不阻断）。
+     */
+    public static Object recordHolder(String recipeId, Object value) {
+        BehaviorProbe.record("nexus.translate.TranslationEngine.recordHolder",
+                "recordHolder(String,Object)");
+        TranslationEngine engine = instance;
+        if (engine == null) {
+            return value; // 引擎不在（理论不可达：改写只在引擎会话内发生）
+        }
+        return engine.convertToHolder(recipeId, value);
+    }
+
+    Object convertToHolder(String recipeId, Object value) {
+        ArmedRecordRecipe r = armedRecipe(recipeId);
+        if (r == null) {
+            logRuntimeOnce(VC_FATAL, "recipe " + recipeId + " not armed (holder wrap)", null);
+            return null;
+        }
+        if (value == null) {
+            return null;
+        }
+        try {
+            Class<?> holderClass = hostClass(HOLDER_MOJMAP);
+            if (holderClass.isInstance(value)) {
+                return value; // 已是 Holder（如 getstatic 已包装字段再流出）：原样透传
+            }
+            Object record = convertToRecord(recipeId, value);
+            if (record == null) {
+                return null; // 转换失败已记 ERROR；不伪造空 Holder
+            }
+            Object wrapped = wrapAsHolder(r.recipe.registryField, record);
+            if (VC_WRAP_LOGGED.add(record.getClass().getName() + "<-" + value.getClass().getName())) {
+                NexusLogger.info("[VALUE_CONVERSION] wrapped host record " + record.getClass().getName()
+                        + " -> Holder " + holderClass.getName() + " = " + wrapped
+                        + " (recipe " + recipeId + "; value arrived as " + value.getClass().getName()
+                        + "; registry " + r.recipe.registryField + ".wrapAsHolder, Holder.direct fallback)");
+            }
+            return wrapped;
+        } catch (Throwable t) {
+            logRuntimeOnce(VC_FATAL, "holder wrap of " + value.getClass().getName() + " -> "
+                    + r.hostTarget.replace('/', '.'), t);
+            return null;
+        }
+    }
+
+    /** 运行期包装诊断（每 mod 类一次）。 */
+    private static final java.util.Set<String> VC_WRAP_LOGGED = ConcurrentHashMap.newKeySet();
 
     /** 运行期诊断级别：整条转换失败（ERROR，槽为 null）/ 单组件中性化 / defense 单类型省略（WARN）。 */
     static final String VC_FATAL = "fatal";
@@ -1837,28 +2174,62 @@ public final class TranslationEngine {
 
     /** Holder<SoundEvent>：注册表 wrapAsHolder（vanilla 语义）→ Holder.direct 回退。 */
     private Object wrapSoundAsHolder(Object sound) throws Exception {
+        return wrapAsHolder("SOUND_EVENT", sound);
+    }
+
+    /**
+     * SA-7.9（SA-6.1 equipSound 同源）：值 → Holder。注册表 {@code BuiltInRegistries.<field>.wrapAsHolder}
+     * （vanilla 语义：已注册 → intrusive Reference，否则 Holder.direct；MappedRegistry.e 实证）优先，
+     * 注册表 / 方法不可用时 {@code Holder.direct} 回退；两者均不可解析 = 异常（调用方如实降级 / 记 ERROR）。
+     * 只反射调用宿主公有成员，不改宿主字节。
+     */
+    private Object wrapAsHolder(String registryFieldMoj, Object value) throws Exception {
         try {
-            Class<?> registries = bridge.mcClass("net.minecraft.core.registries.BuiltInRegistries");
-            String soundField = hostMappings.memberToObf.get(ProguardMappings.memberKey(
-                    "net.minecraft.core.registries.BuiltInRegistries", "SOUND_EVENT", ""));
-            if (registries != null && soundField != null) {
-                java.lang.reflect.Field f = registries.getField(soundField);
+            Class<?> registries = bridge.mcClass(BUILT_IN_REGISTRIES_FQCN);
+            String field = registryFieldMoj == null ? null : hostMappings.memberToObf.get(
+                    ProguardMappings.memberKey(BUILT_IN_REGISTRIES_FQCN, registryFieldMoj, ""));
+            if (registries != null && field != null) {
+                java.lang.reflect.Field f = registries.getField(field);
                 Object registry = f.get(null);
-                Method wrap = bridge.mcMethod("net.minecraft.core.Registry", "wrapAsHolder",
-                        "java.lang.Object");
+                Method wrap = bridge.mcMethod(REGISTRY_FQCN, "wrapAsHolder", "java.lang.Object");
                 if (registry != null && wrap != null) {
-                    return wrap.invoke(registry, sound);
+                    return wrap.invoke(registry, value);
                 }
             }
         } catch (Throwable t) {
-            NexusLogger.info("[VALUE_CONVERSION] Registry.wrapAsHolder unavailable ("
-                    + t.getClass().getSimpleName() + "); falling back to Holder.direct");
+            StringBuilder frames = new StringBuilder();
+            Throwable root = t;
+            while (root.getCause() != null) {
+                root = root.getCause();
+            }
+            for (StackTraceElement f : root.getStackTrace()) {
+                if (frames.length() > 0) {
+                    frames.append(" <- ");
+                }
+                frames.append(f);
+                if (frames.length() > 400) {
+                    break;
+                }
+            }
+            NexusLogger.info("[VALUE_CONVERSION] Registry.wrapAsHolder unavailable (" + rootCauseName(t)
+                    + "); falling back to Holder.direct :: " + frames);
         }
-        Method direct = bridge.mcMethod("net.minecraft.core.Holder", "direct", "java.lang.Object");
+        Method direct = bridge.mcMethod(HOLDER_FQCN, "direct", "java.lang.Object");
         if (direct != null) {
-            return direct.invoke(null, sound);
+            return direct.invoke(null, value);
         }
+        NexusLogger.warn("[VALUE_CONVERSION] Holder.direct unresolvable: hostClass=" + bridge.mcClass(HOLDER_FQCN)
+                + " mapped=" + hostMappings.memberToObf.get(ProguardMappings.memberKey(
+                        HOLDER_FQCN, "direct", "(Ljava/lang/Object;)")));
         throw new IllegalStateException("host Holder.direct / Registry.wrapAsHolder unresolvable");
+    }
+
+    private static String rootCauseName(Throwable t) {
+        Throwable c = t;
+        while (c.getCause() != null) {
+            c = c.getCause();
+        }
+        return c.getClass().getSimpleName() + (c.getMessage() == null ? "" : ": " + c.getMessage());
     }
 
     /**
@@ -1992,6 +2363,20 @@ public final class TranslationEngine {
             if (obf != null) {
                 return obf;
             }
+            // SA-7.7：Spigot 类名链（Bukkit 插件按 Spigot 映射编译：类名形如
+            // net/minecraft/core/RegistryBlockID、BlockAccessAir、BlockPosition、BiomeBase，成员名保持 obf）。
+            // mojmap 表 miss 才查 Spigot 表 -> mojmap -> 宿主 obf 两跳；mojmap 已知的名字优先命中
+            // （Forge/Fabric mod 零扰动），与 mojmap 同名但异指的 Spigot 名（Fluid↔FluidState）不在此链
+            // （表内不收录，见 data/mappings/spigot_class_names.properties 头注与 REQUESTS）。
+            String spigotMojmap = spigotToMojmap(mojmap);
+            if (spigotMojmap != null) {
+                obf = hostMappings.obfInternal(spigotMojmap);
+                if (obf != null) {
+                    logSpigotClass(internalName, spigotMojmap, obf);
+                    session.recordSpigotClassResolve(internalName, spigotMojmap, obf);
+                    return obf;
+                }
+            }
             session.recordUnmapped(internalName);
             return internalName; // 宿主无此类：保留原名（运行时报真实 NoClassDefFoundError，可诊断）
         }
@@ -2001,6 +2386,8 @@ public final class TranslationEngine {
             if (isLegacyProvided(owner)) {
                 return name;
             }
+            // SA-7.7：Spigot 类名 owner 归一为 mojmap owner（mojmap 表 miss 才归一），ProGuard/层级回退面按真实类解析。
+            owner = spigotOwnerToMojmapOwner(owner);
             if (owner.startsWith("net/minecraft/")) {
                 String obf = hostMappings.memberToObf.get(ProguardMappings.memberKey(
                         owner.replace('/', '.'), name, ""));
@@ -2049,6 +2436,8 @@ public final class TranslationEngine {
             if (isLegacyProvided(owner)) {
                 return name;
             }
+            // SA-7.7：Spigot 类名 owner 归一为 mojmap owner（mojmap 表 miss 才归一；类名链 map() 同源），见 mapFieldName。
+            owner = spigotOwnerToMojmapOwner(owner);
             // V9.5-R2：非 MC owner 的 srg 形成员名（mod 子类 owner 的继承引用）也需
             // 解析——srg id 全局唯一，全局部键与 owner 无关。
             // R3-6：intermediary 形成员名同样放行（owner 为宿主 obf / class_ 形态时
@@ -2214,6 +2603,28 @@ public final class TranslationEngine {
             }
         }
 
+        /**
+         * SA-7.7：成员链 owner 归一——owner 为 mojmap 表未知的 net/minecraft/* 名且命中 Spigot 类名表时，
+         * 返回其 mojmap 形态（internal）；其余原样返回（mojmap 已知 owner 零扰动）。Spigot 编译字节的
+         * 成员名本就是 obf 名，ProGuard（按 mojmap 名键）天然 miss 后直通即正确；归一只为让
+         * walkHierarchy / resolveObfOwnerMojmapName / isObfOwner 等回退面看到真实类。
+         */
+        private String spigotOwnerToMojmapOwner(String owner) {
+            try {
+                if (owner == null || !owner.startsWith("net/minecraft/")) {
+                    return owner;
+                }
+                String dotted = owner.replace('/', '.');
+                if (hostMappings.obfInternal(dotted) != null) {
+                    return owner; // mojmap 已知：类名链 map() 亦走 mojmap 直达，与此处同源
+                }
+                String moj = spigotToMojmap(dotted);
+                return moj == null ? owner : moj.replace('.', '/');
+            } catch (Throwable ignored) {
+                return owner; // 归一失败绝不影响成员解析
+            }
+        }
+
         /** SA-2.10：[TRANSLATE] 日志去重集（每符号一行；有界防刷屏）。 */
         private static final java.util.Set<String> TRANSLATE_LOGGED =
                 ConcurrentHashMap.newKeySet();
@@ -2371,6 +2782,131 @@ public final class TranslationEngine {
         return false;
     }
 
+    // ================= SA-7.7 Spigot 类名 -> mojmap 类名链 =================
+
+    /**
+     * Spigot 类名表文件名（与宿主映射文件同目录：data/mappings/spigot_class_names.properties；
+     * 可用 -Dnexus.spigotClassNames=&lt;path&gt; 显式指定）。表为空（文件缺失/不可读）= 本链关闭，
+     * 引擎行为与接入前完全一致。
+     */
+    static final String SPIGOT_CLASS_NAMES_FILE = "spigot_class_names.properties";
+    private static final String SPIGOT_CLASS_NAMES_PROP = "nexus.spigotClassNames";
+    /** boot 时宿主映射文件旁的表位置（懒加载定位用；null = 仅按属性/默认路径）。 */
+    private static volatile Path spigotClassNamesBeside;
+    /** dotted Spigot 名 -> dotted mojmap 名；懒加载一次，空表 = 关闭。 */
+    private static volatile Map<String, String> spigotClassNames;
+    /** SA-7.7：[TRANSLATE] CLASS 日志去重集（每个 Spigot 名一行；有界防刷屏）。 */
+    private static final java.util.Set<String> SPIGOT_CLASS_LOGGED =
+            ConcurrentHashMap.newKeySet();
+
+    /** Spigot 类名表（dotted -> dotted，只读快照）；永不返回 null（自测断言面）。 */
+    public static Map<String, String> spigotClassNames() {
+        Map<String, String> t = spigotClassNames;
+        if (t == null) {
+            synchronized (TranslationEngine.class) {
+                t = spigotClassNames;
+                if (t == null) {
+                    t = loadSpigotClassNames();
+                    spigotClassNames = t;
+                }
+            }
+        }
+        return t;
+    }
+
+    /** 加载表：-Dnexus.spigotClassNames > 宿主映射文件旁 > nexus.home|user.dir 下 data/mappings/。 */
+    private static Map<String, String> loadSpigotClassNames() {
+        List<Path> candidates = new ArrayList<>();
+        String prop = System.getProperty(SPIGOT_CLASS_NAMES_PROP);
+        if (prop != null && !prop.isBlank()) {
+            candidates.add(Path.of(prop.trim()));
+        }
+        Path beside = spigotClassNamesBeside;
+        if (beside != null) {
+            candidates.add(beside);
+        }
+        String home = System.getProperty("nexus.home");
+        candidates.add(Path.of(home == null || home.isBlank()
+                ? System.getProperty("user.dir", ".") : home.trim(), "data", "mappings",
+                SPIGOT_CLASS_NAMES_FILE));
+        for (Path p : candidates) {
+            if (!java.nio.file.Files.isRegularFile(p)) {
+                continue;
+            }
+            try {
+                Map<String, String> table = new HashMap<>();
+                int skipped = 0;
+                for (String raw : java.nio.file.Files.readAllLines(p, java.nio.charset.StandardCharsets.UTF_8)) {
+                    String line = raw.trim();
+                    if (line.isEmpty() || line.startsWith("#")) {
+                        continue;
+                    }
+                    int eq = line.indexOf('=');
+                    String key = eq > 0 ? line.substring(0, eq).trim() : "";
+                    String val = eq > 0 ? line.substring(eq + 1).trim() : "";
+                    if (key.startsWith("net.minecraft.") && val.startsWith("net.minecraft.")) {
+                        table.put(key, val);
+                    } else {
+                        skipped++;
+                    }
+                }
+                Map<String, String> frozen = Collections.unmodifiableMap(table);
+                NexusLogger.info("Spigot class-name table loaded: " + frozen.size() + " entries from " + p
+                        + (skipped > 0 ? " (" + skipped + " malformed line(s) skipped)" : "")
+                        + " (Spigot -> mojmap -> host obf; consulted only when the mojmap table misses)");
+                return frozen;
+            } catch (Throwable t) {
+                NexusLogger.warn("Spigot class-name table unreadable at " + p
+                        + " (Spigot class-name chain disabled): " + t);
+            }
+        }
+        NexusLogger.info("Spigot class-name table absent (looked at " + candidates.size()
+                + " path(s), e.g. " + candidates.get(candidates.size() - 1) + "); Spigot class-name chain disabled");
+        return Collections.emptyMap();
+    }
+
+    /**
+     * SA-7.7：Spigot 类名 -> mojmap 类名（dotted 进 / dotted 出）；非 Spigot 名或表空返回 null。
+     * 解析序：精确键 -> 内部类外层前缀（{@code Foo$Bar -> mojmap(Foo) + "$Bar"}，仅限大写字母开头的
+     * 具名内部类后缀）。显式条目优先，因 Spigot 内部类名可与 mojmap 不同（IRegistryCustom$Dimension ↔
+     * RegistryAccess$Frozen、HolderLookup$a ↔ HolderLookup$Provider）；匿名/obf 形后缀（$1、$a）不派生——
+     * 两套映射的编号顺序无对应保证，派生可能指向错误类，宁可 miss 保留真实 NCDFE 诊断。
+     */
+    static String spigotToMojmap(String dotted) {
+        Map<String, String> t = spigotClassNames();
+        if (t.isEmpty() || dotted == null || !dotted.startsWith("net.minecraft.")) {
+            return null;
+        }
+        String hit = t.get(dotted);
+        if (hit != null) {
+            return hit;
+        }
+        int dollar = dotted.indexOf('$');
+        if (dollar > 0 && dollar + 1 < dotted.length()) {
+            char first = dotted.charAt(dollar + 1);
+            if (first >= 'A' && first <= 'Z') {
+                String outer = t.get(dotted.substring(0, dollar));
+                if (outer != null) {
+                    return outer + dotted.substring(dollar);
+                }
+            }
+        }
+        return null;
+    }
+
+    /** SA-7.7：每个 Spigot 名一行 [TRANSLATE] CLASS 日志（from -> mojmap -> obf；有界去重）。 */
+    private static void logSpigotClass(String spigotInternal, String mojmap, String obf) {
+        try {
+            if (SPIGOT_CLASS_LOGGED.size() >= 4096 || !SPIGOT_CLASS_LOGGED.add(spigotInternal)) {
+                return;
+            }
+            NexusLogger.info("[TRANSLATE] CLASS " + spigotInternal + " -> " + mojmap + " -> " + obf
+                    + " (spigot-class-name chain: mojmap table miss, Spigot table hit)");
+        } catch (Throwable ignored) {
+            // 日志失败绝不影响解析
+        }
+    }
+
     // ================= 适配器生成（ASM 动态字节码） =================
 
     /**
@@ -2456,6 +2992,11 @@ public final class TranslationEngine {
         final List<String> valueConversions = java.util.Collections.synchronizedList(new ArrayList<>());
         /** SA-6.1：本舱已 defineGenerated 的值转换桥类（按桥内部名，幂等面）。 */
         final java.util.Set<String> valueBridgesDefined = ConcurrentHashMap.newKeySet();
+        /** SA-7.7：Spigot 类名链台账（每解析一条一行：Spigot 名 -> mojmap -> 宿主 obf；上限防刷屏）。 */
+        final List<String> spigotClassResolves = java.util.Collections.synchronizedList(new ArrayList<>());
+        /** SA-7.9：Holder<record> 形态宿主槽改写计数（toHolder + desc 改写；自测断言面）。 */
+        private final java.util.concurrent.atomic.AtomicInteger valueHolderWraps =
+                new java.util.concurrent.atomic.AtomicInteger();
 
         TranslationSession(boolean active, String mode, IsolatedLoaderApi loader) {
             this.active = active;
@@ -2527,6 +3068,28 @@ public final class TranslationEngine {
         /** SA-6.1：本会话（舱）已 defineGenerated 的值转换桥类内部名快照（自测断言面）。 */
         public List<String> valueBridges() {
             return new ArrayList<>(valueBridgesDefined);
+        }
+
+        /** SA-7.7：Spigot 类名链解析台账（每条一行；上限防刷屏）。 */
+        void recordSpigotClassResolve(String spigot, String mojmap, String obf) {
+            if (spigotClassResolves.size() < 256) {
+                spigotClassResolves.add(spigot + " -> " + mojmap + " -> " + obf);
+            }
+        }
+
+        /** SA-7.7：本会话（舱）全部 Spigot 类名链解析项（报告/自测断言面）。 */
+        public List<String> spigotClassResolves() {
+            return new ArrayList<>(spigotClassResolves);
+        }
+
+        /** SA-7.9：Holder<record> 形态宿主槽改写计数 +1（台账行已含 [holder-wrap] 标记）。 */
+        void recordValueHolderWrap() {
+            valueHolderWraps.incrementAndGet();
+        }
+
+        /** SA-7.9：本会话（舱）Holder 包装改写总数（自测断言面）。 */
+        public int valueHolderWrapCount() {
+            return valueHolderWraps.get();
         }
 
         public List<String> translations() {

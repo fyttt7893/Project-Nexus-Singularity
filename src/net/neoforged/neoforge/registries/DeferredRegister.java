@@ -15,6 +15,18 @@
 //   - register(String, ...) 返回的 DeferredHolder 携带注册表键 + 命名空间（DeferredHolder.getKey/getId 派生面）。
 // 跨加载器红线：仅调用真实 1.21.1 存在的 MC 成员；create(ResourceLocation, String) 不伪造 ResourceKey
 //   （真实 createRegistryKey 为桩域缺口），改持注册表名（ResourceLocation），需要时由 getKey 返回 null 容错。
+// R7-11（SA-7.11，Round 7）register 返回面根修（SA-6.11 REQUESTS #3 P2：Mekanism 客户端链
+//   `MekanismEntityTypes.<clinit>` → `MekanismDeferredRegister.register` CCE）。
+//   事实核对（Mekanism 1.21.1 字节码，javap -p -c）：<I extends T> MekanismDeferredHolder<T, I> register(String, Supplier)
+//   = `invokespecial DeferredRegister.register:(String;Supplier)DeferredHolder` + `checkcast MekanismDeferredHolder`；
+//   MekanismDeferredRegister 另有编译器桥 `protected DeferredHolder createHolder(ResourceKey, ResourceLocation)` →
+//   `invokevirtual createHolder(...)MekanismDeferredHolder`——桥方法存在即证明真实 NeoForge 1.21.1 DeferredRegister 声明了
+//   `protected DeferredHolder createHolder(ResourceKey, ResourceLocation)`，且真实 register 经该虚工厂取 holder
+//   （mod 的 Supplier 返回的是*值*（如 EntityType），不是 holder——holder 只能来自 createHolder）。
+//   修复：register(String, Supplier/Function) 改经 createHolder 虚调用取 holder（默认 = DeferredHolder.create(registryKey, id)），
+//   mod 子类工厂产物原样登记返回 → Mekanism 的 checkcast 命中；默认路径保留 R9-6 的取值 Supplier 语义。
+//   返回类型核对：真实擦除返回 DeferredHolder（340 jar 常量池：register:(String;Supplier)DeferredHolder ← Mekanism/balm/IE/AE2…），
+//   本桩一致；CCE 来源不是签名而是返回对象的运行时类型（裸 DeferredHolder），已由本钩子根修。
 package net.neoforged.neoforge.registries;
 
 import nexus.runtime.BehaviorProbe;
@@ -117,20 +129,52 @@ public class DeferredRegister {
         return java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(this.aliases));
     }
 
+    /**
+     * R7-11：真实 NeoForge 1.21.1 holder 工厂钩子（protected，mod 子类覆盖后返回自家 DeferredHolder 子类）。
+     * 擦除描述符 (ResourceKey;ResourceLocation)DeferredHolder 与 MekanismDeferredRegister 的桥方法逐字一致。
+     * 默认：按注册表键 + 条目位置派生 ResourceKey 并构造裸 DeferredHolder（真实 createHolder 同义）。
+     */
+    protected DeferredHolder createHolder(net.minecraft.resources.ResourceKey registryKey,
+            net.minecraft.resources.ResourceLocation id) {
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.createHolder",
+                "createHolder(net.minecraft.resources.ResourceKey,net.minecraft.resources.ResourceLocation)");
+        return DeferredHolder.create(registryKey, id);
+    }
+
+    /** R7-11：条目位置（真实 keyFunction：modid:name；命名空间未知时沿用 DeferredHolder 的 minecraft 默认）。 */
+    private net.minecraft.resources.ResourceLocation entryId(String name) {
+        if (name == null) {
+            return null;
+        }
+        String ns = this.namespace == null || this.namespace.isEmpty() ? "minecraft" : this.namespace;
+        return net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ns, name);
+    }
+
+    /**
+     * R7-11：经 createHolder 虚工厂取 holder。默认工厂产物（裸 DeferredHolder）替换为携带取值 Supplier 的
+     * R9-6 登记形态（语义不变）；mod 子类工厂产物原样保留（其 get() 取值面由 DeferredHolder 域负责，见 REQUESTS）。
+     */
+    private DeferredHolder newHolder(String name, java.util.function.Supplier sup) {
+        DeferredHolder holder = createHolder(this.registryKey, entryId(name));
+        if (holder == null || holder.getClass() == DeferredHolder.class) {
+            return new DeferredHolder(this.registryKey, this.namespace, name, sup);
+        }
+        BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.register", "mod-holder " + holder.getClass().getName());
+        return holder;
+    }
+
     public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String p0, java.util.function.Function p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.register", "register(java.lang.String,java.util.function.Function)");
         // Function 形态（RegisterEvent 注册表回调）：登记名；存根域无回调投递面。
-        net.neoforged.neoforge.registries.DeferredHolder h =
-                new net.neoforged.neoforge.registries.DeferredHolder(this.registryKey, this.namespace, p0, null);
+        net.neoforged.neoforge.registries.DeferredHolder h = newHolder(p0, null);
         this.entries.add(h);
         return h;
     }
 
     public net.neoforged.neoforge.registries.DeferredHolder register(java.lang.String p0, java.util.function.Supplier p1) {
         BehaviorProbe.record("net.neoforged.neoforge.registries.DeferredRegister.register", "register(java.lang.String,java.util.function.Supplier)");
-        // 真实语义：登记名字 + Supplier；返回持有该名字/Supplier 的 DeferredHolder。
-        net.neoforged.neoforge.registries.DeferredHolder h =
-                new net.neoforged.neoforge.registries.DeferredHolder(this.registryKey, this.namespace, p0, p1);
+        // 真实语义：登记名字 + Supplier；返回持有该名字/Supplier 的 DeferredHolder（经 createHolder 工厂）。
+        net.neoforged.neoforge.registries.DeferredHolder h = newHolder(p0, p1);
         this.entries.add(h);
         return h;
     }

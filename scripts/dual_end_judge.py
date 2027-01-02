@@ -21,6 +21,34 @@
                           <stage>/gui_real/real_client_gui.json）
   --real-client-gui-rc N  runner 通道：real_client_gui_test.sh 退出码（0=PASS；
                           1=FAILED；2=资产缺失）。与 JSON 双通道复验
+  --rcon-log <path>       Round 7 SA-7.8：RCON 子命令验收日志（runner [1-RCON] 段经
+                          rcon_client.py 产出；缺省 <stage>/rcon.log）
+  --rcon-probe-rc N       runner 通道：rcon_client.py 退出码（0=全部命令收到响应；
+                          1=会话不完整；2=认证失败）。缺省不提供（仅按日志判定）
+
+Round 7 SA-7.8（RCON 子命令验收，(a) 类 FUNCTIONAL 旁证；SA-4.9 REQUEST#1 / SA-6.14
+REQUEST#3 落地）：dual_end_test_runner.sh 此前从不调用 rcon_client.py，双端测试中 Bukkit
+插件永远拿不到 (a) 类行为证据。现 runner 在服务端 Done 后发动态命令集（固定 list /
+nexus-verify + stage 内 Bukkit 插件 plugin.yml commands: 首键 c 的 c / "c version" /
+"c info" 三形态）落 <stage>/rcon.log，judge 独立读取复验：
+  - rcon.log 按 rcon_client.py 格式分段：'>>> <cmd>' 回显行起段，60 个 '-' 分隔线 / 下一
+    回显 / EOF 止段；'!!! NO RESPONSE: <cmd>' / '!!! SEND FAILED: <cmd>'（客户端诊断行）
+    记 code=NONE（回显缺失，与 verify_round --dir 同词汇）。
+  - 响应体分类（SA-4.9 RCON_NEGATIVE_BODIES 同集、SA-6.14 否决权同口径）：空体或
+    "(empty response)" 占位 -> EMPTY；Unknown command / Unknown or incomplete -> UNKNOWN；
+    权限拒绝 -> DENIED；Incorrect argument for command -> SYNTAX；executor 异常包装 ->
+    ERROR；其余非空 -> OK。仅 OK 计 [EVIDENCE:rcon]。
+  - 命令归属：<stage>/{mods,plugins}/*.jar 的 plugin.yml commands: 键 -> jar 文件名（与
+    runner rcon_probe_cmds 同口径；内核 HostCommandBridge 只注册 commands: 键，别名不注册）；
+    list -> vanilla（无归属）、nexus-verify -> nexus-loader（内核）。
+  - 与 server verdict 联合（FUNCTIONAL_VERIFIED 判定引用，mods[i].functionalEvidence）：
+      FUNCTIONAL_VERIFIED + 该 mod 任一命令 OK -> "[EVIDENCE:rcon]"
+      FUNCTIONAL_VERIFIED 且无 OK                  -> "[UNVERIFIED:rcon]"（标签无 RCON 旁证；
+                                                    (b)/(c) 证据面归 verify_round --dir，不在此判）
+      其他 verdict                                -> None（rconEvidence 仍记录）
+  - 宿主证据面 rconProbe{present,runnerExitCode,sent,received,sessionOk,commands[],
+    evidenceCount}；证据缺席/会话失败只记账（rconProbe.sessionOk=false），不改判定链——
+    RCON 是旁证不是门禁（非 Bukkit 模组集无命令可发；空响应是插件行为，不是宿主缺陷）。
 
 判定（红线 11：两端都真实跑过才算数）：
   判定值等级（CompatVerdict label 真实集合）：
@@ -96,6 +124,7 @@ import json
 import os
 import re
 import sys
+import zipfile
 from datetime import datetime
 
 # R3-1（R2-11 REQUEST 落地）：特征日志字面量契约单一来源
@@ -142,6 +171,31 @@ REAL_GUI_MIN_SHOT_BYTES = 50000              # 截图下限（与 real_client_gu
 # SA-5.9（SA-3.4 REQUEST #2）：ABSENT_FROM_REPORT 占比阈值——严格大于即探测未完成
 # （恰好 50% 不触发，交给 per-mod 判定面；> 50% 说明报告大半未产出，不是模组失败）
 ABSENT_INCOMPLETE_RATIO = 0.5
+
+# ---- Round 7 SA-7.8：RCON 子命令验收（(a) 类 FUNCTIONAL 旁证；SA-4.9 / SA-6.14 同口径）----
+RCON_LOG = "rcon.log"                             # runner [1-RCON] 产出（stage 相对；verify_round --dir 同读）
+RCON_SEPARATOR = "-" * 60                         # rcon_client.py:164 命令段分隔线
+RCON_SUMMARY_LINE = re.compile(r"^RCON-SUMMARY sent=(\d+) received=(\d+)\s*$", re.M)  # rcon_client.py:171
+RCON_NO_RESPONSE = re.compile(r"^!!! (?:NO RESPONSE|SEND FAILED): '(.*)'\s*$")  # rcon_client.py:157/167
+# 否定响应文案 -> 单 token code（verify_round.RCON_NEGATIVE_BODIES 同集；契约两条经 gate_literals，
+# 其余为 rcon_client 空响应占位 / vanilla 权限拒绝 / Brigadier 语法错误 / executor 异常包装）。
+# 任何否定文案在场即不是证据（SA-6.14 否决权：响应面有文案就不启用旁证）。
+RCON_NEGATIVE_BODIES = (
+    (gates.RCON_UNKNOWN_INCOMPLETE, "UNKNOWN"),
+    (gates.RCON_UNKNOWN_COMMAND, "UNKNOWN"),
+    ("(empty response)", "EMPTY"),
+    ("you do not have permission to perform this command", "DENIED"),
+    ("Incorrect argument for command", "SYNTAX"),
+    ("An internal error occurred whilst executing this command", "ERROR"),
+    ("An unexpected error occurred", "ERROR"),
+)
+EVIDENCE_RCON = "[EVIDENCE:rcon]"                   # mods[i].functionalEvidence（verify_round verdict 列同 token）
+UNVERIFIED_RCON = "[UNVERIFIED:rcon]"               # FUNCTIONAL_VERIFIED 标签无 RCON 旁证（不降级，仅引用）
+RCON_KERNEL_OWNER = "nexus-loader"                  # nexus-verify 归属（内核 HostCommandBridge.registerNexusVerify）
+# runner rcon_probe_cmds 固定前缀（会话 sanity / 内核验收），不计插件证据：即使某插件 plugin.yml
+# 也声明同名命令（EssentialsX-2.20.1 注册 list 覆盖 vanilla），vanilla list 响应也不是该插件的
+# executor 输出——归属强制 list->None / nexus-verify->nexus-loader，不查 plugin.yml。
+RCON_FIXED_CMDS = {"list": None, "nexus-verify": RCON_KERNEL_OWNER}
 
 
 def rank(label):
@@ -417,6 +471,174 @@ def probe_completeness(modset, arts, round_summary):
                 incomplete=bool(reasons), reasons=reasons)
 
 
+# ---------------------------------------------------------------- Round 7 SA-7.8 RCON 旁证
+def rcon_plugin_commands(jar_path):
+    """jar 根 plugin.yml commands: 一级键列表（与 runner rcon_probe_cmds 同口径）。
+
+    内核 HostCommandBridge.registerLiteral 只注册 cmd.getName()（plugin.yml commands: 键），
+    aliases 不注册——'lp' 不在注册面，'luckperms' 才是。容忍 2/4 空格缩进与注释行；
+    流式 {} 写法不解析（返回空）。任何读取异常 -> []。"""
+    try:
+        with zipfile.ZipFile(jar_path) as z:
+            if "plugin.yml" not in z.namelist():
+                return []
+            txt = z.read("plugin.yml").decode("utf-8", "replace")
+    except Exception:
+        return []
+    cmds, in_cmds, indent = [], False, None
+    for line in txt.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            in_cmds = line.rstrip() == "commands:"
+            indent = None
+            continue
+        if not in_cmds:
+            continue
+        cur = len(line) - len(line.lstrip())
+        if indent is None:
+            indent = cur
+        if cur == indent:
+            m = re.match(r"^[A-Za-z0-9_.\-]+(?=\s*:)", line.strip())
+            if m:
+                cmds.append(m.group(0))
+    return cmds
+
+
+def rcon_command_owners(stage):
+    """<stage>/{mods,plugins}/*.jar plugin.yml commands: 键 -> jar 文件名（命令归属表）。
+    返回 (owners, plugin_jars)：plugin_jars = 含 plugin.yml 的 jar 文件名集合（Bukkit 插件面，
+    含零命令插件——RCON 通道对其适用但无命令可发）。"""
+    owners, plugin_jars = {}, set()
+    for d in ("mods", "plugins"):
+        for jp in sorted(glob.glob(os.path.join(stage, d, "*.jar"))):
+            if not rcon_has_plugin_yml(jp):
+                continue
+            plugin_jars.add(os.path.basename(jp))
+            for c in rcon_plugin_commands(jp):
+                owners.setdefault(c, os.path.basename(jp))
+    return owners, plugin_jars
+
+
+def rcon_has_plugin_yml(jar_path):
+    try:
+        with zipfile.ZipFile(jar_path) as z:
+            return "plugin.yml" in z.namelist()
+    except Exception:
+        return False
+
+
+def rcon_segments(text):
+    """rcon.log -> [(cmd, body, code)]，按 rcon_client.py 输出格式分段。
+
+    '>>> <cmd>' 回显行起段，60 个 '-' 分隔线 / 下一回显 / EOF 止段；响应体 = 段内其余行。
+    '!!! NO RESPONSE: <cmd>' / '!!! SEND FAILED: <cmd>'（客户端诊断行，traceback 之后）记
+    code=NONE（回显缺失，与 verify_round --dir 同词汇）。同一命令多次出现时首次为准
+    （verify_round._rcon_cmd_code 同构）。"""
+    segs, cmd, body = [], None, []
+    for line in text.splitlines():
+        if line.startswith(gates.RCON_ECHO_PREFIX):
+            if cmd is not None:
+                segs.append((cmd, "\n".join(body)))
+            cmd, body = line[len(gates.RCON_ECHO_PREFIX):].strip(), []
+        elif cmd is not None and line == RCON_SEPARATOR:
+            segs.append((cmd, "\n".join(body)))
+            cmd, body = None, []
+        elif cmd is not None:
+            body.append(line)
+        else:
+            m = RCON_NO_RESPONSE.match(line)
+            if m:
+                segs.append((m.group(1), None))
+    if cmd is not None:
+        segs.append((cmd, "\n".join(body)))
+    return [(c, b, "NONE" if b is None else rcon_body_code(b)) for c, b in segs]
+
+
+def rcon_body_code(body):
+    """响应体分类：OK / UNKNOWN / EMPTY / DENIED / SYNTAX / ERROR（verify_round._rcon_code 同词汇）。"""
+    if not body.strip():
+        return "EMPTY"
+    for lit, code in RCON_NEGATIVE_BODIES:
+        if lit in body:
+            return code
+    return "OK"
+
+
+def rcon_evidence_scan(stage, log_path, runner_rc):
+    """SA-7.8：读 <stage>/rcon.log，分段分类 + 命令归属 -> 宿主证据面 rconProbe。
+
+    sessionOk：runner 通道退出码（--rcon-probe-rc，缺省 None）与日志 RCON-SUMMARY 行
+    （rcon_client.py SA-6.12 契约 sent=N received=M）双通道——任一通道明确失败即 False；
+    日志缺失 -> present=False / sessionOk=None（缺席 ≠ 会话失败：runner 未发探针或会话
+    未建立），证据面全空但不改判定链。"""
+    path = log_path or os.path.join(stage, RCON_LOG)
+    try:
+        rc = int(runner_rc) if runner_rc not in (None, "") else None
+    except (TypeError, ValueError):
+        rc = None
+    rec = dict(log=path, present=False, runnerExitCode=rc, summaryLine=False,
+               sent=None, received=None, sessionOk=False, commands=[],
+               evidenceCount=0, ownersWithEvidence=[], pluginJars=[], kernelVerify=None)
+    text = read_text(path)
+    if not text:
+        rec["failure"] = "%s 缺失或为空（runner 未发 RCON 探针或会话未建立——Bukkit 插件无 (a) 类证据）" % (
+            path if log_path else RCON_LOG)
+        rec["sessionOk"] = None   # 缺席 ≠ 会话失败（summary 只把 False 记入 rconSessionFailedHosts）
+        rec["pluginJars"] = sorted(rcon_command_owners(stage)[1])
+        return rec
+    rec["present"] = True
+    m = RCON_SUMMARY_LINE.search(text)
+    if m:
+        rec["summaryLine"] = True
+        rec["sent"], rec["received"] = int(m.group(1)), int(m.group(2))
+    owners, plugin_jars = rcon_command_owners(stage)
+    rec["pluginJars"] = sorted(plugin_jars)
+    for cmd, body, code in rcon_segments(text):
+        name = cmd.split()[0] if cmd.split() else cmd
+        # 固定前缀只按完整命令精确匹配（裸 "list" / "nexus-verify"）；"list version" 之类
+        # 子命令形态仍按 plugin.yml 归属（可能是某插件自己声明的 list 命令）
+        owner = RCON_FIXED_CMDS[cmd] if cmd in RCON_FIXED_CMDS else owners.get(name)
+        entry = dict(cmd=cmd, code=code, owner=owner)
+        rec["commands"].append(entry)
+        if name == "nexus-verify":
+            rec["kernelVerify"] = code
+    # 证据计数只算插件归属的 OK 命令（vanilla list / 内核 nexus-verify 不计插件证据）
+    rec["evidenceCount"] = sum(1 for e in rec["commands"]
+                                if e["code"] == "OK" and e["owner"] in plugin_jars)
+    rec["ownersWithEvidence"] = sorted({e["owner"] for e in rec["commands"]
+                                         if e["code"] == "OK" and e["owner"] in plugin_jars})
+    # 会话判定：runner 退出码 / SUMMARY 行双通道（任一明确失败即 False；皆缺席亦 False）
+    if rc is not None and rc != 0:
+        rec["sessionOk"] = False
+        rec["failure"] = "runner 通道：rcon_client.py 退出码 %d != 0" % rc
+    elif rec["summaryLine"]:
+        rec["sessionOk"] = rec["sent"] > 0 and rec["received"] == rec["sent"]
+    else:
+        rec["sessionOk"] = False
+        rec["failure"] = "RCON-SUMMARY 行缺失（rcon_client.py 未正常收尾或旧版客户端）"
+    return rec
+
+
+def rcon_mod_reference(rec, fname, srv_verdict):
+    """per-mod RCON 证据与 FUNCTIONAL_VERIFIED 判定引用。
+
+    返回 (rconEvidence, rconCode, functionalEvidence)：
+      rconEvidence {'cmd','code'} 该 jar 任一命令 OK（首个 OK）；否则 None
+      rconCode      该 jar 命令的最好分类（OK > 首个非 NONE 否定 code > NONE；无命令=NONE）
+      functionalEvidence  Bukkit 插件（plugin.yml 在场）且 FUNCTIONAL_VERIFIED：
+                        [EVIDENCE:rcon] / [UNVERIFIED:rcon]；非 Bukkit 或其他 verdict -> None"""
+    codes = [e for e in rec.get("commands", []) if e.get("owner") == fname]
+    ok = next((e for e in codes if e["code"] == "OK"), None)
+    ref = None
+    if srv_verdict == "FUNCTIONAL_VERIFIED" and fname in (rec.get("pluginJars") or []):
+        ref = EVIDENCE_RCON if ok else UNVERIFIED_RCON
+    if ok:
+        return dict(cmd=ok["cmd"], code="OK"), "OK", ref
+    neg = next((e for e in codes if e["code"] != "NONE"), None)
+    return None, (neg["code"] if neg else "NONE"), ref
+
+
 def main():
     ap = argparse.ArgumentParser(description="双端联合判定 + 结果 JSON")
     ap.add_argument("--host", required=True)
@@ -433,6 +655,11 @@ def main():
                     help="real_client_gui_test.sh 判定 JSON（缺省 <stage>/gui_real/real_client_gui.json）")
     ap.add_argument("--real-client-gui-rc", default="0",
                     help="runner 通道：real_client_gui_test.sh 退出码（0=PASS）")
+    # Round 7 SA-7.8：RCON 子命令验收（(a) 类 FUNCTIONAL 旁证；证据缺席不影响 verdict）
+    ap.add_argument("--rcon-log", default=None,
+                    help="runner [1-RCON] 产出的 rcon.log（缺省 <stage>/rcon.log）")
+    ap.add_argument("--rcon-probe-rc", default=None,
+                    help="runner 通道：rcon_client.py 退出码（0=全部响应；缺省仅按日志判定）")
     args = ap.parse_args()
 
     plan = load_json(args.plan) or {}
@@ -454,8 +681,12 @@ def main():
                                       args.real_client_gui_rc)
     # SA-5.9（SA-3.4 REQUEST #2）：探测完成度（roundSummary / ABSENT_FROM_REPORT 占比）
     probe = probe_completeness(modset, arts, args.round_summary)
+    # Round 7 SA-7.8：RCON 子命令验收旁证（stage/rcon.log 分段分类 + plugin.yml 命令归属；
+    # 只记账不改判定链——证据缺席/会话失败不等于宿主失败）
+    rcon = rcon_evidence_scan(args.stage, args.rcon_log, args.rcon_probe_rc)
 
     mods, joint_counts = [], {}
+    func_total = func_rcon = 0
     for m in modset:
         fname = m["file"]
         srv = arts.get(fname) or {}
@@ -468,10 +699,18 @@ def main():
                           rank(srv_verdict) if not server_crash else -1,
                           rank(cli_verdict))
         joint_counts[j] = joint_counts.get(j, 0) + 1
+        # SA-7.8：与 server verdict 联合——FUNCTIONAL_VERIFIED 判定引用 [EVIDENCE:rcon] /
+        # [UNVERIFIED:rcon]（仅 Bukkit 插件面；rconCode 为该 jar 命令的最好分类）
+        rcon_ev, rcon_code, func_ref = rcon_mod_reference(rcon, fname, srv_verdict)
+        if func_ref:
+            func_total += 1
+            func_rcon += 1 if func_ref == EVIDENCE_RCON else 0
         mods.append(dict(idx=m["idx"], file=fname, eco=m.get("eco"), mc=m.get("mc"),
                          serverVerdict=srv_verdict, clientVerdict=cli_verdict,
                          clientCrashed=c["crashed"],
                          negativeGateHit=c.get("negativeGateHit") or [],
+                         rconCode=rcon_code, rconEvidence=rcon_ev,
+                         functionalEvidence=func_ref,
                          joint=j))
 
     # 判定链（V9.6：负面门禁最高优先级，零容忍）
@@ -544,6 +783,10 @@ def main():
         probeCompleteness=probe,
         # V9.7 红线 1：真实混淆客户端 GUI 验证证据面（runner [2b-A] 主轨双通道）
         realClientGui=real_gui,
+        # Round 7 SA-7.8：RCON 子命令验收证据面（runner [1-RCON] -> stage/rcon.log 独立复验）
+        rconProbe=rcon,
+        functionalVerified=dict(total=func_total, withRconEvidence=func_rcon,
+                                unverified=func_total - func_rcon),
         verdict=host_verdict,
     )
 
@@ -573,7 +816,11 @@ def main():
                           realClientGuiOk=bool((r.get("realClientGui") or {}).get("assertOk")),
                           # SA-5.9：旧结果 JSON 无此字段 = 当时未判定 -> False（仅展示面）
                           probeIncomplete=bool((r.get("probeCompleteness") or {})
-                                               .get("incomplete")))
+                                               .get("incomplete")),
+                          # SA-7.8：RCON 旁证计数（旧结果 JSON 无此字段 = 当时未发探针 -> 0/None）
+                          rconEvidenceCount=(r.get("rconProbe") or {}).get("evidenceCount", 0),
+                          rconSessionOk=(r.get("rconProbe") or {}).get("sessionOk"),
+                          functionalVerified=r.get("functionalVerified"))
         base_asserts[h] = dict(expected=r["server"]["baseVersion"]["expected"],
                                detected=r["server"]["baseVersion"]["detected"],
                                ok=r["server"]["baseVersion"]["assertOk"])
@@ -608,6 +855,11 @@ def main():
             h for h, p in per_host.items() if not p.get("realClientGuiOk")),
         probeIncompleteHosts=sorted(
             h for h, p in per_host.items() if p.get("probeIncomplete")),
+        # SA-7.8：RCON 旁证汇总（有证据宿主 / 会话失败宿主；旧结果 JSON 不在集合内）
+        rconEvidenceHosts=sorted(
+            h for h, p in per_host.items() if (p.get("rconEvidenceCount") or 0) > 0),
+        rconSessionFailedHosts=sorted(
+            h for h, p in per_host.items() if p.get("rconSessionOk") is False),
         perHost=per_host,
         verdictDistribution=dict(server=dist_srv, client=dist_cli),
     )
@@ -619,10 +871,13 @@ def main():
           % (args.host, host_verdict, base["detected"], base["expected"],
              "PASS" if base["assertOk"] else "FAIL"))
     for m in mods:
-        print("  [%02d] %-46s server=%-18s client=%-18s -> %s%s"
+        print("  [%02d] %-46s server=%-18s client=%-18s -> %s%s%s"
               % (m["idx"], m["file"], m["serverVerdict"], m["clientVerdict"], m["joint"],
                  " [NEG-GATE HIT: %s]" % ",".join(m["negativeGateHit"])
-                 if m["negativeGateHit"] else ""))
+                 if m["negativeGateHit"] else "",
+                 # SA-7.8：FUNCTIONAL_VERIFIED（Bukkit）判定引用 + 该 jar 命令的 RCON 分类
+                 (" %s rcon=%s" % (m["functionalEvidence"], m["rconCode"]))
+                 if m.get("functionalEvidence") else ""))
     print("joint: %s" % json.dumps(result["jointCounts"], ensure_ascii=False))
     if not gui_ok:
         print("GUI-PROOF: MISSING %s (runner --gui-ok=%s)"
@@ -641,6 +896,31 @@ def main():
     else:
         print("PROBE-COMPLETENESS: OK (roundSummary=%s absent=%d/%d)"
               % (probe["roundSummary"], probe["absentCount"], probe["totalMods"]))
+    # Round 7 SA-7.8：RCON 子命令验收摘要行（与 runner 的 RCON-PROBE: 行同前缀，便于 grep；
+    # 旁证只记账，不改 verdict——缺席/会话失败/全部否定文案均不零容忍）
+    if not rcon["present"]:
+        print("RCON-PROBE: ABSENT (%s)" % rcon.get("failure"))
+    elif not rcon["sessionOk"]:
+        print("RCON-PROBE: SESSION-FAILED (rc=%s sent=%s received=%s cmds=%d evidence=%d; %s)"
+              % (rcon["runnerExitCode"], rcon["sent"], rcon["received"],
+                 len(rcon["commands"]), rcon["evidenceCount"], rcon.get("failure")))
+    elif rcon["evidenceCount"] > 0:
+        print("RCON-PROBE: EVIDENCE (rc=%s sent=%s received=%s cmds=%d evidence=%d owners=%s "
+              "kernelVerify=%s)"
+              % (rcon["runnerExitCode"], rcon["sent"], rcon["received"],
+                 len(rcon["commands"]), rcon["evidenceCount"],
+                 ",".join(rcon["ownersWithEvidence"]), rcon["kernelVerify"]))
+    else:
+        print("RCON-PROBE: NO-EVIDENCE (rc=%s sent=%s received=%s cmds=%d 全部 EMPTY/否定文案; "
+              "kernelVerify=%s plugins=%s)"
+              % (rcon["runnerExitCode"], rcon["sent"], rcon["received"],
+                 len(rcon["commands"]), rcon["kernelVerify"],
+                 ",".join(rcon["pluginJars"]) or "-"))
+    print("FUNCTIONAL-EVIDENCE rcon=%d/%d (FUNCTIONAL_VERIFIED x Bukkit 判定引用："
+          "%s=%d %s=%d; SA-7.8)"
+          % (result["functionalVerified"]["withRconEvidence"], result["functionalVerified"]["total"],
+             EVIDENCE_RCON, result["functionalVerified"]["withRconEvidence"],
+             UNVERIFIED_RCON, result["functionalVerified"]["unverified"]))
     # V9.6 红线 3：负面门禁摘要行（与 master_test_runner_v8.sh 同构；
     # R3-1 改契约字面量，输出与旧内联逐字一致）
     if neg_reasons:

@@ -5,91 +5,126 @@
 //   interface (real mojmap form, see LevelReader.java) -> `extends LevelReader` no longer compiles; switched to
 //   `implements`. Members untouched. NOTE real form is `interface WorldGenLevel extends ServerLevelAccessor` (both
 //   1.20.4/1.21.1 javap) —— the class form here is a pre-existing generator deviation, not changed by SA-4.2.
+// SA-7.16 (Round 7) DEFINITIVE SHAPE (SA-6.9 REQUESTS #1 follow-up; open since SA-4.2 #1 / SA-5.8 #4): class -> interface.
+//   Real mojmap, javap of data/mappings obf names against real_client/{1.20.4,1.21.1} client jars (IDENTICAL in both):
+//     public interface cuk/dds (WorldGenLevel) extends cue/ddl (ServerLevelAccessor) {
+//         long getSeed();                                      // abstract
+//         default boolean ensureCanWrite(BlockPos);            // f_
+//         default void setCurrentlyGenerating(Supplier<String>); // a(Supplier) = m_143497_
+//     }
+//   i.e. WorldGenLevel owns exactly 3 members; everything else the generator materialised here (the 17 methods of the
+//   v9.1 stub) was the transitive surface of ServerLevelAccessor -> LevelAccessor -> CommonLevelAccessor/LevelReader/... that a *class*
+//   stub had to implement concretely. Why the class form mattered: real mod bytecode does invokeinterface on
+//   WorldGenLevel (e.g. ChunkGenerator.applyBiomeDecoration(WorldGenLevel,...), StructureChecker/StructureStart refs) and
+//   three org.bukkit.craftbukkit.util stubs in this tree subclass it; with a class
+//   stub, no foreign class (ServerLevel included) can ever be assignable to WorldGenLevel, and every invokeinterface on
+//   it is an ICCE at the call site. (Note: ServerLevel -> WorldGenLevel additionally needs the REAL token
+//   `ServerLevel implements WorldGenLevel` (aqu implements dds, both versions), which the tree's ServerLevel stub lacks ——
+//   pre-existing generator deviation, see REQUESTS #1 in progress/round_7_agent_16.md; Level itself is NOT a WorldGenLevel
+//   in real MC either: dcw implements dcx,AutoCloseable only.)
+//   What changed: (1) `class ... implements ...` -> `interface ... extends ServerLevelAccessor` (single parent, exactly
+//   real). LevelReader / LevelHeightAccessor / BlockGetter / LevelAccessor are no longer listed explicitly: all are
+//   inherited transitively (ServerLevelAccessor -> LevelAccessor -> BlockGetter, BlockAndTintGetter, LevelReader, CommonLevelAccessor;
+//   LevelReader -> LevelHeightAccessor) so assignability to every one of them is preserved.
+//   (2) All 17 members kept VERBATIM as `default` methods (same names, raw types, BehaviourProbe bodies) —— behaviour-level
+//   identical, and it keeps the generator's reference surface (SRG aliases m_143497_/m_180807_/m_7654_/... included) so no
+//   existing caller of a WorldGenLevel-typed receiver loses a method. Redeclaring inherited defaults in a sub-interface is
+//   a legal override (WorldGenLevel is below LevelAccessor/LevelReader in the hierarchy) -> no "unrelated defaults".
+//   Note real declaring type of addFreshEntityWithPassengers is ServerLevelAccessor (default a_); ServerLevelAccessor.java
+//   is not owned by SA-7.16 so it stays here as a default (harmless: sub-interface redeclaration).
+//   (3) The private `__nexus_items` list is gone (interfaces cannot carry instance fields). It was write-only
+//   (private, no reader) -> addFreshEntityWithPassengers is now the standard BehaviourProbe no-op like every other
+//   member; this is the only observable delta (one extra probe line per call).
+//   (4) Header "判定: class" line above is the ORIGINAL generator verdict, kept for provenance.
+// CASCADE (not owned by SA-7.16, flagged in REQUESTS #1): three stubs `extends WorldGenLevel` as a class ——
+//   org/bukkit/craftbukkit/util/{TransformerGeneratorAccess, TransformerLevelAccessor, BlockStateListPopulator}.
+//   They need `extends` -> `implements` (BlockStateListPopulator: `implements WorldGenLevel, LevelHeightAccessor`).
+//   Verified in a /tmp overlay (see progress/round_7_agent_16.md): all three compile with that change alone, because the
+//   whole interface is now all-default.
 package net.minecraft.world.level;
 
 import nexus.runtime.BehaviorProbe;
 
-public class WorldGenLevel implements net.minecraft.world.level.LevelReader, net.minecraft.world.level.LevelAccessor, net.minecraft.world.level.LevelHeightAccessor, net.minecraft.world.level.BlockGetter, net.minecraft.world.level.ServerLevelAccessor {
-    private final java.util.List<Object> __nexus_items = new java.util.ArrayList<>();
+public interface WorldGenLevel extends net.minecraft.world.level.ServerLevelAccessor {
 
-    public void addFreshEntityWithPassengers(net.minecraft.world.entity.Entity p0) {
-        __nexus_items.add(p0);
+    default void addFreshEntityWithPassengers(net.minecraft.world.entity.Entity p0) {
+        BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.addFreshEntityWithPassengers", "addFreshEntityWithPassengers(net.minecraft.world.entity.Entity)");
     }
 
-    public boolean ensureCanWrite(net.minecraft.core.BlockPos p0) {
+    default boolean ensureCanWrite(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.ensureCanWrite", "ensureCanWrite(net.minecraft.core.BlockPos)");
         return false;
     }
 
-    public net.minecraft.world.DifficultyInstance getCurrentDifficultyAt(net.minecraft.core.BlockPos p0) {
+    default net.minecraft.world.DifficultyInstance getCurrentDifficultyAt(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getCurrentDifficultyAt", "getCurrentDifficultyAt(net.minecraft.core.BlockPos)");
         return null;
     }
 
-    public long getSeed() {
+    default long getSeed() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getSeed", "getSeed()");
         return 0L;
     }
 
-    public void m_143497_(java.util.function.Supplier p0) {
+    default void m_143497_(java.util.function.Supplier p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_143497_", "m_143497_(java.util.function.Supplier)");
     }
 
-    public boolean m_180807_(net.minecraft.core.BlockPos p0) {
+    default boolean m_180807_(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_180807_", "m_180807_(net.minecraft.core.BlockPos)");
         return false;
     }
 
-    public long m_7328_() {
+    default long m_7328_() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_7328_", "m_7328_()");
         return 0L;
     }
 
-    public void setCurrentlyGenerating(java.util.function.Supplier p0) {
+    default void setCurrentlyGenerating(java.util.function.Supplier p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.setCurrentlyGenerating", "setCurrentlyGenerating(java.util.function.Supplier)");
     }
 
-    public net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.core.BlockPos p0) {
+    default net.minecraft.world.level.material.FluidState getFluidState(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getFluidState", "getFluidState(net.minecraft.core.BlockPos)");
         return null;
     }
 
-    public net.minecraft.server.MinecraftServer m_7654_() {
+    default net.minecraft.server.MinecraftServer m_7654_() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_7654_", "m_7654_()");
         return null;
     }
 
-    public int m_141928_() {
+    default int m_141928_() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_141928_", "m_141928_()");
         return 0;
     }
 
-    public net.minecraft.core.RegistryAccess registryAccess() {
+    default net.minecraft.core.RegistryAccess registryAccess() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.registryAccess", "registryAccess()");
         return null;
     }
 
-    public net.minecraft.server.MinecraftServer getServer() {
+    default net.minecraft.server.MinecraftServer getServer() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getServer", "getServer()");
         return null;
     }
 
-    public net.minecraft.world.level.material.FluidState m_6425_(net.minecraft.core.BlockPos p0) {
+    default net.minecraft.world.level.material.FluidState m_6425_(net.minecraft.core.BlockPos p0) {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_6425_", "m_6425_(net.minecraft.core.BlockPos)");
         return null;
     }
 
-    public net.minecraft.util.RandomSource getRandom() {
+    default net.minecraft.util.RandomSource getRandom() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getRandom", "getRandom()");
         return null;
     }
 
-    public int getHeight() {
+    default int getHeight() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.getHeight", "getHeight()");
         return 0;
     }
 
-    public net.minecraft.util.RandomSource m_213780_() {
+    default net.minecraft.util.RandomSource m_213780_() {
         BehaviorProbe.record("net.minecraft.world.level.WorldGenLevel.m_213780_", "m_213780_()");
         return null;
     }

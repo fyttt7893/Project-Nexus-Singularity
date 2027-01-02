@@ -720,40 +720,203 @@ public final class ForgeKernel {
         return new net.neoforged.fml.ModContainer(modId);
     }
 
-    /** 静态订阅类注册到对应总线（按注解 value 的 MOD/FORGE 语义：MOD -> 生命周期总线；FORGE/GAME -> 游戏总线）。 */
-    private int registerStaticSubscriber(Class<?> subClass, Ecosystem eco) {
-        int before = totalHandlers();
+    /**
+     * SA-7.3：ForgeEventBus 单方法静态订阅入口（{@code private void addMethod(Method, Object, String)}）。
+     *
+     * <p>本代理仅拥有 ForgeKernel（无 ForgeEventBus 改动权），而 {@link ForgeEventBus#registerStatic}
+     * 只能整类注册到一条总线。逐处理器路由须经单方法通道才能产出与 registerStatic **同构**的
+     * Handler 记录（target=null / method 非 null / 归属 modId / 归属加载器 = 声明类加载器）：
+     * unregister(Class) 对称面、重复注册去重（isRegistered）、handler 异常行的
+     * {@code handler=Class#method} 身份、卸舱泄漏守卫全部与整类通道一致。函数式 addListener(Consumer)
+     * 通道仅作解析失败时的回退（其 Handler 无 method 身份，且 CCE/IAE 会被当作类型不匹配静默跳过，
+     * 不适合承载 mod 处理器）。REQUESTS：ForgeEventBus 公开 registerStaticMethod(Method, String) 后移除本反射。</p>
+     */
+    private static final Method EVENT_BUS_ADD_METHOD = resolveEventBusAddMethod();
+
+    private static Method resolveEventBusAddMethod() {
         try {
-            boolean toModBus = usesModBus(subClass);
-            Object bus = eco == Ecosystem.NEOFORGE
-                    ? (toModBus ? net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
-                            : net.neoforged.neoforge.common.NeoForge.EVENT_BUS)
-                    : (toModBus ? net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
-                            : net.minecraftforge.common.MinecraftForge.EVENT_BUS);
-            // V9.5 修复：旧实现以 register(Object) 传 Class 对象，ForgeEventBus 扫描
-            // java.lang.Class 的方法 -> 0 handlers。改走真正的 registerStatic 通道。
-            int added;
-            // V9.5-R2：四种总线对象均为 API 包装类（私有 engine 字段持有
-            // ForgeEventBus），instanceof ForgeEventBus 永不匹配——先解包再注册。
-            Object eng = bus.getClass().getMethod("engine").invoke(bus);
-            if (eng instanceof ForgeEventBus feb) {
-                added = feb.registerStatic(subClass, currentModId());
-            } else {
-                java.lang.reflect.Method register = bus.getClass()
-                        .getMethod("register", Object.class);
-                register.invoke(bus, subClass);
-                added = totalHandlers() - before;
+            Method m = ForgeEventBus.class.getDeclaredMethod("addMethod", Method.class, Object.class, String.class);
+            m.setAccessible(true);
+            return m;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /**
+     * 静态订阅类注册到对应总线——SA-7.3：逐处理器按事件参数类型路由（SA-6.11 REQUEST #2 根修）。
+     *
+     * <p>旧实现按注解 bus 给整类选一条总线：{@code @EventBusSubscriber} 省略 bus 时
+     * {@link #usesModBus} 为 false，整类走 GAME 总线。Mekanism / Create 1.21.1 省略 bus 的处理器
+     * 全是 Mod 总线事件（{@code IModBusEvent} 子类），路由到 GAME 后 CLIENT_SETUP 向 MOD 总线投递
+     * {@code FMLClientSetupEvent} 恒 0 handler（clientSetupHandlers 恒 0）。实证：Mekanism 1.21.1
+     * 全部 9 个 @EventBusSubscriber 类均只写 modid / value=Dist.CLIENT，无一显式 bus，且
+     * MOD 事件类（ClientRegistration）与 GAME 事件类（PlayerExposure 等）并存——真实 NeoForge
+     * 1.21.1 对该形态只能按事件类型路由。</p>
+     *
+     * <p>现路由规则：
+     * ① 注解显式 {@code bus=MOD}（两代注解：{@code Mod$EventBusSubscriber.value()} 含 MOD /
+     *    顶级 {@code EventBusSubscriber.bus()==MOD}）→ 整类 MOD 总线（显式声明优先，真实 Forge 语义）；
+     * ② 否则（省略 / GAME / FORGE——注解缺省值与显式 GAME 在 class 文件中不可区分，语义同为"非 MOD"）
+     *    逐 {@code @SubscribeEvent} 静态单参方法判定：事件参数类型实现两代 {@code IModBusEvent}
+     *    （{@code net.minecraftforge.fml.event.IModBusEvent} / {@code net.neoforged.fml.event.IModBusEvent}，
+     *    Forge 侧 lifecycle.IModBusEvent 继承前者）→ MOD 总线，否则 GAME 总线。同一类可拆分到两条总线
+     *    （Create 1.21.1 ClientEvents 混订 Mod 总线 RegisterGuiLayersEvent / FMLLoadCompleteEvent 与
+     *    GAME 总线 ClientTickEvent / ViewportEvent 的形态）。</p>
+     *
+     * <p>证据行（逐处理器）：
+     * {@code [FORGE] static-subscriber route mod=<id> handler=<method> event=<type> bus=MOD|GAME}；
+     * 类级汇总行 {@code ForgeKernel: @EventBusSubscriber <class> -> MOD bus (+N handlers) [+ GAME bus (+M handlers)] eco=.. route=..}。</p>
+     *
+     * @return 两条总线合计新增的处理器数
+     */
+    private int registerStaticSubscriber(Class<?> subClass, Ecosystem eco) {
+        String modId = currentModId();
+        try {
+            boolean declaredModBus = usesModBus(subClass);
+            List<Method> modHandlers = new ArrayList<>();
+            List<Method> gameHandlers = new ArrayList<>();
+            for (Method m : subClass.getDeclaredMethods()) {
+                if (!isStaticSubscriberHandler(m)) {
+                    continue;
+                }
+                boolean mod = declaredModBus || isModBusEvent(m.getParameterTypes()[0]);
+                (mod ? modHandlers : gameHandlers).add(m);
+                NexusLogger.info(ForgeDiagnostics.PREFIX + " static-subscriber route mod=" + modId
+                        + " handler=" + m.getName() + " event=" + m.getParameterTypes()[0].getName()
+                        + " bus=" + (mod ? "MOD" : "GAME"));
+            }
+            int added = 0;
+            StringBuilder route = new StringBuilder();
+            if (!modHandlers.isEmpty()) {
+                int n = registerStaticMethods(subscriberBus(eco, true), subClass, modHandlers, modId);
+                added += n;
+                route.append("MOD bus (+").append(n).append(" handlers)");
+            }
+            if (!gameHandlers.isEmpty()) {
+                int n = registerStaticMethods(subscriberBus(eco, false), subClass, gameHandlers, modId);
+                added += n;
+                if (route.length() > 0) {
+                    route.append(" + ");
+                }
+                route.append("GAME bus (+").append(n).append(" handlers)");
+            }
+            if (route.length() == 0) {
+                route.append("no static @SubscribeEvent handler");
             }
             NexusLogger.info("ForgeKernel: @EventBusSubscriber " + subClass.getName()
-                    + " -> " + (toModBus ? "MOD" : "GAME") + " bus (+"
-                    + added + " handlers, eco=" + eco + ")");
+                    + " -> " + route + " eco=" + eco
+                    + " route=" + (declaredModBus ? "declared(MOD)" : "per-handler"));
             return added;
         } catch (Throwable t) {
             // SA-3.5：静态订阅注册失败分类行（不阻断，继续其余订阅类/阶段）
-            NexusLogger.warn(ForgeDiagnostics.line(ForgeDiagnostics.STAGE_STATIC_SUBSCRIBE, currentModId(),
+            NexusLogger.warn(ForgeDiagnostics.line(ForgeDiagnostics.STAGE_STATIC_SUBSCRIBE, modId,
                     subClass.getName(), t) + " (static subscriber registration failed)");
             return 0;
         }
+    }
+
+    /** SA-7.3：生态 × 总线种类的总线对象（API 包装类，{@code engine()} 解包为 ForgeEventBus）。 */
+    private static Object subscriberBus(Ecosystem eco, boolean mod) {
+        if (eco == Ecosystem.NEOFORGE) {
+            return mod ? net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                    : net.neoforged.neoforge.common.NeoForge.EVENT_BUS;
+        }
+        return mod ? net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus()
+                : net.minecraftforge.common.MinecraftForge.EVENT_BUS;
+    }
+
+    /** SA-7.3：事件类型是否 Mod 总线事件（两代 IModBusEvent 标记；API 面由内核 parent-first 提供，Class 身份同一）。 */
+    static boolean isModBusEvent(Class<?> event) {
+        return event != null
+                && (net.minecraftforge.fml.event.IModBusEvent.class.isAssignableFrom(event)
+                || net.neoforged.fml.event.IModBusEvent.class.isAssignableFrom(event));
+    }
+
+    /** SA-7.3：{@code @SubscribeEvent} 静态单参处理器（两代注解；真实 EventBus.register(Class) 仅收静态方法）。 */
+    static boolean isStaticSubscriberHandler(Method m) {
+        if (!java.lang.reflect.Modifier.isStatic(m.getModifiers()) || m.getParameterCount() != 1) {
+            return false;
+        }
+        for (java.lang.annotation.Annotation a : m.getAnnotations()) {
+            String n = a.annotationType().getName();
+            if ("net.minecraftforge.eventbus.api.SubscribeEvent".equals(n)
+                    || "net.neoforged.bus.api.SubscribeEvent".equals(n)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * SA-7.3：一组同路由的静态处理器注册到指定总线（单方法通道，与 ForgeEventBus.registerStatic
+     * 同构的 Handler 记录；同一订阅类在本总线已有处理器 -> 整组按真实 Forge listeners.containsKey 语义忽略）。
+     * 非内核引擎（理论形态）退回整类 register(Class)；addMethod 不可用时逐方法回退 addListener(Consumer)。
+     */
+    private int registerStaticMethods(Object bus, Class<?> subClass, List<Method> methods, String modId) {
+        Object eng;
+        try {
+            eng = bus.getClass().getMethod("engine").invoke(bus);
+        } catch (Throwable t) {
+            throw new IllegalStateException("bus engine not reachable on " + bus.getClass().getName(), t);
+        }
+        if (!(eng instanceof ForgeEventBus feb)) {
+            try {
+                int before = totalHandlers();
+                bus.getClass().getMethod("register", Object.class).invoke(bus, subClass);
+                int n = totalHandlers() - before;
+                NexusLogger.info("ForgeKernel: @EventBusSubscriber " + subClass.getName()
+                        + " registered whole-class on non-kernel bus " + bus.getClass().getName()
+                        + " (+" + n + " handlers)");
+                return n;
+            } catch (Throwable t) {
+                throw new IllegalStateException("whole-class register failed on " + bus.getClass().getName(), t);
+            }
+        }
+        synchronized (feb) {
+            if (feb.isRegistered(subClass)) {
+                NexusLogger.info("ForgeKernel: @EventBusSubscriber " + subClass.getName()
+                        + " already registered on ForgeEventBus[" + feb.name() + "] (mod '" + modId
+                        + "'), duplicate ignored (real Forge semantics)");
+                return 0;
+            }
+            int added = 0;
+            for (Method m : methods) {
+                if (EVENT_BUS_ADD_METHOD != null) {
+                    try {
+                        EVENT_BUS_ADD_METHOD.invoke(feb, m, null, modId);
+                        added++;
+                        continue;
+                    } catch (Throwable t) {
+                        NexusLogger.warn("ForgeKernel: ForgeEventBus.addMethod invoke failed for "
+                                + subClass.getName() + "#" + m.getName() + " (" + t
+                                + ") - falling back to addListener(Consumer)");
+                    }
+                }
+                feb.addListener(m.getParameterTypes()[0], staticInvoker(m), modId);
+                added++;
+            }
+            return added;
+        }
+    }
+
+    /**
+     * SA-7.3：静态处理器的 Consumer 包装（仅 addMethod 不可用时的回退通道）。处理器真实异常包成
+     * IllegalStateException 上抛——不能让 mod 处理器抛出的 CCE/IAE 被 ForgeEventBus 函数式通道当作
+     * "监听类型不匹配" 静默跳过（post 的 attempted-- 分支）。
+     */
+    private static java.util.function.Consumer<Object> staticInvoker(Method m) {
+        m.setAccessible(true);
+        return event -> {
+            try {
+                m.invoke(null, event);
+            } catch (IllegalAccessException ill) {
+                throw new IllegalStateException("static subscriber " + m + " inaccessible", ill);
+            } catch (java.lang.reflect.InvocationTargetException ite) {
+                throw new IllegalStateException("static subscriber " + m + " threw",
+                        ite.getTargetException());
+            }
+        };
     }
 
     /** 读 @EventBusSubscriber 的 Bus 值（缺省 = 游戏总线）。

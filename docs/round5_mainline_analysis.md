@@ -71,3 +71,13 @@ FAILED 12，行为级 FUNCTIONAL 实为 0）能提升多少。
 | §3 观察点逐槽 | GriefPrevention：`Server.getDefaultGameMode` NSME 消失（同舱 `BehaviorProbe … getDefaultGameMode()` ×3 真实调用留痕，SA-4.1 生效），新缺口 `FileConfiguration.isBoolean`；EssentialsX：PluginLogger VerifyError 消失（客户端 NEXUS_LOADED），服务端 onEnable NPE（根因被 handleCrash 掩盖）；Jade：服务端 NEXUS_LOADED，客户端 `BlockHitResult → HitResult` VerifyError；Botania：ICCE/NCDFE 误报 → 形态槽 VerifyError（SA-5.6 预告）；IE：`IModFileInfo.versionString()` NSME；Mekanism：SERVER_ONLY → DUAL_OK（残余 `ModContainer.getModInfo` / `RegistryBuilder.defaultKey` / `LevelTickEvent$Post` / `RegisterLayerDefinitions`）；Dynmap：解析面 RESOLVED，运行期 NSFE 仍在（desc 改写未接线） | `results/dual_end/work/1.21.1/nexus-report.json` + 客户端 harness diagnostic |
 | 轮 3 / 轮 4 宿主 FATAL、混沌 FUNCTIONAL / LOADED / FAILED 基线、`NSME-ROUND` 行 | **尚未以新 dist 重跑**（dual_end 不产出 RCON / plugins 归档 / NSME-ROUND），SA-5.4 / SA-5.10 / SA-4.12 的效果待下一次混沌跑 | `results/master_v8.log` 仍为 07:40–08:24Z 旧 dist 跑 |
 | 1.20.4 真实客户端 GUI | 树内 PASS（`results/real_gui_1204/`，524,651 B），但 `summary.json` 1.20.4 行仍为 04:55Z 旧值（R4-3 开放） | `docs/real_client_gui_proof.md` §8.7.1 / §8.7.2 |
+
+## 6. Round 6 处置指针（Round 7，SA-7.13）
+
+§5 逐槽观察到的 7 槽缺口已由 Round 6（SA-6.1..SA-6.16，集成 commit `262963f`，累计 96 子代理）做源码级根修：
+Botania 形态槽 VerifyError → SA-6.1 值转换桥；IE `IModFileInfo.versionString` → SA-6.2；GriefPrevention `isBoolean` → SA-6.3；
+EssentialsX onEnable NPE 真因（`getBukkitVersion` 契约）→ SA-6.4；Dynmap `dfy.q` 翻译期 desc 改写 → SA-6.5；
+FarmersDelight `PLACEMENT_MODIFIER_TYPE` → SA-6.6；Jade → SA-6.15 十项诊断清单（未修）。
+**槽位 → 修法 → 残余的完整映射、R6-16-3 八项对账与 Round 7 复测观察点见 `docs/round6_rootfix_map.md`**；
+逐条成果全文见 `CHANGELOG.md` v9.7「Round 6 完成」段。边界不变：Round 6 全部为纯 JVM 冒烟级，双端 / 混沌
+均未以 10:12Z 重建的 dist 复测，本文件 §5 的 7/14 仍是最新双端数字。

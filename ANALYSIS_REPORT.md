@@ -183,8 +183,10 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 4. **v7 无战报存世**：唯一证据 `dist/nexus-loader-v7-reference.jar`（见
    `CHANGELOG.md` v7 节），不虚构其改动。
 5. **终态指标已回填但为在途快照**：见下节，槽位已由 `tools/verify_docs.py --fix` 复算回填
-   （v9.7 Round 6 快照，SA-6.16），并行子代理在途落码可能造成漂移，以集成时复算为准；
-   Round 4 / Round 5 在途红项均已在各自集成后归零（Round 6 入档时点只读复算：empty=0 / 100.000% / 六类全 0），
+   （v9.7 Round 7 快照，SA-7.13），并行子代理在途落码可能造成漂移，以集成时复算为准；
+   Round 4 / Round 5 / Round 6 在途红项均已在各自集成后归零（Round 6 的 `SwallowedCauseCapture.flush` EMPTY_BODY 由集成补
+   `BehaviorProbe.record` 留痕）；**Round 7 入档时点另有 1 处在途红项**（`src/net/minecraft/core/MappedRegistry.java` `wrapAsHolder`
+   LITERAL_BODY 1 / empty=1 / 99.997%，并行落码中间态，见终态指标注），
    文档只回填不改代码。
 6. **dual_end 1.21.1 宿主级非绿（最新：2027-01-02 09:32Z 新 dist 复测，`results/dual_end/dual_1.21.1.json`；
    07:33Z 旧 dist 同集为 DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2）**：14 槽
@@ -206,6 +208,18 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    `BotaniaAPI.<clinit> putstatic` 形态槽 VerifyError（值转换桥未落）；SA-5.3 种子门控仅在服务端舱生效（客户端 harness
    的 FarmersDelight 仍 defineList NSME）；SA-5.5 解析面 `dfy.q` 已 RESOLVED 但翻译期 desc 改写未接线，Dynmap 运行期
    NSFE 仍在。上述均为 Round 6+ 的具体缺口，逐字诊断见 `CHANGELOG.md` v9.7「dual_end 1.21.1 新 dist 复测」段 ③。
+   **Round 6 处置回填（SA-7.13 入档；逐条见 `CHANGELOG.md` v9.7「Round 6 完成」段，索引 `docs/round6_rootfix_map.md`）**：
+   值转换桥 → SA-6.1 落地（真实 Botania jar 冒烟 `BotaniaAPI.<clinit>` 不再 VerifyError）；`IModFileInfo.versionString` →
+   SA-6.2 落地；`FileConfiguration.isBoolean` → SA-6.3 落地；翻译期 desc 改写 → SA-6.5 落地（`getstatic dfy.q:Ljs;`）；
+   客户端 FD defineList 种子缺口 → Round 6 未涉及（仍开放）；Jade `BlockHitResult → HitResult` → SA-6.15 诊断为十项
+   清单之首（修复未落）。EssentialsX 服务端 NPE 的真因经 SA-6.4 定位为 `getBukkitVersion()` 违反
+   `<mc>-R<rev>[-SNAPSHOT]` 契约（NPE 为 `handleCrash → onDisable` 的次生异常）。
+9. **Round 6 修复的验证边界（2027-01-02，commit `262963f`；SA-7.13 入档）**：Round 6 的 16 项交付全部为"规定命令编译 +
+   纯 JVM 冒烟"级（各代理冒烟在仓库外隔离目录，未启动游戏）；集成后 `dist/` 于 10:12Z 重建，但 `results/dual_end/summary.json`
+   generatedAt 仍为 09:32:45Z、`results/master_v8.log` 仍为 08:24Z——**双端与混沌均未以 Round 6 dist 复测，不宣称任何槽位翻转**。
+   同轮验收链变更（SA-6.14 verify_round dispatch 旁证、SA-6.12 rcon_client `RCON-SUMMARY`、SA-6.13 早停归档）会改变后续混沌跑的
+   FUNCTIONAL 计数口径：(a) 类在 RCON 响应为空时可用内核 dispatch 行旁证（显式否定文案仍否决），因此 Round 7+ 的 FUNCTIONAL
+   数字与轮 5–16 基线（FUNCTIONAL 3 / LOADED 58 / FAILED 12）**不可直接横向比较**，复测报告须标注 `BEHAVIOR-EVIDENCE … dispatch=N`。
 
 ## §7 语料与证据目录清单（corpus）
 
@@ -215,7 +229,7 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 | `src/` | 源码树（手写内核 + 生成域 net/minecraft、org/bukkit、net/minecraftforge、net/neoforged、org/quiltmc、me/ichun、cpw/mods、com/mojang 等） |
 | `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py、xwd2png.py（v9.7 XWD→PNG）等） |
 | `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）等） |
-| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md（§8.7.1 1.20.4 证据 (A) 级）、Round 5 主线分析索引 round5_mainline_analysis.md）与继承链产物（inheritance/） |
+| `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md（§8.7.1 1.20.4 证据 (A) 级）、Round 5 主线分析索引 round5_mainline_analysis.md、Round 6 根修映射索引 round6_rootfix_map.md（SA-7.13：dual_end 09:32Z 失败队列 7 槽 → Round 6 修法 → 残余 / R6-16-3 八项对账 / 复测观察点））与继承链产物（inheritance/） |
 | `real_client/` | 真实 Mojang 客户端资产（1.21.1 + 1.20.4 client jar + libraries + natives + assets 索引 17/12；v9.7 证明链输入） |
 | `dist/` | 构建制品与 maven/lib/fixtures 布局 |
 | `verifier-src/` | nexus-verifier 轮次验收 mod 源码 |
@@ -241,24 +255,31 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **v9.7 Round 6 快照**（2027-01-02 09:48Z，SA-6.16 文档同步 `verify_docs.py --fix` 复算回填，具体值以表内
-> 锚点为准，并行落码仍在进行、以最后一次 `--fix` 回填为准）：入档前只读基线 `checked=342 references, missing=6`
+> **v9.7 Round 7 快照**（2027-01-02，SA-7.13 文档同步 Round 7 `verify_docs.py --fix` 复算回填，具体值以表内
+> 锚点为准，Round 7 并行落码仍在进行、以最后一次 `--fix` 回填为准）：入档前只读基线 `checked=355 references, missing=0`
+> （Round 6 集成 commit `262963f` 后主代理 10:07Z 已回填：31495 / 1585 / 25716 / 4194 / 100.000 / 0 / 7824，六类全 0）；
+> SA-7.13 `--fix` 两次终跑均 missing=0：首次 `updated 10 metrics, missing=0`（并行落码漂移 methods 31495→31502 / files 7824→7826），
+> 末次 `updated 13 metrics, missing=0`（methods 31502→31659 / recorded 25721→25787 / handwritten 4197→4287 / files 7826→7822）。
+> **Round 7 在途红项如实**：末次回填时 `bodies.empty=1` / `LITERAL_BODY=1` / 覆盖率 99.997%（`src/net/minecraft/core/MappedRegistry.java`
+> `wrapAsHolder`，`tools/ast_report.json` 10:27Z 实查；其余五类为 0）——属 Round 7 并行落码中间态，文档只回填不改代码，需文件属主在
+> Round 7 收尾时归零；门禁 [1/8]/[3/8]/[7/8] 对应项在归零前会 FAIL。
+> Round 6 快照历史（SA-6.16，09:48Z）：入档前只读基线 `checked=342 references, missing=6`
 > （Round 5 集成后漂移 31328→31335 / 25674→25681 / 7824→7825），`--fix` 后 `updated 13 metrics`。Round 5 快照历史
 > （SA-5.16，09:00–09:03Z）：09:00Z `updated 13 metrics, missing=0`（Round 4 集成后首次复算：31152→31221 / 3966→3988），
 > 09:02Z / 09:03Z 各再 `updated 6 metrics, missing=0`（31221→31229→31306 / 3988→3990→4060），Round 5 集成时表内值
 > 31328 / 1585 / 25674 / 4069 / 100.000 / 0 / 7824。相对 Round 4 快照（07:58Z，31152 / 1585 / 25601 / 3966 / 100.000 / 0 / 7823）
-> 的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）与 Round 6 并行落码。
-> **红项状态**：Round 4 与 Round 5 在途红项均已在各自集成后归零（09:40Z 只读复算六类全 0 / empty=0 / 100.000%）；
-> **Round 6 并行落码在途新增 1 处**——`bodies.empty=1` / `EMPTY_BODY=1` / 覆盖率 99.997%（`src/nexus/bukkit/BukkitKernel.java`
-> `SwallowedCauseCapture.flush`，`tools/ast_report.json` 实查；其余五类为 0）——属并行落码中间态（本代理只改文档，未触碰 src），
-> 文档只回填复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项在落码收尾前会 FAIL，需文件属主在 Round 6 收尾时归零。后续漂移由 verify_docs 如实报 missing。
+> 的增量来自 Round 4 集成（commit `7479027`）、Round 5 集成（commit `4619aa7`）、Round 6 集成（commit `262963f`）与各轮并行落码。
+> **红项状态**：Round 4 与 Round 5 在途红项均已在各自集成后归零；Round 6 并行落码在途的 1 处（`bodies.empty=1` /
+> `EMPTY_BODY=1` / 覆盖率 99.997%，`src/nexus/bukkit/BukkitKernel.java` `SwallowedCauseCapture.flush`，SA-6.16 快照）
+> **亦已在 Round 6 集成时归零**（flush 补 `BehaviorProbe.record` 留痕；入档时点 `tools/ast_report.json` 10:18Z 实查六类全 0）。
+> 文档只回填复算值不改代码；后续漂移由 verify_docs 如实报 missing。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 31495 | `tools/coverage_checker.py` |
-| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25716 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4194 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31757 | `tools/coverage_checker.py` |
+| 状态化数 | <!--VERIFY:metric=methods.stateful--> 1583 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25776 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 4398 | `tools/coverage_checker.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
 | AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7824 | `tools/ast_analyzer.py` |

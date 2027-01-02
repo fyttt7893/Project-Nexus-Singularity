@@ -27,6 +27,14 @@
 #       （R7-10：<jar>.nexus-meta sidecar 同批拷入 stage —— readSidecarVersion
 #       sibling 命中 -> modVersion 就位 -> remapForgeSrgForHost+attachSrgChain 挂链
 #       前置解锁，R6-8 §4 Mekanism NSME 复跑根因修复）
+#   [1-RCON] Round 7 SA-7.8（SA-4.9 REQUEST#1 / SA-6.14 REQUEST#3 落地）：Done 之后、
+#       NEXUS-ROUND-SUMMARY 等待之前发 RCON 子命令探针（本 runner 此前配置了
+#       enable-rcon 却从不调用 rcon_client.py —— 双端 Bukkit 插件永远拿不到 (a) 类
+#       行为证据）。命令集按 stage 内 Bukkit 插件动态选择：$STAGE/{mods,plugins}/*.jar
+#       的 plugin.yml commands: 首键（= HostCommandBridge.registerLiteral 注册的字面量，
+#       别名不注册），每插件取首个命令 c 发 c / "c version" / "c info" 三形态 + 固定
+#       list / nexus-verify；落 $STAGE/rcon.log（dual_end_judge.py 与 verify_round --dir
+#       同读）。dry-run 不启动 RCON，只打 RCON-PROBE: DRYRUN 行（命令集同函数解析）。
 #   [2] 客户端端：nexus.load.ClientHarness 无头驱动（-Dnexus.side=client + 真实
 #       client.jar 隔离舱类路径），同一模组集逐 mod 采集客户端判定
 #       （R6-11：声明依赖 jar 经 extras 参数传入舱内，双端依赖可见性一致）
@@ -103,9 +111,15 @@ TIMEOUT_PROBE=900    # NEXUS-ROUND-SUMMARY 的最长秒数（master_v8: 450×2s�
 TIMEOUT_CLIENT=300   # 单 mod ClientHarness 的最长秒数（内部探测看门狗 20s）
 TIMEOUT_REAL_GUI=420 # [2b-A] 真实客户端 GUI 主轨轮询上限秒数（real_client_gui_test.sh --timeout）
 DRY_RUN=0
+# [1-RCON] SA-7.8：动态命令集参数——每宿主最多取前 N 个 Bukkit 插件（plugin.yml commands:
+# 首键，jar 文件名序；缺省 6 覆盖 1.21.1 模组集全部 6 个带命令插件：Chunky/CoreProtect/
+# Dynmap/EssentialsX/GriefPrevention/LuckPerms），每命令 c 发 c / "c version" / "c info"
+# 三形态；固定前缀 list / nexus-verify。环境变量 DUAL_END_RCON_PLUGINS_MAX 覆盖。
+RCON_PROBE_PLUGINS_MAX="${DUAL_END_RCON_PLUGINS_MAX:-6}"
+RCON_PROBE_SUBCMDS="version info"
 
 usage() {
-   sed -n '2,58p' "$0" | sed 's/^# \{0,1\}//'   # 止于"启动参数来源"块末行（改头部需同步）
+   sed -n '2,66p' "$0" | sed 's/^# \{0,1\}//'   # 止于"启动参数来源"服务端 JVM 参数条（改头部需同步；R7-8 +8 行）
   cat <<'EOF'
 参数:
   --hosts <csv>     宿主版本子集（缺省全部五个；未知宿主拒绝执行）
@@ -117,6 +131,7 @@ usage() {
                     超时（秒；real-gui = [2b-A] 真实客户端 GUI 主轨轮询上限，缺省 420）
 环境变量: DUAL_END_JDK / JDK 覆盖 JDK21 路径；REAL_CLIENT_XMX / REAL_CLIENT_DISPLAY
           透传 real_client_gui_test.sh（真实客户端堆上限 / Xvfb 显示号）
+          DUAL_END_RCON_PLUGINS_MAX 覆盖 [1-RCON] 探针取前 N 个 Bukkit 插件命令（缺省 6）
 EOF
 }
 
@@ -161,6 +176,74 @@ echo "root:   $ROOT"
 echo "jdk:    $JDK ($("$JAVABIN" -version 2>&1 | head -1))"
 echo "hosts:  $HOSTS | slots/host=$SLOTS | client-host=$CLIENT_HOST | dry-run=$DRY_RUN"
 echo "start:  $(date -u +%FT%TZ)"
+
+# ---------------- [1-RCON] SA-7.8：RCON 探针命令集解析（dry-run 与真实执行共用同一函数） ----------------
+# 命令集 = 固定 list / nexus-verify（会话 sanity + 内核翻译验收，与 master_test_runner_v8.sh
+# [7/8] 同集）+ 按 modset 中 Bukkit 插件动态选择：jar 根 plugin.yml 的 commands: 一级键即
+# Bukkit PluginCommand 注册名，亦即内核 HostCommandBridge.registerLiteral 注册进宿主 Brigadier
+# 的字面量名（src/nexus/bukkit/HostCommandBridge.java:128 只注册 cmd.getName()，plugin.yml
+# aliases 不注册——'lp' 不在注册面，'luckperms' 才是；故命令集必须取 commands: 键而非别名）。
+# 每插件取首个注册命令 c（文件名序，最多 N 个插件），发 c / "c version" / "c info" 三形态：
+#   - 子命令形态（主代理指定验收面）：当前桥为 bare literal 无参数节点，Brigadier 对带尾随
+#     输入的 bare literal 抛 "Incorrect argument for command"（brigadier 1.0.18/1.3.10 实测，
+#     executor 不被调用；round_16 'nexus diag' 同症），judge 按 SA-6.14 否定文案过滤为 SYNTAX
+#     不计证据——桥注册参数节点后无需改 runner 即自动生效；
+#   - bare 形态在当前桥下才真实到达插件 executor（SA-6.14 dispatch 旁证亦只认 bare 标签）。
+# 解析口径与 dual_end_judge.py rcon_plugin_commands 同构（归属判定需同一命令集；改动需同步）。
+rcon_probe_cmds() {   # $1=最多插件数；$2=子命令列表（空格分隔）；其余参数=jar 路径（可空）。stdout 每行一条命令。
+  python3 - "$@" <<'PY'
+import os, re, sys, zipfile
+
+max_plugins = max(0, int(sys.argv[1]))
+SUBCMDS = sys.argv[2].split()
+jars = [p for p in sys.argv[3:] if os.path.isfile(p)]
+FIXED = ["list", "nexus-verify"]
+
+
+def plugin_commands(path):
+    """jar 根 plugin.yml commands: 一级键列表（容忍 2/4 空格缩进与注释；流式 {} 写法不解析）。"""
+    try:
+        with zipfile.ZipFile(path) as z:
+            if "plugin.yml" not in z.namelist():
+                return []
+            txt = z.read("plugin.yml").decode("utf-8", "replace")
+    except Exception:
+        return []
+    cmds, in_cmds, indent = [], False, None
+    for line in txt.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if not line[0].isspace():
+            in_cmds = line.rstrip() == "commands:"
+            indent = None
+            continue
+        if not in_cmds:
+            continue
+        cur = len(line) - len(line.lstrip())
+        if indent is None:
+            indent = cur
+        if cur == indent:
+            m = re.match(r"^[A-Za-z0-9_.\-]+(?=\s*:)", line.strip())
+            if m:
+                cmds.append(m.group(0))
+    return cmds
+
+
+picked = []
+for jp in sorted(jars, key=lambda p: os.path.basename(p).lower()):
+    if len(picked) >= max_plugins:
+        break
+    cs = plugin_commands(jp)
+    if cs:
+        picked.append((os.path.basename(jp), cs[0]))
+out = list(FIXED)
+for _jar, c in picked:
+    out.append(c)
+    out.extend("%s %s" % (c, s) for s in SUBCMDS)
+for c in out:
+    print(c)
+PY
+}
 
 # ---------------- [0] 计划构建 + 资产就位（硬门禁） ----------------
 PLAN_ARGS=(--hosts "$HOSTS_ARG" --slots "$SLOTS" --client-host "$CLIENT_HOST"
@@ -368,6 +451,24 @@ if [ "$DRY_RUN" = "1" ]; then
       echo "REAL-CLIENT-GUI: DRYRUN (version=$DRY_GUI_VERSION host=$DRY_HOST 资产缺失 real_client/$DRY_GUI_VERSION/{classpath.txt,launch.properties}; 真实执行前需: python3 scripts/fetch_real_client.py --version $DRY_GUI_VERSION)"
     fi
   done
+  # [1-RCON] SA-7.8：dry-run 不启动 RCON 会话，只按同一解析函数（rcon_probe_cmds）打印
+  # 将要发送的命令集——jar 来源 = 计划模组集 + [0b] 依赖 jar（真实执行扫 $STAGE/{mods,plugins}
+  # 的同一批文件），命令集与宿主无关故只打一行。
+  mapfile -t DRY_RCON_JARS < <(python3 -c "
+import json
+for m in json.load(open('$PLAN_JSON')).get('modset', []):
+    if m.get('path'):
+        print(m['path'])
+try:
+    for d in json.load(open('$DEPS_JSON')).get('stageFiles', []):
+        print(d['path'])
+except Exception:
+    pass
+")
+  mapfile -t DRY_RCON_CMDS < <(rcon_probe_cmds "$RCON_PROBE_PLUGINS_MAX" "$RCON_PROBE_SUBCMDS" "${DRY_RCON_JARS[@]}")
+  RCON_SUB_N=$(wc -w <<< "$RCON_PROBE_SUBCMDS")
+  DRY_RCON_PLUGINS=$(( (${#DRY_RCON_CMDS[@]} - 2) / (1 + RCON_SUB_N) ))
+  echo "RCON-PROBE: DRYRUN (port=$RCON_PORT plugins<=$RCON_PROBE_PLUGINS_MAX picked=$DRY_RCON_PLUGINS cmds=${#DRY_RCON_CMDS[@]}: $(IFS='|'; echo "${DRY_RCON_CMDS[*]}"); RCON 会话未启动)"
   python3 -c "
 import json
 d = json.load(open('$DEPS_JSON'))
@@ -696,6 +797,46 @@ PY
     echo "   服务端 Done (~$((i*2))s)，等待 NEXUS-ROUND-SUMMARY ..."
   fi
 
+  # ---------- [1-RCON] RCON 子命令验收探针（Round 7 SA-7.8；SA-4.9 REQUEST#1 / SA-6.14 REQUEST#3） ----------
+  # 根因：本 runner 配置了 enable-rcon/rcon.port/rcon.password 却从不调用 rcon_client.py——
+  # 双端测试中 Bukkit 插件永远拿不到 (a) 类 RCON 行为证据（results/dual_end/work/1.21.1 无
+  # rcon.log，CoreProtect co:NONE），而混沌主控 [7/8] 有 RCON 段、双端没有。
+  # 位置：Done 之后、NEXUS-ROUND-SUMMARY 等待之前——Done 时插件 onEnable 已完成（命令已注册
+  # 进宿主 Brigadier），且不依赖探测是否在窗口内收尾（R4 capture 域：forge/bukkit 系每 mod
+  # 空待 180s 时 SUMMARY 可能缺席，RCON 证据仍落盘）。
+  # 命令集：rcon_probe_cmds（见函数注释：固定 list/nexus-verify + stage 内 Bukkit 插件
+  # plugin.yml commands: 首键的 c / "c version" / "c info" 三形态）；rcon.log 落 $STAGE/rcon.log
+  # （dual_end_judge.py --stage 同读；verify_round.py --dir $STAGE 亦可直接消费）。
+  # 会话失败（rcon_client.py 非零：截断/断连/认证失败）记 failures.txt 证据账，不中断宿主——
+  # 证据缺席不等于宿主失败，judge 记 rconProbe.sessionOk=false 供人工复核。
+  RCON_LOG="$STAGE/rcon.log"
+  RCON_RC=""
+  rm -f "$RCON_LOG"
+  if [ "$DONE" = "1" ]; then
+    RCON_JARS=()
+    for j in "$STAGE"/mods/*.jar "$STAGE"/plugins/*.jar; do
+      [ -f "$j" ] && RCON_JARS+=("$j")
+    done
+    mapfile -t RCON_CMDS < <(rcon_probe_cmds "$RCON_PROBE_PLUGINS_MAX" "$RCON_PROBE_SUBCMDS" "${RCON_JARS[@]}")
+    RCON_SUB_N=$(wc -w <<< "$RCON_PROBE_SUBCMDS")
+    RCON_PLUGINS=$(( (${#RCON_CMDS[@]} - 2) / (1 + RCON_SUB_N) ))
+    echo "   -- [1-RCON] RCON 子命令验收探针: 127.0.0.1:$RCON_PORT cmds=${#RCON_CMDS[@]} (plugins=$RCON_PLUGINS/$RCON_PROBE_PLUGINS_MAX, jars=${#RCON_JARS[@]})"
+    echo "      RCON-CMDS: $(IFS='|'; echo "${RCON_CMDS[*]}")"
+    RCON_RC=0
+    python3 scripts/rcon_client.py 127.0.0.1 "$RCON_PORT" "$RCON_PASS" "${RCON_CMDS[@]}" \
+      > "$RCON_LOG" 2>&1 || RCON_RC=$?
+    RCON_SUMMARY_LINE=$(grep -m1 "^RCON-SUMMARY " "$RCON_LOG" 2>/dev/null)
+    if [ "$RCON_RC" = "0" ]; then
+      echo "   RCON-PROBE: OK (rc=0 ${RCON_SUMMARY_LINE:-RCON-SUMMARY absent} -> rcon.log)"
+    else
+      echo "   RCON-PROBE: FAIL (rc=$RCON_RC ${RCON_SUMMARY_LINE:-RCON-SUMMARY absent} -> rcon.log；证据按已落盘段计)"
+      echo "$HOST rcon-session-failed rc=$RCON_RC ${RCON_SUMMARY_LINE#RCON-SUMMARY }" >> "$RESULTS_DIR/failures.txt"
+    fi
+    head -8 "$RCON_LOG" 2>/dev/null | sed 's/^/      /'
+  else
+    echo "   RCON-PROBE: SKIP (服务端未 Done——不启动 RCON 会话)"
+  fi
+
   SUMMARY=0
   if [ "$DONE" = "1" ]; then
     for j in $(seq 1 $((TIMEOUT_PROBE / 2))); do
@@ -996,12 +1137,17 @@ INNER_EOS
   fi
 
   # ---------- [3] 联合判定 + 结果落盘（V9.7：real_client_gui.json 经 --real-client-gui-*
-  # 双通道合入 judge -> realClientGui 字段；主轨已 PASS 才会走到这里） ----------
+  # 双通道合入 judge -> realClientGui 字段；主轨已 PASS 才会走到这里。
+  # SA-7.8：[1-RCON] 探针退出码经 --rcon-probe-rc 传入（runner 通道；judge 独立读
+  # stage/rcon.log 复验，证据缺席不影响 verdict） ----------
+  JUDGE_RCON_ARGS=()
+  [ -n "$RCON_RC" ] && JUDGE_RCON_ARGS=(--rcon-probe-rc "$RCON_RC")
   if python3 scripts/dual_end_judge.py --host "$HOST" --stage "$STAGE" \
       --plan "$PLAN_JSON" --out "$RESULTS_DIR" \
       --server-done "$DONE" --round-summary "$SUMMARY" --stopped-clean "$STOP_CLEAN" \
       --gui-ok "$GUI_OK" \
-      --real-client-gui-json "$GUI_REAL_JSON" --real-client-gui-rc "$GUI_REAL_RC"; then
+      --real-client-gui-json "$GUI_REAL_JSON" --real-client-gui-rc "$GUI_REAL_RC" \
+      "${JUDGE_RCON_ARGS[@]}"; then
     HOST_VERDICT=$(python3 -c "
 import json
 r = json.load(open('$RESULTS_DIR/dual_$HOST.json'))

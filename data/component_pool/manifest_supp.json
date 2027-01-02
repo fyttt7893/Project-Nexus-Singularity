@@ -1,0 +1,2304 @@
+{
+ "segment": "round7_supp",
+ "agent": "SA-7.15",
+ "generatedAt": "2027-01-02T10:23:02Z",
+ "budgetBytes": 500000000,
+ "spentBytes": 0,
+ "entryCount": 59,
+ "downloadedThisRun": 0,
+ "alreadyPresent": 59,
+ "skipped": [
+  {
+   "slug": "worldguard",
+   "file": "worldguard-bukkit-7.0.12-dist.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "85689d36f5fc052031f1df37e44bb608cf075314"
+  },
+  {
+   "slug": "placeholderapi",
+   "file": "PlaceholderAPI-2.12.3.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "c8ff2d014f159757b0c978a2f49ba7e56c5df467"
+  },
+  {
+   "slug": "multiverse-signportals",
+   "file": "multiverse-signportals-5.0.4.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "a5960ce2b2696557747a4d12504d2235def0e3f2"
+  },
+  {
+   "slug": "viaversion",
+   "file": "ViaVersion-5.13.3-SNAPSHOT.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "12465a9151a2c18b321209ef5b594c3643322a83"
+  },
+  {
+   "slug": "viabackwards",
+   "file": "ViaBackwards-5.13.3-SNAPSHOT.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "a265a71060e48625b568a25ea07bfc58723ef95c"
+  },
+  {
+   "slug": "viarewind",
+   "file": "ViaRewind-5.0.1-SNAPSHOT.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "95d7024e690d8bd8866b7eb7dd2904ba590f2823"
+  },
+  {
+   "slug": "geyser",
+   "file": "Geyser-Spigot.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "8b58a4ba1268979961ae2bf8443e6f835b319130"
+  },
+  {
+   "slug": "floodgate",
+   "file": "Floodgate-Neoforge-2.2.4-b38.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "51042e5e1ea8787d4b29de4da0068ec4c188c4c6"
+  },
+  {
+   "slug": "skript",
+   "file": "Skript-2.15.4.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "3ca6bdf37856e5a0492f5b7e3199ef69abbcdf96"
+  },
+  {
+   "slug": "skbee",
+   "file": "SkBee-3.13.3.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "417e140a232250e51e5e5727f045adf454f99123"
+  },
+  {
+   "slug": "towny",
+   "file": "Towny-0.103.3.0.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "479eba4a49200d573be4a0c14127c311ca3630a3"
+  },
+  {
+   "slug": "discordsrv",
+   "file": "DiscordSRV-Build-1.30.6.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "f8bbad8c45981708a07de37b7a1732830c7053a5"
+  },
+  {
+   "slug": "skinsrestorer",
+   "file": "SkinsRestorer.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "9601dc83ad95d8a42971c45ecc3a16ad6b4a9339"
+  },
+  {
+   "slug": "fastasyncworldedit",
+   "file": "FastAsyncWorldEdit-Paper-2.17.0.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "0e5cb57d3bcc9b0a6e24a4b12560c041ebc89214"
+  },
+  {
+   "slug": "commandpanels",
+   "file": "CommandPanels-4.2.6.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "ddd5e00957e9775e0bb1a283cdd44a7d28685588"
+  },
+  {
+   "slug": "playerpoints",
+   "file": "PlayerPoints-3.3.5.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "a2c7422de3e8da17247da6fd7e0abbe8ff530de0"
+  },
+  {
+   "slug": "chestshop",
+   "file": "ChestShop.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "950ce85adec8342fc8a46888a2fb7288b810bf5b"
+  },
+  {
+   "slug": "essentialsx-spawn",
+   "file": "EssentialsXSpawn-2.22.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6ce8f5053f301ec7477c112857d3175b7700b945"
+  },
+  {
+   "slug": "essentialsx-protect",
+   "file": "EssentialsXProtect-2.22.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "453196ee93b91f540391a532c0b20be65167dfa2"
+  },
+  {
+   "slug": "itemedit",
+   "file": "ItemEdit-3.7.10.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "2a3407ad8f4b797b58b17348e0b3458a78798f52"
+  },
+  {
+   "slug": "infernal-mobs",
+   "file": "InfernalMobs.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "41138f1abe5b3a9f2788db1b2e45834c12b3ca83"
+  },
+  {
+   "slug": "packetevents",
+   "file": "packetevents-spigot-2.15.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "48878d8fea6643029c460b5a392daa38940997a8"
+  },
+  {
+   "slug": "plugmanx",
+   "file": "PlugManX-3.0.2.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "44c501cdd95d91c65ed2feb655aa06b5f00af85c"
+  },
+  {
+   "slug": "serverutils",
+   "file": "ServerUtils-Bukkit-3.5.4.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "743c70bb0994aa4151eb9884786dd3960cbfe212"
+  },
+  {
+   "slug": "squaremap",
+   "file": "squaremap-paper-mc1.21.1-1.3.2.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "02aadf32c522443339c023d97cf9a123c2a057f6"
+  },
+  {
+   "slug": "pl3xmap",
+   "file": "Pl3xMap-1.21.1-508.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "965268a636b42b0820732016ecdbe6964d316957"
+  },
+  {
+   "slug": "bluemap",
+   "file": "bluemap-5.14-paper.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "3400e8774027979e05a16edffaa260b30086fff0"
+  },
+  {
+   "slug": "deathmessages",
+   "file": "DeathMessages-1.0.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "c51878d97e527eb96b724ce6f4ac275116fd14ee"
+  },
+  {
+   "slug": "dead-chest",
+   "file": "dead-chest-4.31.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "693854a1fd35aeab6a9fa36afb88868fad2874b0"
+  },
+  {
+   "slug": "mute",
+   "file": "Mute-1.0.0.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "ffaed04f5a14084de87c2f59a1f5ce408567b58f"
+  },
+  {
+   "slug": "chatsentinel",
+   "file": "ChatSentinel.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "3592c729ed521df1bdfcaff7666f90a8a4f7a6cc"
+  },
+  {
+   "slug": "randomteleport",
+   "file": "RandomTeleport.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "ad2088b6ffe6cb657ce1ab343f560cb1a318db2e"
+  },
+  {
+   "slug": "parties",
+   "file": "Parties-3.2.9.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6df776e4212f8e4b1051e8f6d985a8ac8108042b"
+  },
+  {
+   "slug": "simpleclans",
+   "file": "SimpleClans.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "afb4c99cf17b78af504fc3c2ad05336b5429c2de"
+  },
+  {
+   "slug": "chunkloader",
+   "file": "ChunkLoader-1.0.8.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "e1735e9e580755dc4cce04e317b81107294160ed"
+  },
+  {
+   "slug": "ae2",
+   "file": "appliedenergistics2-19.2.20.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28"
+  },
+  {
+   "slug": "quark",
+   "file": "Quark-4.1-492.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "eaf97d672a3ae1ca74a6048c8236bc2ab67fc034"
+  },
+  {
+   "slug": "zeta",
+   "file": "Zeta-1.1-41.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "494fda38fd83341e5b72d026e79218e61c2d9212"
+  },
+  {
+   "slug": "ae2things",
+   "file": "AE2Things-1.3.2.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "f29e6d8426608086d8f9924915c6f6c017aaaef9"
+  },
+  {
+   "slug": "applied-botanics",
+   "file": "appbot-1.6.0-alpha.3.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "569e0acb36cba150537291b23b7413fa7ee37d7d"
+  },
+  {
+   "slug": "applied-energistics-2-wireless-terminals",
+   "file": "ae2wtlib-19.6.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "2c6950e74b01478d5f208dc97ab851880cb26f52"
+  },
+  {
+   "slug": "sodium",
+   "file": "sodium-fabric-0.8.15+mc1.21.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "b3010f80fdc0d2b152bdf8185a614b55a910a455"
+  },
+  {
+   "slug": "modmenu",
+   "file": "modmenu-11.0.5.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "2321d890a25b5985eba576d7cd8fe9a9c136e33d"
+  },
+  {
+   "slug": "emi",
+   "file": "emi-1.1.24+1.21.1+fabric.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6abcf2a10a629e401bff73a8fd1ad328a72b1482"
+  },
+  {
+   "slug": "fabric-api",
+   "file": "fabric-api-0.116.19+1.21.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf"
+  },
+  {
+   "slug": "architectury-api",
+   "file": "architectury-13.0.12-fabric.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "40207f77dcce4b19e64d2ad8ec53ecdf53147278"
+  },
+  {
+   "slug": "cloth-config",
+   "file": "cloth-config-15.0.166-fabric.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "7953cdac56f2849b7232c68e8bebb9168c8e312f"
+  },
+  {
+   "slug": "wthit",
+   "file": "wthit-1.21.1-fabric-12.11.0.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "dfd65ab1586e2971ba95b71b28f8bb45e8fbb186"
+  },
+  {
+   "slug": "terralith",
+   "file": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "d4a9fe71b841f70edfb4b280f9bf5c58e4a28224"
+  },
+  {
+   "slug": "modernfix",
+   "file": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da"
+  },
+  {
+   "slug": "refined-storage",
+   "file": "refinedstorage-neoforge-2.0.15.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "063233fb51129a2a48b8dc9006409c2e08539ca8"
+  },
+  {
+   "slug": "pipez",
+   "file": "pipez-neoforge-1.21.1-1.2.31.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "a5671f7e8d38dfc092ace4091250e8f9e1245e1e"
+  },
+  {
+   "slug": "chipped",
+   "file": "chipped-neoforge-1.21.1-4.0.2.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6f5395f58139802edfde7cb9170279f92f291971"
+  },
+  {
+   "slug": "supplementaries",
+   "file": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "7bc1443114a509957e685eaddff7feef46961e29"
+  },
+  {
+   "slug": "thermal-foundation",
+   "file": "thermal_foundation-1.20.1-11.0.6.70.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "7c1fbd79c9bda7478560faa886eaadf0dd8d181f"
+  },
+  {
+   "slug": "biomes-o-plenty",
+   "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "ed925c3d9cad3212747b283511534354f008a9a4"
+  },
+  {
+   "slug": "yungs-better-mineshafts",
+   "file": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6a14e1d8201f068ca87ef8333e471c5378955906"
+  },
+  {
+   "slug": "moonlight",
+   "file": "moonlight-1.21.1-3.9.14-neoforge.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "a393041f978702f7e6aad39a57e406a22d285306"
+  },
+  {
+   "slug": "cofh-core",
+   "file": "cofh_core-1.20.1-11.0.2.56.jar",
+   "reason": "already-present+sha1-ok",
+   "sha1": "6f7c0056fece31bf393df450d79482810ed444af"
+  }
+ ],
+ "failed": [],
+ "entries": [
+  {
+   "slug": "worldguard",
+   "project": "https://modrinth.com/project/worldguard",
+   "file": "worldguard-bukkit-7.0.12-dist.jar",
+   "bytes": 1163769,
+   "sha1": "85689d36f5fc052031f1df37e44bb608cf075314",
+   "apiSha1": "85689d36f5fc052031f1df37e44bb608cf075314",
+   "version": "7.0.12",
+   "versionType": "release",
+   "loaders": [
+    "paper",
+    "spigot",
+    "bukkit"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/J66QOTLZ/worldguard-bukkit-7.0.12-dist.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "区域保护（已有 7.0.9-dist，本条为 7.0.22 增补） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:57Z"
+  },
+  {
+   "slug": "placeholderapi",
+   "project": "https://modrinth.com/project/placeholderapi",
+   "file": "PlaceholderAPI-2.12.3.jar",
+   "bytes": 1160690,
+   "sha1": "c8ff2d014f159757b0c978a2f49ba7e56c5df467",
+   "apiSha1": "c8ff2d014f159757b0c978a2f49ba7e56c5df467",
+   "version": "2.12.3",
+   "versionType": "release",
+   "loaders": [
+    "paper",
+    "spigot",
+    "bukkit"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/lKEzGugV/versions/pIvQcXW8/PlaceholderAPI-2.12.3.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "占位符 API（池内 placeholder-api 是 Fabric 同名不同项目） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:57Z"
+  },
+  {
+   "slug": "multiverse-signportals",
+   "project": "https://modrinth.com/project/multiverse-signportals",
+   "file": "multiverse-signportals-5.0.4.jar",
+   "bytes": 42725,
+   "sha1": "a5960ce2b2696557747a4d12504d2235def0e3f2",
+   "apiSha1": "a5960ce2b2696557747a4d12504d2235def0e3f2",
+   "version": "5.0.4",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.18.2",
+    "1.19",
+    "1.19.1",
+    "1.19.2",
+    "1.19.3",
+    "1.19.4"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/WuErDeI1/versions/eL6NdmcK/multiverse-signportals-5.0.4.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "Multiverse 生态：传送门 signportals [already-present]",
+   "fetchedAt": "2027-01-02T10:22:57Z"
+  },
+  {
+   "slug": "viaversion",
+   "project": "https://modrinth.com/project/viaversion",
+   "file": "ViaVersion-5.13.3-SNAPSHOT.jar",
+   "bytes": 6616823,
+   "sha1": "12465a9151a2c18b321209ef5b594c3643322a83",
+   "apiSha1": "12465a9151a2c18b321209ef5b594c3643322a83",
+   "version": "5.13.3-SNAPSHOT+1193",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.8",
+    "1.8.1",
+    "1.8.2",
+    "1.8.3",
+    "1.8.4",
+    "1.8.5"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/P1OZGk5p/versions/R8cIXP4F/ViaVersion-5.13.3-SNAPSHOT.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "跨版本协议（Bukkit 侧） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:58Z"
+  },
+  {
+   "slug": "viabackwards",
+   "project": "https://modrinth.com/project/viabackwards",
+   "file": "ViaBackwards-5.13.3-SNAPSHOT.jar",
+   "bytes": 1450157,
+   "sha1": "a265a71060e48625b568a25ea07bfc58723ef95c",
+   "apiSha1": "a265a71060e48625b568a25ea07bfc58723ef95c",
+   "version": "5.13.3-SNAPSHOT+698",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/NpvuJQoq/versions/CXaSpNeU/ViaBackwards-5.13.3-SNAPSHOT.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "跨版本协议（降级侧） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:58Z"
+  },
+  {
+   "slug": "viarewind",
+   "project": "https://modrinth.com/project/viarewind",
+   "file": "ViaRewind-5.0.1-SNAPSHOT.jar",
+   "bytes": 350612,
+   "sha1": "95d7024e690d8bd8866b7eb7dd2904ba590f2823",
+   "apiSha1": "95d7024e690d8bd8866b7eb7dd2904ba590f2823",
+   "version": "5.0.1-SNAPSHOT+425",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "26.4.1",
+    "26.4",
+    "26.3",
+    "26.2",
+    "26.1.2",
+    "26.1.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/TbHIxhx5/versions/LoHaaNam/ViaRewind-5.0.1-SNAPSHOT.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "跨版本协议（1.7 降级侧） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:58Z"
+  },
+  {
+   "slug": "geyser",
+   "project": "https://modrinth.com/project/geyser",
+   "file": "Geyser-Spigot.jar",
+   "bytes": 54203002,
+   "sha1": "8b58a4ba1268979961ae2bf8443e6f835b319130",
+   "apiSha1": "8b58a4ba1268979961ae2bf8443e6f835b319130",
+   "version": "2.13.0-b1363",
+   "versionType": "beta",
+   "loaders": [
+    "paper",
+    "spigot"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "26.4.1",
+    "1.20.5",
+    "1.20.6",
+    "1.21",
+    "1.21.1",
+    "1.21.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/wKkoqHrH/versions/rmidHWje/Geyser-Spigot.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "GeyserMC 基岩版桥（Spigot 端） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "floodgate",
+   "project": "https://modrinth.com/project/floodgate",
+   "file": "Floodgate-Neoforge-2.2.4-b38.jar",
+   "bytes": 2616373,
+   "sha1": "51042e5e1ea8787d4b29de4da0068ec4c188c4c6",
+   "apiSha1": "51042e5e1ea8787d4b29de4da0068ec4c188c4c6",
+   "version": "2.2.4-b38",
+   "versionType": "release",
+   "loaders": [
+    "neoforge",
+    "fabric"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21",
+    "1.21.1",
+    "1.21.2",
+    "1.21.3"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/bWrNNfkb/versions/YapRHgnZ/Floodgate-Neoforge-2.2.4-b38.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "floodgate（Modrinth 仅 fabric/neoforge 载体） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "skript",
+   "project": "https://modrinth.com/project/skript",
+   "file": "Skript-2.15.4.jar",
+   "bytes": 5131053,
+   "sha1": "3ca6bdf37856e5a0492f5b7e3199ef69abbcdf96",
+   "apiSha1": "3ca6bdf37856e5a0492f5b7e3199ef69abbcdf96",
+   "version": "2.15.4",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21.1",
+    "1.21.10",
+    "1.21.11",
+    "1.21.2",
+    "1.21.3",
+    "1.21.4"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/xFNYAvMk/versions/2QwoQvep/Skript-2.15.4.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "脚本引擎（命令/RCON 证据强） [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "skbee",
+   "project": "https://modrinth.com/project/skbee",
+   "file": "SkBee-3.13.3.jar",
+   "bytes": 2237820,
+   "sha1": "417e140a232250e51e5e5727f045adf454f99123",
+   "apiSha1": "417e140a232250e51e5e5727f045adf454f99123",
+   "version": "3.13.3",
+   "versionType": "release",
+   "loaders": [
+    "paper",
+    "spigot"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.20.6",
+    "1.21",
+    "1.21.1",
+    "1.21.10",
+    "1.21.2",
+    "1.21.3"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/a0tlbHZO/versions/ovrzmrpx/SkBee-3.13.3.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "Skript 扩展 [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "towny",
+   "project": "https://modrinth.com/project/towny",
+   "file": "Towny-0.103.3.0.jar",
+   "bytes": 3691003,
+   "sha1": "479eba4a49200d573be4a0c14127c311ca3630a3",
+   "apiSha1": "479eba4a49200d573be4a0c14127c311ca3630a3",
+   "version": "0.103.3.0",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.19.4",
+    "1.20",
+    "26.3",
+    "26.2",
+    "26.1.2",
+    "26.1.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/Vs77PB2W/versions/6DqICdX3/Towny-0.103.3.0.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "城镇经济 [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "discordsrv",
+   "project": "https://modrinth.com/project/discordsrv",
+   "file": "DiscordSRV-Build-1.30.6.jar",
+   "bytes": 10656522,
+   "sha1": "f8bbad8c45981708a07de37b7a1732830c7053a5",
+   "apiSha1": "f8bbad8c45981708a07de37b7a1732830c7053a5",
+   "version": "1.30.6",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "26.4.1",
+    "26.4",
+    "26.3",
+    "26.2",
+    "26.1.2",
+    "26.1.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/UmLGoGij/versions/nUzWjRTx/DiscordSRV-Build-1.30.6.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "Discord 桥 [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "skinsrestorer",
+   "project": "https://modrinth.com/project/skinsrestorer",
+   "file": "SkinsRestorer.jar",
+   "bytes": 8127194,
+   "sha1": "9601dc83ad95d8a42971c45ecc3a16ad6b4a9339",
+   "apiSha1": "9601dc83ad95d8a42971c45ecc3a16ad6b4a9339",
+   "version": "15.12.7",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "26.4",
+    "26.3",
+    "26.2",
+    "26.1.2",
+    "26.1.1",
+    "26.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/TsLS8Py5/versions/kDI5xf0m/SkinsRestorer.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "皮肤恢复 [already-present]",
+   "fetchedAt": "2027-01-02T10:22:59Z"
+  },
+  {
+   "slug": "fastasyncworldedit",
+   "project": "https://modrinth.com/project/fastasyncworldedit",
+   "file": "FastAsyncWorldEdit-Paper-2.17.0.jar",
+   "bytes": 15722449,
+   "sha1": "0e5cb57d3bcc9b0a6e24a4b12560c041ebc89214",
+   "apiSha1": "0e5cb57d3bcc9b0a6e24a4b12560c041ebc89214",
+   "version": "2.17.0",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21.1",
+    "1.21.4",
+    "1.21.5",
+    "1.21.6",
+    "1.21.7",
+    "1.21.8"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/z4HZZnLr/versions/Tu9mQnl2/FastAsyncWorldEdit-Paper-2.17.0.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "FAWE 世界编辑 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "commandpanels",
+   "project": "https://modrinth.com/project/commandpanels",
+   "file": "CommandPanels-4.2.6.jar",
+   "bytes": 258252,
+   "sha1": "ddd5e00957e9775e0bb1a283cdd44a7d28685588",
+   "apiSha1": "ddd5e00957e9775e0bb1a283cdd44a7d28685588",
+   "version": "4.2.6",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "26.4.1",
+    "26.4"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/towqcvHT/versions/ZbC5m5Dh/CommandPanels-4.2.6.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": true,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "GUI 命令面板 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "playerpoints",
+   "project": "https://modrinth.com/project/playerpoints",
+   "file": "PlayerPoints-3.3.5.jar",
+   "bytes": 602351,
+   "sha1": "a2c7422de3e8da17247da6fd7e0abbe8ff530de0",
+   "apiSha1": "a2c7422de3e8da17247da6fd7e0abbe8ff530de0",
+   "version": "3.3.5",
+   "versionType": "release",
+   "loaders": [
+    "paper",
+    "spigot"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/bPX4jcVd/versions/Jgohk2ua/PlayerPoints-3.3.5.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "点数经济 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "chestshop",
+   "project": "https://modrinth.com/project/chestshop",
+   "file": "ChestShop.jar",
+   "bytes": 2124153,
+   "sha1": "950ce85adec8342fc8a46888a2fb7288b810bf5b",
+   "apiSha1": "950ce85adec8342fc8a46888a2fb7288b810bf5b",
+   "version": "3.13-pre-1",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.13",
+    "1.13.1",
+    "1.13.2",
+    "1.14",
+    "1.14.1",
+    "1.14.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/QI2CAnAl/versions/YNfN5x9T/ChestShop.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "箱子商店 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "essentialsx-spawn",
+   "project": "https://modrinth.com/project/essentialsx-spawn",
+   "file": "EssentialsXSpawn-2.22.1.jar",
+   "bytes": 18670,
+   "sha1": "6ce8f5053f301ec7477c112857d3175b7700b945",
+   "apiSha1": "6ce8f5053f301ec7477c112857d3175b7700b945",
+   "version": "2.22.1",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.8.8",
+    "1.9.4",
+    "1.10.2",
+    "1.11.2",
+    "1.12.2",
+    "1.13.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/sYpvDxGJ/versions/FLW2BHfp/EssentialsXSpawn-2.22.1.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "EssentialsX spawn 模块 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "essentialsx-protect",
+   "project": "https://modrinth.com/project/essentialsx-protect",
+   "file": "EssentialsXProtect-2.22.1.jar",
+   "bytes": 27263,
+   "sha1": "453196ee93b91f540391a532c0b20be65167dfa2",
+   "apiSha1": "453196ee93b91f540391a532c0b20be65167dfa2",
+   "version": "2.22.1",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.8.8",
+    "1.9.4",
+    "1.10.2",
+    "1.11.2",
+    "1.12.2",
+    "1.13.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/lyP3EhLg/versions/fZbpNCq1/EssentialsXProtect-2.22.1.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "EssentialsX protect 模块 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "itemedit",
+   "project": "https://modrinth.com/project/itemedit",
+   "file": "ItemEdit-3.7.10.jar",
+   "bytes": 565120,
+   "sha1": "2a3407ad8f4b797b58b17348e0b3458a78798f52",
+   "apiSha1": "2a3407ad8f4b797b58b17348e0b3458a78798f52",
+   "version": "3.7.10",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/yx81EHRu/versions/ODZyheTG/ItemEdit-3.7.10.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "物品编辑命令 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "infernal-mobs",
+   "project": "https://modrinth.com/project/infernal-mobs",
+   "file": "InfernalMobs.jar",
+   "bytes": 3177,
+   "sha1": "41138f1abe5b3a9f2788db1b2e45834c12b3ca83",
+   "apiSha1": "41138f1abe5b3a9f2788db1b2e45834c12b3ca83",
+   "version": "1",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/KPLgdO8N/versions/UiAuF4Bc/InfernalMobs.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "精英怪 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "packetevents",
+   "project": "https://modrinth.com/project/packetevents",
+   "file": "packetevents-spigot-2.15.1.jar",
+   "bytes": 5982960,
+   "sha1": "48878d8fea6643029c460b5a392daa38940997a8",
+   "apiSha1": "48878d8fea6643029c460b5a392daa38940997a8",
+   "version": "2.15.1+spigot",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.8.8",
+    "1.8.9",
+    "1.9",
+    "1.9.1",
+    "1.9.2",
+    "1.9.3"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/HYKaKraK/versions/qayhOCO2/packetevents-spigot-2.15.1.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "协议库（ProtocolLib 替代，ProtocolLib 不在 Modrinth） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "plugmanx",
+   "project": "https://modrinth.com/project/plugmanx",
+   "file": "PlugManX-3.0.2.jar",
+   "bytes": 263517,
+   "sha1": "44c501cdd95d91c65ed2feb655aa06b5f00af85c",
+   "apiSha1": "44c501cdd95d91c65ed2feb655aa06b5f00af85c",
+   "version": "3.0.2",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.20.4",
+    "1.20.5",
+    "1.20.6",
+    "1.21",
+    "1.21.1",
+    "1.21.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/yro4niHu/versions/bYRNAPF0/PlugManX-3.0.2.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": true,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "插件管理器（RCON 热载证据） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "serverutils",
+   "project": "https://modrinth.com/project/serverutils",
+   "file": "ServerUtils-Bukkit-3.5.4.jar",
+   "bytes": 2180100,
+   "sha1": "743c70bb0994aa4151eb9884786dd3960cbfe212",
+   "apiSha1": "743c70bb0994aa4151eb9884786dd3960cbfe212",
+   "version": "3.5.4",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/LxfGPXzU/versions/MDlzHZfU/ServerUtils-Bukkit-3.5.4.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "服务端工具（插件管理） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "squaremap",
+   "project": "https://modrinth.com/project/squaremap",
+   "file": "squaremap-paper-mc1.21.1-1.3.2.jar",
+   "bytes": 7549277,
+   "sha1": "02aadf32c522443339c023d97cf9a123c2a057f6",
+   "apiSha1": "02aadf32c522443339c023d97cf9a123c2a057f6",
+   "version": "1.3.2",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/PFb7ZqK6/versions/2WtLC9mv/squaremap-paper-mc1.21.1-1.3.2.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "网页地图 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "pl3xmap",
+   "project": "https://modrinth.com/project/pl3xmap",
+   "file": "Pl3xMap-1.21.1-508.jar",
+   "bytes": 12466719,
+   "sha1": "965268a636b42b0820732016ecdbe6964d316957",
+   "apiSha1": "965268a636b42b0820732016ecdbe6964d316957",
+   "version": "1.21.1-508",
+   "versionType": "beta",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/34T8oVNY/versions/Z2GbpQcE/Pl3xMap-1.21.1-508.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "网页地图 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "bluemap",
+   "project": "https://modrinth.com/project/bluemap",
+   "file": "bluemap-5.14-paper.jar",
+   "bytes": 5695393,
+   "sha1": "3400e8774027979e05a16edffaa260b30086fff0",
+   "apiSha1": "3400e8774027979e05a16edffaa260b30086fff0",
+   "version": "5.14-paper",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.20.6",
+    "1.21",
+    "1.21.1",
+    "1.21.10",
+    "1.21.11",
+    "1.21.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/swbUV1cr/versions/rUyuQba7/bluemap-5.14-paper.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "网页地图 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "deathmessages",
+   "project": "https://modrinth.com/project/deathmessages",
+   "file": "DeathMessages-1.0.jar",
+   "bytes": 6351,
+   "sha1": "c51878d97e527eb96b724ce6f4ac275116fd14ee",
+   "apiSha1": "c51878d97e527eb96b724ce6f4ac275116fd14ee",
+   "version": "1.0",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.21",
+    "1.21.1",
+    "1.21.10",
+    "1.21.11",
+    "1.21.2",
+    "1.21.3"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/h25G7BLh/versions/doSjuZMF/DeathMessages-1.0.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "死亡消息 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "dead-chest",
+   "project": "https://modrinth.com/project/dead-chest",
+   "file": "dead-chest-4.31.1.jar",
+   "bytes": 270563,
+   "sha1": "693854a1fd35aeab6a9fa36afb88868fad2874b0",
+   "apiSha1": "693854a1fd35aeab6a9fa36afb88868fad2874b0",
+   "version": "4.31.1",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.13",
+    "1.13.1",
+    "1.13.2",
+    "1.14",
+    "1.14.1",
+    "1.14.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/pKqnV03Y/versions/eVPI31MA/dead-chest-4.31.1.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "死亡箱子 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "mute",
+   "project": "https://modrinth.com/project/mute",
+   "file": "Mute-1.0.0.jar",
+   "bytes": 13089,
+   "sha1": "ffaed04f5a14084de87c2f59a1f5ce408567b58f",
+   "apiSha1": "ffaed04f5a14084de87c2f59a1f5ce408567b58f",
+   "version": "1.0.0",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.16",
+    "1.16.1",
+    "1.16.2",
+    "1.16.3",
+    "1.16.4",
+    "1.16.5"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/sRNoAdm3/versions/4Oa1aFLG/Mute-1.0.0.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "禁言命令 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "chatsentinel",
+   "project": "https://modrinth.com/project/chatsentinel",
+   "file": "ChatSentinel.jar",
+   "bytes": 1830970,
+   "sha1": "3592c729ed521df1bdfcaff7666f90a8a4f7a6cc",
+   "apiSha1": "3592c729ed521df1bdfcaff7666f90a8a4f7a6cc",
+   "version": "2.0.3",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/d1aRSTsI/versions/uWt04znt/ChatSentinel.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "聊天审查 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "randomteleport",
+   "project": "https://modrinth.com/project/randomteleport",
+   "file": "RandomTeleport.jar",
+   "bytes": 9594,
+   "sha1": "ad2088b6ffe6cb657ce1ab343f560cb1a318db2e",
+   "apiSha1": "ad2088b6ffe6cb657ce1ab343f560cb1a318db2e",
+   "version": "1.0.2",
+   "versionType": "release",
+   "loaders": [
+    "paper",
+    "spigot"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.20",
+    "1.20.1",
+    "1.20.2",
+    "1.20.3",
+    "1.20.4",
+    "1.20.5"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/bCYm4LUX/versions/Rqiwr9mP/RandomTeleport.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": true,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "随机传送命令 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "parties",
+   "project": "https://modrinth.com/project/parties",
+   "file": "Parties-3.2.9.jar",
+   "bytes": 1867264,
+   "sha1": "6df776e4212f8e4b1051e8f6d985a8ac8108042b",
+   "apiSha1": "6df776e4212f8e4b1051e8f6d985a8ac8108042b",
+   "version": "3.2.9",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.10",
+    "1.10.1",
+    "1.10.2",
+    "1.11",
+    "1.11.1",
+    "1.11.2"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/rHRYOOoq/versions/yBAIVDGP/Parties-3.2.9.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "组队系统 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "simpleclans",
+   "project": "https://modrinth.com/project/simpleclans",
+   "file": "SimpleClans.jar",
+   "bytes": 1887860,
+   "sha1": "afb4c99cf17b78af504fc3c2ad05336b5429c2de",
+   "apiSha1": "afb4c99cf17b78af504fc3c2ad05336b5429c2de",
+   "version": "v2.19.2",
+   "versionType": "release",
+   "loaders": [
+    "spigot"
+   ],
+   "eco": "spigot",
+   "gameVersions": [
+    "1.10",
+    "1.11",
+    "1.12",
+    "1.13",
+    "1.14",
+    "1.15"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/quLDfyDl/versions/xlIV342T/SimpleClans.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "公会系统 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:00Z"
+  },
+  {
+   "slug": "chunkloader",
+   "project": "https://modrinth.com/project/chunkloader",
+   "file": "ChunkLoader-1.0.8.jar",
+   "bytes": 148083,
+   "sha1": "e1735e9e580755dc4cce04e317b81107294160ed",
+   "apiSha1": "e1735e9e580755dc4cce04e317b81107294160ed",
+   "version": "1.0.8",
+   "versionType": "release",
+   "loaders": [
+    "paper"
+   ],
+   "eco": "paper",
+   "gameVersions": [
+    "1.16",
+    "1.16.1",
+    "1.16.2",
+    "1.16.3",
+    "1.16.4",
+    "1.16.5"
+   ],
+   "gameVersionTarget": "multi",
+   "url": "https://cdn.modrinth.com/data/muS1ZQvT/versions/Sj5LjXw3/ChunkLoader-1.0.8.jar",
+   "marks": {
+    "plugin.yml": true,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "区块加载器（RCON 证据友好） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "ae2",
+   "project": "https://modrinth.com/project/ae2",
+   "file": "appliedenergistics2-19.2.20.jar",
+   "bytes": 8242323,
+   "sha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28",
+   "apiSha1": "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28",
+   "version": "19.2.20",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/7Ac6mXbf/appliedenergistics2-19.2.20.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "Applied Energistics 2（NeoForge 1.21.1） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "quark",
+   "project": "https://modrinth.com/project/quark",
+   "file": "Quark-4.1-492.jar",
+   "bytes": 13872221,
+   "sha1": "eaf97d672a3ae1ca74a6048c8236bc2ab67fc034",
+   "apiSha1": "eaf97d672a3ae1ca74a6048c8236bc2ab67fc034",
+   "version": "4.1-492",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/qnQsVE2z/versions/net2Kw9Y/Quark-4.1-492.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "Quark（NeoForge 1.21.1） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "zeta",
+   "project": "https://modrinth.com/project/zeta",
+   "file": "Zeta-1.1-41.jar",
+   "bytes": 763764,
+   "sha1": "494fda38fd83341e5b72d026e79218e61c2d9212",
+   "apiSha1": "494fda38fd83341e5b72d026e79218e61c2d9212",
+   "version": "1.1-41",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/MVARlG2f/versions/K1ud4eOu/Zeta-1.1-41.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "Quark 前置 Zeta [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "ae2things",
+   "project": "https://modrinth.com/project/ae2things",
+   "file": "AE2Things-1.3.2.jar",
+   "bytes": 134266,
+   "sha1": "f29e6d8426608086d8f9924915c6f6c017aaaef9",
+   "apiSha1": "f29e6d8426608086d8f9924915c6f6c017aaaef9",
+   "version": "1.3.2",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.20.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/veunMwU3/versions/SKanB27c/AE2Things-1.3.2.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "AE2 扩展 Things [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "applied-botanics",
+   "project": "https://modrinth.com/project/applied-botanics",
+   "file": "appbot-1.6.0-alpha.3.jar",
+   "bytes": 207588,
+   "sha1": "569e0acb36cba150537291b23b7413fa7ee37d7d",
+   "apiSha1": "569e0acb36cba150537291b23b7413fa7ee37d7d",
+   "version": "1.6.0-alpha.3",
+   "versionType": "alpha",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/545hUrw9/versions/leZwUP1X/appbot-1.6.0-alpha.3.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "AE2 扩展 Botanics [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "applied-energistics-2-wireless-terminals",
+   "project": "https://modrinth.com/project/applied-energistics-2-wireless-terminals",
+   "file": "ae2wtlib-19.6.1.jar",
+   "bytes": 254263,
+   "sha1": "2c6950e74b01478d5f208dc97ab851880cb26f52",
+   "apiSha1": "2c6950e74b01478d5f208dc97ab851880cb26f52",
+   "version": "19.6.1",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/pNabrMMw/versions/2qu7ZbnL/ae2wtlib-19.6.1.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "AE2 无线终端 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "sodium",
+   "project": "https://modrinth.com/project/sodium",
+   "file": "sodium-fabric-0.8.15+mc1.21.1.jar",
+   "bytes": 1578370,
+   "sha1": "b3010f80fdc0d2b152bdf8185a614b55a910a455",
+   "apiSha1": "b3010f80fdc0d2b152bdf8185a614b55a910a455",
+   "version": "mc1.21.1-0.8.15-fabric",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/AANobbMI/versions/P6SEPTir/sodium-fabric-0.8.15%2Bmc1.21.1.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "渲染优化 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "modmenu",
+   "project": "https://modrinth.com/project/modmenu",
+   "file": "modmenu-11.0.5.jar",
+   "bytes": 975846,
+   "sha1": "2321d890a25b5985eba576d7cd8fe9a9c136e33d",
+   "apiSha1": "2321d890a25b5985eba576d7cd8fe9a9c136e33d",
+   "version": "11.0.5",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/6lgOkclV/modmenu-11.0.5.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "模组菜单 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "emi",
+   "project": "https://modrinth.com/project/emi",
+   "file": "emi-1.1.24+1.21.1+fabric.jar",
+   "bytes": 1098223,
+   "sha1": "6abcf2a10a629e401bff73a8fd1ad328a72b1482",
+   "apiSha1": "6abcf2a10a629e401bff73a8fd1ad328a72b1482",
+   "version": "1.1.24+1.21.1+fabric",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/fRiHVvU7/versions/on5GT1qh/emi-1.1.24%2B1.21.1%2Bfabric.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "物品管理器 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "fabric-api",
+   "project": "https://modrinth.com/project/fabric-api",
+   "file": "fabric-api-0.116.19+1.21.1.jar",
+   "bytes": 2453994,
+   "sha1": "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf",
+   "apiSha1": "4f99f687dd94ef664b6c43f7ad038f1cf861e8cf",
+   "version": "0.116.19+1.21.1",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/xAFIszFy/fabric-api-0.116.19%2B1.21.1.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "Fabric 核心 API [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "architectury-api",
+   "project": "https://modrinth.com/project/architectury-api",
+   "file": "architectury-13.0.12-fabric.jar",
+   "bytes": 600949,
+   "sha1": "40207f77dcce4b19e64d2ad8ec53ecdf53147278",
+   "apiSha1": "40207f77dcce4b19e64d2ad8ec53ecdf53147278",
+   "version": "13.0.12+fabric",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/WklfM1A0/architectury-13.0.12-fabric.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "架构层 API [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "cloth-config",
+   "project": "https://modrinth.com/project/cloth-config",
+   "file": "cloth-config-15.0.166-fabric.jar",
+   "bytes": 1157952,
+   "sha1": "7953cdac56f2849b7232c68e8bebb9168c8e312f",
+   "apiSha1": "7953cdac56f2849b7232c68e8bebb9168c8e312f",
+   "version": "15.0.166+fabric",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/cJ3qekXn/cloth-config-15.0.166-fabric.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "配置库 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "wthit",
+   "project": "https://modrinth.com/project/wthit",
+   "file": "wthit-1.21.1-fabric-12.11.0.jar",
+   "bytes": 875831,
+   "sha1": "dfd65ab1586e2971ba95b71b28f8bb45e8fbb186",
+   "apiSha1": "dfd65ab1586e2971ba95b71b28f8bb45e8fbb186",
+   "version": "fabric-12.11.0",
+   "versionType": "release",
+   "loaders": [
+    "fabric"
+   ],
+   "eco": "fabric",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/6AQIaxuO/versions/tXthPZH8/wthit-1.21.1-fabric-12.11.0.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": true,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "方块提示 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "terralith",
+   "project": "https://modrinth.com/project/terralith",
+   "file": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "bytes": 2814865,
+   "sha1": "d4a9fe71b841f70edfb4b280f9bf5c58e4a28224",
+   "apiSha1": "d4a9fe71b841f70edfb4b280f9bf5c58e4a28224",
+   "version": "2.6.2",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "地形生成 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "modernfix",
+   "project": "https://modrinth.com/project/modernfix",
+   "file": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+   "bytes": 633044,
+   "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+   "apiSha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+   "version": "5.29.2+mc1.21.1",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "性能修复 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "refined-storage",
+   "project": "https://modrinth.com/project/refined-storage",
+   "file": "refinedstorage-neoforge-2.0.15.jar",
+   "bytes": 4420022,
+   "sha1": "063233fb51129a2a48b8dc9006409c2e08539ca8",
+   "apiSha1": "063233fb51129a2a48b8dc9006409c2e08539ca8",
+   "version": "2.0.15",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/KDvYkUg3/versions/Mb7l1FFM/refinedstorage-neoforge-2.0.15.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "数字存储 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "pipez",
+   "project": "https://modrinth.com/project/pipez",
+   "file": "pipez-neoforge-1.21.1-1.2.31.jar",
+   "bytes": 456599,
+   "sha1": "a5671f7e8d38dfc092ace4091250e8f9e1245e1e",
+   "apiSha1": "a5671f7e8d38dfc092ace4091250e8f9e1245e1e",
+   "version": "neoforge-1.21.1-1.2.31",
+   "versionType": "beta",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/iRmWy6ga/versions/BPGKb8pi/pipez-neoforge-1.21.1-1.2.31.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "管道传输 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:01Z"
+  },
+  {
+   "slug": "chipped",
+   "project": "https://modrinth.com/project/chipped",
+   "file": "chipped-neoforge-1.21.1-4.0.2.jar",
+   "bytes": 15020578,
+   "sha1": "6f5395f58139802edfde7cb9170279f92f291971",
+   "apiSha1": "6f5395f58139802edfde7cb9170279f92f291971",
+   "version": "4.0.2",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/BAscRYKm/versions/eqVowbGc/chipped-neoforge-1.21.1-4.0.2.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "方块变体 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "supplementaries",
+   "project": "https://modrinth.com/project/supplementaries",
+   "file": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "bytes": 13949454,
+   "sha1": "7bc1443114a509957e685eaddff7feef46961e29",
+   "apiSha1": "7bc1443114a509957e685eaddff7feef46961e29",
+   "version": "1.21.1-4.1.10",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/J8GtmkEY/supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "装饰与功能方块 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "thermal-foundation",
+   "project": "https://modrinth.com/project/thermal-foundation",
+   "file": "thermal_foundation-1.20.1-11.0.6.70.jar",
+   "bytes": 4549423,
+   "sha1": "7c1fbd79c9bda7478560faa886eaadf0dd8d181f",
+   "apiSha1": "7c1fbd79c9bda7478560faa886eaadf0dd8d181f",
+   "version": "11.0.6",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.20.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/Xvg6q5Wp/versions/44ilyZbi/thermal_foundation-1.20.1-11.0.6.70.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": true,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "Thermal 基础 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "biomes-o-plenty",
+   "project": "https://modrinth.com/project/biomes-o-plenty",
+   "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+   "bytes": 22339488,
+   "sha1": "ed925c3d9cad3212747b283511534354f008a9a4",
+   "apiSha1": "ed925c3d9cad3212747b283511534354f008a9a4",
+   "version": "21.1.0.15",
+   "versionType": "beta",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/JNZAHK4D/BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "生物群系扩展 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "yungs-better-mineshafts",
+   "project": "https://modrinth.com/project/yungs-better-mineshafts",
+   "file": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "bytes": 493967,
+   "sha1": "6a14e1d8201f068ca87ef8333e471c5378955906",
+   "apiSha1": "6a14e1d8201f068ca87ef8333e471c5378955906",
+   "version": "1.21.1-NeoForge-5.1.1",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21",
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/Go3nbneL/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "矿井结构 [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "moonlight",
+   "project": "https://modrinth.com/project/moonlight",
+   "file": "moonlight-1.21.1-3.9.14-neoforge.jar",
+   "bytes": 2398143,
+   "sha1": "a393041f978702f7e6aad39a57e406a22d285306",
+   "apiSha1": "a393041f978702f7e6aad39a57e406a22d285306",
+   "version": "1.21.1-3.9.14",
+   "versionType": "release",
+   "loaders": [
+    "neoforge"
+   ],
+   "eco": "neoforge",
+   "gameVersions": [
+    "1.21.1"
+   ],
+   "gameVersionTarget": "1.21.1",
+   "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/gBioZPTS/moonlight-1.21.1-3.9.14-neoforge.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": false,
+    "META-INF/neoforge.mods.toml": true,
+    "mcmod.info": false
+   },
+   "note": "supplementaries 强制依赖（1.21.1 匹配宿主） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  },
+  {
+   "slug": "cofh-core",
+   "project": "https://modrinth.com/project/cofh-core",
+   "file": "cofh_core-1.20.1-11.0.2.56.jar",
+   "bytes": 1509649,
+   "sha1": "6f7c0056fece31bf393df450d79482810ed444af",
+   "apiSha1": "6f7c0056fece31bf393df450d79482810ed444af",
+   "version": "11.0.2",
+   "versionType": "release",
+   "loaders": [
+    "forge"
+   ],
+   "eco": "forge",
+   "gameVersions": [
+    "1.20.1"
+   ],
+   "gameVersionTarget": "1.20.1",
+   "url": "https://cdn.modrinth.com/data/OWSRM4vD/versions/kglS53Hd/cofh_core-1.20.1-11.0.2.56.jar",
+   "marks": {
+    "plugin.yml": false,
+    "paper-plugin.yml": false,
+    "fabric.mod.json": false,
+    "quilt.mod.json": false,
+    "META-INF/mods.toml": true,
+    "META-INF/neoforge.mods.toml": false,
+    "mcmod.info": false
+   },
+   "note": "thermal_foundation 强制依赖（1.20.1） [already-present]",
+   "fetchedAt": "2027-01-02T10:23:02Z"
+  }
+ ]
+}

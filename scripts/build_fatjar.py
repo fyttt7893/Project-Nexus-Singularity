@@ -6,6 +6,9 @@
   - 排除签名文件（META-INF/*.SF *.RSA *.DSA）与各依赖的 MANIFEST.MF
     （未排除会导致 SecurityException：签名对不上合并后的内容）
   - 排除 module-info.class 与 META-INF/versions/**（非模块 jar 中的碎片）
+  - 排除影子 log4j（org/apache/logging/log4j/** 及其 ServiceLoader 描述符，
+    SA-7.10 / SA-6.6 REQUEST #3：dist/lib 仅含 log4j-api 无 core，fat 根部那份
+    log4j-api 副本会遮蔽宿主 log4j；log4j 一律由宿主/冒烟类路径提供）
   - META-INF/services/** 逐文件「追加 + 去重」合并（ServiceLoader 正确性）
   - 保留 agent 清单（Premain-Class / Agent-Class / Main-Class=SelfTest），
     使 fat jar 同时可作 -javaagent 注入与 java -jar 自测运行
@@ -35,6 +38,16 @@ def merge(repo_root: str, universal: bool = False) -> str:
         # 客户端/服务端类（用户实测 ClassNotFound TitleScreen 的另一诱因）。
         if universal and (name.startswith("net/minecraft/")
                           or name.startswith("com/mojang/")):
+            return True
+        # SA-7.10 / SA-6.6 REQUEST #3：排除影子 log4j。已核实依赖树：dist/lib 中
+        # 只有 log4j-api-2.22.1.jar 携带 org/apache/logging/log4j（217 项，无
+        # log4j-core），fat jar 根部吸收的这份 log4j-api 即「影子」——fat jar 作为
+        # 自测/ClientHarness 类路径（或 universal 前置启动器类路径）时遮蔽宿主自带
+        # log4j，SA-6.6 冒烟中隔离类加载器触发 LogManager.callerClass 栈回溯失败
+        # （UnsupportedOperationException: No class provided）。log4j 改由宿主/
+        # 冒烟类路径的 dist/lib/log4j-api.jar 提供；slf4j-api 接口保留在 fat 内。
+        if name.startswith("org/apache/logging/log4j/") \
+                or name.startswith("META-INF/services/org.apache.logging.log4j."):
             return True
         if name in ("META-INF/MANIFEST.MF", "module-info.class"):
             return True

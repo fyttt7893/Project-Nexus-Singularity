@@ -47,13 +47,46 @@ R6-14（SA-6.14）(a) 类旁证通道 kernel-dispatch：RCON 响应为空/缺失
   否定文案在场说明到达的不是插件 executor。dual_end 1.21.1（runner 未调用 RCON、无
   dispatch 行）不受影响；round_16 只读复跑 LuckPerms ×3 LOADED → FUNCTIONAL[dispatch]。
 
+R7-14（SA-7.14）否定文案通用化 + RCON-SUMMARY 消费（SA-6.12 REQUEST #2 / SA-6.14 落地）：
+  ① (a) 类否定判定由「英文 vanilla 文案白名单」升级为三层：字面量（契约两条 Unknown
+      族 + rcon_client 空响应占位 + vanilla 英文权限/语法/异常文案，RCON_NEGATIVE_BODIES
+      保留）→ 结构化正则族（RCON_NEGATIVE_RES，多语言/变体）：UNKNOWN（unknown/
+      incomplete/unbekannt/desconocid/未知… 与 command/befehl/comando/команд/命令…
+      40 字符窗口内相邻，双向语序）、DENIED（否定/缺失词 do not/no/without/keine/pas/
+      没有… 邻接 permission/Berechtigung/permiso/权限…；"permission denied" 族；
+      "not allowed/permitted" 族）、SYNTAX（Brigadier "<--[HERE]" 结构标记——不随服务端
+      locale 变化，跨语言主锚点；Incorrect/Unexpected/Unknown argument 族；could not
+      parse；syntax error）、ERROR（internal/unexpected error、error whilst executing、
+      Caused by:/Java 栈帧/…Exception）。三层皆未命中 → 新 code UNCLASSIFIED：未知文案
+      默认不计 FUNCTIONAL（保守——多语言否定文案漏网最多造成假阴性 LOADED，不再假阳性
+      FUNCTIONAL；正则族是诊断精度层，默认拒绝才是安全网）。结构化正例保持 OK
+      （RCON_POSITIVE_RES）：响应体含插件自身 id（SCAN 行 id=，插件自证身份）、行首/
+      空白后 "[Plugin]" 控制台前缀（nexus-verify 实证形态）、版本串（"X version 1.2.3"）。
+      归档复核：results/round_1..16 与 dual_end/1.21.1 的 BEHAVIOR-EVIDENCE rcon 均为 0
+      （无槽位依赖 RCON OK），默认拒绝对既有归档零回归。
+  ② RCON-SUMMARY（rcon_client.py:171 末行 "RCON-SUMMARY sent=N received=M"）消费：
+      received<sent（或 sent=0：连接/认证失败，一条未发）→ 该轮 RCON 证据标记
+      incomplete——summary 增 RCON-SESSION 信息行（非 RE_TALLY/RE_SLOT 契约面）；逐命令
+      失败标记（rcon_client.py:157 "!!! SEND FAILED: '<cmd>'" / :167 "!!! NO RESPONSE:
+      '<cmd>'"）使命令 code=INCOMPLETE，与未探针（无回显无标记 → NONE）区分。FUNCTIONAL
+      判定不因缺响应降级：INCOMPLETE 与回显缺失同为 dispatch 旁证启用条件——内核
+      "BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand = true" 在场仍计
+      FUNCTIONAL[dispatch]（探针失败 ≠ 插件行为失败；已收到的 OK 响应照常入账，不因
+      会话不完整整体作废）。顺带修正 R6-14 一处潜在失配：_rcon_cmd_code 对回显缺失
+      返回 None（Python 对象），而 DISPATCH_TRIGGER_CODES 含 "NONE"（字符串）——
+      None not in 触发码 → 回显缺失命令从未真正启用 dispatch 旁证（文档语义与实现
+      不符）；现 None（未探针）/INCOMPLETE（探针失败）均按「响应面无信息」启用
+      （归档复核零变化：未探针命令无 dispatch 行）。
+
 模式（新增，原有 `python3 verify_round.py <round_no>` 轮目录模式行为/输出契约不变）：
   --dir <stage_dir>   只读模式：对任意证据目录（如 results/dual_end/work/1.21.1，
                       nexus-report.json + server/run.out + server/plugins/）跑同一套
                       判定；槽位取报告 artifacts（缺槽按 NEXUS-MOD 行回填），命令候选取
                       诊断 "commands [/a,b]"；不写 summary.txt / results/summary.csv。
-  --selftest          反例自检（临时目录合成证据，7 组 21 例）：假 FUNCTIONAL 必须被拒；
-                      R6-14 dispatch 旁证 true/false/缺失/命令名不匹配/否定文案否决。
+  --selftest          反例自检（临时目录合成证据，9 组）：假 FUNCTIONAL 必须被拒；
+                      R6-14 dispatch 旁证 true/false/缺失/命令名不匹配/否定文案否决；
+                      R7-14 多语言/变体否定文案与未知文案默认拒绝、结构化正例、
+                      RCON-SUMMARY incomplete 标记与 未探针/探针失败 区分。
   LOCAL 字面量（rcon_client 空响应占位 / vanilla 否定文案 / probe 行为标记）暂定义于
   本模块（SA-4.9 文件权限仅 verify_round.py），REQUEST 升格 gate_literals.sh。
 
@@ -124,6 +157,78 @@ RCON_NEGATIVE_BODIES = (
     ("An internal error occurred whilst executing this command", "ERROR"),
     ("An unexpected error occurred", "ERROR"),
 )
+# R7-14（SA-7.14）否定文案通用化——结构化正则族（大小写不敏感；多语言/变体）。
+# 分层顺序：字面量（上方）→ 正则族 → 结构化正例（RCON_POSITIVE_RES）→ 默认
+# UNCLASSIFIED（未知文案不计 FUNCTIONAL，保守）。正则族只提升 code 列的诊断精度，
+# 默认拒绝才是防多语言否定文案假阳性的安全网。CJK 无 \b 词界，相关模式不加 \b。
+# UNKNOWN 族：unknown/incomplete 等形容词与 command/befehl/comando/команд/命令 等
+# 名词 40 字符窗口内相邻（双向语序：德语 "Unbekannter Befehl" vs 西语 "Comando
+# desconocido"）；另含 "Command not found" 变体。
+_UNK_ADJ = (r"unknown|incomplete|unbekannt\w*|unvollst[aä]ndig\w*|inconnu\w*|"
+            r"incomplet\w*|desconocid\w*|desconhecido\w*|ignot\w*|"
+            r"неизвестн\w*|неполн\w*|未知|不完整|不明|알\s*수\s*없는")
+_UNK_NOUN = (r"command|commands|befehl\w*|commande\w*|comando\w*|команд\w*|"
+             r"コマンド|명령|命令|指令")
+# DENIED 族：否定/缺失词与 permission/Berechtigung/permiso/权限 等名词相邻；
+# "permission denied/refused/insufficient" 与 "not allowed/permitted" 独立成式。
+_PERM_NOUN = (r"permission|permissions|permisso\w*|permiss[oã]es|permiss[aã]o|"
+              r"permiso\w*|permesso|berechtigung\w*|autorisation\w*|"
+              r"autorizaci[oó]n|autoriza[cç][aã]o|privileg\w*|"
+              r"разрешени\w*|полномоч\w*|权限|権限|권한")
+_DENY_WORD_EN = (r"do\s*not|does\s*not|don'?t|doesn'?t|dont|cannot|can'?t|can\s+not|"
+                 r"no|without|lack(?:s|ing)?|insufficient|missing|not\s+enough|"
+                 r"keine\w*|aucune\w*|ninguna\w*|nenhum\w*|pas")
+# SYNTAX 族：Brigadier 参数类错误的形容词/名词（多语言）。
+_SYN_ADJ = (r"incorrect|incorrect[oa]s?|ungültig\w*|inv[aá]lid\w*|неверн\w*|unexpected|"
+            r"inesperad\w*|unknown|desconocid\w*|invalid|invalide|expected|attendu\w*|"
+            r"esperad\w*|illegal|ilegal|missing|manquant\w*|faltante")
+_SYN_NOUN = (r"arguments?|argumentos?|argumenti?|literal|commands?|comandos?|commandes?|"
+             r"befehle?|опции?|операнд\w*|option|options|flag|token|symbol|escape|quote|"
+             r"whitespace")
+RCON_NEGATIVE_RES = (
+    # UNKNOWN：未知/不完整 命令（双向语序窗口）+ "Command not found" 变体
+    (re.compile(r"(?:" + _UNK_ADJ + r")[^\n]{0,40}?(?:" + _UNK_NOUN + r")", re.I),
+     "UNKNOWN"),
+    (re.compile(r"(?:" + _UNK_NOUN + r")[^\n]{0,40}?(?:" + _UNK_ADJ + r")", re.I),
+     "UNKNOWN"),
+    (re.compile(r"\b(?:command|comando|befehl|commande)\b[^\n]{0,15}?\bnot\s+found\b",
+                re.I), "UNKNOWN"),
+    # DENIED：否定词 + 权限名词（40 字符窗口）；permission denied 族；not allowed 族；
+    #       CJK 直接邻接（没有权限/无权限）
+    (re.compile(r"\b(?:" + _DENY_WORD_EN + r")\b[^\n]{0,40}?(?:" + _PERM_NOUN + r")",
+                re.I), "DENIED"),
+    (re.compile(r"(?:" + _PERM_NOUN + r")\s*[:\-]?\s*"
+                r"(?:denied|refused|not\s+granted|insufficient|不足|不够)", re.I), "DENIED"),
+    (re.compile(r"\bnot\s+(?:allowed|permitted|authori[sz]ed)\b", re.I), "DENIED"),
+    (re.compile(r"(?:没有|无)(?:" + _PERM_NOUN + r")"), "DENIED"),
+    # SYNTAX：Brigadier <--[HERE] 结构标记（不随 locale 变化——跨语言主锚点）；
+    #        Incorrect/Unexpected/Unknown/Invalid/Expected + argument/literal 族；
+    #        could not parse；syntax error
+    (re.compile(r"<--\[HERE\]"), "SYNTAX"),
+    # Brigadier 参数类错误（多语言形容词/名词；双向语序——"Incorrect argument" vs
+    # "Argumento incorrecto"）。无 <--[HERE] 的纯文案形态由此族兜底。
+    (re.compile(r"\b(?:" + _SYN_ADJ + r")\s+(?:" + _SYN_NOUN + r")\b", re.I), "SYNTAX"),
+    (re.compile(r"\b(?:" + _SYN_NOUN + r")\s+(?:" + _SYN_ADJ + r")\b", re.I), "SYNTAX"),
+    (re.compile(r"\bcould\s+not\s+parse\s+(?:the\s+)?command\b", re.I), "SYNTAX"),
+    (re.compile(r"\bsyntax\s+error\b", re.I), "SYNTAX"),
+    # ERROR：executor 异常包装（Bukkit/vanilla 英文之外）+ Java 栈帧/异常类名
+    (re.compile(r"\b(?:internal|unexpected|fatal)\s+error\b", re.I), "ERROR"),
+    (re.compile(r"\berror\s+(?:whilst|while)\s+(?:executing|running|performing)\b", re.I),
+     "ERROR"),
+    (re.compile(r"\bcaused\s+by:\s", re.I), "ERROR"),
+    (re.compile(r"\bat\s+(?:net\.minecraft|org\.bukkit|java\.[a-z.]+|io\.papermc)"
+                r"[\w.$]*\(", re.I), "ERROR"),
+    (re.compile(r"\b\w*Exception\b"), "ERROR"),
+)
+# 结构化正例（仅当日志体未命中任何否定层时参与；避免默认拒绝把真实插件响应一律
+# 降级）：行首/空白后的 "[Plugin]" 控制台前缀（nexus-verify 实证形态）；版本串
+# （"Chunky version 1.3.146" / "version: 5.5.95"）。插件自身 id 回显在 _rcon_positive
+# 中按 plugin_id 参数判定（SCAN 行 id=，大小写不敏感）。
+RCON_POSITIVE_RES = (
+    re.compile(r"(?:^|\s)\[[A-Za-z][^\[\]\n]{0,40}\]"),
+    re.compile(r"\bversion\b\s*[:=]?\s*v?\d", re.I),
+    re.compile(r"\bv\d+\.\d+\b"),        # "LuckPerms v5.5.95" 形态
+)
 # (b) probe 侧行为标记：Forge 批次收尾（NexusKernel.java:566）"lifecycle handlers
 #     real-executed <N>x on host events"；EventBus.post（net/neoforged/bus/api/EventBus.java
 #     :41 与 forge 同文）" posted -> <N> handlers invoked (real dispatch)"；verifier
@@ -143,9 +248,17 @@ DATA_EXTS_EXCLUDED = (".jar",)
 #     + "' -> " + <Plugin>.onCommand = true；label 引号内 re.escape 精确匹配。
 RCON_DISPATCH_PREFIX = "BukkitKernel dispatch: '"
 RCON_DISPATCH_TRUE_RE = r"' -> [^\n]+?\.onCommand = true(?=\s|$)"
-# 旁证启用条件：该命令 RCON 响应分类为空（EMPTY：空体/"(empty response)" 占位）或
-# 回显缺失（NONE：runner 未发/未落盘）——即响应面没有提供任何可用信息。
-DISPATCH_TRIGGER_CODES = ("EMPTY", "NONE")
+# 旁证启用条件：该命令 RCON 响应分类为空（EMPTY：空体/"(empty response)" 占位）、
+# 回显缺失（NONE：runner 未发/未落盘——_rcon_cmd_code 返回 None）或 R7-14 探针失败
+# （INCOMPLETE：rcon_client 逐命令失败标记在场，已发无响应）——即响应面没有提供
+# 任何可用信息。显式文案（含 UNCLASSIFIED 未知文案）在场即否决。
+DISPATCH_TRIGGER_CODES = ("EMPTY", "NONE", "INCOMPLETE")
+# R7-14（SA-7.14）RCON-SUMMARY 消费：rcon_client.py:171 末行会话汇总
+#     "RCON-SUMMARY sent=N received=M"（received<sent → 退出码 1）；逐命令失败标记
+#     rcon_client.py:157 "!!! SEND FAILED: %r" / :167 "!!! NO RESPONSE: %r"（%r 单引号）。
+RCON_SUMMARY_RE = re.compile(r"RCON-SUMMARY sent=(\d+) received=(\d+)")
+RCON_SEND_FAILED_MARK = "!!! SEND FAILED: "
+RCON_NO_RESPONSE_MARK = "!!! NO RESPONSE: "
 # 启动锚点文件（harness 启动前落盘；取最早者，时区无关）
 ANCHOR_FILES = ("eula.txt", ".pid", "server.properties", "host.txt")
 # 探测段告警（非门控，仅可见化）：java.util.logging "SEVERE" / log4j "[ERROR]"
@@ -176,38 +289,99 @@ def read(path):
 
 
 # ---------------------------------------------------------------- R4-9 行为证据
-def _rcon_code(text):
-    """RCON 响应体分类：OK / UNKNOWN / EMPTY / DENIED / SYNTAX / ERROR（单 token）。"""
+def _rcon_positive(text, plugin_id):
+    """R7-14 结构化正例：否定层皆未命中时，响应体满足任一正例族才计 OK。
+
+    正例 = 插件自证身份的形态（而非「非否定即通过」）：(1) 行首/空白后 "[Plugin]"
+    控制台前缀（nexus-verify 实证）；(2) 版本串；(3) 响应体含插件自身 id（SCAN 行
+    id=，大小写不敏感——插件自己的代码才会打印自己的名字；vanilla 否定文案即便
+    回显命令名也不含插件 id）。
+    """
+    for rx in RCON_POSITIVE_RES:
+        if rx.search(text):
+            return True
+    return bool(plugin_id) and plugin_id.lower() in text.lower()
+
+
+def _rcon_code(text, plugin_id=None):
+    """RCON 响应体分类（单 token）。
+
+    词汇：OK / UNCLASSIFIED / EMPTY / UNKNOWN / DENIED / SYNTAX / ERROR。
+    R7-14 三层判定：① 字面量（RCON_NEGATIVE_BODIES：契约两条 Unknown 族 +
+    rcon_client 空响应占位 + vanilla 英文文案）；② 结构化正则族（RCON_NEGATIVE_RES：
+    多语言/变体，Brigadier <--[HERE] 结构标记等）；③ 结构化正例（_rcon_positive）
+    → OK。三层皆未命中 → UNCLASSIFIED：未知文案默认不计 FUNCTIONAL（保守——多语言
+    否定文案漏网最多造成假阴性，不再假阳性 FUNCTIONAL）。
+    """
     if not text:
         return "EMPTY"
     for lit, code in RCON_NEGATIVE_BODIES:
         if lit in text:
             return code
-    return "OK"
+    for rx, code in RCON_NEGATIVE_RES:
+        if rx.search(text):
+            return code
+    if _rcon_positive(text, plugin_id):
+        return "OK"
+    return "UNCLASSIFIED"
 
 
-def _rcon_cmd_code(log_all, cmd):
-    """单命令 RCON 响应体分类（_rcon_code 词汇）；回显行缺失返回 None。
+def _rcon_session(log_all):
+    """R7-14：解析 rcon.log 末行 RCON-SUMMARY（rcon_client.py:171）。
+
+    返回 dict(present, sent, received, incomplete)。汇总行在场即探针已发起（与
+    「未探针」区分）；incomplete = received<sent（会话不完整：部分命令已发无响应）
+    或 sent==0（连接/认证失败：一条未发，rcon_client.py:136/171）。无汇总行（旧客户端
+    /未归档 rcon.log）→ present=False，不影响任何判定（向后兼容）。取最后一处匹配
+    （rcon.log 在 log_all 拼接末位，汇总行是其末行）。
+    """
+    ms = RCON_SUMMARY_RE.findall(log_all)
+    if not ms:
+        return {"present": False, "sent": 0, "received": 0, "incomplete": False}
+    sent, received = int(ms[-1][0]), int(ms[-1][1])
+    return {"present": True, "sent": sent, "received": received,
+            "incomplete": received < sent or sent == 0}
+
+
+def _rcon_cmd_failed(log_all, cmd):
+    """rcon_client 逐命令失败标记在场（rcon_client.py:157 "!!! SEND FAILED: %r" /
+    :167 "!!! NO RESPONSE: %r"；%r 对 str 为单引号形态）→ 该命令已发但无响应。"""
+    for mark in (RCON_SEND_FAILED_MARK, RCON_NO_RESPONSE_MARK):
+        if (mark + "'" + cmd + "'") in log_all:
+            return True
+    return False
+
+
+def _rcon_cmd_code(log_all, cmd, plugin_id=None):
+    """单命令 RCON 响应体分类（_rcon_code 词汇）；回显缺失且无失败标记返回 None。
 
     回显行精确匹配 '>>> <cmd>\\n'（旧实现 find('>>> chunky') 会前缀命中
     '>>> chunky radius' 等更长命令）；响应体 = 回显行之后至 60 个 '-' 分隔线；
     否定文案只查响应体（旧实现查 1600 字符窗口——会把下一条命令的 Unknown 文案
     误算到本条，只会造成假阴性；现改为精确体）。
+
+    R7-14：回显缺失 + rcon_client 逐命令失败标记 → "INCOMPLETE"（探针失败：命令
+    已发但无响应——会话不完整/超时/断连），与未探针 None（runner 未发/未落盘）
+    区分；None 不参与 _rcon_evidence 的 first_code 竞争（行 code 列回退 NONE）。
     """
     marker = RCON_ECHO_PREFIX + cmd + "\n"
     pos = log_all.find(marker)
     if pos < 0:
-        return None
+        return "INCOMPLETE" if _rcon_cmd_failed(log_all, cmd) else None
     seg = log_all[pos + len(marker):pos + len(marker) + 4000]
     body = seg.split("-" * 60, 1)[0]
-    return _rcon_code(body.strip())
+    return _rcon_code(body.strip(), plugin_id)
 
 
-def _rcon_evidence(log_all, cmds):
-    """(a) RCON 分发证据。返回 (ok, cmd, code)。多条候选命令任一 OK 即通过。"""
+def _rcon_evidence(log_all, cmds, plugin_id=None):
+    """(a) RCON 分发证据。返回 (ok, cmd, code)。多条候选命令任一 OK 即通过。
+
+    R7-14：code 词汇增 UNCLASSIFIED（未知文案，不计 OK）与 INCOMPLETE（探针失败）；
+    None（未探针）照旧跳过。
+    """
     first_code = ""
     for i, cmd in enumerate(cmds):
-        code = _rcon_cmd_code(log_all, cmd)
+        code = _rcon_cmd_code(log_all, cmd, plugin_id)
         if code is None:
             continue
         if code == "OK":
@@ -217,18 +391,24 @@ def _rcon_evidence(log_all, cmds):
     return False, (cmds[0] if cmds else ""), (first_code if first_code else "NONE")
 
 
-def _dispatch_evidence(log_all, cmds):
+def _dispatch_evidence(log_all, cmds, plugin_id=None):
     """R6-14：(a) 类旁证——内核 dispatch 行。返回 'dispatch' 或 ''。
 
-    仅对 RCON 响应为空/缺失（DISPATCH_TRIGGER_CODES）的候选命令启用：显式文案
-    （含否定文案 DENIED/UNKNOWN/SYNTAX/ERROR）在场即否决——Bukkit Command.execute
-    在 testPermission 失败路径同样返回 true（executor 未运行），否定文案证明到达
-    的不是插件 executor。严格匹配："BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand
+    仅对 RCON 响应为空/缺失/探针失败（DISPATCH_TRIGGER_CODES；_rcon_cmd_code 返回
+    None 亦属「响应面无信息」）的候选命令启用：显式文案（含否定文案 DENIED/UNKNOWN/
+    SYNTAX/ERROR 与 UNCLASSIFIED 未知文案）在场即否决——Bukkit Command.execute 在
+    testPermission 失败路径同样返回 true（executor 未运行），否定文案证明到达的不是
+    插件 executor。严格匹配："BukkitKernel dispatch: '<cmd>' -> <Plugin>.onCommand
     = true"——命令名引号内 re.escape 精确相等（'co' 不命中 'core'，'chunky' 不命中
     'chunky version'）；仅 "= true" 计数，"= false"/异常（无分发行）不计。
+
+    R7-14：None（未探针：无回显）与 INCOMPLETE（探针失败：已发无响应）均启用旁证——
+    顺带修正 R6-14 潜在失配（旧实现 None not in DISPATCH_TRIGGER_CODES 恒跳过，
+    文档声称的 NONE 启用从未生效）；FUNCTIONAL 判定不因会话不完整缺响应而降级。
     """
     for cmd in cmds:
-        if _rcon_cmd_code(log_all, cmd) not in DISPATCH_TRIGGER_CODES:
+        code = _rcon_cmd_code(log_all, cmd, plugin_id)
+        if code is not None and code not in DISPATCH_TRIGGER_CODES:
             continue
         if re.search(re.escape(RCON_DISPATCH_PREFIX + cmd) + RCON_DISPATCH_TRUE_RE,
                      log_all):
@@ -331,16 +511,17 @@ def _warn_count(log_all, fname):
 
 def _behavior_evidence(fname, diag, cmds, log_all, server_root, anchor):
     """FUNCTIONAL 行为级证据 (a)/(a' dispatch)/(b)/(c) 任一。返回 (evid_kind, rcon_ok, rcon_code, data_file, write_probe)。"""
-    rcon_ok, _cmd, rcon_code = _rcon_evidence(log_all, cmds)
+    pid = _plugin_id(fname, log_all)   # R7-14：结构化正例「插件自身 id 回显」用
+    rcon_ok, _cmd, rcon_code = _rcon_evidence(log_all, cmds, pid)
     if rcon_ok:
         return "rcon", True, "OK", None, False
     # R6-14：(a) 旁证——RCON 响应空/缺失时内核 dispatch 行（命令精确匹配 + true）
-    if _dispatch_evidence(log_all, cmds):
+    if _dispatch_evidence(log_all, cmds, pid):
         return "dispatch", False, rcon_code, None, False
     ev = _event_evidence(diag, log_all)
     if ev:
         return ev, False, rcon_code, None, False
-    dfile, wprobe = _data_evidence(server_root, _plugin_id(fname, log_all), anchor, log_all)
+    dfile, wprobe = _data_evidence(server_root, pid, anchor, log_all)
     if dfile:
         return "data", False, rcon_code, dfile, wprobe
     return "", False, rcon_code, None, False
@@ -395,8 +576,10 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
         diag = str(art.get("diagnostic") or "")
         cmds = ([s["cmd"]] if s.get("cmd") else []) or _cmds_from_diag(diag)
         # R4-9：(a) RCON 分发证据（见 _rcon_evidence；Round 2 修正的 vanilla 未知命令
-        # 文案门控保留，并扩展否定文案集 + 精确回显行匹配）
-        rcon_ok, rcon_cmd, rcon_code = _rcon_evidence(log_all, cmds)
+        # 文案门控保留，并扩展否定文案集 + 精确回显行匹配）；R7-14：plugin_id 供
+        # 结构化正例（插件自身 id 回显）判定
+        pid = _plugin_id(fname, log_all)
+        rcon_ok, rcon_cmd, rcon_code = _rcon_evidence(log_all, cmds, pid)
         loaded_ok = (LOADED_SUCCESSFULLY_PREFIX + fname) in log_all
         # R8-15：fixture-autocontent 宿主版本门控——宿主旧于内容下限且探针真实走了
         # autocontent 面（missing content / INJECT-FAILED 诊断在场）时按预期跳过记
@@ -421,7 +604,7 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
         # R6-14：(a) 族扩为 RCON 响应 ∨ 内核 dispatch 旁证（V9.5 (1) 的 NEXUS_LOADED
         # 门同口径：命令真实到达 executor 即分发证据，不拘响应面是否捕获）。
         if verdict == "FUNCTIONAL_VERIFIED" or \
-                (verdict == "NEXUS_LOADED" and (rcon_ok or _dispatch_evidence(log_all, cmds))):
+                (verdict == "NEXUS_LOADED" and (rcon_ok or _dispatch_evidence(log_all, cmds, pid))):
             evid, rcon_ok, rcon_code, dfile, wprobe = _behavior_evidence(
                 fname, diag, cmds, log_all, server_root, anchor)
             if evid:
@@ -481,7 +664,8 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
         if n_warn:
             warns.append((s["idx"], n_warn))
         # R7-8：list 而非 tuple——分级后需改写 status（ABSENT 独立计数）；
-        # cmd 列 code 单 token（OK/DENIED/EMPTY/UNKNOWN/SYNTAX/ERROR/NONE）
+        # cmd 列 code 单 token（OK/UNCLASSIFIED/DENIED/EMPTY/UNKNOWN/SYNTAX/ERROR/
+        # NONE/INCOMPLETE）
         rows.append([s["idx"], fname, s["loader"], s["mc"], verdict,
                      (cmds[0] if cmds else ""),
                      (rcon_code if cmds else ""), status, (s.get("expect") or "")[:60]])
@@ -514,7 +698,10 @@ def judge(slots, report, log_all, server_root, host_ver, host_hang):
                     library=library, absent_n=absent_n, absent_rows=absent_rows,
                     wipeout=wipeout, host_hang_n=host_hang_n,
                     host_hang_rows=host_hang_rows, downgraded=downgraded,
-                    evid=evid_count, data_files=data_files, warns=warns)
+                    evid=evid_count, data_files=data_files, warns=warns,
+                    # R7-14：RCON-SUMMARY 会话态（轮目录模式与 --dir 共用；
+                    # rcon.log 已拼入 log_all）
+                    rcon_session=_rcon_session(log_all))
     return rows, counters, report_by_file
 
 
@@ -533,6 +720,17 @@ def _evidence_lines(counters, rows):
                    % (idx, path, size, "yes" if wprobe else "no"))
     for idx, n in counters["warns"]:
         out.append("  WARN #%d SEVERE/ERROR x%d in probe section — 探测段有异常日志（功能保留意见）" % (idx, n))
+    # R7-14：RCON-SUMMARY 消费——会话不完整（received<sent，或 sent=0 连接/认证失败）
+    # 时标记该轮 RCON 证据 incomplete（SA-6.12 REQUEST #2）。行首非数字/非 FUNCTIONAL，
+    # 不命中 chaos_monitor RE_SLOT/RE_TALLY 契约面。完整会话不输出（健康默认静默；
+    # 无汇总行的旧归档亦静默，输出逐字节稳定）。
+    rs = counters.get("rcon_session") or {}
+    if rs.get("incomplete"):
+        out.append("RCON-SESSION incomplete: sent=%d received=%d — 会话不完整（R7-14）："
+                   "缺失响应为探针失败而非插件行为证据（逐命令 code=INCOMPLETE，与未探针 "
+                   "NONE 区分）；FUNCTIONAL 判定不因缺响应降级——dispatch 旁证照常启用，"
+                   "已收到的 OK 响应照常入账"
+                   % (rs["sent"], rs["received"]))
     return out
 
 
@@ -796,7 +994,8 @@ def _status_of(out, fname):
 
 
 def selftest():
-    """R4-9 反例自检：假 FUNCTIONAL 必须被拒（≥3 例），正例保持 FUNCTIONAL；R6-14 dispatch 旁证正反例。"""
+    """R4-9 反例自检：假 FUNCTIONAL 必须被拒（≥3 例），正例保持 FUNCTIONAL；R6-14 dispatch 旁证正反例；
+    R7-14 否定文案通用化（多语言/变体/未知文案默认拒绝/结构化正例）与 RCON-SUMMARY 消费正反例。"""
     import tempfile
     import time
     fv = "FUNCTIONAL_VERIFIED"
@@ -955,10 +1154,88 @@ def selftest():
         rec("t7 BEHAVIOR-EVIDENCE dispatch=1 counter line",
             "dispatch=1" in out, next((l.strip() for l in out.splitlines() if "BEHAVIOR-EVIDENCE" in l), "<missing>"))
 
+        # 8) R7-14：否定文案通用化——多语言/变体否定文案经结构化正则族必须被拒（不再
+        #    依赖英文 vanilla 白名单）；未知文案默认不计 FUNCTIONAL（保守，code=
+        #    UNCLASSIFIED）；结构化正例（"[Plugin]" 前缀 / 插件自身 id 回显 / 版本串）
+        #    保持 FUNCTIONAL[rcon]。
+        rep = {"artifacts": [{"file": f, "verdict": fv, "diagnostic": diag(c)} for f, c in (
+            ("fake-s.jar", "s"), ("fake-t.jar", "t"), ("fake-u.jar", "u"), ("fake-v.jar", "v"),
+            ("fake-w.jar", "w"), ("fake-y.jar", "y"), ("fake-z.jar", "z"))]}
+        logs = "".join(scan(f, pid) for f, pid in (
+            ("fake-s.jar", "FakeS"), ("fake-t.jar", "FakeT"), ("fake-u.jar", "FakeU"),
+            ("fake-v.jar", "FakeV"), ("fake-w.jar", "FakeW"), ("fake-y.jar", "FakeY"),
+            ("fake-z.jar", "FakeZ")))
+        st = _mk_stage(tmp, "t8", rep, {}, logs)
+        with open(os.path.join(st, "rcon.log"), "w", encoding="utf-8") as f:
+            f.write(">>> s\nIch bedauere, aber du hast keine Berechtigung, diesen Befehl auszuführen.\n"
+                    + "-" * 60 + "\n"
+                    ">>> t\nComando desconocido o incompleto, mira abajo para más detalles\n"
+                    + "-" * 60 + "\n"
+                    ">>> u\nArgumento incorrecto para el comandou<--[HERE]\n" + "-" * 60 + "\n"
+                    ">>> v\njava.lang.IllegalStateException: cannot run\n" + "-" * 60 + "\n"
+                    ">>> w\nhello world 123\n" + "-" * 60 + "\n"
+                    ">>> y\n[FakeY] enabled\n" + "-" * 60 + "\n"
+                    ">>> z\nFakeZ version 3.2.1 running\n" + "-" * 60 + "\n")
+        out, _ = _judge_stage(st)
+        for fname, code, why in (("fake-s.jar", "DENIED", "de permission"),
+                                 ("fake-t.jar", "UNKNOWN", "es unknown command"),
+                                 ("fake-u.jar", "SYNTAX", "es message + Brigadier <--[HERE] marker"),
+                                 ("fake-v.jar", "ERROR", "executor exception class"),
+                                 ("fake-w.jar", "UNCLASSIFIED", "unclassified text, default-deny")):
+            s, line = _status_of(out, fname)
+            rec("t8 %s rcon=%s (%s) -> LOADED (not FUNCTIONAL)" % (fname, code, why),
+                s == "LOADED" and (":" + code) in line, line.strip())
+        for fname, why in (("fake-y.jar", "'[Plugin]' console prefix"),
+                           ("fake-z.jar", "plugin-id echo + version string")):
+            s, line = _status_of(out, fname)
+            rec("t8 %s structured positive (%s) -> FUNCTIONAL[rcon]" % (fname, why),
+                s == "FUNCTIONAL" and "[EVIDENCE:rcon]" in line and ":OK" in line, line.strip())
+        rec("t8 BEHAVIOR-EVIDENCE rcon=2 counter line",
+            "rcon=2" in out, next((l.strip() for l in out.splitlines() if "BEHAVIOR-EVIDENCE" in l), "<missing>"))
+
+        # 9) R7-14：RCON-SUMMARY 消费——received<sent → 该轮 RCON 证据 incomplete（summary
+        #    增 RCON-SESSION 行）；逐命令失败标记 → code=INCOMPLETE（探针失败），与未探针
+        #    （无回显无标记 → NONE）区分；FUNCTIONAL 判定不因缺响应降级——INCOMPLETE 命令
+        #    的内核 dispatch=true 仍计 FUNCTIONAL[dispatch]（探针失败 ≠ 插件行为失败）。
+        rep = {"artifacts": [{"file": f, "verdict": fv, "diagnostic": diag(c)} for f, c in (
+            ("fake-ab.jar", "ab"), ("fake-ac.jar", "ac"), ("fake-ad.jar", "ad"))]}
+        logs = (scan("fake-ab.jar", "FakeAB") + scan("fake-ac.jar", "FakeAC")
+                + scan("fake-ad.jar", "FakeAD"))
+        st = _mk_stage(tmp, "t9", rep, {}, logs)
+        with open(os.path.join(st, "rcon.log"), "w", encoding="utf-8") as f:
+            f.write(">>> list\nThere are 0 of a max of 5 players online: \n" + "-" * 60 + "\n"
+                    "!!! NO RESPONSE: 'ab'\n"
+                    "!!! SEND FAILED: 'ac'\n"
+                    "RCON-SUMMARY sent=4 received=1\n")
+        with open(os.path.join(st, "nexus-loader.log"), "w") as f:
+            f.write("[2027-01-02 08:24:12.860Z] [INFO] [NexusLoader] BukkitKernel dispatch: 'ab' -> FakeAB.onCommand = true\n")
+        out, _ = _judge_stage(st)
+        s, line = _status_of(out, "fake-ab.jar")
+        rec("t9 probe-failed cmd (INCOMPLETE) + dispatch=true -> FUNCTIONAL[dispatch] (not downgraded)",
+            s == "FUNCTIONAL" and "[EVIDENCE:dispatch]" in line and ":INCOMPLETE" in line, line.strip())
+        s, line = _status_of(out, "fake-ac.jar")
+        rec("t9 probe-failed cmd (INCOMPLETE) w/o dispatch -> LOADED, code=INCOMPLETE (not NONE)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line and ":INCOMPLETE" in line, line.strip())
+        s, line = _status_of(out, "fake-ad.jar")
+        rec("t9 not-probed cmd (no echo, no marker) -> LOADED, code=NONE (distinguished from INCOMPLETE)",
+            s == "LOADED" and "[NO-BEHAVIOR]" in line and ":NONE" in line, line.strip())
+        rec("t9 RCON-SESSION incomplete annotation (sent=4 received=1)",
+            "RCON-SESSION incomplete: sent=4 received=1" in out,
+            next((l.strip() for l in out.splitlines() if "RCON-SESSION" in l), "<missing>"))
+        # 9b) 完整会话（received==sent）：无 incomplete 标注；已收到的结构化正例响应照常 FUNCTIONAL[rcon]
+        rep = {"artifacts": [{"file": "fake-ae.jar", "verdict": fv, "diagnostic": diag("ae")}]}
+        st = _mk_stage(tmp, "t9b", rep, {}, scan("fake-ae.jar", "FakeAE"))
+        with open(os.path.join(st, "rcon.log"), "w", encoding="utf-8") as f:
+            f.write(">>> ae\n[FakeAE] ready\n" + "-" * 60 + "\nRCON-SUMMARY sent=1 received=1\n")
+        out, _ = _judge_stage(st)
+        s, line = _status_of(out, "fake-ae.jar")
+        rec("t9b complete session (sent=1 received=1) -> FUNCTIONAL[rcon], no RCON-SESSION annotation",
+            s == "FUNCTIONAL" and "[EVIDENCE:rcon]" in line and "RCON-SESSION" not in out, line.strip())
+
     bad = [r for r in results if not r[1]]
     for name, ok, detail in results:
         print("%s  %s  | %s" % ("PASS" if ok else "FAIL", name, detail))
-    print("SELFTEST %s: %d checks, %d failed (R4-9 fake-FUNCTIONAL rejection + R6-14 dispatch side-channel)" % (
+    print("SELFTEST %s: %d checks, %d failed (R4-9 fake-FUNCTIONAL rejection + R6-14 dispatch side-channel + R7-14 negative-text generalization / RCON-SUMMARY consumption)" % (
         "PASS" if not bad else "FAIL", len(results), len(bad)))
     return 0 if not bad else 1
 

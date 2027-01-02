@@ -44,8 +44,28 @@ public class FriendlyByteBuf {
         return null;
     }
 
+    /** SRG 别名（writeBlockHitResult）。 */
     public void m_130062_(net.minecraft.world.phys.BlockHitResult p0) {
         BehaviorProbe.record("net.minecraft.network.FriendlyByteBuf.m_130062_", "m_130062_(net.minecraft.world.phys.BlockHitResult)");
+        writeBlockHitResult(p0);
+    }
+
+    /**
+     * SA-7.1（Round 7）成员补齐 #7（SA-6.15 诊断清单 #7/#8）：Jade BlockAccessorImpl$SyncData 直接引用
+     * FriendlyByteBuf.writeBlockHitResult(BlockHitResult)（此前仅有 SRG 别名 m_130062_ → NSME）。
+     * 真实 vw.a(ewy)：writeBlockPos(pos) → writeEnum(direction) → writeFloat×3(location − pos 分量) → writeBoolean(isInside)，
+     * 本实现按同一字节序委托给本类同名原语方法。
+     */
+    public void writeBlockHitResult(net.minecraft.world.phys.BlockHitResult p0) {
+        BehaviorProbe.record("net.minecraft.network.FriendlyByteBuf.writeBlockHitResult", "writeBlockHitResult(net.minecraft.world.phys.BlockHitResult)");
+        net.minecraft.core.BlockPos blockpos = p0.getBlockPos();
+        net.minecraft.world.phys.Vec3 vec3 = p0.getLocation();
+        this.writeBlockPos(blockpos);
+        this.writeEnum(p0.getDirection());
+        this.writeFloat((float) (vec3.x() - (double) blockpos.getX()));
+        this.writeFloat((float) (vec3.y() - (double) blockpos.getY()));
+        this.writeFloat((float) (vec3.z() - (double) blockpos.getZ()));
+        this.writeBoolean(p0.isInside());
     }
 
     public net.minecraft.network.FriendlyByteBuf m_130064_(net.minecraft.core.BlockPos p0) {
@@ -173,9 +193,29 @@ public class FriendlyByteBuf {
         return null;
     }
 
+    /** SRG 别名（readBlockHitResult）。 */
     public net.minecraft.world.phys.BlockHitResult m_130283_() {
         BehaviorProbe.record("net.minecraft.network.FriendlyByteBuf.m_130283_", "m_130283_()");
-        return null;
+        return readBlockHitResult();
+    }
+
+    /**
+     * SA-7.1（Round 7）成员补齐 #7：真实 vw.v()：readBlockPos → readEnum(Direction) → readFloat×3 → readBoolean(isInside)，
+     * 返回 new BlockHitResult(new Vec3(pos + 相对分量), direction, pos, inside)（与 writeBlockHitResult 对称）。
+     */
+    public net.minecraft.world.phys.BlockHitResult readBlockHitResult() {
+        BehaviorProbe.record("net.minecraft.network.FriendlyByteBuf.readBlockHitResult", "readBlockHitResult()");
+        net.minecraft.core.BlockPos blockpos = this.readBlockPos();
+        net.minecraft.core.Direction direction = (net.minecraft.core.Direction) this.readEnum(net.minecraft.core.Direction.class);
+        float f = this.readFloat();
+        float f1 = this.readFloat();
+        float f2 = this.readFloat();
+        boolean flag = this.readBoolean();
+        net.minecraft.world.phys.Vec3 vec3 = new net.minecraft.world.phys.Vec3(
+                (double) blockpos.getX() + (double) f,
+                (double) blockpos.getY() + (double) f1,
+                (double) blockpos.getZ() + (double) f2);
+        return new net.minecraft.world.phys.BlockHitResult(vec3, direction, blockpos, flag);
     }
 
     public net.minecraft.resources.ResourceKey m_236801_(net.minecraft.resources.ResourceKey p0) {

@@ -1,6 +1,695 @@
 {
- "generatedAt": "2027-01-02T09:31:13+00:00",
- "modsetCount": 14,
- "byMod": {},
- "stageFiles": []
+ "generatedAt": "2027-01-02T10:23:16+00:00",
+ "modsetCount": 59,
+ "byMod": {
+  "appliedenergistics2-19.2.20.jar": [
+   {
+    "dep": "jade",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[15.0.0,)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+    "path": "data/components/Jade-1.21.1-NeoForge-15.11.0.jar",
+    "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+    "sha1Source": "quota",
+    "versionOk": true,
+    "resolvedBy": "modid"
+   }
+  ],
+  "Quark-4.1-492.jar": [
+   {
+    "dep": "zeta",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[1,1.2)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "Zeta-1.1-41.jar",
+    "path": "data/component_pool/Zeta-1.1-41.jar",
+    "inModset": true,
+    "versionOk": true
+   }
+  ],
+  "appbot-1.6.0-alpha.3.jar": [
+   {
+    "dep": "ae2",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[19.2.17,)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "appliedenergistics2-19.2.20.jar",
+    "path": "data/component_pool/appliedenergistics2-19.2.20.jar",
+    "inModset": true,
+    "versionOk": true
+   }
+  ],
+  "ae2wtlib-19.6.1.jar": [
+   {
+    "dep": "ae2",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[19.2.17,20.0.0)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "appliedenergistics2-19.2.20.jar",
+    "path": "data/component_pool/appliedenergistics2-19.2.20.jar",
+    "inModset": true,
+    "versionOk": true
+   }
+  ],
+  "modernfix-neoforge-5.29.2+mc1.21.1.jar": [
+   {
+    "dep": "jei",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[15.8.0.11,)",
+    "ordering": "NONE",
+    "side": "CLIENT",
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+    "sha1Source": "computed",
+    "versionOk": true,
+    "resolvedBy": "modid"
+   }
+  ],
+  "pipez-neoforge-1.21.1-1.2.31.jar": [
+   {
+    "dep": "mekanism",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[1.21.1-10.7.3.59,)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "Mekanism-1.21.1-10.7.20.86.jar",
+    "path": "data/components/Mekanism-1.21.1-10.7.20.86.jar",
+    "sha1": "31b576663b23fd42173eae2bb1a934d928d8adac",
+    "sha1Source": "quota",
+    "versionOk": true,
+    "resolvedBy": "modid"
+   },
+   {
+    "dep": "jei",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "*",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+    "versionOk": false,
+    "shared": true
+   },
+   {
+    "dep": "jade",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "*",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+    "path": "data/components/Jade-1.21.1-NeoForge-15.11.0.jar",
+    "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+    "versionOk": true,
+    "shared": true
+   }
+  ],
+  "Mekanism-1.21.1-10.7.20.86.jar": [
+   {
+    "dep": "jei",
+    "eco": "neoforge",
+    "depth": 2,
+    "mandatory": false,
+    "versionRange": "[19.19.0.219,)",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+    "versionOk": true,
+    "shared": true
+   }
+  ],
+  "chipped-neoforge-1.21.1-4.0.2.jar": [
+   {
+    "dep": "jei",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[19.19.3,)",
+    "ordering": "NONE",
+    "side": "CLIENT",
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+    "versionOk": true,
+    "shared": true
+   }
+  ],
+  "supplementaries-1.21.1-4.1.10-neoforge.jar": [
+   {
+    "dep": "moonlight",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[1.21.1-3.9.7,]",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "moonlight-1.21.1-3.9.14-neoforge.jar",
+    "path": "data/component_pool/moonlight-1.21.1-3.9.14-neoforge.jar",
+    "inModset": true,
+    "versionOk": true
+   },
+   {
+    "dep": "create",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[6.0.0,]",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "create-1.21.1-6.0.10.jar",
+    "path": "data/components/create-1.21.1-6.0.10.jar",
+    "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+    "sha1Source": "quota",
+    "versionOk": true,
+    "resolvedBy": "modid"
+   },
+   {
+    "dep": "quark",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": null,
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "Quark-4.1-492.jar",
+    "path": "data/component_pool/Quark-4.1-492.jar",
+    "inModset": true,
+    "versionOk": true
+   },
+   {
+    "dep": "farmersdelight",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[0,1.3.0)",
+    "ordering": "NONE",
+    "side": "BOTH",
+    "file": "FarmersDelight-1.21.1-1.3.4.jar",
+    "path": "data/component_pool/FarmersDelight-1.21.1-1.3.4.jar",
+    "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+    "sha1Source": "computed",
+    "versionOk": false,
+    "resolvedBy": "modid"
+   }
+  ],
+  "thermal_foundation-1.20.1-11.0.6.70.jar": [
+   {
+    "dep": "cofh_core",
+    "eco": "forge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[11.0.2,11.1.0)",
+    "ordering": "AFTER",
+    "side": "BOTH",
+    "file": "cofh_core-1.20.1-11.0.2.56.jar",
+    "path": "data/component_pool/cofh_core-1.20.1-11.0.2.56.jar",
+    "inModset": true,
+    "versionOk": true
+   }
+  ]
+ },
+ "stageFiles": [
+  {
+   "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+   "path": "data/components/Jade-1.21.1-NeoForge-15.11.0.jar",
+   "eco": "neoforge",
+   "dep": "jade",
+   "sha1": "10a85359f85e38b8e6fcbff4717c5c2a7c9494bf",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[15.0.0,)",
+   "versionOk": true,
+   "for": "appliedenergistics2-19.2.20.jar"
+  },
+  {
+   "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+   "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+   "eco": "neoforge",
+   "dep": "jei",
+   "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[15.8.0.11,)",
+   "versionOk": true,
+   "for": "modernfix-neoforge-5.29.2+mc1.21.1.jar"
+  },
+  {
+   "file": "Mekanism-1.21.1-10.7.20.86.jar",
+   "path": "data/components/Mekanism-1.21.1-10.7.20.86.jar",
+   "eco": "neoforge",
+   "dep": "mekanism",
+   "sha1": "31b576663b23fd42173eae2bb1a934d928d8adac",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[1.21.1-10.7.3.59,)",
+   "versionOk": true,
+   "for": "pipez-neoforge-1.21.1-1.2.31.jar"
+  },
+  {
+   "file": "create-1.21.1-6.0.10.jar",
+   "path": "data/components/create-1.21.1-6.0.10.jar",
+   "eco": "neoforge",
+   "dep": "create",
+   "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[6.0.0,]",
+   "versionOk": true,
+   "for": "supplementaries-1.21.1-4.1.10-neoforge.jar"
+  },
+  {
+   "file": "FarmersDelight-1.21.1-1.3.4.jar",
+   "path": "data/component_pool/FarmersDelight-1.21.1-1.3.4.jar",
+   "eco": "neoforge",
+   "dep": "farmersdelight",
+   "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[0,1.3.0)",
+   "versionOk": false,
+   "for": "supplementaries-1.21.1-4.1.10-neoforge.jar"
+  }
+ ],
+ "missingDependencies": [
+  {
+   "dep": "guideme",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[21.1.1,)",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "appliedenergistics2-19.2.20.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "vanillafix",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": null,
+   "ordering": null,
+   "side": null,
+   "mod": "appliedenergistics2-19.2.20.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "biolith",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[3.0.0,3.1.0)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "Quark-4.1-492.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "botania",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[454-SNAPSHOT,)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "appbot-1.6.0-alpha.3.jar",
+   "reason": "eco-mismatch",
+   "candidates": [
+    {
+     "file": "Botania-1.20.1-457-FORGE.jar",
+     "eco": "forge"
+    }
+   ]
+  },
+  {
+   "dep": "ae2wtlib_api",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[19.6.1]",
+   "ordering": "BEFORE",
+   "side": "BOTH",
+   "mod": "ae2wtlib-19.6.1.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "extendedae",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "(,1.21-1.1.4-neoforge]",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "ae2wtlib-19.6.1.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "megacells",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "(0.0.0,4.0.0-alpha]",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "ae2wtlib-19.6.1.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "lithostitched",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[1.7.7,)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "lithostitched",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[1.7.7,)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "mezz_config",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[0.6.10,1.0.0)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "jei-1.21.1-neoforge-19.76.1.484.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "appmek",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[,1.6.0-alpha.2]",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "enderio_conduits_modded",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[,6.0.24.351-nightly+d8261275]",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "laserio",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[,1.9.9]",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "jaopca",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[,5.0.1.2]",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "fissionrecipe",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": true,
+   "versionRange": "[,3.0.7]",
+   "ordering": null,
+   "side": "BOTH",
+   "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "resourcefullib",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[3.0.0,)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "chipped-neoforge-1.21.1-4.0.2.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "athena",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[4.0.0,)",
+   "ordering": "NONE",
+   "side": "CLIENT",
+   "mod": "chipped-neoforge-1.21.1-4.0.2.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "sodium",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[0,0.8.12-beta.1)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "thermal",
+   "eco": "forge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[11.0.6,11.1.0)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "thermal_foundation-1.20.1-11.0.6.70.jar",
+   "reason": "modid-mismatch",
+   "candidates": [
+    {
+     "file": "thermal_foundation-1.20.1-11.0.6.70.jar",
+     "modId": "thermal_foundation",
+     "eco": "forge"
+    }
+   ]
+  },
+  {
+   "dep": "glitchcore",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[2.1.0.0,)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "terrablender",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[4.1.0.0,)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "yungsapi",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": true,
+   "versionRange": "[1.21.1-NeoForge-5.1.2,)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "reason": "not-found",
+   "candidates": []
+  }
+ ],
+ "optionalUnresolved": [
+  {
+   "dep": "emi",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": null,
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "appliedenergistics2-19.2.20.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "theoneprobe",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[1.20.0,)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "appliedenergistics2-19.2.20.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "lootr",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[1.10.34.86,)",
+   "ordering": "AFTER",
+   "side": "BOTH",
+   "mod": "Quark-4.1-492.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "curios",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "*",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "ae2wtlib-19.6.1.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "mezz_config_gui",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": false,
+   "versionRange": "[0.7.1,0.8)",
+   "ordering": "AFTER",
+   "side": "CLIENT",
+   "mod": "jei-1.21.1-neoforge-19.76.1.484.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "theoneprobe",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "*",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "pipez-neoforge-1.21.1-1.2.31.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "amendments",
+   "eco": "neoforge",
+   "depth": 1,
+   "mandatory": false,
+   "versionRange": "[1.21-2.0.0,]",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+   "reason": "not-found",
+   "candidates": []
+  },
+  {
+   "dep": "crafttweaker",
+   "eco": "neoforge",
+   "depth": 2,
+   "mandatory": false,
+   "versionRange": "[14.0.6,)",
+   "ordering": "NONE",
+   "side": "BOTH",
+   "mod": "FarmersDelight-1.21.1-1.3.4.jar",
+   "reason": "not-found",
+   "candidates": []
+  }
+ ],
+ "cycles": [],
+ "depthLimited": [],
+ "stats": {
+  "modsetScanned": 17,
+  "modsetTotal": 59,
+  "poolJars": 56,
+  "poolDirs": [
+   "data/components",
+   "data/component_pool",
+   "data/heavy_pool",
+   "mods",
+   "plugins",
+   "dist/fixtures"
+  ],
+  "declaredDeps": 45,
+  "staged": 5,
+  "inModset": 6,
+  "missing": 22,
+  "optionalUnresolved": 8,
+  "cycles": 0,
+  "depthLimited": 0,
+  "maxDepth": 3
+ }
 }
