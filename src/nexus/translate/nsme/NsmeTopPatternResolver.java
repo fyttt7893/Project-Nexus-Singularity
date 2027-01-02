@@ -68,6 +68,14 @@ import nexus.translate.ProguardMappings;
  * <p>本类同时是 {@link NsmeBridgeRegistry.Bridge}（id=api-face）：只受理
  * BUKKIT_API / MODLIB_API / UNKNOWN 亚族，且仅当成员在桩域精确在位时返回 resolved
  * 方案（消费方的反射核验据此判定「舱内副本陈旧」而非误升级）。</p>
+ *
+ * <p><b>R4-5 / SA-4.5（MODLIB_API 缺口根修）</b>：① {@link #parseWellFormed} 截断/拼接
+ * 容错解析——ForgeKernel 诊断是「shortCause（240 字截断）+ diagnosticOf 全链 + [FORGE] 行」
+ * 拼接文本，长 NSME 的首个开引号会被原 parse 配对到后文完整签名的开引号而得到跨段乱码
+ * desc；现按「括号配对 + 紧随闭引号」提取良构签名。② api-face MISS 时追加
+ * {@code predefinable-bridge=<id>} 可行动提示（dispatch 命中 NsmeBridgeConsumption 影子族
+ * ——FarmersDelight-1.21.1 的 ModConfigSpec$Builder.defineList 实证——学习后下一舱 define
+ * 时影子消解；MISS 判定不变，绝不把缺员误报 resolved）。</p>
  */
 public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
 
@@ -240,7 +248,8 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
                             || diagnostic.contains("IncompatibleClassChangeError"))) {
                 return null;
             }
-            NsmeBridgeRegistry.MissingSymbol symbol = NsmeBridgeRegistry.parse(diagnostic);
+            // R4-5：截断/拼接容错（见 parseWellFormed）。
+            NsmeBridgeRegistry.MissingSymbol symbol = parseWellFormed(diagnostic);
             if (symbol == null) {
                 return null;
             }
@@ -249,6 +258,92 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
             NexusLogger.warn(LOG_PREFIX + " resolveDiagnostic threw: " + t);
             return null;
         }
+    }
+
+    // ================= 解析容错（R4-5 / SA-4.5） =================
+
+    /**
+     * 截断/拼接容错解析：先按 {@link NsmeBridgeRegistry#parse} 原样解析；结果为 null 或
+     * 非良构（desc 含引号/空白/帧文本等拼接残留）时，按 {@link #wellFormedSignatures}
+     * 提取诊断文本中的良构引号签名逐个解析，返回首个良构符号；均不可得时回退原样结果
+     * （保留既有行为，不吞证据）。字段形态（NSFE）无括号，原样即视为良构。
+     */
+    public static NsmeBridgeRegistry.MissingSymbol parseWellFormed(String diagnostic) {
+        NsmeBridgeRegistry.MissingSymbol raw = NsmeBridgeRegistry.parse(diagnostic);
+        if (!wellFormed(raw)) {
+            for (String sig : wellFormedSignatures(diagnostic)) {
+                NsmeBridgeRegistry.MissingSymbol s = NsmeBridgeRegistry.parse("'" + sig + "'");
+                if (wellFormed(s)) {
+                    return s;
+                }
+            }
+        }
+        return raw;
+    }
+
+    /** 良构判定：字段形态恒真；方法形态 desc 必须是「(...)返回类型」且无拼接残留字符。 */
+    static boolean wellFormed(NsmeBridgeRegistry.MissingSymbol s) {
+        if (s == null) {
+            return false;
+        }
+        if (s.field) {
+            return true;
+        }
+        String d = s.desc;
+        if (d == null || d.isEmpty() || d.charAt(0) != '(') {
+            return false;
+        }
+        int close = d.lastIndexOf(')');
+        return close > 0 && close < d.length() - 1 && d.indexOf('\'') < 0
+                && d.indexOf(' ') < 0 && d.indexOf('<') < 0;
+    }
+
+    /**
+     * 良构引号签名提取（去重保序）：对每个开引号，取其后首个 {@code (} 做括号配对，
+     * 仅当配对的 {@code )} 紧随闭引号时判定为完整 JVM 签名（截断签名的括号会配对到
+     * 后文帧文本或后文完整签名，紧随字符必非闭引号——自然剔除）；返回不含引号的签名
+     * 文本（{@code ret owner.name(args)}），调用方加引号后交 NsmeBridgeRegistry.parse。
+     */
+    public static List<String> wellFormedSignatures(String diagnostic) {
+        List<String> out = new ArrayList<>();
+        if (diagnostic == null) {
+            return out;
+        }
+        int from = 0;
+        while (from < diagnostic.length()) {
+            int q = diagnostic.indexOf('\'', from);
+            if (q < 0) {
+                break;
+            }
+            int open = diagnostic.indexOf('(', q + 1);
+            int close = -1;
+            if (open >= 0) {
+                int depth = 0;
+                for (int i = open; i < diagnostic.length(); i++) {
+                    char c = diagnostic.charAt(i);
+                    if (c == '(') {
+                        depth++;
+                    } else if (c == ')') {
+                        depth--;
+                        if (depth == 0) {
+                            close = i;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (close >= 0 && close + 1 < diagnostic.length()
+                    && diagnostic.charAt(close + 1) == '\'') {
+                String sig = diagnostic.substring(q + 1, close + 1);
+                if (sig.indexOf('\'') < 0 && sig.indexOf(' ') > 0 && !out.contains(sig)) {
+                    out.add(sig);
+                }
+                from = close + 2;
+            } else {
+                from = q + 1;
+            }
+        }
+        return out;
     }
 
     /** 统一解析梯入口（每符号一行日志；绝不抛出）。 */
@@ -578,7 +673,31 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
             hint = "API_GAP no same-name member on kernel stub (add " + s.name
                     + " overload to stub, then re-define cabin)";
         }
+        // R4-5（SA-4.5）：可预定义缺员（NsmeBridgeConsumption 影子族）→ 可行动提示。
+        String predef = predefinableBridgeHint(s);
+        if (predef != null) {
+            hint = hint + "; " + predef;
+        }
         return new Outcome(tag, ns, false, null, null, null, "api-face", hint, owners);
+    }
+
+    /**
+     * 可预定义缺员桥提示（R4-5）：符号命中 NsmeBridgeConsumption 影子族（configspec-configure /
+     * forge-lazy-of / modconfigspec-definelist）时给出「学习 + 下一舱预定义影子」提示；未命中
+     * 返回 null（不改变 MISS 判定）。直查 GAP_DEFS 而不经 dispatch——dispatch 会回到本桥
+     * （api-face）resolve → resolveApiFace → 本提示 → dispatch 的递归（R4-5 自检 SOE 实证）。
+     */
+    static String predefinableBridgeHint(NsmeBridgeRegistry.MissingSymbol s) {
+        try {
+            String gapId = NsmeBridgeConsumption.predefinableGapId(s);
+            if (gapId != null) {
+                return "predefinable-bridge=" + gapId
+                        + " (learn from diagnostic; shadow defined into next cabin at define time)";
+            }
+        } catch (Throwable ignored) {
+            // 提示面：失败即无提示
+        }
+        return null;
     }
 
     /** 类字节成员表（ASM 只读；name+desc 形态，构造器单列）。 */
@@ -968,6 +1087,47 @@ public final class NsmeTopPatternResolver implements NsmeBridgeRegistry.Bridge {
                 if (js == null || !js.ctors.contains("([BIILjava/lang/String;)V")) {
                     fails.add("asm ctor scan on java/lang/String: "
                             + (js == null ? "null" : js.ctors));
+                }
+                // R4-5（SA-4.5）：FarmersDelight-1.21.1 真实诊断（ForgeKernel.loadMod 口径拼接）
+                // → MODLIB_API / TOP2-API-FACE；桩缺 defineList → MISS + API_GAP hint 含
+                // predefinable-bridge=modconfigspec-definelist（影子族学习面可行动提示）；
+                // 桩已根修（含 defineList）→ resolved api-face-present 亦为正确形态。
+                String fdDiag = "MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: all 1"
+                        + " injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError:"
+                        + " 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged."
+                        + "neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List,"
+                        + " java.util.function.Supplier, java.util.function.Predicate)' | [FORGE]"
+                        + " mod=farmersdelight stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING"
+                        + " class=vectorwing.farmersdelight.FarmersDelight cause=java.lang.NoSuchMethodError:"
+                        + " 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge."
+                        + "common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List,"
+                        + " java.util.function.Supplier, java.util.function.Predicate)' at vectorwing."
+                        + "farmersdelight.common.Configuration.<clinit>(Configuration.java:66) | ; ctor=#1"
+                        + "(IEventBus,ModContainer)";
+                NsmeBridgeRegistry.MissingSymbol fds = parseWellFormed(fdDiag);
+                if (fds == null || !"TOP2-API-FACE".equals(topTag(fds, NsmeBridgeRegistry.classify(fds)))
+                        || NsmeBridgeRegistry.classify(fds) != NsmeBridgeRegistry.Namespace.MODLIB_API
+                        || !"defineList".equals(fds.name)) {
+                    fails.add("R4-5 fd diag parse/classify: " + fds);
+                }
+                Outcome fdOut = resolveDiagnostic(fdDiag, ctx);
+                boolean fdBridgeable = fdOut != null && !fdOut.resolved && fdOut.hint != null
+                        && fdOut.hint.contains("predefinable-bridge=modconfigspec-definelist");
+                if (fdOut == null || !(fdOut.resolved
+                        ? fdOut.path.startsWith("api-face-present") : fdBridgeable)) {
+                    fails.add("R4-5 fd diag face: " + (fdOut == null ? "null" : fdOut.toLog(null)));
+                }
+                // R4-5：截断形态（首个 NSME 闭括号+闭引号被 shortCause 截掉）→ 原 parse 得
+                // 跨段乱码 desc，parseWellFormed 提取后文完整签名仍精确到 defineList 四参 desc。
+                String fdTruncated = fdDiag.replace("java.util.function.Predicate)' | [FORGE]",
+                        "java.util.function.Predicate... <- java.lang.NoSuchMethodError: 'net.neoforged."
+                                + "neoforge.common.ModConfigSpec$ConfigValue net.neoforged.neoforge.common."
+                                + "ModConfigSpec$Builder.defineList(java.lang.String, java.util.List,"
+                                + " java.util.function.Supplier, java.util.function.Predicate)' | [FORGE]");
+                NsmeBridgeRegistry.MissingSymbol fdr = parseWellFormed(fdTruncated);
+                if (fdr == null || !wellFormed(fdr) || !"defineList".equals(fdr.name)
+                        || !fdr.desc.endsWith("Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;")) {
+                    fails.add("R4-5 truncated diag parse: " + fdr);
                 }
                 // 构造器面 resolved 正向实证（本链类，隐式私有无参构造；不依赖 dist 桩版本）
                 Outcome pc = resolve(new NsmeBridgeRegistry.MissingSymbol(

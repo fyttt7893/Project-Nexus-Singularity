@@ -1,10 +1,10 @@
-[2027-01-01 15:02:22.421Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 767 translation)
+[2027-01-02 08:00:59.004Z] [RESULT] [NexusLoader] NEXUS-GATEWAY ONLINE 127.0.0.1:25564 -> 127.0.0.1:25565 (protocol 753 -> 767 translation)
 GATEWAY_RUNNING port=25564 -> 127.0.0.1:25565 proto 753 -> 767
-[2027-01-01 15:02:25.409Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 767, host=127.0.0.1, port=25564, nextState=1
-[2027-01-01 15:02:25.418Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 767 (nextState=1, 16B -> 16B)
-[2027-01-01 15:02:25.432Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 129B): {"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 06","players":{"max":5,"online":0}}
-[2027-01-01 15:02:25.453Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)
-[2027-01-01 15:02:25.564Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 767, host=127.0.0.1, port=25564, nextState=2
-[2027-01-01 15:02:25.568Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 767 (nextState=2, 16B -> 16B)
-[2027-01-01 15:02:25.599Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN LoginStart forwarded (15B, client proto 753 -> server proto 767)
-[2027-01-01 15:02:25.608Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN Disconnect relayed (real server reason: {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hel)
+[2027-01-02 08:01:03.086Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 767, host=127.0.0.1, port=25564, nextState=1
+[2027-01-02 08:01:03.096Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 767 (nextState=1, 16B -> 16B)
+[2027-01-02 08:01:03.105Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-STATUS relayed (real server response, 129B): {"version":{"name":"1.21.1","protocol":767},"description":"NexusLoader v4 Singularity Round 06","players":{"max":5,"online":0}}
+[2027-01-02 08:01:03.124Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-PINGPONG relayed (86141211070023 -> 86141211070023)
+[2027-01-02 08:01:03.303Z] [INFO] [NexusLoader] ProtocolGateway.rewriteHandshake: protocol 753 -> 767, host=127.0.0.1, port=25564, nextState=2
+[2027-01-02 08:01:03.309Z] [INFO] [NexusLoader] ProtocolGateway: handshake translated protocol 753 -> 767 (nextState=2, 16B -> 16B)
+[2027-01-02 08:01:03.329Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN LoginStart forwarded (15B, client proto 753 -> server proto 767)
+[2027-01-02 08:01:03.372Z] [RESULT] [NexusLoader] NEXUS-GATEWAY-LOGIN Disconnect relayed (real server reason: {"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hel)

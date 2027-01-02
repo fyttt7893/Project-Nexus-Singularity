@@ -88,6 +88,24 @@ import nexus.translate.TranslationEngine;
  * {@link #learnFromDiagnostic} 新学习即落盘（temp + 原子移动）。恢复行
  * NSME-BRIDGE-GAP-RESTORED；真类优先守卫使过期决策在新引擎上自然让位。
  * 未 init（selfTest/单元语境）= 会话内模式，行为与 R5-3 完全兼容。
+ *
+ * <p><b>R4-5 / SA-4.5：MODLIB_API 第三族 modconfigspec-definelist</b>。FarmersDelight-1.21.1-1.3.4
+ * 服务端实录 {@code MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: all 1
+ * injectable constructor(s) threw; first failure: NoSuchMethodError: ...}（报告面截断）——纯净
+ * JVM 复现全文：{@code NoSuchMethodError: 'net.neoforged.neoforge.common.ModConfigSpec$ConfigValue
+ * net.neoforged.neoforge.common.ModConfigSpec$Builder.defineList(java.lang.String, java.util.List,
+ * java.util.function.Supplier, java.util.function.Predicate)' @
+ * vectorwing.farmersdelight.common.Configuration.<clinit>(Configuration.java:66)}。缺员在内核桩
+ * ModConfigSpec.Builder（src/net/neoforged——非本代理领地，禁改）：本族影子 = 桩字节副本 +
+ * 真实签名 defineList（BehaviorProbe 观测 + {@link #defineListDefault} 有效默认值 + 委托桩自身
+ * define(String,Object) 记账/构造 ConfigValue——与桩 define 同一路径，绝不臆造容器）；整巢
+ * （ModConfigSpec + ConfigValue/BooleanValue/... 兄弟）同舱复制（R6-3 巢完整性）。桩真成员
+ * 落地后由 memberResolvable 真类优先守卫自动让位。defineList 消解后同构造链的下一缺口
+ * {@code 'DeferredHolder DeferredRegister$DataComponents.registerComponentType(String, UnaryOperator)'}
+ * （ModDataComponents.&lt;clinit&gt; L24）同理入第四族 deferredregister-componenttype：影子 =
+ * DataComponents 桩副本 + 真实签名 registerComponentType（BehaviorProbe 观测 +
+ * {@link #componentTypeSupplier} 惰性 builder→UnaryOperator→build + 委托桩自身
+ * register(String,Supplier) 记账/返回 DeferredHolder）。
  */
 public final class NsmeBridgeConsumption {
 
@@ -95,6 +113,41 @@ public final class NsmeBridgeConsumption {
 
     /** 可预定义缺员：bridgeId -> 定义（owner internal + 成员名 + 真实签名 desc）。 */
     private static final Map<String, GapDef> GAP_DEFS = new LinkedHashMap<>();
+
+    /** R4-5（SA-4.5）：NeoForge ModConfigSpec$Builder.defineList 缺员（FarmersDelight-1.21.1 实证）。 */
+    static final String MODCONFIG_BUILDER_OWNER =
+            "net.neoforged.neoforge.common.ModConfigSpec$Builder";
+
+    /** 缺员 owner（internal 形态，NsmeBridgeRegistry.MissingSymbol.owner 同口径）。 */
+    static final String MODCONFIG_BUILDER_OWNER_INTERNAL =
+            "net/neoforged/neoforge/common/ModConfigSpec$Builder";
+
+    /** 真实 NeoForge 成员签名（泛型擦除形态；JVM NSME 消息逐字一致）。 */
+    static final String DEFINE_LIST_DESC = "(Ljava/lang/String;Ljava/util/List;"
+            + "Ljava/util/function/Supplier;Ljava/util/function/Predicate;)"
+            + "Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;";
+
+    /** 影子委托目标：桩 Builder 既有真实成员 define(String,T) 的擦除形态（缺失即拒装）。 */
+    static final String DEFINE_OBJECT_DESC = "(Ljava/lang/String;Ljava/lang/Object;)"
+            + "Lnet/neoforged/neoforge/common/ModConfigSpec$ConfigValue;";
+
+    /** R4-5（SA-4.5）：DeferredRegister$DataComponents.registerComponentType 缺员（FarmersDelight-1.21.1
+     * ModDataComponents.&lt;clinit&gt; L24 实证——defineList 消解后的同链下一缺口）。 */
+    static final String DATA_COMPONENTS_OWNER =
+            "net.neoforged.neoforge.registries.DeferredRegister$DataComponents";
+
+    /** 缺员 owner（internal 形态）。 */
+    static final String DATA_COMPONENTS_OWNER_INTERNAL =
+            "net/neoforged/neoforge/registries/DeferredRegister$DataComponents";
+
+    /** 真实 NeoForge 成员签名（泛型擦除形态；JVM NSME 消息逐字一致）。 */
+    static final String REGISTER_COMPONENT_TYPE_DESC = "(Ljava/lang/String;Ljava/util/function/UnaryOperator;)"
+            + "Lnet/neoforged/neoforge/registries/DeferredHolder;";
+
+    /** 影子委托目标：桩 DeferredRegister.register(String,Supplier)（父类真实成员；缺失即拒装）。 */
+    static final String REGISTER_SUPPLIER_DESC = "(Ljava/lang/String;Ljava/util/function/Supplier;)"
+            + "Lnet/neoforged/neoforge/registries/DeferredHolder;";
+
 
     /** 已学习缺员（舱间跨舱存活 + data/nsme_decisions.json 跨 JVM 存活——R9-10）。 */
     private static final Set<String> LEARNED_GAPS = ConcurrentHashMap.newKeySet();
@@ -130,6 +183,13 @@ public final class NsmeBridgeConsumption {
         GAP_DEFS.put("forge-lazy-of", new GapDef("forge-lazy-of",
                 NsmeBridgeForgeLazy.LAZY_OWNER_INTERNAL, "of",
                 NsmeBridgeForgeLazy.stubSignatureSpec().get(2)));
+        // R4-5（SA-4.5）：FarmersDelight-1.21.1 Configuration.<clinit> 真实缺员
+        // （DEFINE_LIST_DESC = 纯净 JVM 复现的 NSME 全文逐字描述符）。
+        GAP_DEFS.put("modconfigspec-definelist", new GapDef("modconfigspec-definelist",
+                MODCONFIG_BUILDER_OWNER_INTERNAL, "defineList", DEFINE_LIST_DESC));
+        // R4-5：defineList 消解后的同链下一缺口（纯净 JVM 同 JVM 复跑实证）。
+        GAP_DEFS.put("deferredregister-componenttype", new GapDef("deferredregister-componenttype",
+                DATA_COMPONENTS_OWNER_INTERNAL, "registerComponentType", REGISTER_COMPONENT_TYPE_DESC));
         // 静态装配两族桥（dispatch 的执行路径；register 幂等）。任何本类静态方法
         // 调用先触发本 <clinit>——R4-2 ".class 字面量不初始化"教训的对偶面。
         installBridges();
@@ -184,10 +244,61 @@ public final class NsmeBridgeConsumption {
         }
     }
 
-    /** 装配两族桥到 NsmeBridgeRegistry（幂等；静态方法调用触发本类 &lt;clinit&gt;）。 */
+    /** R4-5（SA-4.5）：NeoForge ModConfigSpec$Builder.defineList 缺员桥（FarmersDelight-1.21.1）。 */
+    private static final class ModConfigDefineListGapBridge implements NsmeBridgeRegistry.Bridge {
+        @Override
+        public String id() {
+            return "modconfigspec-definelist";
+        }
+
+        @Override
+        public NsmeBridgeRegistry.BridgePlan resolve(
+                NsmeBridgeRegistry.MissingSymbol symbol,
+                NsmeBridgeRegistry.BridgeContext context) {
+            GapDef def = GAP_DEFS.get(id());
+            if (symbol == null || symbol.field
+                    || !def.memberName.equals(symbol.name)
+                    || !def.ownerInternal.equals(symbol.owner)
+                    || !def.memberDesc.equals(symbol.desc)) {
+                return null;
+            }
+            return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, symbol.name,
+                    "predefinable gap: cabin shadow at define time"
+                            + " (NsmeBridgeConsumption)");
+        }
+    }
+
+    /** R4-5（SA-4.5）：DeferredRegister$DataComponents.registerComponentType 缺员桥。 */
+    private static final class DeferredRegisterComponentTypeGapBridge
+            implements NsmeBridgeRegistry.Bridge {
+        @Override
+        public String id() {
+            return "deferredregister-componenttype";
+        }
+
+        @Override
+        public NsmeBridgeRegistry.BridgePlan resolve(
+                NsmeBridgeRegistry.MissingSymbol symbol,
+                NsmeBridgeRegistry.BridgeContext context) {
+            GapDef def = GAP_DEFS.get(id());
+            if (symbol == null || symbol.field
+                    || !def.memberName.equals(symbol.name)
+                    || !def.ownerInternal.equals(symbol.owner)
+                    || !def.memberDesc.equals(symbol.desc)) {
+                return null;
+            }
+            return new NsmeBridgeRegistry.BridgePlan(id(), symbol.owner, symbol.name,
+                    "predefinable gap: cabin shadow at define time"
+                            + " (NsmeBridgeConsumption)");
+        }
+    }
+
+    /** 装配四族桥到 NsmeBridgeRegistry（幂等；静态方法调用触发本类 &lt;clinit&gt;）。 */
     public static void installBridges() {
         NsmeBridgeRegistry.register(new ConfigSpecConfigureGapBridge());
         NsmeBridgeRegistry.register(new ForgeLazyOfGapBridge());
+        NsmeBridgeRegistry.register(new ModConfigDefineListGapBridge());
+        NsmeBridgeRegistry.register(new DeferredRegisterComponentTypeGapBridge());
     }
 
     // ================= 消费点 1：诊断 → 学习 =================
@@ -302,8 +413,10 @@ public final class NsmeBridgeConsumption {
                 return null;
             }
             if (LEARNED_GAPS.add(gapId)) {
+                // R4-5：截断/拼接容错解析（ForgeDiagnostics.shortCause 截 240 字时长 NSME
+                // 的首个开引号会配对到后文完整签名的开引号——原 parse 得到跨段乱码 desc）。
                 NsmeBridgeRegistry.MissingSymbol symbol =
-                        NsmeBridgeRegistry.parse(diagnostic);
+                        NsmeTopPatternResolver.parseWellFormed(diagnostic);
                 NexusLogger.info("NSME-BRIDGE-GAP-LEARNED: " + gapId + " for " + symbol
                         + " (will be predefined into subsequent cabins at define time)");
                 persistLearned(); // R9-10：新学习即落盘（跨 JVM 复活在下一 boot 的 init）
@@ -323,7 +436,7 @@ public final class NsmeBridgeConsumption {
                         || diagnostic.contains("IncompatibleClassChangeError"))) {
             return null;
         }
-        NsmeBridgeRegistry.MissingSymbol symbol = NsmeBridgeRegistry.parse(diagnostic);
+        NsmeBridgeRegistry.MissingSymbol symbol = NsmeTopPatternResolver.parseWellFormed(diagnostic);
         if (symbol == null) {
             return null;
         }
@@ -333,6 +446,25 @@ public final class NsmeBridgeConsumption {
             return null;
         }
         return plan.bridgeId;
+    }
+
+    /**
+     * 可预定义缺员 id 直查（R4-5；NsmeTopPatternResolver.api-face MISS 提示消费）：按
+     * owner/name/desc 精确匹配 GAP_DEFS，不经 dispatch——dispatch 会重新进入 api-face 桥
+     * 的 resolve（提示面递归，R4-5 自检 StackOverflowError 实证）。
+     */
+    static String predefinableGapId(NsmeBridgeRegistry.MissingSymbol symbol) {
+        if (symbol == null || symbol.field) {
+            return null;
+        }
+        for (GapDef def : GAP_DEFS.values()) {
+            if (def.memberName.equals(symbol.name)
+                    && def.ownerInternal.equals(symbol.owner)
+                    && def.memberDesc.equals(symbol.desc)) {
+                return def.bridgeId;
+            }
+        }
+        return null;
     }
 
     /** 已学习缺员快照（只读；报告/自检用）。 */
@@ -430,25 +562,32 @@ public final class NsmeBridgeConsumption {
     private static int defineShadowCluster(String ownerInternal, byte[] ownerShadow,
             TranslationEngine.IsolatedLoaderApi bay) throws Exception {
         String host = nestHostOf(ownerInternal);
-        if (host == null || host.equals(ownerInternal)) {
-            bay.defineGenerated(ownerInternal, ownerShadow); // 顶层类（Lazy 形态）
-            return 0;
-        }
         Map<String, byte[]> cluster = new LinkedHashMap<>();
-        byte[] hostBytes = readStub(host);
-        if (hostBytes != null) {
-            cluster.put(host, hostBytes);
-        }
-        for (String member : nestMembersOf(host)) {
-            if (member.equals(ownerInternal)) {
-                continue; // owner 由影子字节（含缺员成员）定义，不覆盖
+        if (host != null && !host.equals(ownerInternal)) {
+            byte[] hostBytes = readStub(host);
+            if (hostBytes != null) {
+                cluster.put(host, hostBytes);
             }
-            byte[] memberBytes = readStub(member);
-            if (memberBytes != null) {
-                cluster.put(member, memberBytes);
+            for (String member : nestMembersOf(host)) {
+                if (member.equals(ownerInternal)) {
+                    continue; // owner 由影子字节（含缺员成员）定义，不覆盖
+                }
+                byte[] memberBytes = readStub(member);
+                if (memberBytes != null) {
+                    cluster.put(member, memberBytes);
+                }
             }
         }
         cluster.put(ownerInternal, ownerShadow);
+        // R4-5（SA-4.5）签名闭包：父链类成员描述符引用簇内类（如 DeferredRegister
+        // .createDataComponents(...) 返回 DataComponents）时必须同舱复制——否则 mod 解析
+        // 该父链方法时两侧 DataComponents 为不同 Class（loader constraint violation，
+        // FarmersDelight-1.21.1 舱 3 实证 LinkageError）。
+        growSignatureClosure(cluster);
+        if (cluster.size() == 1) {
+            bay.defineGenerated(ownerInternal, ownerShadow); // 顶层类（Lazy 形态）
+            return 0;
+        }
         int copies = 0;
         for (String name : topologicallyByCluster(cluster)) {
             if (name.equals(ownerInternal)) {
@@ -458,12 +597,196 @@ public final class NsmeBridgeConsumption {
             }
         }
         if (copies > 0) {
+            // R4-5：顶层 owner（无巢）经签名闭包亦可有副本（DeferredRegister 形态）——
+            // 日志归属取簇首键（host 为 null 时不得解引用，R4-5 冒烟 NPE 实证）。
+            String nestName = host != null ? host : cluster.keySet().iterator().next();
             NexusLogger.info("NsmeBridgeConsumption: nest cluster copied into bay: "
-                    + copies + " class(es) of nest " + host.replace('/', '.')
-                    + " (nest integrity for " + ownerInternal.replace('/', '.')
-                    + " shadow, superclass-first order)");
+                    + copies + " class(es) of nest " + nestName.replace('/', '.')
+                    + " (nest integrity/signature closure for "
+                    + ownerInternal.replace('/', '.') + " shadow, superclass-first order)");
         }
         return copies;
+    }
+
+    /**
+     * 签名闭包增长（不动点）：对簇内每个类的直接父类/接口，若其桩字节存在且任一成员描述符
+     * 引用簇内类名（{@code L<name>;}），则把该父类/接口复制进簇；重复直至无增长。
+     * 返回新增副本数。
+     */
+    private static int growSignatureClosure(Map<String, byte[]> cluster) {
+        int added = 0;
+        boolean progress = true;
+        while (progress) {
+            progress = false;
+            for (String name : new ArrayList<>(cluster.keySet())) {
+                byte[] bytes = cluster.get(name);
+                List<String> parents = new ArrayList<>();
+                String sup = superNameOf(bytes);
+                if (sup != null) {
+                    parents.add(sup);
+                }
+                parents.addAll(interfaceNamesOf(bytes));
+                for (String parent : parents) {
+                    if (parent == null || cluster.containsKey(parent)) {
+                        continue;
+                    }
+                    byte[] parentBytes = readStub(parent);
+                    if (parentBytes == null) {
+                        continue;
+                    }
+                    if (memberDescriptorsReferenceAny(parentBytes, cluster.keySet())) {
+                        cluster.put(parent, parentBytes);
+                        added++;
+                        progress = true;
+                    }
+                }
+            }
+            // 包内非公有访问闭包：簇内副本（如 DeferredRegister.register）调用/构造同包非公有
+            // 成员（DeferredHolder.<init>(String,Supplier) 包私有）时，目标类必须同舱定义
+            // ——跨加载器同名包即不同运行时包，访问即 IllegalAccessError（R4-5 舱 3 实证）。
+            for (String name : new ArrayList<>(cluster.keySet())) {
+                for (String target : packagePrivateAccessTargets(cluster.get(name))) {
+                    if (cluster.containsKey(target)) {
+                        continue;
+                    }
+                    byte[] targetBytes = readStub(target);
+                    if (targetBytes != null) {
+                        cluster.put(target, targetBytes);
+                        added++;
+                        progress = true;
+                    }
+                }
+            }
+        }
+        return added;
+    }
+
+    /** 类成员描述符（方法/字段）是否引用任一给定 internal 名（{@code L<name>;} 形态）。 */
+    static boolean memberDescriptorsReferenceAny(byte[] bytes, final Set<String> namesInternal) {
+        try {
+            boolean[] hit = {false};
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    if (desc != null && references(desc)) {
+                        hit[0] = true;
+                    }
+                    return null;
+                }
+
+                @Override
+                public org.objectweb.asm.FieldVisitor visitField(int access, String name,
+                        String desc, String signature, Object value) {
+                    if (desc != null && references(desc)) {
+                        hit[0] = true;
+                    }
+                    return null;
+                }
+
+                private boolean references(String desc) {
+                    for (String n : namesInternal) {
+                        if (desc.contains("L" + n + ";")) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+            return hit[0];
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /**
+     * 包内非公有访问目标类（internal；去重）：扫描类字节全部方法体内的成员访问指令
+     * （INVOKEVIRTUAL/SPECIAL/STATIC/INTERFACE、GET/PUTFIELD），对与访问方同包的目标类读取
+     * 其桩字节，仅当被访问成员在目标上非 public/非 protected（包私有）时计入——这些目标
+     * 必须与访问方同舱定义，否则跨加载器同名包即不同运行时包 → IllegalAccessError。
+     * 私有目标由巢完整性处理（NestHost/NestMembers 同舱）；不同包目标不计（包私有不可跨包）。
+     */
+    static Set<String> packagePrivateAccessTargets(byte[] bytes) {
+        Set<String> out = new HashSet<>();
+        try {
+            String self = new ClassReader(bytes).getClassName();
+            Map<String, Set<String>> refs = new LinkedHashMap<>();
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    return new MethodVisitor(Opcodes.ASM9) {
+                        @Override
+                        public void visitMethodInsn(int opcode, String owner, String mName,
+                                String mDesc, boolean isInterface) {
+                            note(owner, mName + mDesc);
+                        }
+
+                        @Override
+                        public void visitFieldInsn(int opcode, String owner, String fName,
+                                String fDesc) {
+                            note(owner, fName + fDesc);
+                        }
+
+                        private void note(String owner, String member) {
+                            if (owner != null && !owner.equals(self) && !owner.startsWith("[")) {
+                                refs.computeIfAbsent(owner, k -> new HashSet<>()).add(member);
+                            }
+                        }
+                    };
+                }
+            }, 0);
+            String selfPkg = pkgOf(self);
+            for (Map.Entry<String, Set<String>> e : refs.entrySet()) {
+                String owner = e.getKey();
+                if (!selfPkg.equals(pkgOf(owner)) || out.contains(owner)) {
+                    continue;
+                }
+                byte[] target = readStub(owner);
+                if (target != null && hasPackagePrivateMember(target, e.getValue())) {
+                    out.add(owner);
+                }
+            }
+        } catch (Throwable t) {
+            // 防御：扫描失败 = 无目标
+        }
+        return out;
+    }
+
+    private static String pkgOf(String internal) {
+        int slash = internal.lastIndexOf('/');
+        return slash < 0 ? "" : internal.substring(0, slash);
+    }
+
+    /** 类字节是否声明了给定成员（name+desc）之一的包私有形态（非 public/protected）。 */
+    static boolean hasPackagePrivateMember(byte[] bytes, final Set<String> members) {
+        try {
+            boolean[] hit = {false};
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
+                @Override
+                public MethodVisitor visitMethod(int access, String name, String desc,
+                        String signature, String[] exceptions) {
+                    if ((access & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) == 0
+                            && members.contains(name + desc)) {
+                        hit[0] = true;
+                    }
+                    return null;
+                }
+
+                @Override
+                public org.objectweb.asm.FieldVisitor visitField(int access, String name,
+                        String desc, String signature, Object value) {
+                    if ((access & (Opcodes.ACC_PUBLIC | Opcodes.ACC_PROTECTED)) == 0
+                            && members.contains(name + desc)) {
+                        hit[0] = true;
+                    }
+                    return null;
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG);
+            return hit[0];
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     /**
@@ -638,11 +961,32 @@ public final class NsmeBridgeConsumption {
      * Pair 检查在桩域链（不经舱，见 stubDomainLoader 注释）。
      */
     static byte[] generateShadow(GapDef def, byte[] stubBytes, ClassLoader bayLoader) {
-        boolean lazy = "forge-lazy-of".equals(def.bridgeId);
-        if (!lazy && !pairResolvable()) {
+        String bridgeId = def.bridgeId;
+        boolean lazy = "forge-lazy-of".equals(bridgeId);
+        boolean configure = "configspec-configure".equals(bridgeId);
+        boolean defineList = "modconfigspec-definelist".equals(bridgeId);
+        boolean componentType = "deferredregister-componenttype".equals(bridgeId);
+        if (componentType
+                && !stubChainHasMember(def.ownerInternal, "register", REGISTER_SUPPLIER_DESC)) {
+            NexusLogger.warn("NsmeBridgeConsumption: stub chain of "
+                    + def.ownerInternal.replace('/', '.')
+                    + " lacks register(String,Supplier) (shadow delegate target);"
+                    + " registerComponentType shadow refused (no fabricated construction)");
+            return null;
+        }
+        if (configure && !pairResolvable()) {
             NexusLogger.warn("NsmeBridgeConsumption: commons-lang3 Pair unreachable"
                     + " in stub domain chain; configure shadow refused"
                     + " (no fabricated container)");
+            return null;
+        }
+        // R4-5：defineList 影子委托桩自身 define(String,Object)（values 记账 +
+        // ConfigValue 构造的真实路径）；委托目标缺失即拒装（绝不臆造容器）。
+        if (defineList && !stubHasMember(stubBytes, "define", DEFINE_OBJECT_DESC)) {
+            NexusLogger.warn("NsmeBridgeConsumption: stub "
+                    + def.ownerInternal.replace('/', '.')
+                    + " lacks define(String,Object) (shadow delegate target);"
+                    + " defineList shadow refused (no fabricated construction)");
             return null;
         }
         // R6-3 重复成员守卫：桩字节已含同签名成员（真成员落地/desc 对齐形态）时
@@ -696,15 +1040,15 @@ public final class NsmeBridgeConsumption {
         }
     }
 
-    /** 桩字节是否已含缺员成员（name + desc 精确；SKIP_CODE 扫描）。 */
-    private static boolean stubHasMember(byte[] stubBytes, GapDef def) {
+    /** 桩字节是否已含指定成员（name + desc 精确；SKIP_CODE 扫描）。 */
+    static boolean stubHasMember(byte[] stubBytes, String memberName, String memberDesc) {
         try {
             boolean[] found = {false};
             new ClassReader(stubBytes).accept(new ClassVisitor(Opcodes.ASM9, null) {
                 @Override
                 public MethodVisitor visitMethod(int access, String name, String desc,
                         String signature, String[] exceptions) {
-                    if (def.memberName.equals(name) && def.memberDesc.equals(desc)) {
+                    if (memberName.equals(name) && memberDesc.equals(desc)) {
                         found[0] = true;
                     }
                     return null;
@@ -714,6 +1058,224 @@ public final class NsmeBridgeConsumption {
         } catch (Throwable t) {
             return false;
         }
+    }
+
+    /** 桩字节是否已含缺员成员（name + desc 精确；SKIP_CODE 扫描）。 */
+    private static boolean stubHasMember(byte[] stubBytes, GapDef def) {
+        return stubHasMember(stubBytes, def.memberName, def.memberDesc);
+    }
+
+    /**
+     * 桩链（owner → 父类，≤8 级）是否声明指定成员（自身声明面；SKIP_CODE 扫描）。影子委托
+     * 目标在父类桩上时使用（如 DataComponents → DeferredRegister.register）。
+     */
+    static boolean stubChainHasMember(String ownerInternal, String memberName, String memberDesc) {
+        String current = ownerInternal;
+        for (int depth = 0; current != null && depth < 8; depth++) {
+            byte[] bytes = readStub(current);
+            if (bytes == null) {
+                return false;
+            }
+            if (stubHasMember(bytes, memberName, memberDesc)) {
+                return true;
+            }
+            current = superNameOf(bytes);
+        }
+        return false;
+    }
+
+    // ================= R4-5：registerComponentType 行为实现（影子委托的桩域静态面） =================
+
+    /**
+     * registerComponentType 的惰性值源（真实 NeoForge 语义：DeferredHolder 惰性求值
+     * {@code builder.apply(DataComponentType.builder()).build()}）：首次 get() 才构造——
+     * UnaryOperator 施加于桩 DataComponentType.Builder；施加结果为 Builder 则 build()，
+     * 已是 DataComponentType 则原样返回；operator 为 null/抛出/形态异常 → 退回
+     * 未施加的 Builder.build()（warn 落盘，no-throw）。
+     *
+     * @param name    组件名（日志归属）
+     * @param builder mod 侧 Builder 装配函数（可为 null）
+     * @return 惰性 Supplier（交桩 DeferredRegister.register(String,Supplier) 持有）
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public static java.util.function.Supplier<?> componentTypeSupplier(String name,
+            java.util.function.UnaryOperator builder) {
+        return () -> {
+            Object b;
+            try {
+                b = Class.forName("net.minecraft.core.component.DataComponentType", false,
+                        Thread.currentThread().getContextClassLoader())
+                        .getMethod("builder").invoke(null);
+            } catch (Throwable builderFailure) {
+                NexusLogger.warn("NsmeBridgeConsumption.componentTypeSupplier: builder resolution failed for "
+                        + name + " (" + builderFailure.getClass().getSimpleName() + ")");
+                return null;
+            }
+            Class<?> builderClass = dataComponentBuilderClass(); // 桩 Builder 为独立顶层类（$ 命名），按名解析
+            Object applied = b;
+            if (builder != null) {
+                try {
+                    applied = builder.apply(b);
+                } catch (Throwable operatorFailure) {
+                    NexusLogger.warn("NsmeBridgeConsumption.componentTypeSupplier: operator threw for "
+                            + name + " (" + operatorFailure.getClass().getSimpleName()
+                            + "); using unapplied builder");
+                    applied = b;
+                }
+            }
+            Object target = applied != null ? applied : b;
+            try {
+                if (target != null && "net.minecraft.core.component.DataComponentType"
+                        .equals(target.getClass().getName())) {
+                    return target;
+                }
+                if (builderClass != null && builderClass.isInstance(target)) {
+                    return builderClass.getMethod("build").invoke(target);
+                }
+            } catch (Throwable buildFailure) {
+                NexusLogger.warn("NsmeBridgeConsumption.componentTypeSupplier: build() failed for "
+                        + name + " (" + buildFailure.getClass().getSimpleName() + ")");
+            }
+            return null;
+        };
+    }
+
+    /** 桩 DataComponentType$Builder 类（独立顶层类文件，$ 命名——源码不可嵌套引用；按名解析）。 */
+    private static Class<?> dataComponentBuilderClass() {
+        try {
+            return Class.forName("net.minecraft.core.component.DataComponentType$Builder", false,
+                    stubDomainLoader());
+        } catch (Throwable unreachable) {
+            return null;
+        }
+    }
+
+    /**
+     * R4-5 桩签名修正规格（第四族；形态同 {@link #modConfigDefineListSpec()}）：
+     * [stubOwner, methodName, missingRealDesc, bridgeObjectDesc]。missingRealDesc = 应在内核桩
+     * DeferredRegister.DataComponents 补的真实成员
+     * {@code <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> registerComponentType(
+     * String, UnaryOperator<DataComponentType.Builder<T>>)} 的擦除形态。
+     */
+    public static List<String> deferredRegisterComponentTypeSpec() {
+        List<String> spec = new ArrayList<>();
+        spec.add(DATA_COMPONENTS_OWNER);
+        spec.add("registerComponentType");
+        spec.add(REGISTER_COMPONENT_TYPE_DESC);
+        spec.add("(Ljava/lang/String;Ljava/util/function/UnaryOperator;)Ljava/util/function/Supplier;");
+        return spec;
+    }
+
+    // ================= R4-5：defineList 行为实现（影子委托的桩域静态面） =================
+
+    /**
+     * defineList 有效默认值（真实 NeoForge Builder.defineList 语义的桩域行为实现）：
+     * supplier 惰性提供默认列表（真实 API 以 supplier 为默认源），元素经 validator
+     * 逐个校验——任一非法元素则整源弃用；回退 defaultValue（同样校验，仍含非法元素则
+     * 剔除非法元素）；两者皆不可得 → 空列表（列表配置的 ABSENT 语义，warn 落盘）。
+     * 返回防御性副本（mod 侧改动不污染 spec 记账）。supplier/validator 抛出均降级，
+     * 绝不向调用点扩散（no-throw；影子方法位于 mod 构造链首行）。
+     *
+     * @param builder     影子 Builder 实例（任意加载器；仅用于日志归属）
+     * @param path        配置路径（Builder 当前 push 栈上下文由此处的 define 施加）
+     * @param defaultValue mod 侧字面默认列表（可为 null）
+     * @param supplier    mod 侧惰性默认源（可为 null）
+     * @param validator   元素校验器（可为 null = 不校验）
+     * @return 有效默认列表（非 null；防御性副本）
+     */
+    public static List<?> defineListDefault(Object builder, String path, List<?> defaultValue,
+            java.util.function.Supplier<?> supplier, java.util.function.Predicate<?> validator) {
+        List<?> supplied = null;
+        if (supplier != null) {
+            try {
+                Object got = supplier.get();
+                if (got instanceof List<?> list) {
+                    supplied = list;
+                }
+            } catch (Throwable supplierFailure) {
+                NexusLogger.warn("NsmeBridgeConsumption.defineListDefault: supplier threw for "
+                    + path + " (" + supplierFailure.getClass().getSimpleName()
+                    + "); falling back to defaultValue");
+            }
+        }
+        String source;
+        List<?> effective;
+        if (supplied != null && allValid(supplied, validator)) {
+            effective = supplied;
+            source = "supplier";
+        } else if (defaultValue != null && allValid(defaultValue, validator)) {
+            effective = defaultValue;
+            source = "default";
+        } else if (defaultValue != null) {
+            effective = filterValid(defaultValue, validator);
+            source = "default-filtered";
+        } else {
+            effective = java.util.Collections.emptyList();
+            source = "empty";
+        }
+        List<Object> copy = new ArrayList<>(effective);
+        NexusLogger.info("NSME-BRIDGE-DEFINE-LIST: path=" + path + " source=" + source
+                + " size=" + copy.size() + " builder="
+                + (builder == null ? "null" : builder.getClass().getName()));
+        return copy;
+    }
+
+    /** 全部元素通过校验（validator 为 null = 恒真；元素校验抛出 = 非法）。 */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static boolean allValid(List<?> list, java.util.function.Predicate validator) {
+        if (validator == null) {
+            return true;
+        }
+        for (Object e : list) {
+            try {
+                if (!validator.test(e)) {
+                    return false;
+                }
+            } catch (Throwable invalid) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** 剔除非法元素（校验抛出亦剔除；warn 落盘）。 */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static List<?> filterValid(List<?> list, java.util.function.Predicate validator) {
+        List<Object> kept = new ArrayList<>();
+        int dropped = 0;
+        for (Object e : list) {
+            boolean ok = true;
+            try {
+                ok = validator == null || validator.test(e);
+            } catch (Throwable invalid) {
+                ok = false;
+            }
+            if (ok) {
+                kept.add(e);
+            } else {
+                dropped++;
+            }
+        }
+        NexusLogger.warn("NsmeBridgeConsumption.defineListDefault: " + dropped
+                + " invalid default element(s) dropped (validator)");
+        return kept;
+    }
+
+    /**
+     * R4-5 桩签名修正规格（桩 owner/主代理消费；形态与 R4-2 两桥 stubSignatureSpec 一致）：
+     * [stubOwner, methodName, missingRealDesc, bridgeObjectDesc]。
+     * missingRealDesc = 应在内核桩 ModConfigSpec.Builder 补的真实泛型成员
+     * {@code <T> ConfigValue<List<T>> defineList(String, List<T>, Supplier<List<T>>, Predicate<Object>)}
+     * 的擦除形态；桥影子在此之前按本规格注入舱（真类优先：桩落地后影子自动让位）。
+     */
+    public static List<String> modConfigDefineListSpec() {
+        List<String> spec = new ArrayList<>();
+        spec.add(MODCONFIG_BUILDER_OWNER);
+        spec.add("defineList");
+        spec.add(DEFINE_LIST_DESC);
+        spec.add("(Ljava/lang/Object;Ljava/lang/String;Ljava/util/List;"
+                + "Ljava/util/function/Supplier;Ljava/util/function/Predicate;)Ljava/util/List;");
+        return spec;
     }
 
     /** 影子成员注入（visitEnd 时机——此时全部原方法已过访，标志位已定）。 */
@@ -770,6 +1332,65 @@ public final class NsmeBridgeConsumption {
             get.visitInsn(Opcodes.ARETURN);
             get.visitMaxs(0, 0);
             get.visitEnd();
+        } else if ("deferredregister-componenttype".equals(def.bridgeId)) {
+            // R4-5：public DeferredHolder registerComponentType(String, UnaryOperator) —
+            // BehaviorProbe 观测平价 → componentTypeSupplier 惰性（builder → UnaryOperator →
+            // build）→ 委托父类桩 register(String,Supplier)（登记 + DeferredHolder 真实构造）。
+            MethodVisitor mv = writer.visitMethod(Opcodes.ACC_PUBLIC,
+                    def.memberName, def.memberDesc, null, null);
+            mv.visitCode();
+            mv.visitLdcInsn(DATA_COMPONENTS_OWNER + ".registerComponentType");
+            mv.visitLdcInsn("registerComponentType(String,UnaryOperator)");
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/runtime/BehaviorProbe",
+                    "record", "(Ljava/lang/String;Ljava/lang/String;)V", false);
+            mv.visitVarInsn(Opcodes.ALOAD, 1);
+            mv.visitVarInsn(Opcodes.ALOAD, 2);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/nsme/NsmeBridgeConsumption",
+                    "componentTypeSupplier",
+                    "(Ljava/lang/String;Ljava/util/function/UnaryOperator;)Ljava/util/function/Supplier;",
+                    false);
+            mv.visitVarInsn(Opcodes.ASTORE, 3);
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitVarInsn(Opcodes.ALOAD, 1);
+            mv.visitVarInsn(Opcodes.ALOAD, 3);
+            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL,
+                    "net/neoforged/neoforge/registries/DeferredRegister", "register",
+                    REGISTER_SUPPLIER_DESC, false);
+            mv.visitInsn(Opcodes.ARETURN);
+            mv.visitMaxs(0, 0);
+            mv.visitEnd();
+        } else if ("modconfigspec-definelist".equals(def.bridgeId)) {
+            // R4-5：public ConfigValue defineList(String, List, Supplier, Predicate) —
+            // BehaviorProbe 观测平价 → defineListDefault 有效默认值（静态面）→ 委托
+            // this.define(path, effective)（桩自身记账 + ConfigValue 构造；真实签名返回
+            // ConfigValue 与 define 擦除返回型一致，无需 checkcast）。
+            MethodVisitor mv = writer.visitMethod(Opcodes.ACC_PUBLIC,
+                    def.memberName, def.memberDesc, null, null);
+            mv.visitCode();
+            mv.visitLdcInsn(MODCONFIG_BUILDER_OWNER + ".defineList");
+            mv.visitLdcInsn("defineList(String,List,Supplier,Predicate)");
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/runtime/BehaviorProbe",
+                    "record", "(Ljava/lang/String;Ljava/lang/String;)V", false);
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitVarInsn(Opcodes.ALOAD, 1);
+            mv.visitVarInsn(Opcodes.ALOAD, 2);
+            mv.visitVarInsn(Opcodes.ALOAD, 3);
+            mv.visitVarInsn(Opcodes.ALOAD, 4);
+            mv.visitMethodInsn(Opcodes.INVOKESTATIC, "nexus/translate/nsme/NsmeBridgeConsumption",
+                    "defineListDefault",
+                    "(Ljava/lang/Object;Ljava/lang/String;Ljava/util/List;"
+                            + "Ljava/util/function/Supplier;Ljava/util/function/Predicate;)"
+                            + "Ljava/util/List;",
+                    false);
+            mv.visitVarInsn(Opcodes.ASTORE, 5);
+            mv.visitVarInsn(Opcodes.ALOAD, 0);
+            mv.visitVarInsn(Opcodes.ALOAD, 1);
+            mv.visitVarInsn(Opcodes.ALOAD, 5);
+            mv.visitMethodInsn(Opcodes.INVOKEVIRTUAL, def.ownerInternal, "define",
+                    DEFINE_OBJECT_DESC, false);
+            mv.visitInsn(Opcodes.ARETURN);
+            mv.visitMaxs(0, 0);
+            mv.visitEnd();
         } else {
             // public Pair configure(Function) — 委托 R4-2 Object 容忍桥
             // （apply → 反射 build() → TCCL Pair.of；签名=真实 Forge 擦除形态）
@@ -792,7 +1413,7 @@ public final class NsmeBridgeConsumption {
 
     // ================= 自检 =================
 
-    /** 自检：桥注册（dispatch 两族解析/负例）+ 学习解析（真实正例双形态）+ 影子生成
+    /** 自检：桥注册（dispatch 三族解析/负例）+ 学习解析（真实正例多形态）+ 影子生成
      * + R9-10 持久化往返（落盘→恢复→白名单剔除→幂等，仅未 init 语境下执行，
      * 生产 boot（已 init）跳过以免污染 LEARNED_GAPS/decisionsFile）。 */
     public static String selfTest() {
@@ -845,6 +1466,200 @@ public final class NsmeBridgeConsumption {
                         : "failed (shadow generation)";
             }
         }
+        // R4-5（SA-4.5）：FarmersDelight-1.21.1 真实诊断（ForgeKernel.loadMod 口径：
+        // shortCause 全文 + [FORGE] 行）→ modconfigspec-definelist 学习；截断形态（shortCause
+        // 截 240 字 → 首个开引号无闭引号）→ parseWellFormed 提取后文完整签名仍学习；
+        // 负例（同名单参重载）不学习。
+        String fdNsme = "java.lang.NoSuchMethodError: 'net.neoforged.neoforge.common."
+                + "ModConfigSpec$ConfigValue net.neoforged.neoforge.common.ModConfigSpec$Builder"
+                + ".defineList(java.lang.String, java.util.List, java.util.function.Supplier,"
+                + " java.util.function.Predicate)'";
+        String fdDiag = "load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: all 1 injectable"
+                + " constructor(s) threw; first failure: " + fdNsme + " | [FORGE] mod=farmersdelight"
+                + " stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=vectorwing.farmersdelight"
+                + ".FarmersDelight cause=" + fdNsme + " at vectorwing.farmersdelight.common."
+                + "Configuration.<clinit>(Configuration.java:66) | ; ctor=#1(IEventBus,ModContainer)";
+        // 截断形态模拟：仅首个 NSME（shortCause 段）的闭括号+闭引号被截掉（240 字上限对
+        // 更长签名即触发——defineList 四参形态 239 字恰在临界）；后文 diagnosticOf 全链 /
+        // [FORGE] cause 段仍保留完整签名（生产形态）。
+        int fdCut = fdDiag.indexOf(fdNsme);
+        String fdTruncated = fdDiag.substring(0, fdCut)
+                + fdNsme.substring(0, fdNsme.length() - 2) + "..."
+                + fdDiag.substring(fdCut + fdNsme.length());
+        boolean defineListDispatch = "modconfigspec-definelist".equals(resolvePredefinableGap(fdDiag))
+                && "modconfigspec-definelist".equals(resolvePredefinableGap(fdTruncated))
+                && DEFINE_LIST_DESC.equals(NsmeTopPatternResolver.parseWellFormed(fdTruncated).desc)
+                && resolvePredefinableGap("java.lang.NoSuchMethodError: 'java.lang.Object net."
+                        + "neoforged.neoforge.common.ModConfigSpec$Builder.defineList("
+                        + "java.lang.String)'") == null;
+        // R4-5：defineListDefault 行为面（supplier 优先 → validator 整源否决 → default 回退
+        // → 非法元素剔除；null supplier/全 null 降级；防御性副本）。
+        boolean defineListBehavior = false;
+        String defineListBehaviorNote;
+        try {
+            // 校验器：放行 a/x，否决 bad/y。
+            java.util.function.Predicate<Object> validator = e -> !"bad".equals(e) && !"y".equals(e);
+            List<?> a = defineListDefault(null, "p", List.of("a", "bad"),
+                    (java.util.function.Supplier<List<?>>) () -> List.of("x", "y"), validator);
+            List<?> b = defineListDefault(null, "p", List.of("a", "bad"),
+                    (java.util.function.Supplier<List<?>>) () -> List.of("x"), validator);
+            List<?> c = defineListDefault(null, "p", null, null, validator);
+            List<?> d = defineListDefault(null, "p", List.of("a"),
+                    () -> { throw new IllegalStateException("boom"); }, null);
+            a.clear(); // 返回值为防御性副本：清空不影响后续同参结果
+            List<?> a2 = defineListDefault(null, "p", List.of("a", "bad"),
+                    (java.util.function.Supplier<List<?>>) () -> List.of("x", "y"), validator);
+            defineListBehavior = a2.equals(List.of("a")) && b.equals(List.of("x"))
+                    && c.isEmpty() && d.equals(List.of("a"));
+            defineListBehaviorNote = defineListBehavior
+                    ? "exercised (supplier/default/filtered/empty/defensive-copy)"
+                    : "failed (a=" + a2 + " b=" + b + " c=" + c + " d=" + d + ")";
+        } catch (Throwable t) {
+            defineListBehaviorNote = "failed (" + t + ")";
+        }
+        // R4-5：defineList 影子生成 + 舱内行为实证（predefineInto 整巢同舱 → 影子
+        // Builder.defineList 反射调用 → 委托桩 define → ConfigValue.get()）。桩已根修
+        // （含 defineList）时重复成员守卫拒装 / 真类优先跳过均为正确形态。
+        boolean defineListShadowOk = true;
+        String defineListShadowNote = "skipped (stub bytes unreachable)";
+        GapDef dlDef = GAP_DEFS.get("modconfigspec-definelist");
+        byte[] dlStub = readStub(dlDef.ownerInternal);
+        if (dlStub != null) {
+            if (stubHasMember(dlStub, dlDef)) {
+                defineListShadowOk = generateShadow(dlDef, dlStub,
+                        NsmeBridgeConsumption.class.getClassLoader()) == null;
+                defineListShadowNote = defineListShadowOk
+                        ? "exercised (duplicate-member guard: stub already has defineList)"
+                        : "failed (guard should refuse stub with real defineList)";
+            } else {
+                byte[] shadow = generateShadow(dlDef, dlStub,
+                        NsmeBridgeConsumption.class.getClassLoader());
+                boolean generated = shadow != null && stubHasMember(shadow, dlDef)
+                        && stubHasMember(shadow, "define", DEFINE_OBJECT_DESC);
+                defineListShadowOk = generated;
+                defineListShadowNote = generated ? "exercised (defineList shadow generated)"
+                        : "failed (shadow generation)";
+                if (generated) {
+                    Set<String> liveSnapshot = new HashSet<>(LEARNED_GAPS);
+                    try {
+                        LEARNED_GAPS.clear();
+                        LEARNED_GAPS.add("modconfigspec-definelist");
+                        SelfTestBay bay = new SelfTestBay();
+                        int installed = predefineInto(bay);
+                        if (installed == 1) {
+                            Class<?> builderClass = Class.forName(MODCONFIG_BUILDER_OWNER, true,
+                                    bay.asClassLoader());
+                            Object builder = builderClass.getDeclaredConstructor().newInstance();
+                            java.util.function.Supplier<List<String>> supplied =
+                                    () -> List.of("x", "y");
+                            java.util.function.Predicate<Object> validator =
+                                    e -> !"bad".equals(e) && !"y".equals(e);
+                            Object cv = builderClass.getMethod("defineList", String.class, List.class,
+                                    java.util.function.Supplier.class, java.util.function.Predicate.class)
+                                    .invoke(builder, "r45.probe", List.of("a", "bad"),
+                                            supplied, validator);
+                            Object got = cv.getClass().getMethod("get").invoke(cv);
+                            boolean valueOk = got instanceof List && ((List<?>) got).equals(List.of("a"));
+                            defineListShadowOk = valueOk;
+                            defineListShadowNote = valueOk
+                                    ? "exercised (bay shadow defineList -> validator fallback"
+                                            + " default-filtered -> ConfigValue.get())"
+                                    : "failed (ConfigValue.get()=" + got + ")";
+                        } else {
+                            defineListShadowOk = memberResolvable(dlDef); // 真类优先：桩已含真成员
+                            defineListShadowNote = defineListShadowOk
+                                    ? "exercised (real stub member covers gap; shadow skipped)"
+                                    : "failed (predefine installed=" + installed + ")";
+                        }
+                    } catch (Throwable t) {
+                        defineListShadowOk = false;
+                        defineListShadowNote = "failed (" + t + ")";
+                    } finally {
+                        LEARNED_GAPS.clear();
+                        LEARNED_GAPS.addAll(liveSnapshot); // 零污染退场
+                    }
+                }
+            }
+        }
+        // R4-5：第四族 deferredregister-componenttype（defineList 消解后的同链下一缺口，
+        // 纯净 JVM 同 JVM 复跑实证）——学习解析 + 影子生成 + 舱内行为（影子
+        // registerComponentType → 父类桩 register(String,Supplier) → DeferredHolder.get()
+        // 惰性 builder→operator→build → DataComponentType）。桩已根修时守卫拒装为正确形态。
+        String dcNsme = "java.lang.NoSuchMethodError: 'net.neoforged.neoforge.registries.DeferredHolder "
+                + "net.neoforged.neoforge.registries.DeferredRegister$DataComponents.registerComponentType("
+                + "java.lang.String, java.util.function.UnaryOperator)'";
+        boolean componentTypeDispatch = "deferredregister-componenttype".equals(
+                resolvePredefinableGap(dcNsme))
+                && resolvePredefinableGap("java.lang.NoSuchMethodError: 'java.lang.Object net.neoforged."
+                        + "neoforge.registries.DeferredRegister$DataComponents.registerComponentType("
+                        + "java.lang.String, java.util.function.Function)'") == null;
+        boolean componentTypeShadowOk = true;
+        String componentTypeShadowNote = "skipped (stub bytes unreachable)";
+        GapDef ctDef = GAP_DEFS.get("deferredregister-componenttype");
+        byte[] ctStub = readStub(ctDef.ownerInternal);
+        if (ctStub != null) {
+            if (stubHasMember(ctStub, ctDef)) {
+                componentTypeShadowOk = generateShadow(ctDef, ctStub,
+                        NsmeBridgeConsumption.class.getClassLoader()) == null;
+                componentTypeShadowNote = componentTypeShadowOk
+                        ? "exercised (duplicate-member guard: stub already has registerComponentType)"
+                        : "failed (guard should refuse stub with real registerComponentType)";
+            } else {
+                byte[] shadow = generateShadow(ctDef, ctStub,
+                        NsmeBridgeConsumption.class.getClassLoader());
+                boolean generated = shadow != null && stubHasMember(shadow, ctDef);
+                componentTypeShadowOk = generated;
+                componentTypeShadowNote = generated ? "exercised (registerComponentType shadow generated)"
+                        : "failed (shadow generation)";
+                if (generated) {
+                    Set<String> liveSnapshot = new HashSet<>(LEARNED_GAPS);
+                    try {
+                        LEARNED_GAPS.clear();
+                        LEARNED_GAPS.add("deferredregister-componenttype");
+                        SelfTestBay bay = new SelfTestBay();
+                        int installed = predefineInto(bay);
+                        if (installed == 1) {
+                            Class<?> dcClass = Class.forName(DATA_COMPONENTS_OWNER, true,
+                                    bay.asClassLoader());
+                            Object dc = dcClass.getDeclaredConstructor().newInstance();
+                            Object holder = dcClass.getMethod("registerComponentType", String.class,
+                                    java.util.function.UnaryOperator.class)
+                                    .invoke(dc, "r45.probe", (java.util.function.UnaryOperator<Object>) b -> b);
+                            // 结构契约：返回桩 DeferredHolder（惰性 Supplier 持有）。值面：
+                            // MC 桩 DataComponentType.builder() 为 null 桩（auto-generated，
+                            // ctors=0）→ get() 为 null 属桩域既定语义（REQUESTS 根修项）；
+                            // 桩根修后同一断言自然升级为 DataComponentType 实例。
+                            // V9.7 R4：按 Class 名判定（内核域不得编译期引用可下沉的
+                            // DeferredHolder——split-kernel-api 硬冲突审计，Holder 泛型面 MC 引用）
+                            boolean holderOk = holder != null && "net.neoforged.neoforge.registries.DeferredHolder"
+                                    .equals(holder.getClass().getName());
+                            Object value = holder.getClass().getMethod("get").invoke(holder);
+                            boolean valueOk = value != null && "net.minecraft.core.component.DataComponentType"
+                                    .equals(value.getClass().getName());
+                            componentTypeShadowOk = holderOk && (valueOk || value == null);
+                            componentTypeShadowNote = componentTypeShadowOk
+                                    ? (valueOk ? "exercised (bay shadow registerComponentType ->"
+                                            + " DeferredHolder.get() -> DataComponentType)"
+                                              : "exercised (bay shadow registerComponentType ->"
+                                            + " DeferredHolder with lazy supplier; value=null because MC"
+                                            + " stub DataComponentType.builder() is a null stub — REQUESTS)")
+                                    : "failed (holder=" + holder + " get()=" + value + ")";
+                        } else {
+                            componentTypeShadowOk = memberResolvable(ctDef); // 真类优先：桩已含真成员
+                            componentTypeShadowNote = componentTypeShadowOk
+                                    ? "exercised (real stub member covers gap; shadow skipped)"
+                                    : "failed (predefine installed=" + installed + ")";
+                        }
+                    } catch (Throwable t) {
+                        componentTypeShadowOk = false;
+                        componentTypeShadowNote = "failed (" + t + ")";
+                    } finally {
+                        LEARNED_GAPS.clear();
+                        LEARNED_GAPS.addAll(liveSnapshot); // 零污染退场
+                    }
+                }
+            }
+        }
         // R9-10 持久化往返自检（仅会话内语境；生产 boot 已 init 则跳过）：
         // 落盘 → 新 init 恢复（未知 id 白名单剔除）→ 重复 init 幂等（不重复恢复）。
         boolean persistenceOk = true;
@@ -894,12 +1709,44 @@ public final class NsmeBridgeConsumption {
             }
         }
         return "NsmeBridgeConsumption self-test: " + (dispatchOk && registered
-                && generationOk && persistenceOk ? "PASS" : "FAIL")
+                && generationOk && persistenceOk && defineListDispatch && defineListBehavior
+                && defineListShadowOk && componentTypeDispatch && componentTypeShadowOk
+                ? "PASS" : "FAIL")
                 + " (dispatch=" + dispatchOk
                 + " registered=" + registered + " generation=" + generationOk
                 + " persistence=" + persistenceOk
+                + " defineListDispatch=" + defineListDispatch
+                + " defineListBehavior=" + defineListBehavior
+                + " defineListShadow=" + defineListShadowOk
                 + "; " + generationNote + "; " + persistenceNote
+                + " componentTypeDispatch=" + componentTypeDispatch
+                + " componentTypeShadow=" + componentTypeShadowOk
+                + "; " + defineListBehaviorNote + "; " + defineListShadowNote
+                + "; " + componentTypeShadowNote
                 + "; learned=" + LEARNED_GAPS + ")";
+    }
+
+    /** 自检用最小隔离舱（父 = 桩域链；defineGenerated 即定义——generated 优先语义的
+     * 最小同构；生产舱为 NexusClassLoader）。 */
+    private static final class SelfTestBay extends ClassLoader
+            implements TranslationEngine.IsolatedLoaderApi {
+        SelfTestBay() {
+            super(NsmeBridgeConsumption.class.getClassLoader());
+        }
+
+        @Override
+        public ClassLoader asClassLoader() {
+            return this;
+        }
+
+        @Override
+        public void defineGenerated(String internalName, byte[] bytes) {
+            String binary = internalName.replace('/', '.');
+            if (findLoadedClass(binary) != null) {
+                return;
+            }
+            defineClass(binary, bytes, 0, bytes.length);
+        }
     }
 
     private NsmeBridgeConsumption() {

@@ -4,7 +4,9 @@ package org.bukkit.craftbukkit.entity;
 
 import nexus.runtime.BehaviorProbe;
 
-public class CraftLivingEntity {
+// SA-4.2 (Round 4) 1-line follow-up (file NOT owned by SA-4.2, flagged in REQUESTS #5): + extends CraftEntity.
+//   Real Bukkit: CraftLivingEntity extends CraftEntity implements LivingEntity (generator emitted no edge).
+public class CraftLivingEntity extends org.bukkit.craftbukkit.entity.CraftEntity {
 
     public java.util.Set getTrackedBy() {
         BehaviorProbe.record("org.bukkit.craftbukkit.entity.CraftLivingEntity.getTrackedBy", "getTrackedBy()");

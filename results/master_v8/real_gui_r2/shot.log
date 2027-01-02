@@ -1,0 +1,3 @@
+/home/z/my-project/nexus-main/tools/xwd2png.py:45: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(img.resize((64, 64)).getdata())
+XWD2PNG OK /home/z/my-project/nexus-main/results/master_v8/real_gui_r2/real_client_screenshot.png 1024x768 476973 bytes nonblank=0.749

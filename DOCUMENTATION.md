@@ -106,6 +106,13 @@ getRefMapperConfig()` 按宿主版本返回，`nexus-title-mojmap.mixins.json` �
 `versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)` →
 `Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper chain` → `[NEXUS-GUI-PROOF]`
 （`docs/real_client_gui_proof.md` §4 / §8.6）。
+**v9.7 Round 3/4 补注（多版本实证）**：版本化 refmap ×5 中 **1.20.4（`fdg` / `aN_()V`）与 1.21.1
+（`fof` / `aT_()V`）已在真实客户端上实证 PASS**（1.20.4 截图 528,701 B 经 VLM 实判、版本串
+"Minecraft 1.20.4"；结构化判定按主代理口径，证据分级见 `docs/real_client_gui_proof.md` §8.7；
+1.16.5 / 1.18.2 / 24w06a 仍未实证）；`scripts/real_client_gui_test.sh` 的织入断言改为按版本解析
+`EXPECTED_OBF`（`resources/nexus/obf/titlescreen.properties` 的 `<ver>.target`，缺省 fof），消除
+1.20.4 上"fdg 注入成功却 FAIL"的假阴性；真实客户端断言链 6 项字面量已纳入
+`scripts/gate_literals.py` 契约（37 → 43，Round 3 SA-3.14）。
 
 **bundler 宿主捕获架构（v9.6 Round 5 已集成，commit 3204734d；bootstrap 白名单
 v2 为 Round 6 集成，commit e6901639）**：Mojang 服务端 bundler jar 的真实 server 类藏于内层
@@ -310,6 +317,16 @@ COMPLETE: ALL HOSTS OK`，产物 `results/dual_end/summary.json`）。GUI 段按
 桩 TitleScreen（mojmap 宿主），不覆盖真实客户端渲染栈——真实 Mojang 客户端证据链
 见 §5.5。
 
+**v9.7 Round 4 单宿主复测（2027-01-02 07:31–07:33Z，`--hosts 1.21.1 --slots 14`；产物
+`results/dual_end/dual_1.21.1.json` / `summary.json`）如实记录**：14 槽 **DUAL_OK 6 / CLIENT_FAIL 3 /
+BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2**（dualOkRate 0.4286）；`BASE-VERSION: 1.21.1 (from L4)`
+assert=PASS；judge `negativeGate.tripped=false`、`guiProof.assertOk=true`、`realClientGui.assertOk=true`
+（真实客户端 GUI 主轨 PASS，截图 469,358 B，见 §5.5）；**但 `hostVerdict=HOST_CLIENT_FAILURES`、
+runner `DUAL_EXIT=1`**——3 个 CLIENT_FAIL 槽（Botania / Jade / EssentialsX）`clientCrashed=true` +
+`negativeGateHit=[VerifyError]` 使整宿主判 FAILED，per-mod 诊断行与宿主级崩溃的口径分离仍是开放项；
+`failures.txt` 另记 Mekanism `sidecar-assert: 0/1 .nexus-meta 缺失`（SA-3.1 C4 根因）。上表的
+"五宿主全 HOST_OK" 为 2027-01-01 集成期结果；`summary.json` 其余四宿主行沿用 04:55Z 旧值。
+
 **验收面语义边界（R7-15 标注，R6-13 R01/R02 全灭实证）**：F3-GUI / F8 / RCON
 门通过只证明宿主进程本体健康（Done / 握手 / RCON 会话），**不证明 kernel 扫描链健康**（premain →
 NexusKernel.boot → mods 扫描 → nexus-probes → nexus-report.json 路径不在现行验收覆盖内，曾与混沌
@@ -344,10 +361,11 @@ shotBytes/crashReports/fatalMarkers/mixinAppliedFoF/targetMissing/elapsedSec`）
 | 3 | 崩溃报告 | `<work>/game/crash-reports/` 不存在或为空 |
 | 4 | 致命标记 | `VerifyError\|APPLICATION_ERROR` 命中 = 0（轮询期另含 `MixinApplyError` / `Exception in thread "main"` 即 FATAL 早停） |
 | 5 | 目标缺失 | `was not found` 命中 = 0（Mixin 目标解析失败零容忍） |
-| 6 | 织入证据 | `Mixin applied to fof` 命中 ≥ 1；版本化处理器另打 `[NEXUS-TITLE-MIXIN] <类名> init TAIL reached` 旁证 |
+| 6 | 织入证据 | `Mixin applied to <期望 obf 名>` 命中 ≥ 1（`EXPECTED_OBF` 按版本自 `resources/nexus/obf/titlescreen.properties` 解析：1.21.1=fof / 1.20.4=fdg / 1.18.2=eeb / 1.16.5=doy / 24w06a=fhk）；版本化处理器另打 `[NEXUS-TITLE-MIXIN] <类名> init TAIL reached` 旁证 |
 
-字面量与 `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`），
-脚本内为独立 grep 常量（未接单一来源，REQUEST）。
+字面量与 `scripts/gate_literals.py` 契约同义（`GUI_PROOF` / `NEGATIVE_MARKERS`）；Round 3 SA-3.14
+已把真实客户端断言链 6 项字面量纳入契约（37 → **43 literals**），`--check` 做契约内部 +
+脚本断言 ↔ 代码输出双向锚点核验；脚本内 grep 常量仍为独立副本（未 source 单一来源，REQUEST）。
 
 **状态（v9.7 Round 2 终态，2027-01-02 06:41Z：`REAL-CLIENT-GUI: PASS`；详录 `docs/real_client_gui_proof.md` §8，终态 §8.6）**：
 真实 Mojang 1.21.1 客户端在 Xvfb + Mesa llvmpipe + JDK 21 下经 `-javaagent:dist/nexus-loader.jar`
@@ -368,6 +386,20 @@ API 兜底 / `findAdd` protected 上溯）+ 脚本 `--work` 绝对化（R2-1 落
 产生 OpenAL ERROR 行但不阻断。已知设计缺口：复用既有可用 `DISPLAY`（`xdpyinfo` 成功）时帧缓冲
 目录置空 → 截图分支跳过 → 必 FAILED（无头环境不受影响；修法 = 改走 xwd /
 `tools/ScreenCapture.java` 兜底）。
+
+**Round 4 多版本更新（SA-4.13 入档；详录 `docs/real_client_gui_proof.md` §8.7，证据分级见该节）**：
+（a）**1.20.4（fdg / `aN_()V`）**：真实 Mojang 1.20.4 客户端（资产 SA-3.16：`real_client/1.20.4/`
+client jar 24,445,539 B + 52 库 + 资源索引 12 全量 3813 对象）经同一脚本 `--version 1.20.4` 启动，
+Xvfb 帧缓冲截图 **528,701 B**（MD5 `56febe1f…`，主代理产物 `/tmp/fdg_check.png`，树内未落
+`--work` 目录），VLM 实判 **"Nexus Loader" 按钮左上角 + "Minecraft 1.20.4" 版本串**，按钮像素几何
+与 1.21.1 截图逐像素同构；结构化判定（`children 8 → 9`、`REAL-CLIENT-GUI: PASS`）按主代理口径
+（树内无 1.20.4 的 `real_client_gui.json`，R4-1 请求落盘）。重映射路径实查：
+`resources/nexus-title-mojmap-1.20.4.refmap.json`（`init()V → aN_()V`）+ `titlescreen.properties`
+`1.20.4.target=fdg`；脚本 `EXPECTED_OBF` 按版本解析后红线 ⑥ 在 1.20.4 上不再假阴性。
+（b）**1.21.1 复跑 ×3**：dual_end 主轨 `results/dual_end/work/1.21.1/gui_real/`（07:33Z，469,358 B，
+elapsedSec 20）+ 主代理 `results/master_v8/real_gui_r1/`（07:40Z，479,410 B）/ `real_gui_r2/`
+（07:44Z，476,973 B）均 PASS——证明链可重复，截图字节数/MD5 互异而按钮几何一致。
+**版本化 refmap ×5 现已实证两宿主（1.20.4 / 1.21.1）；1.16.5 / 1.18.2 / 24w06a 仍未实证。**
 
 ## 6. 审查门禁与文档查证用法
 
@@ -434,26 +466,27 @@ missing=0 → `bash scripts/code_review.sh` 至 8/8。
 > 与 `ANALYSIS_REPORT.md` 同批回填；锚点后取值，`tools/verify_docs.py` 复算比对。
 > 回收前 v9 会话真实基线见 `RECOVERY_V9.md` §1（7406 文件六类全 0、覆盖率
 > 100.000%、empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **锚点口径**：下表为 **v9.7 Round 3 快照**（2027-01-02 06:50Z，SA-3.13 文档同步时
-> `tools/verify_docs.py --fix` 复算回填，具体值以表内锚点为准）。相对 Round 8 集成值
-> （30397/1584/25459/3354/7782）的增量来自 v9.7 Round 1/2 子代理落码（Bukkit 深层
-> API 补全、NSME Top-5、ForgeSrgRemapper 链式 remap、真实客户端 PASS 的三重根修与
-> 按钮注入三修等）。**本快照复算时点 Round 3 并行子代理仍在落码**：本代理会话内只读复算与
-> `--fix` 回填的 methods.total 依次为 30817 → 30821 → 30853 → 30869 → 30904（约 3 分钟内
-> +87 方法）、files.scanned 7791 → 7793，均按"以运行时点为准"由 `--fix` 回填（终值以表内
-> 锚点为准，漂移序列见 `progress/round_3_agent_13.md`）；Round 2 快照的两个在途红项
-> （`bodies.empty=1`、`findings.UOE=1`）本次复算已归零，六类空壳全 0、empty=0、
-> 覆盖率 100.000%。文档只回填复算值不改代码；verify_docs 对后续漂移会如实报 missing，
-> 属预期，文件引用面不受影响。
+> **锚点口径**：下表为 **v9.7 Round 4 快照**（2027-01-02 07:58Z，SA-4.13 文档同步时
+> `tools/verify_docs.py --fix` 终跑复算回填——07:53Z `updated 15 metrics, missing=0`，07:56Z / 07:58Z 两次
+> 终跑各再 `updated 4 metrics, missing=0`（并行落码漂移 31137→31140→31141 / 3951→3954→3955），随即
+> 只读复核 `checked=335 references, missing=0`；具体值以表内锚点为准）。
+> 相对 Round 3 快照（06:50Z：30904/1585/25507/3812/100.000/0/7793，六类全 0）的增量
+> （+237 方法 / +143 手写）来自 v9.7 Round 3/4 子代理落码；**但 Round 4 并行子代理在途落码
+> 带来非零在途红项**：`bodies.empty=40`、覆盖率 99.872%、`EMPTY_BODY=12` / `LITERAL_BODY=19` /
+> `EMPTY_CTOR=9`（UOE / NOT_IMPL / MARKER 仍为 0）。它们属并行落码中间态（本代理只改文档），文档只回填
+> 复算值不改代码；门禁 [1/8]/[3/8]/[7/8] 对应项当前会 FAIL，需各文件属主在 Round 4 收尾时归零。
+> Round 4 入档前的漂移序列（只读基线 07:50Z：missing=15，含 31050/3918/99.874/39/7822/12/18/9）
+> 见 `progress/round_4_agent_13.md`；verify_docs 对后续漂移会如实报 missing，属预期，文件引用面
+> 不受影响。
 > 历史：Round 7 集成值 30288/1584/25435/3269/7778（commit cbb80828）；Round 2 快照
-> （06:03Z）30767/1585/25508/3673/7791。
+> （06:03Z）30767/1585/25508/3673/7791；Round 3 快照（06:50Z）30904/1585/25507/3812/7793。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7793 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7823 | `tools/ast_analyzer.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30952 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31152 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25507 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3860 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25601 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3966 | `tools/coverage_checker.py` |

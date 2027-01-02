@@ -342,7 +342,7 @@ REAL_GUI_VERSION="$CLIENT_HOST"
 if [ ! -f "$ROOT/real_client/$CLIENT_HOST/classpath.txt" ] && [ "$CLIENT_HOST" != "1.21.1" ] \
     && [ -f "$ROOT/real_client/1.21.1/classpath.txt" ]; then
   REAL_GUI_VERSION="1.21.1"
-  echo "-- [0c] 真实客户端资产: real_client/$CLIENT_HOST/classpath.txt 缺失 -> [2b-A] 主轨回退 1.21.1（当前仅 1.21.1 就位）"
+  echo "-- [0c] 真实客户端资产: real_client/$CLIENT_HOST/classpath.txt 缺失 -> [2b-A] 主轨回退 1.21.1"
 fi
 
 if [ "$DRY_RUN" = "1" ]; then
@@ -778,6 +778,11 @@ for m in plan['modset']:
   GUI_REAL_OUT="$GUI_REAL_DIR/runner_stdout.out"
   GUI_REAL_JSON="$GUI_REAL_DIR/real_client_gui.json"
   GUI_REAL_RC=0
+  # V9.7 R3：宿主版本资产就位时优先（宿主 1.21.1 轮用 1.21.1 客户端做 GUI 证明，
+  # 与被测宿主语义对齐；无资产回退 [0c] 解析值）
+  if [ -f "$ROOT/real_client/$HOST/classpath.txt" ]; then
+    REAL_GUI_VERSION="$HOST"
+  fi
   echo "   -- [2b-A] 真实客户端 GUI 主轨（real_client_gui_test.sh version=$REAL_GUI_VERSION timeout=${TIMEOUT_REAL_GUI}s work=$GUI_REAL_DIR）"
   bash "$ROOT/scripts/real_client_gui_test.sh" --version "$REAL_GUI_VERSION" \
       --work "$GUI_REAL_DIR" --timeout "$TIMEOUT_REAL_GUI" 2>&1 | tee "$GUI_REAL_OUT"

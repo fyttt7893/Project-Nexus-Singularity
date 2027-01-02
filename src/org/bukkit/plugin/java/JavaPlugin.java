@@ -16,8 +16,30 @@ import org.bukkit.plugin.PluginDescriptionFile;
 
 /**
  * Java 插件基类（插件主类直接继承；由 NexusLoader BukkitKernel 构造与驱动）。
+ *
+ * <p>SA-4.7 签名审计（Bukkit 1.20.1 对齐，语料：EssentialsX-2.20.1 字节码 + 全 66 jar ASM 引用面）：
+ * <ul>
+ *   <li>新增 {@code private Logger logger} 字段（非 final、非 static）：真实 Bukkit 同名字段，
+ *       EssentialsX {@code EssentialsLogger.<clinit>} 反射 {@code MethodHandles.Lookup
+ *       .unreflectSetter(JavaPlugin.class.getDeclaredField("logger"))}，字段缺失 → 
+ *       {@code RuntimeException("Failed to get logger field handle")} → ExceptionInInitializerError。</li>
+ *   <li>{@code getLogger()} 上提到本类并 final（真实位置；原在 PluginBase）——返回被
+ *       Essentials/装载器写入的 logger，未写入时回退服务器 logger（行为不变）。</li>
+ *   <li>新增 {@code @Deprecated protected JavaPlugin(JavaPluginLoader, PluginDescriptionFile,
+ *       File, File)}：真实 Bukkit 1.20.1 保留的旧版构造器，EssentialsX 2.20.1 的
+ *       {@code protected Essentials(JavaPluginLoader, PluginDescriptionFile, File, File)}
+ *       以 invokespecial 调用它（原桩缺失 → NoSuchMethodError）。</li>
+ *   <li>{@code getFile()} 改 final（真实签名），优先返回注入的 jar 路径。</li>
+ *   <li>isNaggable/setNaggable 改 final（真实签名；全 66 jar 语料无插件覆写）。</li>
+ * </ul>
  */
 public abstract class JavaPlugin extends PluginBase {
+
+    /** 真实 Bukkit JavaPlugin.logger 字段（非 final：Paper/EssentialsX 通过 MethodHandle 直写）。 */
+    private java.util.logging.Logger logger = null;
+
+    /** 真实 Bukkit JavaPlugin.file 字段（插件 jar 路径）。 */
+    private File file = null;
 
     protected JavaPlugin() {
         BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.<init>", "<init>()");
@@ -31,11 +53,48 @@ public abstract class JavaPlugin extends PluginBase {
         }
     }
 
+    /**
+     * SA-4.7：真实 Bukkit 1.20.1 保留的 @Deprecated 旧版构造器。
+     *
+     * <p>语料：EssentialsX-2.20.1 {@code com.earth2me.essentials.Essentials} 声明
+     * {@code protected Essentials(JavaPluginLoader, PluginDescriptionFile, File, File)} 并
+     * {@code invokespecial org/bukkit/plugin/java/JavaPlugin.<init>:(JavaPluginLoader,
+     * PluginDescriptionFile, File, File)V}——原桩只有无参构造器（MockBukkit/测试装载链
+     * 必然 NoSuchMethodError）。
+     */
+    @Deprecated
+    protected JavaPlugin(JavaPluginLoader loader, PluginDescriptionFile description,
+            File dataFolder, File file) {
+        this();
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.<init>(JavaPluginLoader,PluginDescriptionFile,File,File)",
+                "<init>(JavaPluginLoader,PluginDescriptionFile,File,File)");
+        if (description != null) {
+            init(description);
+        }
+        if (dataFolder != null) {
+            setDataFolder(dataFolder);
+        }
+        if (file != null) {
+            this.file = file;
+        }
+    }
+
     /** V9.5-R2：Slimefun UpdaterService 真实调用面。 */
-    public java.io.File getFile() {
+    public final java.io.File getFile() {
         BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.getFile", "getFile()");
+        if (file != null) {
+            return file;
+        }
         return new java.io.File(getDataFolder().getParentFile(),
                 (getDescription() == null ? "plugin" : getDescription().getName()) + ".jar");
+    }
+
+    /** SA-4.7：真实 Bukkit {@code public final Logger getLogger()}（原在 PluginBase）——
+     *  返回 Essentials/装载器写入的 logger 字段，未写入时回退服务器 logger（原行为）。 */
+    @Override
+    public final java.util.logging.Logger getLogger() {
+        BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.getLogger", "getLogger()");
+        return logger != null ? logger : super.getLogger();
     }
 
     /**
@@ -121,13 +180,13 @@ public abstract class JavaPlugin extends PluginBase {
     }
 
     @Override
-    public boolean isNaggable() {
+    public final boolean isNaggable() {
         BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.isNaggable", "isNaggable()");
         return true;
     }
 
     @Override
-    public void setNaggable(boolean canNag) {
+    public final void setNaggable(boolean canNag) {
         BehaviorProbe.record("org.bukkit.plugin.java.JavaPlugin.setNaggable", "setNaggable(boolean)");
     }
 

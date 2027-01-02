@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/z/my-project/nexus-main/scripts/rcon_client.py", line 70, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/z/my-project/nexus-main/scripts/rcon_client.py", line 44, in main
+    sock = socket.create_connection((host, port), timeout=30)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/home/z/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused

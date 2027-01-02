@@ -1,10 +1,17 @@
 {
-  "generatedAt": "2027-01-01T15:18:43.532Z",
+  "generatedAt": "2027-01-02T08:15:10.718Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "24w06a",
   "hostMode": "vanilla",
   "mixinPipeline": "ONLINE",
   "javaVersion": "21.0.13.1",
+  "dropInSandboxed": [
+    "BTWMod4-B0000003-dropin.jar",
+    "MITE-1.6.4-R196-dropin.jar",
+    "fixture-dropin.jar"
+  ],
+  "complete": true,
+  "probePhase": "done",
   "sideDetection": "server-dedicated (presence mixin: MixinDedicatedServer_V24W06A.<init> <init> executed); mixin=SERVER_DEDICATED; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
   "channels": {
     "listenerOnline": true,
@@ -73,6 +80,10 @@
     "registrationSkipped": [
       "alternate-current.mixins.json",
       "carpet.mixins.json",
+      "dynamic_fps-common.mixins.json",
+      "dynamic_fps-textile.mixins.json",
+      "entityculling.mixins.json",
+      "ferritecore.blockstatecache.mixin.json",
       "krypton.mixins.json",
       "lithium-fabric.mixins.json",
       "lithium.mixins.json",
@@ -80,8 +91,20 @@
       "memoryleakfix-fabric.mixins.json",
       "memoryleakfix.mixins.json",
       "mixina.mixins.json",
-      "mixinb.mixins.json"
+      "mixinb.mixins.json",
+      "sodium.mixins.json",
+      "starlight.mixins.json"
     ],
+    "kernelShardWhitelist": [
+      "nexus-presence.mixins.json",
+      "nexus-server-obf.mixins.json",
+      "nexus-title-mojmap.mixins.json",
+      "nexus-title-obf.mixins.json",
+      "nexus.mixins.json"
+    ],
+    "kernelNameShadows": [],
+    "persistedDecisionsMalformed": 0,
+    "persistedDecisionsReadFailed": false,
     "reconciler": {
       "policy": "AUTO",
       "collisions": 0,
@@ -246,22 +269,19 @@
     "injectedKeys": [],
     "assetsPorted": []
   },
-  "dropInSandboxed": [
-    "BTWMod4-B0000003-dropin.jar",
-    "MITE-1.6.4-R196-dropin.jar",
-    "fixture-dropin.jar"
-  ],
   "summary": {
     "total": 71,
     "hostDelegated": 0,
-    "nexusLoaded": 39,
-    "isolatedProbed": 18,
-    "recognizedIsolated": 14,
+    "nexusLoaded": 53,
+    "isolatedProbed": 11,
+    "recognizedIsolated": 7,
     "timeout": 0,
     "unreadable": 0,
+    "unprobed": 0,
     "nsmeFamilyCounts": {
-      "MODLIB_API": 2,
-      "SRG_MEMBER": 1
+      "INTERMEDIARY_MEMBER": 1,
+      "MODLIB_API": 3,
+      "SIGNATURE_POLLUTION": 5
     }
   },
   "artifacts": [
@@ -284,7 +304,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -306,7 +326,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -432,8 +452,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 3 mixin config(s) declared -> registered=1, conflict-gated=2, plugins-preloaded=0; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -463,8 +483,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 1 mixin config(s) declared -> registered=0, conflict-gated=1, plugins-preloaded=0; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -496,8 +516,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "ISOLATED_PROBED",
-      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:170) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.CarpetServer::SERVER_INITIALIZER -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:170) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "carpet.CarpetServer::SERVER_INITIALIZER -> initializer has no onInitialize/onServerStartup",
       "quarantined": true
     },
     {
@@ -530,8 +550,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "ISOLATED_PROBED",
-      "diagnostic": "carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:170) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:267) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) <- java.lang.IllegalStateException: game provider not set (yet) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getGameProvider(FabricLoaderImpl.java:122) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getLaunchArguments(FabricLoaderImpl.java:624); carpet.CarpetServer::onGameStarted -> method-ref failed: java.lang.NoClassDefFoundError: net/minecraft/server/MinecraftServer | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getDeclaredMethods(Class.java:2678) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:170) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.ClassNotFoundException: net.minecraft.server.MinecraftServer (java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.ClassFormatError: Duplicate method name \"T\" with signature \"()Z\" in class file net/minecraft/server/MinecraftServer | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027); carpet.utils.CarpetRulePrinter -> init failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:267) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:64) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) <- java.lang.IllegalStateException: game provider not set (yet) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getGameProvider(FabricLoaderImpl.java:122) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getLaunchArguments(FabricLoaderImpl.java:624)",
+      "verdict": "RECOGNIZED_ISOLATED",
+      "diagnostic": "INTERMEDIARY_MEMBER: [NSME-BRIDGE fabric-member dac.kN retry-verified via reflection] carpet.CarpetServer::onGameStarted -> method-ref failed: [NSFE] java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:357) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) | java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) <- java.lang.NoSuchFieldError: Class dac does not have member field 'daa field_10369' | nexus-probe-carpet//carpet.CarpetSettings.<clinit>(CarpetSettings.java:58) | nexus-probe-carpet//carpet.CarpetServer.onGameStarted(CarpetServer.java:78); carpet.utils.CarpetRulePrinter -> onInitializeServer failed: [EXCEPTION] java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:118) | java.base/java.lang.reflect.Method.invoke(Method.java:580) | nexus-kernel//nexus.load.EntrypointInvoker.invokeServerInitializer(EntrypointInvoker.java:499) | nexus-kernel//nexus.load.EntrypointInvoker.invoke(EntrypointInvoker.java:423) | nexus-kernel//nexus.load.EntrypointInvoker.lambda$probe$1(EntrypointInvoker.java:90) | java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) <- java.lang.IllegalStateException: game provider not set (yet) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getGameProvider(FabricLoaderImpl.java:122) | nexus-kernel//net.fabricmc.loader.impl.FabricLoaderImpl.getLaunchArguments(FabricLoaderImpl.java:624) [NSME-BRIDGE FABRIC_INTERMEDIARY_MEMBER FIELD dac.field_10369 Ldaa;]",
       "quarantined": true
     },
     {
@@ -569,8 +589,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 9 mixin config(s) declared -> registered=8, conflict-gated=1, plugins-preloaded=8; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -608,8 +628,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 9 mixin config(s) declared -> registered=8, conflict-gated=1, plugins-preloaded=8; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -651,7 +671,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -719,7 +739,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -739,7 +759,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -795,7 +815,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env); me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env)",
+      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env)",
       "quarantined": true
     },
     {
@@ -824,7 +844,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env); me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env)",
+      "diagnostic": "me.steinborn.krypton.mod.shared.KryptonSharedInitializer -> onInitialize OK; me.steinborn.krypton.mod.server.KryptonServerInitializer -> onInitializeServer OK (dedicated env)",
       "quarantined": true
     },
     {
@@ -847,8 +867,8 @@
       "minecraftRefSample": [],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 1 mixin config(s) declared -> registered=1, conflict-gated=0, plugins-preloaded=0; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -1162,7 +1182,7 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     },
     {
@@ -1192,8 +1212,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 1 mixin config(s) declared -> registered=0, conflict-gated=1, plugins-preloaded=1; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -1221,8 +1241,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 1 mixin config(s) declared -> registered=0, conflict-gated=1, plugins-preloaded=1; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -1233,7 +1253,7 @@
       "name": "Starlight",
       "version": "1.1.2+fabric.dbc156f",
       "declaredMcVersions": [
-        "1.20.*"
+        "1.20.x"
       ],
       "versionRanges": [],
       "entrypoints": [],
@@ -1252,8 +1272,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "MIXIN-ONLY load OK: 1 mixin config(s) declared -> registered=0, conflict-gated=1, plugins-preloaded=0; no entrypoints in metadata (mixin config load IS the mod's load path — R8-1)",
       "quarantined": true
     },
     {
@@ -1372,8 +1392,8 @@
       "minecraftRefSample": [],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: NoClassDefFoundError: net/kyori/adventure/text/Component | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) | java.base/java.lang.Class.getMethodsRecursive(Class.java:3721) | java.base/java.lang.Class.getMethodsRecursive(Class.java:3742) <- ClassNotFoundException: net.kyori.adventure.text.Component | java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:593) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.Class.getDeclaredMethods0(Native Method)",
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/luckperms] registered into host Brigadier (round harness dispatches them via console)",
       "quarantined": true
     },
     {
@@ -1424,8 +1444,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "MODLIB_API: load failed: InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:109) <- NoSuchMethodError: 'java.lang.ClassLoader io.github.thebusybiscuit.slimefun4.implementation.Slimefun.getClassLoader()' | nexus-probe-Slimefun//io.github.thebusybiscuit.slimefun4.implementation.Slimefun.<init>(Slimefun.java:227) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) [NSME-BRIDGE MODLIB_API METHOD io/github/thebusybiscuit/slimefun4/implementation/Slimefun.getClassLoader()Ljava/lang/ClassLoader;]",
+      "verdict": "FUNCTIONAL_VERIFIED",
+      "diagnostic": "onEnable executed; commands [/slimefun] registered into host Brigadier (round harness dispatches them via console)",
       "quarantined": true
     },
     {
@@ -1455,8 +1475,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:101) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:112) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "onEnable executed; no commands declared in plugin.yml",
       "quarantined": true
     },
     {
@@ -1486,8 +1506,8 @@
       ],
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: ExceptionInInitializerError: null | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.bukkit.BukkitKernel.loadPlugin(BukkitKernel.java:101) <- IllegalStateException:  | nexus-probe-WorldEdit//com.sk89q.worldedit.bukkit.WorldEditPlugin.<clinit>(WorldEditPlugin.java:111) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515)",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "onEnable executed; no commands declared in plugin.yml",
       "quarantined": true
     },
     {
@@ -1518,7 +1538,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1547,7 +1567,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1578,7 +1598,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1609,7 +1629,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1640,7 +1660,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: com.blamejared.clumps.Clumps (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1669,7 +1689,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: snownee.jade.util.CommonProxy (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(IEventBus) constructed@Mod constructed: snownee.jade.util.CommonProxy (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1706,7 +1726,7 @@
         "mekanism.common.recipe.MekanismRecipeType"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    mekanism/common/Mekanism.lambda$commonSetup$4(Lcom/google/gson/JsonObject;)Lcc; @3: areturn;  Reason:;    Type 'mekanism/common/item/predicate/FullCanteenItemPredicate' (current frame, stack[0]) is not assignable to 'cc' (from method signature);  Current Frame:;    bci: @3;    flags: { };    locals: { 'com/google/gson/JsonObject' };    stack: { 'mekanism/common/item/predicate/FullCanteenItemPredicate' };  Bytecode:;    0000000: b205 10b0                              ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:230) | ",
+      "diagnostic": "MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.NoSuchMethodError: 'net.minecraftforge.common.ForgeConfigSpec$ConfigValue net.minecraftforge.common.ForgeConfigSpec$Builder.define(java.lang.String, java.lang.Object, java.util.function.Predicate)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:299) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'net.minecraftforge.common.ForgeConfigSpec$ConfigValue net.minecraftforge.common.ForgeConfigSpec$Builder.define(java.lang.String, java.lang.Object, java.util.function.Predicate)' | nexus-probe-mekanism//mekanism.common.config.value.CachedFloatingLongValue.define(CachedFloatingLongValue.java:70) | nexus-probe-mekanism//mekanism.common.config.value.CachedFloatingLongValue.define(CachedFloatingLongValue.java:62) | [FORGE] mod=mekanism stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=mekanism.common.Mekanism cause=java.lang.NoSuchMethodError: 'net.minecraftforge.common.ForgeConfigSpec$ConfigValue net.minecraftforge.common.ForgeConfigSpec$Builder.define(java.lang.String, java.lang.Object, java.util.function.Predicate)' at java.lang.Thread.run(Thread.java:1583) | ; [FORGE] mod=mekanism stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=mekanism.common.Mekanism cause=java.lang.NoSuchMethodError: 'net.minecraftforge.common.ForgeConfigSpec$ConfigValue net.minecraftforge.common.ForgeConfigSpec$Builder.define(java.lang.String, java.lang.Object, java.util.function.Predicate)' at mekanism.common.config.value.CachedFloatingLongValue.define(CachedFloatingLongValue.java:70) (ctor=no-arg) [NSME-BRIDGE MODLIB_API METHOD net/minecraftforge/common/ForgeConfigSpec$Builder.define(Ljava/lang/String;Ljava/lang/Object;Ljava/util/function/Predicate;)Lnet/minecraftforge/common/ForgeConfigSpec$ConfigValue;]",
       "quarantined": true
     },
     {
@@ -1747,8 +1767,8 @@
         "mekanism.common.lib.radiation.PlayerExposure",
         "mekanism.common.lib.transmitter.TransmitterNetworkRegistry"
       ],
-      "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.BootstrapMethodError: bootstrap method initialization exception | java.base/java.lang.invoke.BootstrapMethodInvoker.invoke(BootstrapMethodInvoker.java:188) | java.base/java.lang.invoke.CallSite.makeSite(CallSite.java:310) <- java.lang.invoke.LambdaConversionException: net.neoforged.neoforge.client.gui.IConfigScreenFactory is not an interface | java.base/java.lang.invoke.AbstractValidatingLambdaMetafactory.<init>(AbstractValidatingLambdaMetafactory.java:197) | java.base/java.lang.invoke.InnerClassLambdaMetafactory.<init>(InnerClassLambdaMetafactory.java:168) | ",
+      "verdict": "NEXUS_LOADED",
+      "diagnostic": "SIGNATURE_POLLUTION: constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(ModContainer) constructed; [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=CLASS_NOT_FOUND class=mekanism.client.ClientRegistration cause=java.lang.ClassNotFoundException: net.neoforged.fml.util.ObfuscationReflectionHelper$UnableToFindFieldException (nexus bay nexus-probe-mekanism: not in own jars, kernel chain, or host loader) at mekanism.client.ClientRegistration.<clinit>(ClientRegistration.java:229); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=mekanism.client.render.MekanismRenderer cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at mekanism.common.Mekanism.rl(Mekanism.java:278); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=LINKAGE_MEMBER_MISSING class=mekanism.client.sound.SoundHandler cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at mekanism.api.MekanismAPI.rl(MekanismAPI.java:48); [FORGE] mod=mekanism stage=STATIC_SUBSCRIBE verdict=STATIC_INIT_FOLLOWUP class=mekanism.common.base.holiday.ClientHolidayInfo cause=java.lang.ExceptionInInitializerError: Exception java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' [in thread \"nexus-probes\"] at mekanism.common.base.holiday.ClientHolidayInfo.<clinit>(ClientHolidayInfo.java:26)@Mod constructed: mekanism.client.MekanismClient (instance real); EventBusSubscriber classes=9; setup handlers invoked=0 [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER METHOD ajh.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lajh;]",
       "quarantined": true
     },
     {
@@ -1777,7 +1797,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.ichun.mods.morph.common.Morph (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: me.ichun.mods.morph.common.Morph (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1806,7 +1826,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.NoClassDefFoundError: net/minecraftforge/fml/event/server/FMLServerStoppedEvent | java.base/java.lang.Class.getDeclaredMethods0(Native Method) | java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3580) <- java.lang.ClassNotFoundException: net.minecraftforge.fml.event.server.FMLServerStoppedEvent (nexus bay nexus-probe-morph: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | ",
+      "diagnostic": "MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.NoSuchMethodError: 'void me.ichun.mods.ichunutil.common.network.PacketChannel.<init>(ajh, java.lang.String, java.lang.Class[])' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:299) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'void me.ichun.mods.ichunutil.common.network.PacketChannel.<init>(ajh, java.lang.String, java.lang.Class[])' | nexus-probe-morph//me.ichun.mods.morph.common.Morph.<init>(Morph.java:105) | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62) | [FORGE] mod=morph stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=me.ichun.mods.morph.common.Morph cause=java.lang.NoSuchMethodError: 'void me.ichun.mods.ichunutil.common.network.PacketChannel.<init>(ajh, java.lang.String, java.lang.Class[])' at java.lang.Thread.run(Thread.java:1583) | ; [FORGE] mod=morph stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=me.ichun.mods.morph.common.Morph cause=java.lang.NoSuchMethodError: 'void me.ichun.mods.ichunutil.common.network.PacketChannel.<init>(ajh, java.lang.String, java.lang.Class[])' at me.ichun.mods.morph.common.Morph.<init>(Morph.java:105) (ctor=no-arg) [NSME-BRIDGE MODLIB_API METHOD me/ichun/mods/ichunutil/common/network/PacketChannel.<init>(Lajh;Ljava/lang/String;[Ljava/lang/Class;)V]",
       "quarantined": true
     },
     {
@@ -1835,7 +1855,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.ichun.mods.portalgun.common.PortalGun (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: me.ichun.mods.portalgun.common.PortalGun (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1864,7 +1884,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.ichun.mods.portalgun.common.PortalGun (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: me.ichun.mods.portalgun.common.PortalGun (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1903,7 +1923,7 @@
         "com.dhanantry.scapeandrunparasites.util.handlers.SRPRegisterModels"
       ],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: com.dhanantry.scapeandrunparasites.SRPMain (instance real); EventBusSubscriber classes=7; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg; [FORGE] mod=srparasites stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=com.dhanantry.scapeandrunparasites.init.SRPBlocks$RegistrationHandler cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2); [FORGE] mod=srparasites stage=STATIC_SUBSCRIBE verdict=LINKAGE_VERIFY class=com.dhanantry.scapeandrunparasites.util.handlers.SRPRegisterModels cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Class.forName0(Class.java:-2)@Mod constructed: com.dhanantry.scapeandrunparasites.SRPMain (instance real); EventBusSubscriber classes=7; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -1953,7 +1973,7 @@
         "slimeknights.tconstruct.TConstruct"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.lambda$missingFluids$2(Ljava/lang/String;)Leim; @146: areturn;  Reason:;    Type 'net/minecraftforge/fluids/ForgeFlowingFluid' (current frame, stack[0]) is not assignable to 'eim' (from method signature);  Current Frame:;    bci: @146;    flags: { };    locals: { 'java/lang/String', 'java/lang/String', integer };    stack: { 'net/minecraftforge/fluids/ForgeFlowingFluid' };  Bytecode:;    0000000: 2a4c 023d 2bb6 0107 ab00 0000 0000 0065;    0000010: 0000 0004 8a9e 046a 0000 002c bece 26c1;    0000020: 0000 0059 f870 f49f 0000 003b 7243 1056;    0000030: 0000 004a 2b13 022f b601 0d99 0032 033d;    0000040: a7 | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:230) | ",
+      "diagnostic": "load failed at CLASS_LOAD [LINKAGE_VERIFY]: java.lang.VerifyError: Bad return type;Exception Details:;  Location:;    slimeknights/tconstruct/TConstruct.makeTranslation(Ljava/lang/String;Ljava/lang/String;)Lwi; @12: areturn;  Reason:;    Type 'net/minecraft/util/text/TranslationTextComponent' (current frame, stack[0]) is not assignable to 'wi' (from method signature);  Current Frame:;    bci: @12;    flags: { };    locals: { 'java/lang/String', 'java/lang/String' };    stack: { 'net/minecraft/util/text/TranslationTextComponent' };  Bytecode:;    0000000: bb02 0359 2a2b b802 05b7 0208 b0       ; | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:200) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | [FORGE] mod=tconstruct stage=CLASS_LOAD verdict=LINKAGE_VERIFY class=slimeknights.tconstruct.TConstruct cause=java.lang.VerifyError: Bad return type at java.lang.Class.forName0(Class.java:-2) | ",
       "quarantined": true
     },
     {
@@ -1982,7 +2002,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: squeek.appleskin.AppleSkin (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(IEventBus,ModContainer) constructed@Mod constructed: squeek.appleskin.AppleSkin (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2013,7 +2033,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "SRG_MEMBER: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.NoSuchMethodError: 'java.lang.String ajh.m_135827_()' | nexus-probe-balm//net.blay09.mods.balm.api.BalmRuntime.initializeModule(BalmRuntime.java:105) | nexus-probe-balm//net.blay09.mods.balm.common.CommonBalmRuntime.registerModule(CommonBalmRuntime.java:51) |  [NSME-BRIDGE FORGE_SRG_MEMBER METHOD ajh.m_135827_()Ljava/lang/String;]",
+      "diagnostic": "load failed at CONSTRUCT [CONSTRUCTOR_THREW]: java.lang.NullPointerException: null | java.base/java.util.concurrent.ConcurrentHashMap.putVal(ConcurrentHashMap.java:1011) | java.base/java.util.concurrent.ConcurrentHashMap.put(ConcurrentHashMap.java:1006) | nexus-probe-balm//net.blay09.mods.balm.forge.capability.ForgeBalmCapabilities.preRegisterType(ForgeBalmCapabilities.java:58) | nexus-probe-balm//net.blay09.mods.balm.forge.capability.ForgeBalmCapabilities.preRegisterType(ForgeBalmCapabilities.java:54) | nexus-probe-balm//net.blay09.mods.balm.forge.capability.ForgeCommonCapabilities.registerCapabilities(ForgeCommonCapabilities.java:24) | nexus-probe-balm//net.blay09.mods.balm.api.BalmRuntime.initializeModule(BalmRuntime.java:115) | [FORGE] mod=balm stage=CONSTRUCT verdict=CONSTRUCTOR_THREW class=net.blay09.mods.balm.forge.ForgeBalm cause=java.lang.NullPointerException at java.util.concurrent.ConcurrentHashMap.putVal(ConcurrentHashMap.java:1011) | ; [FORGE] mod=balm stage=CONSTRUCT verdict=CONSTRUCTOR_THREW class=net.blay09.mods.balm.forge.ForgeBalm cause=java.lang.NullPointerException at java.util.concurrent.ConcurrentHashMap.putVal(ConcurrentHashMap.java:1011) (ctor=no-arg)",
       "quarantined": true
     },
     {
@@ -2045,7 +2065,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/NeoForgeBalm.<init>(Lnet/neoforged/bus/api/IEventBus;)V @162: invokevirtual;  Reason:;    Type 'net/neoforged/neoforge/capabilities/BlockCapability' (current frame, stack[2]) is not assignable to 'net/neoforged/neoforge/capabilities/BaseCapability';  Current Frame:;    bci: @162;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/NeoForgeBalm', 'net/neoforged/bus/api/IEventBus', 'net/blay09/mods/balm/neoforge/provider/NeoForgeBalmProviders', 'net/blay09/mods/balm/neoforge/capability/NeoForgeBalmCapabilities' };    stack: { 'net/blay09/mods/balm/neoforge/capability/NeoForgeBalmCapabilities', 'aj | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$0(NexusKernel.java:230) | ",
+      "diagnostic": "SIGNATURE_POLLUTION: load failed at CLASS_LOAD [LINKAGE_MEMBER_MISSING]: java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' | nexus-probe-balm//net.blay09.mods.balm.neoforge.NeoForgeBalm.<clinit>(NeoForgeBalm.java:39) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:200) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | [FORGE] mod=balm stage=CLASS_LOAD verdict=LINKAGE_MEMBER_MISSING class=net.blay09.mods.balm.neoforge.NeoForgeBalm cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at net.blay09.mods.balm.neoforge.NeoForgeBalm.<clinit>(NeoForgeBalm.java:39) |  [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER METHOD ajh.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lajh;]",
       "quarantined": true
     },
     {
@@ -2139,7 +2159,7 @@
         "com.simibubi.create.infrastructure.gui.OpenCreateMenuButton$OpenConfigButtonHandler"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.IllegalAccessError: class com.tterrag.registrate.AbstractRegistrate tried to access private field cou.g (com.tterrag.registrate.AbstractRegistrate is in unnamed module of loader 'nexus-probe-create' @1740b96; cou is in unnamed module of loader java.net.URLClassLoader @1dfe9cba) | nexus-probe-create//com.tterrag.registrate.AbstractRegistrate.<init>(AbstractRegistrate.java:181) | nexus-probe-create//com.simibubi.create.foundation.data.CreateRegistrate.<init>(CreateRegistrate.java:72) | nexus-probe-create//com.simibubi.create.foundation.data.CreateRegistrate.create(CreateRegistrate.java:76) | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | ",
+      "diagnostic": "load failed at CONSTRUCT [STATIC_INIT_FAILED]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.NullPointerException | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:299) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.ExceptionInInitializerError: null | nexus-probe-create//com.tterrag.registrate.AbstractRegistrate.registerEventListeners(AbstractRegistrate.java:242) | nexus-probe-create//com.simibubi.create.foundation.data.CreateRegistrate.registerEventListeners(CreateRegistrate.java:110) <- java.lang.NullPointerException: null | java.base/java.util.Objects.requireNonNull(Objects.java:233) | java.base/java.lang.invoke.MemberName.<init>(MemberName.java:638) | [FORGE] mod=create stage=CONSTRUCT verdict=STATIC_INIT_FAILED class=com.simibubi.create.Create cause=java.lang.NullPointerException at java.lang.Thread.run(Thread.java:1583) | ; [FORGE] mod=create stage=CONSTRUCT verdict=STATIC_INIT_FAILED class=com.simibubi.create.Create cause=java.lang.NullPointerException at com.tterrag.registrate.AbstractRegistrate.registerEventListeners(AbstractRegistrate.java:242) (ctor=no-arg)",
       "quarantined": true
     },
     {
@@ -2226,7 +2246,7 @@
         "com.simibubi.create.compat.trainmap.TrainMapEvents"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    com/simibubi/create/foundation/data/CreateRegistrate.lambda$paletteStoneBlock$7(Lcom/tterrag/registrate/providers/DataGenContext;Lcom/tterrag/registrate/providers/RegistrateBlockstateProvider;)V @34: invokevirtual;  Reason:;    Type 'net/neoforged/neoforge/client/model/generators/ModelBuilder' (current frame, stack[2]) is not assignable to 'net/neoforged/neoforge/client/model/generators/ModelFile';  Current Frame:;    bci: @34;    flags: { };    locals: { 'com/tterrag/registrate/providers/DataGenContext', 'com/tterrag/registrate/providers/RegistrateBlockstateProvider', 'java/lang/String' };    stack: { 'com/tterrag/registrate/provi | nexus-probe-create//com.simibubi.create.Create.<clinit>(Create.java:91) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) | ",
+      "diagnostic": "SIGNATURE_POLLUTION: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:350) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' | nexus-probe-create//com.simibubi.create.Create.asResource(Create.java:210) | nexus-probe-create//com.simibubi.create.AllSoundEvents.create(AllSoundEvents.java:379) | [FORGE] mod=create stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=com.simibubi.create.Create cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at java.lang.Thread.run(Thread.java:1583) | ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=create stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=com.simibubi.create.Create cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at com.simibubi.create.Create.asResource(Create.java:210) (ctor#1(IEventBus,ModContainer)) [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER METHOD ajh.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lajh;]",
       "quarantined": true
     },
     {
@@ -2240,13 +2260,37 @@
       "versionRanges": [],
       "entrypoints": [],
       "mixinConfigs": [],
-      "classCount": 0,
-      "minecraftRefCount": 0,
-      "minecraftRefSample": [],
-      "modAnnotatedClasses": [],
-      "eventBusSubscriberClasses": [],
+      "classCount": 1136,
+      "minecraftRefCount": 503,
+      "minecraftRefSample": [
+        "net.minecraft.resources.ResourceLocation",
+        "net.minecraft.world.item.Item",
+        "net.minecraft.client.renderer.LevelRenderer",
+        "net.minecraft.client.renderer.MultiBufferSource$BufferSource",
+        "net.minecraft.client.DeltaTracker",
+        "net.minecraft.client.Camera"
+      ],
+      "modAnnotatedClasses": [
+        "dev.eriksonn.aeronautics.neoforge.AeronauticsNeoForge",
+        "dev.eriksonn.aeronautics.neoforge.AeronauticsNeoForgeClient",
+        "dev.ryanhcode.offroad.neoforge.OffroadNeoForge",
+        "dev.ryanhcode.offroad.neoforge.OffroadNeoForgeClient",
+        "dev.simulated_team.simulated.neoforge.SimulatedNeoForge",
+        "dev.simulated_team.simulated.neoforge.SimulatedNeoForgeClient"
+      ],
+      "eventBusSubscriberClasses": [
+        "dev.eriksonn.aeronautics.neoforge.events.AeroNeoForgeClientEvents$ModBusEvents",
+        "dev.eriksonn.aeronautics.neoforge.events.AeroNeoForgeClientEvents",
+        "dev.eriksonn.aeronautics.neoforge.events.AeroNeoForgeCommonEvents$ModBusEvents",
+        "dev.eriksonn.aeronautics.neoforge.events.AeroNeoForgeCommonEvents",
+        "dev.ryanhcode.offroad.neoforge.service.NeoForgeOffroadConfigService",
+        "dev.simulated_team.simulated.neoforge.events.SimNeoForgeClientEvents$ModBusEvents",
+        "dev.simulated_team.simulated.neoforge.events.SimNeoForgeClientEvents",
+        "dev.simulated_team.simulated.neoforge.events.SimNeoForgeCommonEvents$ModBusEvents",
+        "dev.simulated_team.simulated.neoforge.events.SimNeoForgeCommonEvents"
+      ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "no @Mod annotated class found (mods.toml parsed, but no entry class)",
+      "diagnostic": "SIGNATURE_POLLUTION: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'void kb.<init>(boolean)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:350) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'void kb.<init>(boolean)' | nexus-probe-aeronautics_bundled//com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite$1.<init>(ICustomParticleDataWithSprite.java:21) | nexus-probe-aeronautics_bundled//com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite.createType(ICustomParticleDataWithSprite.java:21) | [FORGE] mod=aeronautics_bundled stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=dev.eriksonn.aeronautics.neoforge.AeronauticsNeoForge cause=java.lang.NoSuchMethodError: 'void kb.<init>(boolean)' at java.lang.Thread.run(Thread.java:1583) | ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=aeronautics_bundled stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=dev.eriksonn.aeronautics.neoforge.AeronauticsNeoForge cause=java.lang.NoSuchMethodError: 'void kb.<init>(boolean)' at com.simibubi.create.foundation.particle.ICustomParticleDataWithSprite$1.<init>(ICustomParticleDataWithSprite.java:21) (ctor#1(IEventBus,ModContainer)) [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER METHOD kb.<init>(Z)V]",
       "quarantined": true
     },
     {
@@ -2277,7 +2321,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: mezz.jei.forge.JustEnoughItems (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: mezz.jei.forge.JustEnoughItems (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2306,7 +2350,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(ModContainer,IEventBus) constructed@Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2335,7 +2379,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2364,7 +2408,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg@Mod constructed: me.lucko.spark.forge.ForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2393,7 +2437,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "NEXUS_LOADED",
-      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; @Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
+      "diagnostic": "constructed + setup OK; no lifecycle handlers executed; ; ctor=no-arg absent -> context-injected forms; ctor#1(IEventBus) constructed@Mod constructed: me.lucko.spark.neoforge.NeoForgeSparkMod (instance real); EventBusSubscriber classes=0; setup handlers invoked=0",
       "quarantined": true
     },
     {
@@ -2426,7 +2470,7 @@
         "net.mehvahdjukaar.supplementaries.platform.SupplementariesForgeClient"
       ],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.NoClassDefFoundError: net/mehvahdjukaar/supplementaries/platform/ReplaceRopeByConfigModifier | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.platform.SupplementariesForge.<clinit>(SupplementariesForge.java:30) | java.base/java.lang.Class.forName0(Native Method) | java.base/java.lang.Class.forName(Class.java:536) | java.base/java.lang.Class.forName(Class.java:515) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:137) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.ClassNotFoundException: net.mehvahdjukaar.supplementaries.platform.ReplaceRopeByConfigModifier (java.lang.NoClassDefFoundError: net/neoforged/neoforge/common/loot/LootModifier) | nexus-kernel//nexus.load.NexusClassLoader.defineThroughPipeline(NexusClassLoader.java:370) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:193) <- java.lang.NoClassDefFoundError: net/neoforged/neoforge/common/loot/LootModifier | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) <- java.lang.ClassNotFoundException: net.neoforged.neoforge.common.loot.LootModifier (nexus bay nexus-probe-supplementaries: not in own jars, kernel chain, or host loader) | nexus-kernel//nexus.load.NexusClassLoader.loadClass(NexusClassLoader.java:257) | java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) | java.base/java.lang.ClassLoader.defineClass1(Native Method) | java.base/java.lang.ClassLoader.defineClass(ClassLoader.java:1027) | ",
+      "diagnostic": "SIGNATURE_POLLUTION: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:350) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.Supplementaries.res(Supplementaries.java:42) | nexus-probe-supplementaries//net.mehvahdjukaar.supplementaries.common.utils.Credits.addSpecialPlayer(Credits.java:123) | [FORGE] mod=supplementaries stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=net.mehvahdjukaar.supplementaries.platform.SupplementariesForge cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at java.lang.Thread.run(Thread.java:1583) | ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=supplementaries stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=net.mehvahdjukaar.supplementaries.platform.SupplementariesForge cause=java.lang.NoSuchMethodError: 'ajh ajh.fromNamespaceAndPath(java.lang.String, java.lang.String)' at net.mehvahdjukaar.supplementaries.Supplementaries.res(Supplementaries.java:42) (ctor#1(IEventBus)) [NSME-BRIDGE MOJMAP_MEMBER_ON_OBF_OWNER METHOD ajh.fromNamespaceAndPath(Ljava/lang/String;Ljava/lang/String;)Lajh;]",
       "quarantined": true
     },
     {
@@ -2457,7 +2501,7 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "MODLIB_API: load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:187) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.NoSuchMethodError: 'net.minecraftforge.fml.ModList net.minecraftforge.fml.ModList.get()' | nexus-probe-waystones//net.blay09.mods.balm.forge.config.ForgeBalmConfig.registerConfig(ForgeBalmConfig.java:211) | nexus-probe-waystones//net.blay09.mods.balm.api.config.BalmConfig.registerConfig(BalmConfig.java:77) |  [NSME-BRIDGE MODLIB_API METHOD net/minecraftforge/fml/ModList.get()Lnet/minecraftforge/fml/ModList;]",
+      "diagnostic": "MODLIB_API: load failed at CONSTRUCT [LINKAGE_MEMBER_MISSING]: java.lang.IllegalStateException: no-arg constructor failed: java.lang.NoSuchMethodError: 'net.minecraftforge.fml.ModList net.minecraftforge.fml.ModList.get()' | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:299) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.NoSuchMethodError: 'net.minecraftforge.fml.ModList net.minecraftforge.fml.ModList.get()' | nexus-probe-waystones//net.blay09.mods.balm.forge.config.ForgeBalmConfig.registerConfig(ForgeBalmConfig.java:211) | nexus-probe-waystones//net.blay09.mods.balm.api.config.BalmConfig.registerConfig(BalmConfig.java:77) | [FORGE] mod=waystones stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=net.blay09.mods.waystones.ForgeWaystones cause=java.lang.NoSuchMethodError: 'net.minecraftforge.fml.ModList net.minecraftforge.fml.ModList.get()' at java.lang.Thread.run(Thread.java:1583) | ; [FORGE] mod=waystones stage=CONSTRUCT verdict=LINKAGE_MEMBER_MISSING class=net.blay09.mods.waystones.ForgeWaystones cause=java.lang.NoSuchMethodError: 'net.minecraftforge.fml.ModList net.minecraftforge.fml.ModList.get()' at net.blay09.mods.balm.forge.config.ForgeBalmConfig.registerConfig(ForgeBalmConfig.java:211) (ctor=no-arg) [NSME-BRIDGE MODLIB_API METHOD net/minecraftforge/fml/ModList.get()Lnet/minecraftforge/fml/ModList;]",
       "quarantined": true
     },
     {
@@ -2489,8 +2533,9 @@
       ],
       "eventBusSubscriberClasses": [],
       "verdict": "FAILED_DIAGNOSED",
-      "diagnostic": "load failed: java.lang.reflect.InvocationTargetException: null | java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:74) | java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502) | java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486) | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:205) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:138) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:340) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking.isMessageSupportedByServer(Lzc;)Z @21: invokestatic;  Reason:;    Type 'aam' (current frame, stack[0]) is not assignable to 'net/neoforged/neoforge/common/extensions/ICommonPacketListener';  Current Frame:;    bci: @21;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking', 'zc', 'aam' };    stack: { 'aam', 'ajh' };  Bytecode:;    0000000: b800 f4b6 0242 4d2c c600 172c 2bb9 0245;    0000010: 0100 b602 48b8 024b 9900 0704 a700 0403;    0000020: ac                                     ;  Stackmap Table:;    append_frame(@31,Object[#590]); | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntimeFactory.create(NeoForgeBalmRuntimeFactory.java:9) | ",
+      "diagnostic": "load failed at CONSTRUCT [LINKAGE_VERIFY]: java.lang.IllegalStateException: all 1 injectable constructor(s) threw; first failure: java.lang.VerifyError: Bad type on operand stack | nexus-kernel//nexus.forge.ForgeKernel.constructMod(ForgeKernel.java:350) | nexus-kernel//nexus.forge.ForgeKernel.loadMod(ForgeKernel.java:202) | nexus-kernel//nexus.core.NexusKernel.runProbes(NexusKernel.java:440) | nexus-kernel//nexus.core.NexusKernel.lambda$boot$2(NexusKernel.java:299) | java.base/java.lang.Thread.run(Thread.java:1583) <- java.lang.VerifyError: Bad type on operand stack;Exception Details:;  Location:;    net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking.isMessageSupportedByServer(Lzc;)Z @21: invokestatic;  Reason:;    Type 'aam' (current frame, stack[0]) is not assignable to 'net/neoforged/neoforge/common/extensions/ICommonPacketListener';  Current Frame:;    bci: @21;    flags: { };    locals: { 'net/blay09/mods/balm/neoforge/network/NeoForgeBalmNetworking', 'zc', 'aam' };    stack: { 'aam', 'ajh' };  Bytecode:;    0000000: b800 f4b6 0242 4d2c c600 172c 2bb9 0245;    0000010: 0100 b602 48b8 024b 9900 0704 a700 0403;    0000020: ac                                     ;  Stackmap Table:;    append_frame(@31,Object[#590]); | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) | nexus-probe-waystones//net.blay09.mods.balm.neoforge.NeoForgeBalmRuntimeFactory.create(NeoForgeBalmRuntimeFactory.java:9) | [FORGE] mod=waystones stage=CONSTRUCT verdict=LINKAGE_VERIFY class=net.blay09.mods.waystones.NeoForgeWaystones cause=java.lang.VerifyError: Bad type on operand stack at java.lang.Thread.run(Thread.java:1583) | ; ctor=no-arg absent -> context-injected forms; [FORGE] mod=waystones stage=CONSTRUCT verdict=LINKAGE_VERIFY class=net.blay09.mods.waystones.NeoForgeWaystones cause=java.lang.VerifyError: Bad type on operand stack at net.blay09.mods.balm.neoforge.NeoForgeBalmRuntime.<init>(NeoForgeBalmRuntime.java:107) (ctor#1(IEventBus))",
       "quarantined": true
     }
-  ]
+  ],
+  "unprobedArtifacts": []
 }

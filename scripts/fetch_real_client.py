@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--version", default="1.21.1")
     ap.add_argument("--assets-limit", type=int, default=0,
                     help="仅下载前 N 个资源对象（0=全量）")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="资源对象并发下载线程数（默认 1=串行；幂等可重复运行续传）")
     args = ap.parse_args()
     ver = args.version
 
@@ -82,6 +84,16 @@ def main():
     natives_dir = os.path.join(base, "natives")
     os.makedirs(natives_dir, exist_ok=True)
     lib_count = 0
+
+    def extract_natives(dest, marker):
+        """LWJGL natives 解压（MC 启动器行为：解压到 natives 目录）"""
+        if "lwjgl" in marker and "natives-linux" in marker:
+            import zipfile
+            with zipfile.ZipFile(dest) as z:
+                z.extractall(natives_dir)
+                return True
+        return False
+
     for lib in vj.get("libraries", []):
         rules = lib.get("rules")
         if rules and not rule_allow(rules):
@@ -94,16 +106,15 @@ def main():
             fetch(art["url"], dest, art["sha1"])
             cp_entries.append(dest)
             lib_count += 1
+            # 1.19.4+ 宿主：natives 以独立 artifact `*:natives-linux` 发布（无 classifiers）
+            extract_natives(dest, art.get("path", "") + " " + lib.get("name", ""))
         if nat:
             dest = os.path.join(base, "libraries", nat["path"])
             fetch(nat["url"], dest, nat["sha1"])
             cp_entries.append(dest)
             lib_count += 1
-            # LWJGL natives 解压（MC 启动器行为：解压到 natives 目录）
-            if "lwjgl" in nat["path"]:
-                import zipfile
-                with zipfile.ZipFile(dest) as z:
-                    z.extractall(natives_dir)
+            # 1.16/1.18 宿主：natives 走 classifiers.natives-linux
+            extract_natives(dest, nat.get("path", ""))
     log("libraries ready: %d entries" % lib_count)
 
     # 3) assets
@@ -113,14 +124,23 @@ def main():
     index = json.load(open(idx_path))
     objects = index.get("objects", {})
     total = len(objects)
-    n = 0
-    for name, meta in sorted(objects.items()):
-        if args.assets_limit and n >= args.assets_limit:
-            break
-        h = meta["hash"]
+    names = sorted(objects)
+    if args.assets_limit:
+        names = names[:args.assets_limit]
+    n = len(names)
+
+    def get_obj(name):
+        h = objects[name]["hash"]
         dest = os.path.join(OUT, "assets", "objects", h[:2], h)
         fetch("https://resources.download.minecraft.net/%s/%s" % (h[:2], h), dest, h)
-        n += 1
+
+    if args.jobs > 1 and n > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=args.jobs) as ex:
+            list(ex.map(get_obj, names))
+    else:
+        for name in names:
+            get_obj(name)
     log("assets objects: %d/%d present (index=%s)" % (n, total, idx["id"]))
 
     # 4) classpath 清单（client jar + libraries）

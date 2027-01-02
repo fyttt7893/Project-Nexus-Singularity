@@ -1,8 +1,12 @@
 {
-  "env": "client",
-  "envEvidence": "forced by -Dnexus.side\u003dclient",
-  "forcedSide": "client",
   "mod": "qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar",
+  "crashed": false,
+  "timeout": false,
+  "timeoutMs": 0,
+  "exitAttempted": false,
+  "env": "client",
+  "envEvidence": "forced by -Dnexus.side\u003dclient || L1[-Dnexus.side\u003dclient] | L2[sun.java.command client-markers\u003dnone cmd\u003dnexus.load.ClientHarness /home/z/my-project/nexus-main/data/components/qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.ja...] | L3[net.minecraft.client.main.Main resolvable via kernel-loader]",
+  "forcedSide": "client",
   "ecosystem": "quilt",
   "modId": "quilted_fabric_api",
   "entrypointsMain": [],
@@ -10,6 +14,7 @@
   "entrypointsServer": [],
   "dropInSandbox": false,
   "verdict": "RECOGNIZED_ISOLATED",
-  "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar)",
-  "sideSelectionNote": "client entrypoints invoked on CLIENT env; server entrypoints skipped (see EntrypointInvoker SIDE log lines)"
+  "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side\u003dclient selected\u003d[] skipped\u003d[]]",
+  "sideSelectionNote": "client entrypoints invoked on CLIENT env; server entrypoints skipped (see EntrypointInvoker SIDE log lines)",
+  "reportState": "complete"
 }

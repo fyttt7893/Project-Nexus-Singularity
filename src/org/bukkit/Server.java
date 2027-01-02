@@ -192,8 +192,11 @@ public interface Server {
     default org.bukkit.BanList getBanList(final org.bukkit.BanList.Type type) {
         nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getBanList",
                 "getBanList(org.bukkit.BanList$Type)");
-        // 有状态承载：每类型独立记录表（内存，不写 banned-*.json）
-        final java.util.Map<String, org.bukkit.BanEntry> entries = new java.util.LinkedHashMap<>();
+        // 有状态承载：每类型独立记录表（内存，不写 banned-*.json）。R4-SA41：记录表迁入 Server 状态舱
+        // （按类型持久于本 Server 实例——getBanList 多次调用同一类型共享记录，addBan → isBanned /
+        // getIPBans 跨调用往返成立，与真实 CraftServer 单例 BanList 语义一致）。
+        final java.util.Map<String, org.bukkit.BanEntry> entries =
+                __NexusServerState.of(this).banEntries(type);
         return new org.bukkit.BanList() {
             @Override
             public org.bukkit.BanEntry addBan(String target, String reason, java.util.Date expires,
@@ -316,5 +319,300 @@ public interface Server {
                 "getOperators()");
         // 查找语义：隔离桩无 op 状态注册表，空集（LuckPerms 按集合遍历处理）
         return new java.util.HashSet<>();
+    }
+
+    // ==================== R4-SA41：GriefPrevention 服务端 NSME 根修 + 1.20.1 Server 常用面审计补齐 ====================
+    // 证据：ASM 扫描 data/component_pool 内 GriefPrevention / Dynmap / EssentialsX / CoreProtect / LuckPerms
+    // 五 jar 全部类的 org/bukkit/Server Methodref 面 → 本接口缺 16 个成员（含 getDefaultGameMode 根因）：
+    //   [BUKKIT] stage=ON_ENABLE plugin=GriefPrevention :: NoSuchMethodError:
+    //   'org.bukkit.GameMode org.bukkit.Server.getDefaultGameMode()'
+
+    /** R4-SA41：Server 级可写状态舱——{@link #setDefaultGameMode} / {@link #getDefaultGameMode}
+     * 对称读写的同一源（每 Server 实例独立，弱引用登记，与 World.__NexusIds 同构）。 */
+    final class __NexusServerState {
+        private static final java.util.Map<Server, __NexusServerState> STATES =
+                java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+
+        /** null = 插件尚未 set（读取时先问宿主真值，再回退 SURVIVAL）。 */
+        GameMode defaultGameMode;
+
+        /** 按封禁类型分表的记录表（getBanList 每次调用取同一张表：addBan → isBanned/getIPBans 跨调用往返）。 */
+        private final java.util.Map<org.bukkit.BanList.Type, java.util.Map<String, org.bukkit.BanEntry>> bans =
+                new java.util.EnumMap<>(org.bukkit.BanList.Type.class);
+
+        java.util.Map<String, org.bukkit.BanEntry> banEntries(org.bukkit.BanList.Type type) {
+            return bans.computeIfAbsent(type, t -> new java.util.LinkedHashMap<>());
+        }
+
+        static __NexusServerState of(Server server) {
+            return STATES.computeIfAbsent(server, s -> new __NexusServerState());
+        }
+    }
+
+    /** R4-SA41：宿主 MinecraftServer 实例（经 TranslationEngine 桥；纯 JVM/未就绪返 null）。 */
+    private static Object __nexusHostServer() {
+        try {
+            nexus.translate.TranslationEngine engine = nexus.translate.TranslationEngine.get();
+            return engine == null ? null : engine.bridge().dedicatedServer();
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** R4-SA41：宿主无参方法解析+调用（mojmap owner/name 经桥翻译；无映射/无宿主/失败返 null）。 */
+    private static Object __nexusHostCall(Object target, String mojmapOwner, String name) {
+        if (target == null) {
+            return null;
+        }
+        try {
+            java.lang.reflect.Method m = nexus.translate.TranslationEngine.get().bridge()
+                    .mcMethod(mojmapOwner, name, "");
+            return m == null ? null : m.invoke(target);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    /** R4-SA41：宿主数值读取（Number 以外的结果视为未命中，由调用方给定 server.properties 默认值）。 */
+    private static int __nexusHostInt(Object value, int fallback) {
+        return value instanceof Number ? ((Number) value).intValue() : fallback;
+    }
+
+    /** R4-SA41：宿主字符串读取（null 以外均真实，含空串——server-ip 默认即空串）。 */
+    private static String __nexusHostString(Object value, String fallback) {
+        return value == null ? fallback : String.valueOf(value);
+    }
+
+    /**
+     * 服务器默认游戏模式（真实 Bukkit 1.20.1 面；GriefPrevention onEnable 真实调用——Round 4 服务端
+     * NSME 根因）。
+     * 沙箱语义：三源仲裁，永不 null——①插件经 {@link #setDefaultGameMode} 写入的状态舱值（对称读写
+     * 同一源）→ ②宿主 {@code MinecraftServer.getDefaultGameType()}（server.properties {@code gamemode}
+     * 的运行时真值，GameType 枚举名与 GameMode 同名直映）→ ③{@link GameMode#SURVIVAL}（Bukkit 契约默认）。
+     */
+    default GameMode getDefaultGameMode() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getDefaultGameMode", "getDefaultGameMode()");
+        GameMode set = __NexusServerState.of(this).defaultGameMode;
+        if (set != null) {
+            return set;
+        }
+        Object host = __nexusHostCall(__nexusHostServer(), "net.minecraft.server.MinecraftServer",
+                "getDefaultGameType");
+        if (host instanceof Enum) {
+            try {
+                return GameMode.valueOf(((Enum<?>) host).name());
+            } catch (IllegalArgumentException ignored) {
+                // NOT_SET 等非玩家模式常量：回退契约默认值
+            }
+        }
+        return GameMode.SURVIVAL;
+    }
+
+    /** R4-SA41：真实 Bukkit 面——与 {@link #getDefaultGameMode} 对称的状态舱写入（null 入参按
+     *  真实契约拒绝：IllegalArgumentException）。 */
+    default void setDefaultGameMode(GameMode mode) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.setDefaultGameMode", "setDefaultGameMode(GameMode)");
+        if (mode == null) {
+            throw new IllegalArgumentException("GameMode cannot be null");
+        }
+        __NexusServerState.of(this).defaultGameMode = mode;
+    }
+
+    /** R4-SA41：真实 Bukkit 面——IP 封禁集合（Dynmap）。有状态：从 {@link #getBanList} 的 IP 列表
+     *  投影目标串（addBan → getIPBans 往返成立，与 NAME 列表同源）。 */
+    default java.util.Set<String> getIPBans() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getIPBans", "getIPBans()");
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (Object entry : getBanList(org.bukkit.BanList.Type.IP).getBanEntries()) {
+            if (entry instanceof org.bukkit.BanEntry) {
+                out.add(((org.bukkit.BanEntry) entry).getTarget());
+            }
+        }
+        return out;
+    }
+
+    /** R4-SA41：真实 Bukkit 面——监听端口（CoreProtect）。宿主 {@code DedicatedServer.getPort()}
+     * 真值，未命中回退 server.properties 默认 25565。 */
+    default int getPort() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getPort", "getPort()");
+        Object server = __nexusHostServer();
+        Object value = __nexusHostCall(server, "net.minecraft.server.dedicated.DedicatedServer", "getPort");
+        if (value == null) {
+            value = __nexusHostCall(server, "net.minecraft.server.MinecraftServer", "getPort");
+        }
+        return __nexusHostInt(value, 25565);
+    }
+
+    /** R4-SA41：真实 Bukkit 面——MOTD（Dynmap）。宿主 {@code DedicatedServer.getMotd()} 真值，
+     *  未命中回退 server.properties 默认 "A Minecraft Server"。 */
+    default String getMotd() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getMotd", "getMotd()");
+        Object server = __nexusHostServer();
+        Object value = __nexusHostCall(server, "net.minecraft.server.dedicated.DedicatedServer", "getMotd");
+        if (value == null) {
+            value = __nexusHostCall(server, "net.minecraft.server.MinecraftServer", "getMotd");
+        }
+        return __nexusHostString(value, "A Minecraft Server");
+    }
+
+    /** R4-SA41：真实 Bukkit 面——绑定地址（Dynmap）。宿主 {@code DedicatedServer.getServerIp()}
+     *  真值；server.properties {@code server-ip} 默认为空串（空串即"绑定全部接口"的真实状态，原样返回）。 */
+    default String getIp() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getIp", "getIp()");
+        return __nexusHostString(__nexusHostCall(__nexusHostServer(),
+                "net.minecraft.server.dedicated.DedicatedServer", "getServerIp"), "");
+    }
+
+    /** R4-SA41：真实 Bukkit 面——最大在线数（Dynmap/EssentialsX）。宿主 {@code getMaxPlayers()}
+     *  真值（MinecraftServer 声明，PlayerList 委托），未命中回退 server.properties 默认 20。 */
+    default int getMaxPlayers() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getMaxPlayers", "getMaxPlayers()");
+        return __nexusHostInt(__nexusHostCall(__nexusHostServer(),
+                "net.minecraft.server.MinecraftServer", "getMaxPlayers"), 20);
+    }
+
+    /** R4-SA41：真实 Bukkit 面——服务器显示名（Dynmap）。spigot.yml {@code settings.server-name}
+     *  默认值（无 Spigot 配置面，契约默认常量）。 */
+    default String getServerName() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getServerName", "getServerName()");
+        return "Unknown Server";
+    }
+
+    /** R4-SA41：真实 Bukkit 面——离线玩家全集（GriefPrevention）。与 {@link #getOfflinePlayer}
+     *  查找语义一致：隔离桩无玩家档案注册表 → 空数组（非 null，遍历/长度读取安全）。 */
+    default org.bukkit.OfflinePlayer[] getOfflinePlayers() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getOfflinePlayers", "getOfflinePlayers()");
+        return new org.bukkit.OfflinePlayer[0];
+    }
+
+    /** R4-SA41：真实 Bukkit 面——按成品取配方（EssentialsX）。与 {@link #recipeIterator} 同源：
+     *  隔离桩无配方注册表 → 空列表（非 null）。 */
+    default java.util.List<org.bukkit.inventory.Recipe> getRecipesFor(org.bukkit.inventory.ItemStack result) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getRecipesFor", "getRecipesFor(ItemStack)");
+        return new java.util.ArrayList<>(0);
+    }
+
+    /** R4-SA41：真实 Bukkit 面——前缀匹配在线玩家（CoreProtect/EssentialsX）。真实语义：在线玩家中
+     *  名字以给定前缀开头（忽略大小写）者；无注册表面即空列表（可变列表，调用方可排序）。 */
+    default java.util.List<Player> matchPlayer(String name) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.matchPlayer", "matchPlayer(String)");
+        java.util.List<Player> out = new java.util.ArrayList<>();
+        if (name == null) {
+            return out;
+        }
+        String prefix = name.toLowerCase(java.util.Locale.ROOT);
+        for (Player p : getOnlinePlayers()) {
+            String pn = p == null ? null : p.getName();
+            if (pn != null && pn.toLowerCase(java.util.Locale.ROOT).startsWith(prefix)) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    /** R4-SA41：真实 Bukkit 面——是否正在停服（CoreProtect 消费者退出判定）。隔离桩无停服状态机：
+     *  未停服（false；插件按"继续工作"处理，与在线宿主状态一致）。 */
+    default boolean isStopping() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.isStopping", "isStopping()");
+        return false;
+    }
+
+    /** R4-SA41：真实 Bukkit 面——平均刻耗时 ms（CoreProtect TickTimeMonitor 自适应批预算；其自身
+     *  对 LinkageError 回退 -1）。宿主 {@code MinecraftServer.getTickTimesNanos()}（1.20.5+，纳秒）
+     *  → {@code getTickTimes()}（1.20.1，毫秒）真值均值；无宿主/无映射回退标称 50.0（20 TPS）。 */
+    default double getAverageTickTime() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getAverageTickTime", "getAverageTickTime()");
+        Object server = __nexusHostServer();
+        Object times = __nexusHostCall(server, "net.minecraft.server.MinecraftServer", "getTickTimesNanos");
+        if (times instanceof long[]) {
+            long[] nanos = (long[]) times;
+            if (nanos.length == 0) {
+                return 50.0D;
+            }
+            double sum = 0D;
+            for (long n : nanos) {
+                sum += n;
+            }
+            return sum / nanos.length / 1_000_000D;
+        }
+        times = __nexusHostCall(server, "net.minecraft.server.MinecraftServer", "getTickTimes");
+        if (times instanceof float[]) {
+            float[] ms = (float[]) times;
+            if (ms.length == 0) {
+                return 50.0D;
+            }
+            double sum = 0D;
+            for (float v : ms) {
+                sum += v;
+            }
+            return sum / ms.length;
+        }
+        return 50.0D;
+    }
+
+    /** R4-SA41：Paper/Folia 面（CoreProtect 消费者派发）。真实 AsyncScheduler 实例（树内类型；
+     *  runNow/runDelayed 任务面由该类承载）。 */
+    default io.papermc.paper.threadedregions.scheduler.AsyncScheduler getAsyncScheduler() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getAsyncScheduler", "getAsyncScheduler()");
+        return new io.papermc.paper.threadedregions.scheduler.AsyncScheduler();
+    }
+
+    /** R4-SA41：真实 Bukkit 面——UnsafeValues（EssentialsX 物品 NBT 修改入口）。树内接口全 default
+     *  成员：匿名承载（版本/数据面/legacy 换算均为该接口行为级实现）。 */
+    default org.bukkit.UnsafeValues getUnsafe() {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.getUnsafe", "getUnsafe()");
+        return new org.bukkit.UnsafeValues() {
+        };
+    }
+
+    /** R4-SA41：真实 Bukkit 面——按串创建 BlockData（CoreProtect 回滚）。真实语义：入参形如
+     *  {@code minecraft:stone[facing=north]} 或 {@code stone}，材质段经 {@link Material#matchMaterial}
+     *  解析；无法解析按真实契约抛 IllegalArgumentException（非 null 返回）。 */
+    default org.bukkit.block.data.BlockData createBlockData(String data) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.createBlockData", "createBlockData(String)");
+        if (data == null) {
+            throw new IllegalArgumentException("data cannot be null");
+        }
+        String base = data.trim();
+        int bracket = base.indexOf('[');
+        if (bracket >= 0) {
+            base = base.substring(0, bracket);
+        }
+        org.bukkit.Material material = org.bukkit.Material.matchMaterial(base);
+        if (material == null) {
+            throw new IllegalArgumentException("Could not parse data: " + data);
+        }
+        return new org.bukkit.block.data.BlockData(material);
+    }
+
+    /** R4-SA41：真实 Bukkit 面——自定义容量背包（EssentialsX）。真实语义：size 须为 9 的倍数且
+     *  9..54（否则 IllegalArgumentException，与 CraftServer 一致）；返回有状态背包——容量/持有者
+     *  为构造入参真实值，槽位内容经 Inventory 自身注册表（setItem → getItem 往返成立）。 */
+    default org.bukkit.inventory.Inventory createInventory(org.bukkit.inventory.InventoryHolder holder,
+                                                            int size, String title) {
+        nexus.runtime.BehaviorProbe.record("org.bukkit.Server.createInventory",
+                "createInventory(InventoryHolder,int,String)");
+        if (size % 9 != 0 || size < 9 || size > 54) {
+            throw new IllegalArgumentException(
+                    "Size for custom inventory must be a multiple of 9 between 9 and 54 slots (got " + size + ")");
+        }
+        final int slots = size;
+        return new org.bukkit.inventory.Inventory() {
+            @Override
+            public int getSize() {
+                // 构造入参容量（真实语义）
+                return slots;
+            }
+
+            @Override
+            public org.bukkit.inventory.InventoryHolder getHolder() {
+                return holder;
+            }
+
+            @Override
+            public org.bukkit.inventory.InventoryHolder getHolder(boolean useSnapshot) {
+                return holder;
+            }
+        };
     }
 }

@@ -8,7 +8,9 @@ import java.util.UUID;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-public class CraftHumanEntity implements org.bukkit.entity.HumanEntity {
+// SA-4.2 (Round 4) 1-line follow-up (file NOT owned by SA-4.2, flagged in REQUESTS #5): + extends CraftLivingEntity.
+//   Real Bukkit: CraftHumanEntity extends CraftLivingEntity implements HumanEntity (generator emitted no edge).
+public class CraftHumanEntity extends org.bukkit.craftbukkit.entity.CraftLivingEntity implements org.bukkit.entity.HumanEntity {
 
     public CraftHumanEntity(org.bukkit.craftbukkit.CraftServer p0, net.minecraft.world.entity.player.Player p1) {
         BehaviorProbe.record("org.bukkit.craftbukkit.entity.CraftHumanEntity.<init>", "<init>(org.bukkit.craftbukkit.CraftServer,net.minecraft.world.entity.player.Player)");

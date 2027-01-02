@@ -13,13 +13,26 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 
-/** Bukkit 插件基类（真实生命周期：onLoad -> onEnable -> onDisable）。 */
+/** Bukkit 插件基类（真实生命周期：onLoad -> onEnable -> onDisable）。
+ *
+ * <p>SA-4.7 签名审计（Bukkit 1.20.1 对齐）：
+ * <ul>
+ *   <li>{@code setDataFolder(File)}：真实 PluginBase 持有 dataFolder 字段并提供 final setter
+ *       （供 JavaPlugin 的 @Deprecated 四参构造器 / 装载器注入）；未注入时沿用
+ *       {@code plugins/<name>/} 回退路径（内核 BukkitKernel 现行行为不变）。</li>
+ *   <li>{@code getLogger()} 去 final：真实 Bukkit 中该方法由 JavaPlugin 覆写（持有
+ *       {@code Logger logger} 字段，EssentialsX 以 MethodHandle 直写字段），故基类版必须可被
+ *       覆写；行为体保持不变（Server 已绑定 → 服务器 logger，否则 "Minecraft"）。</li>
+ * </ul>
+ */
 public abstract class PluginBase implements Plugin {
 
     private boolean enabled;
     private boolean initialized;
     private FileConfiguration newConfig;
     private PluginDescriptionFile description;
+    /** SA-4.7：真实 PluginBase.dataFolder 字段（null = 走 plugins/<name>/ 回退）。 */
+    private File dataFolder;
 
     /** V9.5-R2：构造期注入通道——真实 Bukkit 由 PluginClassLoader 在 JavaPlugin 构造
      *  前注入 description；Slimefun 构造器内即调用 getDescription()。 */
@@ -58,7 +71,8 @@ public abstract class PluginBase implements Plugin {
         return description;
     }
 
-    public final java.util.logging.Logger getLogger() {
+    /** SA-4.7：去 final（真实 Bukkit 由 JavaPlugin 覆写并持有 logger 字段）；行为体不变。 */
+    public java.util.logging.Logger getLogger() {
         return org.bukkit.Bukkit.getServer() != null
                 ? org.bukkit.Bukkit.getServer().getLogger()
                 : java.util.logging.Logger.getLogger("Minecraft");
@@ -68,8 +82,15 @@ public abstract class PluginBase implements Plugin {
         return org.bukkit.Bukkit.getServer();
     }
 
+    /** SA-4.7：真实 PluginBase.setDataFolder(File)（final；装载器 / @Deprecated 构造器注入面）。 */
+    public final void setDataFolder(File dataFolder) {
+        if (dataFolder != null) {
+            this.dataFolder = dataFolder;
+        }
+    }
+
     public final File getDataFolder() {
-        return new File("plugins/" + getName() + "/");
+        return dataFolder != null ? dataFolder : new File("plugins/" + getName() + "/");
     }
 
     public FileConfiguration getConfig() {

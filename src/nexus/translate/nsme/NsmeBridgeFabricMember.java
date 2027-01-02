@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.zip.ZipEntry;
@@ -45,6 +46,15 @@ import nexus.translate.ProguardMappings;
  * plain/.gz/.jar 三形态，懒加载 + 双向缓存。R2-6 已接线（R1-5 REQUEST #4）：
  * TinyRemapperIntegration.remapForHost 进入时把已 staged 的宿主版 tiny 透传本类
  * tinyMappings(path)；内核侧 BridgeContext/反射重试消费点见 REQUESTS（SA-2.4 名下）。
+ *
+ * SA-4.6（Round 4，Dynmap obf 字段 NSFE 根修）：NSFE 原文 "Class dfy does not have member
+ * field 'net.minecraft.core.RegistryBlockID q'"（Dynmap-3.7-beta-8-spigot，1.21.1）。classify 归
+ * MOJMAP_MEMBER_ON_OBF_OWNER，但 name=q 已是宿主 obf（非 mojmap 名）→ 链 B 的 hostMemberOf /
+ * mapFieldName 对 "q" 必 miss → 桥 "none"；且 BridgeContext 无加载器无法反射。本类补
+ * {@link #findHostFieldDeep} 字段门面：① mojmap 名形态走链 B 取宿主 obf 名后精确定位；
+ * ② 纯 obf 形态（owner/name 已宿主化，仅 desc 残留 Spigot 类名 RegistryBlockID）转
+ * NsmeBridgeSrgMember.findHostFieldDeep 容差直查（同名唯一 + desc 判泄漏）。resolve() 的
+ * BridgePlan 语义不变（无 desc 字段，不能把 "q→q" 伪装成已解决——见 REQUESTS hostDesc）。
  */
 public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
 
@@ -414,6 +424,58 @@ public final class NsmeBridgeFabricMember implements NsmeBridgeRegistry.Bridge {
         } catch (Throwable t) {
             return null;
         }
+    }
+
+    // ========== SA-4.6：obf 字段直查门面（链 B 反射落地 + 纯 obf 形态直查） ==========
+
+    /**
+     * 宿主字段反射定位（mojmap-on-obf 成员亚族的字段面；不初始化类、全程吞异常、未命中返回 null）。
+     * <ol>
+     *  <li>mojmap 名形态（balm 实证面的字段版）：obf owner --[视图 mojmapOf / IRemapper.unmap]--&gt;
+     *      mojmap owner；成员名 --[hostMemberOf / mapFieldName]--&gt; 宿主 obf 名；按 obf 名精确/容差定位。</li>
+     *  <li>纯 obf 形态（Dynmap dfy.q 实证：名已是宿主 obf，步骤 1 对其 miss）：按原名走
+     *      {@link NsmeBridgeSrgMember#findHostFieldDeep}（精确 → 同名唯一 + desc 泄漏容差）。</li>
+     * </ol>
+     * 字段身份链（mojmap owner/名/desc）用 {@link NsmeBridgeSrgMember#findHostFieldObfDirect} 取。
+     */
+    public static Field findHostFieldDeep(ClassLoader hostLoader,
+            NsmeBridgeRegistry.ProguardMappingsHost host, String obfOwnerInternal,
+            String memberName, String desc) {
+        if (hostLoader == null || obfOwnerInternal == null || memberName == null || desc == null) {
+            return null;
+        }
+        java.util.List<String> owners = java.util.Collections.singletonList(obfOwnerInternal);
+        if (!isOtherNamespaceMember(memberName)) {
+            String hostName = hostMemberName(host, obfOwnerInternal, memberName, desc);
+            if (hostName != null && !hostName.equals(memberName)) {
+                Field mapped = NsmeBridgeSrgMember.findHostFieldDeep(hostLoader, owners, hostName, desc);
+                if (mapped != null) {
+                    return mapped;
+                }
+            }
+        }
+        return NsmeBridgeSrgMember.findHostFieldDeep(hostLoader, owners, memberName, desc);
+    }
+
+    /** 宿主 obf 字段名解析（链 B：视图 hostMemberOf → IRemapper 兜底；两源均 miss 返回 null）。 */
+    private static String hostMemberName(NsmeBridgeRegistry.ProguardMappingsHost host,
+            String obfOwnerInternal, String memberName, String desc) {
+        if (host != null) {
+            String mojmapOwner = host.mojmapOf(obfOwnerInternal);
+            if (mojmapOwner != null) {
+                String hit = host.hostMemberOf(mojmapOwner, memberName, "");
+                if (hit != null) {
+                    return hit;
+                }
+            }
+        }
+        return resolveMojmapMemberOnObfFallback(obfOwnerInternal, memberName, desc, true);
+    }
+
+    /** 其它命名空间成员名（SRG m_/f_/func_/field_、intermediary field_/method_）不属链 B。 */
+    private static boolean isOtherNamespaceMember(String name) {
+        return NsmeBridgeSrgMember.isSrgMemberName(name)
+                || name.startsWith("field_") || name.startsWith("method_");
     }
 
     // ================= 桥接口 =================

@@ -1,10 +1,15 @@
 {
-  "generatedAt": "2027-01-01T16:00:02.231Z",
+  "generatedAt": "2027-01-02T07:37:06.399Z",
   "nexusLoaderVersion": "2.0.0",
   "baseGameVersion": "1.21.1",
   "hostMode": "vanilla",
   "mixinPipeline": "ONLINE",
   "javaVersion": "21.0.13.1",
+  "dropInSandboxed": [
+    "fixture-dropin.jar"
+  ],
+  "complete": true,
+  "probePhase": "done",
   "sideDetection": "server-dedicated (launch-arg evidence in sun.java.command (nogui/--universe family): server.jar nogui); mixin=null; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
   "channels": {
     "listenerOnline": true,
@@ -57,9 +62,19 @@
     "pipelineDegraded": false,
     "transformFailureClasses": 0,
     "staleDisabledPruned": 15,
-    "staleTargetDecisions": 55,
-    "staleTargetDecisionsRemoved": 55,
+    "staleTargetDecisions": 54,
+    "staleTargetDecisionsRemoved": 54,
     "registrationSkipped": [],
+    "kernelShardWhitelist": [
+      "nexus-presence.mixins.json",
+      "nexus-server-obf.mixins.json",
+      "nexus-title-mojmap.mixins.json",
+      "nexus-title-obf.mixins.json",
+      "nexus.mixins.json"
+    ],
+    "kernelNameShadows": [],
+    "persistedDecisionsMalformed": 0,
+    "persistedDecisionsReadFailed": false,
     "reconciler": {
       "policy": "AUTO",
       "collisions": 0,
@@ -67,7 +82,7 @@
       "arbitrations": [],
       "sessionDisabled": [],
       "decisionRecords": [],
-      "fingerprintRemovals": 55
+      "fingerprintRemovals": 54
     },
     "conflictMatrix": []
   },
@@ -75,9 +90,6 @@
     "injectedKeys": [],
     "assetsPorted": []
   },
-  "dropInSandboxed": [
-    "fixture-dropin.jar"
-  ],
   "summary": {
     "total": 1,
     "hostDelegated": 0,
@@ -86,6 +98,7 @@
     "recognizedIsolated": 1,
     "timeout": 0,
     "unreadable": 0,
+    "unprobed": 0,
     "nsmeFamilyCounts": {}
   },
   "artifacts": [
@@ -106,8 +119,9 @@
       "modAnnotatedClasses": [],
       "eventBusSubscriberClasses": [],
       "verdict": "RECOGNIZED_ISOLATED",
-      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar)",
+      "diagnostic": "no entrypoint in metadata (recognized, isolated; no mixins declared — library/container jar) [ENTRYPOINT side=server-dedicated selected=[] skipped=[]]",
       "quarantined": true
     }
-  ]
+  ],
+  "unprobedArtifacts": []
 }

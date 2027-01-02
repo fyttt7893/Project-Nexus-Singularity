@@ -1,0 +1,186 @@
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[NexusLoader] bootstrap hooks search appended: 6 entries (nexus-hooks-boot592277729390160026.jar) — bundler-host capture channel armed
+[2027-01-02 08:22:30.440Z] [RESULT] [NexusLoader] BASE-VERSION: 1.21.1 (from L3)
+[2027-01-02 08:22:30.471Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L1 系统属性 nexus.baseGameVersion: 未命中（未设置）
+[2027-01-02 08:22:30.471Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L2 环境变量 NEXUS_BASE_GAME_VERSION: 未命中（未设置）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L3 启动命令行 sun.java.command: 命中 -> 1.21.1（net.minecraft.client.main.Main --username NexusProof --version 1.21.1 --gameDir /home/z/my-project/nexus-main/results...）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L4 classpath 文件名: 命中 client-1.21.1.jar(version.json id) -> 1.21.1（候选评分 5，共扫描 57 个条目）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L5 version 清单: 未命中（扫描 10 处无 version.json/version_manifest）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L6 MC 类特征: 命中 com.mojang.blaze3d.systems.RenderSystem 可解析（loader=AppClassLoader source=file:/home/z/my-project/nexus-main/real_client/1.21.1/client-1.21.1.jar）-> 1.16-family【家族级类特征估计，非精确版本号】
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L7 versions 目录: 未命中（cwd/上级无 versions 目录或子目录名非版本形态）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: L8 jar 文件名: 未命中（扫描 0 个 jar 无版本特征）
+[2027-01-02 08:22:30.472Z] [RESULT] [NexusLoader] BASE-VERSION-EVIDENCE: RESULT: 1.21.1 from L3
+[2027-01-02 08:22:30.474Z] [RESULT] [NexusLoader] SIDE-DETECTION-CONFIRMED: env=client evidence=forced by -Dnexus.side=client || L1[-Dnexus.side=client] | L2[sun.java.command client-markers=[--accessToken, --assetIndex, --assetsDir, --username, --userType] cmd=net.minecraft.client.main.Main --username NexusProof --version 1.21.1 --gameDir /home/z/my-project/nexus-main/results...] | L3[net.minecraft.client.main.Main resolvable via context-loader(jdk.internal.loader.ClassLoaders$AppClassLoader@76ed5528)]
+[2027-01-02 08:22:30.474Z] [RESULT] [NexusLoader] SIDE-DETECTION: env=client evidence=forced by -Dnexus.side=client || L1[-Dnexus.side=client] | L2[sun.java.command client-markers=[--accessToken, --assetIndex, --assetsDir, --username, --userType] cmd=net.minecraft.client.main.Main --username NexusProof --version 1.21.1 --gameDir /home/z/my-project/nexus-main/results...] | L3[net.minecraft.client.main.Main resolvable via context-loader(jdk.internal.loader.ClassLoaders$AppClassLoader@76ed5528)]
+[2027-01-02 08:22:30.484Z] [RESULT] [NexusLoader] F11-TRANSPILER targets=V52..V69+jvmMax(V65) transpiled=0 rejected=0 passthrough=0 cacheHits=0 nestBridges=0/0 highestIncoming=none
+[2027-01-02 08:22:30.489Z] [WARN] [NexusLoader] F12-GLFW-DEGRADE currentWindow: host carries no GLFW; window op runs with headless semantics (loop stays alive)
+[2027-01-02 08:22:30.493Z] [INFO] [NexusLoader] [F12] GL-PROBE no display/GL context (awtHeadless=false gl11=false glfw=false window=-1) -> degraded-available result (no GL calls issued, nothing blocks)
+[2027-01-02 08:22:30.496Z] [INFO] [NexusLoader] F12-GL-PROFILES GL11=absent GL13=absent GL20=absent; window=headless; constMismatch=0
+[2027-01-02 08:22:30.499Z] [INFO] [NexusLoader] [F12] GL-PROBE degradedAvailable=true headless=true context=false softwareRenderer=false vbo=skipped version=unknown renderer=unknown vendor=unknown
+[2027-01-02 08:22:30.499Z] [RESULT] [NexusLoader] F12-OPENGL-BRIDGE installed: shims Display/DisplayMode/PixelFormat/ContextAttribs/GL11/GL13/GL20/Keyboard/Mouse online; GL matrix GL11/GL13/GL20 dispatch online [GL11=absent GL13=absent GL20=absent]; backend=headless (dedicated-server-safe deterministic backend)
+[2027-01-02 08:22:30.499Z] [INFO] [NexusLoader] F12 note: dedicated host carries no LWJGL; render mods get the headless backend (game loop preserved, GL/window calls degrade with once-per-method log instead of crashing)
+[2027-01-02 08:22:30.526Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 08:22:30.526Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: srg-member
+[2027-01-02 08:22:30.527Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 08:22:30.527Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: fabric-member
+[2027-01-02 08:22:30.529Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: api-face
+[2027-01-02 08:22:30.529Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: configspec-configure
+[2027-01-02 08:22:30.530Z] [INFO] [NexusLoader] NsmeBridgeRegistry: bridge registered: forge-lazy-of
+[2027-01-02 08:22:30.535Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:main' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 08:22:30.535Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:registry-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 08:22:30.535Z] [INFO] [NexusLoader] NexusChannels: channel 'nexus:mod-sync' side=3 proto=1 registered by nexus-kernel
+[2027-01-02 08:22:30.541Z] [RESULT] [NexusLoader] NEXUS-CHANNELS listener ONLINE on 127.0.0.1:25999 (channels=3, real TCP)
+[2027-01-02 08:22:30.543Z] [INFO] [NexusLoader] NexusLoader 2.0.0 booting: home=/home/z/my-project/nexus-main/results/master_v8/real_gui_r15/game baseGameVersion=1.21.1 hostMode=vanilla java=OpenJDK 64-Bit Server VM 21.0.13.1
+[2027-01-02 08:22:30.579Z] [INFO] [NexusLoader] F3 GUI target registered: fof.aT_() for 1.21.1 (applied by MixinTitleScreen_* via TitleScreenConfigPlugin)
+[2027-01-02 08:22:30.579Z] [INFO] [NexusLoader] DedicatedServer target registered: apn for 1.21.1 (applied by MixinDedicatedServer_* via TitleScreenConfigPlugin)
+[2027-01-02 08:22:30.579Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-02 08:22:30.613Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-02 08:22:30.619Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-02 08:22:30.620Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-02 08:22:30.680Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-02 08:22:30.716Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[08:22:30] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/lib/sponge-mixin.jar Service=Nexus Env=CLIENT
+[2027-01-02 08:22:30.737Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 08:22:30.738Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 08:22:30.773Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-02 08:22:30.773Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[08:22:30] [mixin/DEBUG] Initialising Mixin Platform Manager
+[08:22:30] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[08:22:30] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[08:22:30] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[08:22:30] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[08:22:30] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)
+[08:22:30] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[08:22:30] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader.jar)]
+[2027-01-02 08:22:30.779Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-02 08:22:31.336Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 08:22:31.336Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 08:22:31.342Z] [INFO] [NexusLoader] [NEXUS] Runtime IRemapper active: 119771 mappings (8305 classes, 111466 members), host=1.21.1
+[NexusLoader] TitleScreen trampoline kernel loader armed (nexus-kernel)
+[2027-01-02 08:22:31.442Z] [INFO] [NexusLoader] title shard registered: nexus-title-mojmap.mixins.json (V9.7 IRemapper path: targets remapped net.minecraft.client.gui.screens.TitleScreen -> fof, init -> 1.21.1; obf shard NOT registered — single-injection invariant)
+[2027-01-02 08:22:31.473Z] [INFO] [NexusLoader] presence mixins SKIPPED (obfuscated host=1.21.1 — versioned capture shard (nexus-server-obf) active)
+[2027-01-02 08:22:31.480Z] [INFO] [NexusLoader] presence config NOT registered (no side-appropriate mojmap presence target visible, host=version=1.21.1, side=CLIENT, obfTitle=fof, obfDedicated=apn, mojmapTitle=false — obf-host capture stays with nexus-server-obf shard + SideDetector channels)
+[2027-01-02 08:22:31.481Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 08:22:31.481Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 08:22:31.481Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-02 08:22:31.481Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-title-mojmap.mixins.json, nexus.mixins.json])
+[2027-01-02 08:22:31.482Z] [INFO] [NexusLoader] Instrumentation bridge installed (whitelist: [net.minecraft.client.Minecraft, net.minecraft.server.dedicated.DedicatedServer, fof, nexus.core.Sentinel, net.minecraft.client.gui.screens.TitleScreen, apn])
+[08:22:31] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[08:22:31] [mixin/DEBUG] Selecting config nexus.mixins.json
+[08:22:31] [mixin/DEBUG] Selecting config nexus-title-mojmap.mixins.json
+[2027-01-02 08:22:31.523Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.client; host-visibility-gated F3 GUI mixins)
+[2027-01-02 08:22:31.527Z] [INFO] [NexusLoader] TitleScreenConfigPlugin: versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)
+[08:22:31] [mixin/DEBUG] Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper chain
+[08:22:31] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[2027-01-02 08:22:31.574Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 08:22:31.575Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[08:22:31] [mixin/DEBUG] Preparing nexus-title-mojmap.mixins.json (1)
+[2027-01-02 08:22:31.578Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 08:22:31.578Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 08:22:31.581Z] [INFO] [NexusLoader] F3 GUI mixin gate: nexus.mixin.client.MixinTitleScreen target=net.minecraft.client.gui.screens.TitleScreen -> APPLY (V9.7 IRemapper remap path: net.minecraft.client.gui.screens.TitleScreen -> fof)
+[2027-01-02 08:22:31.608Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[08:22:31] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[08:22:31] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[08:22:31] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[08:22:31] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[08:22:31] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[08:22:31] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[2027-01-02 08:22:31.627Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[08:22:31] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[08:22:31] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[08:22:31] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-02 08:22:31.690Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 08:22:31.692Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 527B -> 1216B (changed=true)
+[2027-01-02 08:22:31.693Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[08:22:31] [mixin/DEBUG] Mixing SentinelMixin from nexus.mixins.json into nexus.core.Sentinel
+[08:22:31] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[08:22:31] [mixin/DEBUG] nexus.mixins.json:SentinelMixin from mod (unknown)->@Inject::nexus$onBeat(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[2027-01-02 08:22:31.695Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to nexus.core.Sentinel
+[2027-01-02 08:22:31.695Z] [INFO] [NexusLoader] Mixin transform nexus.core.Sentinel: 1216B -> 1221B (changed=true)
+[2027-01-02 08:22:31.696Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 08:22:31.696Z] [INFO] [NexusLoader] SENTINEL-MIXIN-LIVE: runtime Mixin injection verified (MixinPipeline OK)
+[2027-01-02 08:22:31.696Z] [INFO] [NexusLoader] SENTINEL-BEAT: sentinel beat executed (plain path)
+[2027-01-02 08:22:31.696Z] [RESULT] [NexusLoader] MIXIN-PIPELINE ONLINE (runtime injection verified end-to-end)
+[2027-01-02 08:22:31.697Z] [WARN] [NexusLoader] TranslationEngine unavailable (mappings missing for 1.21.1): cross-version rewrite DISABLED, calls fail with REAL errors
+[2027-01-02 08:22:31.704Z] [INFO] [NexusLoader] BehaviorProbe: org.bukkit.Bukkit.setServer :: (Lorg/bukkit/Server;)V :: bound=true
+[2027-01-02 08:22:31.704Z] [INFO] [NexusLoader] BukkitKernel ONLINE: org.bukkit.* runtime provided (plugins load natively on vanilla host via stable API layer)
+[2027-01-02 08:22:31.708Z] [RESULT] [NexusLoader] MIXIN-RECONCILE(auto, default=auto (property unset)): 0 target+method collisions
+[2027-01-02 08:22:31.728Z] [RESULT] [NexusLoader] nexus-report.json written to /home/z/my-project/nexus-main/results/master_v8/real_gui_r15/game/nexus-report.json (0/0 judged, 2 writes, 0 failed)
+[2027-01-02 08:22:31.738Z] [RESULT] [NexusLoader] NEXUS-ROUND-SUMMARY: total=0 host=0 loaded=0 probed=0 recognized=0 timeout=0 unreadable=0
+[08:22:33] [Datafixer Bootstrap/INFO]: 226 Datafixer optimizations took 451 milliseconds
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.939Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[08:22:37] [Render thread/INFO]: [STDERR]: [08:22:37] [mixin/DEBUG] Mixing MixinTitleScreen from nexus-title-mojmap.mixins.json into fof
+[08:22:37] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.943Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.944Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.client.MixinTitleScreen -> fof
+[08:22:37] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[08:22:37] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[08:22:37] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.946Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.947Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.client.MixinTitleScreen -> fof
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.978Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to fof
+[08:22:37] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:37.978Z] [INFO] [NexusLoader] Mixin transform fof: 12492B -> 13070B (changed=true)
+[08:22:38] [Render thread/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[08:22:38] [Render thread/INFO]: Setting user: NexusProof
+[08:22:38] [Render thread/INFO]: Backend library: LWJGL version 3.3.3+5
+[08:22:39] [Render thread/INFO]: Reloading ResourceManager: vanilla
+[08:22:39] [Worker-Main-1/INFO]: Found unifont_all_no_pua-15.1.05.hex, loading
+[08:22:40] [Worker-Main-1/INFO]: Found unifont_jp_patch-15.1.05.hex, loading
+[08:22:43] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[08:22:43] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5205:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5728:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) Unknown PCM default
+[08:22:43] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at ezf.a(SourceFile:302) ~[client-1.21.1.jar:?]
+	at ezf.a(SourceFile:154) ~[client-1.21.1.jar:?]
+	at gvc.j(SourceFile:116) ~[client-1.21.1.jar:?]
+	at gvc.a(SourceFile:106) ~[client-1.21.1.jar:?]
+	at gvf.a(SourceFile:128) ~[client-1.21.1.jar:?]
+	at gvf.a(SourceFile:42) ~[client-1.21.1.jar:?]
+	at auj.a(SourceFile:13) ~[client-1.21.1.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at auk.a(SourceFile:69) ~[client-1.21.1.jar:?]
+	at bph.d(SourceFile:162) [client-1.21.1.jar:?]
+	at bpl.d(SourceFile:23) [client-1.21.1.jar:?]
+	at bph.B(SourceFile:136) [client-1.21.1.jar:?]
+	at bph.bB(SourceFile:121) [client-1.21.1.jar:?]
+	at fgo.c(SourceFile:1240) [client-1.21.1.jar:?]
+	at fgo.f(SourceFile:882) [client-1.21.1.jar:?]
+	at net.minecraft.client.main.Main.main(SourceFile:256) [client-1.21.1.jar:?]
+[08:22:43] [Render thread/INFO]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[08:22:43] [Render thread/INFO]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[08:22:43] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[08:22:44] [Render thread/INFO]: [STDOUT]: [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 8
+[08:22:44] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:44.022Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.
+[08:22:44] [Render thread/INFO]: [STDOUT]: [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 9
+[08:22:44] [Render thread/INFO]: [STDOUT]: [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 8
+[08:22:44] [Render thread/INFO]: [STDOUT]: [2027-01-02 08:22:44.026Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.
+[08:22:44] [Render thread/INFO]: [STDOUT]: [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 9

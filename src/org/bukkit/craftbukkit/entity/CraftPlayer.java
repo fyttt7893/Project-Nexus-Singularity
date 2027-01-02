@@ -8,7 +8,10 @@ import java.util.UUID;
 import org.bukkit.command.CommandSender;
 import org.bukkit.plugin.Plugin;
 
-public class CraftPlayer implements org.bukkit.entity.Player {
+// SA-4.2 (Round 4) 1-line follow-up (file NOT owned by SA-4.2, flagged in REQUESTS #5): + extends CraftHumanEntity.
+//   Real Bukkit: CraftPlayer extends CraftHumanEntity implements Player (generator emitted no edge; CraftEntity had the
+//   edge inverted instead). Members untouched.
+public class CraftPlayer extends org.bukkit.craftbukkit.entity.CraftHumanEntity implements org.bukkit.entity.Player {
     private boolean __nexus_affectsSpawning;
     private int __nexus_simulationDistance;
 

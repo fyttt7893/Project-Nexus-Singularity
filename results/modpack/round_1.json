@@ -1,0 +1,10 @@
+{
+  "round": 1,
+  "verdict": "PASS",
+  "functional": 1,
+  "failed": 0,
+  "elapsed_s": 0,
+  "mode": "dry-run",
+  "slots": ["SLOT-0001"],
+  "stamp_dir": "/tmp/nexus_modpack/20270102_074246"
+}

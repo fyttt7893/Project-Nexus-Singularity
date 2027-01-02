@@ -496,6 +496,14 @@ OBF_LIT = re.compile(r'"([A-Za-z0-9][A-Za-z0-9_$]{0,19})"')
 # 正控：真实自测文件的证据种类 = {MC}（R9-16 复核形态）。
 EVID_INSTR, EVID_MC, EVID_OBF, EVID_OBF_DESC = 'INSTR', 'MC', 'OBF', 'OBF_DESC'
 FAIL_REVIEWED = {
+    # V9.7 R4：NsmeBridgeConsumption——R3-15 已复核 E2 改写器（generateShadow 输入 =
+    # 内核 jar 自身桩字节 readStub，输出经 bay.defineGenerated 仅注入舱内）；新增 MC
+    # 点名字面为 Class.forName 桩域反射目标（DataComponentType$Builder），非字节改写目标
+    'src/nexus/translate/nsme/NsmeBridgeConsumption.java': (
+        'R3-15+R4', 'W1-OK 改写面复核',
+        'E2 改写器：ClassReader 仅读内核桩字节/舱内 mod 字节，ClassWriter 产物经 '
+        'bay.defineGenerated 注入舱内；MC 点名字面为 stubDomainLoader 反射目标',
+        (EVID_MC,)),
     'src/nexus/selftest/ResourceLocationBridgeSelfTest.java': (
         'R9-16', 'W1-OK 改写面复核',
         '自测合成面：ClassReader 仅 trace() 只读断言；ClassWriter 仅生成 synth/* '

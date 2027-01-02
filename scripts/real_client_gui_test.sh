@@ -59,7 +59,11 @@ ASSETS_DIR="$(getprop assetsDir)"
 JAVA_MAJOR="$(getprop javaVersion)"
 [ -n "$ASSET_INDEX" ] && [ -n "$MAIN_CLASS" ] && [ -n "$NATIVES" ] || fail "launch.properties incomplete"
 
-echo "== [1/5] real client assets: version=$VERSION assetIndex=$ASSET_INDEX natives=$NATIVES"
+# V9.7 R3：期望 obf TitleScreen 名按版本解析（1.21.1=fof / 1.20.4=fdg / ...）——
+# dual_end 默认 CLIENT_HOST=1.20.4，硬编码 fof 会误判（fdg 注入成功却 FAIL 实证）。
+EXPECTED_OBF="$(sed -n "s/^$VERSION\.target=//p" resources/nexus/obf/titlescreen.properties 2>/dev/null | head -1)"
+[ -n "$EXPECTED_OBF" ] || EXPECTED_OBF="fof"
+echo "== [1/5] real client assets: version=$VERSION assetIndex=$ASSET_INDEX natives=$NATIVES expectedObfTitle=$EXPECTED_OBF"
 
 # ---------------- [2] 虚拟显示（Xvfb + 帧缓冲目录，截图零外部工具） ----------------
 FB_DIR="$WORK/fb"
@@ -151,8 +155,10 @@ fi
 CRASH_DIR="$GAME_DIR/crash-reports"
 CRASH_REPORTS=0
 [ -d "$CRASH_DIR" ] && [ -n "$(ls -A "$CRASH_DIR" 2>/dev/null)" ] && CRASH_REPORTS=1
-FATALS="$(grep -c -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null || true)"
-MIXIN_APPLIED="$(grep -c "Mixin applied to fof" "$OUT" 2>/dev/null || true)"
+# per-mod 诊断行（[NexusLoader] ... NEXUS-MOD / classload failed: [VERIFY]）属模组
+# 判定计数面，非宿主崩溃——过滤后只对宿主级 VerifyError/APPLICATION_ERROR 零容忍
+FATALS="$(grep -E "VerifyError|APPLICATION_ERROR" "$OUT" 2>/dev/null | grep -cvE "CLIENT-HARNESS diagnostic=|NEXUS-MOD|classload failed: \[VERIFY\]" || true)"
+MIXIN_APPLIED="$(grep -c "Mixin applied to $EXPECTED_OBF" "$OUT" 2>/dev/null || true)"
 TARGET_MISSING="$(grep -c "was not found" "$OUT" 2>/dev/null || true)"
 
 kill "$CLIENT_PID" 2>/dev/null

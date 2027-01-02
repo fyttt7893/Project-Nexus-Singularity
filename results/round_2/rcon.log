@@ -1,0 +1,18 @@
+>>> list
+There are 0 of a max of 5 players online: 
+------------------------------------------------------------
+>>> nexus-verify
+[NexusVerify] host=java=21.0.13.1 (NexusTranslationEngine active)[NexusVerify] stone: getMaterial() -> STONE expected STONE [ OK][NexusVerify] dirt: getMaterial() -> DIRT expected DIRT [ OK][NexusVerify] sand: getMaterial() -> SAND expected SAND [ OK][NexusVerify] glass: getMaterial() -> GLASS expected GLASS [ OK][NexusVerify] white_wool: getMaterial() -> WOOL expected WOOL [ OK][NexusVerify] oak_leaves: getMaterial() -> LEAVES expected LEAVES [ OK][NexusVerify] oak_log: getMaterial() -> WOOD expected WOOD [ OK][NexusVerify] oak_planks: getMaterial() -> WOOD expected WOOD [ OK][NexusVerify] water: getMaterial() -> WATER expected WATER [ OK][NexusVerify] lava: getMaterial() -> LAVA expected LAVA [ OK][NexusVerify] ice: getMaterial() -> ICE expected ICE [ OK][NexusVerify] RESULT: 11 pass / 0 fail
+------------------------------------------------------------
+>>> nexus diag
+Incorrect argument for commandnexus diag<--[HERE]
+------------------------------------------------------------
+>>> chunky
+I'm sorry, but you do not have permission to perform this command.
+------------------------------------------------------------
+>>> luckperms
+(empty response)
+------------------------------------------------------------
+>>> serverredirect
+I'm sorry, but you do not have permission to perform this command.
+------------------------------------------------------------

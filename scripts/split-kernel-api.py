@@ -45,6 +45,10 @@ MOVABLE_PREFIXES = (
     "net/fabricmc/fabric/",
     "net/md_5/bungee/",
     "com/mojang/renderpearl/",
+    # V9.7 R4（SA-4.4）：Botania API 桩域（26 类，interface/class 形态照抄真实字节码）。
+    # 未列可动域时留 agent jar 被硬冲突审计判 kernel 域（9 冲突：BotaniaAPI$2 ->
+    # Ingredient 等 MC 引用面）——与 me/ichun、fabric-api 同坑同修。
+    "vazkii/botania/",
 )
 
 # 内核按字符串/真实类消费、且 MC-free 的注解/枚举：强制留在 agent jar

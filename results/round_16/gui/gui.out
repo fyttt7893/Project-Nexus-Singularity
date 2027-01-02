@@ -1,91 +1,92 @@
-[2027-01-01 15:26:34.029Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
-[2027-01-01 15:26:34.058Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
-[2027-01-01 15:26:34.093Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
-[2027-01-01 15:26:34.093Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
-[2027-01-01 15:26:34.159Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
-[2027-01-01 15:26:34.171Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[15:26:34] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar Service=Nexus Env=CLIENT
-[2027-01-01 15:26:34.301Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 15:26:34.301Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[2027-01-01 15:26:34.317Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
-[2027-01-01 15:26:34.322Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[15:26:34] [mixin/DEBUG] Initialising Mixin Platform Manager
-[15:26:34] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
-[15:26:34] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
-[15:26:34] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
-[15:26:34] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
-[15:26:34] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
-[15:26:34] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)]
-[15:26:34] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)]
-[2027-01-01 15:26:34.331Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
-[2027-01-01 15:26:34.348Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=unresolved, side=CLIENT, obfTitle=none, obfDedicated=none, mojmapTitle=true)
-[2027-01-01 15:26:34.350Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 15:26:34.536Z] [INFO] [NexusLoader] title shard registered: nexus-title-mojmap.mixins.json (mojmap/stub host, no obf TitleScreen visible; obf shard NOT registered)
-[2027-01-01 15:26:34.540Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; host=version=unresolved, side=CLIENT, obfTitle=none, obfDedicated=none, mojmapTitle=true, absent targets tolerated)
-[2027-01-01 15:26:34.540Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 15:26:34.540Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
-[2027-01-01 15:26:34.541Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
-[2027-01-01 15:26:34.543Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
-[2027-01-01 15:26:34.543Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-title-mojmap.mixins.json, nexus.mixins.json, nexus-presence.mixins.json])
-[15:26:34] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
-[15:26:34] [mixin/DEBUG] Selecting config nexus.mixins.json
-[15:26:34] [mixin/DEBUG] Selecting config nexus-title-mojmap.mixins.json
-[2027-01-01 15:26:34.613Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.client; host-visibility-gated F3 GUI mixins)
-[2027-01-01 15:26:34.615Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
-[15:26:34] [mixin/DEBUG] Selecting config nexus-presence.mixins.json
-[2027-01-01 15:26:34.616Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
-[2027-01-01 15:26:34.622Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
-[15:26:34] [mixin/DEBUG] Preparing nexus.mixins.json (1)
-[2027-01-01 15:26:34.725Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 15:26:34.725Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[15:26:34] [mixin/DEBUG] Preparing nexus-title-mojmap.mixins.json (1)
-[2027-01-01 15:26:34.734Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 15:26:34.735Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 15:26:34.736Z] [INFO] [NexusLoader] F3 GUI mixin gate: nexus.mixin.client.MixinTitleScreen target=net.minecraft.client.gui.screens.TitleScreen -> APPLY
-[15:26:34] [mixin/DEBUG] Preparing nexus-presence.mixins.json (2)
-[2027-01-01 15:26:34.737Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
-[2027-01-01 15:26:34.737Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
-[2027-01-01 15:26:34.740Z] [INFO] [NexusLoader] presence mixin nexus.mixin.client.MixinClientPresence WILL apply (target net.minecraft.client.Minecraft visible to mixin service)
-[2027-01-01 15:26:34.744Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
-[2027-01-01 15:26:34.745Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
-[15:26:34] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
-[15:26:34] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
-[15:26:34] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
-[15:26:34] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
-[15:26:34] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
-[15:26:34] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
-[2027-01-01 15:26:34.800Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getMixins :: getMixins()
-[15:26:34] [mixin/DEBUG] Prepared 3 mixins in 0.251 sec (83.7ms avg) (0ms load, 0ms transform, 0ms plugin)
-[2027-01-01 15:26:34.812Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[15:26:34] [mixin/DEBUG] Mixing MixinTitleScreen from nexus-title-mojmap.mixins.json into net.minecraft.client.gui.screens.TitleScreen
-[15:26:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[2027-01-01 15:26:34.834Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
-[2027-01-01 15:26:34.834Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.client.MixinTitleScreen -> net.minecraft.client.gui.screens.TitleScreen
-[15:26:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[15:26:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[15:26:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[2027-01-01 15:26:34.995Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
-[2027-01-01 15:26:34.996Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.client.MixinTitleScreen -> net.minecraft.client.gui.screens.TitleScreen
-[2027-01-01 15:26:35.007Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to net.minecraft.client.gui.screens.TitleScreen
-[2027-01-01 15:26:35.024Z] [INFO] [NexusLoader] Mixin transform net.minecraft.client.gui.screens.TitleScreen: 632B -> 1401B (changed=true)
-[2027-01-01 15:26:35.028Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.Screen.<init> :: <init>()
-[2027-01-01 15:26:35.039Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.TitleScreen.init :: init()
+[2027-01-02 08:23:33.582Z] [INFO] [NexusLoader] mixin.env.compatLevel pinned to JAVA_17 (kernel boot requirement, user override respected)
+[2027-01-02 08:23:33.601Z] [INFO] [NexusLoader] FabricLauncherBase properties pre-initialized for fork GlobalProperties bridge
+[2027-01-02 08:23:33.624Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusServiceBootstrap.bootstrap :: bootstrap()
+[2027-01-02 08:23:33.626Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isValid :: isValid()
+[2027-01-02 08:23:33.725Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.prepare :: prepare()
+[2027-01-02 08:23:33.740Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[08:23:33] [mixin/INFO] SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar Service=Nexus Env=CLIENT
+[2027-01-02 08:23:33.831Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 08:23:33.832Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[2027-01-02 08:23:33.875Z] [INFO] [NexusLoader] Mixin transformer captured: org.spongepowered.asm.mixin.transformer.MixinTransformer
+[2027-01-02 08:23:33.875Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[08:23:33] [mixin/DEBUG] Initialising Mixin Platform Manager
+[08:23:33] [mixin/DEBUG] Adding mixin platform agents for container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
+[08:23:33] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
+[08:23:33] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
+[08:23:33] [mixin/DEBUG] Instancing new MixinPlatformAgentDefault for ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
+[08:23:33] [mixin/DEBUG] MixinPlatformAgentDefault accepted container ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)
+[08:23:33] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)]
+[08:23:33] [mixin/DEBUG] Processing prepare() for PlatformAgent[MixinPlatformAgentDefault:ContainerHandleURI(file:/home/z/my-project/nexus-main/dist/nexus-loader-fat.jar)]
+[2027-01-02 08:23:33.880Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.init :: init()
+[2027-01-02 08:23:33.880Z] [INFO] [NexusLoader] mixin.env.remapRefMap pinned to true (V9.7 IRemapper target-remap path)
+[2027-01-02 08:23:33.897Z] [INFO] [NexusLoader] Runtime IRemapper not mounted (non-obfuscated host: version=unresolved, side=CLIENT, obfTitle=none, obfDedicated=none, mojmapTitle=true)
+[NexusLoader] TitleScreen trampoline kernel loader armed (app)
+[2027-01-02 08:23:33.904Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 08:23:34.041Z] [INFO] [NexusLoader] title shard registered: nexus-title-mojmap.mixins.json (mojmap/stub host, no obf TitleScreen visible; obf shard NOT registered)
+[2027-01-02 08:23:34.073Z] [INFO] [NexusLoader] presence mixins INSTALLED (nexus-presence.mixins.json: client.MixinClientPresence / server.MixinDedicatedServerPresence; host=version=unresolved, side=CLIENT, obfTitle=none, obfDedicated=none, mojmapTitle=true, absent targets tolerated)
+[2027-01-02 08:23:34.074Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 08:23:34.074Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.checkEnv :: checkEnv(Object)
+[2027-01-02 08:23:34.075Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.beginPhase :: beginPhase()
+[2027-01-02 08:23:34.075Z] [INFO] [NexusLoader] Mixin phases advanced INIT -> DEFAULT (FabricLauncherBase.finishMixinBootstrapping pattern)
+[2027-01-02 08:23:34.076Z] [INFO] [NexusLoader] Mixin subsystem BOOTED via NexusServiceBootstrap/NexusMixinService (standalone service, shards=[nexus-title-mojmap.mixins.json, nexus.mixins.json, nexus-presence.mixins.json])
+[08:23:34] [mixin/DEBUG] Preparing mixins for MixinEnvironment[DEFAULT]
+[08:23:34] [mixin/DEBUG] Selecting config nexus.mixins.json
+[08:23:34] [mixin/DEBUG] Selecting config nexus-title-mojmap.mixins.json
+[2027-01-02 08:23:34.111Z] [INFO] [NexusLoader] TitleScreenConfigPlugin loaded (package=nexus.mixin.client; host-visibility-gated F3 GUI mixins)
+[08:23:34] [mixin/DEBUG] Remapping refMap nexus-title-mojmap.refmap.json using remapper chain
+[08:23:34] [mixin/DEBUG] Selecting config nexus-presence.mixins.json
+[2027-01-02 08:23:34.120Z] [INFO] [NexusLoader] PresenceConfigPlugin loaded (package=nexus.mixin; visibility-gated presence mixins)
+[2027-01-02 08:23:34.121Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getRefMapperConfig :: getRefMapperConfig()
+[08:23:34] [mixin/DEBUG] Preparing nexus.mixins.json (1)
+[2027-01-02 08:23:34.194Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 08:23:34.194Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[08:23:34] [mixin/DEBUG] Preparing nexus-title-mojmap.mixins.json (1)
+[2027-01-02 08:23:34.198Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 08:23:34.201Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 08:23:34.204Z] [INFO] [NexusLoader] F3 GUI mixin gate: nexus.mixin.client.MixinTitleScreen target=net.minecraft.client.gui.screens.TitleScreen -> APPLY
+[08:23:34] [mixin/DEBUG] Preparing nexus-presence.mixins.json (2)
+[2027-01-02 08:23:34.206Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.registerInvalidClass :: registerInvalidClass(String)
+[2027-01-02 08:23:34.207Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.isClassLoaded :: isClassLoaded(String)
+[2027-01-02 08:23:34.208Z] [INFO] [NexusLoader] presence mixin nexus.mixin.client.MixinClientPresence WILL apply (target net.minecraft.client.Minecraft visible to mixin service)
+[2027-01-02 08:23:34.218Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[2027-01-02 08:23:34.218Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.acceptTargets :: acceptTargets(Set,Set)
+[08:23:34] [mixin/DEBUG] Registering new injector for @Inject with org.spongepowered.asm.mixin.injection.struct.CallbackInjectionInfo
+[08:23:34] [mixin/DEBUG] Registering new injector for @ModifyArg with org.spongepowered.asm.mixin.injection.struct.ModifyArgInjectionInfo
+[08:23:34] [mixin/DEBUG] Registering new injector for @ModifyArgs with org.spongepowered.asm.mixin.injection.struct.ModifyArgsInjectionInfo
+[08:23:34] [mixin/DEBUG] Registering new injector for @Redirect with org.spongepowered.asm.mixin.injection.struct.RedirectInjectionInfo
+[08:23:34] [mixin/DEBUG] Registering new injector for @ModifyVariable with org.spongepowered.asm.mixin.injection.struct.ModifyVariableInjectionInfo
+[08:23:34] [mixin/DEBUG] Registering new injector for @ModifyConstant with org.spongepowered.asm.mixin.injection.struct.ModifyConstantInjectionInfo
+[2027-01-02 08:23:34.242Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.getMixins :: getMixins()
+[2027-01-02 08:23:34.286Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[08:23:34] [mixin/DEBUG] Mixing MixinTitleScreen from nexus-title-mojmap.mixins.json into net.minecraft.client.gui.screens.TitleScreen
+[08:23:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[2027-01-02 08:23:34.316Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.preApply :: preApply(String,ClassNode,String,IMixinInfo)
+[2027-01-02 08:23:34.316Z] [INFO] [NexusLoader] F3 GUI mixin applying: nexus.mixin.client.MixinTitleScreen -> net.minecraft.client.gui.screens.TitleScreen
+[08:23:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[08:23:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[08:23:34] [mixin/DEBUG] nexus-title-mojmap.mixins.json:MixinTitleScreen from mod (unknown)->@Inject::nexus$onInit(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[2027-01-02 08:23:34.416Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.TitleScreenConfigPlugin.postApply :: postApply(String,ClassNode,String,IMixinInfo)
+[2027-01-02 08:23:34.417Z] [INFO] [NexusLoader] F3 GUI mixin applied: nexus.mixin.client.MixinTitleScreen -> net.minecraft.client.gui.screens.TitleScreen
+[2027-01-02 08:23:34.433Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to net.minecraft.client.gui.screens.TitleScreen
+[2027-01-02 08:23:34.476Z] [INFO] [NexusLoader] Mixin transform net.minecraft.client.gui.screens.TitleScreen: 632B -> 1401B (changed=true)
+[2027-01-02 08:23:34.484Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.Screen.<init> :: <init>()
+[2027-01-02 08:23:34.487Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.TitleScreen.init :: init()
+[2027-01-02 08:23:34.493Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
+[08:23:34] [mixin/DEBUG] Mixing client.MixinClientPresence from nexus-presence.mixins.json into net.minecraft.client.Minecraft
+[08:23:34] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
+[2027-01-02 08:23:34.495Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.preApply :: preApply(String,org.objectweb.asm.tree.ClassNode,String,IMixinInfo)
+[08:23:34] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
+[08:23:34] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
+[08:23:34] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
+[2027-01-02 08:23:34.499Z] [RESULT] [NexusLoader] presence mixin APPLIED: nexus.mixin.client.MixinClientPresence -> net.minecraft.client.Minecraft
+[2027-01-02 08:23:34.510Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to net.minecraft.client.Minecraft
+[2027-01-02 08:23:34.510Z] [INFO] [NexusLoader] Mixin transform net.minecraft.client.Minecraft: 20261B -> 21100B (changed=true)
 [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: -1
-[2027-01-01 15:26:35.065Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.network.chat.Component.literal :: literal(java.lang.String)
-[2027-01-01 15:26:35.144Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.EditBox.<init> :: <init>()
-[2027-01-01 15:26:35.145Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.AbstractWidget.<init> :: <init>()
-[2027-01-01 15:26:35.145Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.Button.<init> :: <init>(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.client.gui.components.Button$OnPress,net.minecraft.client.gui.components.Button$CreateNarration)
-[2027-01-01 15:26:35.146Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.NexusMixinService.getAuditTrail :: getAuditTrail()
-[15:26:35] [mixin/DEBUG] Mixing client.MixinClientPresence from nexus-presence.mixins.json into net.minecraft.client.Minecraft
-[15:26:35] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown): Class version 65 required is higher than the class version supported by the current version of Mixin (JAVA_17 supports class version 61)
-[2027-01-01 15:26:35.147Z] [INFO] [NexusLoader] BehaviorProbe: nexus.mixin.PresenceConfigPlugin.preApply :: preApply(String,org.objectweb.asm.tree.ClassNode,String,IMixinInfo)
-[15:26:35] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V doesn't use it's CallbackInfo
-[15:26:35] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V has 0 override(s) in child classes
-[15:26:35] [mixin/DEBUG] nexus-presence.mixins.json:client.MixinClientPresence from mod (unknown)->@Inject::nexus$noteClientPresence(Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V won't be passed a CallbackInfo as a result
-[2027-01-01 15:26:35.155Z] [RESULT] [NexusLoader] presence mixin APPLIED: nexus.mixin.client.MixinClientPresence -> net.minecraft.client.Minecraft
-[2027-01-01 15:26:35.193Z] [INFO] [NexusLoader] [NEXUS] Mixin applied to net.minecraft.client.Minecraft
-[2027-01-01 15:26:35.194Z] [INFO] [NexusLoader] Mixin transform net.minecraft.client.Minecraft: 20261B -> 21100B (changed=true)
-[2027-01-01 15:26:35.196Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.Screen.addRenderableOnly :: addRenderableOnly(net.minecraft.client.gui.components.Renderable)
-[2027-01-01 15:26:35.196Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.
+[2027-01-02 08:23:34.524Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.network.chat.Component.literal :: literal(java.lang.String)
+[2027-01-02 08:23:34.541Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.EditBox.<init> :: <init>()
+[2027-01-02 08:23:34.541Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.AbstractWidget.<init> :: <init>()
+[2027-01-02 08:23:34.541Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.components.Button.<init> :: <init>(int,int,int,int,net.minecraft.network.chat.Component,net.minecraft.client.gui.components.Button$OnPress,net.minecraft.client.gui.components.Button$CreateNarration)
+[2027-01-02 08:23:34.572Z] [INFO] [NexusLoader] BehaviorProbe: net.minecraft.client.gui.screens.Screen.addRenderableOnly :: addRenderableOnly(net.minecraft.client.gui.components.Renderable)
+[2027-01-02 08:23:34.572Z] [INFO] [NexusLoader] F3 GUI: TitleScreen init() injected successfully. Nexus button added.
 [NEXUS-GUI-PROOF] TitleScreen button successfully injected. Children count: 1
 NEXUS-GUI-VERIFY: PASS

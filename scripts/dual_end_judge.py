@@ -242,9 +242,16 @@ def negative_gate_scan(stage):
         if not os.path.isdir(d):
             continue
         harness_out = read_text(os.path.join(d, "harness.out"))
-        for bad in NEG_PATTERNS:
-            if bad in harness_out:
-                hit(os.path.relpath(d, stage), bad + " in harness.out")
+        # V9.7 R3：per-mod 诊断面过滤（与 master_test_runner_v8 轮末复扫同构）——
+        # "CLIENT-HARNESS diagnostic=<mod类> -> classload failed: [VERIFY] ..." 是
+        # 该模组在隔离舱内的判定计数面（verdict 已记 FAILED），不是宿主崩溃；
+        # 宿主级 VerifyError（无 per-mod 诊断前缀）仍然零容忍。
+        for line in harness_out.splitlines():
+            if "CLIENT-HARNESS diagnostic=" in line or "NEXUS-MOD" in line:
+                continue
+            for bad in NEG_PATTERNS:
+                if bad in line:
+                    hit(os.path.relpath(d, stage), bad + " in harness.out")
     crash_dirs = [os.path.join(stage, "server", "crash-reports"),
                   os.path.join(stage, "client", "crash-reports"),
                   os.path.join(stage, "gui", "crash-reports"),

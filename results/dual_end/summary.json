@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T11:59:52+00:00",
+ "generatedAt": "2027-01-02T07:33:16+00:00",
  "hosts": 5,
  "hostList": [
   "1.16.5",
@@ -8,16 +8,17 @@
   "1.21.1",
   "24w06a"
  ],
- "slotsPerHost": 4,
- "totalMods": 68,
- "dualOk": 24,
- "serverOnly": 4,
- "clientFail": 0,
+ "slotsPerHost": 14,
+ "totalMods": 78,
+ "dualOk": 30,
+ "serverOnly": 5,
+ "clientFail": 3,
  "jointCounts": {
-  "BOTH_FAIL": 36,
-  "DUAL_OK": 24,
-  "SERVER_ONLY": 4,
-  "CLIENT_ONLY": 4
+  "BOTH_FAIL": 38,
+  "DUAL_OK": 30,
+  "SERVER_ONLY": 5,
+  "CLIENT_FAIL": 3,
+  "CLIENT_ONLY": 2
  },
  "baseVersionAsserts": {
   "1.16.5": {
@@ -53,6 +54,12 @@
   "1.20.4",
   "24w06a"
  ],
+ "realClientGuiFailedHosts": [
+  "1.16.5",
+  "1.18.2",
+  "1.20.4",
+  "24w06a"
+ ],
  "perHost": {
   "1.16.5": {
    "jointCounts": {
@@ -66,7 +73,8 @@
    "roundSummary": true,
    "baseVersion": "1.16.5",
    "negativeGateTripped": false,
-   "guiProofOk": false
+   "guiProofOk": false,
+   "realClientGuiOk": false
   },
   "1.18.2": {
    "jointCounts": {
@@ -80,7 +88,8 @@
    "roundSummary": true,
    "baseVersion": "1.18.2",
    "negativeGateTripped": false,
-   "guiProofOk": false
+   "guiProofOk": false,
+   "realClientGuiOk": false
   },
   "1.20.4": {
    "jointCounts": {
@@ -94,19 +103,25 @@
    "roundSummary": true,
    "baseVersion": "1.20.4",
    "negativeGateTripped": false,
-   "guiProofOk": false
+   "guiProofOk": false,
+   "realClientGuiOk": false
   },
   "1.21.1": {
    "jointCounts": {
-    "CLIENT_ONLY": 4
+    "DUAL_OK": 6,
+    "CLIENT_FAIL": 3,
+    "BOTH_FAIL": 2,
+    "CLIENT_ONLY": 2,
+    "SERVER_ONLY": 1
    },
-   "dualOkRate": 0.0,
-   "hostVerdict": "HOST_OK",
+   "dualOkRate": 0.4286,
+   "hostVerdict": "HOST_CLIENT_FAILURES",
    "serverDone": true,
-   "roundSummary": false,
+   "roundSummary": true,
    "baseVersion": "1.21.1",
    "negativeGateTripped": false,
-   "guiProofOk": true
+   "guiProofOk": true,
+   "realClientGuiOk": true
   },
   "24w06a": {
    "jointCounts": {
@@ -120,19 +135,20 @@
    "roundSummary": true,
    "baseVersion": "24w06a",
    "negativeGateTripped": false,
-   "guiProofOk": false
+   "guiProofOk": false,
+   "realClientGuiOk": false
   }
  },
  "verdictDistribution": {
   "server": {
-   "FAILED_DIAGNOSED": 36,
-   "NEXUS_LOADED": 20,
+   "FAILED_DIAGNOSED": 42,
+   "NEXUS_LOADED": 25,
    "RECOGNIZED_ISOLATED": 8,
-   "ABSENT_FROM_REPORT": 4
+   "FUNCTIONAL_VERIFIED": 3
   },
   "client": {
-   "ISOLATED_PROBED": 40,
-   "NEXUS_LOADED": 20,
+   "ISOLATED_PROBED": 46,
+   "NEXUS_LOADED": 24,
    "RECOGNIZED_ISOLATED": 8
   }
  }

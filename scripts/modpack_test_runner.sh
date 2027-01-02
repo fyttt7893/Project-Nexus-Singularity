@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
-# modpack_test_runner.sh v10.1 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
+# modpack_test_runner.sh v10.2 — 极限整合包测试 Runner（分卷 7z / 已解包 mods / 槽位验证）。
 #
+# v10.2 变更（Round 4，SA-4.16）—— 单包冒烟可用性（纯提示，0 行为变更）：
+#   * 清单为空且未指定 --mods-dir 时（本仓语料在 modpacks/ 而非 upload/ 分卷），错误路径在
+#     DEGRADED 通知后枚举 modpacks/<slug>/mods（mods/*.jar ≥1 的包）并打印可直接复制的
+#     单包冒烟命令（--dry-run --limit 1 --mods-dir modpacks/<slug>/mods）；退出码 2 与既有
+#     输出/语义不变（dry-run 仍 0 JVM、round_*.json/MODPACK-SUMMARY 契约不动）。
+#   * 冒烟验证（Round 4）：--preflight 1.21.1 → PREFLIGHT-PASS items=6 missing=0；
+#     --dry-run --limit 1 --mods-dir modpacks/fabulously-optimized/mods → exit 0，
+#     results/modpack/round_1.json（verdict=PASS slots=[SLOT-0001] mode=dry-run）结构合法
+#     + MODPACK-SUMMARY rounds=1 round_failed=0；-j 2 --limit 3 → 2 轮 per-round JSON 均合法。
 # v10.1 变更（Round 2，SA-2.13）—— 资产预检（--preflight）+ 真跑前置自动预检：
 #   * --preflight：只读资产检查（0 进程 / 0 JVM / 不加锁、不建时间戳目录、不清理 round_*.json），
 #     逐项打印 OK/MISSING 清单 + 末行 PREFLIGHT-PASS / PREFLIGHT-FAIL（missing=N），exit 0/2。
@@ -232,6 +241,26 @@ print_degraded_notice() {
   方案 C        : 安装 p7zip-full 提供 7z 命令
   说明          : 降级模式下分卷内 mods 不会进入本轮清单；upload/ 顶层单模组 jar/zip 仍会入列。
 EOS
+}
+
+# v10.2（SA-4.16）：清单为空且未指定 --mods-dir 时的单包冒烟提示——枚举 modpacks/<slug>/mods
+# （mods/*.jar ≥1）并打印可直接复制的 --dry-run --limit 1 --mods-dir 命令。纯提示：0 行为变更
+# （不改退出码/不清单/不预检），与 preflight [2] 的语料判据同源（mods/*.jar 存在即可装载）。
+print_modpack_dir_hints() {
+  local -a hints=()
+  local d jars
+  for d in modpacks/*/mods; do
+    [ -d "$d" ] || continue
+    jars="$(find "$d" -maxdepth 1 -name '*.jar' -type f 2>/dev/null | wc -l | tr -d ' ')"
+    [ "${jars:-0}" -gt 0 ] && hints+=("$(printf '%s\t%s' "$d" "$jars")")
+  done
+  [ "${#hints[@]}" -gt 0 ] || return 0
+  local h
+  log "检测到已解包整合包语料（单包冒烟可直接复制；dry-run 0 JVM）："
+  for h in ${hints[@]+"${hints[@]}"}; do
+    printf '  bash scripts/modpack_test_runner.sh --dry-run --limit 1 --mods-dir %s   # mods/ %s jars\n' \
+      "${h%%$'\t'*}" "${h##*$'\t'}"
+  done
 }
 
 # ---------------------------------------------------------------- 分卷发现
@@ -1125,7 +1154,7 @@ run_preflight() {  # → PREFLIGHT_MISSING/PREFLIGHT_ITEMS；返回 0=PASS 1=FAI
   PREFLIGHT_MISSING=0
   PREFLIGHT_ITEMS=0
   local ok=0 miss=0
-  printf '=== PREFLIGHT modpack_test_runner v10.1 (host=%s) — 只读资产检查，不启动任何进程 ===\n' "$HOST"
+  printf '=== PREFLIGHT modpack_test_runner v10.2 (host=%s) — 只读资产检查，不启动任何进程 ===\n' "$HOST"
 
   # ---- [1] modpacks/manifest.json
   if [ -f modpacks/manifest.json ]; then
@@ -1426,7 +1455,7 @@ PY
 
 # ---------------------------------------------------------------- 主流程
 main() {
-  echo "=== NEXUS MODPACK TEST RUNNER v10.1 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
+  echo "=== NEXUS MODPACK TEST RUNNER v10.2 (host=$HOST mode=$( [ $DRY_RUN -eq 1 ] && echo dry-run || echo real ) slots-j=$JOBS) ==="
   log "输出目录: $STAMPDIR"
   RUN_T0=$SECONDS   # v10.0：MODPACK-SUMMARY 总耗时起点
   printf '%s\n' "$STAMPDIR" > "$WORKBASE/LATEST"
@@ -1491,7 +1520,10 @@ main() {
 
   if [ "${#MANIFEST_ROWS[@]}" -eq 0 ]; then
     err "清单为空（无可用输入）。分卷模式需 7z/py7zr；或提供 --mods-dir <已解包目录>。"
-    [ -n "$MODS_DIR" ] || print_degraded_notice
+    if [ -z "$MODS_DIR" ]; then
+      print_degraded_notice
+      print_modpack_dir_hints   # v10.2（SA-4.16）：枚举 modpacks/<slug>/mods 给出单包冒烟命令（纯提示）
+    fi
     exit 2
   fi
 

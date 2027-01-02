@@ -79,6 +79,17 @@ mkdir -p "$LIB" "$DIST/lib" "$BUILD/classes"
 # v9.1 门禁前置（T2-J）：代码审查 5 道门禁（工具由 T2-G/T2-H 并行建设），
 # 任一 FAIL -> exit 6（与后续阶段失败码区分）；行为化未完成时预期 FAIL，
 # 留待主代理管线统一重跑。历史阶段编号 [1/6]…[8/8] 保持不动。
+# Round 4 SA-4.15：审查自检前置——code_review.sh --selftest（SA-2.14，[4/8] 豁免负样本自检）
+# 与默认门禁共用门 4 同一双引擎实现，在 /tmp 构造隔离样本根，不触碰仓库源码与 dist/；
+# 验证 FAIL_REVIEWED / ASM 白名单无过匹配（新文件 / 同名形态漂移 / 白名单同名新文件均不放行，
+# 自有生成 / 干净文件 / 真实复核豁免保持放行）。豁免表漂移即在此处以 exit 6 终止构建——
+# 与下方门禁失败同码，且先于门禁运行（输出透传，SELFCHECK PASS n/n 可见于构建日志）。
+echo "== [0/8] 审查自检前置 (code_review.sh --selftest：豁免表无过匹配)"
+if ! bash "$ROOT/scripts/code_review.sh" --selftest; then
+  echo "FATAL: code review selftest failed (exit 6)" >&2
+  exit 6
+fi
+
 echo "== [0/8] 代码审查门禁 (code_review.sh)"
 if ! bash "$ROOT/scripts/code_review.sh"; then
   echo "FATAL: code review gate failed (exit 6)" >&2

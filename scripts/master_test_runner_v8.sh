@@ -19,6 +19,10 @@
 #      资产缺失 → SKIP(assets)；rc!=0 → 记 FAILED 继续不中断整轮）
 #   8. 归档 results/round_N/{latest.log, nexus-loader.log, nexus-report.json, manifest,
 #      rcon.log, net/, client/, verify.txt, summary.txt}
+#   8.5 【R4-12 NSME 报告门禁】归档后 nsme_report_slot：scripts/nsme_report.py 对本轮
+#      nexus-loader.log 出 results/round_N/nsme_report.json（[NSME-RESOLVE] 统计）；
+#      无匹配行 exit 0 继续；--fail-on-unresolved 暂不启用（先观察分布，Round 5+ 定点清除）；
+#      轮末 NSME-ROUND 行 + MASTER SUMMARY NSME digest 追加 nsmeResolved/nsmeUnresolved（缺省 0）
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -238,6 +242,52 @@ real_client_gui_slot() {  # 每轮结束前调用一次；恒 return 0（失败�
   else
     echo "   REAL-CLIENT-GUI: PASS (evidence: $__work)" | tee -a results/master_v8.log
   fi
+  return 0
+}
+
+# ---------------- R4-12 NSME 报告门禁（SA-4.12：归档后每轮一次，先观察分布） ----------------
+# SA-2.3 交付 scripts/nsme_report.py（[NSME-RESOLVE] 结构化日志汇总 + --fail-on-unresolved
+# 门禁）。每轮归档后对本轮 results/round_N/nexus-loader.log 产出机器可读报告
+# results/round_N/nsme_report.json（人读全文 → 同目录 nsme_report.txt），计数从 JSON 读入
+# NSME_RESOLVED/NSME_UNRESOLVED（缺省 0），供轮末 NSME-ROUND 行、MASTER SUMMARY NSME digest
+# 与 Round 5+ 按 unresolved_symbols/gap 分类定点清除。
+# 契约：--fail-on-unresolved 暂不启用（先观察分布）；nsme_report.py 无匹配行 exit 0、
+# 输入路径不存在 exit 2、工具自身异常——均不判轮失败（SKIP/WARN 只进 master_v8.log，
+# 不写 failures.txt、不碰退出码面、不中断整轮）。恒 return 0（与 real_client_gui_slot 同律）。
+NSME_RESOLVED=0
+NSME_UNRESOLVED=0
+nsme_report_slot() {  # 归档后调用（real_client_gui_slot + cp 归档之后）；恒 return 0
+  local __log="$RDIR/nexus-loader.log" __json="$RDIR/nsme_report.json" __txt="$RDIR/nsme_report.txt"
+  local __rc=0 __counts=""
+  NSME_RESOLVED=0
+  NSME_UNRESOLVED=0
+  if [ ! -f "$ROOT/scripts/nsme_report.py" ]; then
+    echo "NSME-REPORT: SKIP(no-tool) scripts/nsme_report.py absent（不判失败）" | tee -a results/master_v8.log
+    return 0
+  fi
+  if [ ! -f "$__log" ]; then
+    echo "NSME-REPORT: SKIP(no-log) $__log absent（本轮无 loader 日志，不判失败）" | tee -a results/master_v8.log
+    return 0
+  fi
+  # 观察模式：不加 --fail-on-unresolved（rc 仅可能 0=正常含无匹配行 / 2=路径或 JSON 写失败）
+  python3 scripts/nsme_report.py "$__log" --json "$__json" > "$__txt" 2>&1 || __rc=$?
+  if [ "$__rc" -ne 0 ]; then
+    echo "   WARN NSME-REPORT: nsme_report.py rc=$__rc（观察模式不判失败；详见 $__txt）" | tee -a results/master_v8.log
+    tail -5 "$__txt" 2>/dev/null | sed 's/^/     /' | tee -a results/master_v8.log
+  fi
+  # 计数一律从 JSON 读（缺省 0；JSON 缺失/损坏 → 0/0，不判失败）
+  __counts=$(python3 -c '
+import json, sys
+try:
+    d = json.load(open(sys.argv[1]))
+    print(int(d.get("resolved", 0)), int(d.get("unresolved", 0)))
+except Exception:
+    print("0 0")
+' "$__json" 2>/dev/null) || __counts=""
+  [ -n "$__counts" ] || __counts="0 0"
+  NSME_RESOLVED="${__counts%% *}"
+  NSME_UNRESOLVED="${__counts##* }"
+  echo "   NSME-REPORT: nsmeResolved=$NSME_RESOLVED nsmeUnresolved=$NSME_UNRESOLVED (json=$__json txt=$__txt)" | tee -a results/master_v8.log
   return 0
 }
 
@@ -560,7 +610,10 @@ except Exception:
   # 原字符串 $CMDS 未引号展开会拆成 "nexus"+"diag" 两条独立命令（"diag" 单发必为
   # Unknown command，results_v8_0/round_16/rcon.log 已实证），菜单 diag 验收从未
   # 真正走过目标路径。rcon_client.py 按 argv 逐条发送，数组元素即单条命令。
-  CMDS=(list nexus-verify "nexus diag" chunky luckperms serverredirect)
+  # V9.7 R4：功能探针命令升级——裸命令（chunky/luckperms）常返回空（无子命令时
+  # 多数插件静默），补齐子命令形态（version/info/help）使 FUNCTIONAL 行为级证据
+  # （RCON 分发响应非空，SA-4.9 verify_round 收紧面）可真实达成。
+  CMDS=(list nexus-verify "nexus diag" chunky "chunky version" luckperms "lp info" serverredirect "serverredirect version")
   # V9.6 收紧（历史宽松分支）：RCON 会话失败原先仅 echo 不计失败，现记 FAILED
   # （单条命令“未知命令”文案仍由 verify_round.py 的 cmd_ok 逻辑逐模组判定）
   if ! python3 scripts/rcon_client.py 127.0.0.1 $RCON_PORT "$RCON_PASS" "${CMDS[@]}" > "$RDIR/rcon.log" 2>&1; then
@@ -631,6 +684,10 @@ except Exception:
   cp server/server.properties "$RDIR/" 2>/dev/null || true
   echo "host=$HOST proto=$HOST_PROTO" > "$RDIR/host.txt"
 
+  # R4-12（SA-4.12）：NSME 报告门禁——归档后对本轮 nexus-loader.log 出 nsme_report.json
+  # （--fail-on-unresolved 暂不启用，先观察分布）；计数进轮末 NSME-ROUND 行与 MASTER SUMMARY。
+  nsme_report_slot
+
   # V9.5→V9.6 红线 3：轮末三重复核——VerifyError 复扫（覆盖客户端/网络/GUI 子进程
   # 产物）升级为负面门禁（立即 exit 1；旧实现仅记 failures 后继续）；服务端
   # nexus-loader.log/run.out 中的 per-mod FAILED_DIAGNOSED 诊断串属 verify_round
@@ -658,17 +715,21 @@ except Exception:
     tee -a results/master_v8.log < "$RDIR/verify.txt"
   fi
   echo "===== ROUND $RND FINISHED (host=$HOST proto=$HOST_PROTO) =====" | tee -a results/master_v8.log
+  # R4-12（SA-4.12）：轮汇总追加 NSME 计数（独立行——FINISHED 行本身是
+  # scripts/chaos_monitor.py RE_ROUND_FIN 锚定契约，格式不可改）
+  echo "NSME-ROUND $RND: nsmeResolved=$NSME_RESOLVED nsmeUnresolved=$NSME_UNRESOLVED (json=$RDIR/nsme_report.json)" | tee -a results/master_v8.log
 done
 
 echo ""
 echo "===== MASTER SUMMARY v4 (16x64) ====="
 python3 - <<'PY'
-import csv, os
+import csv, json, os
 rows = list(csv.DictReader(open(os.path.join(os.getcwd(), "results", "summary.csv"))))
 by = {}
 for r in rows:
     by.setdefault(r["round"], []).append(r)
 total_f = total_l = total_x = 0
+nsme_by = {}
 for k in sorted(by):
     f = sum(1 for r in by[k] if r["status"] in ("FUNCTIONAL", "SANDBOXED"))
     l = sum(1 for r in by[k] if r["status"] in ("FUNCTIONAL", "LOADED"))
@@ -676,7 +737,24 @@ for k in sorted(by):
     total_f += f; total_l += l; total_x += x
     print("round %2s: FUNCTIONAL %2d / LOADED %2d / FAILED %2d / TOTAL %d"
           % (k, f, l, x, len(by[k])))
+    # R4-12（SA-4.12）：NSME 计数从 results/round_<N>/nsme_report.json 读（缺省 0）
+    nr = nu = 0
+    try:
+        with open(os.path.join(os.getcwd(), "results", "round_%d" % int(k),
+                               "nsme_report.json")) as fh:
+            d = json.load(fh)
+        nr, nu = int(d.get("resolved", 0)), int(d.get("unresolved", 0))
+    except Exception:
+        nr = nu = 0
+    nsme_by[k] = (nr, nu)
 print("TOTAL: FUNCTIONAL %d / LOADED %d / FAILED %d / ROWS %d" % (total_f, total_l, total_x, len(rows)))
+# R4-12（SA-4.12）：NSME 每轮计数 digest（独立行；上方 round/TOTAL 行是
+# scripts/chaos_monitor.py RE_MS_ROUND/RE_MS_TOTAL 锚定契约，格式不可改）
+for k in sorted(nsme_by):
+    print("NSME round %2s: nsmeResolved=%d nsmeUnresolved=%d"
+          % (k, nsme_by[k][0], nsme_by[k][1]))
+print("NSME TOTAL: nsmeResolved=%d nsmeUnresolved=%d rounds=%d"
+      % (sum(v[0] for v in nsme_by.values()), sum(v[1] for v in nsme_by.values()), len(nsme_by)))
 PY
 [ -f results/failures.txt ] && { echo "FAILURES:"; cat results/failures.txt; }
 # V9.6 红线 3：运行结束摘要新增负面门禁行（触发路径在 neg_trip 内以

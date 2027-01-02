@@ -17,7 +17,11 @@ import nexus.core.Ecosystem;
 import nexus.core.ModArtifact;
 import nexus.core.NexusLogger;
 import nexus.load.NexusClassLoader;
+import nexus.load.SideDetector;
 import nexus.translate.TranslationEngine;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.Opcodes;
 
 /**
  * ForgeKernel（v3 生态补全，根治“生态偏科”）：
@@ -55,8 +59,29 @@ import nexus.translate.TranslationEngine;
  * 类名为官方 obf 名（短名，宿主可直接解析）；SRG -> 宿主成员名映射由
  * SrgRemapper 按宿主版本 MCPConfig tsrg 提供，缺失成员将得到真实
  * NoSuchMethodError（完整堆栈诊断，不掩盖）。
+ *
+ * SA-4.8（Round 4：Mekanism SERVER_ONLY 根修——NeoForge 客户端入口未执行）：
+ * 客户端环境（ClientHarness，-Dnexus.side=client）此前只走 EntrypointInvoker 的
+ * 「无参构造浅实例化」路径——注入式构造器形态（MekanismClient(ModContainer)、
+ * Mekanism(ModContainer, IEventBus)）恒 NoSuchMethodException，静态订阅 / 生命周期
+ * 事件分发全部缺席，客户端 verdict 恒 ISOLATED_PROBED -> 双端判 SERVER_ONLY。
+ * 现 {@link #loadModClient} 在客户端环境执行与真实 FML 同序的完整客户端生命周期：
+ *   @Mod 类按 dist 选类（显式 dist=CLIENT 优先、无 dist 次之、dist=DEDICATED_SERVER 跳过，
+ *   与 FMLJavaModLanguageProvider 的 dist 过滤同义）-> FMLEnvironment.dist = CLIENT
+ *   （DistExecutor *WhenOn(Dist.CLIENT) / mod 自检 FMLEnvironment.dist 取 client 分支）
+ *   -> CLASS_LOAD -> CONSTRUCT -> STATIC_SUBSCRIBE -> COMMON_SETUP（MOD 总线
+ *   FMLCommonSetupEvent）-> CLIENT_SETUP（MOD 总线 FMLClientSetupEvent，两代事件类）
+ *   -> 批次级 LOAD_REGISTRIES / LOAD_COMPLETE。逐 @Mod 类容器级隔离（一个类失败不阻断
+ *   同 mod 其余 @Mod 类，与 ModLoader 容器隔离同构）。
+ * 证据行：{@code [FORGE] mod=.. side=client FMLEnvironment dist applied ..}、
+ * {@code [FORGE] mod=.. stage=CLIENT_SETUP ..}、
+ * {@code [FORGE] mod=.. stages=...,CLIENT_SETUP verdict=OK ..}；
+ * EntrypointInvoker 据此落 {@code [ENTRYPOINT] side=client .. client lifecycle executed}。
  */
 public final class ForgeKernel {
+
+    /** SA-4.8：客户端生命周期阶段名（ForgeDiagnostics 常量表在别文件，本地定义避免越权改动）。 */
+    public static final String STAGE_CLIENT_SETUP = "CLIENT_SETUP";
 
     private static final ForgeKernel INSTANCE = new ForgeKernel();
 
@@ -153,15 +178,33 @@ public final class ForgeKernel {
         public final int busSubscribers;
         public final int setupHandlers;
         public final String diagnostic;
+        /** SA-4.8：加载侧别（"server-dedicated" / "client"）。 */
+        public final String side;
+        /** SA-4.8：MOD 总线 FMLClientSetupEvent 真实执行的处理器数（服务端路径恒 0）。 */
+        public final int clientSetupHandlers;
+        /** SA-4.8：多 @Mod 类形态——尝试 / 成功构造的类数（服务端路径 1/1 或 1/0）。 */
+        public final int classesAttempted;
+        public final int classesConstructed;
 
         ModLoadResult(String modId, String mainClass, Object instance,
                 int busSubscribers, int setupHandlers, String diagnostic) {
+            this(modId, mainClass, instance, busSubscribers, setupHandlers, diagnostic,
+                    "server-dedicated", 0, 1, instance != null ? 1 : 0);
+        }
+
+        ModLoadResult(String modId, String mainClass, Object instance,
+                int busSubscribers, int setupHandlers, String diagnostic, String side,
+                int clientSetupHandlers, int classesAttempted, int classesConstructed) {
             this.modId = modId;
             this.mainClass = mainClass;
             this.instance = instance;
             this.busSubscribers = busSubscribers;
             this.setupHandlers = setupHandlers;
             this.diagnostic = diagnostic;
+            this.side = side;
+            this.clientSetupHandlers = clientSetupHandlers;
+            this.classesAttempted = classesAttempted;
+            this.classesConstructed = classesConstructed;
         }
 
         public boolean constructed() {
@@ -170,7 +213,8 @@ public final class ForgeKernel {
     }
 
     /**
-     * 真实加载一个 Forge / NeoForge mod（NexusKernel.runProbes 调用）。
+     * 真实加载一个 Forge / NeoForge mod（NexusKernel.runProbes 调用，服务端路径：首个 @Mod 类，
+     * 行为与 SA-3.5 一致）。
      */
     public ModLoadResult loadMod(ModArtifact artifact, NexusClassLoader loader) {
         List<String> entries = artifact.modAnnotatedClasses;
@@ -181,12 +225,221 @@ public final class ForgeKernel {
             resultsByMod.put(artifact.modId, r);
             return r;
         }
+        return loadClasses(artifact, loader, entries.subList(0, 1), null);
+    }
+
+    /**
+     * SA-4.8：客户端环境完整客户端生命周期（ClientHarness / EntrypointInvoker 客户端分支调用）。
+     *
+     * <p>与 {@link #loadMod} 的差异仅三点：① @Mod 类按 dist 选类（{@link #selectModClassesForSide}，
+     * 显式 client 类优先、对侧类剔除）；② 构造前把两代 {@code FMLEnvironment.dist} 置为 CLIENT
+     * （{@link #applyDist}）；③ COMMON_SETUP 之后追加 CLIENT_SETUP（MOD 总线投递
+     * FMLClientSetupEvent，两代事件类）。批次级阶段（LOAD_REGISTRIES / LOAD_COMPLETE）与
+     * TCCL / ThreadLocal / 容器隔离语义与服务端路径同一份代码（{@link #loadClasses}）。</p>
+     */
+    public ModLoadResult loadModClient(ModArtifact artifact, NexusClassLoader loader) {
+        return loadModClient(artifact, loader, selectModClassesForSide(artifact, SideDetector.Env.CLIENT));
+    }
+
+    /** SA-4.8：指定已选 @Mod 类集的客户端生命周期入口（EntrypointInvoker 的选择证据行与执行同一份类序）。 */
+    public ModLoadResult loadModClient(ModArtifact artifact, NexusClassLoader loader,
+            List<String> selectedClasses) {
+        List<String> entries = selectedClasses == null || selectedClasses.isEmpty()
+                ? selectModClassesForSide(artifact, SideDetector.Env.CLIENT) : selectedClasses;
+        if (entries.isEmpty()) {
+            beginBatch(0);
+            loadedMods.incrementAndGet();
+            ModLoadResult r = new ModLoadResult(artifact.modId, "", null, 0, 0,
+                    "no @Mod annotated class found for side=client (mods.toml parsed, but no entry class)",
+                    "client", 0, 0, 0);
+            resultsByMod.put(artifact.modId, r);
+            return r;
+        }
+        if (expectedMods.get() < 0) {
+            // ClientHarness 单 mod JVM：客户端入口即批次入口，声明 1 个容器的批次使收尾
+            // 触发 LOAD_REGISTRIES / LOAD_COMPLETE（服务端由 NexusKernel.beginBatch 声明）
+            beginBatch(1);
+        }
+        return loadClasses(artifact, loader, entries, applyDist(SideDetector.Env.CLIENT));
+    }
+
+    /**
+     * SA-4.8：@Mod 类按 dist 选类（真实 FMLJavaModLanguageProvider 语义：注解 dist 元素与当前
+     * 环境不符的类不装载）。顺序：显式匹配当前侧的类优先，再是未声明 dist 的类（common 主类），
+     * 对侧类剔除。dist 读失败（嵌套 jar / 非 ASM 可读）按未声明处理。非 client / 非
+     * server-dedicated 环境不过滤，仅保持原序。
+     */
+    public static List<String> selectModClassesForSide(ModArtifact artifact, SideDetector.Env env) {
+        String want = env == SideDetector.Env.CLIENT ? "CLIENT"
+                : env == SideDetector.Env.SERVER_DEDICATED ? "DEDICATED_SERVER" : null;
+        String opposite = env == SideDetector.Env.CLIENT ? "DEDICATED_SERVER"
+                : env == SideDetector.Env.SERVER_DEDICATED ? "CLIENT" : null;
+        List<String> explicit = new ArrayList<>();
+        List<String> distless = new ArrayList<>();
+        for (String cls : artifact.modAnnotatedClasses) {
+            String dist = modDistAttribute(artifact, cls);
+            if (opposite != null && opposite.equals(dist)) {
+                continue;
+            }
+            if (want != null && want.equals(dist)) {
+                explicit.add(cls);
+            } else {
+                distless.add(cls);
+            }
+        }
+        List<String> out = new ArrayList<>(explicit);
+        out.addAll(distless);
+        return out;
+    }
+
+    /**
+     * SA-4.8：读 @Mod 注解的 dist 元素（"CLIENT" / "DEDICATED_SERVER"；null = 未声明或不可读）。
+     * 内核 @Mod 桩注解接口未声明 dist 元素，反射面拿不到，按 jar 字节码 ASM 读取（两代注解
+     * 描述符：net/neoforged/fml/common/Mod 与 net/minecraftforge/fml/common/Mod）。绝不抛。
+     */
+    public static String modDistAttribute(ModArtifact artifact, String className) {
+        if (artifact == null || className == null || artifact.file == null) {
+            return null;
+        }
+        java.util.jar.JarFile jar = null;
+        try {
+            jar = new java.util.jar.JarFile(artifact.file.toFile());
+            java.util.jar.JarEntry entry = jar.getJarEntry(className.replace('.', '/') + ".class");
+            if (entry == null) {
+                return null;
+            }
+            byte[] bytes;
+            try (java.io.InputStream in = jar.getInputStream(entry)) {
+                bytes = in.readAllBytes();
+            }
+            final String[] found = new String[1];
+            new ClassReader(bytes).accept(new ClassVisitor(Opcodes.ASM9) {
+                @Override
+                public org.objectweb.asm.AnnotationVisitor visitAnnotation(String descriptor, boolean visible) {
+                    if (!("Lnet/neoforged/fml/common/Mod;".equals(descriptor)
+                            || "Lnet/minecraftforge/fml/common/Mod;".equals(descriptor))) {
+                        return null;
+                    }
+                    return new org.objectweb.asm.AnnotationVisitor(Opcodes.ASM9) {
+                        @Override
+                        public void visit(String name, Object value) {
+                            // 非枚举形态兜底（注解接口若为 Class/String 等）
+                            if ("dist".equals(name) && value != null) {
+                                found[0] = enumName(value);
+                            }
+                        }
+
+                        @Override
+                        public void visitEnum(String name, String descriptor, String value) {
+                            // 单值形态（dist=Dist.CLIENT 若注解接口为单值）：ASM 以 visitEnum 投递枚举常量
+                            if ("dist".equals(name) && value != null) {
+                                found[0] = value;
+                            }
+                        }
+
+                        @Override
+                        public org.objectweb.asm.AnnotationVisitor visitArray(String name) {
+                            // 数组形态（真实 @Mod：Dist[] dist()，javap 实证 dist=[Dist.CLIENT]）：
+                            // ASM AnnotationReader 对枚举数组元素逐项调 visitEnum，不经 visit(name, value)
+                            if (!"dist".equals(name)) {
+                                return null;
+                            }
+                            return new org.objectweb.asm.AnnotationVisitor(Opcodes.ASM9) {
+                                @Override
+                                public void visitEnum(String elementName, String descriptor, String value) {
+                                    if (value != null) {
+                                        found[0] = found[0] == null ? value : found[0] + "," + value;
+                                    }
+                                }
+
+                                @Override
+                                public void visit(String elementName, Object value) {
+                                    if (value != null) {
+                                        String n = enumName(value);
+                                        found[0] = found[0] == null ? n : found[0] + "," + n;
+                                    }
+                                }
+                            };
+                        }
+                    };
+                }
+            }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+            return found[0];
+        } catch (Throwable t) {
+            return null;
+        } finally {
+            if (jar != null) {
+                try {
+                    jar.close();
+                } catch (java.io.IOException ignored) {
+                    // 关闭失败不影响结果
+                }
+            }
+        }
+    }
+
+    /** ASM 枚举常量表示（String[]{描述符, 常量名}）-> 常量名；其它形态按 toString 兜底。 */
+    private static String enumName(Object asmValue) {
+        if (asmValue instanceof String[] enumPair && enumPair.length == 2) {
+            return enumPair[1];
+        }
+        return String.valueOf(asmValue).replace("[", "").replace("]", "");
+    }
+
+    /**
+     * SA-4.8：两代 {@code FMLEnvironment.dist} 置为环境侧别的 Dist（客户端入口必调）。
+     * 字段是 static final 且非编译期常量（枚举初始化），mod 字节码以 getstatic 读取——JDK 17+
+     * 反射 Field.set 对 static final 抛 IllegalAccessException，走
+     * {@code sun.misc.Unsafe.staticFieldOffset/putObject}（内核 ConfigTracker 同一 JDK 面）。
+     * 返回证据片段（"FMLEnvironment{FMLEnvironment.dist=CLIENT(unsafe),...}"），绝不抛。
+     */
+    private static String applyDist(SideDetector.Env env) {
+        String want = env == SideDetector.Env.CLIENT ? "CLIENT" : "DEDICATED_SERVER";
+        StringBuilder note = new StringBuilder();
+        for (String holder : new String[] {"net.neoforged.fml.loading.FMLEnvironment",
+                "net.minecraftforge.fml.loading.FMLEnvironment"}) {
+            String shortName = holder.substring(0, holder.indexOf(".fml.") + 4) + "/FMLEnvironment";
+            try {
+                Class<?> envClass = Class.forName(holder);
+                Class<?> distClass = Class.forName(holder.startsWith("net.neoforged")
+                        ? "net.neoforged.api.distmarker.Dist" : "net.minecraftforge.api.distmarker.Dist");
+                Object distValue = distClass.getField(want).get(null);
+                java.lang.reflect.Field uf = Class.forName("sun.misc.Unsafe").getDeclaredField("theUnsafe");
+                uf.setAccessible(true);
+                sun.misc.Unsafe unsafe = (sun.misc.Unsafe) uf.get(null);
+                java.lang.reflect.Field f = envClass.getField("dist");
+                unsafe.putObject(unsafe.staticFieldBase(f), unsafe.staticFieldOffset(f), distValue);
+                note.append(note.length() == 0 ? "" : ",").append(shortName).append(".dist=")
+                        .append(f.get(null)).append("(unsafe)");
+            } catch (Throwable t) {
+                note.append(note.length() == 0 ? "" : ",").append(shortName)
+                        .append(".dist=set-failed:").append(t.getClass().getSimpleName());
+            }
+        }
+        String evidence = "FMLEnvironment{" + note + "}";
+        NexusLogger.info(ForgeDiagnostics.PREFIX + " side=" + env.label + " FMLEnvironment dist applied: "
+                + evidence);
+        return evidence;
+    }
+
+    /**
+     * 服务端 / 客户端共用的逐类加载主体（distNote = null 为服务端路径；非 null 为客户端路径：
+     * 追加 CLIENT_SETUP 阶段并以 side=client 记账）。多 @Mod 类形态逐类容器级隔离——单类失败
+     * 不阻断同 mod 其余 @Mod 类（与 ModLoader 容器隔离同构）；单类批次下与旧语义一致：
+     * 构造失败即 instance 保持 null（constructed()=false）。首个成功构造的实例为代表实例
+     * （客户端类序已保证显式 client 类优先）。
+     */
+    private ModLoadResult loadClasses(ModArtifact artifact, NexusClassLoader loader,
+            List<String> classes, String distNote) {
+        boolean client = distNote != null;
         String modId = artifact.modId;
         Object instance = null;
-        String mainClass = entries.get(0);
+        String mainClass = classes.isEmpty() ? "" : classes.get(0);
         StringBuilder diag = new StringBuilder();
         int busSubs = 0;
         int setupRan = 0;
+        int clientSetupRan = 0;
+        int constructed = 0;
         // SA-3.5：阶段游标（与 FML ModLoadingStage 同名），失败时按阶段分类记录
         String stage = ForgeDiagnostics.STAGE_CLASS_LOAD;
         ClassLoader prevTccl = Thread.currentThread().getContextClassLoader();
@@ -197,9 +450,32 @@ public final class ForgeKernel {
             // v6 修复：TCCL = mod 舱（balm/waystones 的 ServiceLoader 在 kernel TCCL 下
             // 永远空 -> NoSuchElementException，v5 16 轮 + v6 冒烟真实根因）。
             Thread.currentThread().setContextClassLoader(loader);
-            Class<?> clazz = Class.forName(mainClass, true, loader);
-            stage = ForgeDiagnostics.STAGE_CONSTRUCT;
-            instance = constructMod(clazz, diag, modId);
+            if (client) {
+                diag.append("side=client;").append(distNote);
+            }
+            for (String entry : classes) {
+                try {
+                    stage = ForgeDiagnostics.STAGE_CLASS_LOAD;
+                    Class<?> clazz = Class.forName(entry, true, loader);
+                    stage = ForgeDiagnostics.STAGE_CONSTRUCT;
+                    Object one = constructMod(clazz, diag, modId);
+                    constructed++;
+                    if (instance == null) {
+                        instance = one;
+                        mainClass = entry;
+                    }
+                } catch (Throwable t) {
+                    // SA-3.5：ModContainer 构造链异常分类（[FORGE] 前缀，阶段 + 类别 + 根因 + mod 帧）
+                    String category = ForgeDiagnostics.STAGE_CONSTRUCT.equals(stage)
+                            ? ForgeDiagnostics.classifyConstruct(t) : ForgeDiagnostics.classify(t);
+                    String line = ForgeDiagnostics.lineWith(stage, modId, entry, t, category);
+                    Throwable root = ForgeDiagnostics.rootCause(t);
+                    // SA-4.8：逐 @Mod 类容器级隔离（单类批次 = 旧语义：instance 保持 null）
+                    NexusLogger.error(line + " (mod class isolated, batch continues)", root);
+                    diag.append("; load failed at ").append(stage).append(" [").append(category).append("]: ")
+                            .append(nexus.load.EntrypointInvoker.diagnosticOf(t)).append(" | ").append(line);
+                }
+            }
             // @Mod.EventBusSubscriber 静态订阅自动注册（真实 Forge 语义）
             stage = ForgeDiagnostics.STAGE_STATIC_SUBSCRIBE;
             for (String sub : artifact.eventBusSubscriberClasses) {
@@ -223,22 +499,49 @@ public final class ForgeKernel {
             setupRan += postSetup(net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext
                     .get().getModEventBus(), new net.neoforged.fml.event.lifecycle
                     .FMLCommonSetupEvent(modId), modId, !forgeMod);
+            String stages = "CLASS_LOAD,CONSTRUCT," + ForgeDiagnostics.STAGE_STATIC_SUBSCRIBE + ","
+                    + ForgeDiagnostics.STAGE_COMMON_SETUP;
+            if (client) {
+                // SA-4.8：CLIENT_SETUP——真实 FML SIDED_SETUP 阶段在 COMMON_SETUP 之后；MOD 总线
+                // 投递 FMLClientSetupEvent（两代事件类，本生态总线零 handler 才告警）
+                stage = STAGE_CLIENT_SETUP;
+                long clientHandlersBefore = clientBusExecuted();
+                clientSetupRan += postSetup(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
+                        .get().getModEventBus(), new net.minecraftforge.fml.event.lifecycle
+                        .FMLClientSetupEvent(modId), modId, forgeMod);
+                clientSetupRan += postSetup(net.neoforged.fml.javafmlmod.FMLJavaModLoadingContext
+                        .get().getModEventBus(), new net.neoforged.fml.event.lifecycle
+                        .FMLClientSetupEvent(modId), modId, !forgeMod);
+                long clientHandlers = clientBusExecuted() - clientHandlersBefore;
+                NexusLogger.info(ForgeDiagnostics.PREFIX + " mod=" + modId + " side=" + SideDetector.env().label
+                        + " stage=" + STAGE_CLIENT_SETUP + " handlersExecuted=" + clientHandlers
+                        + " verdict=" + (clientHandlers > 0 ? "OK" : "NO_HANDLERS"));
+                stages += "," + STAGE_CLIENT_SETUP;
+            }
             diag.append("@Mod constructed: ").append(mainClass);
             if (instance != null) {
                 diag.append(" (instance real)");
             }
             diag.append("; EventBusSubscriber classes=").append(artifact.eventBusSubscriberClasses.size());
             diag.append("; setup handlers invoked=").append(setupRan);
-            // SA-3.5：成功路径证据行（各阶段 OK，可 grep）
-            NexusLogger.info(ForgeDiagnostics.PREFIX + " mod=" + modId + " stages=CLASS_LOAD,CONSTRUCT,"
-                    + ForgeDiagnostics.STAGE_STATIC_SUBSCRIBE + "," + ForgeDiagnostics.STAGE_COMMON_SETUP
-                    + " verdict=OK class=" + mainClass + " staticSubscribers=" + busSubs
-                    + " setupHandlers=" + setupRan);
+            if (client) {
+                diag.append("; client setup handlers invoked=").append(clientSetupRan);
+                diag.append("; classes constructed=").append(constructed).append("/").append(classes.size());
+            }
+            // SA-3.5：成功路径证据行（各阶段 OK，可 grep）；SA-4.8：客户端附 side 与 clientSetup 计数
+            NexusLogger.info(ForgeDiagnostics.PREFIX + " mod=" + modId
+                    + (client ? " side=" + SideDetector.env().label : "")
+                    + " stages=" + stages
+                    + " verdict=" + (instance != null ? "OK" : "CONSTRUCT_FAILED")
+                    + " class=" + mainClass + " staticSubscribers=" + busSubs
+                    + " setupHandlers=" + setupRan
+                    + (client ? " clientSetupHandlers=" + clientSetupRan
+                            + " classesConstructed=" + constructed + "/" + classes.size() : ""));
         } catch (Throwable t) {
-            // SA-3.5：ModContainer 构造链异常分类（[FORGE] 前缀，阶段 + 类别 + 根因 + mod 帧）
-            String category = ForgeDiagnostics.STAGE_CONSTRUCT.equals(stage)
-                    ? ForgeDiagnostics.classifyConstruct(t) : ForgeDiagnostics.classify(t);
-            String entry = ForgeDiagnostics.STAGE_COMMON_SETUP.equals(stage) ? null : mainClass;
+            // SA-3.5：构造链之外（订阅/总线投递）的意外异常同样分类记录，舱隔离
+            String category = ForgeDiagnostics.classify(t);
+            String entry = ForgeDiagnostics.STAGE_COMMON_SETUP.equals(stage)
+                    || STAGE_CLIENT_SETUP.equals(stage) ? null : mainClass;
             String line = ForgeDiagnostics.lineWith(stage, modId, entry, t, category);
             Throwable root = ForgeDiagnostics.rootCause(t);
             NexusLogger.error(line + " (mod isolated, batch continues)", root);
@@ -257,10 +560,29 @@ public final class ForgeKernel {
                 runBatchStages();
             }
         }
-        ModLoadResult r = new ModLoadResult(modId, mainClass, instance, busSubs, setupRan,
-                diag.toString());
+        ModLoadResult r = client
+                ? new ModLoadResult(modId, mainClass, instance, busSubs, setupRan, diag.toString(),
+                        "client", clientSetupRan, classes.size(), constructed)
+                : new ModLoadResult(modId, mainClass, instance, busSubs, setupRan, diag.toString());
         resultsByMod.put(modId, r);
         return r;
+    }
+
+    /** SA-4.8：两代 MOD 总线累计执行计数（CLIENT_SETUP 阶段前后差值 = 该阶段真实执行数）。 */
+    private static long clientBusExecuted() {
+        ForgeKernel k = get();
+        long total = 0;
+        try {
+            total += k.modEngineForge().executedTotal();
+        } catch (Throwable ignored) {
+            // 总线不可用：按 0 计
+        }
+        try {
+            total += k.modEngineNeo().executedTotal();
+        } catch (Throwable ignored) {
+            // 总线不可用：按 0 计
+        }
+        return total;
     }
 
     /**

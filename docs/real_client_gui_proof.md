@@ -1,4 +1,4 @@
-# V9.7 真实客户端 GUI 证明链（设计文档，SA-1.16 入档 2027-01-02；§8.1–8.5 实测记录由 SA-2.15 Round 2 补录；§8.6 PASS 终态由 SA-3.13 Round 3 补录）
+# V9.7 真实客户端 GUI 证明链（设计文档，SA-1.16 入档 2027-01-02；§8.1–8.5 实测记录由 SA-2.15 Round 2 补录；§8.6 PASS 终态由 SA-3.13 Round 3 补录；§8.7 多版本验证由 SA-4.13 Round 4 补录）
 
 > **口径**：本文只陈述仓库内存世的事实——脚本/工具逐行核对、`lib/sponge-mixin.jar`
 > （fabric fork `0.17.5+mixin.0.8.7`）javap 字节码实测、`resources/` 配置实查、
@@ -9,7 +9,9 @@
 > 2027-01-02 06:41Z 复跑 `REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof,
 > no crash)`，六条红线全部满足**——真实 1.21.1 标题界面截图可见 "Nexus Loader" 按钮
 > （左上 4,4 / 120×20），`[NEXUS-GUI-PROOF] Children count` 8→9，`Mixin applied to fof`，
-> 零崩溃。§8.5 的 R2-1（脚本 `--work` 绝对化）已落地。
+> 零崩溃。§8.5 的 R2-1（脚本 `--work` 绝对化）已落地。**§8.7 为 Round 4 多版本验证**：1.20.4
+> （fdg / `aN_()V`）真实客户端 PASS（截图 528,701 B 经 VLM 实判，结构化判定按主代理口径，证据
+> 分级见该节）+ 1.21.1 三次复跑 PASS（dual_end 主轨 469,358 B / 主代理 r1 479,410 B / r2 476,973 B）。
 
 ## 1. 背景与边界
 
@@ -152,7 +154,7 @@ Component,OnPress,Narration)+setAccessible`（7 参构造器在混淆宿主上�
 （c）**`findAdd` protected 上溯**——`addRenderableOnly` 在 1.21.1 为 protected（`fod.a(fjp)`），
 `getMethod` 只返回 public 必 miss；改 `getDeclaredMethod + setAccessible` 沿类层次逐层上溯。
 
-## 5. 红线断言清单（`scripts/real_client_gui_test.sh` 第 169–175 行——Round 2 终态实查，脚本现 179 行；Round 2 中段为第 165–170 行/175 行；缺一即 FAILED）
+## 5. 红线断言清单（`scripts/real_client_gui_test.sh` 第 175–181 行——Round 4 实查，脚本现 185 行；Round 2 终态为第 169–175 行/179 行；缺一即 FAILED）
 
 | # | 断言 | 判定 | 失败原因串 |
 |---|---|---|---|
@@ -161,7 +163,7 @@ Component,OnPress,Narration)+setAccessible`（7 参构造器在混淆宿主上�
 | 3 | 崩溃报告 | `<work>/game/crash-reports/` 不存在或为空 | `crash-reports/ non-empty` |
 | 4 | 致命标记 | `VerifyError\|APPLICATION_ERROR` 命中数 = 0 | `VerifyError/APPLICATION_ERROR markers present` |
 | 5 | 目标缺失 | `was not found` 命中数 = 0（Mixin 目标解析失败零容忍） | `@Mixin target ... was not found (runtime remap broken)` |
-| 6 | 织入证据 | `Mixin applied to fof` 命中数 ≥ 1 | `Mixin applied to fof evidence missing` |
+| 6 | 织入证据 | `Mixin applied to <期望 obf 名>` 命中数 ≥ 1（第 161 行 `grep -c "Mixin applied to $EXPECTED_OBF"`；`EXPECTED_OBF` 第 62–66 行按版本自 `resources/nexus/obf/titlescreen.properties` 的 `<ver>.target` 解析：1.21.1=fof / 1.20.4=fdg / 1.18.2=eeb / 1.16.5=doy / 24w06a=fhk，缺省 fof——V9.7 R3 修正，此前硬编码 fof 在 1.20.4 上假阴性，见 §8.7.1） | `Mixin applied to fof evidence missing`（文案仍写死 fof，R4-2） |
 
 字面量与 `scripts/gate_literals.py` 共享契约同义（`GUI_PROOF` = `[NEXUS-GUI-PROOF]`，
 `NEGATIVE_MARKERS` = `VerifyError`/`APPLICATION_ERROR`），但脚本内为独立 grep
@@ -381,7 +383,8 @@ Multiplayer / Minecraft Realms 三主按钮与全景背景正常渲染**，底�
 
 **诚实边界（如实）**：
 - 本次仅 **1.21.1** 一个真实混淆宿主跑通；1.16.5 / 1.18.2 / 1.20.4 / 24w06a 的版本化 refmap
-  已入树但**未在真实客户端上实证**。
+  已入树但**未在真实客户端上实证**。**→ Round 4 更新**：1.20.4（fdg）已实证，见 §8.7；1.16.5 /
+  1.18.2 / 24w06a 仍未实证。
 - 按钮证明到"**渲染入 Screen children + 截图可见**"为止；**点击**回调
   （`NexusHooks.onNexusButtonPressed` → `[NexusLoader] Nexus button pressed on TitleScreen (real client)`）
   未在真实客户端上实证（脚本无输入注入）。
@@ -394,3 +397,48 @@ Multiplayer / Minecraft Realms 三主按钮与全景背景正常渲染**，底�
   但属如实存世的非绿项。
 - 截图判定仍以 VLM 人工复核为准（nonblank 不作判据，R2-3）；`real_client_gui.json` 仍无
   `screenshotMd5`（R2-4 开放）。
+
+### 8.7 多版本验证（Round 4：1.20.4 fdg 实证 + 1.21.1 复跑；SA-4.13 入档 2027-01-02）
+
+> 口径：本节按**证据分级**陈述——**(A)** 树内产物可复算；**(B)** 树内资源/脚本实查；**(C)** 主代理
+> 调度口径、树内无产物。本节入档**未启动任何游戏进程**，VLM 判读与 Pillow 抽样均对既有 PNG
+> 只读执行。
+
+#### 8.7.1 1.20.4（fdg / aN_）
+
+| 项 | 实测 / 实查 | 级别 |
+|---|---|---|
+| 资产 | `real_client/1.20.4/client-1.20.4.jar` 24,445,539 B；`libraries/` 52 库（SA-3.16：59,280,537 B，SHA1 全对）；`classpath.txt` 53 项（52 行，末行无换行）；`launch.properties` = `version=1.20.4` / `assetIndex=12` / `mainClass=net.minecraft.client.main.Main` / `natives=.../real_client/1.20.4/natives` / `assetsDir=.../real_client/assets` / `javaVersion=17`；`real_client/assets/indexes/12.json` 438,086 B（3813 对象全量，index 12 独有 14 个 / 5,418,330 B，含标题全景 `textures/gui/title/background/panorama_0..5.png`） | A |
+| 重映射路径 | 目标 `TitleScreen → fdg`，注入成员 `init()V → aN_()V`：`resources/nexus-title-mojmap-1.20.4.refmap.json` = `{"mappings": {"nexus/mixin/client/MixinTitleScreen": {"init()V": "aN_()V"}}}`；`resources/nexus/obf/titlescreen.properties` 含 `1.20.4.target=fdg` / `1.20.4.init=aN_` / `1.20.4.button=exg` / `1.20.4.add=a` / `1.20.4.renderable=eyj` / `1.20.4.component=vf` / `1.20.4.onPress=exg$c` 等 10 键（与 1.21.1 的 fof / aT_ / fim 同构；1.16.5 与 1.18.2 仅 5 键）；内置映射表 `resources/nexus/obf/runtime_mappings.tiny` 第 97 行 `# version 1.20.4` 块首行即 `c\tfdg\tnet.minecraft.client.gui.screens.TitleScreen`（`tools/gen_runtime_mappings.py` 生成） | B |
+| 脚本 R3 修正 | `scripts/real_client_gui_test.sh` 第 62–66 行：`EXPECTED_OBF` 按 `$VERSION.target` 从上述 properties 解析（1.21.1=fof / 1.20.4=fdg / 1.18.2=eeb / 1.16.5=doy / 24w06a=fhk，缺省 fof），第 66 行打印 `expectedObfTitle=<obf>`；第 161 行 `MIXIN_APPLIED` 改为 `grep -c "Mixin applied to $EXPECTED_OBF"`。脚本注释原文记录动机："dual_end 默认 CLIENT_HOST=1.20.4，硬编码 fof 会误判（fdg 注入成功却 FAIL 实证）"——即修正前 1.20.4 跑曾因红线 ⑥ 的 fof 字面量产生**假阴性**。残留（仅文案，不影响判定）：第 181 行失败原因串与第 184 行 PASS 终态行仍写死 "fof"，JSON 键名沿用 `mixinAppliedFoF`（对 1.20.4 实为 fdg 命中数）——R4-2 | B |
+| 截图 | `/tmp/fdg_check.png`（主代理 07:21Z 产物，**仓库树外**）：1024×768 RGB，**528,701 B**，MD5 `56febe1fc415c01d367c7d52d5cb52a2`，`tools/xwd2png.py` 同一算法 nonblank=**0.972**（三张标题界面截图中最高）。VLM（`z-ai vision`，glm-5.3-flash）实判：**主标题界面**（非无障碍引导）；"Nexus Loader" 按钮**左上角**（非原版元素）；Singleplayer / Multiplayer / Minecraft Realms / Options… / Quit Game、地球（语言）与无障碍两个图标按钮、青色斜体标语（右缘裁切，长标语常态）、MINECRAFT 标志、全景背景；**左下 "Minecraft 1.20.4"**，右下 "Copyright Mojang AB. Do not distribute!"；无明显渲染破损（全景地平线附近一小块亮斑，判读为全景素材）。Pillow 实测：按钮亮灰体 `(111,111,111)` + 1px 高亮边 `(171,171,171)` 的像素包围盒 (15,15)–(368,68)，≈ GUI scale 3 下 `bounds(4, 4, 120, 20)` 的 (12,12)–(372,72)；文字区白色字形 `(255,255,255)` + 暗阴影 `(63,63,63)` 位于 x≈87–305；按钮右侧 x≥372 为暗色全景 `(35,15,40)`。三张截图（本张 / 1.21.1 dual_end / 1.21.1 `results/real_gui/`）的按钮几何**逐像素同构**（§8.6 所写 "scale 2 ≈ 8,8–248,48" 为当时估算，以本节实测为准；"按钮独立于全景"的结论不变） | A（文件在树外） |
+| PROOF 日志 / 结构化判定 | 主代理调度口径：`[NEXUS-GUI-PROOF]` children **8 → 9**、`REAL-CLIENT-GUI: PASS`。**树内与 `/tmp` 均未找到 1.20.4 跑的 `--work` 目录**——全文件系统检索 `real_client_gui.json` / `real_client_gui.out` / `shot.log` / 含 `onboardAccessibility` 的 `options.txt` 仅命中 1.21.1 的三处（`results/real_gui/`、`results/dual_end/work/1.21.1/gui_real/`、`results/master_v8/real_gui_r{1,2}/`）；`results/dual_end/summary.json` 的 `realClientGuiFailedHosts` 仍含 1.20.4（04:55Z 旧结果，见 8.7.2） | C |
+
+#### 8.7.2 1.21.1（fof / aT_）复跑（树内产物）
+
+| 跑 | 时刻 (UTC) | 结构化判定 | 截图 | 终态 |
+|---|---|---|---|---|
+| dual_end 主轨 `[2b-A]`（`--hosts 1.21.1 --slots 14`） | 07:32–07:33Z | `results/dual_end/work/1.21.1/gui_real/real_client_gui.json` = PASS：proof=1 / screenshot=1 / **shotBytes=469358** / crashReports=0 / fatalMarkers=0 / mixinAppliedFoF=1 / targetMissing=0 / **elapsedSec=20**；judge 侧 `realClientGui.assertOk=true`、`guiProof.assertOk=true`、`negativeGate.tripped=false`（`results/dual_end/dual_1.21.1.json`） | 469,358 B，MD5 `93124ea42c80ba9c6f0a5917abc6be52`，nonblank 0.848 | `REAL-CLIENT-GUI: PASS (proof+screenshot+mixin-applied-to-fof, no crash)`，runnerRc=0 |
+| 主代理复跑 r1 | 07:40Z | `results/master_v8/real_gui_r1/real_client_gui.json` = PASS：shotBytes=479410 / elapsedSec=30，其余字段全绿 | 479,410 B，MD5 `d6ba828aa3c1b7e5b3b424a7e5144932`，nonblank 0.757 | PASS |
+| 主代理复跑 r2 | 07:44Z | `results/master_v8/real_gui_r2/real_client_gui.json` = PASS：shotBytes=476973 / elapsedSec=70，其余字段全绿 | 476,973 B，MD5 `fe3aae57495e46f5bae1692da3bc2f7f`，nonblank 0.749 | PASS |
+
+dual_end 跑日志关键行（`results/dual_end/work/1.21.1/gui_real/real_client_gui.out`，24,087 B，原文时序）：07:32:33.701 `BASE-VERSION: 1.21.1 (from L3)` → 07:32:34.511 `[NEXUS] Runtime IRemapper active: 119771 mappings (8305 classes, 111466 members), host=1.21.1` → 07:32:34.597 `title shard registered: nexus-title-mojmap.mixins.json (V9.7 IRemapper path: ... -> fof ...)` → 07:32:34.739 `TitleScreenConfigPlugin: versioned refmap for 1.21.1 -> nexus-title-mojmap-1.21.1.refmap.json (init()V -> aT_ ()V)` → `Remapping refMap nexus-title-mojmap-1.21.1.refmap.json using remapper chain` → 07:32:34.795 `F3 GUI mixin gate ... -> APPLY` → 07:32:41 `Mixing MixinTitleScreen from nexus-title-mojmap.mixins.json into fof` → `[NEXUS] Mixin applied to fof` / `Mixin transform fof: 12492B -> 13070B (changed=true)` → 07:32:41 `Setting user: NexusProof` / `Backend library: LWJGL version 3.3.3+5` → 07:32:47 `Error starting SoundSystem. Turning off sounds & music`（无声卡，不阻断）→ 07:32:48 `[NEXUS-GUI-PROOF] ... Children count: 8` → `9`（两个 init 轮次）。与 §8.6 同一链路，证明**可重复**：三跑三 PASS，起跑到 PROOF 20s / 30s / 70s 随负载波动；截图字节数 469,358 / 479,410 / 476,973 与 MD5 互异（全景与闪烁标语帧间变化），按钮几何一致。
+
+同一次 dual_end 跑的宿主级判定（`results/dual_end/dual_1.21.1.json` / `summary.json`，generatedAt 2027-01-02T07:33:16Z）如实附注：14 槽 **DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2**，`BASE-VERSION: 1.21.1 (from L4)` assert=PASS，`negativeGate.tripped=false`；但 `hostVerdict=HOST_CLIENT_FAILURES`、runner `DUAL_EXIT=1`——3 个 CLIENT_FAIL 槽（Botania / Jade / EssentialsX）`clientCrashed=true` + `negativeGateHit=[VerifyError]` 使整宿主判 FAILED。`summary.json` 的 `realClientGuiFailedHosts` 仍列 1.16.5 / 1.18.2 / **1.20.4** / 24w06a：本次仅重跑 1.21.1，其余四行沿用 04:55Z 结果（当时脚本仍硬编码 fof，且无 1.20.4 资产），与 8.7.1 的 1.20.4 PASS 不矛盾但**尚未回填**（R4-3）。
+
+#### 8.7.3 多版本矩阵（如实）
+
+| 宿主 | obf TitleScreen / init | 版本化 refmap | 真实客户端资产 | 真实客户端 GUI | 证据级别 |
+|---|---|---|---|---|---|
+| 1.20.4 | `fdg` / `aN_()V` | `nexus-title-mojmap-1.20.4.refmap.json` | ✓（SA-3.16） | PASS（主代理口径；截图 VLM 实判 + 像素旁证，文件在树外） | B + C（A 在树外） |
+| 1.21.1 | `fof` / `aT_()V` | `nexus-title-mojmap-1.21.1.refmap.json` | ✓ | PASS ×3（§8.6 + 本节） | A |
+| 1.18.2 | `eeb` / `b()V` | ✓ | ✗ | 未实证 | — |
+| 1.16.5 | `doy` / `b()V` | ✓ | ✗ | 未实证 | — |
+| 24w06a | `fhk` / `aO_()V` | ✓ | ✗ | 未实证 | — |
+
+#### 8.7.4 REQUEST（Round 4 新增）
+
+- **R4-1（证据落盘，优先）**：请主代理把 1.20.4 跑的 `--work` 目录（`real_client_gui.json` / `.out` / `shot.log` / 截图 / `game/`）落至树内（如 `results/real_gui_1204/`），至少把 `/tmp/fdg_check.png` 复制入树——否则 8.7.1 的 PASS 仅以调度口径 + 树外截图存世，`/tmp` 随沙箱回收即失传。若复跑：`bash scripts/real_client_gui_test.sh --version 1.20.4 --work results/real_gui_1204`（本代理禁止启动游戏，未执行）。
+- R4-2（脚本文案）：`scripts/real_client_gui_test.sh` 第 181 / 184 行的 "Mixin applied to fof evidence missing" / "mixin-applied-to-fof" 与 JSON 键 `mixinAppliedFoF` 在非 fof 宿主上名实不符；建议改为 `mixinAppliedObf` + 终态行 `mixin-applied-to-<obf>`（`scripts/gate_literals.py` 的 `MIXIN_APPLIED_FOF` 锚点与 `scripts/code_review.sh` G2 需同步，非本代理文件）。
+- R4-3（summary 回填）：以 `--hosts 1.20.4` 复跑 dual_end 后，`summary.json` 的 1.20.4 行将随 `EXPECTED_OBF=fdg` 修正与 1.20.4 资产转为 `realClientGui=PASS`（待主代理调度；须先满足 dual_end 的 1.20.4 服务端前置）。
+- R4-4：1.18.2 / 24w06a / 1.16.5 三宿主资产拉取（`python3 scripts/fetch_real_client.py --version <ver>`；1.16.5 的 vanilla 清单标 Java 8，沙箱仅 JDK 21 在位，需先核对 `launch.properties` 的 `javaVersion` 可用性）+ 复跑，补齐矩阵；按钮**点击**回调（R2 边界）仍待 xdotool 注入。

@@ -163,6 +163,13 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
    的根因实录保留在 §8.1–8.5。**边界（如实）**：仅 1.21.1 一个真实混淆宿主跑通（其余四宿主
    版本化 refmap 已入树、未在真实客户端实证）；按钮点击行为未实证（仅渲染入 children + 截图
    可见）；沙箱无声卡产生 OpenAL ERROR 行但不阻断（详录 `docs/real_client_gui_proof.md` §8.6）。
+   **Round 4 多版本更新（SA-4.13）**：**1.20.4（`fdg` / `aN_()V`）亦已实证**——真实 1.20.4 客户端
+   截图 528,701 B（`/tmp/fdg_check.png`，MD5 `56febe1f…`，树外）经 VLM 实判为标题界面，"Nexus Loader"
+   按钮左上角、版本串 "Minecraft 1.20.4"，按钮像素几何与 1.21.1 逐像素同构；结构化判定
+   （`children 8 → 9`、`REAL-CLIENT-GUI: PASS`）按主代理口径，树内未落 1.20.4 的 `--work` 目录
+   （证据分级与 R4-1 落盘请求见 `docs/real_client_gui_proof.md` §8.7）。1.21.1 另三次复跑
+   （dual_end 主轨 469,358 B / 主代理 r1 479,410 B / r2 476,973 B）均 PASS，证明链可重复。
+   **仍未实证：1.16.5 / 1.18.2 / 24w06a；按钮点击行为。**
 2. **v8 FAILED 家族未重跑**：v8 判定 FAILED_DIAGNOSED 388/1168（出处：
    `results_v8_0/master_v8_summary.json`）；v8 战报正文随沙箱回收失传，
    其失败槽位的"下一层修复路径"未经本轮复测，不把 v6 报告 §3 的修复路径
@@ -174,7 +181,13 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 4. **v7 无战报存世**：唯一证据 `dist/nexus-loader-v7-reference.jar`（见
    `CHANGELOG.md` v7 节），不虚构其改动。
 5. **终态指标已回填但为在途快照**：见下节，槽位已由 `tools/verify_docs.py --fix` 复算回填
-   （v9.7 Round 3 快照，06:50Z），并行子代理在途落码可能造成漂移，以集成时复算为准。
+   （v9.7 Round 4 快照，SA-4.13），并行子代理在途落码可能造成漂移，以集成时复算为准；
+   Round 4 复算时点的在途红项（空壳/覆盖率非零）属并行落码中间态，文档只回填不改代码。
+6. **dual_end 1.21.1 宿主级非绿（2027-01-02 07:33Z，`results/dual_end/dual_1.21.1.json`）**：14 槽
+   DUAL_OK 6 / CLIENT_FAIL 3 / BOTH_FAIL 2 / SERVER_ONLY 1 / CLIENT_ONLY 2，BASE-VERSION 与
+   realClientGui 均 PASS、`negativeGate.tripped=false`，但 `hostVerdict=HOST_CLIENT_FAILURES`
+   （3 槽 `clientCrashed=true` + `negativeGateHit=[VerifyError]`）；`summary.json` 其余四宿主行
+   沿用 04:55Z 旧值（1.20.4 行未回填）。
 
 ## §7 语料与证据目录清单（corpus）
 
@@ -185,7 +198,7 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 | `tools/` | 生成器与分析工具面（StubGenerator.java、ast_analyzer.py、verify_docs.py、xwd2png.py（v9.7 XWD→PNG）等） |
 | `scripts/` | 构建/拆分/主控/验收/聚合脚本（build.sh、split-kernel-api.py、master_test_runner_v4.sh、master_test_runner_v8.sh、test_installer.sh、aggregate_v8.py、real_client_gui_test.sh / fetch_real_client.py（v9.7 真实客户端证明链）等） |
 | `docs/` | 设计文档（v9.7 真实客户端 GUI 证明链 real_client_gui_proof.md）与继承链产物（inheritance/） |
-| `real_client/` | 真实 Mojang 客户端资产（1.21.1 client jar + libraries + natives + assets；v9.7 证明链输入） |
+| `real_client/` | 真实 Mojang 客户端资产（1.21.1 + 1.20.4 client jar + libraries + natives + assets 索引 17/12；v9.7 证明链输入） |
 | `dist/` | 构建制品与 maven/lib/fixtures 布局 |
 | `verifier-src/` | nexus-verifier 轮次验收 mod 源码 |
 | `legacy-stubs/` | 1.16.5 mojmap 存根 |
@@ -210,21 +223,24 @@ no-throw（任何崩溃兜底归一 UNRESOLVED）；`diagnostics()` 每级一条
 > 不一致 → 文档查证 missing+1）。回收前 v9 会话真实基线（`RECOVERY_V9.md` §1）：
 > 7406 文件六类全 0、覆盖率 100.000%（32362 方法 = 4853 状态化 + 25918 留痕 +
 > 1518 手写，empty=0）——重建管线完成后以新实测值回填，不沿用旧值。
-> **v9.7 Round 3 快照**（2027-01-02 06:50Z，SA-3.13 文档同步 `verify_docs.py --fix` 复算
-> 回填，具体值以表内锚点为准）：Round 2 快照的两个在途红项（`bodies.empty=1`、
-> `findings.UOE=1`）本次复算已归零，六类空壳全 0、empty=0、覆盖率 100.000%；Round 3
-> 并行子代理仍在落码（本代理会话内 methods.total 30817 → 30821 → 30853 → 30869 → 30904 持续漂移），按
-> 运行时点 `--fix` 回填，后续漂移由 verify_docs 如实报 missing，文档只回填复算值不改代码。
+> **v9.7 Round 4 快照**（2027-01-02 07:58Z，SA-4.13 文档同步 `verify_docs.py --fix` 终跑复算
+> 回填，具体值以表内锚点为准）：07:53Z `--fix` 回填 15 项、missing=0；07:56Z / 07:58Z 两次终跑各再回填 4 项
+> （并行落码漂移 31137→31140→31141 / 3951→3954→3955）、missing=0，随即只读复核 missing=0。与 Round 3 快照
+> （06:50Z，30904 / 1585 / 25507 / 3812 / 100.000 / 0 / 7793，六类全 0）相比，methods.total +237、手写 +143，
+> 但 **Round 4 并行子代理在途落码带来非零在途红项**：`bodies.empty=40`、覆盖率 99.872%、
+> `EMPTY_BODY=12` / `LITERAL_BODY=19` / `EMPTY_CTOR=9`（UOE / NOT_IMPL / MARKER 仍为 0）——属并行
+> 落码中间态（本代理只改文档，未触碰 src），文档只回填复算值不改代码；门禁 [1/8]/[3/8]/[7/8]
+> 对应项当前会 FAIL，需各文件属主在 Round 4 收尾时归零。后续漂移由 verify_docs 如实报 missing。
 
 | 指标 | 值 | 复算来源 |
 |---|---|---|
-| 方法总数 | <!--VERIFY:metric=methods.total--> 30952 | `tools/coverage_checker.py` |
+| 方法总数 | <!--VERIFY:metric=methods.total--> 31152 | `tools/coverage_checker.py` |
 | 状态化数 | <!--VERIFY:metric=methods.stateful--> 1585 | `tools/coverage_checker.py` |
-| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25507 | `tools/coverage_checker.py` |
-| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3860 | `tools/coverage_checker.py` |
+| 行为留痕数 | <!--VERIFY:metric=methods.recorded--> 25601 | `tools/coverage_checker.py` |
+| 手写真实逻辑数 | <!--VERIFY:metric=methods.handwritten--> 3966 | `tools/coverage_checker.py` |
 | API 面覆盖率（%） | <!--VERIFY:metric=coverage.percent--> 100.000 | `tools/coverage_checker.py` |
 | 空壳方法体数（empty） | <!--VERIFY:metric=bodies.empty--> 0 | `tools/coverage_checker.py` |
-| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7793 | `tools/ast_analyzer.py` |
+| AST 扫描文件数 | <!--VERIFY:metric=files.scanned--> 7823 | `tools/ast_analyzer.py` |
 | 空壳分类 EMPTY_BODY | <!--VERIFY:metric=findings.EMPTY_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 LITERAL_BODY | <!--VERIFY:metric=findings.LITERAL_BODY--> 0 | `tools/ast_analyzer.py` |
 | 空壳分类 UOE | <!--VERIFY:metric=findings.UOE--> 0 | `tools/ast_analyzer.py` |

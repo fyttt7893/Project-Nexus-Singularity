@@ -14,7 +14,7 @@
 13  TConstruct-1.16.5-3.3.4.335.jar              forge     1.16.5   FAILED_DIAGNOSED       -          FAILED
 14  Mekanism-1.20.1-10.4.16.80.jar               forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
 15  waystones-forge-1.20.1-14.1.21.jar           forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
-16  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   FAILED_DIAGNOSED       -          FAILED
+16  jei-1.20.1-forge-15.75.0.244.jar             forge     1.20.1   NEXUS_LOADED           -          LOADED
 17  Clumps-neoforge-1.20.2-13.0.0.6.jar          neoforge  1.20.2   NEXUS_LOADED           -          LOADED
 18  spark-1.10.61-neoforge.jar                   neoforge  1.20.4   NEXUS_LOADED           spark:     LOADED
 19  Clumps-neoforge-1.21.1-19.0.0.1.jar          neoforge  1.21.1   NEXUS_LOADED           -          LOADED
@@ -45,7 +45,7 @@
 44  krypton-0.2.8.jar                            fabric    1.21.1   NEXUS_LOADED           -          LOADED
 45  noisium-fabric-2.3.0+mc1.20-1.20.1.jar       quilt     1.20.1   NEXUS_LOADED           -          LOADED
 46  sodium-fabric-0.5.13+mc1.20.1.jar            quilt     1.20.1   NEXUS_LOADED           -          LOADED
-47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED    -          FAILED
+47  qfapi-7.7.0_qsl-6.3.0_fapi-0.92.2_mc-1.20.1.jar quilt     1.20.1   RECOGNIZED_ISOLATED[LIBRARY:isolated-by-design] -          LOADED
 48  lithium-fabric-mc1.20.1-0.11.4.jar           quilt     1.20.1   NEXUS_LOADED           -          LOADED
 49  alternate-current-mc1.20-1.9.0.jar           quilt     1.20.1   NEXUS_LOADED           -          LOADED
 50  ferritecore-6.0.3-fabric.jar                 quilt     1.20.4   NEXUS_LOADED           -          LOADED
@@ -68,10 +68,12 @@
 67  fixture-dropin.jar                           none      pre-classic-era RECOGNIZED_ISOLATED    -          SANDBOXED
 68  fixture-mixina.jar                           fabric    *        NEXUS_LOADED           -          LOADED
 69  fixture-mixinb.jar                           fabric    *        NEXUS_LOADED           -          LOADED
-70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
-71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED    -          FAILED
+70  fixture-sharedlib-v1.jar                     none      *        RECOGNIZED_ISOLATED[LIBRARY:isolated-by-design] -          LOADED
+71  fixture-sharedlib-v2.jar                     none      *        RECOGNIZED_ISOLATED[LIBRARY:isolated-by-design] -          LOADED
 72  fixture-autocontent.jar                      fabric    1.20.4   NEXUS_LOADED           -          LOADED
 73  fixture-sideclient.jar                       fabric    1.20.4   NEXUS_LOADED           -          LOADED
 
-FUNCTIONAL 12 / LOADED 45 / FAILED 16 / TOTAL 73
+FUNCTIONAL 12 / LOADED 49 / FAILED 12 / TOTAL 73
 ABSENT 0 / 73 total (0.0%)
+LIBRARY 3 / 73 total (4.1%) — isolated library/container jar counted as LOADED (R9-1)
+HOST_HANG 0 / 73 total (0.0%)

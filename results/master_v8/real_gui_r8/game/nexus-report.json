@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2027-01-02T08:06:15.622Z",
+  "nexusLoaderVersion": "2.0.0",
+  "baseGameVersion": "1.21.1",
+  "hostMode": "vanilla",
+  "mixinPipeline": "ONLINE",
+  "javaVersion": "21.0.13.1",
+  "dropInSandboxed": [],
+  "complete": true,
+  "probePhase": "done",
+  "sideDetection": "client (forced by -Dnexus.side=client || L1[-Dnexus.side=client] | L2[sun.java.command client-markers=[--accessToken, --assetIndex, --assetsDir, --username, --userType] cmd=net.minecraft.client.main.Main --username NexusProof --version 1.21.1 --gameDir /home/z/my-project/nexus-main/results...] | L3[net.minecraft.client.main.Main resolvable via context-loader(jdk.internal.loader.ClassLoaders$AppClassLoader@76ed5528)]); mixin=null; probes=[net.minecraft.client.main.Main, net.minecraft.client.Minecraft]/[net.minecraft.server.dedicated.DedicatedServer, net.minecraft.server.MinecraftServer]",
+  "channels": {
+    "listenerOnline": true,
+    "boundPort": 25999,
+    "dispatchCount": 0,
+    "channels": [
+      {
+        "id": "nexus:main",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:mod-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      },
+      {
+        "id": "nexus:registry-sync",
+        "side": 3,
+        "protocol": "1",
+        "owner": "nexus-kernel"
+      }
+    ],
+    "handshakesServed": []
+  },
+  "registrySync": {
+    "hostBlockKeyCount": 0,
+    "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sample": []
+  },
+  "conflicts": {
+    "autoMode": false,
+    "interactive": false,
+    "persistedDecisions": 0,
+    "pending": 0,
+    "resolved": 0,
+    "pendingConflicts": []
+  },
+  "mixinMatrix": {
+    "targetsTracked": 0,
+    "configs": 0,
+    "conflictsFound": 0,
+    "coExistTargets": 0,
+    "methodLevelConflicts": 0,
+    "opaqueConflicts": 0,
+    "transformFailures": [],
+    "conflictPolicy": "AUTO",
+    "pipelineDegraded": false,
+    "transformFailureClasses": 0,
+    "staleDisabledPruned": 0,
+    "staleTargetDecisions": 0,
+    "staleTargetDecisionsRemoved": 0,
+    "registrationSkipped": [],
+    "kernelShardWhitelist": [
+      "nexus-presence.mixins.json",
+      "nexus-server-obf.mixins.json",
+      "nexus-title-mojmap.mixins.json",
+      "nexus-title-obf.mixins.json",
+      "nexus.mixins.json"
+    ],
+    "kernelNameShadows": [],
+    "persistedDecisionsMalformed": 0,
+    "persistedDecisionsReadFailed": false,
+    "reconciler": {
+      "policy": "AUTO",
+      "collisions": 0,
+      "collisionDetail": [],
+      "arbitrations": [],
+      "sessionDisabled": [],
+      "decisionRecords": [],
+      "fingerprintRemovals": 0
+    },
+    "conflictMatrix": []
+  },
+  "autoContent": {
+    "injectedKeys": [],
+    "assetsPorted": []
+  },
+  "summary": {
+    "total": 0,
+    "hostDelegated": 0,
+    "nexusLoaded": 0,
+    "isolatedProbed": 0,
+    "recognizedIsolated": 0,
+    "timeout": 0,
+    "unreadable": 0,
+    "unprobed": 0,
+    "nsmeFamilyCounts": {}
+  },
+  "artifacts": [],
+  "unprobedArtifacts": []
+}

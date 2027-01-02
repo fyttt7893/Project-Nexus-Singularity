@@ -1,0 +1,1 @@
+LOGIN_EVIDENCE=LOGIN_DISCONNECT reason={"translate":"disconnect.genericReason","with":["Internal Exception: io.netty.handler.codec.DecoderException: Failed to decode packet 'serverbound/minecraft:hello'"]}

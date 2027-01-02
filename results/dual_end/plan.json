@@ -1,198 +1,152 @@
 {
- "generatedAt": "2027-01-02T06:55:32+00:00",
+ "generatedAt": "2027-01-02T07:31:47+00:00",
  "hosts": [
-  "1.16.5",
-  "1.18.2",
-  "1.20.4",
-  "1.21.1",
-  "24w06a"
+  "1.21.1"
  ],
- "slotsPerHost": 16,
- "modsetSource": "quota:round_v4_01.json (前 16 槽)",
+ "slotsPerHost": 14,
+ "modsetSource": "explicit:14 files",
  "clientHost": "1.20.4",
  "modset": [
   {
    "idx": 1,
-   "file": "Clumps-6.0.0.28.jar",
-   "eco": "forge",
-   "mc": "1.16.5",
-   "sha1": "4992a8d2d0d0c8d01f72f2a55af3e625c94e7db2",
+   "file": "Botania-1.20.1-457-FORGE.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
    "stageDir": "mods",
-   "path": "data/component_pool/Clumps-6.0.0.28.jar"
+   "path": "data/component_pool/Botania-1.20.1-457-FORGE.jar"
   },
   {
    "idx": 2,
-   "file": "spark-1.10.37-forge.jar",
-   "eco": "forge",
-   "mc": "1.19.2",
-   "sha1": "74b6892e6df6f764c4b8833ad0547bfa46457be0",
+   "file": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
    "stageDir": "mods",
-   "path": "data/component_pool/spark-1.10.37-forge.jar"
+   "path": "data/component_pool/Clumps-neoforge-1.21.1-19.0.0.1.jar"
   },
   {
    "idx": 3,
+   "file": "FarmersDelight-1.21.1-1.3.4.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/FarmersDelight-1.21.1-1.3.4.jar"
+  },
+  {
+   "idx": 4,
+   "file": "ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/ImmersiveEngineering-1.21.1-12.4.2-194.jar"
+  },
+  {
+   "idx": 5,
+   "file": "Jade-1.21.1-NeoForge-15.11.0.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/Jade-1.21.1-NeoForge-15.11.0.jar"
+  },
+  {
+   "idx": 6,
+   "file": "LuckPerms-Bukkit-5.5.95.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/LuckPerms-Bukkit-5.5.95.jar"
+  },
+  {
+   "idx": 7,
+   "file": "Mekanism-1.21.1-10.7.20.86.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/Mekanism-1.21.1-10.7.20.86.jar"
+  },
+  {
+   "idx": 8,
+   "file": "CoreProtect-CE-25.0.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/CoreProtect-CE-25.0.jar"
+  },
+  {
+   "idx": 9,
+   "file": "EssentialsX-2.20.1.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/EssentialsX-2.20.1.jar"
+  },
+  {
+   "idx": 10,
+   "file": "GriefPrevention.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/GriefPrevention.jar"
+  },
+  {
+   "idx": 11,
+   "file": "Dynmap-3.7-beta-8-spigot.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/Dynmap-3.7-beta-8-spigot.jar"
+  },
+  {
+   "idx": 12,
+   "file": "Chunky-1.3.146.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
+   "stageDir": "mods",
+   "path": "data/component_pool/Chunky-1.3.146.jar"
+  },
+  {
+   "idx": 13,
    "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
    "stageDir": "mods",
    "path": "data/component_pool/Clumps-forge-1.20.1-12.0.0.4.jar"
   },
   {
-   "idx": 4,
-   "file": "spark-1.10.58-forge.jar",
-   "eco": "forge",
-   "mc": "1.20.4",
-   "sha1": "ffeba48e7245d8762d80a3645bf827fb9d48f153",
-   "stageDir": "mods",
-   "path": "data/component_pool/spark-1.10.58-forge.jar"
-  },
-  {
-   "idx": 5,
-   "file": "create-1.20.1-6.0.8.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
-   "stageDir": "mods",
-   "path": "data/component_pool/create-1.20.1-6.0.8.jar"
-  },
-  {
-   "idx": 6,
-   "file": "MITE-1.6.4-R196-dropin.jar",
-   "eco": "forge",
-   "mc": "1.6.4",
-   "sha1": "eb317ba296c2e93516d3116bb9153ed6598c947d",
-   "stageDir": "mods",
-   "path": null
-  },
-  {
-   "idx": 7,
-   "file": "BTWMod4-B0000003-dropin.jar",
-   "eco": "forge",
-   "mc": "1.5.2",
-   "sha1": "45302171903f31b9ddbef534099c6092c6bfd1dc",
-   "stageDir": "mods",
-   "path": null
-  },
-  {
-   "idx": 8,
-   "file": "PortalGun-1.10.2-6.0.1-fix-1.jar",
-   "eco": "forge",
-   "mc": "1.10.2",
-   "sha1": "bcf39e1c1fb7f2c24e38598e1d17b79ea1f973c5",
-   "stageDir": "mods",
-   "path": "data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar"
-  },
-  {
-   "idx": 9,
-   "file": "PortalGun-1.12.2-7.1.0.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "sha1": "2796a6f3723be6fddfdc547a59cc4420a34d823d",
-   "stageDir": "mods",
-   "path": "data/heavy_pool/PortalGun-1.12.2-7.1.0.jar"
-  },
-  {
-   "idx": 10,
-   "file": "Morph-1.12.2-7.2.1.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "sha1": "523e25e2ccd2f7fda2695f703406e6a2d49f65ab",
-   "stageDir": "mods",
-   "path": "data/heavy_pool/Morph-1.12.2-7.2.1.jar"
-  },
-  {
-   "idx": 11,
-   "file": "Morph-1.16.5-10.2.1.jar",
-   "eco": "forge",
-   "mc": "1.16.5",
-   "sha1": "1bda9129fc8cef6e270e3e5f414ef8b7dc442d27",
-   "stageDir": "mods",
-   "path": "data/heavy_pool/Morph-1.16.5-10.2.1.jar"
-  },
-  {
-   "idx": 12,
-   "file": "SRParasites-1.12.2v1.9.21.jar",
-   "eco": "forge",
-   "mc": "1.12.2",
-   "sha1": "17225b532334c4652a698be3d41d819af2b0f051",
-   "stageDir": "mods",
-   "path": "data/heavy_pool/SRParasites-1.12.2v1.9.21.jar"
-  },
-  {
-   "idx": 13,
-   "file": "TConstruct-1.16.5-3.3.4.335.jar",
-   "eco": "forge",
-   "mc": "1.16.5",
-   "sha1": "bfccf8cb255bc64101c0ae27cac7f3b386b88078",
-   "stageDir": "mods",
-   "path": null
-  },
-  {
    "idx": 14,
-   "file": "Mekanism-1.20.1-10.4.16.80.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "sha1": "b7f12ae710888b01746507a0aa8cb375f5897158",
+   "file": "Literally-Nothing.jar",
+   "eco": "unknown",
+   "mc": "*",
+   "sha1": null,
    "stageDir": "mods",
-   "path": "data/component_pool/Mekanism-1.20.1-10.4.16.80.jar"
-  },
-  {
-   "idx": 15,
-   "file": "waystones-forge-1.20.1-14.1.21.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
-   "stageDir": "mods",
-   "path": "data/component_pool/waystones-forge-1.20.1-14.1.21.jar"
-  },
-  {
-   "idx": 16,
-   "file": "jei-1.20.1-forge-15.75.0.244.jar",
-   "eco": "forge",
-   "mc": "1.20.1",
-   "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
-   "stageDir": "mods",
-   "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar"
+   "path": "data/component_pool/Literally-Nothing.jar"
   }
  ],
  "assets": {
   "versionManifest": "data/version_manifest.json",
   "serverJars": {
-   "1.16.5": {
-    "path": "versions/1.16.5/server-1.16.5.jar",
-    "present": true,
-    "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
-    "sha1Ok": true
-   },
-   "1.18.2": {
-    "path": "versions/1.18.2/server-1.18.2.jar",
-    "present": true,
-    "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
-    "sha1Ok": true
-   },
-   "1.20.4": {
-    "path": "versions/1.20.4/server-1.20.4.jar",
-    "present": true,
-    "sha1": "8dd1a28015f51b1803213892b50b7b4fc76e594d",
-    "sha1Ok": true
-   },
    "1.21.1": {
     "path": "versions/1.21.1/server-1.21.1.jar",
     "present": true,
     "sha1": "59353fb40c36d304f2035d51e7d6e6baa98dc05c",
     "sha1Ok": true
-   },
-   "24w06a": {
-    "path": "versions/24w06a/server-24w06a.jar",
-    "present": true,
-    "sha1": "703cffc390ff71b7900d7a4356f48bc2108b448e",
-    "sha1Ok": true
    }
   },
   "loaderJar": {
    "path": "dist/nexus-loader.jar",
-   "bytes": 3591586
+   "bytes": 3649751
   },
   "clientJar": {
    "path": "versions/1.20.4/client-1.20.4.jar",
@@ -200,114 +154,100 @@
    "bytes": 24445539
   },
   "modset": {
-   "Clumps-6.0.0.28.jar": {
-    "path": "data/component_pool/Clumps-6.0.0.28.jar",
-    "bytes": 18397,
-    "sha1Ok": true
+   "Botania-1.20.1-457-FORGE.jar": {
+    "path": "data/component_pool/Botania-1.20.1-457-FORGE.jar",
+    "bytes": 12227976,
+    "sha1Ok": null
    },
-   "spark-1.10.37-forge.jar": {
-    "path": "data/component_pool/spark-1.10.37-forge.jar",
-    "bytes": 2976410,
-    "sha1Ok": true
+   "Clumps-neoforge-1.21.1-19.0.0.1.jar": {
+    "path": "data/component_pool/Clumps-neoforge-1.21.1-19.0.0.1.jar",
+    "bytes": 18382,
+    "sha1Ok": null
+   },
+   "FarmersDelight-1.21.1-1.3.4.jar": {
+    "path": "data/component_pool/FarmersDelight-1.21.1-1.3.4.jar",
+    "bytes": 3160490,
+    "sha1Ok": null
+   },
+   "ImmersiveEngineering-1.21.1-12.4.2-194.jar": {
+    "path": "data/component_pool/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+    "bytes": 14232121,
+    "sha1Ok": null
+   },
+   "Jade-1.21.1-NeoForge-15.11.0.jar": {
+    "path": "data/component_pool/Jade-1.21.1-NeoForge-15.11.0.jar",
+    "bytes": 738061,
+    "sha1Ok": null
+   },
+   "LuckPerms-Bukkit-5.5.95.jar": {
+    "path": "data/component_pool/LuckPerms-Bukkit-5.5.95.jar",
+    "bytes": 1509558,
+    "sha1Ok": null
+   },
+   "Mekanism-1.21.1-10.7.20.86.jar": {
+    "path": "data/component_pool/Mekanism-1.21.1-10.7.20.86.jar",
+    "bytes": 12206554,
+    "sha1Ok": null
+   },
+   "CoreProtect-CE-25.0.jar": {
+    "path": "data/component_pool/CoreProtect-CE-25.0.jar",
+    "bytes": 14177875,
+    "sha1Ok": null
+   },
+   "EssentialsX-2.20.1.jar": {
+    "path": "data/component_pool/EssentialsX-2.20.1.jar",
+    "bytes": 3070345,
+    "sha1Ok": null
+   },
+   "GriefPrevention.jar": {
+    "path": "data/component_pool/GriefPrevention.jar",
+    "bytes": 365225,
+    "sha1Ok": null
+   },
+   "Dynmap-3.7-beta-8-spigot.jar": {
+    "path": "data/component_pool/Dynmap-3.7-beta-8-spigot.jar",
+    "bytes": 11659463,
+    "sha1Ok": null
+   },
+   "Chunky-1.3.146.jar": {
+    "path": "data/component_pool/Chunky-1.3.146.jar",
+    "bytes": 289159,
+    "sha1Ok": null
    },
    "Clumps-forge-1.20.1-12.0.0.4.jar": {
     "path": "data/component_pool/Clumps-forge-1.20.1-12.0.0.4.jar",
     "bytes": 20300,
-    "sha1Ok": true
+    "sha1Ok": null
    },
-   "spark-1.10.58-forge.jar": {
-    "path": "data/component_pool/spark-1.10.58-forge.jar",
-    "bytes": 3127308,
-    "sha1Ok": true
-   },
-   "create-1.20.1-6.0.8.jar": {
-    "path": "data/component_pool/create-1.20.1-6.0.8.jar",
-    "bytes": 19170905,
-    "sha1Ok": true
-   },
-   "MITE-1.6.4-R196-dropin.jar": null,
-   "BTWMod4-B0000003-dropin.jar": null,
-   "PortalGun-1.10.2-6.0.1-fix-1.jar": {
-    "path": "data/heavy_pool/PortalGun-1.10.2-6.0.1-fix-1.jar",
-    "bytes": 1705237,
-    "sha1Ok": true
-   },
-   "PortalGun-1.12.2-7.1.0.jar": {
-    "path": "data/heavy_pool/PortalGun-1.12.2-7.1.0.jar",
-    "bytes": 1717073,
-    "sha1Ok": true
-   },
-   "Morph-1.12.2-7.2.1.jar": {
-    "path": "data/heavy_pool/Morph-1.12.2-7.2.1.jar",
-    "bytes": 1061182,
-    "sha1Ok": true
-   },
-   "Morph-1.16.5-10.2.1.jar": {
-    "path": "data/heavy_pool/Morph-1.16.5-10.2.1.jar",
-    "bytes": 1277555,
-    "sha1Ok": true
-   },
-   "SRParasites-1.12.2v1.9.21.jar": {
-    "path": "data/heavy_pool/SRParasites-1.12.2v1.9.21.jar",
-    "bytes": 27022807,
-    "sha1Ok": true
-   },
-   "TConstruct-1.16.5-3.3.4.335.jar": null,
-   "Mekanism-1.20.1-10.4.16.80.jar": {
-    "path": "data/component_pool/Mekanism-1.20.1-10.4.16.80.jar",
-    "bytes": 12558456,
-    "sha1Ok": true
-   },
-   "waystones-forge-1.20.1-14.1.21.jar": {
-    "path": "data/component_pool/waystones-forge-1.20.1-14.1.21.jar",
-    "bytes": 536782,
-    "sha1Ok": true
-   },
-   "jei-1.20.1-forge-15.75.0.244.jar": {
-    "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar",
-    "bytes": 6629966,
-    "sha1Ok": true
+   "Literally-Nothing.jar": {
+    "path": "data/component_pool/Literally-Nothing.jar",
+    "bytes": 4640,
+    "sha1Ok": null
    }
   },
   "mappings": {
-   "1.16.5": {
-    "path": "data/mappings/1.16.5_server_mappings.txt",
-    "present": true
-   },
-   "1.18.2": {
-    "path": "data/mappings/1.18.2_server_mappings.txt",
-    "present": true
-   },
-   "1.20.4": {
-    "path": "data/mappings/1.20.4_server_mappings.txt",
-    "present": true
-   },
    "1.21.1": {
     "path": "data/mappings/1.21.1_server_mappings.txt",
-    "present": true
-   },
-   "24w06a": {
-    "path": "data/mappings/24w06a_server_mappings.txt",
     "present": true
    }
   }
  },
- "missing": [
-  "MOD: MITE-1.6.4-R196-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
-  "MOD: BTWMod4-B0000003-dropin.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）",
-  "MOD: TConstruct-1.16.5-3.3.4.335.jar（候选池 mods/plugins/data/components/data/component_pool/data/heavy_pool/dist/fixtures 均未命中）"
- ],
+ "missing": [],
  "warnings": [
-  "DEP-MISSING: create-1.20.1-6.0.8.jar -> flywheel (forge, mandatory, range=[1.0.0,2.0), reason=not-found)",
-  "DEP-MISSING: create-1.20.1-6.0.8.jar -> ponder (forge, mandatory, range=[0.8,), reason=not-found)",
-  "DEP-MISSING: Morph-1.16.5-10.2.1.jar -> ichunutil (forge, mandatory, range=[10.7.0,11), reason=not-found)",
-  "DEP-MISSING: jei-1.20.1-forge-15.75.0.244.jar -> mezz_config (forge, mandatory, range=[0.6.10,1.0.0), reason=not-found)"
+  "DEP-MISSING: Botania-1.20.1-457-FORGE.jar -> patchouli (forge, mandatory, range=[1.20.1-83,), reason=not-found)",
+  "DEP-MISSING: Botania-1.20.1-457-FORGE.jar -> curios (forge, mandatory, range=[1.20.1-5.4.2,), reason=not-found)",
+  "DEP-MISSING: jei-1.21.1-neoforge-19.76.1.484.jar -> mezz_config (neoforge, mandatory, range=[0.6.10,1.0.0), reason=not-found)",
+  "DEP-MISSING: Mekanism-1.21.1-10.7.20.86.jar -> appmek (neoforge, mandatory, range=[,1.6.0-alpha.2], reason=not-found)",
+  "DEP-MISSING: Mekanism-1.21.1-10.7.20.86.jar -> enderio_conduits_modded (neoforge, mandatory, range=[,6.0.24.351-nightly+d8261275], reason=not-found)",
+  "DEP-MISSING: Mekanism-1.21.1-10.7.20.86.jar -> laserio (neoforge, mandatory, range=[,1.9.9], reason=not-found)",
+  "DEP-MISSING: Mekanism-1.21.1-10.7.20.86.jar -> jaopca (neoforge, mandatory, range=[,5.0.1.2], reason=not-found)",
+  "DEP-MISSING: Mekanism-1.21.1-10.7.20.86.jar -> fissionrecipe (neoforge, mandatory, range=[,3.0.7], reason=not-found)"
  ],
  "dependencies": {
   "depsOut": "/home/z/my-project/nexus-main/results/dual_end/stage_deps.json",
   "stats": {
-   "modsetScanned": 9,
-   "modsetTotal": 16,
+   "modsetScanned": 8,
+   "modsetTotal": 14,
    "poolJars": 35,
    "poolDirs": [
     "data/component_pool",
@@ -316,138 +256,74 @@
     "plugins",
     "dist/fixtures"
    ],
-   "declaredDeps": 12,
+   "declaredDeps": 16,
    "staged": 1,
-   "inModset": 2,
-   "missing": 4,
-   "optionalUnresolved": 5,
+   "inModset": 0,
+   "missing": 8,
+   "optionalUnresolved": 6,
    "cycles": 0,
    "depthLimited": 0,
    "maxDepth": 3
   },
   "byMod": {
-   "create-1.20.1-6.0.8.jar": [
+   "ImmersiveEngineering-1.21.1-12.4.2-194.jar": [
     {
      "dep": "jei",
-     "eco": "forge",
+     "eco": "neoforge",
      "depth": 1,
      "mandatory": false,
-     "versionRange": "[15.19.0,)",
-     "ordering": "NONE",
-     "side": "CLIENT",
-     "file": "jei-1.20.1-forge-15.75.0.244.jar",
-     "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar",
-     "inModset": true,
-     "versionOk": true
-    }
-   ],
-   "Mekanism-1.20.1-10.4.16.80.jar": [
-    {
-     "dep": "jei",
-     "eco": "forge",
-     "depth": 1,
-     "mandatory": false,
-     "versionRange": "[15.2.0.20,)",
-     "ordering": "AFTER",
-     "side": "BOTH",
-     "file": "jei-1.20.1-forge-15.75.0.244.jar",
-     "path": "data/component_pool/jei-1.20.1-forge-15.75.0.244.jar",
-     "inModset": true,
-     "versionOk": true
-    }
-   ],
-   "waystones-forge-1.20.1-14.1.21.jar": [
-    {
-     "dep": "balm",
-     "eco": "forge",
-     "depth": 1,
-     "mandatory": true,
-     "versionRange": "[7.3.28,)",
+     "versionRange": "[19.10.0.126,)",
      "ordering": "NONE",
      "side": "BOTH",
-     "file": "balm-forge-1.20.1-7.3.44.jar",
-     "path": "data/component_pool/balm-forge-1.20.1-7.3.44.jar",
-     "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
-     "sha1Source": "quota",
+     "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+     "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+     "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+     "sha1Source": "computed",
      "versionOk": true,
      "resolvedBy": "modid"
+    }
+   ],
+   "Mekanism-1.21.1-10.7.20.86.jar": [
+    {
+     "dep": "jei",
+     "eco": "neoforge",
+     "depth": 1,
+     "mandatory": false,
+     "versionRange": "[19.19.0.219,)",
+     "ordering": "NONE",
+     "side": "BOTH",
+     "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+     "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+     "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
+     "versionOk": true,
+     "shared": true
     }
    ]
   },
   "stageFiles": [
    {
-    "file": "balm-forge-1.20.1-7.3.44.jar",
-    "path": "data/component_pool/balm-forge-1.20.1-7.3.44.jar",
-    "eco": "forge",
-    "dep": "balm",
-    "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+    "file": "jei-1.21.1-neoforge-19.76.1.484.jar",
+    "path": "data/component_pool/jei-1.21.1-neoforge-19.76.1.484.jar",
+    "eco": "neoforge",
+    "dep": "jei",
+    "sha1": "fddcd847175d82282d6f406c9efa3ff1a95b71de",
     "depth": 1,
-    "mandatory": true,
-    "versionRange": "[7.3.28,)",
+    "mandatory": false,
+    "versionRange": "[19.10.0.126,)",
     "versionOk": true,
-    "for": "waystones-forge-1.20.1-14.1.21.jar"
+    "for": "ImmersiveEngineering-1.21.1-12.4.2-194.jar"
    }
   ],
   "missingDependencies": [
    {
-    "dep": "flywheel",
+    "dep": "patchouli",
     "eco": "forge",
     "depth": 1,
     "mandatory": true,
-    "versionRange": "[1.0.0,2.0)",
-    "ordering": "AFTER",
-    "side": "CLIENT",
-    "mod": "create-1.20.1-6.0.8.jar",
-    "reason": "not-found",
-    "candidates": []
-   },
-   {
-    "dep": "ponder",
-    "eco": "forge",
-    "depth": 1,
-    "mandatory": true,
-    "versionRange": "[0.8,)",
-    "ordering": "AFTER",
-    "side": "BOTH",
-    "mod": "create-1.20.1-6.0.8.jar",
-    "reason": "not-found",
-    "candidates": []
-   },
-   {
-    "dep": "ichunutil",
-    "eco": "forge",
-    "depth": 1,
-    "mandatory": true,
-    "versionRange": "[10.7.0,11)",
-    "ordering": "NONE",
-    "side": "BOTH",
-    "mod": "Morph-1.16.5-10.2.1.jar",
-    "reason": "not-found",
-    "candidates": []
-   },
-   {
-    "dep": "mezz_config",
-    "eco": "forge",
-    "depth": 1,
-    "mandatory": true,
-    "versionRange": "[0.6.10,1.0.0)",
-    "ordering": "AFTER",
-    "side": "BOTH",
-    "mod": "jei-1.20.1-forge-15.75.0.244.jar",
-    "reason": "not-found",
-    "candidates": []
-   }
-  ],
-  "optionalUnresolved": [
-   {
-    "dep": "crafttweaker",
-    "eco": "forge",
-    "depth": 1,
-    "mandatory": false,
-    "versionRange": "[14.0.7,)",
-    "ordering": "AFTER",
-    "side": "BOTH",
-    "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+    "versionRange": "[1.20.1-83,)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
     "reason": "not-found",
     "candidates": []
    },
@@ -455,47 +331,157 @@
     "dep": "curios",
     "eco": "forge",
     "depth": 1,
-    "mandatory": false,
-    "versionRange": "[5.2.0+1.20.1,)",
-    "ordering": "AFTER",
-    "side": "BOTH",
-    "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+    "mandatory": true,
+    "versionRange": "[1.20.1-5.4.2,)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
     "reason": "not-found",
     "candidates": []
    },
    {
-    "dep": "jsonthings",
-    "eco": "forge",
-    "depth": 1,
-    "mandatory": false,
-    "versionRange": "[0.9.0,)",
+    "dep": "mezz_config",
+    "eco": "neoforge",
+    "depth": 2,
+    "mandatory": true,
+    "versionRange": "[0.6.10,1.0.0)",
     "ordering": "AFTER",
     "side": "BOTH",
-    "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+    "mod": "jei-1.21.1-neoforge-19.76.1.484.jar",
     "reason": "not-found",
     "candidates": []
    },
    {
-    "dep": "wthit",
+    "dep": "appmek",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[,1.6.0-alpha.2]",
+    "ordering": null,
+    "side": "BOTH",
+    "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "enderio_conduits_modded",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[,6.0.24.351-nightly+d8261275]",
+    "ordering": null,
+    "side": "BOTH",
+    "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "laserio",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[,1.9.9]",
+    "ordering": null,
+    "side": "BOTH",
+    "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "jaopca",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[,5.0.1.2]",
+    "ordering": null,
+    "side": "BOTH",
+    "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "fissionrecipe",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": true,
+    "versionRange": "[,3.0.7]",
+    "ordering": null,
+    "side": "BOTH",
+    "mod": "Mekanism-1.21.1-10.7.20.86.jar",
+    "reason": "not-found",
+    "candidates": []
+   }
+  ],
+  "optionalUnresolved": [
+   {
+    "dep": "gardenofglass",
     "eco": "forge",
     "depth": 1,
     "mandatory": false,
-    "versionRange": "[8.2.0,)",
-    "ordering": "AFTER",
+    "versionRange": "[1.12,)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "crafttweaker",
+    "eco": "forge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[9.1.116,)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "ears",
+    "eco": "forge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[1.4.5,)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "vminus",
+    "eco": "forge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "(,3.2.0)",
+    "ordering": null,
+    "side": null,
+    "mod": "Botania-1.20.1-457-FORGE.jar",
+    "reason": "not-found",
+    "candidates": []
+   },
+   {
+    "dep": "crafttweaker",
+    "eco": "neoforge",
+    "depth": 1,
+    "mandatory": false,
+    "versionRange": "[14.0.6,)",
+    "ordering": "NONE",
     "side": "BOTH",
-    "mod": "Mekanism-1.20.1-10.4.16.80.jar",
+    "mod": "FarmersDelight-1.21.1-1.3.4.jar",
     "reason": "not-found",
     "candidates": []
    },
    {
     "dep": "mezz_config_gui",
-    "eco": "forge",
-    "depth": 1,
+    "eco": "neoforge",
+    "depth": 2,
     "mandatory": false,
-    "versionRange": "[0.7.2,0.8)",
+    "versionRange": "[0.7.1,0.8)",
     "ordering": "AFTER",
     "side": "CLIENT",
-    "mod": "jei-1.20.1-forge-15.75.0.244.jar",
+    "mod": "jei-1.21.1-neoforge-19.76.1.484.jar",
     "reason": "not-found",
     "candidates": []
    }

@@ -205,8 +205,22 @@ public final class EntrypointInvoker {
             sel.selected.addAll(artifact.entrypoints);
             ecoRule = "bukkit-like: plugin.yml main";
         } else if (artifact.ecosystem.isForgeLike()) {
-            sel.selected.addAll(artifact.modAnnotatedClasses);
-            ecoRule = "forge-like: @Mod annotated classes (no static entrypoints)";
+            // SA-4.8（Mekanism SERVER_ONLY 根修）：@Mod 类按 dist 选类——显式匹配本侧的类优先、
+            // 无 dist 的 common 主类次之、对侧类（如 @Mod(dist=DEDICATED_SERVER)）在客户端
+            // 剔除并如实入 skipped（真实 FMLJavaModLanguageProvider dist 过滤同义）。
+            // 执行侧（invoke 客户端分支 -> ForgeKernel.loadModClient）消费同一份类序。
+            List<String> forSide = nexus.forge.ForgeKernel.selectModClassesForSide(artifact, env);
+            sel.selected.addAll(forSide);
+            for (String cls : artifact.modAnnotatedClasses) {
+                if (!forSide.contains(cls)) {
+                    sel.skipped.add("dist-opposite:" + cls);
+                }
+            }
+            ecoRule = "forge-like: @Mod annotated classes (no static entrypoints)"
+                    + (env == nexus.load.SideDetector.Env.CLIENT
+                            ? "; client env: full client lifecycle via ForgeKernel"
+                                    + " (construct -> static subscribe -> common setup -> client setup)"
+                            : "; env=" + env.label + ": ForgeKernel server path (first @Mod class)");
         } else {
             // V9.4：RIFT/Meddle/Kaolin 等历史加载器的监听器/tweak 类也必须执行
             sel.selected.addAll(artifact.entrypoints);
@@ -295,6 +309,17 @@ public final class EntrypointInvoker {
                 nexus.core.NexusLogger.warn("FabricModRegistry pre-invoke check failed: "
                         + preCheck.getClass().getSimpleName() + ": " + preCheck.getMessage());
             }
+        }
+        // SA-4.8（Mekanism SERVER_ONLY 根修）：forge-like 在 CLIENT 环境走 ForgeKernel 完整客户端
+        // 生命周期——旧路径对 @Mod 类只做无参构造浅实例化（注入式构造器形态恒 NoSuchMethodException，
+        // 无静态订阅 / 无 FMLClientSetupEvent 分发），客户端 verdict 恒 ISOLATED_PROBED ->
+        // 双端判 SERVER_ONLY。现：@Mod 类按 dist 选类 -> FMLEnvironment.dist=CLIENT ->
+        // construct -> static subscribe -> common setup -> client setup -> 批次级阶段，
+        // 证据行 [ENTRYPOINT] side=client ... client lifecycle executed。
+        if (artifact.ecosystem.isForgeLike()
+                && nexus.load.SideDetector.env() == nexus.load.SideDetector.Env.CLIENT
+                && loader instanceof nexus.load.NexusClassLoader bay) {
+            return invokeForgeClientLifecycle(artifact, entries, bay, notes);
         }
         int invoked = 0;
         for (String entry : entries) {
@@ -463,6 +488,8 @@ public final class EntrypointInvoker {
                 // SA-3.4：forge-like @Mod 类经本路径只做无参构造（无 Forge 生命周期总线）
                 // ——dual_1.21.1 四槽客户端 NEXUS_LOADED 的真实依据即此行，诊断如实标注
                 // 浅层语义，便于双端对照时识别"客户端能载"的含金量。
+                // SA-4.8：客户端环境 + NexusClassLoader 舱已改走 invokeForgeClientLifecycle（完整
+                // 客户端生命周期）；本分支仅剩非 client 环境 / 非 Nexus 舱的回退语义。
                 notes.add(entry + " -> instantiated (no onInitialize method)"
                         + (artifact.ecosystem.isForgeLike()
                                 ? " [forge-like @Mod entry: construction only,"
@@ -483,6 +510,48 @@ public final class EntrypointInvoker {
         boolean anyFailure = notes.stream().anyMatch(n -> n.contains("failed"));
         return new ProbeResult(anyFailure ? CompatVerdict.ISOLATED_PROBED : CompatVerdict.NEXUS_LOADED,
                 String.join("; ", notes));
+    }
+
+    /**
+     * SA-4.8：forge-like 客户端环境完整客户端生命周期（真实 FML 客户端阶段序）：
+     * construct（注入式构造器逐尝试）-> static subscribe -> FMLCommonSetupEvent ->
+     * FMLClientSetupEvent（两代 MOD 总线）-> 批次级 LOAD_REGISTRIES / LOAD_COMPLETE。
+     *
+     * <p>判定口径：代表 @Mod 实例构造成功即 NEXUS_LOADED（与服务端 forge 批次收尾
+     * 「constructed -> NEXUS_LOADED」同构；诊断逐类附 [FORGE] 证据行，静态订阅 / 处理器
+     * 失败不吞）；全部 @Mod 类构造失败 -> ISOLATED_PROBED（EntrypointInvoker 既有语义：
+     * 入口被真实调用但抛出跨版本诊断异常，已捕获——与改造前客户端 harness 的标签族
+     * 一致，judge/报告面无标签漂移；服务端 forge 批次同况记 FAILED_DIAGNOSED，差异
+     * 见 progress REQUESTS）；内核自身异常 -> FAILED_DIAGNOSED。
+     * 证据行 {@code [ENTRYPOINT] side=client .. client lifecycle executed} 以 RESULT 级落
+     * stdout + nexus-loader.log（冒烟 / judge 直接 grep）。</p>
+     */
+    private static ProbeResult invokeForgeClientLifecycle(ModArtifact artifact, List<String> entries,
+            nexus.load.NexusClassLoader bay, List<String> notes) {
+        nexus.forge.ForgeKernel.ModLoadResult r;
+        try {
+            r = nexus.forge.ForgeKernel.get().loadModClient(artifact, bay, entries);
+        } catch (Throwable kernelFailure) {
+            notes.add("client lifecycle kernel failure: " + classified(kernelFailure));
+            nexus.core.NexusLogger.result("[ENTRYPOINT] side=client file=" + artifact.file.getFileName()
+                    + " mod=" + artifact.modId + " client lifecycle executed=false reason=kernel-failure "
+                    + classified(kernelFailure));
+            return new ProbeResult(CompatVerdict.FAILED_DIAGNOSED, String.join("; ", notes)
+                    + " [ENTRYPOINT side=client client-lifecycle=KERNEL_FAILURE]");
+        }
+        boolean ok = r.constructed();
+        String line = "[ENTRYPOINT] side=client file=" + artifact.file.getFileName()
+                + " mod=" + r.modId + " client lifecycle executed=true stages=CLASS_LOAD,CONSTRUCT,"
+                + "STATIC_SUBSCRIBE,COMMON_SETUP,CLIENT_SETUP,LOAD_REGISTRIES,LOAD_COMPLETE"
+                + " classes=" + r.classesConstructed + "/" + r.classesAttempted
+                + " staticSubscribers=" + r.busSubscribers + " commonSetupHandlers=" + r.setupHandlers
+                + " clientSetupHandlers=" + r.clientSetupHandlers
+                + " verdict=" + (ok ? "OK" : "CONSTRUCT_FAILED");
+        nexus.core.NexusLogger.result(line);
+        notes.add(line);
+        notes.add(r.diagnostic);
+        String diagnostic = String.join("; ", notes);
+        return new ProbeResult(ok ? CompatVerdict.NEXUS_LOADED : CompatVerdict.ISOLATED_PROBED, diagnostic);
     }
 
     /**
